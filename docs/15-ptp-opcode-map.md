@@ -26,7 +26,7 @@ plus opcodes that exist only in an app's imagination or in a newer model's firmw
 | Enum members in `Ls6/z` | **111** | name + value, dumped 2026-11-30 |
 | `0x0000 CustomUndefined` | 1 | placeholder, not an operation |
 | `0x1000 Undefined` | 1 | placeholder for the standard block |
-| Standard PTP, `0x1001`–`0x1025` | **34** | 17 mandatory-ish + optional + vendor-extension calls |
+| Standard PTP, `0x1001`–`0x1025` | **34** | standard operations + optional / vendor-extension calls |
 | Lumix vendor, `0x91xx` (session / objects) | **20** | §3 |
 | Lumix vendor, `0x94xx` (camera control) | **28** | §4 |
 | Lumix vendor, `0x96xx` / `0x97xx` (data flow) | **7** | §5 |
@@ -35,7 +35,8 @@ plus opcodes that exist only in an app's imagination or in a newer model's firmw
 
 The working note that called this "the 77 opcodes" counted the **non-standard** subset:
 `111 − 34 = 77` = 75 vendor opcodes + the two placeholder members. This document lists all 111 so the
-standard block is not silently lost, and uses 109 as the real denominator.
+standard block is not silently lost, and uses 109 as the real denominator. All counts above are
+`[code-proven]` — they come from the enum dump, not from guessing.
 
 ### 1.2 Framing (for every table below)
 
@@ -113,7 +114,7 @@ proof of behaviour (see §7).
 
 **Reading of the standard block:** the camera's USB tether personality is a *settings and control* channel,
 not a file-transfer channel. The object-transfer calls are absent from `OperationsSupported` or fail behind
-the storage gate, and only one standard call (`0x1004`) produces real data without a mounted card.
+the storage gate, and only one standard call (`0x1004`) produces real data without a mounted card. `[observed]`
 
 ---
 
@@ -241,6 +242,7 @@ back over the same channel.
 
 So **31 of the 109 opcodes have ever been sent**, and 17 of those returned `0x2001`. The map's value is the
 other 78: it turns "we don't know what else the camera speaks" into a finite, prioritised test list.
+`[observed]` for the status column, `[code-proven]` for the denominator.
 
 ### 7.1 What the highest-value untested opcodes are
 
@@ -263,15 +265,15 @@ other 78: it turns "we don't know what else the camera speaks" into a finite, pr
 
 **Does say:**
 
-* The camera's protocol surface is **five times** larger than the eight opcodes the project had probed before
-  this dump. The vendor segments are not random: `0x91xx` is session/object management, `0x94xx` is camera
-  control, `0x96xx`/`0x97xx` is streaming, `0x99xx` is app-level Flow/Gallery/LUT.
+* The camera's protocol surface is **more than ten times** larger than the eight opcodes the project had
+  probed before this dump. The vendor segments are not random: `0x91xx` is session/object management, `0x94xx`
+  is camera control, `0x96xx`/`0x97xx` is streaming, `0x99xx` is app-level Flow/Gallery/LUT. `[code-proven]`
 * There is exactly **one config import** (`0x9422`) and one export (`0x9421`) — no `policy`, EEPROM or
   firmware opcode exists in the enum. That is consistent with the config blob containing no policy fields
-  ([17 §7](17-config-export-import.md)).
+  ([17 §7](17-config-export-import.md)). `[code-proven]` + `[observed]`
 * The opcode space contains **no debug or service opcode**. Everything factory-related lives on another
   channel (the service-mode USB personality of [11](11-service-mode.md), or the `facteth` CGI path of
-  [18](18-facteth-and-port-scan.md)).
+  [18](18-facteth-and-port-scan.md)). `[code-proven]`
 
 **Does not say:**
 

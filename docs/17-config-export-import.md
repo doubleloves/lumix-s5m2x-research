@@ -41,7 +41,7 @@ it is blind.
 
 | | UPD package (primitive A) | `0x9422` config import (primitive B) |
 |---|---|---|
-| Preconditions | service mode, `ROM BACKUP → DSC(FORCE)`, policy `1`, a signed-off package build | **none** — normal USB tether session |
+| Preconditions | service mode, `ROM BACKUP → SDALL→DSC(FORCE)`, policy `1`, a signed-off package build | **none** — normal USB tether session |
 | Target | any flash address you name | **only the settings partition**, at the offsets the camera chooses |
 | Payload | arbitrary plaintext | one 8.97 MB CAMSET blob, record structure intact |
 | Integrity gate | component SHA-256 + container CRC32 + ECDSA (skipped by policy) | **one additive checksum byte** |
@@ -160,7 +160,8 @@ nothing else: **an intentional edit plus one recomputed byte is accepted** (prov
 0x000000 – 0x060000   header + records + data blocks
 0x060000 – 0x080000   zero
 0x080000 – 0x0C0000   records / data
-0x0C0000 – 0x22A000   high-entropy block (~1.93 MB, starts around 0x53000)
+0x0C0000 – 0x22A000   high-entropy data (~1.93 MB; 4 KiB-window entropy > 7 from
+                      0x53000 to 0x229000)
 0x22A000 – 0x870000   large zero region (~5.6 MB)
 0x870000 – 0x88DDC8   tail records (idx 0x58A–0x58C …)
 0x88DDC8 – 0x88DDCB   FF FF 00 00
@@ -192,8 +193,9 @@ At `0xC59E` and `0x1995A` (both in holes, not in the record chain):
 
 * header `u16 idx=0; u16 len=124; u16 type=0` + 118 data bytes;
 * the two blocks differ **only in their last 2 bytes**;
-* each is a run of `03 00 00 00` groups; the byte at `+0x08` is the variable parameter — that is the ISO
-  authoritative copy at `0xC5AC`, and the unexplained byte at `0x19968`.
+* each is a run of `03 00 00 00` groups; the byte at **record `+0x0E`** (i.e. `+0x08` after the 6-byte
+  header) is the variable parameter — that is the ISO authoritative copy at `0xC5AC`, and the unexplained
+  byte at `0x19968`.
 
 They are two instances of the same "mode parameter block" template (photo / video, or two configuration
 slots). This explains why ISO appears three times.
@@ -256,8 +258,9 @@ ISO has three copies in the blob: `0x0956`, `0xC5AC`, `0x18D7A`. Editing each on
 
 After B and C the re-export contained only the one byte we changed (plus the camera's recomputed checksum):
 the import does **not** normalise the other copies and does **not** enforce multi-copy consistency. `0xC5AC`
-sits at `+8` of the 124-byte parameter block at `0xC59E`; the other two are the main record (idx 85) and a
-second parameter block, i.e. **per-mode caches**.
+sits at record `+0x0E` (data `+0x08`) of the 124-byte parameter block at `0xC59E`; the other two are ordinary
+20-byte records (idx 85 and idx 1140) and behave as **per-mode caches**. (The second 124-byte parameter
+block, at `0x1995A`, holds a different, unexplained byte at `0x19968` — §8.3.)
 
 ### 6.4 Persistence across a battery pull
 
@@ -334,7 +337,7 @@ above is the whole set, not a sample.
 | flash mode | `0x02000091` | `0x2002` (group absent) | — |
 | "other quality" | `0x020000A4` | group has only A1/A2/A3 | — |
 
-The blob route bypasses the PTP write policy, so in principle the six rejected fields can be edited
+The blob route bypasses the PTP write policy, so in principle the seven rejected fields can be edited
 directly once their offsets are found (menu-change + export diff). That is the highest-value unfinished
 mapping in this document.
 
@@ -369,8 +372,8 @@ to §8.1 and the reason a "write succeeded" is not proof of persistence — alwa
 ### 8.3 The unexplained byte at `0x19968`
 
 One byte inside the second 124-byte parameter block changed `02 → 00` between two baselines, not caused by
-any command in the mapping rounds. It is at `+8` of a block with the same layout as the ISO block, so the
-working hypothesis is a mode/scene/runtime state bit. Recorded, not touched.
+any command in the mapping rounds. It is at record `+0x0E` (data `+0x08`) of a block with the same layout as
+the ISO block, so the working hypothesis is a mode/scene/runtime state bit. Recorded, not touched.
 
 ---
 
@@ -398,7 +401,7 @@ partition, not a field in the payload.
 
 ## 10. Why the checksum is not a security control
 
-The import path accepts a blob if:
+From the outside, the import path accepted a blob when all of these held:
 
 1. the 0x40 header is consistent (tag, lengths, strings);
 2. the record stream parses (holes allowed);
@@ -426,8 +429,8 @@ Two consequences:
   in between; a corrupt blob may leave the settings store inconsistent.
 * **Multiple copies exist.** ISO proved that only one copy is authoritative in the current mode; a naive edit
   of a cache does nothing. The same is likely true for other multi-slot fields (image size, aspect ratio).
-* **Only two fields were proven end-to-end** (photostyle, ISO), plus 17 mapped by differential. "Mapped" means
-  the offset is known; it does not mean every value is legal for the camera.
+* **Only two fields were proven end-to-end** (photostyle, ISO); another 15 were mapped by differential
+  writing. "Mapped" means the offset is known; it does not mean every value is legal for the camera.
 * **The high-entropy block is opaque.** No attempt was made to decode or edit it.
 * **No read primitive.** This primitive reads only the settings partition. It does not help read `program`.
 

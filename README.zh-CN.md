@@ -11,7 +11,8 @@
 
 本仓库记录对 S5M2X 固件及其攻击面的**独立、机主自行实施**的拆解：更新包如何构造、flash 如何布局、
 松下公开的 GPL 内核源码里到底改了什么、从 PC / 存储卡 / USB 设备能触达哪些接口。
-研究停在**写入原语**——把任意明文写到任意 flash 地址，并已在实机双向验证——但**尚未拿到代码执行**。
+研究停在**两条独立的写入原语**——通过更新包把任意明文写到任意 flash 地址，以及通过相机自身的配置导入
+写设置分区，两者均已在实机验证——但**尚未拿到代码执行**。
 
 这里没有任何"破解别人相机"的内容。所有步骤都在作者自己的机身上完成，绝大多数只读或完全可回滚，
 有破坏性的步骤都单独标注了风险。
@@ -26,9 +27,10 @@ L3  任意内存读取（读原语）                  ❌
 L4  完整解密固件                            ❌
 ```
 
-> **核心结论：** 在 MC8xxx 这一代，真正的瓶颈不是"能不能写"，而是"写什么"——我们已经能往 flash 任意位置写
-> 明文，但读不到现有内容，所以无法做 read-modify-write。所有剩余的路径（Direct I/O 后门、IPC、exFAT、LDB）
-> 本质上都在追同一个目标：**一个读原语**。
+> **核心结论：** "我们已经拥有两条独立的持久化 flash 写原语。还缺的是一个读原语——这是唯一缺失的一块。"
+> 在 MC8xxx 这一代，瓶颈已经不是"能不能写"，而是"写什么"：我们能往 flash 任意地址写明文，也能重写设置
+> 分区，但读不到现有内容，所以仍然做不了 read-modify-write。所有剩余路径（Direct I/O、`ptpip`、IPC、
+> exFAT、LDB）本质上都在追同一个目标。
 
 ---
 
@@ -37,13 +39,15 @@ L4  完整解密固件                            ❌
 ```
 ✅  固件容器完全解析            （头 / 92 字节目录 / CRC32 / 签名字段）
 ✅  任意 flash 明文写入          （实机验证，正向 + 回滚）
+✅  PTP 完整 opcode 表           （111 个枚举成员 → 109 个 opcode，已实测 31 个）
+✅  第二条持久化写原语           （0x9421/0x9422 配置导入——不需要 policy、不需要服务模式）
 ✅  内核全树 diff                （对比原生 4.19：新增 273 / 修改 236 / 删除 11）
 ✅  发现 USB 主机侧 Direct I/O 后门（厂商代码，默认编译进内核）
 ✅  发现 SD 卡 exFAT 内核栈溢出  （7.6 KB 可控；SD 路径不可达，见 docs/13）
 ✅  PTP 能力面完全测绘          （151 个对象，无隐藏项）
 ✅  Wi-Fi cam.cgi 会话打通      （1140 个菜单项、1053 个可写设置）
-❌  六个候选代码执行方向全部排除 （SD/USB exFAT、fuzzing、LDB、IPC、服务模式）
-❌  尚未拿到代码执行
+❌  十三个候选方向全部排除       （六个代码执行方向 + 七个设置/网络方向）
+❌  尚未拿到读原语，也尚未拿到代码执行
 ```
 
 | 结果 | 证据等级 | 详情 |
@@ -59,6 +63,11 @@ L4  完整解密固件                            ❌
 | LDB 媒体数据库格式 | `[observed]` + `[inferred]` | [docs/09](docs/09-mediadb-format.md) |
 | Linux↔RTOS IPC 审计 | `[code-proven]` | [docs/10](docs/10-ipc-surface.md) |
 | 服务模式 / `pvc_mass_storage` | `[code-proven]` | [docs/11](docs/11-service-mode.md) |
+| 完整 PTP opcode 表（111 枚举 → 109 opcode） | `[code-proven]` + `[observed]` | [docs/15](docs/15-ptp-opcode-map.md) |
+| USB PTP 只读面，含 `0x9408` 影片组 | `[observed]` | [docs/16](docs/16-ptp-api-surface.md) |
+| 配置导出/导入（`0x9421`/`0x9422`），第二条写原语 | `[observed]` | [docs/17](docs/17-config-export-import.md) |
+| `facteth` 工厂服务 + 端口扫描（负结果） | `[code-proven]` + `[observed]` | [docs/18](docs/18-facteth-and-port-scan.md) |
+| S5 用户态：什么能迁移、什么不能 | `[code-proven]` | [docs/19](docs/19-s5-userspace-reverse.md) |
 
 **2026-11-30 已排除的方向——详见 [docs/13](docs/13-negative-results.md)**
 
@@ -70,6 +79,18 @@ L4  完整解密固件                            ❌
 | LDB journal `index` | 回放真实存在，但 index 有边界检查 | [13 §4](docs/13-negative-results.md) |
 | Linux↔RTOS IPC | 漏洞真实，但都在禁用节点或仅本地路径之后 | [13 §5](docs/13-negative-results.md) |
 | 服务模式 / `pvc_mass_storage` | 3 端点 SuperSpeed composite，不是 2 端点 gadget | [13 §6](docs/13-negative-results.md) |
+
+**当天下半段关闭的方向——详见对应文档**
+
+| ❌ 方向 | 结果 | 详情 |
+|---|---|---|
+| S5 用户态 → `0x2370` 守护进程 | S5 根本没有 USB 服务模式守护进程：2370/2382/2834、configfs/FFS、`usbd` 全部零命中；这是"USB 从 RTOS 搬到 Linux configfs+FFS"的代际迁移 | [19 §2](docs/19-s5-userspace-reverse.md) |
+| `facteth` 工厂服务（零售模式） | `err_param`；5325/5326/5327 始终未开放；300 秒监听 0 个外连 | [18 §3](docs/18-facteth-and-port-scan.md) |
+| `X-LIGHTTPD-send-file` 路径穿越 | send-file 链路真实存在（455 KB 菜单 XML 就是这么返回的），但路径是机型常量、`type` 精确匹配 | [18 §4–5](docs/18-facteth-and-port-scan.md) |
+| 六个 App 侧 opcode 走 USB | `0x9105/06/09/0A/9114/9115` 全部 `0x2005`——只在 BLE/Wi-Fi 侧存在 | [16 §5](docs/16-ptp-api-surface.md) |
+| `0x9921` LUT 读走 USB | 四种参数形态全部 `0x2005` | [15 §6](docs/15-ptp-opcode-map.md) |
+| `0x9415` 作为设置写入口 | `0x201D`；回读不变——`0x9403` 仍是唯一可用的 PTP 设置写 | [16 §2](docs/16-ptp-api-surface.md) |
+| "`0x9421` 是挂死接口" | 误判——补上 `0x9102` 私有会话后 5.32 秒正常返回 | [17 §3.1](docs/17-config-export-import.md) |
 
 **全文使用的证据等级**
 
@@ -153,11 +174,50 @@ policy 能跨开关机保持，但任何一次固件更新都会把它精确地�
 
 ---
 
-## 四、我们试过并排除的方向
+## 四、两条写入原语
+
+2026-11-30 之后，我们有两条互相独立的、持久化的写入方式——门禁和边界完全不同。
+
+| | **原语 A——更新包** | **原语 B——配置导入** |
+|---|---|---|
+| 机制 | UPD 包里一条 `flags = 2` 记录，把 `logical` 地址重定向 | `0x9422 [0x080000A2]` + 8,969,677 字节 CAMSET blob |
+| 前提 | 服务模式 → `ROM BACKUP → SDALL→DSC(FORCE)` 把 policy 置 `1` | 普通 USB Tether 会话（`0x1002` + `0x9102`） |
+| 写到哪 | **你指定的任意 flash 地址** | **只有设置分区**，偏移由相机决定 |
+| 完整性校验 | 组件 SHA-256、容器 CRC32、ECDSA（policy `1` 会跳过） | **1 字节加和校验** |
+| 实测粒度 | 128 KiB 组件区域 | 1 个字节 |
+| 可回滚 | 仅限相机能导出文本备份的区域 | **是**——重新导入备份的导出文件 |
+| 实测结论 | 64 KiB 100% 变 `0xFF`；写回后 0 字节差 | photostyle 生效、读回、拔电池重启后仍在；恢复后 0 字节差 |
+| 风险 | 目标是启动路径时**变砖** | 仅设置异常 |
+| 详情 | [03](docs/03-arbitrary-flash-write.md)、[14 §1](docs/14-what-worked.md) | [17](docs/17-config-export-import.md) |
+
+A 是门槛高、范围广的通用写入；B 是门槛为零、但被限制在一个分区内的写入——它不能指定地址、碰不到
+`eep_fix`/`program`，也读不了 flash。**两条原语都不能读回 flash 或 RAM 中的现有内容。**
+
+### 4.1 剩余方向
+
+只缺一块，而且所有还活着的路径最后都撞在它上面——**一个读原语**。按"能否直接换来读或代码执行"排序，
+其次看成本：
+
+| # | 方向 | 为什么还开着 | 详情 |
+|---|---|---|---|
+| 1 | **触发 Direct I/O 后门** | 已知唯一通向任意物理读的路径；卡在相机"先格式化"的 U 盘准入策略 | [05](docs/05-direct-io-backdoor.md)、[12 §4](docs/12-status-and-roadmap.md) |
+| 2 | **`ptpip` 15740 pre-auth 溢出** | 单包、`packet_length − 0x1C` 写进 220 字节 BSS 缓冲；需要先确认 Tether/LAN 模式下端口是否监听 | [19 §4](docs/19-s5-userspace-reverse.md) |
+| 3 | **把配置导入当通用设置写** | 导入路径不看 PTP 写策略，`0x9403` 拒绝的字段（`videoformat`）可能能改 | [17 §12](docs/17-config-export-import.md) |
+| 4 | **盲写 `program` 尾部 + 官方包恢复** | 需要先有可验证的 dump 才敢做；变砖风险 | [12 §4](docs/12-status-and-roadmap.md) |
+| 5 | **78 个未测 opcode** | `0x9423`、`0x9607`、`0x9902`–`0x9904`、`0x9922`–`0x9924` 是整块没碰过的子面 | [15 §7](docs/15-ptp-opcode-map.md) |
+| 6 | **S5M2X 的 `psm`/`cam.fcgi`/`ptpip` 二进制** | 从 S5 继承的每个网络问题，离答案都只差一个二进制 | [19](docs/19-s5-userspace-reverse.md) |
+
+完整排序与红线：[20 — 剩余方向](docs/20-remaining-directions.md)。实时账本：[docs/12](docs/12-status-and-roadmap.md)。
+
+---
+
+## 五、我们试过并排除的方向
 
 六个看起来像代码执行路径的方向，2026-11-30 全部核查过（能在机身上做探针的就上机，其余核对出厂源码），
 全部是死路。完整记录（假设、具体步骤、数据、失败原因、对后来者的教训）在
-[docs/13](docs/13-negative-results.md)。
+[docs/13](docs/13-negative-results.md)。当天晚些时候又关闭了七个方向——它们不是代码执行路径，而是设置、
+网络或架构问题，记录在 [15](docs/15-ptp-opcode-map.md)、[16](docs/16-ptp-api-surface.md)、
+[18](docs/18-facteth-and-port-scan.md)、[19](docs/19-s5-userspace-reverse.md)。
 
 | 方向 | 原本的预期 | 实际结果 |
 |---|---|---|
@@ -169,43 +229,43 @@ policy 能跨开关机保持，但任何一次固件更新都会把它精确地�
 | 服务模式 / `pvc_mass_storage` | 主机 SCSI → 任意 DMA | 3 端点 SuperSpeed composite，不是 2 端点 gadget |
 
 每个方向都有真实的 bug 或真实的代码路径，但都死在**可达性**上。在这台产品上，"漏洞存在"到"漏洞可利用"
-之间的距离，是用操作系统归属、准入策略和 device-tree 的 `status` 字符串来衡量的，不是用 exploit
-mitigation。这是今天最有价值的发现，也是为什么剩余路线图只剩一个真正的目标：读原语。
+之间的距离，是用操作系统归属、准入策略、传输方式和 device-tree 的 `status` 字符串来衡量的，不是用
+exploit mitigation。这是今天最有价值的发现，也是为什么剩余路线图只剩一个真正的目标：读原语。
 
 ---
 
-## 五、与公开工作的对比
+## 六、与公开工作的对比
 
 | 机型 | 平台 | 公开状态 | 与本项目的关系 |
 |---|---|---|---|
 | **DC-S5M2X** | MC8223X | **空白**：没有解密、没有自制固件、没有工具、没有公开文档 | 就我们所知，本仓库是第一份公开材料 |
 | **DC-S5** | MC801 | **Luminol** 自定义固件框架：SD 卡插件层、3D LUT、解除录制限制、DevLink。AES 密钥公开（`1943…5c2c`），`program` 已完全解密 | 比我们走得远得多——但 SoC（Venus pvc03v / Cortex-A7 / Linux 3.18）和代码库都不同，技术可借鉴、二进制不可复用 |
 | **DC-S5M2** | MC8223 | 只有 **LumX** 项目（部分分析），无密钥、无自制固件 | 同代平台，卡在同一堵墙：AES 密钥不在固件里 |
-| **DC-S1M2** | MC8243 | 两个研究仓库（williamwu1234、Siegfried82），无 AES 密钥、无 PTP 读内存。有价值的产出是 `0x9421` 配置 dump 流程和"死路清单" | 我们更靠前：有任意 flash 写入、内核全树 diff、PTP 全量测绘。**他们的 FunctionFS F1/F2 结论不适用于 S5M2X**，见 [docs/04](docs/04-kernel-diff.md) |
+| **DC-S1M2** | MC8243 | 两个研究仓库（williamwu1234、Siegfried82），无 AES 密钥、无 PTP 读内存。有价值的产出是 `0x9421` 配置 dump 流程和"死路清单" | 我们复现了 `0x9421` 并往前推了一步：同一通道能导入（`0x9422`），改 1 字节 + 重算 1 字节校验 = **已验证的持久化写入**。此外我们还有任意 flash 写入、内核全树 diff 和完整 PTP opcode 表。**他们的 FunctionFS F1/F2 结论不适用于 S5M2X**，见 [docs/04](docs/04-kernel-diff.md) |
 | **DC-GH2** | — | `ptool`：纯软件修改（码率/功能） | 老一代、保护弱，不可类比 |
 
 **为什么 MC8xxx 比 S5 难：** S5 的五轮 AES 密钥明文躺在 `program` 里；MC8xxx 的密钥**不在**固件里
 （试过 469 个 EEPROM 候选，全部失败），所以所有 MC8xxx 项目都停在"解不开 `program`"。
 S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，写入路径绕过了它。
 
-**关于负结果：** DC-S1M2 的两个仓库公开了一份"死路清单"，是与此最接近的先行工作。我们的六条负结果是
-独立、实机验证的：确认了 IPC / 服务模式这一类死路，并新增了四个公开 MC8xxx 工作没有覆盖的方向
-（SD/USB exFAT 归属、`cam.cgi` fuzzing、LDB journal 回放）。一个经过验证的"不行"是可以复用的结果，
-也是本仓库最能帮后来者省时间的部分。
+**关于负结果：** DC-S1M2 的两个仓库公开了一份"死路清单"，是与此最接近的先行工作。我们的**十三条**负结果是
+独立、实机验证的：确认了 IPC / 服务模式这一类死路，并新增了公开 MC8xxx 工作没有覆盖的方向
+（SD/USB exFAT 归属、`cam.cgi` fuzzing、LDB journal 回放、`facteth`、send-file 链路、USB opcode 面、
+S5 服务模式的架构归属）。一个经过验证的"不行"是可以复用的结果，也是本仓库最能帮后来者省时间的部分。
 
 ---
 
-## 六、仓库结构
+## 七、仓库结构
 
 ```
 .
 ├── README.md                 英文主文档
 ├── README.zh-CN.md           本文件
 ├── LICENSE                   代码 MIT，文档 CC BY-NC 4.0
-├── docs/                     14 篇技术文档（英文）
+├── docs/                     20 篇技术文档（英文）
 │   ├── 01-firmware-container.md    UPD 容器逐字段
 │   ├── 02-flash-layout.md          flash 映射、启动链、明文判定
-│   ├── 03-arbitrary-flash-write.md 任意写入的方法与两次验证
+│   ├── 03-arbitrary-flash-write.md 第一条写入原语的方法与两次验证
 │   ├── 04-kernel-diff.md           内核全树 diff 与高危原语排序
 │   ├── 05-direct-io-backdoor.md    USB 主机侧物理 DMA
 │   ├── 06-exfat-vulnerability.md   staging exFAT 栈溢出
@@ -215,8 +275,14 @@ S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，写入路�
 │   ├── 10-ipc-surface.md           Linux↔RTOS mailbox / ipcufs
 │   ├── 11-service-mode.md          服务模式，0x2370 与 0x2834
 │   ├── 12-status-and-roadmap.md    账本、缺口、优先级
-│   ├── 13-negative-results.md      六条被排除的方向与教训
-│   └── 14-what-worked.md           项目赖以成立的六项成果
+│   ├── 13-negative-results.md      六条被排除的代码执行方向与教训
+│   ├── 14-what-worked.md           项目赖以成立的六项成果
+│   ├── 15-ptp-opcode-map.md        完整 opcode 表：111 枚举 → 109 opcode
+│   ├── 16-ptp-api-surface.md       USB PTP 只读面、0x9408 影片组
+│   ├── 17-config-export-import.md  0x9421/0x9422：第二条写入原语 ★
+│   ├── 18-facteth-and-port-scan.md 工厂服务 + send-file 链路（负结果）
+│   ├── 19-s5-userspace-reverse.md  S5 cam.fcgi/psm/ptpip：什么能迁移
+│   └── 20-remaining-directions.md  剩余方向与排序
 ├── tools/
 │   ├── updfmt/    UPD 解析 / 校验 / 重打包
 │   ├── ptp/       最小 PTP 客户端 + 能力树解码器
@@ -227,7 +293,7 @@ S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，写入路�
 
 ---
 
-## 七、如何复现
+## 八、如何复现
 
 风险是累积的。**不要跳级。** 这台相机没有已知的恢复通道：写坏 bootloader 或 `program` 入口就是变砖。
 
@@ -236,22 +302,26 @@ S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，写入路�
 | **0** | 解析你自己下载的官方更新包：`tools/updfmt/upd.py info/list/verify` | 无（纯离线） | — |
 | **1** | 只读 USB：枚举 PTP、dump 能力树（`tools/ptp`）、读 Wi-Fi 菜单 | 无 | — |
 | **2** | 可逆设置：`ROM BACKUP → DSC→SD`（只导出），对比五个 `.TXT` | 低 | 是 |
-| **3** | 写 policy 字节：改 `S5M2XF.TXT`（`Hc00` 行第 14 个值 → `0001`），再 `SDALL→DSC(FORCE)`；重新导出确认。用原始文件写回即可恢复 | 中 | 是（前提：原始文件已备份） |
-| **4** | 自制安装包 + 重定向 `logical`。只在你有把握恢复的区域内做，且必须先备份目标区域 | **高** | 是（仅当该区域不在启动路径上） |
-| **5** | 任何触碰 `program` / loader / bootloader 的操作 | **变砖** | **否** |
+| **3** | 配置导出 → 改 1 字节 → 重算校验 → `0x9422` 导入。**先导出 8,969,677 字节基线并留两份**，异常时重新导入基线回滚 | 低 | 是（前提：有基线） |
+| **4** | 写 policy 字节：改 `S5M2XF.TXT`（`Hc00` 行第 14 个值 → `0001`），再 `SDALL→DSC(FORCE)`；重新导出确认。用原始文件写回即可恢复 | 中 | 是（前提：原始文件已备份） |
+| **5** | 自制安装包 + 重定向 `logical`。只在你有把握恢复的区域内做，且必须先备份目标区域 | **高** | 是（仅当该区域不在启动路径上） |
+| **6** | 任何触碰 `program` / loader / bootloader 的操作 | **变砖** | **否** |
 
-字段偏移、命令与预期输出见 [docs/03](docs/03-arbitrary-flash-write.md)。工具本身不会对硬件做任何写入。
+字段偏移、命令与预期输出：更新包路径见 [docs/03](docs/03-arbitrary-flash-write.md)，配置路径见
+[docs/17](docs/17-config-export-import.md)。工具本身不会对硬件做任何写入。
 
-**任何 3 级及以上操作之前：** 导出全部五个 EEPROM 区域、存两份、再做一张全卡镜像。
+**任何 4 级及以上操作之前：** 导出全部五个 EEPROM 区域、存两份、再做一张全卡镜像。
+**任何 3 级操作之前：** 导出两份配置基线，并确认两份逐字节相同。
 
 ---
 
-## 八、这里刻意不包含什么
+## 九、这里刻意不包含什么
 
 * **没有任何固件二进制**：没有 `.bin` 更新包、没有解密组件、没有 `program`、没有内核 `zImage`。
   一是版权，二是这个仓库给一个哈希比给 90 MB 更有用。
-* **没有任何从相机提取的私有数据**：没有 LDB 内容、没有序列号、没有 EEPROM dump、没有 Wi-Fi 凭据。
-  `data/` 里的样本都是元数据或合成数据，并已标注。
+* **没有任何从相机提取的私有数据**：没有 LDB 内容、没有序列号、没有 EEPROM dump、没有 Wi-Fi 凭据，
+  也**没有配置 blob 的内容**。配置文档给出偏移、记录格式和校验算法，但不发布抓取到的 8.97 MB blob
+  或相机身份字符串。`data/` 里的样本都是元数据或合成数据，并已标注。
 * **没有开箱即用的漏洞利用**：exFAT 生成器产出的是给**你自己的**相机做验证的镜像，是 DoS 探针而非武器；
   写入路径的文档给出机制与字段布局，但不是一个"一键 patch 任意 S5M2X"的脚本。
 * **没有针对他人设备的操作说明**。所有内容都以"自己的机身、自己的台面"为前提。
@@ -260,7 +330,7 @@ S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，写入路�
 
 ---
 
-## 九、披露与伦理
+## 十、披露与伦理
 
 * 本项目是**机主自行实施**的研究，全程只接触自有硬件，不远程访问任何设备，不涉及第三方数据。
 * 凡是与已知上游问题对应的发现，我们都会明确说明并给出修复链接：
@@ -275,16 +345,23 @@ S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，写入路�
     我们描述它，是因为它在产品内核里且默认编译。它看起来像是一个没有移除的产线/测试设施；
     缓解办法就是关闭这个 Kconfig 符号。
 * 如果你是厂商并希望协调披露，请开 issue。我们不会发布任何能把 DoS 升级成针对第三方的远程代码执行的内容。
+* **配置导入路径**（`0x9422`）是厂商功能，不是经典漏洞，但它是一条**未文档化的持久化写入路径：只有
+  1 字节加和校验、没有签名**。我们的建议很直接：对配置 blob 签名或做 MAC，并把导入限制在与导出相同的
+  权限级别。我们记录它，是因为它就在出厂固件里，而且这条通道是机主能在自己机身上使用的最安全的写原语。
 
 ---
 
-## 十、贡献
+## 十一、贡献
 
 带出处引用的纠错非常欢迎，尤其是：
 
 * exFAT 溢出在**产品构建**下的精确栈帧布局（编译器 + defconfig + `objdump`）；
 * 产品用的 `zImage`，或产品构建的精确 defconfig / 编译器；
+* S5M2X 的 `psm` / `cam.fcgi` / `ptpip` 二进制——从 S5 继承的每个网络问题，离答案都只差一个二进制
+  （[docs/19](docs/19-s5-userspace-reverse.md)）；
 * 产品 DTS 是否启用了任何 `snrtos*` 节点；
+* `0x9403` 拒绝的那些字段的**配置 blob 偏移映射**（改菜单 → 导出差分 → 定位偏移），或修正
+  [docs/17 §7](docs/17-config-export-import.md) 表中的任何一行；
 * **一个读原语**——这是整局游戏的胜负手，见 [docs/12](docs/12-status-and-roadmap.md)；
 * **负结果**——你试过并排除的方向，附带具体步骤和数据（格式见 [docs/13](docs/13-negative-results.md)）。
 
@@ -292,7 +369,7 @@ S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，写入路�
 
 ---
 
-## 十一、许可
+## 十二、许可
 
 代码：**MIT**。文档：**CC BY-NC 4.0**（署名、非商业）。
 详见 [LICENSE](LICENSE)。仅供研究，不提供任何担保；刷机有变砖风险，后果自负。

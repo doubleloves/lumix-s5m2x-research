@@ -1,7 +1,7 @@
-# 08 — Wi-Fi control channel: `cam.cgi`
+﻿# 08 鈥?Wi-Fi control channel: `cam.cgi`
 
 *The camera's HTTP control protocol, as used by LUMIX Sync. Documented here because it exposes a much
-larger settings surface than PTP does — including recording formats the official spec does not list.*
+larger settings surface than PTP does 鈥?including recording formats the official spec does not list.*
 
 ---
 
@@ -17,12 +17,12 @@ The device description carries the useful flags:
 
 | Field | Example | Meaning |
 |---|---|---|
-| `friendlyName` | `S5M2X-4C2B14` | name + last 6 of something |
-| `X_CamCapability` | `00000001` | bit 0 set → **encrypted pairing handshake required** |
+| `friendlyName` | `S5M2X-XXXXXX` | name + last 6 of something |
+| `X_CamCapability` | `00000001` | bit 0 set 鈫?**encrypted pairing handshake required** |
 | `X_PTPPortNo` | `15740` | PTP/IP port (not used in this work) |
 | `X_AdditionalFunction` | `CPRemoteView` | remote-view capability |
 
-Connection setup on the camera: `Wi-Fi → New connection → Remote shooting → Via network`, camera and PC on
+Connection setup on the camera: `Wi-Fi 鈫?New connection 鈫?Remote shooting 鈫?Via network`, camera and PC on
 the same AP. `[observed]`
 
 ---
@@ -44,7 +44,7 @@ The handshake is a two-step challenge, then a session header on every request.
 3. every subsequent request:
    X-SESSION_ID: <SESSION_ID>
 
-4. keepalive: mode=getstate every 1–2 s; otherwise the session expires and returns err_critical
+4. keepalive: mode=getstate every 1鈥? s; otherwise the session expires and returns err_critical
 ```
 
 Notes:
@@ -53,7 +53,7 @@ Notes:
   but is not needed.
 * The camera remembers the UUID: the first connection requires a physical confirmation on the rear screen;
   later connections from the same UUID pass in about a second.
-* If the screen shows `ok_under_research…`, the session is not usable until someone presses "allow"; the
+* If the screen shows `ok_under_research鈥, the session is not usable until someone presses "allow"; the
   request times out after ~120 s.
 
 `[observed]`
@@ -71,9 +71,9 @@ All under `/cam.cgi?`:
 | full menu dictionary (~455 KB) | `mode=getinfo&type=allmenu` |
 | current menu state (~1016 items) | `mode=getinfo&type=curmenu` |
 | lens info | `mode=getinfo&type=lens` |
-| read a setting | `mode=getsetting&type=<cmd_type>` → `<settingvalue type="value">…` |
+| read a setting | `mode=getsetting&type=<cmd_type>` 鈫?`<settingvalue type="value">鈥 |
 | write a setting | `mode=setsetting&type=<cmd_type>&value=<value>` |
-| dual-parameter write | `…&value=<a>&value2=<b>` |
+| dual-parameter write | `鈥?value=<a>&value2=<b>` |
 | shooting/playback mode | `mode=camcmd&value=recmode` / `playmode` |
 
 ---
@@ -93,13 +93,13 @@ All under `/cam.cgi?`:
 | `pictsize` | 46 | | `lightmetering`, `afmode` | 8 each |
 | `shtrspeed_angle` | 44 | | `quality` | 5 |
 | `whitebalance` | 32 | | `videoformat` | 4 |
-| `exposure` | 31 | | 30+ others | — |
+| `exposure` | 31 | | 30+ others | 鈥?|
 | `videoquality_filter` | 29 | | | |
 
 Values are human-readable names, e.g.
 `prores_30p_1939mbps_5_8k_17_9_422_hq`, `mov_30p_400mbps_4k_10bit`.
 
-The 191 unique `videoquality` values break down as MOV 122, ProRes 42, MP4 13, MP4 Lite 2, HDMI 12 — a
+The 191 unique `videoquality` values break down as MOV 122, ProRes 42, MP4 13, MP4 Lite 2, HDMI 12 鈥?a
 cross-model superset. What the camera actually *offers* is the intersection with the current body state,
 visible in `curmenu` (`enable="yes|no"`).
 
@@ -112,17 +112,16 @@ entries:
 
 | Family | Menu enabled | Writable | Available qualities | Note |
 |---|---|---|---:|---|
-| `mov` | yes | ✅ | 56 | ≤ 600 Mbps without an SSD |
-| `prores` | yes | ✅ | 6 | FHD only (422 HQ / 422 × 24/30/60p) |
-| `mp4` | yes | ✅ | 34 | includes mp4ed/mp4hevc variants in the menu |
-| `mp4lite` | yes | ✅ | 1 | 3.8K 30p 50 Mbps |
-| **`mp4ed`** | yes | ✅ | **23** | **not in the spec**: 100–400 Mbps 10-bit, FHD/4K/C4K |
-| **`avchd`** | no | ✅ (accepted) | 1 | **not in the spec**: 60i 17 Mbps |
-| `mp4hevc` | no | ⚠️ `ok` then ignored | — | present in the menu, no effect |
+| `mov` | yes | 鉁?| 56 | 鈮?600 Mbps without an SSD |
+| `prores` | yes | 鉁?| 6 | FHD only (422 HQ / 422 脳 24/30/60p) |
+| `mp4` | yes | 鉁?| 34 | includes mp4ed/mp4hevc variants in the menu |
+| `mp4lite` | yes | 鉁?| 1 | 3.8K 30p 50 Mbps |
+| **`mp4ed`** | yes | 鉁?| **23** | **not in the spec**: 100鈥?00 Mbps 10-bit, FHD/4K/C4K |
+| **`avchd`** | no | 鉁?(accepted) | 1 | **not in the spec**: 60i 17 Mbps |
+| `mp4hevc` | no | 鈿狅笍 `ok` then ignored | 鈥?| present in the menu, no effect |
 
 This is direct evidence of a firmware capability surface that the product documentation and the companion
-app do not expose. It is also a reminder that `ok` from `setsetting` does not mean the value was applied —
-always read back.
+app do not expose. It is also a reminder that `ok` from `setsetting` does not mean the value was applied 鈥?always read back.
 
 `[observed]`
 
@@ -159,8 +158,8 @@ mode=setsetting&type=videoquality_filter&value=<filter>&value2=<choice>
 | `compression` | all / 422_10i / 422_10l / 420_10l / 422_hq / 422 |
 | `proxy` | all / enable / disable |
 
-Measured effect (MOV baseline: 56 available qualities): `framerate=60p` → 12, `pictsize=c4k` → 15,
-`compression=422_10l` → 15, `proxy=enable` → 36. **No filter ever increases the set** — this is menu
+Measured effect (MOV baseline: 56 available qualities): `framerate=60p` 鈫?12, `pictsize=c4k` 鈫?15,
+`compression=422_10l` 鈫?15, `proxy=enable` 鈫?36. **No filter ever increases the set** 鈥?this is menu
 visibility, not a feature unlock. All filters were restored to `all` and the menu returned to exactly 56
 items. `[observed]`
 
@@ -169,25 +168,25 @@ items. `[observed]`
 ## 8. Security assessment
 
 * The service is a small HTTP server, almost certainly C, reachable on the local network after pairing.
-  Pairing requires one physical confirmation, after which the UUID is remembered indefinitely — the
+  Pairing requires one physical confirmation, after which the UUID is remembered indefinitely 鈥?the
   screenshot-free path from "same LAN" to "authenticated session" is short.
 * The request grammar is string-based (`mode=`, `type=`, `value=`), with values up to 455 KB in responses.
   This is a prime fuzzing target: malformed `cmd_type`, over-long `value`, duplicate parameters, and
-  boundary `value2` cases. **Fuzzed on 2026-11-30:** 1,560 requests across 5 modes × 12 types × 26 payloads
-  produced 1,200 `ok`, 120 × HTTP 431, 240 × HTTP 400, and **zero** 5xx / `err_*` / timeouts; the session
-  survived throughout ([13 §3](13-negative-results.md)).
+  boundary `value2` cases. **Fuzzed on 2026-11-30:** 1,560 requests across 5 modes 脳 12 types 脳 26 payloads
+  produced 1,200 `ok`, 120 脳 HTTP 431, 240 脳 HTTP 400, and **zero** 5xx / `err_*` / timeouts; the session
+  survived throughout ([13 搂3](13-negative-results.md)).
 * Earlier ad-hoc malformed requests produced an error string or a dropped session (`err_critical`),
   recoverable by re-handshaking; the systematic campaign produced neither. No memory corruption was
   observed in either case.
-* Hidden formats (`mp4ed`, `avchd`) suggest dead code paths in the recording stack — another reason to
+* Hidden formats (`mp4ed`, `avchd`) suggest dead code paths in the recording stack 鈥?another reason to
   treat the format string as untrusted input.
 * The channel can also change camera state (rec mode, settings). There is no destructive capability in the
-  protocol as documented here — no file write, no firmware write.
+  protocol as documented here 鈥?no file write, no firmware write.
 
 The campaign was grammar-aware: replay of valid requests with one mutated field at a time, session
-re-establishment between attempts, a keepalive every 100 requests. It is a clean negative result — the
-front end rejects malformed requests before dispatch and silently ignores malformed values that pass — which
-is valuable in itself ([13 §3](13-negative-results.md)). The next fuzzing target should be the PTP binary
+re-establishment between attempts, a keepalive every 100 requests. It is a clean negative result 鈥?the
+front end rejects malformed requests before dispatch and silently ignores malformed values that pass 鈥?which
+is valuable in itself ([13 搂3](13-negative-results.md)). The next fuzzing target should be the PTP binary
 container, not more `cam.cgi` values.
 
 ---
@@ -245,8 +244,8 @@ Wi-Fi path is strictly better; for everything else PTP is faster and needs no pa
 1. Is `mp4ed` actually recordable, or only selectable? (Requires a sacrificial card and a recording test.)
 2. Does `avchd` produce a valid AVCHD tree, or a broken one?
 3. Is the session ID bound to the client UUID/IP, or is it a pure bearer token? (A second host reusing an
-   ID would answer this — and is a security-relevant question.)
-4. What is the timeout/expiry policy? `getstate` every 1–2 s keeps it alive; the actual TTL is unknown.
+   ID would answer this 鈥?and is a security-relevant question.)
+4. What is the timeout/expiry policy? `getstate` every 1鈥? s keeps it alive; the actual TTL is unknown.
 5. Is there an unauthenticated endpoint? The `ddd` document is served without a session; the `cam.cgi`
-   handlers are not. The `cam.cgi` value surface was fuzzed (1,560 requests, no fault — [13 §3](13-negative-results.md));
+   handlers are not. The `cam.cgi` value surface was fuzzed (1,560 requests, no fault 鈥?[13 搂3](13-negative-results.md));
    the `ddd` document and HTTP methods remain untested.

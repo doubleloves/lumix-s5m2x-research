@@ -46,7 +46,8 @@ stop on the first no-response, so the absence of a hang is a property of the opc
 | 14 | `0x9605` | LumixGetFromEventInfo | `0x2002` | `0`, `1` | `0x2002` | 0 | ⚠ exists, needs event ID |
 
 **Count: 4 working, 1 present-but-unknown, 6 absent, 3 present-but-gated.** The six absent ones are
-reported by the app-side code as BLE/Wi-Fi calls; on USB they are not implemented at all.
+reported by the app-side code as BLE/Wi-Fi calls; on USB they are not implemented at all. **All rows are
+`[observed]`.**
 
 ### 2.1 Return codes seen in this run
 
@@ -87,7 +88,7 @@ No parameters, no Lumix session needed beyond `0x9102`; response is a 40-byte, a
 **It is invariant** across sessions, across reboots, and byte-identical to the `sync_list.bin` captured on
 the same body earlier that day. It contains **no ASCII, no serial number, no firmware string** — the actual
 identity data lives in standard `0x1001`, which we do not reproduce here. So this opcode is not a
-data-leak; it is a protocol handshake artefact.
+data-leak; it is a protocol handshake artefact. `[observed]`
 
 ### 3.2 `0x9107` LumixGetCapabilityInfoSize — a metadata-size table, not a count
 
@@ -106,7 +107,7 @@ descriptor size. With `[0x08000010, 0x08000014]` it is **56 bytes / 2 records** 
 
 The parameter must be a **real ID**: with `0` or `1` the camera answers `0x2006`, not `0x2001`. Both the
 one- and two-parameter forms are accepted, which matches the app's
-`GetCapabilityInfoSize(category, item)` call shape after `raw & 0xFFFFFFFF`.
+`GetCapabilityInfoSize(category, item)` call shape after `raw & 0xFFFFFFFF`. `[observed]`
 
 ### 3.3 `0x9402` LumixGetRecInfo — group ID → current values
 
@@ -130,7 +131,7 @@ sub-property `0x02000011`–`0x0200001F`:
 
 The parameter is a **group base ID**, not a property code and not `0`/`1`. A wrong group returns `0x2002`
 instantly, with no data. This is the "batch read current values" entry point the app uses with
-`0x02000080` / `0x02000010`; `0x9414` remains the single-value reader.
+`0x02000080` / `0x02000010`; `0x9414` remains the single-value reader. `[observed]`
 
 ### 3.4 `0x9408` LumixGetMovieInfo — the movie group, finally readable ★
 
@@ -156,6 +157,7 @@ A single-ID read `[0x06000014]` returns **10 bytes**: `[id][2][7]`.
 **Cross-check (this is why the encoding is trustworthy):** `0x9108 [0x06000014]` returns a 102-byte
 descriptor whose current value is **7** and whose allowed set is **{7, 2, 3, 6}** — exactly the value
 `0x9408` reported. So for `0x06000014` the two opcodes agree, and the camera's current family really is 7.
+`[observed]`
 
 **Caveat — some fields are index-encoded.** `0x9108 [0x06000015]` reports current `0x1000` (FULL) with
 allowed `{0x1000, 0x1002, 0x1001}`, while `0x9408` returns `0` for the same ID. The movie-info reader
@@ -180,8 +182,9 @@ state-oracle loop without the Wi-Fi channel.
 
 The deduction is by analogy: `0x9402` and `0x9408` return the **same `0x2002`** for a wrong parameter, then
 `0x2001` the moment a real group ID is supplied. On that evidence these four are gated on a missing
-parameter (or missing state), **not** missing from the firmware. They deserve one focused retry each, with
-the real ID taken from the app's ID tables rather than guessed.
+parameter (or missing state), **not** missing from the firmware. `[observed]` for the error codes,
+`[inferred]` for the gating. They deserve one focused retry each, with the real ID taken from the app's ID
+tables rather than guessed.
 
 ---
 
@@ -196,7 +199,7 @@ LUMIX Lab app uses BLE, and this project has no BLE capture yet. The same class 
 `0x9921` LUT read over USB in [17](17-config-export-import.md)'s companion test.
 
 This is a **transport-scoped** result, not a model-scoped one: the opcode exists in the enum, and a BLE
-session may well answer `0x2005`-free. The only way to know is to test the same batch over BLE.
+session may well answer `0x2005`-free. The only way to know is to test the same batch over BLE. `[observed]`
 
 ---
 
@@ -211,21 +214,21 @@ session may well answer `0x2005`-free. The only way to know is to test the same 
 | VendorExtensionVersion | `0x0064` |
 | FunctionalMode | 0 |
 | `OperationsSupported` | **19** |
-| `EventsSupported` | **20** (including vendor `0xC101`–`0xC10A`, `0xC201`–`0xC212`) |
+| `EventsSupported` | **20** (including vendor `0xC1xx` / `0xC2xx` events) |
 | DevicePropertiesSupported | 5001 |
 | CaptureFormats | empty |
 | ImageFormats | 3001, 3006, 300D, 3800, 3801 |
 | Manufacturer / Model | Panasonic / DC-S5M2X |
 | DeviceVersion | 2.7 |
 
-The 19 operations are: `0x1001–0x100B` (minus `0x100C/0x100D`), `0x100F`, `0x1014`, `0x1015`, `0x1016`,
-`0x101B`, plus **only three private ones: `0x9102`, `0x9103`, `0x9104`**.
+The 19 operations are: `0x1001`–`0x100B`, `0x100F`, `0x1014`, `0x1015`, `0x1016`, `0x101B`, plus **only three
+private ones: `0x9102`, `0x9103`, `0x9104`**.
 
 But this run successfully used `0x9107`, `0x9108`, `0x9402`, `0x9408`, `0x9414`, `0x940A` — **six private
 opcodes that DeviceInfo does not list**. The conclusion is important enough to state separately:
 
 > `OperationsSupported` is a **hint**, not a capability list. The only reliable negative signal is `0x2005`
-> for a specific opcode on a specific transport.
+> for a specific opcode on a specific transport. `[observed]`
 
 This also means a "only 19 operations are supported, so the surface is small" argument — used in early
 planning — was wrong. The real surface is 109 opcodes strong, with 31 exercised so far
@@ -271,17 +274,17 @@ to poll current values cheaply, and `0x9414` for the status family that has no d
 
 **Proves:**
 
-* The private read surface is **at least six opcodes larger** than DeviceInfo claims.
+* The private read surface is **at least six opcodes larger** than DeviceInfo claims. `[observed]`
 * `0x9408` reads the movie group that was previously write-only/invisible; its `0x06000014` value is
-  corroborated by `0x9108`.
-* Six app-side opcodes (`0x9105/06/09/0A/9114/9115`) are genuinely absent from the USB firmware.
-* 108 read-only commands with one real group ID caused **no crash, no timeout, no session loss**.
+  corroborated by `0x9108`. `[observed]`
+* Six app-side opcodes (`0x9105/06/09/0A/9114/9115`) are genuinely absent from the USB firmware. `[observed]`
+* 108 read-only commands with one real group ID caused **no crash, no timeout, no session loss**. `[observed]`
 
 **Does not prove:**
 
 * That the absent six are absent on BLE/Wi-Fi — that is untested.
 * That `0x9401/0x9417/0x9605` will work with the right group ID — only that they are not rejected as
-  unsupported.
+  unsupported. `[inferred]`
 * That `0x9108`/`0x9408`/`0x9402` are safe against malformed lengths. This run sent **well-formed**
   commands by design; the container is self-describing and is an obvious future fuzz target
   ([12](12-status-and-roadmap.md)).

@@ -4,6 +4,9 @@
 else. The short version: seven directions died, two write primitives now exist, and every path still alive
 ends at the same missing component — a **read primitive**.*
 
+> This is a **synthesis** document: each row links to the document that carries the evidence tag, and nothing
+> here is new evidence. Read the linked section before acting on a row.
+
 ---
 
 ## 1. Seven directions closed today
@@ -18,10 +21,9 @@ ends at the same missing component — a **read primitive**.*
 | 6 | `0x9415` as a settings write | the app lists `SetParamInfo`, so it should write parameters | `0x201D` on the status family and on `0x06` objects; read-back unchanged. `0x9403` remains the only working PTP setting write | [16 §2](16-ptp-api-surface.md) |
 | 7 | "`0x9421` is a hung interface" | an earlier attempt wedged the channel, so the export was written off | **wrong diagnosis**: it works in 5.32 s once `0x9102` opens the Lumix session. Closing this hypothesis is what produced the second write primitive | [17 §3.1](17-config-export-import.md) |
 
-Two of these (1 and 2) are "the thing is not on this side of the architecture"; two (4 and 5) are
-"the thing is not on this transport"; three (3, 6, 7) are "the thing exists but not where we assumed".
-None was a dead end because a vulnerability was absent — each was a dead end because of **ownership, gate or
-transport**.
+One is **architecture** (1), one is a **runtime gate** (2), two are **transport** (4, 5), and three are
+**wrong assumptions about where a thing lives** (3, 6, 7). None was a dead end because a vulnerability was
+absent — each was a dead end because of **ownership, gate, transport or a misread error code**.
 
 ---
 

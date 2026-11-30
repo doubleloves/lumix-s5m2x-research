@@ -228,9 +228,13 @@ Full ranking and guardrails: [20 — Remaining directions](docs/20-remaining-dir
 
 ## 5. What we tried and ruled out
 
-Six directions looked like plausible code-execution paths. All six were checked on 2026-11-30 — on hardware
-where a probe was possible, in the shipping tree otherwise — and all six are dead. The full records —
+Six directions looked like plausible **code-execution** paths. All six were checked on 2026-11-30 — on
+hardware where a probe was possible, in the shipping tree otherwise — and all six are dead. The full records —
 hypothesis, steps, data, why it failed, and the lesson — are in [docs/13](docs/13-negative-results.md).
+Seven more directions were closed later the same day; they were settings, network or architecture questions
+rather than code-execution paths, and they are recorded in [15](docs/15-ptp-opcode-map.md),
+[16](docs/16-ptp-api-surface.md), [18](docs/18-facteth-and-port-scan.md) and
+[19](docs/19-s5-userspace-reverse.md).
 
 | Direction | What we expected | What happened |
 |---|---|---|
@@ -243,19 +247,20 @@ hypothesis, steps, data, why it failed, and the lesson — are in [docs/13](docs
 
 Every direction had a genuine bug or a genuine code path; every one failed on **reachability**. The distance
 between "a vulnerability exists" and "a vulnerability is reachable" was measured in operating systems,
-admission policies and device-tree `status` strings — not in exploit mitigations. That is the single most
-useful finding of the day, and it is why the remaining roadmap has only one real objective: a read primitive.
+admission policies, transports and device-tree `status` strings — not in exploit mitigations. That is the
+single most useful finding of the day, and it is why the remaining roadmap has only one real objective: a
+read primitive.
 
 ---
 
-## 5. How this compares to public work
+## 6. How this compares to public work
 
 | Camera | Platform | Public state | Relation to this work |
 |---|---|---|---|
 | **DC-S5M2X** | MC8223X | **Nothing.** No decryption, no custom firmware, no tooling, no write-up. | This repo is, to our knowledge, the first public material. |
 | **DC-S5** | MC801 | **Luminol** custom-firmware framework: SD-card plugin layer, 3D LUT, recording-limit removal, DevLink. AES key public (`1943…5c2c`), `program` fully decrypted. | Far ahead of us — but a different SoC (Venus pvc03v / Cortex-A7 / Linux 3.18) and a different codebase. Techniques transfer; binaries do not. |
 | **DC-S5M2** | MC8223 | Only the **LumX** project (partial analysis). No key, no custom firmware. | Same generation, same wall: the AES key is not in the firmware. |
-| **DC-S1M2** | MC8243 | Two research repositories (williamwu1234, Siegfried82). No AES key, no PTP RAM read. Useful output: the `0x9421` config-dump flow and a catalogue of dead ends. | We are further: arbitrary flash write, kernel diff, PTP map. Their FunctionFS findings do **not** all apply to S5M2X — see [docs/04 §F1/F2](docs/04-kernel-diff.md). |
+| **DC-S1M2** | MC8243 | Two research repositories (williamwu1234, Siegfried82). No AES key, no PTP RAM read. Useful output: the `0x9421` config-dump flow and a catalogue of dead ends. | We reproduced the `0x9421` flow, then went past it: the same channel imports (`0x9422`), and a 1-byte edit plus a 1-byte checksum is a **verified persistent write**. We also have arbitrary flash write, the kernel diff and the full PTP opcode map. Their FunctionFS findings do **not** all apply to S5M2X — see [docs/04 §F1/F2](docs/04-kernel-diff.md). |
 | **DC-GH2** | — | `ptool`: pure software patch (bitrate/features). | Ancient, weak-protection generation. Not comparable. |
 
 **Why MC8xxx is harder than the S5:** on the S5 the five-round AES key sits in plaintext inside
@@ -264,14 +269,15 @@ MC8xxx projects stall at "cannot decrypt `program`". The S5M2X-specific advantag
 the key at all — the write path bypasses it.
 
 **On negative results:** the DC-S1M2 repositories publish a catalogue of dead ends, the closest prior art to
-[docs/13](docs/13-negative-results.md). Our six are independent and hardware-tested; they confirm the
-IPC/service-mode class of dead end and add four directions that public MC8xxx work has not covered (SD/USB
-exFAT ownership, `cam.cgi` fuzzing, LDB journal replay). A well-tested "no" is a reusable result — and the
-part of this project that most directly saves other people time.
+[docs/13](docs/13-negative-results.md). Our **thirteen** are independent and hardware-tested; they confirm the
+IPC/service-mode class of dead end and add directions that public MC8xxx work has not covered (SD/USB exFAT
+ownership, `cam.cgi` fuzzing, LDB journal replay, `facteth`, the send-file chain, the USB opcode surface, the
+S5 service-mode architecture). A well-tested "no" is a reusable result — and the part of this project that
+most directly saves other people time.
 
 ---
 
-## 6. Repository layout
+## 7. Repository layout
 
 ```
 .
@@ -281,7 +287,7 @@ part of this project that most directly saves other people time.
 ├── docs/
 │   ├── 01-firmware-container.md    UPD container: every field
 │   ├── 02-flash-layout.md          flash map, boot chain, encryption status
-│   ├── 03-arbitrary-flash-write.md the write primitive, step by step
+│   ├── 03-arbitrary-flash-write.md the first write primitive, step by step
 │   ├── 04-kernel-diff.md           vendor kernel changes, ranked primitives
 │   ├── 05-direct-io-backdoor.md    USB host-side physical DMA
 │   ├── 06-exfat-vulnerability.md   staging exFAT stack overflow
@@ -291,8 +297,14 @@ part of this project that most directly saves other people time.
 │   ├── 10-ipc-surface.md           Linux↔RTOS mailbox / ipcufs
 │   ├── 11-service-mode.md          service mode, 0x2370 vs 0x2834
 │   ├── 12-status-and-roadmap.md    ledger, gaps, priorities
-│   ├── 13-negative-results.md      six paths tested and ruled out
-│   └── 14-what-worked.md           the six assets the project stands on
+│   ├── 13-negative-results.md      six code-execution paths ruled out
+│   ├── 14-what-worked.md           the six assets the project stands on
+│   ├── 15-ptp-opcode-map.md        full opcode map: 111 enum → 109 opcodes
+│   ├── 16-ptp-api-surface.md       USB PTP read surface, 0x9408 movie group
+│   ├── 17-config-export-import.md  0x9421/0x9422: second write primitive ★
+│   ├── 18-facteth-and-port-scan.md factory service + send-file chain (negative)
+│   ├── 19-s5-userspace-reverse.md  S5 cam.fcgi/psm/ptpip: what transfers
+│   └── 20-remaining-directions.md  what is left, ranked
 ├── tools/
 │   ├── updfmt/    parse / verify / repack UPD containers
 │   ├── ptp/       minimal PTP client + capability decoder
@@ -303,7 +315,7 @@ part of this project that most directly saves other people time.
 
 ---
 
-## 7. Reproducing this
+## 8. Reproducing this
 
 Risk is cumulative. **Do not skip a tier.** The camera has no known recovery channel: writing a corrupt
 bootloader or the entry point of `program` bricks it.
@@ -313,24 +325,29 @@ bootloader or the entry point of `program` bricks it.
 | **0** | Parse an official update package you downloaded yourself. `tools/updfmt/upd.py info/list/verify`. | none (offline) | n/a |
 | **1** | Read-only USB: enumerate PTP, dump capabilities (`tools/ptp`), read Wi-Fi menus. | none | n/a |
 | **2** | Reversible settings: `ROM BACKUP → DSC→SD` (export only). Compare the five `.TXT` files. | low | yes |
-| **3** | Write the policy byte: edit `S5M2XF.TXT` (`Hc00`, 14th value → `0001`), then `SDALL→DSC(FORCE)`. Verify by re-exporting. Restore by writing the original files back. | medium | yes, if you kept the originals |
-| **4** | Custom package installation with a redirected `logical` field. Only in a region you can restore, and only after you have a verified dump of the target. | **high** | yes *if* the region is not on the boot path |
-| **5** | Anything touching `program` / loaders / bootloader. | **brick** | **no** |
+| **3** | Config export → edit one byte → fix the checksum → `0x9422` import. **Always export the 8,969,677-byte baseline first** and keep a second copy; re-import it to roll back. | low | yes, with a baseline |
+| **4** | Write the policy byte: edit `S5M2XF.TXT` (`Hc00`, 14th value → `0001`), then `SDALL→DSC(FORCE)`. Verify by re-exporting. Restore by writing the original files back. | medium | yes, if you kept the originals |
+| **5** | Custom package installation with a redirected `logical` field. Only in a region you can restore, and only after you have a verified dump of the target. | **high** | yes *if* the region is not on the boot path |
+| **6** | Anything touching `program` / loaders / bootloader. | **brick** | **no** |
 
 Exact commands, field offsets and expected outputs are in
-[docs/03](docs/03-arbitrary-flash-write.md). The tools never write to hardware; they only build and
-inspect files.
+[docs/03](docs/03-arbitrary-flash-write.md) for the package path and
+[docs/17](docs/17-config-export-import.md) for the config path. The tools never write to hardware; they only
+build and inspect files.
 
-**Before any Tier ≥ 3 step:** export all five EEPROM regions, store them twice, and make a full-card image.
+**Before any Tier ≥ 4 step:** export all five EEPROM regions, store them twice, and make a full-card image.
+**Before any Tier 3 step:** export the config baseline twice and verify the two copies are identical.
 
 ---
 
-## 8. What is deliberately not here
+## 9. What is deliberately not here
 
 * **No firmware binaries.** No `.bin` update packages, no decrypted components, no `program`, no kernel
   `zImage`. Copyright, and the repository is more useful with a hash than with 90 MB.
 * **No data extracted from a camera.** No LDB database contents, no serial numbers, no EEPROM dumps, no
-  Wi-Fi credentials. The samples in `data/` are synthetic and labelled as such.
+  Wi-Fi credentials, **no config-blob contents**. The config documentation gives offsets, record formats and
+  the checksum algorithm; it does not publish the captured 8.97 MB blob or the camera's identity strings.
+  The samples in `data/` are synthetic and labelled as such.
 * **No turnkey exploitation.** The exFAT generator produces a *verification image* for a camera you own;
   it is a DoS probe, not a weapon. The write-path documentation gives the mechanism and the field layout,
   not a one-command "patch any S5M2X" script.
@@ -342,7 +359,7 @@ and diffs.
 
 ---
 
-## 9. Disclosure and ethics
+## 10. Disclosure and ethics
 
 * This project is for research on **personally owned devices only**.
 * Some procedures can **damage the camera**; there is no recovery mode. You proceed at your own risk.
@@ -368,16 +385,25 @@ third-party data was involved.
     Kconfig symbol off.
 * If you are a vendor reading this and want a coordinated note, open an issue. We will not publish
   anything that turns a DoS into remote code execution against third parties.
+* The **config import path** (`0x9422`) is a vendor feature, not a classic vulnerability, but it is an
+  undocumented **persistent write path with a 1-byte additive checksum and no signature**. The remediation we
+  would suggest is the obvious one: sign or MAC the config blob, and bind the import to the same privilege
+  level the export is exposed at. We document it because it is in the shipping firmware and because the
+  same channel is the safest write primitive an owner can use on their own body.
 
 ---
 
-## 10. Contributing
+## 11. Contributing
 
 Corrections with a source reference are very welcome — especially:
 
 * the exact `ffsReadDir()` stack frame layout for the exFAT overflow (compiler + defconfig + `objdump`),
 * the shipping `zImage` or the exact defconfig/compiler used for the product build,
+* the S5M2X `psm` / `cam.fcgi` / `ptpip` binaries — every network question inherited from the S5 is one
+  binary away from an answer ([docs/19](docs/19-s5-userspace-reverse.md)),
 * whether the production DTS enables any `snrtos*` node,
+* a **config-blob field map** for the fields `0x9403` refuses (menu change → export diff → offset), or a
+  corrected offset for any row of [docs/17 §7](docs/17-config-export-import.md),
 * a read primitive (that is the whole game: see [docs/12](docs/12-status-and-roadmap.md)),
 * **negative results** — a direction you tested and closed, with the exact steps and data
   ([docs/13](docs/13-negative-results.md) is the format).
@@ -386,7 +412,7 @@ Please keep the evidence tags. An untagged claim will be treated as `[inferred]`
 
 ---
 
-## 11. License
+## 12. License
 
 Code: **MIT**. Documentation: **CC BY-NC 4.0** (non-commercial, attribution).
 See [LICENSE](LICENSE). Research use only; no warranty; you can brick your camera.

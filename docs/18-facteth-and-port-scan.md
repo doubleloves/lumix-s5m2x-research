@@ -231,7 +231,8 @@ The result is bounded, and the boundary is worth stating precisely:
 
 If a future test does open 5325, the protocol above is the map: 8-byte frames, `cmd` in byte 0, `0x01`/`0x03`
 for the UDP throughput test, `0x06`–`0x08` for RSSI. **Do not send those frames to a camera you do not own**;
-and even on your own, note that the service has no stop command — a reboot is the only clean shutdown.
+and even on your own, note that the TCP protocol has **no stop command** — only an internal `0x3B` event joins
+the thread, so a reboot is the only clean shutdown available from the outside.
 
 ---
 

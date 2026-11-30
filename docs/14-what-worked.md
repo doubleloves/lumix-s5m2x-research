@@ -20,7 +20,13 @@ This is the central result of the project: **arbitrary plaintext bytes to an arb
 no AES key, no private signing key and no hardware modification. It was verified on hardware in both
 directions on 2026-11-30 ([03](03-arbitrary-flash-write.md)).
 
-### The two primitives
+> **Naming note.** This section calls the policy write and the redirected record "the two primitives" — they
+> are the two halves of *one* write mechanism (the update container). Since late 2026-11-30 the project has a
+> second, independent write primitive: the config import of [17](17-config-export-import.md). When the
+> README says "two write primitives" it means **A = update container, B = config import**, not the two halves
+> below.
+
+### The two halves
 
 | # | Primitive | Mechanism | Evidence |
 |---|---|---|---|
