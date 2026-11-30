@@ -1,0 +1,33 @@
+# UPD directory excerpt — S5M2X V2.7 (structural metadata)
+
+Ten of the 58 records, showing the fields that matter for the write primitive.
+`logical` is a **flash address**, `file_offset` is relative to 0x200.
+
+| # | name | file_offset | size | logical | flags | note |
+|---:|---|---:|---:|---:|---:|---|
+| 0 | `boot` | 0x001600 | 0 | 0x00000000 | 2 | zero-length placeholder |
+| 1 | `loader1` | 0x001600 | 0x00020000 | 0x00000000 | 3 | first-stage boot |
+| 5 | `program` | 0x021600 | 0x02CC0000 | 0x00080000 | 3 | RTOS + updater (44.75 MiB) |
+| 6 | `compress_pr` | 0x2CE1600 | 0x01000000 | 0x02D40000 | 3 | suspected compressed Linux |
+| 18 | `eep_fix` | 0x6221600 | 0x00020000 | 0x06280000 | 3 | policy word at +0x1801A |
+| 24 | `lens_hist` | 0x6287A00 | 0x00060000 | 0x06360000 | 2 | plaintext |
+| 40 | `xtk` | 0x93E7A00 | 0x00020000 | 0x094E0000 | 2 | verification target |
+| 49 | `grid_data` | 0x9EE7A00 | 0x00240000 | 0x09FE0000 | 2 | plaintext |
+| 57 | `mbr_dummy_d` | 0xAAC7A00 | 0x00020000 | 0x0ABC0000 | 2 | redirect source in the write test |
+
+Record layout (92 bytes):
+
+```
++0x00  char name[12]
++0x0C  u32  file_offset      data = fw[0x200 + file_offset]
++0x10  u32  size
++0x14  u32  logical          target flash address
++0x18  u32  flags            2 = plaintext, 3 = 5-round AES-128-CBC
++0x1C  u8   sha256[32]       over the *plaintext*
++0x3C  u8   iv[16]
++0x4C  u8   reserved[16]
+```
+
+Component count is stored at `0x2E8`; the table starts at `0x2EC`.
+The reference package fills the payload exactly:
+`sum(size) + first_file_offset == data_length`.

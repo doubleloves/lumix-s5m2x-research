@@ -1,0 +1,42 @@
+# LDB block header examples (synthetic, from observed patterns)
+
+The media database uses fixed 8 KiB blocks. The first little-endian `u32` of every
+block is `(index << 4) | state`. The examples below are **synthetic** and show the
+pattern only; no card data or user content is reproduced here.
+
+```
+u32 value    index   state   typical use
+-----------  ------  -----   ----------------------------------------------
+0x00000008      0      0x8   superblock (block 0 of every file)
+0x0000001D      1      0xD   committed data block
+0x0000002D      2      0xD
+0x000000ED     14      0xD
+0x000000FA     15      0xA   newest block, not yet committed
+0x00000101     16      0x1   allocated, no content
+0x00000050      -     0x50   whole word = free journal slot marker
+0x08000008      0      0x8   GROUPINF superblock (bit 27 = group file)
+0x0800001D      1      0xD   GROUPINF data block
+```
+
+Field model:
+
+| Bits | Field | Notes |
+|---|---|---|
+| 0–3 | `state` | 0x8 superblock, 0xD data, 0xA newest, 0x1 allocated, 0x0 journal header |
+| 4–26 | `index` | 23-bit logical block number (max 8 M blocks = 64 GiB) |
+| 27 | `group` | 1 = GROUPINF schema, 0 = CONTENTS schema |
+
+Journal relationship (observed on a card with two photos):
+
+| B00 block | state | D00 block | Relationship |
+|---:|---|---:|---|
+| 1 | 0x8 | 0 | first 512 bytes byte-identical (superblock snapshot) |
+| 4..16 | 0xD | 2..14 | older version of the same block |
+| 2,3,17..200 | 0x50 | — | free slots, `50 00 00 00` + 0xFF fill |
+
+Block 15 of `CONTENTS.D00` (`state = 0xA`) has no journal copy: committed history
+goes to `.B00`, the current block stays in `.D00`.
+
+Block 0, offsets 4..31 hold a 28-byte format stamp. It is a constant that the
+firmware copies as one block, **not** a Huffman table / S-box / permutation
+(see docs/09 §3 for the three proofs).

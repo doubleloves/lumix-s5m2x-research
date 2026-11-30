@@ -1,0 +1,331 @@
+# LUMIX DC-S5M2X Research
+
+Reverse engineering notes, format documentation and tooling for the **Panasonic LUMIX DC-S5M2X**
+(platform code **MC8223X**, Milbeaut **SC2006A** / pvc04v, 4× Cortex-A53, Linux 4.19.124 + ThreadX RTOS),
+firmware **V2.7**.
+
+[中文版说明](README.zh-CN.md)
+
+---
+
+## 1. What this project is
+
+This repository documents an **independent, owner-performed** teardown of the S5M2X firmware and its
+attack surface: how the update container is built, how the flash is laid out, what the vendor's GPL
+kernel source actually contains, and which interfaces are reachable from a PC, a memory card or a USB
+device. It ends at a **write primitive** — arbitrary plaintext to arbitrary flash addresses, verified on
+hardware — and stops short of code execution.
+
+Nothing here is a "jailbreak" for someone else's camera. Every procedure was performed on the authors'
+own body, most of it is read-only or fully reversible, and the destructive steps are explicitly marked.
+
+**Current state: L1 of L5.** See [docs/12-status-and-roadmap.md](docs/12-status-and-roadmap.md) for the
+level scale and the remaining gap.
+
+```
+L0  download + unpack firmware                      ✅
+L1  write arbitrary flash (any address, plaintext)  ✅  ← we are here
+L2  execute custom code                             ❌
+L3  read arbitrary memory (read primitive)          ❌
+L4  fully decrypt the firmware                      ❌
+```
+
+> **The core conclusion:** in the MC8xxx generation the real bottleneck is not *"can we write"* but *"what do
+> we write"* — we can already place plaintext at any flash address, but we cannot read the existing contents,
+> so read-modify-write is impossible. Every remaining path (Direct I/O, IPC, exFAT, LDB) is chasing the same
+> goal: **a read primitive**.
+
+---
+
+## 2. TL;DR
+
+```
+✅  Firmware container fully parsed          (header, 92-byte TOC, CRC32, signature fields)
+✅  Arbitrary plaintext flash write          (verified on hardware, forward + rollback)
+✅  Full-tree kernel diff vs. vanilla 4.19   (273 added / 236 modified / 11 deleted files)
+✅  USB host-side Direct I/O backdoor found  (vendor code, compiled in by default)
+✅  SD-card exFAT kernel stack overflow      (7.6 KB controlled; SD path unreachable — see docs/13)
+✅  PTP capability surface fully mapped      (151 objects, 0 hidden)
+✅  Wi-Fi cam.cgi session established        (1140 menu items, 1053 writable settings)
+❌  Six candidate code-execution paths ruled out (SD/USB exFAT, fuzzing, LDB, IPC, service mode)
+❌  No code execution yet
+```
+
+| Result | Evidence | Detail |
+|---|---|---|
+| UPD container format | `[code-proven]` | [docs/01](docs/01-firmware-container.md) |
+| Flash layout, `logical` = flash offset | `[code-proven]` | [docs/02](docs/02-flash-layout.md) |
+| Arbitrary flash write (policy gate + TOC redirect) | `[observed]` | [docs/03](docs/03-arbitrary-flash-write.md) |
+| Vendor kernel modifications | `[code-proven]` | [docs/04](docs/04-kernel-diff.md) |
+| `CONFIG_USB_MILBEAUT_DIRECT_IO` host-side DMA | `[code-proven]` + `[inferred]` reachability | [docs/05](docs/05-direct-io-backdoor.md) |
+| exFAT stack overflow (CVE-2023-4273 equivalent) | `[code-proven]` | [docs/06](docs/06-exfat-vulnerability.md) |
+| PTP capability tree (`0x9108`) | `[observed]` | [docs/07](docs/07-ptp-capabilities.md) |
+| Wi-Fi `cam.cgi` control channel | `[observed]` | [docs/08](docs/08-wifi-camcgi.md) |
+| LDB media-database format | `[observed]` + `[inferred]` | [docs/09](docs/09-mediadb-format.md) |
+| Linux↔RTOS IPC surface | `[code-proven]` | [docs/10](docs/10-ipc-surface.md) |
+| Service mode / `pvc_mass_storage` | `[code-proven]` | [docs/11](docs/11-service-mode.md) |
+
+**Ruled out on 2026-11-30 — details in [docs/13](docs/13-negative-results.md)**
+
+| ❌ Direction | Result | Detail |
+|---|---|---|
+| SD-card exFAT overflow | bug real, card parsed by ThreadX → the Linux driver never runs | [13 §1](docs/13-negative-results.md) |
+| USB-stick exFAT | camera refuses pre-authored filesystems, formats first | [13 §2](docs/13-negative-results.md) |
+| Wi-Fi `cam.cgi` fuzzing | 1,560 requests, zero 5xx / `err_*` / timeouts | [13 §3](docs/13-negative-results.md) |
+| LDB journal `index` | replay is real, but the index is bounded | [13 §4](docs/13-negative-results.md) |
+| Linux↔RTOS IPC | real bugs, all behind disabled nodes or local-only paths | [13 §5](docs/13-negative-results.md) |
+| Service mode / `pvc_mass_storage` | 3-endpoint SuperSpeed composite, not the 2-endpoint gadget | [13 §6](docs/13-negative-results.md) |
+
+**Evidence levels used everywhere in this repo**
+
+| Tag | Meaning |
+|---|---|
+| `[code-proven]` | Directly read from source that is public or shipped by Panasonic (GPL drop), or byte-verified against it |
+| `[observed]` | Measured on real hardware and reproducible; the procedure is in the doc |
+| `[inferred]` | Reasoned from code/structure but **not** confirmed on the device |
+| `[public]` | Upstream commit, CVE record, mailing list or other external source (linked) |
+
+---
+
+## 3. Key findings
+
+### 3.1 The update container is not encrypted end-to-end — the flash is plaintext
+
+The `.bin` update package (`UPD\0`) wraps a 0x200-byte header, a 58-entry directory and a payload of
+components. 43 of them are wrapped in a **5-round AES-128-CBC** variant; the rest are plaintext. What
+matters is that the updater **decrypts before writing**: the flash itself holds plaintext. That is why an
+unencrypted component (`flags = 2`) can be written to any address without ever knowing the AES key.
+→ [docs/01](docs/01-firmware-container.md), [docs/02](docs/02-flash-layout.md)
+
+### 3.2 A one-byte policy flag gates the signature check — and a service menu writes it
+
+`eep_fix + 0x1801A` is a little-endian `u16` policy value. With `1`, the updater skips the outer ECDSA
+signature over the package (the per-component SHA-256 is still enforced). The value is reachable through
+the factory **ROM BACKUP** menu (`SDALL→DSC(FORCE)`), which copies EEPROM text files from the SD card
+back into the camera with no cryptographic check. The flag persists across power cycles but is reset by
+any firmware update, so it is a per-install preparation, not a permanent backdoor.
+→ [docs/03](docs/03-arbitrary-flash-write.md)
+
+### 3.3 "Where does it go" is a directory field — hence arbitrary flash write
+
+Each 92-byte directory entry has a `logical` field at `+0x14`, which the updater treats as the **target
+flash address**. Change it, keep `flags = 2`, recompute the entry's SHA-256 over the new payload, fix the
+version words and the container CRC32, and the camera will write your bytes to that address. Verified both
+ways: a 64 KiB region turned 100 % `0xFF`, and restoring the original dump produced a **0-byte diff**.
+→ [docs/03](docs/03-arbitrary-flash-write.md)
+
+### 3.4 The vendor left a host-side physical-DMA backdoor in the USB core
+
+`CONFIG_USB_MILBEAUT_DIRECT_IO` is `default y` and is not disabled in the product defconfig. In
+`usb_hcd_map_urb_for_dma()` the kernel inspects the **first 44 bytes** of the first scatter-gather page;
+if they are `@@@@` + hex physical address + `####` + hex length + `$$$$`, it throws away the SG list and
+points the DMA at the physical address you supplied. Both directions become arbitrary physical read/write.
+The camera does enter USB host mode (an RP2040 mass-storage emulator enumerates and the camera formats and
+records to it), so the trigger surface is real.
+→ [docs/05](docs/05-direct-io-backdoor.md)
+
+### 3.5 The SD-card filesystem is a 2012-era exFAT driver with a 7.6 KB stack overflow
+
+The kernel ships Samsung **staging exFAT 1.3.0** (`CONFIG_EXFAT_FS=y`). Its
+`exfat_get_uni_name_from_ext_entry()` advances the output pointer by 15 `u16` per name entry with **no
+length check against `MAX_NAME_LENGTH`**, while the caller puts a 516-byte `struct uni_name_t` on the
+kernel stack. A crafted `num_ext = 254` directory entry produces a linear, fully controlled 7,592-byte
+stack write (7,076 bytes past the buffer) on the first `readdir()`. This is the staging twin of
+**CVE-2023-4273**; upstream fixed it in 6.6 (`d42334578eba`), but the staging copy was deleted from
+mainline in 5.7 and will never receive that fix.
+→ [docs/06](docs/06-exfat-vulnerability.md)
+
+**Reachability: none on the retail body.** A crafted `num_ext = 254` card produced no crash, and an
+upcase-`size = 0` probe produced no 4 GiB read: the card is parsed in ThreadX, not by this driver. The USB
+fallback is blocked by a format-first admission policy. → [docs/13 §1–2](docs/13-negative-results.md)
+
+### 3.6 The capability surface is finite and fully mapped
+
+`0x9108` returns a TLV record stream. 151 requested object IDs were parsed to **0 leftover bytes, 0
+failures**: 31 composite trees, 109 single-value wrappers, 11 empty placeholders, 315 unique group
+records, 119 unique value records. Objects follow a `class | page | slot` layout where children are always
+`parent+1 … parent+n`. Every "hidden ID" proposed by app-string mining returns `0x2006` — the surface is
+151 objects, no more.
+→ [docs/07](docs/07-ptp-capabilities.md)
+
+### 3.7 Wi-Fi control is a documented-looking but undocumented CGI protocol
+
+`cam.cgi` on port 60606, discovered over SSDP, with an encrypted pairing handshake
+(`req_acc_g` / `req_acc_e`) and a session header. It exposes 1140 menu items, 1053 writable settings and
+53 `cmd_type`s — including recording formats the official specification does not list (`mp4ed`, `avchd`).
+→ [docs/08](docs/08-wifi-camcgi.md)
+
+### 3.8 The rest of the surface is local or dead
+
+`ipcufs` is the only live Linux↔RTOS channel; all 24 `/dev/snrtos*` nodes are `status = "disabled"` in
+the product DTS, and the `pvc_mass_storage` gadget (PID `0x2834`) never matches the service-mode
+personality (`0x2370`), which is a plain configfs/composite gadget. Without the closed-source user-space
+daemon, `g_ms` cannot even complete `SET_CONFIGURATION`.
+→ [docs/10](docs/10-ipc-surface.md), [docs/11](docs/11-service-mode.md)
+
+---
+
+## 4. What we tried and ruled out
+
+Six directions looked like plausible code-execution paths. All six were checked on 2026-11-30 — on hardware
+where a probe was possible, in the shipping tree otherwise — and all six are dead. The full records —
+hypothesis, steps, data, why it failed, and the lesson — are in [docs/13](docs/13-negative-results.md).
+
+| Direction | What we expected | What happened |
+|---|---|---|
+| SD-card exFAT | a 7.6 KB kernel stack write on card insert | the camera parses the card in ThreadX; the Linux driver never runs |
+| USB-stick exFAT | the same parser via the USB host path | the camera refuses a pre-authored filesystem and formats first |
+| Wi-Fi `cam.cgi` | a crash in a hand-written HTTP server | 1,560 malformed requests: zero 5xx, zero `err_*`, zero timeouts |
+| LDB journal `index` | a 23-bit index used as a write offset | replay works, but the index is bounded or safely refused |
+| Linux↔RTOS IPC | a kernel primitive from PTP / USB / Wi-Fi / SD | real bugs, all behind disabled nodes or local-only paths |
+| Service mode / `pvc_mass_storage` | host SCSI → arbitrary DMA | 3-endpoint SuperSpeed composite, not the 2-endpoint gadget |
+
+Every direction had a genuine bug or a genuine code path; every one failed on **reachability**. The distance
+between "a vulnerability exists" and "a vulnerability is reachable" was measured in operating systems,
+admission policies and device-tree `status` strings — not in exploit mitigations. That is the single most
+useful finding of the day, and it is why the remaining roadmap has only one real objective: a read primitive.
+
+---
+
+## 5. How this compares to public work
+
+| Camera | Platform | Public state | Relation to this work |
+|---|---|---|---|
+| **DC-S5M2X** | MC8223X | **Nothing.** No decryption, no custom firmware, no tooling, no write-up. | This repo is, to our knowledge, the first public material. |
+| **DC-S5** | MC801 | **Luminol** custom-firmware framework: SD-card plugin layer, 3D LUT, recording-limit removal, DevLink. AES key public (`1943…5c2c`), `program` fully decrypted. | Far ahead of us — but a different SoC (Venus pvc03v / Cortex-A7 / Linux 3.18) and a different codebase. Techniques transfer; binaries do not. |
+| **DC-S5M2** | MC8223 | Only the **LumX** project (partial analysis). No key, no custom firmware. | Same generation, same wall: the AES key is not in the firmware. |
+| **DC-S1M2** | MC8243 | Two research repositories (williamwu1234, Siegfried82). No AES key, no PTP RAM read. Useful output: the `0x9421` config-dump flow and a catalogue of dead ends. | We are further: arbitrary flash write, kernel diff, PTP map. Their FunctionFS findings do **not** all apply to S5M2X — see [docs/04 §F1/F2](docs/04-kernel-diff.md). |
+| **DC-GH2** | — | `ptool`: pure software patch (bitrate/features). | Ancient, weak-protection generation. Not comparable. |
+
+**Why MC8xxx is harder than the S5:** on the S5 the five-round AES key sits in plaintext inside
+`program`; on MC8xxx the key is *not* in the firmware (469 EEPROM candidates tested, all negative), so all
+MC8xxx projects stall at "cannot decrypt `program`". The S5M2X-specific advantage is that we do not need
+the key at all — the write path bypasses it.
+
+**On negative results:** the DC-S1M2 repositories publish a catalogue of dead ends, the closest prior art to
+[docs/13](docs/13-negative-results.md). Our six are independent and hardware-tested; they confirm the
+IPC/service-mode class of dead end and add four directions that public MC8xxx work has not covered (SD/USB
+exFAT ownership, `cam.cgi` fuzzing, LDB journal replay). A well-tested "no" is a reusable result — and the
+part of this project that most directly saves other people time.
+
+---
+
+## 6. Repository layout
+
+```
+.
+├── README.md                 this file
+├── README.zh-CN.md           Chinese translation
+├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
+├── docs/
+│   ├── 01-firmware-container.md    UPD container: every field
+│   ├── 02-flash-layout.md          flash map, boot chain, encryption status
+│   ├── 03-arbitrary-flash-write.md the write primitive, step by step
+│   ├── 04-kernel-diff.md           vendor kernel changes, ranked primitives
+│   ├── 05-direct-io-backdoor.md    USB host-side physical DMA
+│   ├── 06-exfat-vulnerability.md   staging exFAT stack overflow
+│   ├── 07-ptp-capabilities.md      PTP object model and 151-object map
+│   ├── 08-wifi-camcgi.md           Wi-Fi control protocol
+│   ├── 09-mediadb-format.md        LDB (.B00/.D00) format
+│   ├── 10-ipc-surface.md           Linux↔RTOS mailbox / ipcufs
+│   ├── 11-service-mode.md          service mode, 0x2370 vs 0x2834
+│   ├── 12-status-and-roadmap.md    ledger, gaps, priorities
+│   ├── 13-negative-results.md      six paths tested and ruled out
+│   └── 14-what-worked.md           the six assets the project stands on
+├── tools/
+│   ├── updfmt/    parse / verify / repack UPD containers
+│   ├── ptp/       minimal PTP client + capability decoder
+│   ├── exfat/     malicious-exFAT generator and offline verifier
+│   └── pico/      RP2040 mass-storage emulator, UF2 converter
+└── data/          small synthetic samples (headers, record layouts)
+```
+
+---
+
+## 7. Reproducing this
+
+Risk is cumulative. **Do not skip a tier.** The camera has no known recovery channel: writing a corrupt
+bootloader or the entry point of `program` bricks it.
+
+| Tier | What | Risk | Reversible |
+|---|---|---|---|
+| **0** | Parse an official update package you downloaded yourself. `tools/updfmt/upd.py info/list/verify`. | none (offline) | n/a |
+| **1** | Read-only USB: enumerate PTP, dump capabilities (`tools/ptp`), read Wi-Fi menus. | none | n/a |
+| **2** | Reversible settings: `ROM BACKUP → DSC→SD` (export only). Compare the five `.TXT` files. | low | yes |
+| **3** | Write the policy byte: edit `S5M2XF.TXT` (`Hc00`, 14th value → `0001`), then `SDALL→DSC(FORCE)`. Verify by re-exporting. Restore by writing the original files back. | medium | yes, if you kept the originals |
+| **4** | Custom package installation with a redirected `logical` field. Only in a region you can restore, and only after you have a verified dump of the target. | **high** | yes *if* the region is not on the boot path |
+| **5** | Anything touching `program` / loaders / bootloader. | **brick** | **no** |
+
+Exact commands, field offsets and expected outputs are in
+[docs/03](docs/03-arbitrary-flash-write.md). The tools never write to hardware; they only build and
+inspect files.
+
+**Before any Tier ≥ 3 step:** export all five EEPROM regions, store them twice, and make a full-card image.
+
+---
+
+## 8. What is deliberately not here
+
+* **No firmware binaries.** No `.bin` update packages, no decrypted components, no `program`, no kernel
+  `zImage`. Copyright, and the repository is more useful with a hash than with 90 MB.
+* **No data extracted from a camera.** No LDB database contents, no serial numbers, no EEPROM dumps, no
+  Wi-Fi credentials. The samples in `data/` are synthetic and labelled as such.
+* **No turnkey exploitation.** The exFAT generator produces a *verification image* for a camera you own;
+  it is a DoS probe, not a weapon. The write-path documentation gives the mechanism and the field layout,
+  not a one-command "patch any S5M2X" script.
+* **No instructions for attacking a device you do not own.** Everything is framed as "your own body, on
+  your bench".
+
+The GPL kernel source referenced throughout is published by Panasonic; we only cite paths, line numbers
+and diffs.
+
+---
+
+## 9. Disclosure and ethics
+
+* This project is for research on **personally owned devices only**.
+* Some procedures can **damage the camera**; there is no recovery mode. You proceed at your own risk.
+* Every discovered issue is documented **with a remediation** (upstream commit references in
+  [docs/06](docs/06-exfat-vulnerability.md), Kconfig/mitigation notes in
+  [docs/04](docs/04-kernel-diff.md) and [docs/05](docs/05-direct-io-backdoor.md)).
+
+This is **owner-performed research** on personally owned hardware. No device was accessed remotely, no
+third-party data was involved.
+* Where a finding corresponds to a known upstream issue, we say so and link the upstream fix:
+  * **CVE-2023-4273** (exFAT filename length): fixed upstream in 6.6 by
+    [`d42334578eba`](https://github.com/torvalds/linux/commit/d42334578eba1390859012ebb91e1e556d51db49).
+    The S5M2X is affected because it vendors **staging 1.3.0**, which was deleted from mainline in 5.7 and
+    can never receive the fix. Our recommendation is the same as upstream: bound the name length in
+    `exfat_get_uni_name_from_ext_entry()` and validate `num_ext` against `EXFAT_MAX_NAME_LENGTH`, or
+    migrate to `fs/exfat`.
+  * **CVE-2022-49560**, **CVE-2024-53147**, **CVE-2026-64296**, **CVE-2026-93828**: the same
+    "no backports because the driver is gone" argument; each is mapped to a concrete function in
+    [docs/06 §4](docs/06-exfat-vulnerability.md).
+  * The `CONFIG_USB_MILBEAUT_DIRECT_IO` code is **vendor code** shipped in Panasonic's GPL drop. It is not
+    something we wrote. We describe it because it is in the product kernel and is compiled in by default.
+    It looks like a manufacturing/test facility that was never removed; the mitigation is to turn the
+    Kconfig symbol off.
+* If you are a vendor reading this and want a coordinated note, open an issue. We will not publish
+  anything that turns a DoS into remote code execution against third parties.
+
+---
+
+## 10. Contributing
+
+Corrections with a source reference are very welcome — especially:
+
+* the exact `ffsReadDir()` stack frame layout for the exFAT overflow (compiler + defconfig + `objdump`),
+* the shipping `zImage` or the exact defconfig/compiler used for the product build,
+* whether the production DTS enables any `snrtos*` node,
+* a read primitive (that is the whole game: see [docs/12](docs/12-status-and-roadmap.md)),
+* **negative results** — a direction you tested and closed, with the exact steps and data
+  ([docs/13](docs/13-negative-results.md) is the format).
+
+Please keep the evidence tags. An untagged claim will be treated as `[inferred]`.
+
+---
+
+## 11. License
+
+Code: **MIT**. Documentation: **CC BY-NC 4.0** (non-commercial, attribution).
+See [LICENSE](LICENSE). Research use only; no warranty; you can brick your camera.

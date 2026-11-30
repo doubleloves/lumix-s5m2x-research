@@ -1,0 +1,64 @@
+# UPD header dump — S5M2X V2.7 (metadata only)
+
+Annotated hex dump of the first 256 bytes of an official `S5m2XV27.bin`, plus the
+pre-directory block at 0x2E0. This is **container metadata**, not firmware code; the
+64-byte ECDSA signature is elided.
+
+```
+offset   bytes                                             ASCII
+------   ------------------------------------------------  ----------------
+000000   55 50 44 00 00 02 00 00 00 02 00 00 4d 43 38 32   UPD.........MC82
+000010   32 33 58 00 00 00 00 00 00 00 00 00 74 02 74 02   23X.........t.t.
+000020   04 00 01 00 19 20 10 02 00 00 00 00 03 00 00 00   ..... ..........
+000030   00 00 00 00 03 00 00 00 00 02 00 00 00 7a ae 0a   .............z..
+000040   8d 30 2e 75 00 00 00 00 00 00 00 00 00 00 00 00   .0.u............
+000050   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+...      (zeros to 0x0FF)
+0000f0   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+
+000200   70 61 6e 61 73 6f 6e 69 63 00 00 00 00 00 00 00   panasonic.......
+000210   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+000220   <64-byte ECDSA P-256 signature r||s, elided>       ....
+000260   00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   ................
+...
+0002a0   55 50 44 00 00 02 00 00 00 02 00 00 4d 43 38 32   UPD.........MC82
+0002b0   32 33 58 00 00 00 00 00 00 00 00 00 74 02 74 02   23X.........t.t.
+0002c0   04 00 01 00 19 20 10 02 00 00 00 00 03 00 00 00   ..... ..........
+0002d0   00 00 00 00 03 00 00 00 00 02 00 00 00 7a ae 0a   .............z..
+0002e0   00 16 00 00 00 64 ae 0a 3a 00 00 00 62 6f 6f 74   .....d..:...boot
+0002f0   00 00 00 00 00 00 00 00 00 16 00 00 00 00 00 00   ................
+```
+
+Decoded:
+
+| Offset | Field | Value |
+|---|---|---|
+| 0x00 | magic | `UPD\0` |
+| 0x04 | header length | 0x200 |
+| 0x08 | header length (copy) | 0x200 |
+| 0x0C | platform code | `MC8223X` |
+| 0x1C | version word 1 | 0x0274 (V2.7 rev 4) |
+| 0x1E | version word 2 | 0x0274 |
+| 0x20 | format revision | 0x00010004 |
+| 0x24 | build stamp | 0x02102019 (BCD-like, unverified) |
+| 0x2C | CRC mode | 3 |
+| 0x34 | payload mode | 3 |
+| 0x38 | data offset | 0x200 |
+| 0x3C | data length | 0x0AAE7A00 |
+| 0x40 | CRC32 of `fw[0x200:]` | 0x752E308D |
+| 0x200 | marker | `"panasonic"` |
+| 0x220 | signature | ECDSA P-256, 64 bytes |
+| 0x2A0 | inner header copy | same fields as 0x000..0x03F |
+| 0x2E0 | first file offset | 0x1600 |
+| 0x2E4 | sum of component sizes | 0x0AAE6400 |
+| 0x2E8 | directory entry count | 58 |
+| 0x2EC | first 92-byte directory record | name = `boot` |
+
+Sanity identities (all hold for this file):
+
+```
+0x3C field            == file_size - 0x200
+0x2E4 field           == sum(record.size)
+0x2E4 + 0x2E0 field   == 0x3C field
+crc32(fw[0x200:])     == 0x40 field
+```

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# build artefacts
+build/
+cmake-build-*/
+*.o
+*.obj
+*.elf
+*.map
+*.uf2
+
+# firmware and dumps: never commit these
+*.bin
+*.upd
+*.img
+*.iso
+*.dump
+*.ram
+rom_backup/
+rom_backup_*/
+extracted/
+comps/
+
+# editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store

@@ -1,0 +1,33 @@
+# 0x9108 capability descriptor for object 0x06000014 (video format family)
+
+102-byte response from an S5M2X V2.7. This is protocol data (an enum table), not
+firmware. The same record appears wrapped twice because a single-object query
+returns `group(P) -> group(P) -> value` (docs/07 §3.3).
+
+```
+0000  14 00 00 06 14 00 00 00 14 00 00 00 01 00 01 00
+0010  00 00 00 00 01 00 00 00 4a 00 00 00 14 00 00 06
+0020  14 00 00 00 14 00 00 00 01 00 01 00 00 00 00 00
+0030  01 00 00 00 2e 00 00 00 01 00 00 00 26 00 00 00
+0040  00 00 00 00 01 00 01 00 00 00 00 00 01 00 00 00
+0050  04 00 00 00 02 00 00 00 03 00 04 00 00 00 07 00
+0060  02 00 03 00 06 00
+```
+
+Decoded:
+
+| Level | Bytes | Meaning |
+|---|---|---|
+| outer group | `code=0x06000014, payloadLen=20` | record kind 0x14, nchild=1, childBytes=0x4A |
+| inner group | `code=0x06000014, payloadLen=20` | wrapper, nchild=1, childBytes=0x2E |
+| value | `code=1, payloadLen=38` | item 1 of the group |
+| value header | `+0x14 = 0x00000004` | element width + 2 ⇒ **vsize = 2** |
+| value type | `+0x18 = 0x00000002` | enum |
+| value body | `03 00` | current = 3 |
+| | `04 00 00 00` | count = 4 (u32 at unaligned offset 2) |
+| | `07 00 02 00 03 00 06 00` | choices = {7, 2, 3, 6} |
+
+Interpretation: recording format family — `7 = MP4 Lite`, `2 = MP4`, `3 = MOV`,
+`6 = ProRes`; current value `3` (MOV). This matches the camera menu and the
+official specification's four families, and is the table the Wi-Fi channel can
+write (docs/08 §5).
