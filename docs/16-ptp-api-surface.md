@@ -159,6 +159,13 @@ descriptor whose current value is **7** and whose allowed set is **{7, 2, 3, 6}*
 `0x9408` reported. So for `0x06000014` the two opcodes agree, and the camera's current family really is 7.
 `[observed]`
 
+**Write side — `0x9403` refuses this ID, but the config import does not.** `0x9403 [0x06000014]` returns
+`0x201D`, so the movie group is read-only over PTP. It is *not* read-only via `0x9422`: the same value is
+carried by the config blob at **`0x000A06`** (format family + 3), and a one-byte edit plus a recomputed
+checksum changes it — applied, read back as `3`, and re-exported byte-identically. The write policy therefore
+lives in the PTP command path, not in the settings store. See
+[21 — The config import is a write-policy bypass](21-config-write-bypass.md). `[observed]`
+
 **Caveat — some fields are index-encoded.** `0x9108 [0x06000015]` reports current `0x1000` (FULL) with
 allowed `{0x1000, 0x1002, 0x1001}`, while `0x9408` returns `0` for the same ID. The movie-info reader
 compresses some fields to a small index instead of the property-code value. **Calibrate every field against
@@ -276,7 +283,8 @@ to poll current values cheaply, and `0x9414` for the status family that has no d
 
 * The private read surface is **at least six opcodes larger** than DeviceInfo claims. `[observed]`
 * `0x9408` reads the movie group that was previously write-only/invisible; its `0x06000014` value is
-  corroborated by `0x9108`. `[observed]`
+  corroborated by `0x9108`, and that field turned out to be **writable through `0x9422`** even though `0x9403`
+  refuses it ([21](21-config-write-bypass.md)). `[observed]`
 * Six app-side opcodes (`0x9105/06/09/0A/9114/9115`) are genuinely absent from the USB firmware. `[observed]`
 * 108 read-only commands with one real group ID caused **no crash, no timeout, no session loss**. `[observed]`
 
@@ -311,5 +319,6 @@ a reboot, not a setting.
 
 * Full opcode map and status legend: [15 — PTP opcode map](15-ptp-opcode-map.md)
 * What the config channel adds: [17 — Config export and import](17-config-export-import.md)
+* The write-policy bypass, using `0x06000014` as the worked example: [21](21-config-write-bypass.md)
 * Object model behind the group IDs: [07 — PTP capability surface](07-ptp-capabilities.md)
 * What remains on this interface: [20 — Remaining directions](20-remaining-directions.md)

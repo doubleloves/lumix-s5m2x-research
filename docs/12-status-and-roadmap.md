@@ -1,9 +1,14 @@
 # 12 — Status, gaps and roadmap
 
-*Ledger as of 2026-11-30 (late night), firmware V2.7. This revision replaces the evening version: the PTP
-opcode map was completed (**111 enum members, 109 opcodes, 31 exercised**), the read-only USB surface was
-measured, a **second persistent write primitive** was found and verified (`0x9421`/`0x9422`), and the
-network/S5 directions were closed. Seven more directions moved from "open" to **excluded**.*
+*Ledger as of 2026-12-01, firmware V2.7. This revision adds one result to the 2026-11-30 evening version: the
+config import writes settings that `0x9403` refuses, and **five of them are now fully proven** — `videoformat`
+read back over PTP, plus WB colour temperature, aperture, shutter speed and the speed/angle selector confirmed
+on the **camera's own screen**. So the PTP write policy is enforced in the command path, not in the settings
+store. The same work showed the blob is a **subset** of the camera's settings (AF mode and drive mode are not
+in it). P3 is closed ([21](21-config-write-bypass.md)).
+That version had completed the PTP opcode map (**111 enum members, 109 opcodes, 31 exercised**), measured the
+read-only USB surface, found and verified the **second persistent write primitive** (`0x9421`/`0x9422`), and
+closed the network/S5 directions.*
 
 ## 1. Where we are
 
@@ -26,7 +31,9 @@ Our L1 is no longer one primitive but **two independent persistent flash write p
   its `logical` address redirected. Writes any address, needs service mode, is blind.
 * **B — config import** ([17](17-config-export-import.md)): `0x9421` exports 8,969,677 bytes of settings,
   `0x9422` takes them back. No service mode, no policy, no signature — one checksum byte. Confined to the
-  settings partition, but **verified to apply and to persist across a battery-pull power cycle**.
+  settings partition, but **verified to apply and to persist across a battery-pull power cycle**. It also
+  **writes settings that `0x9403` refuses** — the PTP write policy lives in the command handler, not in the
+  store ([21](21-config-write-bypass.md)).
 
 Neither reads existing flash. The gap from L1 to L2 is therefore still **"what do we write"**, and that
 question needs a read primitive.
@@ -56,6 +63,9 @@ question needs a read primitive.
 | **Config export** `0x9421 [0x080000A2]` | ✅ **8,969,677 B**, 5.32 s, single data container | [17 §3](17-config-export-import.md) |
 | **Config import** `0x9422` round trip | ✅ `0x2001`, re-export 0-byte diff | [17 §6.1](17-config-export-import.md) |
 | **Real config write** (photostyle `0x0A6A`, ISO `0xC5AC`) | ✅ both applied and read back | [17 §6.2–6.3](17-config-export-import.md) |
+| **Config write past the PTP policy** (`videoformat` `0x0A06`, a field `0x9403` refuses) | ✅ applied, read back `3`, re-export byte-identical | [21 §5.1](21-config-write-bypass.md) |
+| **Four refused fields in one import** — WB `0xD98E`, aperture `0xDA83`, shutter `0xDAA6`, mode `0x2CBA` | ✅ import `rc` 8193, re-export byte-identical, and the **camera screen** showed 5,000 K · f/8 · 1/100 · speed; restore reverted all four | [21 §5.3](21-config-write-bypass.md) |
+| **Config blob coverage** (menu change → 0-byte diff) | ✅ AF mode and drive mode are **not in the blob**; metering `b2` neither; `iso_max` is runtime | [21 §7](21-config-write-bypass.md) |
 | **Config persists across power cycle** | ✅ value survives battery pull → flash | [17 §6.4](17-config-export-import.md) |
 | Recovery if the boot path is damaged | ❌ **none** | [02 §6](02-flash-layout.md) |
 
@@ -105,6 +115,9 @@ it is not a memory read.
 
 ## 4. To verify — ranked by value × feasibility
 
+P1, P2, P4 and P5 are open. **P3 is closed** and kept in place for the record: it was verified on 2026-12-01
+and moved out of the ranked list.
+
 ### P1 — Trigger the Direct I/O backdoor (still the highest-value path)
 
 **Why:** the only known path to a **read** primitive without touching flash. Failure mode is a reboot; success
@@ -145,20 +158,37 @@ buffer layout is understood.
 
 **Risk:** **high** — the overflow itself is a guaranteed crash, possibly RCE. The liveness probe is low risk.
 
-### P3 — Use the config import as a general settings writer
+### P3 — Use the config import as a general settings writer — **done, verified 2026-12-01**
 
 **Why:** the import path does **not** consult the PTP write policy. A field that `0x9403` rejects with
 `0x201D` — `videoformat` (`0x06000014`) is the obvious one — can be changed by editing the blob, once its
 offset is known. That would give settings the camera's own PTP path refuses to change, without service mode.
 
-**Why it is third:** it cannot read flash and cannot leave the settings partition, so it improves control, not
-the level. But it is cheap, safe and fully reversible.
+**Result:** five refused settings are now **fully proven** — offset, encoding, import, and a visible effect:
 
-**Next step:** switch the recording family in the camera menu, export, diff against the baseline, import the
-changed byte with a recomputed checksum, read back with `0x9408`. A verified baseline export is the recovery
-path ([17 §12](17-config-export-import.md)).
+| Setting | Offset | Proof of application |
+|---|---|---|
+| `videoformat` | `0x000A06` | PTP read-back (`0x9408` → `3`) |
+| WB colour temperature | `0x00D98E` | **camera screen** → 5,000 K |
+| aperture | `0x00DA83` | **camera screen** → f/8 |
+| shutter speed | `0x00DAA6` | **camera screen** → 1/100 |
+| shutter mode (speed/angle) | `0x002CBA` | **camera screen** → unit switched to speed |
 
-**Risk:** low. Keep the baseline; never edit record headers.
+Each import returned `0x2001`, the re-export was byte-identical to the edited blob, and importing the baseline
+restored the original at a 0-byte diff. **The write policy lives in the PTP command handler, not in the
+settings store.** Full record and encodings: [21 — The config import is a write-policy
+bypass](21-config-write-bypass.md).
+
+**What is left of this package:** exposure range has no offset (and may not be in the blob). **AF mode and
+drive mode are not a gap but a closure** — a menu change produces a 0-byte blob diff, so they are not in the
+settings partition and this path can never reach them. Two of the seven refused settings are thereby
+unreachable, which is a boundary of the primitive, not a pending task.
+
+**Why it never became the top priority:** it cannot read flash and cannot leave the settings partition, so it
+improves control, not the level. But it is cheap, safe and fully reversible.
+
+**Risk:** low. Keep the baseline; never edit record headers. The one unbounded risk is a blob the camera
+cannot parse at boot — no rollback exists in that case ([21 §9.1](21-config-write-bypass.md)).
 
 ### P4 — Install our own plaintext component through UPD
 
@@ -208,9 +238,9 @@ is the next field to test ([09 §6](09-mediadb-format.md)).
 > that is the single missing piece.
 
 The first write primitive (UPD) is general but gated and blind. The second (config import) is ungated,
-reversible and self-verifying — but confined to the settings partition. Neither can read the existing
-contents of flash, so **read-modify-write on compiled code is still impossible**, and every remaining path
-ends in the same place:
+reversible and self-verifying — and it reaches settings the PTP API refuses — but it is confined to the
+settings partition. Neither can read the existing contents of flash, so **read-modify-write on compiled code
+is still impossible**, and every remaining path ends in the same place:
 
 * read flash → read-modify-write on compiled code → L2;
 * read DRAM → dump `program` → recover the AES key schedule → L4;
@@ -230,6 +260,7 @@ locked, so the remaining effort goes into the one that is not.
 | 2026-11-30 (evening) | **policy write + arbitrary flash write, verified both directions** |
 | 2026-11-30 (late) | six paths excluded: SD/USB exFAT, `cam.cgi` fuzzing, LDB index, IPC, service mode |
 | **2026-11-30 (late night)** | **PTP opcode map (111 → 109), USB read surface measured, config import verified as a second persistent write primitive, S5 user-space closed out** |
+| **2026-12-01** | **config import proven to write settings `0x9403` refuses — five fields fully proven, four of them by looking at the camera screen; shutter-mode offset `0x2CBA` found; AF mode and drive mode proven absent from the blob. P3 closed** |
 | next | a read primitive (P1), then read-modify-write or code execution |
 
 ## 7. Comparison with public work
@@ -240,6 +271,7 @@ locked, so the remaining effort goes into the one that is not.
 | `program` decrypted | ✅ | ❌ | ❌ | ❌ |
 | Arbitrary flash write | ✅ (via key) | ❌ | **✅ (no key needed)** | ❌ |
 | Second persistent write (config import) | — | ❌ | **✅ (verified)** | reported `0x9421` export only |
+| Config import writes fields the API refuses | — | ❌ | **✅ (verified, [21](21-config-write-bypass.md))** | not reported |
 | Kernel diff published | — | ❌ | **✅** | ❌ |
 | Direct I/O backdoor documented | ❌ | ❌ | **✅** | ❌ |
 | exFAT stack overflow documented | — | ❌ | **✅** | ❌ |

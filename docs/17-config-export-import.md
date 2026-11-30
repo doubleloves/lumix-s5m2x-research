@@ -17,6 +17,9 @@ write primitive, and the first one that needs no service mode at all.*
 | Import | `0x9422 [0x080000A2]` + the blob | `0x2001` | 6.59 s | `[observed]` |
 | Re-export | `0x9421` | **byte-identical** to the imported blob | 5.3 s | `[observed]` |
 | Real write | edit 1 byte at `0x0A6A` + fix the tail checksum → import | `0x9402` reads the new value; re-export equals the edited blob | 6.62 s | `[observed]` |
+| Write past the PTP policy | `videoformat` at `0x0A06` — a field `0x9403` rejects with `0x201D` | applied, read back as the new value, re-export byte-identical | 6.6 s | `[observed]` |
+| Second refused field | WB colour temperature at `0xD98E` (5,600 K → 5,000 K) | import `0x2001`, re-export byte-identical; **screen** showed 5,000 K | 6.6 s | `[observed]` |
+| Four fields in one import | aperture `0xDA83`, shutter `0xDAA6`, WB `0xD98E`, shutter mode `0x2CBA` | all four applied and **confirmed on the camera's screen**; restore 0-byte diff | — | `[observed]` |
 | Persistence | power off, remove battery, boot | value still there → the import reaches **flash** | — | `[observed]` |
 | Rollback | import the baseline blob | settings back to the original, re-export byte-identical | 6.6 s | `[observed]` |
 
@@ -279,15 +282,59 @@ response: 0x2001, no data
 ```
 
 The import is a **whole-partition replace**, not a field write. That is why it can change fields that
-`0x9403` refuses (`videoformat` was rejected with `0x201D`; the blob route does not consult the PTP write
-policy at all — untested for that field, but the mechanism has no per-field gate).
+`0x9403` refuses: the blob route does not consult the PTP write policy at all. That claim was untested when
+this section was first written; §6.6 is the test.
+
+### 6.6 Real write #3 — a field `0x9403` refuses, and the policy bypass
+
+`0x9403` writes settings and enforces a policy. `0x9422` replaces the store and enforces none. The two
+statements only matter together if the same field can be changed through one and not the other, so
+`videoformat` was driven through both:
+
+| Route | Action | Result |
+|---|---|---|
+| `0x9403` | write `videoformat` (`0x06000014`) = `3` | **`0x201D`** — refused |
+| `0x9422` | blob `0x000A06: 0x09 → 0x06` + recomputed checksum | **`0x2001`** — accepted |
+| `0x9408` | read `0x06000014` back | **3** — applied |
+| `0x9421` | re-export | **byte-identical to the edited blob** |
+| `0x9422` | import the baseline | back to `6`, re-export 0-byte diff |
+
+The check that refused the write therefore lives in the **PTP command path**, not in the settings store: the
+same camera accepts the same value when it arrives inside the snapshot.
+
+The same experiment was then repeated on four fields that have **no** PTP reader — WB colour temperature
+(`0x00D98E`), aperture (`0x00DA83`), shutter speed (`0x00DAA6`) and the speed/angle selector (`0x002CBA`) —
+first one at a time (WB only: 5,600 K → 5,000 K, checksum `0x7D → 0xD7`), then all four in a single import:
+
+```
+             before                     written                     camera screen
+aperture     0x07  f/11                 0x06  f/8                   ✅ f/8
+shutter      0x0700 1/125               0x06AB 1/100                ✅ 1/100
+WB temp      0x15E0 5,600 K             0x1388 5,000 K              ✅ 5,000 K
+shutter mode 0x01 angle                0x00 speed                  ✅ unit switched to speed
+                             checksum 0x7C → 0x2E, import rc 8193, D2 byte-identical
+```
+
+All four read-outs changed to the values written, and all four reverted when the baseline was re-imported
+(0-byte diff). That is the application proof: **the camera's own display**, not a PTP read-back. The full
+record — the differential method, the five offsets, the encodings and the grading of every claim — is
+**[21 — The config import is a write-policy bypass](21-config-write-bypass.md)**.
+
+Note the two instruments: `videoformat` can be verified over the wire (`0x9408`), the other four only by
+looking at the camera. A direct single-code read (`0x9414 [0x02000052]` and every neighbour) returns `0x2002`,
+so the group readers are the only PTP view and they return values, not necessarily the one you want.
+
+**This does not make the import a second API.** It is still a whole-partition replace with a 1-byte checksum;
+§10 and §11 below apply unchanged. What it changes is the *scope* of primitive B: not "the settings `0x9403`
+can write", but "the settings that exist in the blob" — and, as §8.4 shows, that set has holes.
 
 ---
 
-## 7. The field map: 17 settings, 19 offsets
+## 7. The field map: 17 settings, 19 offsets — plus five fields `0x9403` refuses
 
 All offsets are relative to the blob start. Except where noted, a differential write changed exactly one
-content byte plus the tail checksum.
+content byte plus the tail checksum. §7.1–7.2 are the settings `0x9403` can write; §7.3 is the refused group,
+where the menu had to be the writer.
 
 ### 7.1 Direct mappings
 
@@ -323,7 +370,7 @@ twice, diff, restore, export again, assert a 0-byte diff against the baseline. W
 measured at **0 bytes**, a 1-byte signal is unambiguous. Seventeen settings were mapped this way; the table
 above is the whole set, not a sample.
 
-### 7.3 Fields `0x9403` refuses (candidates for the blob route)
+### 7.3 Fields `0x9403` refuses — five located and proven, two unreachable, one open
 
 | Setting | PTP propcode | `0x9403` result | Read-back |
 |---|---|---|---|
@@ -333,13 +380,34 @@ above is the whole set, not a sample.
 | shutter angle | `0x02000034` | `0x201D` | 18,000 |
 | aperture | `0x02000041` | `0x201D` | 71 |
 | exposure range | `0x02000062` | `0x201D` | `0x800F` |
-| WB colour temperature | `0x02000052` | `0x201D` | 5,500 |
+| WB colour temperature | `0x02000052` | `0x201D` | 5,500 ※ |
 | flash mode | `0x02000091` | `0x2002` (group absent) | — |
 | "other quality" | `0x020000A4` | group has only A1/A2/A3 | — |
 
-The blob route bypasses the PTP write policy, so in principle the seven rejected fields can be edited
-directly once their offsets are found (menu-change + export diff). That is the highest-value unfinished
-mapping in this document.
+※ a **group** read. A direct single-code read — `0x9414 [0x02000052]`, or `0x02000051`, `0x02000031`,
+`0x02000041`, `0x02000034`, `0x02000062`, `0x02000071`, `0x02000081` — returns `0x2002` for every one of them,
+so these values only ever come out of `0x9402`/`0x9408` with a real group ID.
+The shutter speed/angle **selector** is refused with the same `0x201D`; its property code is not pinned.
+
+The blob route bypasses the PTP write policy, so the rejected fields can be edited directly once their offsets
+are found (menu-change + export diff). Five are now located and all five have been driven through the import:
+
+| Setting | Blob offset | Encoding | Import | Applied? | Status |
+|---|---|---|---|---|---|
+| `videoformat` | **`0x000A06`** | `u8`, format family + 3 | ✅ | ✅ PTP read-back `3` | ✅ **fully proven** |
+| WB colour temperature | **`0x00D98E`** | `u16` LE, Kelvin | ✅ | ✅ **screen** 5,000 K | ✅ **fully proven** |
+| aperture | **`0x00DA83`** | `u8`, `2·log2(N)` (f/8 → 6, f/11 → 7) | ✅ | ✅ **screen** f/8 | ✅ **fully proven** |
+| shutter speed | **`0x00DAA6`** | `u16` LE, `256 × Tv` (1/125 → `0x0700`, 1/100 → `0x06AB`) | ✅ | ✅ **screen** 1/100 | ✅ **fully proven** |
+| shutter mode (speed/angle) | **`0x002CBA`** | `u8`, 0 = speed, 1 = angle | ✅ | ✅ **screen** unit switched | ✅ **fully proven** |
+| **AF mode** | — | — | — | — | ❌ **not in the blob** — menu change diffs 0 bytes |
+| **drive mode** | — | — | — | — | ❌ **not in the blob** — menu change diffs 0 bytes |
+| exposure range | — | — | — | — | unmapped |
+
+**Two floors that are not obvious.** First, the blob is a subset ([21 §7](21-config-write-bypass.md)), so a
+field can be **missing** rather than merely unfound: AF mode and drive mode are in that category and no amount
+of offset work will change it. Second, only `videoformat` can be verified over the wire — the other four were
+verified by **reading the camera's screen** after the import, because no PTP read of their current value
+exists. The method, the data points and the encodings are in [21](21-config-write-bypass.md).
 
 ---
 
@@ -374,6 +442,27 @@ to §8.1 and the reason a "write succeeded" is not proof of persistence — alwa
 One byte inside the second 124-byte parameter block changed `02 → 00` between two baselines, not caused by
 any command in the mapping rounds. It is at record `+0x0E` (data `+0x08`) of a block with the same layout as
 the ISO block, so the working hypothesis is a mode/scene/runtime state bit. Recorded, not touched.
+
+### 8.4 Coverage — the snapshot is a subset, not the store
+
+§8.1 and §8.2 are two halves of a rule that matters more than either field: **the blob carries a subset of
+the camera's settings.** The test is a negative differential — change the setting in the menu, export, diff:
+
+| Setting | Menu change → blob diff | Conclusion |
+|---|---|---|
+| AF mode (`0x02000071`) | **0 bytes** | **not in the blob** |
+| drive mode (`0x02000081`) | **0 bytes** | **not in the blob** |
+| metering `b2` (`0x020000B2`) | 0 bytes after a successful `0x9403` write | accepted by PTP, absent from the store |
+| `iso_max` (`0x02000022`) | 2 bytes move (`0x092E`, `0x0C720`) | present, but a **runtime** value — the camera re-reads it as `0` |
+| everything in §7 back | 1 content field + 1 checksum byte | present and persistent |
+
+So the partition holds **persistent settings + a partial runtime snapshot + holes**. Two neighbours make the
+point: AF **area** (`0x02000072`) has an offset at `0x3926`, AF **mode** (`0x02000071`) has none; metering
+**mode** (`0x020000B1`) is at `0x09BA`, metering **`b2`** never arrives.
+
+Consequences: a field can be **absent** rather than merely unfound, so a 0-byte diff is a result, not a failed
+round; and "byte changed" is not "setting applied" (§8.1). The full table, including which fields are in and
+which are out, is [21 §7](21-config-write-bypass.md).
 
 ---
 
@@ -429,8 +518,14 @@ Two consequences:
   in between; a corrupt blob may leave the settings store inconsistent.
 * **Multiple copies exist.** ISO proved that only one copy is authoritative in the current mode; a naive edit
   of a cache does nothing. The same is likely true for other multi-slot fields (image size, aspect ratio).
-* **Only two fields were proven end-to-end** (photostyle, ISO); another 15 were mapped by differential
-  writing. "Mapped" means the offset is known; it does not mean every value is legal for the camera.
+* **Seven fields were proven end-to-end** — photostyle, ISO, `videoformat` (all read back over PTP) and
+  WB colour temperature, aperture, shutter speed, shutter mode (all confirmed **on the camera's screen**,
+  §6.6). The 15 settings mapped only by differential writing have **offsets, not proof**. "Mapped" means the
+  offset is known; it does not mean every value is legal for the camera.
+* **The PTP write policy is not what bounds this primitive.** The bounds are the partition, the record
+  structure, and **coverage**: the blob is a subset of the camera's settings, and at least two refused fields
+  (AF mode, drive mode) are not in it at all (§8.4). Settings the API refuses *are* writable here — when the
+  blob carries them ([21](21-config-write-bypass.md)).
 * **The high-entropy block is opaque.** No attempt was made to decode or edit it.
 * **No read primitive.** This primitive reads only the settings partition. It does not help read `program`.
 
@@ -448,13 +543,21 @@ Two consequences:
 
 1. **Does the camera verify the checksum?** Untested: import a blob whose content is unchanged but whose
    checksum is wrong, and watch for a rejection. (Would answer "is the 1-byte check enforced at all".)
-2. **Can the blob change fields that PTP refuses?** `videoformat` (`0x06000014`) is the obvious first test:
-   switch the family in the camera menu, diff, then import a changed value.
+2. **Can the blob change fields that PTP refuses?** → **answered, yes**, five times over:
+   `videoformat` (`0x000A06`, read back over PTP) and WB colour temperature (`0x00D98E`), aperture
+   (`0x00DA83`), shutter speed (`0x00DAA6`) and the speed/angle selector (`0x002CBA`), all confirmed on the
+   camera's screen ([§6.6](#66-real-write-3--a-field-0x9403-refuses-and-the-policy-bypass),
+   [21](21-config-write-bypass.md)). Two refused settings (AF mode, drive mode) are **not in the blob** at all
+   (§8.4); exposure range is unmapped and the shutter angle value is probably the same `u16` read under
+   mode `1`.
 3. **What are the other two ISO copies for?** Switch to movie mode and repeat the single-copy experiment.
 4. **What is the high-entropy block?** Compare exports across language/menu modes; if it never changes, it is
    static content.
 5. **What happens on a corrupt record header?** A controlled fuzz of `len`/`idx` inside the settings
    partition, with a baseline to restore.
+6. **Where are AF mode and drive mode stored?** They are menu settings, they survive a power cycle, and they are
+   not in this partition. Finding their store would name the partition that a *different* write primitive would
+   have to reach ([21 §7](21-config-write-bypass.md)).
 
 ---
 
@@ -462,6 +565,7 @@ Two consequences:
 
 * The opcode family around this: [15 — PTP opcode map](15-ptp-opcode-map.md)
 * The read-only side of the same interface: [16 — USB PTP API surface](16-ptp-api-surface.md)
+* The write-policy bypass this primitive enables: [21](21-config-write-bypass.md)
 * The first write primitive (UPD + policy): [03 — Arbitrary flash write](03-arbitrary-flash-write.md)
 * What was verified, in both directions: [14 §1](14-what-worked.md)
 * The settings surfaces these fields belong to: [07 — PTP capability surface](07-ptp-capabilities.md)

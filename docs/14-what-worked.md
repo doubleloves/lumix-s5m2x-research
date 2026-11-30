@@ -105,7 +105,8 @@ enum tables — including the recording-format family that the Wi-Fi menu expose
 path: no length-driven copy into a fixed buffer was observed in the response path.
 
 **What remains:** PTP-level fuzzing (the container is self-describing and cheap to mutate); the `0x06`
-recording family still refuses `0x9403`/`0x9415` in every layout tried.
+recording family still refuses `0x9403`/`0x9415` in every layout tried — the config import is the route that
+works ([21](21-config-write-bypass.md)).
 
 ## 4. Wi-Fi `cam.cgi`: a real session and the full menu
 
@@ -118,7 +119,8 @@ SSDP -> /Lumix/Server0/ddd -> req_acc_g (nonce) -> req_acc_e (hex UDN + hex name
 
 The menu dictionary is the prize: **1,140 menu items, 1,053 writable, 53 `cmd_type`s**, including formats
 the official specification does not list (`mp4ed` with 23 qualities, `avchd`). The channel writes settings
-that PTP refuses — recording format and quality are writable here and read-only over USB.
+that PTP refuses — recording format and quality are writable here and read-only over USB PTP (the config
+import, [21](21-config-write-bypass.md), is the other exception, and unlike this one it needs no pairing).
 
 It also produced a negative result: the same authenticated session was used for **1,560 malformed requests**
 (5 modes × 12 types × 26 payloads) with **zero 5xx, zero `err_*`, zero timeouts** and a session that survived

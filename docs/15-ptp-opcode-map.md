@@ -155,7 +155,7 @@ is an alternative file-transfer implementation that would need its own handle so
 |---|---|---|---|
 | `0x9401` | LumixGetAFInfo | ⚠ | `0x2002` for `[]`, `[0]`, `[1]`, `[0x120100A0]`; most likely a group ID like `0x9402` |
 | `0x9402` | LumixGetRecInfo | ✅ | `[groupID]` → TLV current values; `0x02000010` → 152 B / 15 records |
-| `0x9403` | LumixSetRecInfo | ✅ | `[propcode]` + `[propcode][vsize][value]`; writes image settings ([07 §6](07-ptp-capabilities.md)) |
+| `0x9403` | LumixSetRecInfo | ✅ | `[propcode]` + `[propcode][vsize][value]`; writes image settings ([07 §6](07-ptp-capabilities.md)). Its write policy rejects `videoformat`, AF mode, drive mode, shutter, aperture, exposure range and WB colour temperature with `0x201D` — **that refusal is bypassed by `0x9422` config import, see [21](21-config-write-bypass.md)** |
 | `0x9404` | LumixCtrlRecRelease | · | untested; shutter release |
 | `0x9405` | LumixCtrlRecAFAE | · | untested |
 | `0x9406` | LumixCtrlSetup | · | untested |
@@ -179,7 +179,7 @@ is an alternative file-transfer implementation that would need its own handle so
 | `0x9418` | LumixSetNetworkInfo | · | untested; network configuration write |
 | `0x9419` | LumixCtrlMyPhotoStyle | · | untested |
 | `0x9421` | LumixExportConfigFile | ✅ | `[0x080000A2]` → **8,969,677 bytes**; requires `0x9102` ([17](17-config-export-import.md)) |
-| `0x9422` | LumixImportConfigFile | ✅ | same tag + the full blob → `0x2001`; **the second write primitive** |
+| `0x9422` | LumixImportConfigFile | ✅ | same tag + the full blob → `0x2001`; **the second write primitive**, and the one that ignores `0x9403`'s write policy ([21](21-config-write-bypass.md)) |
 | `0x9423` | LumixSaveConfigFile | · | untested |
 
 ---

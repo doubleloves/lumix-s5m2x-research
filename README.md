@@ -15,7 +15,8 @@ attack surface: how the update container is built, how the flash is laid out, wh
 kernel source actually contains, and which interfaces are reachable from a PC, a memory card or a USB
 device. It ends at **two independent write primitives** — arbitrary plaintext to arbitrary flash addresses
 through the update container, and a settings-partition write through the camera's own config import, both
-verified on hardware — and stops short of code execution.
+verified on hardware — and stops short of code execution. The second one turned out to be a **write-policy
+bypass**: it changes settings that the camera's own `0x9403` write command refuses.
 
 Nothing here is a "jailbreak" for someone else's camera. Every procedure was performed on the authors'
 own body, most of it is read-only or fully reversible, and the destructive steps are explicitly marked.
@@ -46,6 +47,8 @@ L4  fully decrypt the firmware                      ❌
 ✅  Arbitrary plaintext flash write          (verified on hardware, forward + rollback)
 ✅  Full PTP opcode map                      (111 enum members → 109 opcodes; 31 exercised)
 ✅  Second persistent write primitive        (0x9421/0x9422 config import — no policy, no service mode)
+✅  Config import bypasses PTP write restrictions  (5 settings proven — 4 confirmed on the camera screen;
+                                            blob covers only part of the settings — see docs/21)
 ✅  Full-tree kernel diff vs. vanilla 4.19   (273 added / 236 modified / 11 deleted files)
 ✅  USB host-side Direct I/O backdoor found  (vendor code, compiled in by default)
 ✅  SD-card exFAT kernel stack overflow      (7.6 KB controlled; SD path unreachable — see docs/13)
@@ -71,6 +74,8 @@ L4  fully decrypt the firmware                      ❌
 | Full PTP opcode map (111 enum → 109 opcodes) | `[code-proven]` + `[observed]` | [docs/15](docs/15-ptp-opcode-map.md) |
 | USB PTP read surface, incl. `0x9408` movie group | `[observed]` | [docs/16](docs/16-ptp-api-surface.md) |
 | Config export/import (`0x9421`/`0x9422`), second write primitive | `[observed]` | [docs/17](docs/17-config-export-import.md) |
+| Config import writes fields `0x9403` refuses (the write policy is bypassed) | `[observed]` — 4 of the 5 confirmed on the camera screen | [docs/21](docs/21-config-write-bypass.md) |
+| Config blob coverage: AF mode and drive mode are **not** in it | `[observed]` | [docs/21 §7](docs/21-config-write-bypass.md) |
 | `facteth` factory service + port scan (negative) | `[code-proven]` + `[observed]` | [docs/18](docs/18-facteth-and-port-scan.md) |
 | S5 user-space: what transfers, what does not | `[code-proven]` | [docs/19](docs/19-s5-userspace-reverse.md) |
 
@@ -96,6 +101,7 @@ L4  fully decrypt the firmware                      ❌
 | `0x9921` LUT read over USB | `0x2005` for every parameter shape | [15 §6](docs/15-ptp-opcode-map.md) |
 | `0x9415` as a settings write | `0x201D`; read-back unchanged — `0x9403` remains the only PTP setting write | [16 §2](docs/16-ptp-api-surface.md) |
 | "`0x9421` is a hung interface" | wrong diagnosis — works in 5.32 s once the `0x9102` session is open | [17 §3.1](docs/17-config-export-import.md) |
+| **AF mode / drive mode through config import** | assumed reachable once their offset was found; a menu change produces a **0-byte blob diff** — they are not in the settings partition at all, so no offset exists | [21 §7](docs/21-config-write-bypass.md) |
 
 **Evidence levels used everywhere in this repo**
 
@@ -199,13 +205,44 @@ different gates and very different scopes.
 | Integrity gate | per-component SHA-256, container CRC32, ECDSA (skipped by policy `1`) | **one additive checksum byte** |
 | Granularity in the verified test | a 128 KiB component region | one byte |
 | Reversible | only where the camera exports a text backup | **yes** — re-import a saved export |
-| Verified | 64 KiB → 100 % `0xFF`; restore = 0-byte diff | photostyle applied, read back and persisted across a battery pull; restore = 0-byte diff |
+| Verified | 64 KiB → 100 % `0xFF`; restore = 0-byte diff | photostyle, ISO and five `0x9403`-refused settings applied and confirmed (one over PTP, four on the camera screen); battery-pull persistence tested on photostyle; restore = 0-byte diff |
+| API restrictions | n/a — it does not go through the API | **bypassed** — `0x9403` returns `0x201D`, the import returns `0x2001` |
+| Coverage | n/a | **the blob's fields only** — AF mode and drive mode diff 0 bytes and are unreachable this way |
 | Risk | **brick** if the target is on the boot path | settings corruption only |
-| Detail | [03](docs/03-arbitrary-flash-write.md), [14 §1](docs/14-what-worked.md) | [17](docs/17-config-export-import.md) |
+| Detail | [03](docs/03-arbitrary-flash-write.md), [14 §1](docs/14-what-worked.md) | [17](docs/17-config-export-import.md), [21](docs/21-config-write-bypass.md) |
 
 A is a general-purpose writer behind a high barrier. B is a low-barrier writer confined to one partition —
 it cannot name an address, cannot touch `eep_fix`/`program`, and cannot read flash. Neither primitive reads
 back the existing contents of flash or RAM.
+
+But B has one property that A cannot match and that no other surface in this project showed: **its reach is
+not the API's reach.** The settings write command `0x9403` refuses a group of fields with `0x201D` —
+`videoformat`, AF mode, drive mode, shutter, aperture, exposure range, WB colour temperature — and the config
+importer has no such check. `videoformat` was the first test: the write was refused, the blob at `0x000A06` was
+edited anyway (one byte, plus one recomputed checksum byte), the import returned `0x2001`, the read-back was
+the new value, and the re-export was byte-identical to the edited blob. The policy lives in the command
+handler, not in the settings store. → [docs/21](docs/21-config-write-bypass.md)
+
+Five refused settings now have byte-level offsets **and** proof that the camera uses them — one read back over
+PTP, four read off the camera's own screen:
+
+| Field | Offset | Encoding | Application evidence |
+|---|---|---|---|
+| `videoformat` | `0x000A06` | format family + 3 | PTP read-back: `0x9408` → `3` |
+| WB colour temperature | `0x00D98E` | `u16` LE, Kelvin | **screen** → 5,000 K |
+| aperture | `0x00DA83` | `2·log2(N)` — f/8 → 6, f/11 → 7 | **screen** → f/8 |
+| shutter speed | `0x00DAA6` | `256 × Tv` — 1/125 → `0x0700`, 1/100 → `0x06AB` | **screen** → 1/100 |
+| shutter mode (speed / angle) | `0x002CBA` | `u8`: 0 = speed, 1 = angle | **screen** → unit switched to speed |
+
+All five went through the same sequence: export, edit, recompute the one checksum byte, `0x9422` → `0x2001`,
+re-export byte-identical to what we sent, then restore to a 0-byte diff. The last four were written in a single
+import and verified in one look at the camera, which is the strongest form of application evidence available
+for settings PTP cannot read.
+
+And two are **not in the blob at all**: AF mode (`0x02000071`) and drive mode (`0x02000081`) produce a 0-byte
+diff when changed in the menu. The config partition is a *subset* of the camera's settings, so this bypass can
+never reach them — a useful negative, and the correction to the earlier assumption that every refused field
+would be reachable "once its offset was found". → [docs/21 §7](docs/21-config-write-bypass.md)
 
 ### 4.1 Remaining directions
 
@@ -216,10 +253,13 @@ a read or code execution directly) and then cost:
 |---|---|---|---|
 | 1 | **Direct I/O trigger** | the only known route to arbitrary physical read; blocked by the camera's format-first USB admission | [05](docs/05-direct-io-backdoor.md), [12 §4](docs/12-status-and-roadmap.md) |
 | 2 | **`ptpip` 15740 pre-auth overflow** | single packet, `packet_length − 0x1C` into a 220-byte BSS buffer; needs Tether/LAN mode and a liveness check first | [19 §4](docs/19-s5-userspace-reverse.md) |
-| 3 | **Config import as a general settings writer** | the import path ignores the PTP write policy, so `0x9403`-rejected fields (`videoformat`) may be writable | [17 §12](docs/17-config-export-import.md) |
+| 3 | **Finish the settings map** | the bypass works (§4) and five fields are proven; exposure range is unmapped, and AF mode / drive mode are not in the blob at all | [21 §8](docs/21-config-write-bypass.md) |
 | 4 | **Blind `program` tail write + package recovery** | needs a verified dump before it can be safe; brick risk | [12 §4](docs/12-status-and-roadmap.md) |
 | 5 | **The 78 untested opcodes** | `0x9423`, `0x9607`, `0x9902`–`0x9904`, `0x9922`–`0x9924` are whole sub-surfaces | [15 §7](docs/15-ptp-opcode-map.md) |
 | 6 | **S5M2X `psm` / `cam.fcgi` / `ptpip` binaries** | every network question inherited from S5 is one binary away from an answer | [19](docs/19-s5-userspace-reverse.md) |
+
+Closed on 2026-12-01: **"config import as a general settings writer"** — it was direction 3 of this table, and
+it is now a verified capability rather than a hypothesis ([21](docs/21-config-write-bypass.md)).
 
 Full ranking and guardrails: [20 — Remaining directions](docs/20-remaining-directions.md). The live ledger is
 [docs/12](docs/12-status-and-roadmap.md).
@@ -268,6 +308,16 @@ read primitive.
 MC8xxx projects stall at "cannot decrypt `program`". The S5M2X-specific advantage is that we do not need
 the key at all — the write path bypasses it.
 
+**What is unique to the S5M2X here:** the config channel is documented publicly only as a *read* — the S1M2
+work calls `0x9421` and stops. We imported through `0x9422`, aimed it at fields the PTP write path rejects, and
+then verified the result **on the camera's own screen** for the four settings that have no PTP reader. To our
+knowledge the five offsets (`0x000A06`, `0x00D98E`, `0x00DA83`, `0x00DAA6`, `0x002CBA`), the four encodings,
+the "write policy lives in the command handler, not the store" conclusion and the coverage limit (AF mode and
+drive mode are not in the blob) are not published anywhere for this generation
+([21](docs/21-config-write-bypass.md)). It raises the project's level not at all — it is still a
+settings-partition write — but it moves a group of settings from "the API says no" to "the API says no, the
+camera does it anyway", and it maps which settings the camera persists at all.
+
 **On negative results:** the DC-S1M2 repositories publish a catalogue of dead ends, the closest prior art to
 [docs/13](docs/13-negative-results.md). Our **thirteen** are independent and hardware-tested; they confirm the
 IPC/service-mode class of dead end and add directions that public MC8xxx work has not covered (SD/USB exFAT
@@ -304,7 +354,8 @@ most directly saves other people time.
 │   ├── 17-config-export-import.md  0x9421/0x9422: second write primitive ★
 │   ├── 18-facteth-and-port-scan.md factory service + send-file chain (negative)
 │   ├── 19-s5-userspace-reverse.md  S5 cam.fcgi/psm/ptpip: what transfers
-│   └── 20-remaining-directions.md  what is left, ranked
+│   ├── 20-remaining-directions.md  what is left, ranked
+│   └── 21-config-write-bypass.md   0x9422 writes what 0x9403 refuses ★
 ├── tools/
 │   ├── updfmt/    parse / verify / repack UPD containers
 │   ├── ptp/       minimal PTP client + capability decoder
@@ -325,7 +376,7 @@ bootloader or the entry point of `program` bricks it.
 | **0** | Parse an official update package you downloaded yourself. `tools/updfmt/upd.py info/list/verify`. | none (offline) | n/a |
 | **1** | Read-only USB: enumerate PTP, dump capabilities (`tools/ptp`), read Wi-Fi menus. | none | n/a |
 | **2** | Reversible settings: `ROM BACKUP → DSC→SD` (export only). Compare the five `.TXT` files. | low | yes |
-| **3** | Config export → edit one byte → fix the checksum → `0x9422` import. **Always export the 8,969,677-byte baseline first** and keep a second copy; re-import it to roll back. | low | yes, with a baseline |
+| **3** | Config export → edit one byte → fix the checksum → `0x9422` import. **Always export the 8,969,677-byte baseline first** and keep a second copy; re-import it to roll back. This works for settings the PTP API refuses as well as for ones it accepts ([21](docs/21-config-write-bypass.md)). | low | yes, with a baseline |
 | **4** | Write the policy byte: edit `S5M2XF.TXT` (`Hc00`, 14th value → `0001`), then `SDALL→DSC(FORCE)`. Verify by re-exporting. Restore by writing the original files back. | medium | yes, if you kept the originals |
 | **5** | Custom package installation with a redirected `logical` field. Only in a region you can restore, and only after you have a verified dump of the target. | **high** | yes *if* the region is not on the boot path |
 | **6** | Anything touching `program` / loaders / bootloader. | **brick** | **no** |
@@ -386,10 +437,13 @@ third-party data was involved.
 * If you are a vendor reading this and want a coordinated note, open an issue. We will not publish
   anything that turns a DoS into remote code execution against third parties.
 * The **config import path** (`0x9422`) is a vendor feature, not a classic vulnerability, but it is an
-  undocumented **persistent write path with a 1-byte additive checksum and no signature**. The remediation we
-  would suggest is the obvious one: sign or MAC the config blob, and bind the import to the same privilege
-  level the export is exposed at. We document it because it is in the shipping firmware and because the
-  same channel is the safest write primitive an owner can use on their own body.
+  undocumented **persistent write path with a 1-byte additive checksum and no signature**. It also carries a
+  **write-policy bypass**: settings the camera's own `0x9403` command refuses (`0x201D`) are accepted through
+  the blob ([21](docs/21-config-write-bypass.md)). The remediation we would suggest has two parts — sign or
+  MAC the config blob and bind the import to the privilege level the export is exposed at, *and* apply the
+  same per-field write policy on import that `0x9403` applies on the command path. We document it because it
+  is in the shipping firmware and because the same channel is the safest write primitive an owner can use on
+  their own body.
 
 ---
 
@@ -402,8 +456,9 @@ Corrections with a source reference are very welcome — especially:
 * the S5M2X `psm` / `cam.fcgi` / `ptpip` binaries — every network question inherited from the S5 is one
   binary away from an answer ([docs/19](docs/19-s5-userspace-reverse.md)),
 * whether the production DTS enables any `snrtos*` node,
-* a **config-blob field map** for the fields `0x9403` refuses (menu change → export diff → offset), or a
-  corrected offset for any row of [docs/17 §7](docs/17-config-export-import.md),
+* a **config-blob field map** for the fields `0x9403` refuses (menu change → export diff → offset) — five are
+  mapped and proven in [docs/21](docs/21-config-write-bypass.md), two are proven absent from the blob, one is
+  still open — or a corrected offset for any row of [docs/17 §7](docs/17-config-export-import.md),
 * a read primitive (that is the whole game: see [docs/12](docs/12-status-and-roadmap.md)),
 * **negative results** — a direction you tested and closed, with the exact steps and data
   ([docs/13](docs/13-negative-results.md) is the format).
