@@ -13,8 +13,9 @@ firmware **V2.7**.
 This repository documents an **independent, owner-performed** teardown of the S5M2X firmware and its
 attack surface: how the update container is built, how the flash is laid out, what the vendor's GPL
 kernel source actually contains, and which interfaces are reachable from a PC, a memory card or a USB
-device. It ends at a **write primitive** — arbitrary plaintext to arbitrary flash addresses, verified on
-hardware — and stops short of code execution.
+device. It ends at **two independent write primitives** — arbitrary plaintext to arbitrary flash addresses
+through the update container, and a settings-partition write through the camera's own config import, both
+verified on hardware — and stops short of code execution.
 
 Nothing here is a "jailbreak" for someone else's camera. Every procedure was performed on the authors'
 own body, most of it is read-only or fully reversible, and the destructive steps are explicitly marked.
@@ -30,10 +31,11 @@ L3  read arbitrary memory (read primitive)          ❌
 L4  fully decrypt the firmware                      ❌
 ```
 
-> **The core conclusion:** in the MC8xxx generation the real bottleneck is not *"can we write"* but *"what do
-> we write"* — we can already place plaintext at any flash address, but we cannot read the existing contents,
-> so read-modify-write is impossible. Every remaining path (Direct I/O, IPC, exFAT, LDB) is chasing the same
-> goal: **a read primitive**.
+> **The core conclusion:** *"We now have two independent persistent flash write primitives. What we still
+> lack is a read primitive — that is the single missing piece."* In the MC8xxx generation the bottleneck is
+> not *"can we write"* but *"what do we write"*: we can place plaintext at any flash address, and we can
+> rewrite the settings partition, but we cannot read the existing contents, so read-modify-write is still
+> impossible. Every remaining path (Direct I/O, `ptpip`, IPC, exFAT, LDB) is chasing the same goal.
 
 ---
 
@@ -42,13 +44,15 @@ L4  fully decrypt the firmware                      ❌
 ```
 ✅  Firmware container fully parsed          (header, 92-byte TOC, CRC32, signature fields)
 ✅  Arbitrary plaintext flash write          (verified on hardware, forward + rollback)
+✅  Full PTP opcode map                      (111 enum members → 109 opcodes; 31 exercised)
+✅  Second persistent write primitive        (0x9421/0x9422 config import — no policy, no service mode)
 ✅  Full-tree kernel diff vs. vanilla 4.19   (273 added / 236 modified / 11 deleted files)
 ✅  USB host-side Direct I/O backdoor found  (vendor code, compiled in by default)
 ✅  SD-card exFAT kernel stack overflow      (7.6 KB controlled; SD path unreachable — see docs/13)
 ✅  PTP capability surface fully mapped      (151 objects, 0 hidden)
 ✅  Wi-Fi cam.cgi session established        (1140 menu items, 1053 writable settings)
-❌  Six candidate code-execution paths ruled out (SD/USB exFAT, fuzzing, LDB, IPC, service mode)
-❌  No code execution yet
+❌  Thirteen candidate paths ruled out       (six code-execution, seven settings/network directions)
+❌  No read primitive, no code execution
 ```
 
 | Result | Evidence | Detail |
@@ -64,6 +68,11 @@ L4  fully decrypt the firmware                      ❌
 | LDB media-database format | `[observed]` + `[inferred]` | [docs/09](docs/09-mediadb-format.md) |
 | Linux↔RTOS IPC surface | `[code-proven]` | [docs/10](docs/10-ipc-surface.md) |
 | Service mode / `pvc_mass_storage` | `[code-proven]` | [docs/11](docs/11-service-mode.md) |
+| Full PTP opcode map (111 enum → 109 opcodes) | `[code-proven]` + `[observed]` | [docs/15](docs/15-ptp-opcode-map.md) |
+| USB PTP read surface, incl. `0x9408` movie group | `[observed]` | [docs/16](docs/16-ptp-api-surface.md) |
+| Config export/import (`0x9421`/`0x9422`), second write primitive | `[observed]` | [docs/17](docs/17-config-export-import.md) |
+| `facteth` factory service + port scan (negative) | `[code-proven]` + `[observed]` | [docs/18](docs/18-facteth-and-port-scan.md) |
+| S5 user-space: what transfers, what does not | `[code-proven]` | [docs/19](docs/19-s5-userspace-reverse.md) |
 
 **Ruled out on 2026-11-30 — details in [docs/13](docs/13-negative-results.md)**
 
@@ -75,6 +84,18 @@ L4  fully decrypt the firmware                      ❌
 | LDB journal `index` | replay is real, but the index is bounded | [13 §4](docs/13-negative-results.md) |
 | Linux↔RTOS IPC | real bugs, all behind disabled nodes or local-only paths | [13 §5](docs/13-negative-results.md) |
 | Service mode / `pvc_mass_storage` | 3-endpoint SuperSpeed composite, not the 2-endpoint gadget | [13 §6](docs/13-negative-results.md) |
+
+**Closed in the second half — details in the linked documents**
+
+| ❌ Direction | Result | Detail |
+|---|---|---|
+| S5 user-space → the `0x2370` daemon | no USB service daemon in S5 at all: 2370/2382/2834, configfs/FFS and `usbd` are all absent. It is a generational move to Linux configfs+FFS | [19 §2](docs/19-s5-userspace-reverse.md) |
+| `facteth` factory service (retail) | `err_param`, ports 5325/5326/5327 never open, 0 outbound connections in 300 s | [18 §3](docs/18-facteth-and-port-scan.md) |
+| `X-LIGHTTPD-send-file` traversal | the send-file chain is real (455 KB menu XML) but the path is a model constant; `type` is exact-match | [18 §4–5](docs/18-facteth-and-port-scan.md) |
+| Six app-side opcodes over USB | `0x9105/06/09/0A/9114/9115` return `0x2005` — BLE/Wi-Fi only | [16 §5](docs/16-ptp-api-surface.md) |
+| `0x9921` LUT read over USB | `0x2005` for every parameter shape | [15 §6](docs/15-ptp-opcode-map.md) |
+| `0x9415` as a settings write | `0x201D`; read-back unchanged — `0x9403` remains the only PTP setting write | [16 §2](docs/16-ptp-api-surface.md) |
+| "`0x9421` is a hung interface" | wrong diagnosis — works in 5.32 s once the `0x9102` session is open | [17 §3.1](docs/17-config-export-import.md) |
 
 **Evidence levels used everywhere in this repo**
 
@@ -165,7 +186,47 @@ daemon, `g_ms` cannot even complete `SET_CONFIGURATION`.
 
 ---
 
-## 4. What we tried and ruled out
+## 4. Two write primitives
+
+After 2026-11-30 there are two independent, persistent ways to change what the camera stores — with very
+different gates and very different scopes.
+
+| | **Primitive A — update container** | **Primitive B — config import** |
+|---|---|---|
+| Mechanism | a UPD package with a `flags = 2` record whose `logical` address is redirected | `0x9422 [0x080000A2]` + the 8,969,677-byte CAMSET blob |
+| Preconditions | service mode → `ROM BACKUP → SDALL→DSC(FORCE)` sets policy `1` | a normal USB tether session (`0x1002` + `0x9102`) |
+| Writes to | **any flash address you name** | **the settings partition only**, at offsets the camera chooses |
+| Integrity gate | per-component SHA-256, container CRC32, ECDSA (skipped by policy `1`) | **one additive checksum byte** |
+| Granularity in the verified test | a 128 KiB component region | one byte |
+| Reversible | only where the camera exports a text backup | **yes** — re-import a saved export |
+| Verified | 64 KiB → 100 % `0xFF`; restore = 0-byte diff | photostyle applied, read back and persisted across a battery pull; restore = 0-byte diff |
+| Risk | **brick** if the target is on the boot path | settings corruption only |
+| Detail | [03](docs/03-arbitrary-flash-write.md), [14 §1](docs/14-what-worked.md) | [17](docs/17-config-export-import.md) |
+
+A is a general-purpose writer behind a high barrier. B is a low-barrier writer confined to one partition —
+it cannot name an address, cannot touch `eep_fix`/`program`, and cannot read flash. Neither primitive reads
+back the existing contents of flash or RAM.
+
+### 4.1 Remaining directions
+
+One piece is missing, and every live path ends at it — **a read primitive**. Ranked by value (can it produce
+a read or code execution directly) and then cost:
+
+| # | Direction | Why it is still open | Detail |
+|---|---|---|---|
+| 1 | **Direct I/O trigger** | the only known route to arbitrary physical read; blocked by the camera's format-first USB admission | [05](docs/05-direct-io-backdoor.md), [12 §4](docs/12-status-and-roadmap.md) |
+| 2 | **`ptpip` 15740 pre-auth overflow** | single packet, `packet_length − 0x1C` into a 220-byte BSS buffer; needs Tether/LAN mode and a liveness check first | [19 §4](docs/19-s5-userspace-reverse.md) |
+| 3 | **Config import as a general settings writer** | the import path ignores the PTP write policy, so `0x9403`-rejected fields (`videoformat`) may be writable | [17 §12](docs/17-config-export-import.md) |
+| 4 | **Blind `program` tail write + package recovery** | needs a verified dump before it can be safe; brick risk | [12 §4](docs/12-status-and-roadmap.md) |
+| 5 | **The 78 untested opcodes** | `0x9423`, `0x9607`, `0x9902`–`0x9904`, `0x9922`–`0x9924` are whole sub-surfaces | [15 §7](docs/15-ptp-opcode-map.md) |
+| 6 | **S5M2X `psm` / `cam.fcgi` / `ptpip` binaries** | every network question inherited from S5 is one binary away from an answer | [19](docs/19-s5-userspace-reverse.md) |
+
+Full ranking and guardrails: [20 — Remaining directions](docs/20-remaining-directions.md). The live ledger is
+[docs/12](docs/12-status-and-roadmap.md).
+
+---
+
+## 5. What we tried and ruled out
 
 Six directions looked like plausible code-execution paths. All six were checked on 2026-11-30 — on hardware
 where a probe was possible, in the shipping tree otherwise — and all six are dead. The full records —

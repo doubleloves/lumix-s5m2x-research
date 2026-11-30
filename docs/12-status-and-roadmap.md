@@ -1,8 +1,9 @@
 # 12 — Status, gaps and roadmap
 
-*Ledger as of 2026-11-30 (evening), firmware V2.7. This revision replaces the morning version: six candidate
-paths moved from "open" to **excluded** today ([13](13-negative-results.md)), and the write primitive was
-verified in both directions ([14 §1](14-what-worked.md)).*
+*Ledger as of 2026-11-30 (late night), firmware V2.7. This revision replaces the evening version: the PTP
+opcode map was completed (**111 enum members, 109 opcodes, 31 exercised**), the read-only USB surface was
+measured, a **second persistent write primitive** was found and verified (`0x9421`/`0x9422`), and the
+network/S5 directions were closed. Seven more directions moved from "open" to **excluded**.*
 
 ## 1. Where we are
 
@@ -19,13 +20,20 @@ MC8xxx generation does not: **469 EEPROM candidates** were tested against the en
 hits, and the S5 key fails on **157 MC8xxx components**. That is why every MC8xxx project, including this
 one, stalls at "cannot decrypt `program`".
 
-Our L1 is not a substitute for L4. We can **write** arbitrary plaintext to an arbitrary flash address, but we
-cannot read it back and we do not know what executes. The gap from L1 to L2 is therefore not "can we write" —
-it is **"what do we write"**, and that question needs a read primitive.
+Our L1 is no longer one primitive but **two independent persistent flash write primitives**:
+
+* **A — the update container** ([03](03-arbitrary-flash-write.md)): policy byte `1` + a plaintext record with
+  its `logical` address redirected. Writes any address, needs service mode, is blind.
+* **B — config import** ([17](17-config-export-import.md)): `0x9421` exports 8,969,677 bytes of settings,
+  `0x9422` takes them back. No service mode, no policy, no signature — one checksum byte. Confined to the
+  settings partition, but **verified to apply and to persist across a battery-pull power cycle**.
+
+Neither reads existing flash. The gap from L1 to L2 is therefore still **"what do we write"**, and that
+question needs a read primitive.
 
 ## 2. Verified
 
-### A. Container and static analysis
+### A. Container, static analysis, kernel
 
 | Item | State | Evidence |
 |---|---|---|
@@ -42,9 +50,13 @@ it is **"what do we write"**, and that question needs a read primitive.
 | Item | State | Evidence |
 |---|---|---|
 | Policy byte → `1` (`eep_fix + 0x1801A`) | ✅ via `SDALL→DSC(FORCE)` | [03 §3](03-arbitrary-flash-write.md) |
-| Arbitrary address + arbitrary plaintext | ✅ forward and rollback tested | [03 §4](03-arbitrary-flash-write.md) |
+| Arbitrary address + arbitrary plaintext (UPD) | ✅ forward and rollback tested | [03 §4](03-arbitrary-flash-write.md) |
 | Custom UPD build and installation | ✅ `pack --rehash`, round-trip byte-identical | [01 §7](01-firmware-container.md) |
 | One-shot lifetime of the policy | ✅ reset by any firmware update | [03 §3.4](03-arbitrary-flash-write.md) |
+| **Config export** `0x9421 [0x080000A2]` | ✅ **8,969,677 B**, 5.32 s, single data container | [17 §3](17-config-export-import.md) |
+| **Config import** `0x9422` round trip | ✅ `0x2001`, re-export 0-byte diff | [17 §6.1](17-config-export-import.md) |
+| **Real config write** (photostyle `0x0A6A`, ISO `0xC5AC`) | ✅ both applied and read back | [17 §6.2–6.3](17-config-export-import.md) |
+| **Config persists across power cycle** | ✅ value survives battery pull → flash | [17 §6.4](17-config-export-import.md) |
 | Recovery if the boot path is damaged | ❌ **none** | [02 §6](02-flash-layout.md) |
 
 ### C. Observation surfaces
@@ -52,20 +64,32 @@ it is **"what do we write"**, and that question needs a read primitive.
 | Item | State | Evidence |
 |---|---|---|
 | PTP capability map | ✅ 151 / 151 objects, 0 leftover bytes | [07](07-ptp-capabilities.md) |
+| **PTP opcode map** | ✅ **111 enum members → 109 opcodes** (34 standard + 75 vendor); **31 exercised** | [15](15-ptp-opcode-map.md) |
+| **USB read-only opcode probe** | ✅ 14 opcodes, 108 commands, 0 timeouts; `0x9408` reads the movie group | [16](16-ptp-api-surface.md) |
 | Wi-Fi `cam.cgi` | ✅ session, 1,140 menu items, 1,053 writable | [08](08-wifi-camcgi.md) |
+| `X-LIGHTTPD-send-file` return chain | ✅ confirmed — 455 KB `allmenu` XML returns through it | [18 §4](18-facteth-and-port-scan.md) |
 | Service mode / ROM BACKUP | ✅ export, `ID CHECK`, `FORCE`, policy write | [11](11-service-mode.md) |
+| S5 (MC801) user-space read | ✅ 859 files, 413 ELFs, full tree | [19](19-s5-userspace-reverse.md) |
 | RP2040 storage emulation | ✅ Windows mount, camera format + record | [14 §5](14-what-worked.md) |
 | Toolchain and reproducibility | ✅ pinned versions, UF2 from raw `.bin` | [14 §6](14-what-worked.md) |
 
 ### D. What "verified" does *not* include
 
 There is **no read primitive**, **no code execution**, **no decryption of `program`**, and **no recovery
-path**. A successful write does not imply any of the four.
+path**. Two writes do not imply any of the four. The config primitive reads **the settings partition only**;
+it is not a memory read.
 
 ## 3. Excluded
 
 | When | Direction | Why it is dead | Detail |
 |---|---|---|---|
+| late | S5 rootfs → the `0x2370` daemon | S5 has **no USB service daemon** (2370/2382/2834, configfs/FFS, `usbd`: all zero); it is a generational architecture change | [19 §2](19-s5-userspace-reverse.md) |
+| late | `facteth` factory service in retail mode | `err_param`, ports 5325/5326/5327 never open, 0 outbound in 300 s | [18 §3](18-facteth-and-port-scan.md) |
+| late | `X-LIGHTTPD-send-file` path traversal | the chain is real but the path is a **model constant**; `type` is exact-match; traversal 404 | [18 §4–5](18-facteth-and-port-scan.md) |
+| late | Six app-side opcodes over USB | `0x9105/06/09/0A/9114/9115` → **`0x2005`** — BLE/Wi-Fi only | [16 §5](16-ptp-api-surface.md) |
+| late | `0x9921` LUT read over USB | `0x2005` for four parameter shapes | [15 §6](15-ptp-opcode-map.md) |
+| late | `0x9415` as a settings write | `0x201D` on status and `0x06` families; read-back unchanged | [16 §2](16-ptp-api-surface.md) |
+| late | "`0x9421` is a hung interface" | **wrong diagnosis** — works in 5.32 s once `0x9102` opens the session | [17 §3.1](17-config-export-import.md) |
 | today | SD-card exFAT overflow | the card is parsed in ThreadX; the Linux driver never runs | [13 §1](13-negative-results.md) |
 | today | USB-stick exFAT | the camera refuses pre-authored filesystems and formats first | [13 §2](13-negative-results.md) |
 | today | Wi-Fi `cam.cgi` fuzzing | 1,560 requests, zero 5xx / `err_*` / timeouts | [13 §3](13-negative-results.md) |
@@ -81,7 +105,7 @@ path**. A successful write does not imply any of the four.
 
 ## 4. To verify — ranked by value × feasibility
 
-### P1 — Trigger the Direct I/O backdoor (highest value)
+### P1 — Trigger the Direct I/O backdoor (still the highest-value path)
 
 **Why:** the only known path to a **read** primitive without touching flash. Failure mode is a reboot; success
 would dump DRAM, including the loaded `program` and the AES key schedule.
@@ -91,7 +115,7 @@ make it format, mount and record to an emulated disk ([14 §5](14-what-worked.md
 
 **What is missing:** the camera reformats a pre-authored filesystem ([13 §2](13-negative-results.md)), so the
 44-byte `@@@@…####…$$$$` descriptor cannot simply sit in a disk image. It must be introduced into a page the
-camera writes back **after** mount — a filename, a metadata field we can influence, or a way to bypass the
+camera writes back **after** mount — a filename, a metadata field we can influence, or a way past the
 format-first policy.
 
 **Concrete next steps:**
@@ -104,24 +128,55 @@ format-first policy.
 
 **Effort:** days to weeks. **Risk:** low (RAM only), provided the address is never an MMIO register.
 
-### P2 — Install our own plaintext component through UPD
+### P2 — The `ptpip` 15740 pre-auth overflow
+
+**Why:** a **single packet, before authentication**, with `packet_length − 0x1C` bytes copied into a 220-byte
+BSS buffer ([19 §4](19-s5-userspace-reverse.md)). A standard Init packet is at most 80 bytes; anything over
+224 overflows. This is the hardest memory-corruption candidate the project has found, and it is on the network
+side rather than USB.
+
+**Why it is second:** the code is S5's (ARM32/3.18). S5M2X is aarch64/4.19 with a different `ptpip`, and
+15740 **does not listen in Wi-Fi AP mode** — the S5 code starts it from a Tether/LAN event. So the first step
+is liveness, not exploitation.
+
+**Next step:** in Tether/LAN mode, send **one well-formed** Init Command Request (`packet_length ≈ 0x50`) and
+watch for a type-2 Init Command Ack. Do not send a malformed length until the port answers and the S5M2X
+buffer layout is understood.
+
+**Risk:** **high** — the overflow itself is a guaranteed crash, possibly RCE. The liveness probe is low risk.
+
+### P3 — Use the config import as a general settings writer
+
+**Why:** the import path does **not** consult the PTP write policy. A field that `0x9403` rejects with
+`0x201D` — `videoformat` (`0x06000014`) is the obvious one — can be changed by editing the blob, once its
+offset is known. That would give settings the camera's own PTP path refuses to change, without service mode.
+
+**Why it is third:** it cannot read flash and cannot leave the settings partition, so it improves control, not
+the level. But it is cheap, safe and fully reversible.
+
+**Next step:** switch the recording family in the camera menu, export, diff against the baseline, import the
+changed byte with a recomputed checksum, read back with `0x9408`. A verified baseline export is the recovery
+path ([17 §12](17-config-export-import.md)).
+
+**Risk:** low. Keep the baseline; never edit record headers.
+
+### P4 — Install our own plaintext component through UPD
 
 **Why:** `flags = 2` plus policy `1` lets us place arbitrary bytes — including ARM32 code — at an arbitrary
 flash address, with only a SHA-256 we compute and a CRC32 we fix. In principle the camera can execute code we
 supplied without ever knowing the AES key.
 
-**Why it is second:** the write is blind. Replacing a live component needs its original contents (read
-primitive) or a target whose behaviour we can replace wholesale. The only clearly safe targets are regions
-the camera exports and restores (`xtk`, `kizu_data`), and they are data, not code. Overwriting a `postboot*`
-module or `program`'s entry is a **brick risk with no recovery**.
+**Why it is fourth:** the write is blind. Replacing a live component needs its original contents (read
+primitive) or a target whose behaviour we can replace wholesale. The only clearly safe targets are regions the
+camera exports and restores (`xtk`, `kizu_data`), and they are data, not code. Overwriting a `postboot*` module
+or `program`'s entry is a **brick risk with no recovery**.
 
 **Next step:** identify a component that is executed but whose full replacement is self-contained; verify the
-entry point and calling convention from the plaintext `postboot*` modules before writing anything. Until then
-this stays a capability, not an experiment.
+entry point and calling convention from the plaintext `postboot*` modules before writing anything.
 
 **Risk:** **brick**. Do not attempt before P1 succeeds or a verified dump of the target exists.
 
-### P3 — The RTOS side
+### P5 — The RTOS side
 
 **Why:** every surviving parser path ends in ThreadX — SD card, LDB, and the media scanner. The RTOS runs on
 the same A53 cluster but in a separate address space, so Linux mitigations do not apply. A bug there could be
@@ -139,6 +194,9 @@ is the next field to test ([09 §6](09-mediadb-format.md)).
 
 | Item | Why | Risk |
 |---|---|---|
+| The 78 untested PTP opcodes | `0x9423`, `0x9607`, `0x9902`–`0x9904`, `0x9922`–`0x9924` are whole sub-surfaces never touched ([15 §7](15-ptp-opcode-map.md)) | medium |
+| `0x9401`/`0x9417`/`0x9605` group IDs | three observation channels one real ID away from opening | low |
+| `cam.fcgi` Host-header overflow | S5's copy is dead code; S5M2X may have reconnected it — one packet tests it ([19 §6](19-s5-userspace-reverse.md)) | low to test |
 | LDB block `+4` `u16` and `FILEINFO.TBL` | the record-length field is the remaining parser candidate | card corruption |
 | `ipcufs` I6 with a deep directory tree | a path >519 bytes may oops the media scanner (DoS only) | card corruption |
 | PTP binary-container fuzzing | self-describing, cheap, never fuzzed | session loss |
@@ -146,12 +204,13 @@ is the next field to test ([09 §6](09-mediadb-format.md)).
 
 ## 5. The bottleneck, in one sentence
 
-> In the MC8xxx generation the real bottleneck is not **whether we can write** but **what to write**: we can
-> already place plaintext at any flash address, but we cannot read the existing contents, so read-modify-write
-> is impossible. Every remaining path — Direct I/O, IPC, exFAT, LDB — is chasing the same thing: **a read
-> primitive.**
+> We now have two independent persistent flash write primitives. What we still lack is a read primitive —
+> that is the single missing piece.
 
-A read primitive would collapse the remaining work:
+The first write primitive (UPD) is general but gated and blind. The second (config import) is ungated,
+reversible and self-verifying — but confined to the settings partition. Neither can read the existing
+contents of flash, so **read-modify-write on compiled code is still impossible**, and every remaining path
+ends in the same place:
 
 * read flash → read-modify-write on compiled code → L2;
 * read DRAM → dump `program` → recover the AES key schedule → L4;
@@ -170,6 +229,7 @@ locked, so the remaining effort goes into the one that is not.
 | 2026-11-30 (pm) | GPL kernel diff, exFAT audit, IPC audit, media-database format |
 | 2026-11-30 (evening) | **policy write + arbitrary flash write, verified both directions** |
 | 2026-11-30 (late) | six paths excluded: SD/USB exFAT, `cam.cgi` fuzzing, LDB index, IPC, service mode |
+| **2026-11-30 (late night)** | **PTP opcode map (111 → 109), USB read surface measured, config import verified as a second persistent write primitive, S5 user-space closed out** |
 | next | a read primitive (P1), then read-modify-write or code execution |
 
 ## 7. Comparison with public work
@@ -179,15 +239,16 @@ locked, so the remaining effort goes into the one that is not.
 | AES key public | ✅ | ❌ | ❌ | ❌ |
 | `program` decrypted | ✅ | ❌ | ❌ | ❌ |
 | Arbitrary flash write | ✅ (via key) | ❌ | **✅ (no key needed)** | ❌ |
+| Second persistent write (config import) | — | ❌ | **✅ (verified)** | reported `0x9421` export only |
 | Kernel diff published | — | ❌ | **✅** | ❌ |
 | Direct I/O backdoor documented | ❌ | ❌ | **✅** | ❌ |
 | exFAT stack overflow documented | — | ❌ | **✅** | ❌ |
-| PTP map | partial | partial | **✅ 151/151** | partial |
-| Hardware-tested negative results | — | — | **✅ 6 directions** | catalogue of dead ends |
+| PTP map | partial | partial | **✅ 151/151 + 109 opcodes** | partial |
+| Hardware-tested negative results | — | — | **✅ 13 directions closed** | catalogue of dead ends |
 
 The S5 is far ahead because its key is in the firmware. Among MC8xxx bodies we are not aware of any public
-work with a write primitive, a full kernel audit, a compiled capability map, or a published set of
-hardware-tested negative results.
+work with two write primitives, a full kernel audit, a compiled capability map, a complete opcode map, or a
+published set of hardware-tested negative results.
 
 ## 8. How to help
 
@@ -198,7 +259,9 @@ The most valuable contributions, in order:
    frame-layout work on the exFAT overflow, and for understanding what is actually loaded.
 3. **The production DTS**: does it enable any `snrtos*` node? Does it mount `ipcufs` on the SD path?
 4. **A way to decrypt `program`** or a proven `program` dump — the MC8xxx key gap.
-5. **Corrections and negative results.** "I tried X and it did not work, here is the log" is as useful as a
+5. **The S5M2X `psm`/`cam.fcgi`/`ptpip` binaries** — every network question in [19](19-s5-userspace-reverse.md)
+   is one binary away from an answer.
+6. **Corrections and negative results.** "I tried X and it did not work, here is the log" is as useful as a
    success; the format is [13](13-negative-results.md).
 
 Keep the evidence tags (`[code-proven]`, `[observed]`, `[inferred]`, `[public]`); an untagged claim is treated

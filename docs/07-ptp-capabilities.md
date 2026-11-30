@@ -37,9 +37,15 @@ ID. After 0x9102, the private operations become available. `[observed]`
 | `0x9414` | GetParamInfo | `[object]` | value-only objects (status family) |
 | `0x9415` | SetParamInfo | `[object]` + data | write path for parameter objects |
 
-Blocked on this firmware: `0x9421 ExportConfigFile` (`0x2002`), `0x9105/0x9106 GetTagListInfo`
-(`0x2005`), `0x9109 GetParamNum` (`0x2005`). Those belong to the app/BLE side and are not exposed over
-USB tether mode. `[observed]`
+Blocked on this firmware: `0x9105/0x9106 GetTagListInfo` (`0x2005`), `0x9109 GetParamNum` (`0x2005`),
+`0x9415 SetParamInfo` for the status family (`0x201D`). Those belong to the app/BLE side and are not exposed
+over USB tether mode. `[observed]`
+
+> **Update (late 2026-11-30):** the list above was a partial view. `Ls6/z` in the LUMIX Lab APK holds the
+> complete enum — **111 members, 109 opcodes** — and `0x9421 ExportConfigFile` is **not** blocked: it works
+> under the `0x9102` session and returns an 8,969,677-byte config blob, which `0x9422` can write back. See
+> [15 — PTP opcode map](15-ptp-opcode-map.md), [16 — USB PTP API surface](16-ptp-api-surface.md) and
+> [17 — Config export and import](17-config-export-import.md).
 
 ---
 
