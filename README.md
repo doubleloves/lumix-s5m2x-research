@@ -6,6 +6,11 @@ firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
+> **2026-12-01 deep-dive series:** 30 Chinese-language reports are indexed in
+> [docs/README.md](docs/README.md) — firmware walkthrough, key recovery (key withheld), PDAF gating,
+> IMX410 readout modes, colour-pipeline diff, hidden features — plus two interactive explainers in
+> [visual/](visual/).
+
 ---
 
 ## 1. What this project is
@@ -21,15 +26,16 @@ bypass**: it changes settings that the camera's own `0x9403` write command refus
 Nothing here is a "jailbreak" for someone else's camera. Every procedure was performed on the authors'
 own body, most of it is read-only or fully reversible, and the destructive steps are explicitly marked.
 
-**Current state: L1 of L5.** See [docs/12-status-and-roadmap.md](docs/12-status-and-roadmap.md) for the
-level scale and the remaining gap.
+**Current state: L1 + L4 of L5.** See [docs/12-status-and-roadmap.md](docs/12-status-and-roadmap.md) for
+the level scale and the remaining gap. The scale is not strictly linear: decryption was reached offline,
+while code execution and an on-device read primitive are still missing.
 
 ```
 L0  download + unpack firmware                      ✅
 L1  write arbitrary flash (any address, plaintext)  ✅  ← we are here
 L2  execute custom code                             ❌
 L3  read arbitrary memory (read primitive)          ❌
-L4  fully decrypt the firmware                      ❌
+L4  fully decrypt the firmware                      ✅  offline; key withheld (see docs/127)
 ```
 
 > **The core conclusion:** *"We now have two independent persistent flash write primitives. What we still
@@ -354,8 +360,13 @@ most directly saves other people time.
 │   ├── 17-config-export-import.md  0x9421/0x9422: second write primitive ★
 │   ├── 18-facteth-and-port-scan.md factory service + send-file chain (negative)
 │   ├── 19-s5-userspace-reverse.md  S5 cam.fcgi/psm/ptpip: what transfers
-│   ├── 20-remaining-directions.md  what is left, ranked
-│   └── 21-config-write-bypass.md   0x9422 writes what 0x9403 refuses ★
+│   ├── 20-remaining-directions.md    what is left, ranked
+│   ├── 21-config-write-bypass.md   0x9422 writes what 0x9403 refuses ★
+│   ├── README.md                   index for the 2026-12-01 Chinese deep-dive series
+│   └── 127..158-*.md               30 Chinese reports (see docs/README.md)
+├── visual/
+│   ├── pdaf-explained.html         11-act PDAF animation (Chinese)
+│   └── ai-af-dataflow.html         AI-AF data-flow diagram (Chinese)
 ├── tools/
 │   ├── updfmt/    parse / verify / repack UPD containers
 │   ├── ptp/       minimal PTP client + capability decoder
@@ -399,6 +410,11 @@ build and inspect files.
   Wi-Fi credentials, **no config-blob contents**. The config documentation gives offsets, record formats and
   the checksum algorithm; it does not publish the captured 8.97 MB blob or the camera's identity strings.
   The samples in `data/` are synthetic and labelled as such.
+* **No AES key material.** The S5M2X update-container key is not published. The Chinese series identifies it
+  only by fingerprint `1948cf9f9517602f`, its parameters and the recovery method; the 16-byte key stays local.
+* **No third-party unpublished material.** Three reports in the 2026-12-01 series (126, 129, 157) are
+  withheld because they analyse or paraphrase another researcher's unpublished repository, including
+  banding measurements and DCTL files. Only conclusions are cited; the reports themselves are not copied.
 * **No turnkey exploitation.** The exFAT generator produces a *verification image* for a camera you own;
   it is a DoS probe, not a weapon. The write-path documentation gives the mechanism and the field layout,
   not a one-command "patch any S5M2X" script.

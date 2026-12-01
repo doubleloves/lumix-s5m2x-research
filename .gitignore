@@ -26,6 +26,22 @@ rom_backup/
 rom_backup_*/
 extracted/
 comps/
+unpacked/
+analysis/comps/
+analysis/keys/
+*.ko
+*.elf
+vmlinux*
+
+# keys and credentials: never commit these
+keys/
+*KEY*
+*.key
+*.pem
+*.pfx
+id_rsa*
+.env
+credentials*
 
 # editor / OS noise
 .vscode/
