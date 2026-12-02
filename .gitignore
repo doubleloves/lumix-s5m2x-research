@@ -36,6 +36,7 @@ vmlinux*
 # keys and credentials: never commit these
 keys/
 *KEY*
+!docs/216-sys_key_service2函数体逆向.md
 *.key
 *.pem
 *.pfx

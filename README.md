@@ -6,7 +6,7 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **Chinese research series — three batches, 71 reports.** Full index: [docs/README.md](docs/README.md)
+> **Chinese research series — four batches, 93 reports.** Full index: [docs/README.md](docs/README.md)
 > and [docs/INDEX.md](docs/INDEX.md).
 > *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
 > IMX410 readout modes, colour-pipeline diff, hidden features.
@@ -17,7 +17,12 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 > **the absence of any recovery channel**, **confirmation of the S5M2 model key**, the bandwidth
 > ceiling, runtime memory patching in the emulator, how DFD/PDAF are actually arbitrated, the SD-card
 > speed-negotiation bug, and full version-by-version firmware comparison.
-> Two interactive explainers live in [visual/](visual/), four figures in [images/](images/).
+> *Batch 4 (2026-12-02, late, 23 reports)* — the emulator gets **past the first screen**; a lens model
+> and the lens command/response handshake; independent QEMU verification of the **U-Boot SD-boot patch**
+> (and the address bug that made the first version silently useless); the **EL3/SMC** entry point;
+> 32-bit DRAM aliasing; EEPROM backup forensics (`policy=1` confirmed); an **8-byte SD-driver fix**;
+> and a survey of public work on this generation.
+> Four interactive explainers live in [visual/](visual/), eleven figures in [images/](images/).
 
 ---
 
@@ -68,9 +73,10 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | Write primitives | ✅ two | arbitrary flash address (policy-gated) + settings partition (no gate) |
 | Read primitive | ❌ | every remaining path ends here |
 | Code execution on device | ❌ | runtime patching works in the emulator, not on hardware |
-| Emulator | ✅ stable boot | real S5M2X firmware 7/7 combinations; `uid=0` shell over UART `0xE700070` |
-| Recovery channel | ❌ **none** | no UPD key combo, no bootloader USB download, service mode is not a recovery entry |
-| Reports | ✅ 71 public | numbered 126–201 (1–125 are earlier internal records, not published) |
+| Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
+| Recovery channel | ❌ **none** | no UPD combo, no bootloader USB download; a corrected U-Boot SD-boot patch exists but is not a recovery channel |
+| Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
+| Reports | ✅ 93 public | numbered 126–229 (1–125 are earlier internal records, not published) |
 
 ---
 
@@ -149,6 +155,13 @@ That is exactly what the emulator shows when `compress_pr` is deliberately corru
 instruction, the Linux kernel still comes up, and user space stalls waiting for RTOS — no camera process
 ever starts. → [docs/177](docs/177-模拟器剩余验证.md), [docs/175](docs/175-真机改动变砖风险评估.md)
 
+**Batch 4 built the missing piece — and then found the bug in it.** The 409 B SD-first U-Boot script was
+verified end-to-end in a minimal QEMU machine; its first version loaded `KERNEL.BIN` / `DTB.BI` outside
+U-Boot's known DRAM, so `fatload` was rejected and the boot silently fell back to NAND. The corrected
+addresses (`0x404000000` / `0x40C000000`) boot. It is still **not** a recovery channel: U-Boot sits on the
+same critical path as `compress_pr`, and no one has shown that the update UI survives a dead Linux/PSM.
+→ [docs/207](docs/207-SD卡启动与恢复通道方案.md), [docs/225](docs/225-U-Boot补丁的独立验证.md), [docs/223](docs/223-刷自制固件完整方案.md)
+
 ### 3.6 Features that exist but are not offered: the gate is in the product, not the silicon
 
 - **5.7K ProRes RAW**: the firmware really contains four modes (`5728×3024`, 2769 / 2310 / 2217 / 2215 Mbps)
@@ -198,6 +211,12 @@ Practical answer: **a UHS-II card bypasses it** (UHS-II is probed on a separate 
 → [docs/179](docs/179-SD卡速度协商BUG分析.md), [docs/180](docs/180-SD卡BUG深入分析.md),
 [docs/181](docs/181-SD卡为什么会卡.md)
 
+**Batch 4 explains the escape hatch — and its own trap.** Both slots support UHS-II; `sdd.ko` contains the
+complete stack (196 `MD_SD*U2_*` functions), and mode 6 bypasses the UHS-I 5→0 ladder. Measured 137 MB/s
+is above the 104 MB/s UHS-I ceiling. But one UHS2 transfer error clears bit 6 and silently drops back to
+UHS-I. The root cause of the UHS-I bug is only **8 bytes** in `sdd.ko` (`0x31A8`, `0x2DD20`, optional
+`0xD3E4`). → [docs/218](docs/218-SD卡UHS-II补齐分析.md), [docs/229](docs/229-SD卡检测逻辑可改性调研.md)
+
 ### 3.9 Version archaeology and keys
 
 - **No versions are missing.** S5M2X has 13 public versions (V1.1.2–V2.7.4) and S5M2 has 14 (1.1.5–3.7.4);
@@ -236,12 +255,40 @@ validated; "it boots" is not "it works".
 → [docs/166](docs/166-s5m2-emulator部署.md), [docs/172](docs/172-S5M2X模拟器握手修复.md),
 [docs/173](docs/173-S5M2X模拟器改动验证.md), [docs/185](docs/185-模拟器能力极限.md)
 
+**Batch 4 pushed it past the first screen.** Six `ret` presses plus one `wheel-up` after cold boot take it
+from "Please set the time zone" into live view (3/3), and the DFD per-frame service then runs at ~5 Hz.
+But AF still does not start: there is no lens model, the camera stays in MF/BODY, and `IAFPTSK` sits
+blocked on an IAF mailbox that nobody posts to. The lens itself was then brought up: toggling
+`0x0DFFB000` bit 2 and answering `0x2AB → 0x002A` gets `attached=1` and a live viewfinder, but AF remains
+gated on lens type/capability.
+→ [docs/221](docs/221-模拟器过首屏与AF观测.md), [docs/222](docs/222-镜头模型与AF跑通.md),
+[docs/226](docs/226-镜头协议逆向与AF跑通.md), [docs/227](docs/227-AF任务创建条件与喂帧.md)
+
 ### 3.11 The rest of the surface is local or dead
 
 `ipcufs` is the only live Linux↔RTOS channel; all 24 `/dev/snrtos*` nodes are `status = "disabled"` in the
 product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the service-mode personality
 (`0x2370`). The `0x9108` capability surface is exactly 151 objects, no more.
 → [docs/07](docs/07-ptp-capabilities.md), [docs/10](docs/10-ipc-surface.md), [docs/11](docs/11-service-mode.md)
+
+### 3.12 Batch 4: EL3, SMC, and where the memory actually is
+
+- `0x0820CC2C` is not a function: it is entry `+0x400` (lower-EL AArch64 synchronous exception) of
+  `VBAR_EL3 = 0x0820C800`, and its 12th instruction is the only `bl` to the PSCI/SiP dispatcher. Any SMC passes it.
+- "Taking a photo produces an SMC" is false. The RTOS has only three `smc` instructions (PSCI
+  `CPU_OFF`/`SYSTEM_OFF`/`CPU_ON`); the SMC stream on hardware comes from Linux `sdd.ko` writing the NoC window
+  around SD DMA. The 23:40 test proved "that photo did not write the card", not "the entry is wrong".
+- Service mode's 32-bit address field cannot reach DRAM at `0x4_0000_0000`; the practical read path is an EL3
+  stub plus `0x5C` block reads at 250–333 KB/s. The RTOS's live state is concentrated in a **54.92 MiB** window
+  (`PA 0x4_1464EE20–0x4_17D3A5F0`), so 55 MiB is enough for all TCBs, queues and stacks.
+- A 32-bit CPU alias to DRAM is ~85% unlikely; `0x0` reads back as loader SRAM. If the probe hits, a full dump is
+  20–25 min; if not, a burst stub gives 22–55 min depending on batch size.
+- The GPU is a **Vivante GC355-class 2D/OpenVG** core, not Takumi GV380; there is no 3D and Linux has no
+  DRM/`/dev/dri`.
+
+→ [docs/210](docs/210-服务模式与易失RAM补丁操作手册.md), [docs/212](docs/212-RTOS观测方案.md),
+[docs/224](docs/224-DRAM别名探针与dump准备.md), [docs/228](docs/228-EL3入口与SMC触发方式.md),
+[docs/219](docs/219-GPU型号确认.md)
 
 ---
 
@@ -311,12 +358,11 @@ One piece is missing, and every live path ends at it — **a read primitive**.
 | Six app-side opcodes over USB | a hidden write surface | `0x9105/06/09/0A/9114/9115` all return `0x2005` — BLE/Wi-Fi only |
 | `0x9415` as a settings write | a second write entry | `0x201D`; `0x9403` remains the only working PTP settings write |
 | AF mode / drive mode via config import | reachable once the offset was found | a **0-byte** blob diff — they are not in the settings partition |
-| S9 plaintext components as a way in | executable content in the plaintext parts | its 13 "plaintext" components are 4 empty + 9 constant blocks — **zero executable bytes** |
 
 Every direction had a genuine bug or a genuine code path; every one failed on **reachability**. The distance
 between "a vulnerability exists" and "a vulnerability is reachable" was measured in operating systems,
 admission policies, transports and device-tree `status` strings — not in exploit mitigations.
-→ [docs/13](docs/13-negative-results.md), [docs/186](docs/186-S9明文组件与破解可行性.md)
+→ [docs/13](docs/13-negative-results.md)
 
 ---
 
@@ -349,19 +395,26 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 ├── README.zh-CN.md           Chinese translation
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (three batches, 71 reports)
+│   ├── README.md             Chinese series index (four batches, 93 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
 │   ├── 127..173-*.md         batches 1–2 (44 Chinese reports)
-│   └── 174..201-*.md         batch 3 (27 Chinese reports)
+│   ├── 174..201-*.md         batch 3 (27 Chinese reports)
+│   └── 202..229-*.md         batch 4 (23 Chinese reports)
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
 │   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
-│   └── 198-fig1-timeline.svg/.png    S5M2 14 versions vs S5M2X 13 versions timeline
+│   ├── 198-fig1-timeline.svg/.png    S5M2 14 versions vs S5M2X 13 versions timeline
+│   ├── 202-fig1-cnr-v11-v20.png      V-Log CNR V1.1 vs V2.0
+│   ├── 218-SD卡UHS-II.svg/.png       UHS-II hardware, paths and speed table
+│   ├── 219-gpu-with/without.png      emulator UI with and without the GPU model
+│   └── sd-card-explained-preview.png explainer preview
 ├── visual/
 │   ├── pdaf-explained.html           11-act PDAF explainer (Chinese)
-│   └── ai-af-dataflow.html           AI-AF data-flow diagram (Chinese)
+│   ├── ai-af-dataflow.html           AI-AF data-flow diagram (Chinese)
+│   ├── vlog-cnr-explained.html       9-act V-Log chroma-NR explainer (Chinese)
+│   └── sd-card-explained.html        11-act SD-card / UHS-II explainer (Chinese)
 ├── tools/
 │   ├── updfmt/    parse / verify / repack UPD containers
 │   ├── ptp/       minimal PTP client + capability decoder
@@ -406,6 +459,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-01 | 127–158 (30) | firmware white-box, AF root cause, colour-pipeline diff, hidden features | `896b4cc` |
 | 2026-12-02 | 160–173 (14) | emulator on real firmware, NBG/Acuity toolchain, DFD-off patch, user manual | `d835c41` |
 | 2026-12-02 | 174–201 (27) | **image-quality case closed** (V-Log CNR 148→1023), **no recovery channel**, **S5M2 key confirmed**, ≈10.6 Gbps backend, runtime memory patching, DFD/PDAF arbitration, SD-card bug | `a2d67b1` |
+| 2026-12-02 | 202–229 (23) | emulator past first screen, lens handshake, **U-Boot SD-boot patch verified and fixed**, **EL3/SMC entry**, 32-bit DRAM alias, EEPROM backup (`policy=1`), 8-byte SD-driver fix, public-work survey | `XXXXXXX` |
 
 ---
 
@@ -419,6 +473,10 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 * **No third-party unpublished material.** Three reports (126 / 129 / 157) are withheld because they analyse
   another researcher's private repository; passages in batch 3 that touch the same work are **paraphrased**,
   with no repository name, internal path, filename or quoted line.
+* **No material on non-target bodies.** Sibling-model research stays out of the public tree; reports
+  213 / 216 / 208 are trimmed accordingly, and batch-3 report 186 has been withdrawn.
+* **No server credentials.** Public IPs, SSH accounts and passwords are replaced with
+  `<emulator-host>` / `<user>` / `[REDACTED]`; only RFC1918 lab addresses remain where needed.
 * **No turnkey exploitation.** The exFAT generator produces a *verification image* for a camera you own.
 * **No instructions for attacking a device you do not own.**
 

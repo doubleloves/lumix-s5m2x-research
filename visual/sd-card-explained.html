@@ -1,0 +1,3253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e14">
+<title>卡越快，怎么反而越卡？· 松下 S5M2X SD 速度协商机制</title>
+<style>
+/* =============================================================================
+   00 / 基础视觉系统 —— 与 pdaf-explained / vlog-cnr-explained 同一套
+   ============================================================================= */
+:root{
+  --bg:#0a0e14;
+  --bg-deep:#070a0f;
+  --panel:#0d141d;
+  --panel-2:#111a25;
+  --panel-3:#0a1017;
+  --line:rgba(148,163,184,.14);
+  --line-soft:rgba(148,163,184,.08);
+  --line-strong:rgba(148,163,184,.28);
+  --text:#e2e8f0;
+  --muted:#93a2b5;
+  --dim:#5f7084;
+  --blue:#3b82f6;
+  --blue-hi:#7db2ff;
+  --red:#ef4444;
+  --red-hi:#ff8b8b;
+  --green:#22c55e;
+  --green-hi:#86efac;
+  --amber:#f59e0b;
+  --amber-hi:#ffd166;
+  --cyan:#67e8f9;
+  --font:"SF Mono","Cascadia Code","Cascadia Mono",Consolas,"Roboto Mono","Noto Sans Mono CJK SC","Microsoft YaHei",monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --radius:12px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{color-scheme:dark}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font);font-size:13px;line-height:1.6;
+  overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--amber);outline-offset:3px;
+}
+::selection{background:rgba(245,158,11,.24);color:#fff}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+[hidden]{display:none!important}
+
+/* 环境层 */
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+.backdrop::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(ellipse 46% 40% at 72% 6%,rgba(59,130,246,.12),transparent 64%),
+    radial-gradient(ellipse 48% 42% at 12% 100%,rgba(245,158,11,.055),transparent 66%),
+    radial-gradient(ellipse 36% 36% at 94% 88%,rgba(239,68,68,.045),transparent 62%);
+}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(148,163,184,.052) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.052) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 80% 74% at 50% 42%,#000 24%,transparent 80%);
+  opacity:.7;
+}
+.bg-scan{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 4px);
+  opacity:.34;mix-blend-mode:soft-light;
+}
+.bg-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 44%,rgba(3,6,10,.62) 100%)}
+
+/* =============================================================================
+   01 / 骨架、顶栏
+   ============================================================================= */
+.app{position:relative;z-index:1;height:100svh;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.topbar{
+  position:relative;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:12px clamp(16px,3.2vw,48px);border-bottom:1px solid var(--line);
+  background:rgba(9,13,19,.78);backdrop-filter:blur(16px) saturate(120%);
+}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,158,11,.3) 24%,rgba(148,163,184,.11) 68%,transparent);
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{
+  position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:9px;display:grid;place-items:center;
+  border:1px solid rgba(148,163,184,.28);
+  background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 45%),#101822;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.3);
+  font-size:10px;font-weight:700;letter-spacing:.02em;color:var(--text);
+}
+.brand-mark::before,.brand-mark::after{content:"";position:absolute;background:var(--line-strong)}
+.brand-mark::before{width:18px;height:1px;top:7px;left:6px}
+.brand-mark::after{width:1px;height:18px;left:7px;top:6px}
+.brand-mark i{position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(245,158,11,.8)}
+.brand-copy{min-width:0}
+.eyebrow{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:8px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.eyebrow .slash{color:rgba(148,163,184,.35)}
+.brand h1{margin:2px 0 0;font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1 em{font-style:normal;color:var(--amber)}
+.top-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;letter-spacing:.1em;white-space:nowrap}
+.status .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(34,197,94,.7);animation:softBlink 2.4s ease-in-out infinite}
+.status .sep{width:1px;height:13px;background:var(--line);margin:0 2px}
+.status b{font-weight:500;color:var(--text)}
+.notes-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 11px;
+  border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:9px;letter-spacing:.08em;
+  background:rgba(255,255,255,.018);transition:color .2s,border-color .2s,background .2s;
+}
+.notes-btn svg{width:13px;height:13px;flex:0 0 auto}
+.notes-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.055)}
+@keyframes softBlink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* =============================================================================
+   02 / 舞台、幕、通用文字
+   ============================================================================= */
+.stage{position:relative;min-height:0;overflow:hidden}
+.scene{
+  position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(9px);
+  transition:opacity .42s ease,transform .58s var(--ease),visibility 0s linear .42s;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent;
+}
+.scene::-webkit-scrollbar{width:6px;height:6px}
+.scene::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.scene.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;z-index:2;transition:opacity .45s ease,transform .65s var(--ease),visibility 0s}
+.scene-inner{
+  width:100%;max-width:1360px;min-height:100%;margin:0 auto;
+  padding:clamp(14px,2.2vh,28px) clamp(16px,3.4vw,48px);
+  display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);
+  align-items:center;gap:clamp(22px,3vw,46px);
+}
+.scene-copy{position:relative;z-index:2;align-self:center;min-width:0}
+.kicker{display:flex;align-items:center;gap:11px;color:var(--dim);font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:clamp(12px,1.9vh,19px)}
+.act-no{
+  display:inline-flex;align-items:center;justify-content:center;min-width:51px;height:23px;padding:0 8px;
+  border:1px solid rgba(245,158,11,.32);border-radius:3px;color:var(--amber);
+  background:rgba(245,158,11,.045);font-size:9px;letter-spacing:.12em;
+}
+.kicker .thin{flex:1;max-width:24px;height:1px;background:var(--line)}
+.scene-copy h2{margin:0 0 clamp(12px,1.8vh,19px);font-size:clamp(25px,2.55vw,36px);font-weight:600;letter-spacing:-.055em;line-height:1.2;text-wrap:balance}
+.hl-red{color:var(--red-hi);text-shadow:0 0 24px rgba(239,68,68,.22)}
+.hl-green{color:var(--green-hi);text-shadow:0 0 24px rgba(34,197,94,.2)}
+.hl-blue{color:var(--blue-hi);text-shadow:0 0 24px rgba(59,130,246,.24)}
+.hl-amber,.accent{color:var(--amber-hi);text-shadow:0 0 24px rgba(245,158,11,.22)}
+.scene-copy p.lead{margin:0 0 clamp(13px,1.9vh,20px);max-width:35em;color:#b0bdcb;font-size:clamp(13px,1.05vw,14.5px);line-height:1.88;letter-spacing:-.01em}
+.scene-copy p.lead strong{color:var(--text);font-weight:600}
+.scene-copy p.lead em{font-style:normal;color:var(--amber-hi)}
+.plain{
+  position:relative;margin:0 0 clamp(12px,1.7vh,18px);padding:10px 12px 10px 14px;
+  border:1px solid rgba(245,158,11,.18);border-left:2px solid rgba(245,158,11,.65);
+  border-radius:0 8px 8px 0;background:rgba(245,158,11,.045);
+}
+.plain .tag{display:inline-flex;align-items:center;gap:5px;margin-bottom:3px;color:var(--amber);font-size:8px;letter-spacing:.18em;text-transform:uppercase}
+.plain .tag::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(245,158,11,.7)}
+.plain p{margin:0;color:#c7c2b5;font-size:11.5px;line-height:1.78;letter-spacing:.005em}
+.plain p b{color:#f4e6c8;font-weight:600}
+.footnote{color:var(--muted);font-size:9.5px;line-height:1.7;margin:12px 0 0;letter-spacing:.01em;opacity:.8}
+.footnote b{color:var(--muted);font-weight:500}
+.footnote .amp{color:var(--amber)}
+.footnote .grn{color:var(--green-hi)}
+.footnote .rd{color:var(--red-hi)}
+.reveal{opacity:0;transform:translateY(9px)}
+.scene.is-active .reveal{animation:copyUp .72s var(--ease) both;animation-delay:var(--delay,.05s)}
+@keyframes copyUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.app.is-paused .scene.is-active .pulse{animation-play-state:paused}
+
+/* =============================================================================
+   03 / 视觉区、面板
+   ============================================================================= */
+.visual{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.panel{
+  position:relative;min-width:0;border:1px solid var(--line);border-radius:var(--radius);
+  background:
+    radial-gradient(120% 100% at 100% 0%,rgba(59,130,246,.06),transparent 55%),
+    linear-gradient(180deg,rgba(17,26,37,.92),rgba(10,16,23,.95));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 22px 60px rgba(0,0,0,.34);
+  overflow:hidden;
+}
+.panel::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(130deg,rgba(255,255,255,.05),transparent 26%);opacity:.6}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;border-bottom:1px solid var(--line);
+  color:var(--muted);font-size:8px;letter-spacing:.14em;text-transform:uppercase;background:rgba(7,12,18,.36);position:relative;z-index:1;
+}
+.panel-head>span:first-child{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led{display:inline-block;width:5px;height:5px;border-radius:50%;flex:0 0 auto}
+.led.amber{background:var(--amber);box-shadow:0 0 9px rgba(245,158,11,.8)}
+.led.green{background:var(--green);box-shadow:0 0 9px rgba(34,197,94,.8)}
+.led.red{background:var(--red);box-shadow:0 0 9px rgba(239,68,68,.8)}
+.led.blue{background:var(--blue);box-shadow:0 0 9px rgba(59,130,246,.8)}
+.hud-code{color:var(--dim);font-size:7.5px;letter-spacing:.1em;white-space:nowrap}
+.panel-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 13px;border-top:1px solid var(--line-soft);
+  color:var(--dim);font-size:8px;letter-spacing:.06em;line-height:1.5;background:rgba(7,11,17,.28);
+}
+.panel-foot .amber{color:var(--amber)}
+.panel-foot .red{color:var(--red-hi)}
+.panel-foot .green{color:var(--green-hi)}
+.panel-body{padding:12px;position:relative;z-index:1}
+.stage-canvas{display:block;width:100%;aspect-ratio:820/430;border-radius:8px;background:rgba(6,10,15,.42);cursor:default}
+.stage-canvas.is-click{cursor:pointer}
+.canvas-note{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 0;color:var(--dim);font-size:8px;letter-spacing:.04em}
+.canvas-note .amber{color:var(--amber)}
+.canvas-note .red{color:var(--red-hi)}
+.canvas-note .green{color:var(--green-hi)}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border-radius:3px;border:1px solid var(--line);color:var(--muted);font-size:8px;line-height:1.4;letter-spacing:.06em;white-space:nowrap}
+.tag.amber{border-color:rgba(245,158,11,.28);color:var(--amber);background:rgba(245,158,11,.045)}
+.tag.red{border-color:rgba(239,68,68,.3);color:var(--red-hi);background:rgba(239,68,68,.05)}
+.tag.green{border-color:rgba(34,197,94,.28);color:var(--green-hi);background:rgba(34,197,94,.045)}
+.tag.blue{border-color:rgba(59,130,246,.28);color:var(--blue-hi);background:rgba(59,130,246,.045)}
+
+/* =============================================================================
+   04 / 第 1 幕：模式表
+   ============================================================================= */
+.table-wrap{padding:8px 10px 4px}
+.sd-table{width:100%;border-collapse:collapse;font-size:8.6px;line-height:1.45}
+.sd-table th{
+  padding:3px 5px;text-align:left;color:var(--dim);font-weight:500;font-size:7.2px;letter-spacing:.08em;text-transform:uppercase;
+  border-bottom:1px solid var(--line);
+}
+.sd-table td{padding:3.5px 5px;border-bottom:1px solid var(--line-soft);color:var(--muted);white-space:nowrap}
+.sd-table td b{color:var(--text);font-weight:600}
+.sd-table tr:last-child td{border-bottom:0}
+.sd-table .c-mode{color:var(--text)}
+.sd-table .c-mode small{display:block;color:var(--dim);font-size:6.8px;letter-spacing:.04em}
+.sd-table .is-fragile td{background:rgba(239,68,68,.045)}
+.sd-table .is-fragile .c-mode b{color:var(--red-hi)}
+.sd-table .is-good td{background:rgba(34,197,94,.045)}
+.sd-table .is-good .c-mode b{color:var(--green-hi)}
+.sd-table .is-muted td{color:var(--dim)}
+.table-legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:5px 10px 0;color:var(--dim);font-size:7.8px;line-height:1.5}
+.table-legend i{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.table-legend .fr{background:var(--red)}
+.table-legend .gd{background:var(--green)}
+.table-legend .dm{background:var(--dim)}
+.support-line{display:flex;align-items:center;gap:7px;padding:7px 10px 9px;color:var(--muted);font-size:8.2px;line-height:1.55}
+.support-line b{color:var(--green-hi);font-weight:600}
+.support-line .pill{display:inline-flex;align-items:center;gap:5px;padding:2px 7px;border:1px solid rgba(34,197,94,.3);border-radius:99px;background:rgba(34,197,94,.06);color:var(--green-hi);font-size:7.6px;letter-spacing:.05em;white-space:nowrap}
+
+/* =============================================================================
+   05 / 第 6 幕：错位表
+   ============================================================================= */
+.mis-table{width:100%;border-collapse:collapse;font-size:8.4px;line-height:1.5;margin-top:2px}
+.mis-table th{padding:3px 6px;text-align:left;color:var(--dim);font-size:7px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+.mis-table td{padding:3.6px 6px;border-bottom:1px solid var(--line-soft);color:var(--muted);white-space:nowrap}
+.mis-table tr.bad td{background:rgba(239,68,68,.05)}
+.mis-table tr.good td{background:rgba(34,197,94,.05)}
+.mis-table td b{color:var(--text);font-weight:600}
+.mis-table td .rd{color:var(--red-hi)}
+.mis-table td .gr{color:var(--green-hi)}
+.mis-table td .am{color:var(--amber)}
+.mis-table tr:last-child td{border-bottom:0}
+
+/* =============================================================================
+   06 / 第 9 幕：位图开关
+   ============================================================================= */
+.bitmap-wrap{padding:8px 11px 11px;border-top:1px solid var(--line-soft);background:rgba(7,11,17,.22)}
+.bitmap-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.bitmap-head span{color:var(--dim);font-size:7.6px;letter-spacing:.1em;text-transform:uppercase}
+.bitmap-head b{color:var(--amber);font-size:9px;letter-spacing:.06em}
+.bitmap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.bit{
+  position:relative;border:1px solid var(--line);border-radius:5px;padding:5px 4px 4px;text-align:center;
+  background:rgba(255,255,255,.012);transition:opacity .25s,border-color .25s,background .25s;min-width:0;
+}
+.bit .bn{display:block;color:var(--dim);font-size:6.4px;letter-spacing:.06em}
+.bit .bm{display:block;color:var(--text);font-size:8.2px;font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bit .bv{display:block;color:var(--green-hi);font-size:7px;margin-top:1px}
+.bit.off{opacity:.34;border-color:var(--line-soft);background:transparent}
+.bit.off .bv{color:var(--dim)}
+.bit.off .bm{color:var(--dim)}
+.bit.hot{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.07)}
+.bitmap-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;color:var(--muted);font-size:7.8px;line-height:1.5}
+.bitmap-foot b{color:var(--amber-hi);font-weight:600}
+.bitmap-extra{margin-top:5px;padding-top:5px;border-top:1px solid var(--line-soft);color:var(--dim);font-size:7.2px;line-height:1.55}
+.bitmap-extra b{color:var(--amber);font-weight:600}
+.mini-toggle{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border:1px solid rgba(245,158,11,.28);border-radius:4px;
+  color:var(--amber);background:rgba(245,158,11,.05);font-size:7.4px;letter-spacing:.05em;white-space:nowrap;transition:background .2s,border-color .2s;
+}
+.mini-toggle:hover{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.5)}
+.mini-toggle .dot{width:4px;height:4px;border-radius:50%;background:var(--amber);box-shadow:0 0 7px rgba(245,158,11,.8)}
+
+/* =============================================================================
+   07 / 第 10 幕：建议卡
+   ============================================================================= */
+.rec-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px 10px 10px;border-top:1px solid var(--line-soft)}
+.rec{border:1px solid var(--line);border-radius:5px;padding:5px 6px;background:rgba(255,255,255,.012);min-width:0}
+.rec .rt{display:block;color:var(--dim);font-size:6.4px;letter-spacing:.08em;text-transform:uppercase}
+.rec .rv{display:block;margin-top:2px;color:var(--text);font-size:8px;font-weight:600;line-height:1.35}
+.rec .rs{display:block;margin-top:2px;font-size:6.8px;color:var(--muted);line-height:1.4}
+.rec.good{border-color:rgba(34,197,94,.26);background:rgba(34,197,94,.04)}
+.rec.good .rv{color:var(--green-hi)}
+.rec.warn{border-color:rgba(239,68,68,.26);background:rgba(239,68,68,.04)}
+.rec.warn .rv{color:var(--red-hi)}
+
+/* =============================================================================
+   07b / 第 4 幕：三个概念
+   ============================================================================= */
+.concept-list{display:grid;gap:5px;margin:0 0 clamp(10px,1.5vh,15px)}
+.concept-item{
+  display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;
+  padding:6px 8px 6px 7px;border:1px solid var(--line);border-left:2px solid rgba(245,158,11,.55);
+  border-radius:0 6px 6px 0;background:rgba(255,255,255,.012);min-width:0;
+}
+.concept-item.clk{border-left-color:rgba(59,130,246,.65);background:rgba(59,130,246,.025)}
+.concept-item.vsc{border-left-color:rgba(34,197,94,.6);background:rgba(34,197,94,.022)}
+.ci-no{
+  display:grid;place-items:center;width:17px;height:17px;margin-top:1px;border-radius:50%;
+  border:1px solid rgba(245,158,11,.35);color:var(--amber);font-size:7.5px;line-height:1;
+}
+.concept-item.clk .ci-no{border-color:rgba(59,130,246,.4);color:var(--blue-hi)}
+.concept-item.vsc .ci-no{border-color:rgba(34,197,94,.4);color:var(--green-hi)}
+.ci-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.ci-head b{font-size:10px;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.ci-head code{color:var(--dim);font-size:7px;letter-spacing:.01em;background:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ci-body{min-width:0}
+.ci-body p{margin:2px 0 0;color:var(--muted);font-size:8.6px;line-height:1.55}
+.ci-body p span{color:var(--amber);opacity:.9}
+.concept-item.clk .ci-body p span{color:var(--blue-hi)}
+.concept-item.vsc .ci-body p span{color:var(--green-hi)}
+
+.ct-cap{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:5px 11px 4px;border-top:1px solid var(--line-soft);
+  color:var(--dim);font-size:7.2px;letter-spacing:.06em;
+}
+.ct-cap b{font-weight:600;color:var(--green-hi);font-size:7.4px;letter-spacing:.02em;transition:color .2s}
+.ct-cap b.bad{color:var(--red-hi)}
+.ct-wrap{padding:0 10px 6px;max-height:190px;overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.22) transparent}
+.ct-wrap::-webkit-scrollbar{width:5px;height:5px}
+.ct-wrap::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.concept-table{width:100%;border-collapse:collapse;font-size:8.2px;line-height:1.4}
+.concept-table th{
+  position:sticky;top:0;z-index:1;padding:2.5px 5px;text-align:left;color:var(--dim);font-weight:500;
+  font-size:7px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line);
+  background:rgba(13,20,29,.98);
+}
+.concept-table td{padding:2.4px 5px;border-bottom:1px solid var(--line-soft);color:var(--muted);white-space:nowrap}
+.concept-table td b{color:var(--text);font-weight:600}
+.concept-table td small{display:inline;margin-left:5px;color:var(--dim);font-size:6.2px;letter-spacing:.03em}
+.concept-table tr.uhs2 td{background:rgba(34,197,94,.035)}
+.concept-table tr.uhs2 td b{color:var(--green-hi)}
+.concept-table tr[data-mode].is-hot td{background:rgba(245,158,11,.075);color:var(--text)}
+.concept-table tr[data-mode].is-hot td:first-child b{color:var(--amber-hi)}
+.concept-table tr:last-child td{border-bottom:0}
+.vclass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px 10px 6px;border-top:1px solid var(--line-soft);background:rgba(34,197,94,.02)}
+.vc{display:flex;flex-direction:column;gap:1px;padding:3px 7px;border:1px solid rgba(34,197,94,.18);border-radius:4px;background:rgba(34,197,94,.035);min-width:0}
+.vc span{color:var(--green-hi);font-size:8px;font-weight:700;letter-spacing:.05em}
+.vc b{color:var(--text);font-size:8.6px;font-weight:600;white-space:nowrap}
+.vc small{color:var(--dim);font-size:6.4px;letter-spacing:.02em;white-space:nowrap}
+.vc.is-on{border-color:rgba(34,197,94,.52);background:rgba(34,197,94,.09);box-shadow:inset 0 0 0 1px rgba(34,197,94,.14)}
+.vc.is-on b{color:var(--green-hi)}
+
+/* =============================================================================
+   08 / 底栏、章节、进度
+   ============================================================================= */
+.transport{
+  position:relative;z-index:9;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,2vw,22px);
+  padding:9px clamp(14px,3.2vw,48px);border-top:1px solid var(--line);background:rgba(9,13,19,.84);
+  backdrop-filter:blur(16px) saturate(120%);
+}
+.transport::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.24) 28%,rgba(148,163,184,.1) 70%,transparent)}
+.transport-left{display:flex;align-items:center;gap:7px}
+.play-btn{
+  display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;border:1px solid var(--line);border-radius:6px;
+  color:var(--muted);font-size:8.5px;letter-spacing:.08em;background:rgba(255,255,255,.018);
+  transition:color .2s,border-color .2s,background .2s;
+}
+.play-btn svg{width:11px;height:11px}
+.play-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.05)}
+.play-btn:disabled{opacity:.42;cursor:default;color:var(--dim)}
+.play-btn:disabled:hover{border-color:var(--line);background:rgba(255,255,255,.018);color:var(--dim)}
+.icon-btn{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:6px;color:var(--dim);background:rgba(255,255,255,.012);transition:color .2s,border-color .2s;font-size:12px}
+.icon-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35)}
+.transport-center{min-width:0}
+.chapters{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+.chapter{
+  position:relative;min-width:0;height:27px;padding:0 5px;border:1px solid var(--line);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;gap:5px;color:var(--dim);font-size:7.5px;letter-spacing:.03em;
+  background:rgba(255,255,255,.01);transition:color .18s,border-color .18s,background .18s;overflow:hidden;
+}
+.chapter .ch-num{font-variant-numeric:tabular-nums;opacity:.8}
+.chapter .ch-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chapter:hover{color:var(--muted);border-color:var(--line-strong)}
+.chapter.is-current{color:var(--amber);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.055)}
+.chapter.is-done{color:var(--muted)}
+.chapter.is-done .ch-num{color:var(--blue-hi)}
+.progress-track{height:2px;margin-top:6px;border-radius:9px;background:rgba(148,163,184,.12);overflow:hidden}
+.progress-fill{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--amber));transition:width .1s linear}
+.transport-right{display:flex;align-items:center;gap:6px}
+.count{color:var(--dim);font-size:8px;letter-spacing:.08em;margin-right:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav-btn{display:grid;place-items:center;width:31px;height:30px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:rgba(255,255,255,.012);font-size:13px;transition:color .18s,border-color .18s,background .18s}
+.nav-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.045)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+
+/* =============================================================================
+   09 / 弹层
+   ============================================================================= */
+.notes-overlay{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px;background:rgba(3,6,10,.74);backdrop-filter:blur(9px);opacity:0;transition:opacity .22s ease}
+.notes-overlay.open{opacity:1}
+.notes-panel{width:min(800px,100%);max-height:min(86vh,800px);display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#0e1621,#090e15);box-shadow:0 40px 120px rgba(0,0,0,.6);transform:translateY(8px) scale(.99);transition:transform .24s var(--ease)}
+.notes-overlay.open .notes-panel{transform:none}
+.notes-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 18px 13px;border-bottom:1px solid var(--line)}
+.notes-head .eyebrow{margin-bottom:4px}
+.notes-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.03em}
+.notes-head h2 span{color:var(--amber)}
+.notes-close{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:14px;flex:0 0 auto}
+.notes-close:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35)}
+.notes-body{overflow:auto;padding:16px 18px 20px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent}
+.notes-body::-webkit-scrollbar{width:6px}
+.notes-body::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.notes-body h3{margin:18px 0 8px;font-size:10px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase}
+.notes-body h3:first-child{margin-top:0}
+.notes-body p{margin:0 0 9px;color:var(--muted);font-size:10.5px;line-height:1.8}
+.notes-body p b{color:var(--text);font-weight:600}
+.notes-body p em{font-style:normal;color:var(--amber-hi)}
+.notes-body ul{margin:0 0 10px;padding-left:16px;color:var(--muted);font-size:10px;line-height:1.8}
+.notes-body li{margin-bottom:3px}
+.notes-body li b{color:var(--text);font-weight:600}
+.notes-table{width:100%;border-collapse:collapse;margin:2px 0 12px;font-size:9px}
+.notes-table th,.notes-table td{padding:5px 7px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;line-height:1.55}
+.notes-table th{color:var(--dim);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:7.5px}
+.notes-table td{color:var(--muted)}
+.notes-table td b{color:var(--text);font-weight:600}
+.notes-table td .amber{color:var(--amber-hi)}
+.notes-table td .red{color:var(--red-hi)}
+.notes-table td .green{color:var(--green-hi)}
+.kbd-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;color:var(--muted);font-size:9.5px;line-height:1.6}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:19px;padding:0 5px;border:1px solid rgba(148,163,184,.28);border-bottom-color:rgba(148,163,184,.45);border-radius:3px;background:rgba(255,255,255,.035);color:var(--text);font-size:8px;font-family:var(--font)}
+.notes-callout{margin:10px 0 12px;padding:9px 11px;border:1px solid rgba(245,158,11,.18);border-left:2px solid rgba(245,158,11,.55);border-radius:0 5px 5px 0;background:rgba(245,158,11,.04);color:#c9c1b1;font-size:9.5px;line-height:1.75}
+.notes-callout b{color:var(--amber-hi)}
+.notes-callout.green{border-color:rgba(34,197,94,.2);border-left-color:rgba(34,197,94,.55);background:rgba(34,197,94,.035)}
+.notes-callout.green b{color:var(--green-hi)}
+
+/* =============================================================================
+   10 / 响应式
+   ============================================================================= */
+@media (max-width:1180px){
+  .scene-inner{grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:26px}
+  .scene-copy h2{font-size:clamp(25px,2.9vw,36px)}
+}
+@media (max-width:1000px){
+  .scene{overflow:auto}
+  .scene-inner{grid-template-columns:1fr;align-items:start;gap:18px;padding-top:18px;padding-bottom:24px}
+  .scene-copy{max-width:none}
+  .scene-copy p.lead{max-width:44em}
+  .visual{width:100%;max-width:820px;margin:0 auto}
+  .scene-copy h2{font-size:clamp(25px,4.4vw,36px)}
+  .chapter .ch-name{display:none}
+  .chapter{height:24px}
+  .stage-canvas{aspect-ratio:16/10}
+}
+@media (max-width:720px){
+  .notes-table thead{display:none}
+  .notes-table,.notes-table tbody,.notes-table tr,.notes-table td{display:block;width:100%}
+  .notes-table tr{padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .notes-table td{padding:0;border:0}
+  .notes-table td:nth-child(1){font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .notes-table td:nth-child(2){font-size:12px;color:var(--text);margin:2px 0 3px;line-height:1.55}
+  .notes-table td:nth-child(3){font-size:9px;color:var(--muted);line-height:1.6}
+  .topbar{padding:9px 14px;gap:10px}
+  .brand-mark{width:33px;height:33px;font-size:8px}
+  .brand h1{font-size:13px}
+  .eyebrow{font-size:7px;letter-spacing:.1em}
+  .status{display:none}
+  .notes-btn{padding:5px 8px;font-size:8px}
+  .notes-btn span{display:none}
+  .scene-inner{padding:14px 14px 22px;gap:14px}
+  .scene-copy h2{font-size:clamp(23px,7vw,30px);letter-spacing:-.045em}
+  .scene-copy p.lead{font-size:12.5px;line-height:1.8}
+  .plain p{font-size:11px}
+  .transport{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:7px 10px}
+  .play-btn{padding:0 8px;height:28px}
+  .play-btn span{display:none}
+  .icon-btn{width:28px;height:28px}
+  .chapters{gap:3px}
+  .chapter{height:21px;padding:0 2px;font-size:6.5px;gap:2px}
+  .chapter .ch-num{font-size:6.5px}
+  .count{display:none}
+  .nav-btn{width:29px;height:28px}
+  .transport-right{gap:4px}
+  .footnote{font-size:9px}
+  .panel-head{padding:7px 10px;font-size:7px}
+  .panel-foot{padding:6px 10px;font-size:7px}
+  .panel-body{padding:8px}
+  .table-wrap{padding:5px 7px 2px}
+  .sd-table{font-size:7.4px}
+  .sd-table th{font-size:6.4px}
+  .sd-table td{padding:2.6px 3px}
+  .support-line{padding:5px 7px 6px;font-size:7.2px}
+  .rec-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .notes-overlay{padding:10px}
+  .notes-panel{max-height:92vh}
+  .notes-head{padding:13px}
+  .notes-body{padding:13px}
+  .bitmap{gap:3px}
+  .bit{padding:3px 2px}
+  .bit .bm{font-size:7px}
+  .bitmap-foot{font-size:7px}
+  /* 手机端：密集图表保留可读宽度，改为横向滑动，不把文字压成 5px */
+  .panel-body{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+  .stage-canvas{min-width:600px}
+  .hud-code{display:none}
+  .panel-head::after{content:"↔ 左右滑动看图";color:var(--dim);font-size:6.8px;letter-spacing:.04em;white-space:nowrap}
+}
+@media (max-width:520px){
+  .brand-copy .eyebrow{display:none}
+  .brand h1{margin-top:0;font-size:13px}
+  .table-legend{font-size:7px;gap:4px 8px}
+  .sd-table .c-mode small{display:none}
+}
+@media (max-width:420px){
+  .brand h1{font-size:12.5px}
+  .chapter{height:21px;font-size:6px}
+  .chapter .ch-num{display:inline;font-size:6px}
+  .rec-row{grid-template-columns:1fr 1fr}
+}
+@media (min-height:1000px){
+  .scene-inner{padding-top:38px;padding-bottom:38px}
+}
+@media (max-height:840px) and (min-width:1001px){
+  .scene-inner{padding-top:8px;padding-bottom:10px}
+  /* 矮屏：把模式表压成单行，保证 UHS-II 两行不被页脚挡住 */
+  .sd-table .c-mode small{display:inline;margin-left:5px;font-size:6.4px}
+  .sd-table td{padding:2.6px 5px}
+  .sd-table th{padding:2px 5px}
+  .table-legend{padding:3px 10px 0}
+  .support-line{padding:5px 10px 7px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important}
+  .scene{transition-duration:.01ms!important}
+  .notes-overlay,.notes-panel{transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-scan"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div class="app" id="app">
+  <!-- ===================== 顶栏 ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>SD</span><i></i></div>
+      <div class="brand-copy">
+        <div class="eyebrow">LUMIX S5M2X <span class="slash">/</span> SD 速度协商 <span class="slash">/</span> 机制解析</div>
+        <h1>卡越快，怎么反而越<em>卡</em>？</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="status" aria-hidden="true">
+        <span class="dot"></span><span>报告 179 · 180 · 181</span>
+        <span class="sep"></span><span><b>双槽</b> UHS-II</span>
+      </div>
+      <button class="notes-btn" id="notesBtn" aria-haspopup="dialog" aria-controls="notesOverlay" aria-label="查看证据、术语与操作说明" title="查看证据、术语与操作说明">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.4M12 7.8v.1"/></svg>
+        <span>证据 &amp; 操作</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== 舞台 ===================== -->
+  <main class="stage" id="stage">
+
+    <!-- ============ 第 1 幕 ============ -->
+    <section class="scene" data-scene="1" aria-hidden="true" aria-labelledby="scene1-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 01</span><span class="thin"></span><span>速度模式</span></div>
+          <h2 id="scene1-title" class="reveal" style="--delay:.1s">SD 卡的“快”<br>其实有<span class="accent">九张面孔</span></h2>
+          <p class="lead reveal" style="--delay:.16s">卡面印着 V30、U3、SDR104、UHS-II，是四套不同的标记。相机真正关心的是最后一列：<strong>总线模式</strong>。它决定时钟、位宽、要几排触点——也决定这台机器会不会“踩雷”。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>DS 是乡道，HS 是省道，UHS-I 是高速，UHS-II 则是<b>另修了一条有第二排触点的复线</b>。走哪条路，不看车标，看卡和相机怎么谈。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">SDR104 的 208 MHz 必须过 tuning（第 3 幕）；<span class="amp">UHS-II 走另一条代码路径</span>，不在这条 5→0 阶梯里。UHS-II 的 26/52 MHz 是 RCLK，2 lane 差分；表里的带宽是理论值。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i>SPEED MODES / 速度模式全表</span><span class="hud-code">SD 7.x · UHS-I / UHS-II</span></div>
+            <div class="panel-body" style="padding:8px 8px 0">
+              <canvas id="cv1" class="stage-canvas is-click" style="aspect-ratio:820/300" aria-label="SD 卡正面第一排触点与背面第二排 UHS-II 触点的示意图"></canvas>
+              <div class="canvas-note"><span id="cv1note" class="amber">UHS-I：只用第一排 9 个触点</span><span class="hint">点击卡片切换</span></div>
+            </div>
+            <div class="table-wrap">
+              <table class="sd-table" aria-label="SD 卡速度模式表">
+                <thead><tr><th>总线模式</th><th>驱动档位</th><th>时钟</th><th>理论带宽</th><th>触点</th></tr></thead>
+                <tbody>
+                  <tr><td class="c-mode"><b>Default Speed</b><small>DS · 默认速度</small></td><td>mode 0</td><td>25 MHz</td><td>12.5 MB/s</td><td>第一排</td></tr>
+                  <tr><td class="c-mode"><b>High Speed</b><small>HS · 高速</small></td><td>mode 1</td><td>50 MHz</td><td>25 MB/s</td><td>第一排</td></tr>
+                  <tr><td class="c-mode"><b>UHS-I SDR12</b><small>1.8 V 单沿</small></td><td>mode 2</td><td>25 MHz</td><td>12.5 MB/s</td><td>第一排</td></tr>
+                  <tr><td class="c-mode"><b>UHS-I SDR25</b><small>1.8 V 单沿</small></td><td>mode 3</td><td>50 MHz</td><td>25 MB/s</td><td>第一排</td></tr>
+                  <tr><td class="c-mode"><b>UHS-I SDR50</b><small>1.8 V 单沿</small></td><td>mode 4</td><td>100 MHz</td><td>50 MB/s</td><td>第一排</td></tr>
+                  <tr class="is-muted"><td class="c-mode"><b>UHS-I DDR50</b><small>双沿</small></td><td>不在阶梯</td><td>50 MHz DDR</td><td>50 MB/s</td><td>第一排</td></tr>
+                  <tr class="is-fragile"><td class="c-mode"><b>UHS-I SDR104</b><small>必须 tuning</small></td><td>mode 5</td><td>208 MHz</td><td>104 MB/s</td><td>第一排</td></tr>
+                  <tr class="is-good"><td class="c-mode"><b>UHS-II FD156</b><small>第二排触点 · Speed A</small></td><td>mode 6</td><td>26 MHz</td><td>156 MB/s</td><td><b>两排</b></td></tr>
+                  <tr class="is-good"><td class="c-mode"><b>UHS-II HD312</b><small>第二排触点 · Speed B</small></td><td>mode 6</td><td>52 MHz</td><td>312 MB/s</td><td><b>两排</b></td></tr>
+                </tbody>
+              </table>
+              <div class="table-legend"><span><i class="fr"></i>必 tuning，最脆</span><span><i class="gd"></i>UHS-II 通路</span><span><i class="dm"></i>驱动不选 DDR50</span><span>UHS-II：9+8=17 pin · 2 lane 差分 · 26/52 MHz 是 RCLK</span></div>
+              <div class="support-line"><span class="pill">S5M2X ✓</span><span>双槽均支持 <b>UHS-II</b>（sdd.ko 196 个 <b>MD_SD*U2_*</b> 函数）；UHS-I 最高 SDR104。<b>实测 UHS-II 读 137 MB/s</b>。</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 2 幕 ============ -->
+    <section class="scene" data-scene="2" aria-hidden="true" aria-labelledby="scene2-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 02</span><span class="thin"></span><span>速度协商</span></div>
+          <h2 id="scene2-title" class="reveal" style="--delay:.1s">速度不是测出来的<br>是<span class="accent">“谈”</span>出来的</h2>
+          <p class="lead reveal" style="--delay:.16s">相机不跑分。它只问卡两件事：<strong>你支持哪些模式</strong>（CMD6 能力位）、<strong>你自称能跑多快</strong>（CSD 里的 TRAN_SPEED）。然后挑一档、切过去，再做一次“对频”。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>像谈价格：卡先报“我能跑 200 MHz，支持 SDR104 / SDR50 / High Speed”；相机说“那就 SDR104”——但先验货，也就是 <b>tuning</b>。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">CMD8 电压检查 → ACMD41 初始化 → CMD2/3 拿身份 → CMD7 选中 → CMD9 读 CSD → CMD11 切 1.8 V → CMD6 切模式 → CMD19 调谐。没有一步是“测速”。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led blue"></i>HANDSHAKE / 速度协商时序</span><span class="hud-code">CMD8 → ACMD41 → CMD6 → CMD19</span></div>
+            <div class="panel-body">
+              <canvas id="cv2" class="stage-canvas" aria-label="相机与 SD 卡的速度协商时序图"></canvas>
+              <div class="canvas-note"><span>卡只负责“声明”，相机负责“挑一档”</span><span class="amber">协商 ≠ 能跑</span></div>
+            </div>
+            <div class="panel-foot"><span>先问能力，再切模式，最后才 tuning</span><span class="amber">图：CMD19 × 8</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 3 幕 ============ -->
+    <section class="scene" data-scene="3" aria-hidden="true" aria-labelledby="scene3-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 03</span><span class="thin"></span><span>失败恢复</span></div>
+          <h2 id="scene3-title" class="reveal" style="--delay:.1s">调谐失败<br>松下选择<span class="hl-red">整卡重启</span></h2>
+          <p class="lead reveal" style="--delay:.16s">正常的恢复是：重试这次传输 → 降一档时钟 → 重调相位，几毫秒，<strong>不碰电源</strong>。松下是：一次失败就 <code>MD_SD_Init_Card</code>，断电 15 ms、重新上电、400 kHz 从头跑完整套命令流。初始化 tuning 失败，或运行中一次 CRC / 超时，最后都落到这个动作。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>对频对不上，正常是“换个频道再对”；松下是<b>把整台机器关机重启</b>，再从最高功率开始。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">代码路径：<span class="amp">Sdd_ReadWrite_sub → 0x2D958 → MD_SD_Init_Card → MD_SD1_BCLK_Control</span>（A 级，代码确认）。一次循环约 100–300 ms。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led red"></i>RECOVERY / 失败恢复</span><span class="hud-code">8×CMD19 → FAIL → POWER CYCLE</span></div>
+            <div class="panel-body">
+              <canvas id="cv3" class="stage-canvas" aria-label="调谐八次失败后整卡断电重新初始化的动画"></canvas>
+              <div class="canvas-note"><span class="red">✗ 8 个相位全失败</span><span>断电 15 ms → 上电 → 400 kHz 全套命令</span></div>
+            </div>
+            <div class="panel-foot"><span>正常：重试本次传输，几毫秒</span><span class="red">松下：整卡重来，几百毫秒</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 4 幕 ============ -->
+    <section class="scene" data-scene="4" aria-hidden="true" aria-labelledby="scene4-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 04</span><span class="thin"></span><span>概念校准</span></div>
+          <h2 id="scene4-title" class="reveal" style="--delay:.1s">档位、频率、V 标<br>不是<span class="accent">一回事</span></h2>
+          <p class="lead reveal" style="--delay:.16s">同一张 V30 卡，可能这次开机协商到 SDR104、下次只到 SDR50；同一档位，实际时钟还可能被固件留在 200 MHz；V30 与 V90 的差别，又只在“保证写入”和“支持集合”。三个层次，先拆开。</p>
+          <div class="concept-list reveal" style="--delay:.22s">
+            <div class="concept-item">
+              <span class="ci-no">①</span>
+              <div class="ci-body">
+                <div class="ci-head"><b>档位</b><code>gSD1_Operation_Mode</code></div>
+                <p>SD 总线模式：DS / HS / SDR12 / SDR25 / SDR50 / SDR104。<span>同一张卡每次开机都可能落到不同档（B 级推断）。</span></p>
+              </div>
+            </div>
+            <div class="concept-item clk">
+              <span class="ci-no">②</span>
+              <div class="ci-body">
+                <div class="ci-head"><b>频率</b><code>gSD1_Max_Clk</code></div>
+                <p>25 / 50 / 100 / 208 MHz。<span>规范上跟着档位走；固件里可能不跟。</span></p>
+              </div>
+            </div>
+            <div class="concept-item vsc">
+              <span class="ci-no">③</span>
+              <div class="ci-body">
+                <div class="ci-head"><b>速度等级</b><code>V30 / V60 / V90</code></div>
+                <p>保证的最低持续写入：≥30 / 60 / 90 MB/s。<span>不是档位，也不锁定时钟。</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="plain reveal" style="--delay:.28s">
+            <span class="tag">最容易混</span>
+            <p><b>V30 不是档位</b>。卡面写 V30，只承诺“最差也能持续写 30 MB/s”；它跑 SDR50 还是 SDR104，要看 CMD6 能力位和 tuning。V90 卡通常声明更多高档位，所以反而更容易踩雷。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.34s">规范：档位 → 时钟绑定（右表）；松下：降档后 <code>gSD1_Operation_Mode</code> 没清，算频仍按 SDR104 的上限（<code>gSD1_Max_Clk</code> = 206.44 MHz）→ 200 MHz（第 6 幕）。SDR104 规范 208 MHz；驱动常被 CSD 压到 200。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i>THREE VARIABLES / 三个变量</span><span class="hud-code">mode · clock · V class</span></div>
+            <div class="panel-body" style="padding:8px 9px 4px">
+              <canvas id="cv4" class="stage-canvas" style="aspect-ratio:820/360" aria-label="档位、频率、速度等级三个滑块的绑定与脱钩动画"></canvas>
+              <div class="canvas-note"><span id="cv4note" class="amber">规范：档位一动，频率跟着动</span><span id="cv4hint">同一张卡 · 每次开机重新协商</span></div>
+            </div>
+            <div class="ct-cap"><span>规范对照表 · 选了档位，时钟就定了</span><b id="ctState">当前：SDR104 → 208 MHz（绑定）</b></div>
+            <div class="table-wrap ct-wrap">
+              <table class="concept-table" aria-label="SD 卡档位、时钟、位宽与理论带宽对照表">
+                <thead><tr><th>档位</th><th>时钟</th><th>位宽</th><th>理论带宽</th></tr></thead>
+                <tbody>
+                  <tr data-mode="0"><td><b>DS</b><small>Default Speed</small></td><td>25 MHz</td><td>4-bit</td><td>12.5 MB/s</td></tr>
+                  <tr data-mode="1"><td><b>HS</b><small>High Speed</small></td><td>50 MHz</td><td>4-bit</td><td>25 MB/s</td></tr>
+                  <tr data-mode="2"><td><b>SDR12</b><small>UHS-I</small></td><td>25 MHz</td><td>4-bit</td><td>12.5 MB/s</td></tr>
+                  <tr data-mode="3"><td><b>SDR25</b><small>UHS-I</small></td><td>50 MHz</td><td>4-bit</td><td>25 MB/s</td></tr>
+                  <tr data-mode="4"><td><b>SDR50</b><small>UHS-I</small></td><td>100 MHz</td><td>4-bit</td><td>50 MB/s</td></tr>
+                  <tr><td><b>DDR50</b><small>双沿</small></td><td>50 MHz ×2</td><td>4-bit</td><td>50 MB/s</td></tr>
+                  <tr data-mode="5"><td><b>SDR104</b><small>必 tuning</small></td><td>208 MHz</td><td>4-bit</td><td>~104 MB/s</td></tr>
+                  <tr class="uhs2"><td><b>FD156</b><small>UHS-II · Speed A</small></td><td>26 MHz ×2 lane</td><td>2 lane</td><td>156 MB/s</td></tr>
+                  <tr class="uhs2"><td><b>HD312</b><small>UHS-II · Speed B</small></td><td>52 MHz ×2 lane</td><td>2 lane</td><td>312 MB/s</td></tr>
+                </tbody>
+              </table>
+              <div class="table-legend"><span><i class="fr"></i>必 tuning，最脆</span><span><i class="gd"></i>UHS-II 走另一条路</span><span>SDR104：规范 208 MHz，驱动常按 200 MHz 设频</span></div>
+            </div>
+            <div class="vclass" aria-label="V 速度等级的最低持续写入保证">
+              <div class="vc" data-v="0"><span>V30</span><b>≥ 30 MB/s</b><small>最低持续写入</small></div>
+              <div class="vc" data-v="1"><span>V60</span><b>≥ 60 MB/s</b><small>最低持续写入</small></div>
+              <div class="vc" data-v="2"><span>V90</span><b>≥ 90 MB/s</b><small>最低持续写入</small></div>
+            </div>
+            <div class="panel-foot"><span>规范：档位 → 时钟绑定</span><span class="amber">固件：两个变量，可脱钩</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 5 幕 ============ -->
+    <section class="scene" data-scene="5" aria-hidden="true" aria-labelledby="scene5-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 05</span><span class="thin"></span><span>降档阶梯</span></div>
+          <h2 id="scene5-title" class="reveal" style="--delay:.1s">失败一次，降一档<br>每降一档<span class="hl-red">再重启一次</span></h2>
+          <p class="lead reveal" style="--delay:.16s">初始化永远从 <strong>mode 5（SDR104）</strong> 开始。失败就 <code>mode--</code>，再断电、再上电、再跑一遍。阶梯是 <strong>5 → 4 → 3 → 2 → 1 → 0</strong>。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>退而求其次：本来想跑 200 MHz，失败退 100，再失败退 50……但每次“退”，都要把卡<b>拔下来再插回去</b>。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">mode 3 是 <b>SDR25</b> 不是 DDR50；DDR50 不在这条阶梯里（报告 180 修正了 179）。mode 1 的 50 MHz 比 mode 2 的 25 MHz 还快——阶梯是“回退顺序”，不是严格速度序。运行中出错时 0x2D958 会先把允许位图降一档；这里画的是 Init_Card 内部的 5→0 循环。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i>FALLBACK LADDER / 降档阶梯</span><span class="hud-code">5 → 4 → 3 → 2 → 1 → 0</span></div>
+            <div class="panel-body">
+              <canvas id="cv5" class="stage-canvas" aria-label="从 SDR104 逐档下探、每档整卡重启的阶梯动画"></canvas>
+              <div class="canvas-note"><span>每一级 ✗ 后面都跟着一次完整电源循环</span><span class="amber">≈0.5–1.5 s</span></div>
+            </div>
+            <div class="panel-foot"><span>起点固定：mode 5</span><span>终点常是：mode 1 High Speed</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 6 幕 ============ -->
+    <section class="scene" data-scene="6" aria-hidden="true" aria-labelledby="scene6-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 06</span><span class="thin"></span><span>关键 BUG ①</span></div>
+          <h2 id="scene6-title" class="reveal" style="--delay:.1s">档位降了<br><span class="hl-red">油门没松</span></h2>
+          <p class="lead reveal" style="--delay:.16s">驱动用一个全局变量 <code>gSD1_Operation_Mode</code> 记住“现在跑的档”。它只在重试循环<strong>外面</strong>清一次。于是第 2 次重试目标改成 SDR50，算时钟时读到的还是 mode 5 → 仍按 200 MHz 设频、仍在 200 MHz 上做 CMD19。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>仪表盘档位显示 4 档，发动机还在 5 档的转速。卡刚上电、还停在 Default Speed，200 MHz 的 tuning <b>必然失败</b>。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">置信度 <span class="amp">B 级</span>：静态推断，未实测。要坐实，看 retry 次数是否明显多于档位数，或给 <code>counter[mode]</code> 打点。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led red"></i>STUCK CLOCK / 档位 vs 时钟</span><span class="hud-code">gSD1_Operation_Mode · .bss+0x3F0</span></div>
+            <div class="panel-body" style="padding:9px 9px 5px">
+              <canvas id="cv6" class="stage-canvas" style="aspect-ratio:820/300" aria-label="档位逐级下降但实际时钟仍停在 200 MHz 的动画"></canvas>
+            </div>
+            <div class="table-wrap" style="padding:2px 9px 8px">
+              <table class="mis-table" aria-label="重试阶梯中的档位与时钟错位表">
+                <thead><tr><th>第几次</th><th>目标档位</th><th>本该用</th><th>实际用</th><th>结果</th></tr></thead>
+                <tbody>
+                  <tr class="bad"><td>1</td><td><b>SDR104</b></td><td>200 MHz</td><td class="rd">200 MHz</td><td class="rd">✗ tuning 失败</td></tr>
+                  <tr class="bad"><td>2</td><td><b>SDR50</b></td><td>100 MHz</td><td class="rd">200 MHz ⚠</td><td class="rd">✗ 空转</td></tr>
+                  <tr class="bad"><td>3</td><td><b>SDR25</b></td><td>50 MHz</td><td class="rd">200 MHz ⚠</td><td class="rd">✗ 空转</td></tr>
+                  <tr class="bad"><td>4</td><td><b>SDR12</b></td><td>25 MHz</td><td class="rd">200 MHz ⚠</td><td class="rd">✗ 空转</td></tr>
+                  <tr class="good"><td>5</td><td><b>High Speed</b></td><td>50 MHz</td><td class="gr">50 MHz</td><td class="gr">✓ 成功</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="panel-foot"><span>非 UHS 路径会清状态，所以第 5 次才成功</span><span class="amber">4 次电源循环</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 7 幕 ============ -->
+    <section class="scene" data-scene="7" aria-hidden="true" aria-labelledby="scene7-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 07</span><span class="thin"></span><span>关键 BUG ②</span></div>
+          <h2 id="scene7-title" class="reveal" style="--delay:.1s">对不上频<br>就把<span class="hl-red">方向盘打死</span></h2>
+          <p class="lead reveal" style="--delay:.16s">运行中出错时，<code>MD_SD1_Soft_Phase_Select</code> 发现 <code>gSD1_Tune_Result == 0xFF</code>，就把采样相位强制写成 <strong>0</strong>，日志 <code>Tuning Phase Change 4-&gt;0</code>，<strong>时钟一点不降</strong>。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>路不好，不是减速，是把方向盘<b>固定在最危险的角度</b>继续开。相位 0 正好落在数据眼图的边沿，误码率只会更高。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">行为代码确认，实机影响 <span class="amp">B 级未实测</span>。它会喂回第 3 幕：误码 → 超时 → 整卡重启 → 再误码。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led red"></i>PHASE FORCE / 采样相位</span><span class="hud-code">MD_SD1_Soft_Phase_Select @ 0x8748</span></div>
+            <div class="panel-body">
+              <canvas id="cv7" class="stage-canvas" aria-label="数据眼图与采样相位被强制钉到 0 的动画"></canvas>
+              <div class="canvas-note"><span>绿色窗口 = 能稳定读回的相位</span><span class="red">强制 0 = 钉在边沿</span></div>
+            </div>
+            <div class="panel-foot"><span>8 次 CMD19 找窗口</span><span class="red">失败也不降时钟</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 8 幕 ============ -->
+    <section class="scene" data-scene="8" aria-hidden="true" aria-labelledby="scene8-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 08</span><span class="thin"></span><span>核心悖论</span></div>
+          <h2 id="scene8-title" class="reveal" style="--delay:.1s">所以，<span class="hl-red">快卡反而卡</span><br>它只是档位更多</h2>
+          <p class="lead reveal" style="--delay:.16s">慢卡（常见 V30 UHS-I）往往只声明 1–2 档，一次初始化就过；快卡（SDR104 / UHS-I V90）可能声明 5 档，从最高档起，每失败一次整卡重启。卡不是跑得慢，是<strong>试错 + 重启</strong>的次数多。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>选择太多反而慢：菜单只有一页的店先上菜，菜单五页的店还在后厨一道一道试。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s"><b>sdd.ko 根本不读 V30 / V90</b>。V 标只是“它大概会声明哪些档位”的间接指标——同样 V90，不同型号的 CMD6 位图也不同。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i>RACE / 快卡 vs 慢卡</span><span class="hud-code">初始化耗时 · 示意</span></div>
+            <div class="panel-body">
+              <canvas id="cv8" class="stage-canvas" aria-label="慢卡一次初始化就完成，快卡多次失败重启反而更慢的对比动画"></canvas>
+              <div class="canvas-note"><span>慢卡：1 次初始化 ≈ 50 ms</span><span class="red">快卡：4 次断电 + 5 次尝试 ≈ 0.5–1.5 s</span></div>
+            </div>
+            <div class="panel-foot"><span>不是峰值速度的比拼</span><span class="amber">是“初始化路径长度”的比拼</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 9 幕 ============ -->
+    <section class="scene" data-scene="9" aria-hidden="true" aria-labelledby="scene9-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 09</span><span class="thin"></span><span>两条放大器</span></div>
+          <h2 id="scene9-title" class="reveal" style="--delay:.1s">双卡不是并行<br>是<span class="hl-red">排队重启</span></h2>
+          <p class="lead reveal" style="--delay:.16s"><code>pvc_dfs_lock</code> 是全局锁，横跨整个“断电 + 上电 + 全命令流 + tuning”。第二张卡再稳，也得等第一张卡把整套流程走完。另一条通路是<strong>档位位图</strong>：允许的档越多，要试的档就越多（能不能写进去还没闭环）。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">打个比方</span>
+            <p>一条单车道，两辆车都要停下来修：不是并排修，是<b>排队修</b>。前面那辆修多久，后面那辆就等多久。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">双卡实测慢约 0.5 s；低速卡 + 双卡的“死机感”来自排队（报告 181 §5）。驱动默认位图 <code>0x7F</code>（bit6 = UHS-II 开）；<code>dfs</code> 的 <code>0x3F</code> 是查询掩码，不是下发值（218 更正）。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led red"></i>LOCK / 双卡串行</span><span class="hud-code">pvc_dfs_lock + per-channel semaphore</span></div>
+            <div class="panel-body" style="padding:9px 9px 0">
+              <canvas id="cv9" class="stage-canvas" style="aspect-ratio:820/300" aria-label="双卡共用一把锁、重初始化排队的动画"></canvas>
+            </div>
+            <div class="bitmap-wrap">
+              <div class="bitmap-head"><span>UHS-I 档位位图 / bit0–5</span><b id="bmValue">0x3F</b></div>
+              <div class="bitmap" id="bitmap" aria-label="六位 UHS-I 档位位图"></div>
+              <div class="bitmap-foot"><span id="bmNote">UHS-I 六位全开：会真的去试 SDR104</span><button type="button" class="mini-toggle" id="bmToggle"><span class="dot"></span>切到 0x1F</button></div>
+              <div class="bitmap-extra">另有 <b>bit6 = UHS-II</b>，默认 1（完整位图 <b>0x7F</b>）。0x1F 是 UHS-I 段的目标值；<b>写入入口未闭环</b>——218 更正：0x5D06 是能力查询，不是写位图。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 10 幕 ============ -->
+    <section class="scene" data-scene="10" aria-hidden="true" aria-labelledby="scene10-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 10</span><span class="thin"></span><span>怎么办</span></div>
+          <h2 id="scene10-title" class="reveal" style="--delay:.1s">不改固件<br>你能做的<span class="accent">四件事</span></h2>
+          <p class="lead reveal" style="--delay:.16s">① 单卡；② 拍照 / 回放用“档位少而稳”的 UHS-I 卡；③ 高码率录制用真 UHS-II 卡（两排触点，向下兼容）；④ 等修；<code>0x1F</code> 只是目标状态，写入入口还没闭环。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">最容易买错</span>
+            <p>“标称 UHS-I SDR104 的 V90”速度标最高，走的却是最脆的那条路：<b>必 tuning、必进阶梯</b>。反而是中端 V30 更少踩雷。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">218 更正：<code>dfs</code> 的 0x5D06 是能力查询，不是写位图；<b>0x1F 不是菜单开关</b>，要另找写入路径或改 sdd.ko。UHS-II 也非免疫：一次 UHS2 错误可能被通用降档清掉 bit6，退回 UHS-I 阶梯（B 级）。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led green"></i>PICK / 速度 vs 踩雷</span><span class="hud-code">risk map · 经验示意</span></div>
+            <div class="panel-body" style="padding:9px 9px 6px">
+              <canvas id="cv10" class="stage-canvas" style="aspect-ratio:820/330" aria-label="不同 SD 卡的峰值速度与卡顿风险分布图"></canvas>
+            </div>
+            <div class="rec-row">
+              <div class="rec good"><span class="rt">拍照 / 回放</span><span class="rv">单卡 + UHS-I V30</span><span class="rs">档位少，稳</span></div>
+              <div class="rec good"><span class="rt">高码率视频</span><span class="rv">UHS-II V60 / V90</span><span class="rs">另一条通路</span></div>
+              <div class="rec warn"><span class="rt">最容易卡</span><span class="rv">UHS-I SDR104</span><span class="rs">必 tuning</span></div>
+              <div class="rec"><span class="rt">维修 / 改造</span><span class="rv">位图 0x1F</span><span class="rs">入口未闭环</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第 11 幕 ============ -->
+    <section class="scene" data-scene="11" aria-hidden="true" aria-labelledby="scene11-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker"><span class="act-no">ACT 11</span><span class="thin"></span><span>小结</span></div>
+          <h2 id="scene11-title" class="reveal" style="--delay:.1s">不是卡慢<br>是<span class="accent">错误恢复太贵</span></h2>
+          <p class="lead reveal" style="--delay:.16s">快卡不是读得慢。它只是<strong>声明的档位更多、起点更高</strong>，于是更容易撞上 tuning；而松下把“一次小错”升级成“整卡重启”，还在降档时带着上一档的时钟。<strong>卡越快 → 试错越多 → 越卡。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">记住三件事</span>
+            <p>① 没有测速，只有失败重来；② 重来是<b>整卡断电</b>，不是降一档；③ 降档不清状态，阶梯会<b>空转</b>。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.28s">证据等级：整卡重初始化 <span class="amp">A</span>（代码确认）；不重置时钟 <span class="amp">B</span>（静态推断）；phase 钉 0 <span class="amp">B</span>（行为确认）。UHS-II 支持为官方规格 + 196 个 U2 函数 + 真机实测；UHS2 出错降级为 <span class="amp">B</span> 级（218）。</p>
+        </div>
+        <div class="visual">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i>CHAIN / 因果链</span><span class="hud-code">why faster card feels slower</span></div>
+            <div class="panel-body">
+              <canvas id="cv11" class="stage-canvas" aria-label="快卡反而卡的因果链动画"></canvas>
+              <div class="canvas-note"><span>卡声明多 → 起点高 → 失败多 → 重启多</span><span class="red">闭环：越错越重启</span></div>
+            </div>
+            <div class="panel-foot"><span>正常相机：降一档时钟，重试本次传输</span><span class="amber">松下：整卡重初始化</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== 底栏 ===================== -->
+  <footer class="transport">
+    <div class="transport-left">
+      <button class="play-btn" id="playBtn" aria-label="暂停自动播放">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <span id="playLabel">暂停</span>
+      </button>
+      <button class="icon-btn" id="replayBtn" title="重播本幕（R）" aria-label="重播本幕">↺</button>
+    </div>
+    <div class="transport-center">
+      <div class="chapters" id="chapters" role="tablist" aria-label="分幕导航"></div>
+      <div class="progress-track" aria-hidden="true"><i class="progress-fill" id="progressFill"></i></div>
+    </div>
+    <div class="transport-right">
+      <span class="count" id="sceneCount">01 / 11</span>
+      <button class="nav-btn" id="prevBtn" aria-label="上一幕">←</button>
+      <button class="nav-btn" id="nextBtn" aria-label="下一幕">→</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== 证据 / 术语弹层 ===================== -->
+<div class="notes-overlay" id="notesOverlay" hidden>
+  <section class="notes-panel" id="notesPanel" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <div class="notes-head">
+      <div>
+        <div class="eyebrow">EVIDENCE / GLOSSARY / CONTROLS</div>
+        <h2 id="notesTitle">证据从哪来，<span>怎么玩</span></h2>
+      </div>
+      <button class="notes-close" id="notesClose" aria-label="关闭">×</button>
+    </div>
+    <div class="notes-body">
+      <h3>① 一句话结论</h3>
+      <p>不是卡读得慢，而是相机把<em>一次传输错误</em>升级成了<em>整卡重新初始化</em>：断电 15 ms、重上电、400 kHz 全套命令流、重新 CMD6、再 tuning。初始化又从最高的 SDR104 起，失败逐档下探；更糟的是降档时 <b>gSD1_Operation_Mode 没清</b>，后续档位仍按 200 MHz 去 tuning，于是连续空转。卡越快、声明的档位越多，踩雷机会越多。UHS-II 是另一条路（196 个 <code>MD_SD*U2_*</code> 函数），但一次 UHS2 错误会被通用降档清掉 bit6、静默退回 UHS-I（B 级）。</p>
+
+      <h3>② 关键事实</h3>
+      <table class="notes-table">
+        <thead><tr><th>项目</th><th>结论</th><th>依据 / 置信度</th></tr></thead>
+        <tbody>
+          <tr><td>错误恢复</td><td><b class="red">整卡断电重初始化</b><br>不是重试本次传输</td><td>Sdd_ReadWrite_sub 0x2DD20 → 0x2D958 → MD_SD_Init_Card；A 级代码确认</td></tr>
+          <tr><td>起点</td><td><b>mode 5 SDR104</b><br>5→4→3→2→1→0</td><td>0xD3E4 mov w19,#5；A 级</td></tr>
+          <tr><td>降档时钟</td><td><b class="amber">没重置 op_mode</b><br>后续档仍算 200 MHz</td><td>0xD3E0 在循环外；B 级静态推断，未实测</td></tr>
+          <tr><td>tuning 失败</td><td><b class="red">phase 强制 0</b><br>时钟不降</td><td>MD_SD1_Soft_Phase_Select 0x8748；行为确认，实机影响 B 级</td></tr>
+          <tr><td>位图</td><td><b class="amber">0x3F / 0x1F（UHS-I 段）</b><br>bit6 是 UHS-II</td><td>gSD*_Available_Mode 默认 <b>0x7F</b>（bit6 开）；0x1F 是目标值，但 218 更正 0x5D06 是查询、不是写位图</td></tr>
+          <tr><td>UHS-II</td><td><b class="green">双槽支持 · 196 个 U2 函数</b><br>FD156 / HD312</td><td>218：官方规格 + 两套 UHS2 寄存器 0x19828000 / 0x1982C000 + 默认 Speed B（52 MHz）；实测 137 MB/s &gt; UHS-I 104</td></tr>
+          <tr><td>UHS-II 的坑</td><td><b class="red">出错会降回 UHS-I</b><br>bit6 被通用降档清掉</td><td>218 §4.3：UHS2 Err_Recovery 是空桩；位图变成不含 bit6；B 级，未实测</td></tr>
+          <tr><td>UHS-I 实测</td><td><b>~90 MB/s</b>（SDR104 卡）</td><td>报告 180：时钟 = min(CSD, 档位上限)，200 MHz 可得 ~90 MB/s</td></tr>
+          <tr><td>V 标</td><td><b>V30 = ≥30 MB/s 最低写入</b><br>不是档位；驱动也不读</td><td>sdd.ko 无速度等级解析；只看 CSD + CMD6</td></tr>
+          <tr><td>双卡</td><td><b class="red">排队，不是并行</b></td><td>pvc_dfs_lock + 每通道信号量；A 级</td></tr>
+        </tbody>
+      </table>
+
+      <h3>③ 证据边界（重要）</h3>
+      <div class="notes-callout"><b>179 的 C 级疑点已被 180 推翻：</b>不存在“时钟被锁 25 MHz”。<code>access_mode + 2</code> 是调用点先减 2、函数内加 2 的对称还原；切换成功后还有第二遍初始化会按新档位重算时钟。<br><b>A 级：</b>整卡重初始化、5→0 阶梯、双卡锁、UHS-II 通路存在（218：196 个 U2 函数、两套寄存器、默认位图 0x7F）。<br><b>B 级：</b>“不重置 op_mode 导致空转”“phase 0 的实机影响”“UHS2 出错降回 UHS-I”是静态推断 / 行为确认，未在真机打点。<br><b>没有实测的部分：</b>本次页面没有新增真机实验，数字区间来自报告与公开观察。</div>
+      <p>关于 <b>218</b>：本页初稿时目录里还没有 218；完成后补入了 <b>218-SD卡UHS-II补齐分析</b>，本页已按它修正三处：<b>①</b> S5M2X 双槽 UHS-II 的硬件/固件证据（196 个 <code>MD_SD*U2_*</code>、两套 <code>0x1982xxxx</code> 寄存器、默认位图 0x7F）；<b>②</b> <code>dfs</code> 的 0x5D06 是能力查询而非写位图，181 路线 A 的前提不成立；<b>③</b> UHS2 出错会被通用降档清 bit6、静默退回 UHS-I（B 级）。</p>
+
+      <h3>④ 术语翻译</h3>
+      <ul>
+        <li><b>tuning（调谐）：</b>高速下主机用 8 个采样相位各发一次 CMD19，找一段“怎么采都读得对”的窗口。找不到就判本次初始化失败。</li>
+        <li><b>mode 0–5：</b>驱动内部档位，5 最高。0=DS，1=HS，2=SDR12，3=SDR25，4=SDR50，5=SDR104。mode 6 = UHS-II（第二排触点，独立枚举），不在 5→0 阶梯里。</li>
+        <li><b>档位 / 频率 / V 标：</b>档位 = SD 总线模式（mode 0–5）；频率 = 该档位该用的时钟；V30 / V60 / V90 = 保证的最低持续写入速度，<b>不是档位</b>。</li>
+        <li><b>CSD.TRAN_SPEED：</b>卡在 CSD 里自称的总线速度上限。实际时钟 = min(CSD, 档位上限)。</li>
+        <li><b>CMD6：</b>切速度模式 / 驱动能力的命令。松下要求卡返回的每个 nibble 与请求完全相等，差一位就判失败。</li>
+        <li><b>位图 0x3F：</b>第 N 位为 1 表示允许 mode N。UHS-I 段是 bit0–5：0x3F 全开；0x1F 掩掉 bit5（SDR104）；0x0F 再掩 SDR50；0x03 只剩 DS/HS。完整位图还有 <b>bit6 = UHS-II</b>，驱动默认 0x7F。</li>
+        <li><b>UHS-II：</b>第二排 8 pin（pin10–17，共 17 pin），2 lane 差分；RCLK 26 MHz = FD156 / 156 MB/s，52 MHz = HD312 / 312 MB/s。S5M2X 双槽支持，默认 Speed B；UHS2 出错可能 demote 回 UHS-I。</li>
+        <li><b>1.8 V 信号：</b>UHS-I 高速档要求 CMD11 把信号电压从 3.3 V 切到 1.8 V；切不过去就整次初始化失败。</li>
+      </ul>
+
+      <h3>⑤ 操作</h3>
+      <div class="kbd-row"><kbd>空格</kbd><span>暂停 / 继续自动播放</span></div>
+      <div class="kbd-row"><kbd>←</kbd><kbd>→</kbd><span>上一幕 / 下一幕</span></div>
+      <div class="kbd-row"><kbd>R</kbd><span>重播本幕</span><kbd>Shift</kbd><kbd>R</kbd><span>从头重播</span></div>
+      <div class="kbd-row"><kbd>1</kbd>–<kbd>9</kbd><kbd>0</kbd><kbd>-</kbd><span>跳到第 1–11 幕</span><kbd>Home</kbd><kbd>End</kbd><span>第一幕 / 最后一幕</span></div>
+      <div class="kbd-row"><kbd>?</kbd><span>打开这个面板</span><kbd>Esc</kbd><span>关闭</span></div>
+      <p style="margin-top:10px">单文件、纯原生、离线可用；不加载任何外部字体、脚本或图片。所有图表由 Canvas 程序生成。</p>
+
+      <h3>⑥ 来源</h3>
+      <p>主报告 <b>181</b>（图文版）；代码细节 <b>179 / 180</b>；UHS-II 专项 <b>218</b>（硬件寄存器、196 个 U2 函数、FD156/HD312、demote 坑）；真机速度实测 <b>12</b>；机身与驱动旁证 <b>137 / 136 / 184</b>。配图参考同目录 <b>181-SD卡为什么会卡.svg / .png</b> 与 <b>218-SD卡UHS-II.svg / .png</b>。179 的“时钟被锁 25 MHz”已被 180 证伪，本页采用 180 的修正版。</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =============================================================================
+   00 / 小工具
+   ============================================================================= */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (a, b, x) => {
+  const t = clamp((x - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const app = $('#app');
+const TAU = Math.PI * 2;
+
+const C = {
+  bg:'#0a0e14', panel:'#0d141d', text:'#e2e8f0', muted:'#93a2b5', dim:'#5f7084',
+  amber:'#f59e0b', amberHi:'#ffd166', red:'#ef4444', redHi:'#ff8b8b',
+  green:'#22c55e', greenHi:'#86efac', blue:'#3b82f6', blueHi:'#7db2ff',
+  cyan:'#67e8f9', gold:'#d4a343', line:'rgba(148,163,184,.16)',
+  lineSoft:'rgba(148,163,184,.08)', lineStrong:'rgba(148,163,184,.3)'
+};
+const FONT = '"SF Mono","Cascadia Code",Consolas,"Microsoft YaHei",monospace';
+
+function fitCanvas(cv){
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const W = Math.max(1, Math.round(r.width));
+  const H = Math.max(1, Math.round(r.height));
+  const pw = Math.max(1, Math.round(W * dpr));
+  const ph = Math.max(1, Math.round(H * dpr));
+  if (cv.width !== pw || cv.height !== ph){ cv.width = pw; cv.height = ph; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  return { ctx, W, H };
+}
+function begin(cv, vw, vh){
+  const { ctx, W, H } = fitCanvas(cv);
+  const s = Math.min(W / vw, H / vh);
+  const ox = (W - vw * s) / 2;
+  const oy = (H - vh * s) / 2;
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.scale(s, s);
+  return { ctx, s, ox, oy, W, H };
+}
+function end(ctx){ ctx.restore(); }
+
+function rr(ctx, x, y, w, h, r){
+  const rad = Math.min(r == null ? 8 : r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.lineTo(x + w - rad, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+  ctx.lineTo(x + w, y + h - rad);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+  ctx.lineTo(x + rad, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+  ctx.lineTo(x, y + rad);
+  ctx.quadraticCurveTo(x, y, x + rad, y);
+  ctx.closePath();
+}
+function box(ctx, x, y, w, h, opt){
+  opt = opt || {};
+  ctx.save();
+  if (opt.alpha != null) ctx.globalAlpha = opt.alpha;
+  rr(ctx, x, y, w, h, opt.r == null ? 7 : opt.r);
+  if (opt.fill){ ctx.fillStyle = opt.fill; ctx.fill(); }
+  if (opt.stroke){ ctx.strokeStyle = opt.stroke; ctx.lineWidth = opt.lw == null ? 1 : opt.lw; ctx.stroke(); }
+  ctx.restore();
+}
+function txt(ctx, str, x, y, opt){
+  opt = opt || {};
+  ctx.save();
+  ctx.font = (opt.weight || 400) + ' ' + (opt.size || 12) + 'px ' + FONT;
+  ctx.fillStyle = opt.color || C.text;
+  ctx.textAlign = opt.align || 'left';
+  ctx.textBaseline = opt.baseline || 'middle';
+  if (opt.alpha != null) ctx.globalAlpha = opt.alpha;
+  ctx.fillText(str, x, y);
+  ctx.restore();
+}
+function line(ctx, x1, y1, x2, y2, color, lw, dash){
+  ctx.save();
+  ctx.strokeStyle = color || C.line;
+  ctx.lineWidth = lw == null ? 1 : lw;
+  if (dash){ ctx.setLineDash(dash); }
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+  ctx.restore();
+}
+function arrow(ctx, x1, y1, x2, y2, color, lw, head, dash, both){
+  ctx.save();
+  ctx.strokeStyle = color || C.muted;
+  ctx.fillStyle = color || C.muted;
+  ctx.lineWidth = lw == null ? 1.2 : lw;
+  if (dash) ctx.setLineDash(dash);
+  const ang = Math.atan2(y2 - y1, x2 - x1);
+  const hs = head == null ? 7 : head;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2 - Math.cos(ang) * hs * .7, y2 - Math.sin(ang) * hs * .7);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(ang - .42) * hs, y2 - Math.sin(ang - .42) * hs);
+  ctx.lineTo(x2 - Math.cos(ang + .42) * hs, y2 - Math.sin(ang + .42) * hs);
+  ctx.closePath();
+  ctx.fill();
+  if (both){
+    const ang2 = ang + Math.PI;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 - Math.cos(ang2 - .42) * hs, y1 - Math.sin(ang2 - .42) * hs);
+    ctx.lineTo(x1 - Math.cos(ang2 + .42) * hs, y1 - Math.sin(ang2 + .42) * hs);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+}
+function glow(ctx, x, y, r, color, alpha){
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, color);
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.save();
+  ctx.globalAlpha = alpha == null ? .5 : alpha;
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}
+function wave(ctx, x, y, w, h, cycles, color, lw, phase){
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lw == null ? 1.2 : lw;
+  ctx.beginPath();
+  const n = Math.max(2, Math.round(w / 2));
+  for (let i = 0; i <= n; i++){
+    const px = x + w * i / n;
+    const py = y + Math.sin((i / n) * cycles * TAU + (phase || 0)) * h * .5;
+    if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+function cross(ctx, x, y, r, color, lw){
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lw == null ? 2 : lw;
+  ctx.beginPath();
+  ctx.moveTo(x - r, y - r); ctx.lineTo(x + r, y + r);
+  ctx.moveTo(x + r, y - r); ctx.lineTo(x - r, y + r);
+  ctx.stroke();
+  ctx.restore();
+}
+function check(ctx, x, y, r, color, lw){
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = lw == null ? 2 : lw;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x - r * .9, y);
+  ctx.lineTo(x - r * .2, y + r * .7);
+  ctx.lineTo(x + r, y - r * .8);
+  ctx.stroke();
+  ctx.restore();
+}
+function dot(ctx, x, y, r, color, alpha){
+  ctx.save();
+  if (alpha != null) ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, TAU);
+  ctx.fill();
+  ctx.restore();
+}
+
+/* =============================================================================
+   01 / 第 1 幕：九张面孔 + 两排触点
+   ============================================================================= */
+const scene1 = (function(){
+  const cv = $('#cv1');
+  const note = $('#cv1note');
+  let manual = -1, manualUntil = -1, lastT = 0;
+
+  function drawCardFront(ctx, x, y, w, h, hi){
+    box(ctx, x, y, w, h, { r:14, fill:'#111a25', stroke:'rgba(148,163,184,.28)', lw:1.2 });
+    // 顶部斜面 + 缺口
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,.035)';
+    ctx.beginPath();
+    ctx.moveTo(x + 14, y); ctx.lineTo(x + w - 14, y);
+    ctx.lineTo(x + w, y + 16); ctx.lineTo(x + 14, y + 16);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // 写保护
+    box(ctx, x + 16, y + 30, 13, 30, { r:3, fill:'rgba(148,163,184,.16)', stroke:'rgba(148,163,184,.25)' });
+    txt(ctx, 'LOCK', x + 22.5, y + 70, { size:6, color:C.dim, align:'center' });
+    // 标签
+    txt(ctx, 'SDXC', x + 48, y + 38, { size:16, weight:700, color:C.text });
+    txt(ctx, 'UHS-I', x + 48, y + 58, { size:8, color: hi === 0 ? C.amber : C.dim, weight:700 });
+    txt(ctx, '第一排 9 触点', x + 48, y + 76, { size:8, color:C.muted });    // 9 个触点
+    const n = 9, pw = 13, gap = 7;
+    const total = n * pw + (n - 1) * gap;
+    const px0 = x + (w - total) / 2;
+    for (let i = 0; i < n; i++){
+      const on = hi === 0 || hi === 1;
+      box(ctx, px0 + i * (pw + gap), y + h - 34, pw, 21, {
+        r:2, fill: on ? 'rgba(212,163,67,.92)' : 'rgba(212,163,67,.35)',
+        stroke: on ? 'rgba(255,209,102,.8)' : 'rgba(212,163,67,.35)'
+      });
+    }
+    // 信号点
+    if (hi === 0){
+      const t = (lastT * .55) % 1;
+      const di = Math.min(n - 1, Math.floor(t * n));
+      dot(ctx, px0 + di * (pw + gap) + pw / 2, y + h - 23, 2.6, C.amberHi);
+      glow(ctx, px0 + di * (pw + gap) + pw / 2, y + h - 23, 14, 'rgba(245,158,11,.5)', .5);
+    }
+  }
+
+  function drawCardBack(ctx, x, y, w, h, hi){
+    box(ctx, x, y, w, h, { r:14, fill:'#0f1822', stroke:'rgba(148,163,184,.28)', lw:1.2 });
+    txt(ctx, '卡背面', x + 18, y + 26, { size:8, color:C.dim });
+    txt(ctx, hi === 1 ? '两排同时工作' : '第二排闲置', x + 18, y + 48, {
+      size:13, weight:700, color: hi === 1 ? C.greenHi : C.dim
+    });
+    txt(ctx, hi === 1 ? 'UHS-II · FD156 / HD312' : 'UHS-I 卡也可能有第二排，但不通电', x + 18, y + 68, {
+      size:7.6, color: hi === 1 ? C.green : C.dim
+    });
+    if (hi === 1) txt(ctx, '2 lane 差分 · 9 + 8 = 17 pin', x + 18, y + 84, { size:7.2, color:C.greenHi });
+    // 第一排 9
+    const n1 = 9, pw = 12, gap = 6;
+    const total1 = n1 * pw + (n1 - 1) * gap;
+    const x1 = x + (w - total1) / 2;
+    for (let i = 0; i < n1; i++){
+      const on = true;
+      box(ctx, x1 + i * (pw + gap), y + 112, pw, 17, {
+        r:2, fill: on ? 'rgba(212,163,67,.75)' : 'rgba(212,163,67,.3)',
+        stroke: 'rgba(255,209,102,.5)'
+      });
+    }
+    txt(ctx, '第一排 9', x1 - 4, y + 104, { size:6.4, color:C.dim, align:'right' });
+    // 第二排 8（错位）
+    const n2 = 8;
+    const total2 = n2 * pw + (n2 - 1) * gap;
+    const x2 = x + (w - total2) / 2 + 3;
+    for (let i = 0; i < n2; i++){
+      const on = hi === 1;
+      box(ctx, x2 + i * (pw + gap), y + 142, pw, 17, {
+        r:2, fill: on ? 'rgba(34,197,94,.85)' : 'rgba(148,163,184,.13)',
+        stroke: on ? 'rgba(134,239,172,.8)' : 'rgba(148,163,184,.18)'
+      });
+    }
+    txt(ctx, '第二排 8 / 共 17', x2 - 4, y + 150, { size:6.4, color: hi === 1 ? C.greenHi : C.dim, align:'right' });
+    if (hi === 1){
+      const t = (lastT * .55) % 1;
+      const di = Math.min(n2 - 1, Math.floor(t * n2));
+      const gx = x2 + di * (pw + gap) + pw / 2;
+      dot(ctx, gx, y + 150.5, 2.6, C.greenHi);
+      glow(ctx, gx, y + 150.5, 14, 'rgba(34,197,94,.55)', .55);
+      // 两排连线的示意
+      line(ctx, x + 18, y + 120, x + 18, y + 176, 'rgba(34,197,94,.3)', 1, [3,3]);
+    }
+  }
+
+  function draw(t, phase){
+    const { ctx } = begin(cv, 820, 300);
+    // 顶部标题
+    txt(ctx, '同一张卡，两套“车道”', 26, 22, { size:14, weight:700, color:C.text });
+    txt(ctx, '第一排 9 触点：UHS-I 的全部档位', 26, 42, { size:9, color:C.muted });
+    const badgeColor = phase === 1 ? 'rgba(34,197,94,.12)' : 'rgba(245,158,11,.1)';
+    const badgeStroke = phase === 1 ? 'rgba(34,197,94,.35)' : 'rgba(245,158,11,.3)';
+    box(ctx, 620, 16, 174, 30, { r:15, fill:badgeColor, stroke:badgeStroke });
+    dot(ctx, 636, 31, 3, phase === 1 ? C.green : C.amber);
+    txt(ctx, phase === 1 ? 'S5M2X 双槽 UHS-II ✓' : 'UHS-I 只用第一排', 646, 31, {
+      size:8.2, color: phase === 1 ? C.greenHi : C.amber, weight:600
+    });
+
+    drawCardFront(ctx, 34, 62, 306, 176, phase);
+    drawCardBack(ctx, 480, 62, 306, 176, phase);
+
+    // 中间翻面箭头
+    arrow(ctx, 356, 150, 462, 150, 'rgba(148,163,184,.5)', 1.4, 8, [5,4], true);
+    txt(ctx, '翻面', 409, 132, { size:8.4, color:C.dim, align:'center' });
+    txt(ctx, '第二排就在背面', 409, 176, { size:7.4, color:C.dim, align:'center' });
+
+    // 底部对比条
+    const y = 258;
+    box(ctx, 34, y, 356, 30, {
+      r:6, fill: phase === 0 ? 'rgba(245,158,11,.08)' : 'rgba(255,255,255,.02)',
+      stroke: phase === 0 ? 'rgba(245,158,11,.3)' : C.lineSoft
+    });
+    txt(ctx, 'UHS-I', 46, y + 15, { size:9, weight:700, color: phase === 0 ? C.amber : C.dim });
+    txt(ctx, '最高 SDR104 · 104 MB/s · 必 tuning', 92, y + 15, { size:8, color: phase === 0 ? C.amberHi : C.dim });
+
+    box(ctx, 430, y, 356, 30, {
+      r:6, fill: phase === 1 ? 'rgba(34,197,94,.08)' : 'rgba(255,255,255,.02)',
+      stroke: phase === 1 ? 'rgba(34,197,94,.3)' : C.lineSoft
+    });
+    txt(ctx, 'UHS-II', 442, y + 15, { size:9, weight:700, color: phase === 1 ? C.green : C.dim });
+    txt(ctx, '最高 HD312 · 312 MB/s · 实测 137 MB/s', 490, y + 15, { size:8, color: phase === 1 ? C.greenHi : C.dim });
+
+    txt(ctx, phase === 1 ? '两排都通电：UHS-II 走独立枚举，不经过 UHS-I 的 5→0 阶梯' : '第二排不通电：UHS-II 卡也只能按 UHS-I 协商',
+      410, 292, { size:7.6, color: phase === 1 ? C.greenHi : C.muted, align:'center' });
+
+    end(ctx);
+    note.textContent = phase === 1 ? 'UHS-II：两排 17 个触点同时用' : 'UHS-I：只用第一排 9 个触点';
+    note.className = phase === 1 ? '' : 'amber';
+  }
+
+  function enter(){ manual = -1; manualUntil = -1; }
+  function update(t){
+    lastT = t;
+    let phase;
+    if (manual >= 0 && t < manualUntil) phase = manual;
+    else phase = Math.floor(t / 3.6) % 2;
+    draw(t, phase);
+  }
+  cv.addEventListener('click', function(){
+    const cur = manual >= 0 && lastT < manualUntil ? manual : Math.floor(lastT / 3.6) % 2;
+    manual = cur ? 0 : 1;
+    manualUntil = lastT + 5;
+  });
+  return { enter, update };
+})();
+/* =============================================================================
+   02 / 第 2 幕：速度协商时序
+   ============================================================================= */
+const scene2 = (function(){
+  const cv = $('#cv2');
+  const STEPS = [
+    { dir: 1, cmd:'CMD8',      a:'电压检查', b:'2.7–3.6 V？' },
+    { dir: 1, cmd:'ACMD41',    a:'初始化',   b:'报 OCR / 忙等' },
+    { dir: 2, cmd:'CMD2 / CMD3', a:'拿身份', b:'CID + RCA' },
+    { dir:-1, cmd:'CMD9',      a:'读 CSD',   b:'TRAN_SPEED = 200 MHz' },
+    { dir: 2, cmd:'CMD6',      a:'切模式',   b:'SDR104 / 1.8 V' },
+    { dir: 2, cmd:'CMD19 × 8', a:'调谐',     b:'找能读对的相位' },
+    { dir: 1, cmd:'RUN',       a:'开始跑',   b:'200 MHz · 4-bit' }
+  ];
+  const STEP_T = 1.5, TOTAL = STEPS.length * STEP_T + 2.4;
+  const LX = 138, RX = 682;
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 430);
+    const lt = t % TOTAL;
+    const idx = Math.min(STEPS.length - 1, Math.floor(lt / STEP_T));
+    const allDone = lt >= STEPS.length * STEP_T;
+
+    // 顶部两端
+    box(ctx, 56, 12, 164, 34, { r:8, fill:'rgba(59,130,246,.09)', stroke:'rgba(59,130,246,.3)' });
+    txt(ctx, '相机（主机）', 138, 29, { size:10.5, weight:700, color:C.blueHi, align:'center' });
+    box(ctx, 600, 12, 164, 34, { r:8, fill:'rgba(245,158,11,.08)', stroke:'rgba(245,158,11,.28)' });
+    txt(ctx, 'SD 卡', 682, 29, { size:10.5, weight:700, color:C.amber, align:'center' });
+
+    // 结果徽标
+    const resColor = allDone ? C.greenHi : C.muted;
+    const resStroke = allDone ? 'rgba(34,197,94,.35)' : C.line;
+    box(ctx, 310, 14, 200, 30, { r:15, fill: allDone ? 'rgba(34,197,94,.08)' : 'rgba(255,255,255,.015)', stroke: resStroke });
+    if (allDone) check(ctx, 330, 29, 5, C.greenHi, 1.8);
+    else dot(ctx, 330, 29, 3, C.amber, .9);
+    txt(ctx, allDone ? '协商完成：SDR104 · 200 MHz' : '协商中：一步一步来', 342, 29, {
+      size: 8.4, color: resColor, weight: 600
+    });
+
+    // 生命周期线
+    line(ctx, LX, 54, LX, 330, 'rgba(148,163,184,.22)', 1);
+    line(ctx, RX, 54, RX, 330, 'rgba(148,163,184,.22)', 1);
+    dot(ctx, LX, 54, 3, C.blue);
+    dot(ctx, RX, 54, 3, C.amber);
+
+    // 当前步骤高亮带
+    const yCur = 78 + idx * 36;
+    box(ctx, 176, yCur - 15, 468, 30, {
+      r:5, fill: 'rgba(245,158,11,.035)',
+      stroke: 'rgba(245,158,11,.12)'
+    });
+
+    for (let i = 0; i < STEPS.length; i++){
+      const st = STEPS[i];
+      const y = 78 + i * 36;
+      const started = lt >= i * STEP_T;
+      const p = clamp((lt - i * STEP_T) / .55, 0, 1);
+      const isCur = i === idx && !allDone;
+      const col = allDone || started ? (isCur ? C.amberHi : 'rgba(148,163,184,.55)') : 'rgba(148,163,184,.16)';
+      let x1 = LX + 7, x2 = RX - 7;
+      if (st.dir === -1){ x1 = RX - 7; x2 = LX + 7; }
+
+      if (started){
+        const e = easeOut(p);
+        const xe = lerp(x1, x2, e);
+        arrow(ctx, x1, y, xe, y, isCur ? C.amber : 'rgba(148,163,184,.45)', isCur ? 1.6 : 1.1, isCur ? 7 : 5, null, st.dir === 2 && p > .98);
+        if (p < .98){
+          dot(ctx, xe, y, 2.6, isCur ? C.amberHi : C.muted);
+          if (isCur) glow(ctx, xe, y, 12, 'rgba(245,158,11,.5)', .5);
+        }
+      } else {
+        line(ctx, x1, y, x2, y, 'rgba(148,163,184,.09)', 1, [3,4]);
+      }
+
+      const a = started ? 1 : .28;
+      txt(ctx, st.cmd, 410, y - 8, {
+        size: 9.6, weight: 700, color: isCur ? C.amber : (started ? C.text : C.dim), align:'center', alpha:a
+      });
+      txt(ctx, st.a + ' · ' + st.b, 410, y + 7, {
+        size: 7.6, color: isCur ? 'rgba(255,209,102,.8)' : C.muted, align:'center', alpha:a
+      });
+    }
+
+    // 底部时钟
+    const cy = 366;
+    txt(ctx, '总线时钟', 26, cy - 16, { size:7.6, color:C.dim, letterSpacing:'.1em' });
+    // 三段：400k / 25M / 200M
+    const segs = [
+      { x: 72, w: 232, cycles: 5, label:'400 kHz', sub:'识别 / 命令' },
+      { x: 312, w: 190, cycles: 20, label:'25 MHz', sub:'CMD6 / 第二遍命令' },
+      { x: 510, w: 236, cycles: 56, label:'200 MHz', sub:'tuning / 正式跑' }
+    ];
+    const segIdx = allDone ? 2 : (lt < 6.0 ? 0 : (lt < 8.4 ? 1 : 2));
+    for (let i = 0; i < segs.length; i++){
+      const sg = segs[i];
+      const on = i === segIdx;
+      box(ctx, sg.x, cy - 18, sg.w, 38, {
+        r:5, fill: on ? 'rgba(245,158,11,.05)' : 'rgba(255,255,255,.012)',
+        stroke: on ? 'rgba(245,158,11,.28)' : C.lineSoft
+      });
+      wave(ctx, sg.x + 8, cy - 2, sg.w - 16, 16, sg.cycles, on ? C.amberHi : 'rgba(148,163,184,.28)', on ? 1.3 : 1, on ? t * 4 : 0);
+      txt(ctx, sg.label, sg.x + 8, cy + 15, { size:7.2, color: on ? C.amber : C.dim });
+      txt(ctx, sg.sub, sg.x + sg.w - 8, cy + 15, { size:6.4, color: on ? C.muted : 'rgba(148,163,184,.28)', align:'right' });
+    }
+    // 段间箭头
+    arrow(ctx, 306, cy, 312, cy, 'rgba(148,163,184,.35)', 1, 5);
+    arrow(ctx, 504, cy, 510, cy, 'rgba(148,163,184,.35)', 1, 5);
+
+    txt(ctx, '卡只回答“我支持什么”，不保证“在你这里跑得稳”', 410, 414, { size:7.6, color:C.muted, align:'center' });
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   03 / 第 3 幕：调谐失败 → 整卡重来
+   ============================================================================= */
+const scene3 = (function(){
+  const cv = $('#cv3');
+  const PERIOD = 11.2;
+  const CMDS = ['CMD0','CMD8','ACMD41','CMD2','CMD3','CMD7','CMD9','CMD6','CMD19'];
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 430);
+    const lt = t % PERIOD;
+    const fail = lt >= 3.2 && lt < 3.9;
+    const down = lt >= 3.9 && lt < 4.9;
+    const up = lt >= 4.9 && lt < 5.3;
+    const cmdPhase = lt >= 5.3 && lt < 9.3;
+    const retune = lt >= 9.3;
+
+    // 标题 + 计时
+    txt(ctx, '调谐：8 个采样相位，逐个试', 26, 22, { size:13, weight:700, color:C.text });
+    txt(ctx, '主机在 200 MHz 下发 8 次 CMD19，让卡回声一段已知数据', 26, 41, { size:8, color:C.muted });
+    const timer = (lt * .028).toFixed(2);
+    box(ctx, 678, 12, 116, 28, { r:6, fill:'rgba(255,255,255,.02)', stroke:C.line });
+    txt(ctx, 'T + ' + timer + ' s', 736, 26, { size:8.6, color: fail || down ? C.redHi : C.amber, align:'center', weight:600 });
+    txt(ctx, '示意时长', 736, 48, { size:6.4, color:C.dim, align:'center' });
+
+    // 8 个相位盒
+    const n = 8, bw = 80, gap = 14, x0 = 36, y0 = 62;
+    for (let i = 0; i < n; i++){
+      const x = x0 + i * (bw + gap);
+      let scanned, ok = false;
+      if (retune) scanned = (lt - 9.3) / .18 > i;
+      else scanned = lt / .4 > i;
+      if (down || up) scanned = true;
+      const hot = !retune && !down && lt / .4 > i && lt / .4 < i + 1;
+      box(ctx, x, y0, bw, 54, {
+        r:6,
+        fill: hot ? 'rgba(245,158,11,.1)' : (scanned ? 'rgba(239,68,68,.06)' : 'rgba(255,255,255,.012)'),
+        stroke: hot ? 'rgba(245,158,11,.55)' : (scanned ? 'rgba(239,68,68,.3)' : C.lineSoft)
+      });
+      txt(ctx, 'P' + i, x + 10, y0 + 15, { size:8, color: hot ? C.amberHi : C.dim, weight:600 });
+      // 小波形
+      wave(ctx, x + 9, y0 + 32, bw - 18, 12, 4 + i, scanned ? 'rgba(239,68,68,.45)' : 'rgba(148,163,184,.25)', 1, t * 3 + i);
+      if (scanned){
+        cross(ctx, x + bw - 12, y0 + 13, 4.5, C.red, 1.8);
+      }
+      if (hot){
+        glow(ctx, x + bw / 2, y0 + 27, 26, 'rgba(245,158,11,.25)', .7);
+      }
+    }
+    // 结果徽标
+    const failNow = fail || (lt > 3.2 && lt < 9.3);
+    box(ctx, 300, 126, 220, 24, {
+      r:12,
+      fill: failNow ? 'rgba(239,68,68,.08)' : 'rgba(34,197,94,.06)',
+      stroke: failNow ? 'rgba(239,68,68,.35)' : 'rgba(34,197,94,.3)'
+    });
+    if (retune) txt(ctx, '重新开始扫描…', 410, 138, { size:8.4, color:C.amber, align:'center' });
+    else if (failNow) txt(ctx, '✗ 8 / 8 全部失败 → 本次初始化作废', 410, 138, { size:8.4, color:C.redHi, align:'center', weight:600 });
+    else txt(ctx, '扫描中…', 410, 138, { size:8.4, color:C.amber, align:'center' });
+
+    // 电源轨
+    const py = 180;
+    txt(ctx, '卡电源', 26, py, { size:7.6, color:C.dim });
+    line(ctx, 72, py + 40, 792, py + 40, 'rgba(148,163,184,.12)', 1);
+    txt(ctx, '3.3 V', 792, py + 26, { size:6.4, color:C.dim, align:'right' });
+    txt(ctx, '0 V', 792, py + 52, { size:6.4, color:C.dim, align:'right' });
+    ctx.save();
+    ctx.strokeStyle = down ? C.red : C.green;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    let px = 72;
+    const yHigh = py + 24, yLow = py + 48;
+    ctx.moveTo(px, yHigh);
+    px = down ? 330 : (up ? lerp(330, 360, clamp((lt - 4.9) / .4, 0, 1)) : 360);
+    ctx.lineTo(px, yHigh);
+    if (down || up){
+      ctx.lineTo(px + 4, yLow);
+      ctx.lineTo(360, yLow);
+      ctx.lineTo(360, yHigh);
+    }
+    ctx.lineTo(792, yHigh);
+    ctx.stroke();
+    ctx.restore();
+    if (down){
+      box(ctx, 320, py + 8, 150, 22, { r:4, fill:'rgba(239,68,68,.12)', stroke:'rgba(239,68,68,.4)' });
+      txt(ctx, '断电 15 ms', 395, py + 19, { size:8, color:C.redHi, align:'center', weight:600 });
+    }
+    // 400 kHz 标签
+    if (up || cmdPhase){
+      txt(ctx, '400 kHz 慢时钟重跑', 400, py + 62, { size:7.4, color:C.amber, align:'center' });
+    }
+
+    // 命令列车
+    const cy = 268;
+    txt(ctx, '完整命令流（不是“重试这一次传输”）', 26, cy - 14, { size:7.6, color:C.dim });
+    for (let i = 0; i < CMDS.length; i++){
+      const x = 36 + i * 84;
+      const on = cmdPhase && (lt - 5.3) / .44 > i;
+      const cur = cmdPhase && (lt - 5.3) / .44 > i && (lt - 5.3) / .44 < i + 1;
+      box(ctx, x, cy, 76, 26, {
+        r:4,
+        fill: on ? (cur ? 'rgba(245,158,11,.14)' : 'rgba(59,130,246,.08)') : 'rgba(255,255,255,.012)',
+        stroke: on ? (cur ? 'rgba(245,158,11,.5)' : 'rgba(59,130,246,.3)') : C.lineSoft
+      });
+      txt(ctx, CMDS[i], x + 38, cy + 13, { size:7.4, color: on ? (cur ? C.amberHi : C.blueHi) : C.dim, align:'center', weight:on ? 600 : 400 });
+      if (i < CMDS.length - 1){
+        line(ctx, x + 78, cy + 13, x + 82, cy + 13, 'rgba(148,163,184,.25)', 1);
+      }
+    }
+
+    // 结论
+    const msg = down ? '整卡断电' : (up ? '重新上电，时钟打回 400 kHz' : (cmdPhase ? 'CMD0 → CMD9 → CMD6 → CMD19 全跑一遍' : (retune ? '又回到调谐…' : '一次 tuning 失败')));
+    txt(ctx, msg, 410, 330, { size:13, weight:700, color: down ? C.redHi : (cmdPhase ? C.amber : C.text), align:'center' });
+    txt(ctx, '一次失败 ≈ 断电 15 ms + 上电 + 400 kHz 全套命令 + 重新 tuning ≈ 100–300 ms', 410, 354, {
+      size:8, color:C.muted, align:'center'
+    });
+    txt(ctx, '而正常相机：重试这次传输 / 降一档时钟 / 重调相位，几毫秒，不碰电源', 410, 378, {
+      size:7.6, color:C.greenHi, align:'center', alpha:.8
+    });
+    txt(ctx, '第 ' + (Math.floor(t / PERIOD) + 1) + ' 次循环 · 卡还在，但已经被“拔插”了一次', 410, 406, {
+      size:7, color:C.dim, align:'center'
+    });
+
+    // 失败闪屏
+    if (fail){
+      ctx.save();
+      ctx.globalAlpha = .06 + .05 * Math.sin(lt * 40);
+      ctx.fillStyle = C.red;
+      ctx.fillRect(0, 0, 820, 430);
+      ctx.restore();
+    }
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   04 / 第 4 幕：档位 / 频率 / 速度等级
+   ============================================================================= */
+const scene4 = (function(){
+  const cv = $('#cv4');
+  const note = $('#cv4note');
+  const hint = $('#cv4hint');
+  const ctState = $('#ctState');
+  const ctRows = $$('.concept-table tr[data-mode]');
+  const vcEls = $$('.vclass .vc');
+
+  const MODES = [
+    { name:'DS',     mode:0, clk:25,  bw:12.5 },
+    { name:'HS',     mode:1, clk:50,  bw:25 },
+    { name:'SDR12',  mode:2, clk:25,  bw:12.5 },
+    { name:'SDR25',  mode:3, clk:50,  bw:25 },
+    { name:'SDR50',  mode:4, clk:100, bw:50 },
+    { name:'SDR104', mode:5, clk:208, bw:104 }
+  ];
+  const CLKS = [25, 50, 100, 208];
+  const CLASSES = [
+    { name:'V30', min:30 },
+    { name:'V60', min:60 },
+    { name:'V90', min:90 }
+  ];
+  const PERIOD = 20.0;
+  const X0 = 172, X1 = 638;
+  const ROW_MODE = 84, ROW_CLK = 154, ROW_CLS = 224;
+  const COL = { mode:C.amber, modeHi:C.amberHi, clk:C.blue, clkHi:C.blueHi, cls:C.green, clsHi:C.greenHi };
+
+  let am = 5, ac = 3, av = 0;
+  let lastKey = '', lastMode = -1, lastCls = -1;
+  const tgt = { phase:'bind', mode:5, clk:3, cls:0 };
+
+  function thumbX(pos, n){
+    return X0 + (X1 - X0) * (pos / (n - 1));
+  }
+
+  function phaseAt(lt){
+    if (lt < 6.4) return 'bind';
+    if (lt < 7.4) return 'reset';
+    if (lt < 13.4) return 'bug';
+    if (lt < 14.4) return 'reset2';
+    if (lt < 18.0) return 'class';
+    return 'summary';
+  }
+
+  function targetAt(lt, o){
+    const ph = phaseAt(lt);
+    o.phase = ph;
+    o.mode = 5; o.clk = 3; o.cls = 0;
+    if (ph === 'bind'){
+      if (lt < 1.6) { o.mode = 5; o.clk = 3; }
+      else if (lt < 3.2) { o.mode = 4; o.clk = 2; }
+      else if (lt < 4.8) { o.mode = 3; o.clk = 1; }
+      else { o.mode = 2; o.clk = 0; }
+    } else if (ph === 'bug'){
+      if (lt >= 8.8 && lt < 10.4) o.mode = 4;
+      else if (lt >= 10.4 && lt < 12.0) o.mode = 3;
+      else if (lt >= 12.0) o.mode = 2;
+      o.clk = 3;
+    } else if (ph === 'class'){
+      o.cls = lt < 15.6 ? 0 : (lt < 16.8 ? 1 : 2);
+    } else if (ph === 'summary'){
+      o.cls = 2;
+    }
+    return o;
+  }
+
+  function drawLink(ctx, x1, y1, x2, y2, bound, t){
+    const sy = y1 + 22, ey = y2 - 14;
+    const mx = (x1 + x2) / 2, my = (sy + ey) / 2;
+    ctx.save();
+    ctx.strokeStyle = bound ? 'rgba(34,197,94,.45)' : 'rgba(239,68,68,.58)';
+    ctx.lineWidth = bound ? 1.2 : 1.4;
+    if (!bound) ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(x1, sy);
+    ctx.bezierCurveTo(x1, sy + 13, x2, ey - 13, x2, ey);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = bound ? 'rgba(134,239,172,.75)' : 'rgba(255,139,139,.9)';
+    ctx.beginPath();
+    ctx.moveTo(x2, ey + 7);
+    ctx.lineTo(x2 - 4, ey - 1);
+    ctx.lineTo(x2 + 4, ey - 1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    const label = bound ? '规范绑定' : '✗ 已脱钩';
+    box(ctx, mx - 35, my - 9, 70, 18, {
+      r:9,
+      fill: bound ? 'rgba(34,197,94,.08)' : 'rgba(239,68,68,.1)',
+      stroke: bound ? 'rgba(34,197,94,.28)' : 'rgba(239,68,68,.4)'
+    });
+    txt(ctx, label, mx, my, {
+      size:6.4, color: bound ? C.greenHi : C.redHi, align:'center', weight:600
+    });
+    ctx.restore();
+  }
+
+  function drawIndep(ctx, y){
+    line(ctx, 300, y, 358, y, 'rgba(148,163,184,.13)', 1, [3, 4]);
+    line(ctx, 482, y, 540, y, 'rgba(148,163,184,.13)', 1, [3, 4]);
+    box(ctx, 364, y - 11, 112, 22, {
+      r:11, fill:'rgba(255,255,255,.014)', stroke:'rgba(148,163,184,.16)'
+    });
+    txt(ctx, '≠ 独立变量', 420, y, { size:6.6, color:C.dim, align:'center' });
+  }
+
+  function drawRow(ctx, y, num, title, sub, stops, pos, activeIdx, color, hi, main, subval, t, opt){
+    opt = opt || {};
+    const alarm = !!opt.alarm;
+    const n = stops.length;
+
+    ctx.save();
+    ctx.globalAlpha = .65;
+    ctx.strokeStyle = alarm ? C.red : color;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(32, y - 10, 8.5, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+    txt(ctx, num, 32, y - 9.5, { size:7.2, color: alarm ? C.redHi : color, align:'center', weight:600 });
+
+    txt(ctx, title, 48, y - 13, { size:10, weight:600, color:C.text });
+    txt(ctx, sub, 48, y + 2, { size:6.4, color:C.dim });
+
+    box(ctx, X0, y - 2, X1 - X0, 4, { r:2, fill:'rgba(148,163,184,.13)' });
+    const tx = thumbX(pos, n);
+    ctx.save();
+    ctx.globalAlpha = .3;
+    box(ctx, X0, y - 2, Math.max(2, tx - X0), 4, { r:2, fill: alarm ? C.red : color });
+    ctx.restore();
+
+    for (let i = 0; i < n; i++){
+      const x = thumbX(i, n);
+      const on = i === activeIdx;
+      line(ctx, x, y - 7, x, y + 7, on ? (alarm ? 'rgba(255,139,139,.7)' : hi) : 'rgba(148,163,184,.2)', 1);
+      txt(ctx, stops[i], x, y + 17, {
+        size: 6.2, color: on ? (alarm ? C.redHi : hi) : 'rgba(148,163,184,.4)',
+        align:'center', weight: on ? 600 : 400
+      });
+    }
+
+    const glowCol = alarm ? 'rgba(239,68,68,.5)' : (color === C.amber ? 'rgba(245,158,11,.4)' : (color === C.blue ? 'rgba(59,130,246,.4)' : 'rgba(34,197,94,.4)'));
+    glow(ctx, tx, y, 22, glowCol, alarm ? .6 : .38);
+    box(ctx, tx - 9, y - 13, 18, 26, {
+      r:5, fill:'#0d151f', stroke: alarm ? C.redHi : color, lw: alarm ? 1.9 : 1.5
+    });
+    line(ctx, tx - 3.5, y - 6, tx - 3.5, y + 6, 'rgba(148,163,184,.24)', 1);
+    line(ctx, tx + 3.5, y - 6, tx + 3.5, y + 6, 'rgba(148,163,184,.24)', 1);
+    if (alarm){
+      const pulse = .5 + .5 * Math.sin(t * 8);
+      ctx.save();
+      ctx.globalAlpha = .25 + .3 * pulse;
+      ctx.strokeStyle = C.red;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(tx, y, 15 + pulse * 3, 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    txt(ctx, main, 800, y - 9, {
+      size: 10.6, weight:700, color: alarm ? C.redHi : hi, align:'right'
+    });
+    txt(ctx, subval, 800, y + 7, {
+      size: 6.5, color: alarm ? 'rgba(255,139,139,.75)' : C.muted, align:'right'
+    });
+    if (alarm) txt(ctx, '⚠', 648, y - 9, { size:8.5, color:C.redHi });
+  }
+
+  function drawBottom(ctx, t, target, decoupled){
+    const y = 256;
+    const mode = MODES[target.mode];
+    const expected = mode.clk;
+    box(ctx, 24, y, 772, 42, {
+      r:6,
+      fill: decoupled ? 'rgba(239,68,68,.055)' : 'rgba(255,255,255,.014)',
+      stroke: decoupled ? 'rgba(239,68,68,.28)' : C.lineSoft
+    });
+    txt(ctx, '时序检查', 36, y + 10, { size:6.6, color:C.dim });
+
+    let msg = '', col = C.greenHi;
+    if (decoupled){
+      msg = '✗ 档位 ' + mode.name + ' 该 ' + expected + ' MHz，实际仍 200 MHz';
+      col = C.redHi;
+    } else if (target.phase === 'class'){
+      msg = 'V30 → V90：只抬高最低写入，不改档位 / 时钟';
+      col = C.greenHi;
+    } else if (target.phase === 'summary'){
+      msg = '三个变量：档位定模式，频率随档位，V 标只保下限';
+      col = C.amberHi;
+    } else if (target.phase === 'reset' || target.phase === 'reset2'){
+      msg = '规范：档位一动，频率跟着动';
+      col = C.amberHi;
+    } else if (target.phase === 'bug'){
+      msg = '先把 SDR104 按规范跑一遍，下面复现固件';
+      col = C.amberHi;
+    } else {
+      msg = '✓ ' + mode.name + ' 配 ' + expected + ' MHz，时序匹配';
+    }
+    txt(ctx, msg, 36, y + 27, { size:8.8, weight:700, color:col });
+
+    if (decoupled){
+      txt(ctx, '该用 ' + expected + ' MHz', 506, y + 10, { size:6.2, color:C.greenHi });
+      wave(ctx, 574, y + 10, 204, 8, Math.max(2, expected / 8), 'rgba(34,197,94,.7)', 1, t * 2);
+      txt(ctx, '实际 200 MHz', 506, y + 27, { size:6.2, color:C.redHi });
+      wave(ctx, 574, y + 27, 204, 7, 25, 'rgba(239,68,68,.75)', 1, t * 5);
+    } else if (target.phase === 'class'){
+      const min = CLASSES[target.cls].min;
+      txt(ctx, '最低持续写入保证', 540, y + 10, { size:6.2, color:C.muted });
+      box(ctx, 540, y + 22, 238, 8, { r:4, fill:'rgba(148,163,184,.12)' });
+      ctx.save();
+      ctx.globalAlpha = .55;
+      box(ctx, 540, y + 22, Math.max(3, 238 * (min / 100)), 8, { r:4, fill:C.green });
+      ctx.restore();
+      txt(ctx, '≥ ' + min + ' MB/s', 778, y + 10, { size:6.6, color:C.greenHi, align:'right', weight:600 });
+      txt(ctx, '0', 540, y + 34, { size:5.4, color:C.dim });
+      txt(ctx, '100 MB/s', 778, y + 34, { size:5.4, color:C.dim, align:'right' });
+    } else {
+      txt(ctx, '实际时钟波形', 540, y + 10, { size:6.2, color:C.blueHi });
+      wave(ctx, 540, y + 26, 238, 9, Math.max(2, CLKS[target.clk] / 8), 'rgba(125,178,255,.75)', 1, t * 3);
+      txt(ctx, CLKS[target.clk] + ' MHz', 778, y + 10, { size:6.6, color:C.blueHi, align:'right', weight:600 });
+    }
+  }
+
+  function drawBootStrip(ctx){
+    const y = 308;
+    txt(ctx, '同一张 V30 卡 · 每次开机重新协商', 24, y + 11, { size:6.8, color:C.dim });
+    const items = [
+      { k:'开机 #1', v:'SDR104', c:'208 MHz', col:C.green },
+      { k:'开机 #2', v:'SDR50',  c:'100 MHz', col:C.amber },
+      { k:'开机 #3', v:'SDR25',  c:'50 MHz',  col:C.red }
+    ];
+    for (let i = 0; i < items.length; i++){
+      const x = 300 + i * 164;
+      box(ctx, x, y, 154, 22, { r:4, fill:'rgba(255,255,255,.012)', stroke:C.lineSoft });
+      txt(ctx, items[i].k, x + 8, y + 6, { size:5.8, color:C.dim });
+      txt(ctx, items[i].v, x + 8, y + 15, { size:7.2, weight:600, color:C.text });
+      txt(ctx, items[i].c, x + 146, y + 15, { size:6.2, color:items[i].col, align:'right' });
+    }
+  }
+
+  function draw(t, lt, target, decoupled){
+    const { ctx } = begin(cv, 820, 360);
+
+    txt(ctx, '三个变量：档位、频率、速度等级', 24, 18, { size:12.6, weight:700, color:C.text });
+    txt(ctx, '规范：① 决定 ②，③ 独立；固件：① 和 ② 可以脱钩', 24, 35, { size:7.6, color:C.muted });
+
+    const info = {
+      bind:    { t:'① 规范：档位 → 时钟', col:C.green, hi:C.greenHi },
+      reset:   { t:'复现固件：两个变量', col:C.amber, hi:C.amberHi },
+      reset2:  { t:'复现固件：两个变量', col:C.amber, hi:C.amberHi },
+      bug:     { t:'② 固件：档位降，时钟不降', col:C.red, hi:C.redHi },
+      class:   { t:'③ V 标：只保证最低写入', col:C.green, hi:C.greenHi },
+      summary: { t:'三个变量，各管一件事', col:C.amber, hi:C.amberHi }
+    }[target.phase];
+    box(ctx, 490, 9, 306, 26, {
+      r:13,
+      fill: target.phase === 'bug' ? 'rgba(239,68,68,.08)' : 'rgba(255,255,255,.018)',
+      stroke: target.phase === 'bug' ? 'rgba(239,68,68,.32)' : 'rgba(148,163,184,.2)'
+    });
+    dot(ctx, 506, 22, 2.8, info.col);
+    txt(ctx, info.t, 516, 22, { size:7.8, color:info.hi, weight:600 });
+
+    const mx = thumbX(am, MODES.length);
+    const cx = thumbX(ac, CLKS.length);
+    drawLink(ctx, mx, ROW_MODE, cx, ROW_CLK, !decoupled, t);
+    drawIndep(ctx, 190);
+
+    const modeMain = MODES[target.mode].name;
+    const modeSub = 'mode ' + target.mode + (decoupled ? ' · 已降档' : ' · 规范档位');
+    const clkMain = decoupled ? '200 MHz' : CLKS[target.clk] + ' MHz';
+    const clkSub = decoupled ? ('该档应 ' + MODES[target.mode].clk + ' MHz') : '该档上限 · 4-bit';
+    const clsMain = CLASSES[target.cls].name;
+    const clsSub = '≥ ' + CLASSES[target.cls].min + ' MB/s';
+
+    drawRow(ctx, ROW_MODE, '①', '档位', 'SD 总线模式', MODES.map(function(m){ return m.name; }), am, target.mode,
+      COL.mode, COL.modeHi, modeMain, modeSub, t, { alarm: false });
+    drawRow(ctx, ROW_CLK, '②', '频率', '该档位的总线时钟', CLKS.map(String), ac, target.clk,
+      COL.clk, COL.clkHi, clkMain, clkSub, t, { alarm: decoupled });
+    drawRow(ctx, ROW_CLS, '③', '速度等级', '最低持续写入保证', CLASSES.map(function(c){ return c.name; }), av, target.cls,
+      COL.cls, COL.clsHi, clsMain, clsSub, t, { alarm: false });
+
+    if (target.phase === 'class'){
+      const pulse = .5 + .5 * Math.sin(t * 6);
+      glow(ctx, thumbX(av, CLASSES.length), ROW_CLS, 28, 'rgba(34,197,94,.45)', .3 + .2 * pulse);
+    }
+
+    drawBottom(ctx, t, target, decoupled);
+    drawBootStrip(ctx);
+    txt(ctx, 'V30 = 最低持续写入 ≥30 MB/s；不是档位，也不是峰值。sdd.ko 不读 V 标。', 410, 350, {
+      size:6.8, color:C.dim, align:'center'
+    });
+
+    end(ctx);
+  }
+
+  function syncTable(target, decoupled){
+    const key = target.phase + '|' + target.mode + '|' + decoupled;
+    if (key === lastKey && target.mode === lastMode) return;
+    lastKey = key;
+    if (target.mode !== lastMode){
+      for (let i = 0; i < ctRows.length; i++){
+        ctRows[i].classList.toggle('is-hot', Number(ctRows[i].dataset.mode) === target.mode);
+      }
+      lastMode = target.mode;
+    }
+    let s = '', bad = false;
+    if (decoupled){
+      s = '当前：' + MODES[target.mode].name + ' 该 ' + MODES[target.mode].clk + ' MHz，实际仍 200 MHz';
+      bad = true;
+    } else if (target.phase === 'class'){
+      s = 'V30 → V90：档位 / 时钟不变';
+    } else if (target.phase === 'summary'){
+      s = '三个变量，各管一件事';
+    } else if (target.phase === 'bug'){
+      s = '当前：SDR104 → 208 MHz（绑定）';
+    } else if (target.phase === 'reset' || target.phase === 'reset2'){
+      s = '规范：档位 → 时钟，绑定';
+    } else {
+      s = '当前：' + MODES[target.mode].name + ' → ' + MODES[target.mode].clk + ' MHz（绑定）';
+    }
+    ctState.textContent = s;
+    ctState.classList.toggle('bad', bad);
+  }
+
+  function syncCopy(target, decoupled){
+    let n = '', h = '', cls = 'green';
+    if (decoupled){
+      n = '✗ 档位已降，时钟仍 200 MHz';
+      h = '这就是 bug 的放大器';
+      cls = 'red';
+    } else if (target.phase === 'class'){
+      n = 'V 标只保证最低写入，不碰档位';
+      h = 'V30 → V90：档位 / 时钟不变';
+      cls = 'green';
+    } else if (target.phase === 'summary'){
+      n = '三个变量，各管一件事';
+      h = '档位 → 频率；V 标独立';
+      cls = 'amber';
+    } else if (target.phase === 'reset' || target.phase === 'reset2'){
+      n = '规范：档位一动，频率跟着动';
+      h = '接下来复现固件';
+      cls = 'amber';
+    } else if (target.phase === 'bug'){
+      n = '规范：SDR104 → 208 MHz';
+      h = '下面把档位降下去';
+      cls = 'amber';
+    } else {
+      n = '规范：' + MODES[target.mode].name + ' → ' + MODES[target.mode].clk + ' MHz';
+      h = '同一张卡 · 每次开机重新协商';
+      cls = 'green';
+    }
+    if (note.textContent !== n) note.textContent = n;
+    if (note.className !== cls) note.className = cls;
+    if (hint.textContent !== h) hint.textContent = h;
+  }
+
+  function syncClass(idx){
+    if (idx === lastCls) return;
+    lastCls = idx;
+    for (let i = 0; i < vcEls.length; i++){
+      vcEls[i].classList.toggle('is-on', i === idx);
+    }
+  }
+
+  function enter(){
+    am = 5; ac = 3; av = 0;
+    lastKey = ''; lastMode = -1; lastCls = -1;
+    targetAt(0, tgt);
+    syncTable(tgt, false);
+    syncCopy(tgt, false);
+    syncClass(tgt.cls);
+  }
+
+  function update(t, dt){
+    const lt = t % PERIOD;
+    targetAt(lt, tgt);
+    const k = 1 - Math.exp(-Math.min(dt, .05) * 10);
+    am += (tgt.mode - am) * k;
+    ac += (tgt.clk - ac) * k;
+    av += (tgt.cls - av) * k;
+    const decoupled = tgt.phase === 'bug' && tgt.mode < 5;
+    draw(t, lt, tgt, decoupled);
+    syncTable(tgt, decoupled);
+    syncCopy(tgt, decoupled);
+    syncClass(tgt.cls);
+  }
+
+  return { enter, update };
+})();
+
+/* =============================================================================
+   05 / 第 5 幕：降档阶梯
+   ============================================================================= */
+const scene5 = (function(){
+  const cv = $('#cv5');
+  const PERIOD = 12.8;
+  const MODES = [
+    { m:5, name:'SDR104', clk:'208 MHz', tag:'必 tuning' },
+    { m:4, name:'SDR50',  clk:'100 MHz' },
+    { m:3, name:'SDR25',  clk:'50 MHz' },
+    { m:2, name:'SDR12',  clk:'25 MHz' },
+    { m:1, name:'HS',     clk:'50 MHz', ok:true },
+    { m:0, name:'DS',     clk:'25 MHz', ghost:true }
+  ];
+  const T0 = .9, STEP = 1.65;
+
+  function bolt(ctx, x, y, color){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.6;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + 2, y - 7);
+    ctx.lineTo(x - 4, y + 1);
+    ctx.lineTo(x + 1, y + 1);
+    ctx.lineTo(x - 2, y + 8);
+    ctx.lineTo(x + 5, y - 1);
+    ctx.lineTo(x, y - 1);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 430);
+    const lt = t % PERIOD;
+    const boxX = i => 38 + i * 124;
+    const boxY = i => 56 + i * 41;
+    const BW = 108, BH = 32;
+
+    txt(ctx, '初始化阶梯：永远从 mode 5 起', 26, 20, { size:12.6, weight:700, color:C.text });
+    txt(ctx, '失败 → mode-- → 整卡断电上电 → 再跑一遍', 26, 38, { size:8, color:C.muted });
+
+    // 理想线
+    line(ctx, 38, 50, 200, 50, 'rgba(34,197,94,.4)', 1, [4,4]);
+    check(ctx, 30, 50, 4, C.green, 1.5);
+    txt(ctx, '理想：一次选对，0 次重启', 206, 50, { size:7.4, color:C.greenHi, alpha:.85 });
+
+    let cur = -1;
+    if (lt >= T0){
+      cur = Math.min(MODES.length - 1, Math.floor((lt - T0) / STEP));
+    }
+
+    for (let i = 0; i < MODES.length; i++){
+      const md = MODES[i];
+      const x = boxX(i), y = boxY(i);
+      const started = lt >= T0 + i * STEP;
+      const active = i === cur;
+      const done = lt >= T0 + (i + 1) * STEP;
+      const fail = started && !md.ok && !md.ghost;
+      const success = started && md.ok;
+      let fill = 'rgba(255,255,255,.012)', stroke = C.lineSoft, nameCol = C.dim;
+      if (md.ghost){ fill = 'rgba(255,255,255,.008)'; stroke = C.lineSoft; }
+      if (started && !md.ghost){
+        fill = fail ? 'rgba(239,68,68,.07)' : (success ? 'rgba(34,197,94,.08)' : 'rgba(59,130,246,.06)');
+        stroke = fail ? 'rgba(239,68,68,.35)' : (success ? 'rgba(34,197,94,.4)' : 'rgba(59,130,246,.3)');
+        nameCol = fail ? C.redHi : (success ? C.greenHi : C.text);
+      }
+      if (active){ stroke = fail ? 'rgba(239,68,68,.8)' : (success ? 'rgba(34,197,94,.8)' : 'rgba(245,158,11,.7)'); }
+      box(ctx, x, y, BW, BH, { r:6, fill:fill, stroke:stroke, lw: active ? 1.6 : 1 });
+      txt(ctx, 'mode ' + md.m, x + 9, y + 10, { size:6.4, color: active ? C.amber : C.dim });
+      txt(ctx, md.name, x + 9, y + 21, { size:8.6, weight:600, color:nameCol });
+      txt(ctx, md.clk, x + BW - 9, y + 21, { size:7, color: started && !md.ghost ? C.muted : C.dim, align:'right' });
+      if (fail) cross(ctx, x + BW - 12, y + 10, 4, C.red, 1.6);
+      if (success) check(ctx, x + BW - 12, y + 10, 4, C.greenHi, 1.6);
+      if (active && !done){
+        const pulse = .5 + .5 * Math.sin(lt * 8);
+        glow(ctx, x + BW / 2, y + BH / 2, 34, md.ok ? 'rgba(34,197,94,.3)' : 'rgba(239,68,68,.25)', .35 + .3 * pulse);
+      }
+      // 断电标记
+      if (started && !md.ok && !md.ghost){
+        bolt(ctx, x + BW + 10, y + BH / 2, 'rgba(239,68,68,.8)');
+      }
+      // 连接折线
+      if (i < MODES.length - 1){
+        const nx = boxX(i + 1), ny = boxY(i + 1);
+        line(ctx, x + BW / 2, y + BH, nx + BW / 2, ny, 'rgba(148,163,184,.13)', 1, [3,4]);
+      }
+    }
+
+    // 当前档位指针
+    if (cur >= 0){
+      const x = boxX(cur), y = boxY(cur);
+      const bob = Math.sin(lt * 6) * 2;
+      arrow(ctx, x - 12 + bob, y + BH / 2, x - 3 + bob, y + BH / 2, C.amber, 1.6, 6);
+      txt(ctx, '现在试这档', x - 16 + bob, y + BH / 2 - 12, { size:6.4, color:C.amber, align:'right' });
+    }
+
+    // 最终结果
+    const finished = lt >= T0 + 4 * STEP;
+    if (finished){
+      box(ctx, 536, 54, 250, 44, { r:7, fill:'rgba(34,197,94,.07)', stroke:'rgba(34,197,94,.35)' });
+      txt(ctx, '实际常停在 mode 1 · High Speed', 661, 69, { size:8.6, weight:700, color:C.greenHi, align:'center' });
+      txt(ctx, '本来该退到 SDR50（100 MHz）', 661, 86, { size:7.4, color:C.amber, align:'center' });
+    }
+
+    // 底部时间条
+    const ty = 360;
+    txt(ctx, '累计代价', 26, ty + 10, { size:7.4, color:C.dim });
+    for (let i = 0; i < 5; i++){
+      const x = 92 + i * 118;
+      const on = lt >= T0 + (i + 1) * STEP - .2;
+      box(ctx, x, ty, 110, 20, {
+        r:3,
+        fill: on ? (i < 4 ? 'rgba(239,68,68,.12)' : 'rgba(34,197,94,.12)') : 'rgba(255,255,255,.012)',
+        stroke: on ? (i < 4 ? 'rgba(239,68,68,.3)' : 'rgba(34,197,94,.3)') : C.lineSoft
+      });
+      txt(ctx, i < 4 ? '✗ 电源循环' : '✓ 成功', x + 55, ty + 10, {
+        size:6.6, color: on ? (i < 4 ? C.redHi : C.greenHi) : C.dim, align:'center'
+      });
+    }
+    txt(ctx, '≈ 0.5–1.5 s', 806, ty + 10, { size:9, weight:700, color:C.amber, align:'right' });
+    txt(ctx, '每一次 ✗ 都跟着一次完整电源循环：断电 15 ms → 上电 → 400 kHz 全套命令 → CMD6 → tuning', 410, 404, {
+      size:7.6, color:C.muted, align:'center'
+    });
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   06 / 第 6 幕：档位降了，时钟没降
+   ============================================================================= */
+const scene6 = (function(){
+  const cv = $('#cv6');
+  const PERIOD = 11.5;
+  const TARGET = [208, 100, 50, 25, 50];
+  const ACTUAL = [200, 200, 200, 200, 50];
+  const NAMES = ['SDR104', 'SDR50', 'SDR25', 'SDR12', 'HS'];
+
+  function gauge(ctx, cx, cy, r, value, t){
+    // 上半圆
+    ctx.save();
+    ctx.strokeStyle = 'rgba(148,163,184,.18)';
+    ctx.lineWidth = 7;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI, TAU, false);
+    ctx.stroke();
+    // 红区 / 绿区
+    ctx.strokeStyle = 'rgba(239,68,68,.35)';
+    ctx.lineWidth = 7;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI + Math.PI * .68, TAU, false);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(34,197,94,.4)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, Math.PI, Math.PI + Math.PI * .28, false);
+    ctx.stroke();
+    // 刻度
+    for (let i = 0; i <= 4; i++){
+      const ratio = i / 4;
+      const a = Math.PI + ratio * Math.PI;
+      const c = Math.cos(a), s = Math.sin(a);
+      line(ctx, cx + c * (r - 9), cy + s * (r - 9), cx + c * (r + 2), cy + s * (r + 2), 'rgba(148,163,184,.35)', 1);
+      txt(ctx, String(Math.round(ratio * 220)), cx + c * (r + 14), cy + s * (r + 14) + 3, {
+        size: 6.4, color: C.dim, align:'center'
+      });
+    }
+    // 指针
+    const ratio = clamp(value / 220, 0, 1);
+    const a = Math.PI + ratio * Math.PI;
+    const nx = cx + Math.cos(a) * (r - 14);
+    const ny = cy + Math.sin(a) * (r - 14);
+    const col = value > 120 ? C.red : C.green;
+    line(ctx, cx, cy, nx, ny, col, 2.4);
+    dot(ctx, cx, cy, 4.5, col);
+    dot(ctx, cx, cy, 2, '#0a0e14');
+    glow(ctx, nx, ny, 18, value > 120 ? 'rgba(239,68,68,.5)' : 'rgba(34,197,94,.5)', .7);
+    txt(ctx, String(Math.round(value)), cx, cy + 24, { size:16, weight:700, color:col, align:'center' });
+    txt(ctx, 'MHz', cx, cy + 40, { size:6.6, color:C.dim, align:'center' });
+  }
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 300);
+    const lt = t % PERIOD;
+    const seq = clamp(Math.floor(lt / 1.75) + 1, 1, 5);
+    const cur = seq - 1;
+    const actualNow = ACTUAL[cur];
+    const targetNow = TARGET[cur];
+
+    txt(ctx, '目标档位在降，实际时钟不降', 24, 18, { size:12.6, weight:700, color:C.text });
+
+    // 左侧档位拨杆
+    txt(ctx, '目标档位', 24, 40, { size:7.2, color:C.dim });
+    for (let i = 0; i < 5; i++){
+      const y = 52 + i * 34;
+      const active = i === cur;
+      const passed = i < cur;
+      box(ctx, 24, y, 136, 28, {
+        r:4,
+        fill: active ? 'rgba(245,158,11,.09)' : 'rgba(255,255,255,.012)',
+        stroke: active ? 'rgba(245,158,11,.5)' : C.lineSoft
+      });
+      txt(ctx, 'mode ' + (5 - i), 32, y + 9, { size:6, color: active ? C.amber : C.dim });
+      txt(ctx, NAMES[i], 32, y + 19, { size:7.6, weight:600, color: active ? C.amberHi : (passed ? C.muted : C.dim) });
+      txt(ctx, (5 - i) + '', 150, y + 14, { size:8, color: active ? C.amber : C.dim, align:'right' });
+      if (active){
+        const bob = Math.sin(lt * 7) * 2;
+        arrow(ctx, 166 + bob, y + 14, 158 + bob, y + 14, C.amber, 1.4, 5);
+      }
+      if (active && cur > 0){
+        txt(ctx, '↓', 170, y - 12, { size:10, color:C.amber });
+      }
+    }
+
+    // 中间仪表
+    gauge(ctx, 292, 132, 74, actualNow, lt);
+    txt(ctx, '实际写入时钟', 292, 226, { size:7.4, color:C.dim, align:'center' });
+    box(ctx, 214, 238, 156, 22, {
+      r:4, fill: actualNow > 120 ? 'rgba(239,68,68,.07)' : 'rgba(34,197,94,.07)',
+      stroke: actualNow > 120 ? 'rgba(239,68,68,.3)' : 'rgba(34,197,94,.3)'
+    });
+    txt(ctx, actualNow > 120 ? '⚠ 该降没降' : '✓ 这一档降了', 292, 249, {
+      size:7.4, color: actualNow > 120 ? C.redHi : C.greenHi, align:'center'
+    });
+
+    // 右侧轨迹
+    const gx0 = 420, gx1 = 800, gy0 = 60, gy1 = 226;
+    txt(ctx, '五次重试：本该 vs 实际', 420, 40, { size:7.4, color:C.dim });
+    const yOf = v => lerp(gy1, gy0, clamp(v / 220, 0, 1));
+    // 网格
+    for (let v = 0; v <= 200; v += 50){
+      line(ctx, gx0, yOf(v), gx1, yOf(v), 'rgba(148,163,184,.07)', 1);
+      txt(ctx, v + '', gx0 - 6, yOf(v), { size:5.6, color:C.dim, align:'right' });
+    }
+    const xOf = i => gx0 + 18 + i * ((gx1 - gx0 - 30) / 4);
+    // 目标（本该）
+    ctx.save();
+    ctx.strokeStyle = 'rgba(125,178,255,.65)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    for (let i = 0; i < 5; i++){
+      const x = xOf(i), y = yOf(TARGET[i]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+    // 实际
+    ctx.save();
+    ctx.strokeStyle = C.red;
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i < seq; i++){
+      const x = xOf(i), y = yOf(ACTUAL[i]);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+    for (let i = 0; i < 5; i++){
+      const x = xOf(i);
+      if (i < seq){
+        dot(ctx, x, yOf(TARGET[i]), 3.4, C.blueHi);
+        const bad = ACTUAL[i] > TARGET[i] + 20;
+        dot(ctx, x, yOf(ACTUAL[i]), 4.2, bad ? C.red : C.green);
+        if (i === cur){
+          const pulse = .5 + .5 * Math.sin(lt * 8);
+          glow(ctx, x, yOf(ACTUAL[i]), 18, bad ? 'rgba(239,68,68,.5)' : 'rgba(34,197,94,.5)', .4 + .3 * pulse);
+        }
+        if (bad){
+          txt(ctx, '⚠', x + 8, yOf(ACTUAL[i]) - 10, { size:8, color:C.amber });
+        }
+      }
+      txt(ctx, NAMES[i], x, gy1 + 12, { size:6.4, color: i === cur ? C.amber : C.dim, align:'center' });
+      txt(ctx, '第' + (i + 1) + '次', x, gy1 + 23, { size:5.8, color:C.dim, align:'center' });
+    }
+    // 图例
+    line(ctx, 552, 42, 574, 42, 'rgba(125,178,255,.65)', 1.4, [4,4]);
+    txt(ctx, '本该的时钟', 578, 42, { size:6.2, color:C.muted });
+    line(ctx, 650, 42, 672, 42, C.red, 2);
+    txt(ctx, '实际用的', 676, 42, { size:6.2, color:C.muted });
+
+    // 结论
+    txt(ctx, '第 2–4 次的第一遍仍读 mode 5 → 200 MHz → 对 Default Speed 的卡 tuning → 必然再失败', 410, 270, {
+      size:7.4, color:C.redHi, align:'center'
+    });
+    txt(ctx, 'Op_Mode 只在 0xD3E0（循环外）清一次；非 UHS 路径的 Set_High_Speed 才会清 → 第 5 次成功', 410, 288, {
+      size:6.8, color:C.dim, align:'center'
+    });
+
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   07 / 第 7 幕：phase 强制 0
+   ============================================================================= */
+const scene7 = (function(){
+  const cv = $('#cv7');
+  const PERIOD = 11.4;
+  const EYE_X = 62, EYE_Y = 130, UI = 150, A = 62;
+
+  function drawEye(ctx, x, cy, ui, a, fill, stroke){
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(x, cy);
+    ctx.lineTo(x + ui * .25, cy - a);
+    ctx.lineTo(x + ui * .75, cy - a);
+    ctx.lineTo(x + ui, cy);
+    ctx.lineTo(x + ui * .75, cy + a);
+    ctx.lineTo(x + ui * .25, cy + a);
+    ctx.closePath();
+    ctx.fillStyle = fill;
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 430);
+    const lt = t % PERIOD;
+    const normal = lt < 4.0;
+    const errorFlash = lt >= 4.0 && lt < 4.6;
+    const forced = lt >= 4.6 && lt < 9.4;
+    const reinit = lt >= 9.4;
+    const phaseScan = normal ? clamp(lt / .5, 0, 8) : 8;
+    const forcedPhase = forced || reinit ? 0 : 4;
+    const errCount = forced ? Math.floor((lt - 5.0) * 7) : 0;
+
+    txt(ctx, '数据眼图：采样点必须落在“眼睛”里', 26, 20, { size:12.4, weight:700, color:C.text });
+    txt(ctx, '8 个采样相位 = 8 个可能的取样位置；相位 0 在两条轨迹交叉的边沿', 26, 38, { size:7.8, color:C.muted });
+
+    // 三条眼图
+    const eyeCol = forced || reinit ? 'rgba(239,68,68,.35)' : 'rgba(34,197,94,.3)';
+    const eyeFill = forced || reinit ? 'rgba(239,68,68,.06)' : 'rgba(34,197,94,.06)';
+    for (let e = 0; e < 3; e++){
+      drawEye(ctx, EYE_X + e * UI, EYE_Y, UI, A, eyeFill, eyeCol);
+      // 上下轨迹延伸
+      line(ctx, EYE_X + e * UI, EYE_Y - A, EYE_X + e * UI + UI, EYE_Y - A, 'rgba(148,163,184,.13)', 1);
+      line(ctx, EYE_X + e * UI, EYE_Y + A, EYE_X + e * UI + UI, EYE_Y + A, 'rgba(148,163,184,.13)', 1);
+    }
+
+    // 中间眼的 8 相位
+    const mx = EYE_X + UI;
+    const phaseX = p => mx + (p / 8) * UI;
+    // 好窗口 2..5
+    if (normal || errorFlash){
+      const gx1 = phaseX(2), gx2 = phaseX(6);
+      ctx.save();
+      ctx.fillStyle = normal ? 'rgba(34,197,94,.12)' : 'rgba(239,68,68,.1)';
+      ctx.fillRect(gx1, EYE_Y - A, gx2 - gx1, A * 2);
+      ctx.restore();
+      txt(ctx, normal ? '可稳定读回的窗口' : '窗口在收窄', (gx1 + gx2) / 2, EYE_Y - A - 10, {
+        size:6.8, color: normal ? C.greenHi : C.redHi, align:'center'
+      });
+    }
+    for (let p = 0; p < 8; p++){
+      const x = phaseX(p);
+      const inWin = p >= 2 && p <= 5;
+      const hot = normal && phaseScan > p && phaseScan < p + 1;
+      line(ctx, x, EYE_Y - A - 4, x, EYE_Y + A + 4, hot ? 'rgba(245,158,11,.5)' : 'rgba(148,163,184,.12)', 1, [2,3]);
+      // 采样箭头
+      const col = (forced && p === 0) ? C.red : (forced ? 'rgba(148,163,184,.25)' : (inWin ? C.green : 'rgba(239,68,68,.55)'));
+      arrow(ctx, x, EYE_Y + A + 34, x, EYE_Y + (hot ? 2 : 6), col, hot ? 1.8 : 1.1, 5);
+      txt(ctx, String(p), x, EYE_Y + A + 46, {
+        size: 6.6, color: (forced && p === 0) ? C.redHi : (forced ? 'rgba(148,163,184,.3)' : (inWin ? C.muted : 'rgba(255,139,139,.55)')), align:'center'
+      });
+      if (hot) glow(ctx, x, EYE_Y, 16, 'rgba(245,158,11,.4)', .5);
+    }
+
+    // 固定采样点
+    if (normal || errorFlash){
+      const px = phaseX(4);
+      dot(ctx, px, EYE_Y, 5, C.green);
+      glow(ctx, px, EYE_Y, 16, 'rgba(34,197,94,.5)', .5);
+      txt(ctx, '相位 4 · 眼睛中心', px, EYE_Y - 16, { size:6.6, color:C.greenHi, align:'center' });
+    }
+    if (forced){
+      const px = phaseX(0);
+      dot(ctx, px, EYE_Y, 5.4, C.red);
+      cross(ctx, px, EYE_Y, 8, C.red, 2.2);
+      glow(ctx, px, EYE_Y, 20, 'rgba(239,68,68,.6)', .6);
+      box(ctx, px + 8, EYE_Y - 50, 80, 17, { r:3, fill:'rgba(10,14,20,.86)', stroke:'rgba(239,68,68,.32)' });
+      txt(ctx, '被钉在相位 0', px + 48, EYE_Y - 41.5, { size:6.4, color:C.redHi, align:'center' });
+      // 边沿标注
+      line(ctx, px - 10, EYE_Y - A, px - 10, EYE_Y + A, 'rgba(239,68,68,.2)', 1, [3,5]);
+    }
+
+    // 右侧读数
+    const rx = 560;
+    txt(ctx, '驱动内部状态', rx, 60, { size:7.4, color:C.dim });
+    const rows = [
+      { k:'时钟', v:'200 MHz', bad:true },
+      { k:'采样相位', v: (forced || reinit) ? '0' : '4', bad: forced || reinit },
+      { k:'Tune_Result', v:'0xFF（从未成功）', bad:true },
+      { k:'CRC / 超时', v: (errCount > 0 ? '+' + errCount : '0'), bad: errCount > 0 }
+    ];
+    for (let i = 0; i < rows.length; i++){
+      const y = 74 + i * 34;
+      box(ctx, rx, y, 226, 26, {
+        r:4, fill:'rgba(255,255,255,.015)',
+        stroke: rows[i].bad ? 'rgba(239,68,68,.22)' : C.lineSoft
+      });
+      txt(ctx, rows[i].k, rx + 8, y + 13, { size:6.8, color:C.dim });
+      txt(ctx, rows[i].v, rx + 218, y + 13, { size:7.6, color: rows[i].bad ? C.redHi : C.greenHi, align:'right', weight:600 });
+    }
+    box(ctx, rx, 214, 226, 40, {
+      r:5, fill: reinit ? 'rgba(239,68,68,.1)' : 'rgba(245,158,11,.05)',
+      stroke: reinit ? 'rgba(239,68,68,.35)' : 'rgba(245,158,11,.2)'
+    });
+    txt(ctx, reinit ? '→ 又触发整卡重启' : '高时钟 + 零相位 = 时序余量最小', rx + 113, 228, {
+      size:7, color: reinit ? C.redHi : C.amberHi, align:'center', weight:600
+    });
+    txt(ctx, '误码 → 整卡重启 → 再误码', rx + 113, 244, { size:6.4, color:C.muted, align:'center' });
+
+    // 底部时钟
+    txt(ctx, 'CLK', 26, 372, { size:6.6, color:C.dim });
+    wave(ctx, 52, 372, 300, 18, forced ? 58 : 58, forced ? 'rgba(239,68,68,.7)' : 'rgba(245,158,11,.65)', 1.2, t * 5);
+    txt(ctx, forced ? '200 MHz · 没降' : '200 MHz', 358, 372, { size:7, color: forced ? C.redHi : C.amber });
+
+    // 阶段说明
+    let stage = '正常：相位 4，眼睛中心';
+    if (errorFlash) stage = '运行中数据出错：gSD1_Tune_Result = 0xFF';
+    else if (forced) stage = '强制 phase 0：不降速，只把方向盘打死';
+    else if (reinit) stage = '误码继续 → 再次触发整卡重初始化';
+    txt(ctx, stage, 410, 406, {
+      size: 8.2, color: errorFlash || forced || reinit ? C.redHi : C.greenHi, align:'center', weight:600
+    });
+
+    if (errorFlash){
+      ctx.save();
+      ctx.globalAlpha = .05;
+      ctx.fillStyle = C.red;
+      ctx.fillRect(0, 0, 820, 430);
+      ctx.restore();
+    }
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   08 / 第 8 幕：快卡 vs 慢卡
+   ============================================================================= */
+const scene8 = (function(){
+  const cv = $('#cv8');
+  const PERIOD = 8.6;
+  const X0 = 205, X1 = 770, SPAN = 1.7;
+  const xOf = tm => X0 + clamp(tm / SPAN, 0, 1) * (X1 - X0);
+  const FAST = [
+    { a:0.00, b:0.30, t:'SDR104', cls:'red' },
+    { a:0.36, b:0.62, t:'SDR50', cls:'red' },
+    { a:0.68, b:0.94, t:'SDR25', cls:'red' },
+    { a:1.00, b:1.26, t:'SDR12', cls:'red' },
+    { a:1.32, b:1.55, t:'HS ✓', cls:'green' }
+  ];
+  const POWERS = [0.33, 0.65, 0.97, 1.29];
+
+  function bolt(ctx, x, y, color){
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x + 2, y - 7);
+    ctx.lineTo(x - 4, y + 1);
+    ctx.lineTo(x + 1, y + 1);
+    ctx.lineTo(x - 2, y + 8);
+    ctx.lineTo(x + 5, y - 1);
+    ctx.lineTo(x, y - 1);
+    ctx.closePath();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 430);
+    const lt = t % PERIOD;
+    const p = clamp((lt - .7) / 4.4, 0, 1);
+    const done = p >= 1;
+    const fastTm = p * 1.55;
+
+    txt(ctx, '同一次“进回放”：谁先出来？', 26, 20, { size:13, weight:700, color:C.text });
+    txt(ctx, '横轴：从开始初始化到可用（示意 0–1.7 s）', 26, 38, { size:7.8, color:C.muted });
+
+    // 时间刻度
+    for (let i = 0; i <= 3; i++){
+      const tm = i * .5;
+      const x = xOf(tm);
+      line(ctx, x, 58, x, 330, 'rgba(148,163,184,.08)', 1);
+      txt(ctx, tm.toFixed(1) + 's', x, 52, { size:6.2, color:C.dim, align:'center' });
+    }
+
+    // 慢卡
+    const sy = 92;
+    txt(ctx, '慢卡', 24, sy + 12, { size:10, weight:700, color:C.greenHi });
+    txt(ctx, 'UHS-I · 档位少', 24, sy + 27, { size:6.6, color:C.dim });
+    // 声明 chips
+    const slowChips = ['SDR50', 'HS'];
+    for (let i = 0; i < slowChips.length; i++){
+      box(ctx, 205 + i * 54, sy - 18, 48, 14, { r:3, fill:'rgba(34,197,94,.07)', stroke:'rgba(34,197,94,.25)' });
+      txt(ctx, slowChips[i], 229 + i * 54, sy - 11, { size:5.4, color:C.greenHi, align:'center' });
+    }
+    const slowEnd = xOf(.08);
+    box(ctx, X0, sy, Math.max(4, slowEnd - X0), 26, { r:4, fill:'rgba(34,197,94,.18)', stroke:'rgba(34,197,94,.55)' });
+    if (p > .08 / 1.55) check(ctx, slowEnd + 12, sy + 13, 5, C.greenHi, 2);
+    line(ctx, slowEnd, sy + 13, X1, sy + 13, 'rgba(34,197,94,.18)', 1, [3,4]);
+    txt(ctx, '1 次初始化就过', X0 + 4, sy + 40, { size:6.6, color:C.greenHi });
+    // 慢卡计时
+    const slowT = p > .05 ? '0.05 s' : '—';
+    txt(ctx, slowT, 806, sy + 13, { size:9, weight:700, color:C.greenHi, align:'right' });
+
+    // 快卡
+    const fy = 222;
+    txt(ctx, '快卡', 24, fy + 12, { size:10, weight:700, color:C.redHi });
+    txt(ctx, 'UHS-I SDR104 · 档位多', 24, fy + 27, { size:6.6, color:C.dim });
+    const fastChips = ['SDR104', 'SDR50', 'SDR25', 'SDR12', 'HS'];
+    for (let i = 0; i < fastChips.length; i++){
+      box(ctx, 205 + i * 58, fy - 18, 53, 14, { r:3, fill:'rgba(239,68,68,.06)', stroke:'rgba(239,68,68,.22)' });
+      txt(ctx, fastChips[i], 231.5 + i * 58, fy - 11, { size:5.2, color:C.redHi, align:'center' });
+    }
+    // 快卡块
+    for (let i = 0; i < FAST.length; i++){
+      const f = FAST[i];
+      if (fastTm < f.a - .001) continue;
+      const bx = xOf(f.a);
+      const bw = Math.max(6, xOf(Math.min(f.b, Math.max(f.a, fastTm))) - bx);
+      const isGreen = f.cls === 'green';
+      const complete = fastTm >= f.b;
+      box(ctx, bx, fy, bw, 26, {
+        r:4,
+        fill: isGreen ? 'rgba(34,197,94,.18)' : 'rgba(239,68,68,.12)',
+        stroke: isGreen ? 'rgba(34,197,94,.55)' : 'rgba(239,68,68,.4)'
+      });
+      if (bw > 34){
+        txt(ctx, isGreen ? 'HS' : f.t, bx + bw / 2, fy + 9, { size:5.8, color: isGreen ? C.greenHi : C.redHi, align:'center', weight:600 });
+        txt(ctx, isGreen ? '✓' : '✗ tuning', bx + bw / 2, fy + 19, { size:5.2, color: isGreen ? C.greenHi : 'rgba(255,139,139,.8)', align:'center' });
+      }
+      if (!complete && fastTm > f.a){
+        const pulse = .5 + .5 * Math.sin(lt * 10);
+        glow(ctx, bx + bw, fy + 13, 16, 'rgba(239,68,68,.4)', .4 + .3 * pulse);
+      }
+    }
+    // 断电标记
+    for (let i = 0; i < POWERS.length; i++){
+      const x = xOf(POWERS[i]);
+      if (fastTm < POWERS[i]) continue;
+      bolt(ctx, x, fy + 38, 'rgba(255,139,139,.85)');
+    }
+    txt(ctx, '4 次断电 + 5 次尝试', X0 + 4, fy + 50, { size:6.6, color:C.redHi });
+    txt(ctx, done ? '1.55 s' : (fastTm > 0 ? fastTm.toFixed(2) + ' s' : '—'), 806, fy + 13, {
+      size:9, weight:700, color: done ? C.redHi : C.amber, align:'right'
+    });
+
+    // 当前时间线
+    const nowTm = done ? 1.7 : fastTm;
+    const nx = xOf(nowTm);
+    if (!done){
+      line(ctx, nx, 64, nx, 300, 'rgba(245,158,11,.35)', 1, [3,3]);
+      txt(ctx, 'T+' + nowTm.toFixed(2) + 's', nx, 316, { size:6.2, color:C.amber, align:'center' });
+    }
+
+    // 结论
+    if (done){
+      box(ctx, 230, 338, 360, 38, { r:7, fill:'rgba(34,197,94,.07)', stroke:'rgba(34,197,94,.35)' });
+      check(ctx, 250, 357, 5, C.greenHi, 2);
+      txt(ctx, '慢卡先到：0.05 s vs 1.55 s', 266, 350, { size:9.4, weight:700, color:C.greenHi });
+      txt(ctx, '快的不是体验，是“可选档位清单”', 266, 365, { size:7, color:C.muted });
+    } else {
+      txt(ctx, '初始化路径长度比赛：谁踩的档位多，谁慢', 410, 354, { size:7.6, color:C.muted, align:'center' });
+    }
+    txt(ctx, 'sdd.ko 不读 V30 / V90；V 标只是“它大概会声明哪些档位”的间接指标', 410, 404, {
+      size:7.2, color:C.dim, align:'center'
+    });
+
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   09 / 第 9 幕：双卡排队 + 位图
+   ============================================================================= */
+const scene9 = (function(){
+  const cv = $('#cv9');
+  const PERIOD = 9.0;
+  const bmValue = $('#bmValue');
+  const bmNote = $('#bmNote');
+  const bmToggle = $('#bmToggle');
+  const bitmap = $('#bitmap');
+  const BITS = [
+    { n:5, name:'SDR104', clk:'208M' },
+    { n:4, name:'SDR50',  clk:'100M' },
+    { n:3, name:'SDR25',  clk:'50M' },
+    { n:2, name:'SDR12',  clk:'25M' },
+    { n:1, name:'HS',     clk:'50M' },
+    { n:0, name:'DS',     clk:'25M' }
+  ];
+  let value = 0x3F, lastUser = -99, curT = 0;
+
+  function renderBitmap(){
+    bitmap.innerHTML = '';
+    for (let i = 0; i < BITS.length; i++){
+      const b = BITS[i];
+      const on = !!(value & (1 << b.n));
+      const el = document.createElement('div');
+      el.className = 'bit' + (on ? '' : ' off') + (b.n === 5 && !on ? ' hot' : '');
+      el.innerHTML = '<span class="bn">bit' + b.n + '</span><span class="bm">' + b.name + '</span><span class="bv">' + (on ? '1' : '0') + ' · ' + b.clk + '</span>';
+      bitmap.appendChild(el);
+    }
+    bmValue.textContent = '0x' + value.toString(16).toUpperCase().padStart(2, '0');
+    bmNote.textContent = value === 0x3F
+      ? 'UHS-I 六位全开：会真的去试 SDR104'
+      : '掩掉 bit5：跳过 SDR104，保留 SDR50（100 MHz）';
+    bmToggle.innerHTML = '<span class="dot"></span>' + (value === 0x3F ? '切到 0x1F' : '切回 0x3F');
+    bmToggle.title = '示意：0x1F 是目标状态；实际写入入口未闭环（218：0x5D06 是查询）';
+  }
+  bmToggle.addEventListener('click', function(){
+    value = value === 0x3F ? 0x1F : 0x3F;
+    lastUser = curT;
+    renderBitmap();
+  });
+
+  function lockIcon(ctx, x, y, col){
+    ctx.save();
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(x, y - 5, 6, Math.PI, TAU, false);
+    ctx.stroke();
+    box(ctx, x - 9, y - 5, 18, 14, { r:3, fill:'rgba(239,68,68,.1)', stroke:col, lw:1.4 });
+    dot(ctx, x, y + 2, 2, col);
+    ctx.restore();
+  }
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 300);
+    const lt = t % PERIOD;
+    const p = clamp(lt / 6.0, 0, 1);
+
+    txt(ctx, '双卡：两张卡，一把锁，一条队列', 24, 20, { size:12.6, weight:700, color:C.text });
+    txt(ctx, 'pvc_dfs_lock 横跨整个“断电 + 上电 + 全命令流 + tuning”', 24, 38, { size:7.8, color:C.muted });
+
+    // 单卡
+    txt(ctx, '单卡', 24, 74, { size:8.6, weight:700, color:C.greenHi });
+    txt(ctx, '一张卡独占', 24, 87, { size:6.2, color:C.dim });
+    line(ctx, 130, 77, 790, 77, 'rgba(148,163,184,.1)', 1);
+    box(ctx, 200, 64, 126, 26, { r:4, fill:'rgba(239,68,68,.12)', stroke:'rgba(239,68,68,.45)' });
+    txt(ctx, '重初始化', 263, 77, { size:6.6, color:C.redHi, align:'center', weight:600 });
+    line(ctx, 326, 77, 790, 77, 'rgba(34,197,94,.25)', 1, [3,4]);
+    check(ctx, 342, 77, 4.5, C.greenHi, 1.6);
+    txt(ctx, '≈0.3 s 恢复', 354, 77, { size:6.4, color:C.greenHi });
+
+    // 锁条
+    const lockY = 128;
+    box(ctx, 200, lockY, 460, 18, { r:9, fill:'rgba(239,68,68,.06)', stroke:'rgba(239,68,68,.2)' });
+    const lockX = 200 + ((lt * 120) % 460);
+    glow(ctx, lockX, lockY + 9, 30, 'rgba(239,68,68,.25)', .6);
+    lockIcon(ctx, 690, lockY + 9, 'rgba(255,139,139,.75)');
+    txt(ctx, 'pvc_dfs_lock', 714, lockY + 9, { size:6, color:'rgba(255,139,139,.75)' });
+
+    // 双卡 A
+    txt(ctx, '双卡 A', 24, 174, { size:8.6, weight:700, color:C.amber });
+    txt(ctx, '先到先修', 24, 187, { size:6.2, color:C.dim });
+    line(ctx, 130, 178, 790, 178, 'rgba(148,163,184,.1)', 1);
+    const aOn = p > .08;
+    const aDone = p > .62;
+    box(ctx, 200, 165, 300, 26, { r:4, fill:'rgba(239,68,68,.14)', stroke:'rgba(239,68,68,.5)' });
+    txt(ctx, 'A 卡重初始化', 350, 178, { size:6.8, color:C.redHi, align:'center', weight:600 });
+    if (aDone) txt(ctx, '✓ 好了', 508, 178, { size:6.4, color:C.greenHi });
+
+    // 双卡 B
+    txt(ctx, '双卡 B', 24, 230, { size:8.6, weight:700, color:C.blueHi });
+    txt(ctx, '再稳也得等', 24, 243, { size:6.2, color:C.dim });
+    line(ctx, 130, 234, 790, 234, 'rgba(148,163,184,.1)', 1);
+    // 等待区（斜线填充）
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(200, 221, 300, 26);
+    ctx.clip();
+    ctx.fillStyle = 'rgba(148,163,184,.035)';
+    ctx.fillRect(200, 221, 300, 26);
+    ctx.strokeStyle = 'rgba(148,163,184,.1)';
+    ctx.lineWidth = 1;
+    for (let x = 180; x < 520; x += 9){
+      ctx.beginPath();
+      ctx.moveTo(x, 247);
+      ctx.lineTo(x + 26, 221);
+      ctx.stroke();
+    }
+    ctx.restore();
+    box(ctx, 200, 221, 300, 26, { r:4, fill:'transparent', stroke:'rgba(148,163,184,.2)' });
+    const waitTxt = aDone ? '轮到 B 了' : '等待锁…';
+    txt(ctx, waitTxt, 350, 234, {
+      size:6.8, color: aDone ? C.amber : C.muted, align:'center',
+      alpha: aDone ? 1 : (.55 + .45 * Math.sin(lt * 5))
+    });
+    if (aDone){
+      box(ctx, 500, 221, 160, 26, { r:4, fill:'rgba(59,130,246,.14)', stroke:'rgba(59,130,246,.5)' });
+      txt(ctx, 'B 卡重初始化', 580, 234, { size:6.8, color:C.blueHi, align:'center', weight:600 });
+    }
+
+    // 总耗时对比
+    box(ctx, 600, 42, 190, 32, { r:5, fill:'rgba(255,255,255,.015)', stroke:C.lineSoft });
+    txt(ctx, '总耗时', 610, 53, { size:6.2, color:C.dim });
+    txt(ctx, '单卡 1×  ·  双卡 ≈2× 以上', 610, 66, { size:7.4, color:C.amberHi, weight:600 });
+
+    txt(ctx, '不是“两张卡并行”，是“两张卡排队重启”——第二张的卡再快也插不了队', 410, 276, {
+      size:7.6, color:C.redHi, align:'center'
+    });
+    txt(ctx, '低速卡 + 双卡的“死机感”就来自这里：一张在重启，另一张只能等锁', 410, 292, {
+      size:7, color:C.dim, align:'center'
+    });
+
+    end(ctx);
+  }
+
+  function enter(){
+    renderBitmap();
+  }
+  function update(t){
+    curT = t;
+    if (t - lastUser > 10){
+      value = (Math.floor(t / 4.6) % 2) ? 0x1F : 0x3F;
+      if (bmValue.textContent !== '0x' + value.toString(16).toUpperCase().padStart(2, '0')) renderBitmap();
+    }
+    draw(t);
+  }
+  renderBitmap();
+  return { enter, update };
+})();
+
+/* =============================================================================
+   10 / 第 10 幕：速度 vs 踩雷
+   ============================================================================= */
+const scene10 = (function(){
+  const cv = $('#cv10');
+  const X0 = 86, X1 = 770, Y0 = 52, Y1 = 268;
+  const xOf = v => X0 + clamp(v / 320, 0, 1) * (X1 - X0);
+  const yOf = r => Y1 - clamp(r / 100, 0, 1) * (Y1 - Y0);
+  const PTS = [
+    { x:30,  y:12, t:'老慢卡', s:'30 MB/s · 档位少', col:'green', lx:-12, ly:16, align:'right' },
+    { x:55,  y:26, t:'UHS-I V30', s:'~50 MB/s · 通常 1–2 档', col:'green', lx:12, ly:-18, align:'left' },
+    { x:95,  y:82, t:'UHS-I V90 / SDR104', s:'~90 MB/s · 必 tuning · 初始化最慢', col:'red', lx:14, ly:0, align:'left' },
+    { x:178, y:15, t:'UHS-II V60 / V90', s:'137–250 MB/s · 另一条路', col:'green', lx:12, ly:-14, align:'left' }
+  ];
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 330);
+
+    txt(ctx, '峰值速度 ≠ 体验：越靠右下越稳', 24, 20, { size:12.6, weight:700, color:C.text });
+    txt(ctx, '纵轴是“进回放/开始录制时被整卡重初始化拖住”的经验概率', 24, 37, { size:7.6, color:C.muted });
+
+    // 理想区
+    ctx.save();
+    ctx.fillStyle = 'rgba(34,197,94,.035)';
+    ctx.beginPath();
+    ctx.moveTo(xOf(120), Y1);
+    ctx.lineTo(X1, Y1);
+    ctx.lineTo(X1, yOf(35));
+    ctx.quadraticCurveTo(xOf(180), yOf(20), xOf(120), Y1);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    txt(ctx, '理想区', X1 - 16, Y1 - 18, { size:7.6, color:'rgba(134,239,172,.55)', align:'right' });
+
+    // 网格
+    for (let v = 0; v <= 300; v += 50){
+      line(ctx, xOf(v), Y0, xOf(v), Y1, 'rgba(148,163,184,.06)', 1);
+      txt(ctx, v + '', xOf(v), Y1 + 12, { size:6, color:C.dim, align:'center' });
+    }
+    for (let r = 0; r <= 100; r += 25){
+      line(ctx, X0, yOf(r), X1, yOf(r), 'rgba(148,163,184,.06)', 1);
+      txt(ctx, r + '%', X0 - 8, yOf(r), { size:6, color:C.dim, align:'right' });
+    }
+    line(ctx, X0, Y1, X1, Y1, 'rgba(148,163,184,.3)', 1);
+    line(ctx, X0, Y0, X0, Y1, 'rgba(148,163,184,.3)', 1);
+    txt(ctx, '峰值顺序读 (MB/s) →', X1, Y1 + 15, { size:7, color:C.muted, align:'right' });
+    ctx.save();
+    ctx.translate(26, (Y0 + Y1) / 2);
+    ctx.rotate(-Math.PI / 2);
+    txt(ctx, '卡顿 / 踩雷概率 →', 0, 0, { size:7, color:C.muted, align:'center' });
+    ctx.restore();
+
+    // UHS-I 上限
+    line(ctx, xOf(104), Y0, xOf(104), Y1, 'rgba(245,158,11,.25)', 1, [4,4]);
+    txt(ctx, 'UHS-I 4-bit 理论上限 104', xOf(104) + 5, Y0 + 8, { size:6.2, color:C.amber, alpha:.75 });
+
+    // 风险椭圆
+    ctx.save();
+    ctx.strokeStyle = 'rgba(239,68,68,.28)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4,4]);
+    ctx.beginPath();
+    ctx.ellipse(xOf(95), yOf(82), 68, 44, -.2, 0, TAU);
+    ctx.stroke();
+    ctx.restore();
+    txt(ctx, '最脆的一档', xOf(95) + 30, yOf(82) - 48, { size:6.4, color:'rgba(255,139,139,.7)' });
+
+    // 点
+    for (let i = 0; i < PTS.length; i++){
+      const p = PTS[i];
+      const x = xOf(p.x), y = yOf(p.y);
+      const col = p.col === 'red' ? C.red : C.green;
+      const colHi = p.col === 'red' ? C.redHi : C.greenHi;
+      const pulse = (Math.sin(t * 2.2 + i * 1.7) + 1) / 2;
+      if (p.col === 'green'){
+        ctx.save();
+        ctx.strokeStyle = colHi;
+        ctx.globalAlpha = .12 + .18 * pulse;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(x, y, 10 + pulse * 9, 0, TAU);
+        ctx.stroke();
+        ctx.restore();
+      }
+      glow(ctx, x, y, 18, p.col === 'red' ? 'rgba(239,68,68,.35)' : 'rgba(34,197,94,.35)', .5);
+      dot(ctx, x, y, 5, col);
+      dot(ctx, x, y, 2, '#0a0e14');
+      txt(ctx, p.t, x + p.lx, y + p.ly, { size:7.6, weight:700, color:colHi, align:p.align });
+      txt(ctx, p.s, x + p.lx, y + p.ly + 11, { size:6.2, color:C.muted, align:p.align });
+    }
+
+    // 两条使用场景
+    box(ctx, 470, 292, 150, 24, { r:4, fill:'rgba(34,197,94,.06)', stroke:'rgba(34,197,94,.25)' });
+    txt(ctx, '拍照 / 回放 → V30 更稳', 545, 304, { size:6.6, color:C.greenHi, align:'center' });
+    box(ctx, 632, 292, 158, 24, { r:4, fill:'rgba(34,197,94,.06)', stroke:'rgba(34,197,94,.25)' });
+    txt(ctx, '高码率视频 → UHS-II', 711, 304, { size:6.6, color:C.greenHi, align:'center' });
+
+    // 左下补齐图例，避免空块
+    dot(ctx, 214, 304, 3.4, C.green);
+    txt(ctx, '推荐：档位少 / UHS-II', 222, 304, { size:6.4, color:C.greenHi });
+    dot(ctx, 380, 304, 3.4, C.red);
+    txt(ctx, '最脆：UHS-I SDR104', 388, 304, { size:6.4, color:C.redHi });
+
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   11 / 第 11 幕：因果链
+   ============================================================================= */
+const scene11 = (function(){
+  const cv = $('#cv11');
+  const PERIOD = 14.0;
+  const NODES = [
+    { x:50,  y:72,  w:196, h:64, t:'卡声明 5 档', s:'SDR104 / SDR50 / …', col:'amber' },
+    { x:312, y:72,  w:196, h:64, t:'从 SDR104 起', s:'mode 5 · 200 MHz', col:'amber' },
+    { x:574, y:72,  w:196, h:64, t:'tuning 失败', s:'8 个相位全败', col:'red' },
+    { x:574, y:246, w:196, h:64, t:'整卡断电重来', s:'15 ms + 全套命令', col:'red' },
+    { x:312, y:246, w:196, h:64, t:'op_mode 没清', s:'还记着 200 MHz', col:'red' },
+    { x:50,  y:246, w:196, h:64, t:'后续档空转', s:'越试越慢 → 更卡', col:'red' }
+  ];
+  const EDGES = [[0,1],[1,2],[2,3],[3,4],[4,5]];
+
+  function nodeCenter(n){ return { x:n.x + n.w / 2, y:n.y + n.h / 2 }; }
+
+  function draw(t){
+    const { ctx } = begin(cv, 820, 430);
+    const lt = t % PERIOD;
+    const lit = clamp(Math.floor((lt - .5) / 1.45) + 1, 0, NODES.length);
+    const allLit = lit >= NODES.length;
+
+    txt(ctx, '因果链：为什么“更快”会变成“更慢”', 24, 20, { size:12.6, weight:700, color:C.text });
+
+    // 正常相机的幽灵链
+    box(ctx, 24, 38, 772, 24, { r:5, fill:'rgba(34,197,94,.035)', stroke:'rgba(34,197,94,.18)' });
+    txt(ctx, '正常相机：降一档时钟 → 重试本次传输 → 继续，全程不碰电源', 410, 50, {
+      size:7.4, color:'rgba(134,239,172,.75)', align:'center'
+    });
+
+    // 箭头
+    for (let i = 0; i < EDGES.length; i++){
+      const a = NODES[EDGES[i][0]], b = NODES[EDGES[i][1]];
+      const ca = nodeCenter(a), cb = nodeCenter(b);
+      let x1, y1, x2, y2;
+      if (EDGES[i][0] === 2 && EDGES[i][1] === 3){ x1 = ca.x; y1 = a.y + a.h; x2 = cb.x; y2 = b.y; }
+      else if (EDGES[i][0] === 3 && EDGES[i][1] === 4){ x1 = a.x; y1 = ca.y; x2 = b.x + b.w; y2 = cb.y; }
+      else { x1 = a.x + a.w; y1 = ca.y; x2 = b.x; y2 = cb.y; }
+      const on = lit > EDGES[i][0] && lit > EDGES[i][1];
+      arrow(ctx, x1, y1, x2, y2, on ? 'rgba(255,139,139,.6)' : 'rgba(148,163,184,.13)', on ? 1.5 : 1, 6);
+      if (on && !allLit && lit === EDGES[i][0] + 1){
+        const p = clamp(((lt - .5) / 1.45) - EDGES[i][0], 0, 1);
+        dot(ctx, lerp(x1, x2, p), lerp(y1, y2, p), 3, C.amberHi);
+      }
+    }
+
+    // 节点
+    for (let i = 0; i < NODES.length; i++){
+      const n = NODES[i];
+      const isLit = i < lit;
+      const active = i === lit - 1 && !allLit;
+      const isLast = i === NODES.length - 1;
+      const red = n.col === 'red';
+      const main = red ? C.red : C.amber;
+      const mainHi = red ? C.redHi : C.amberHi;
+      box(ctx, n.x, n.y, n.w, n.h, {
+        r:8,
+        fill: isLit ? (red ? 'rgba(239,68,68,.075)' : 'rgba(245,158,11,.07)') : 'rgba(255,255,255,.012)',
+        stroke: isLit ? (red ? 'rgba(239,68,68,.38)' : 'rgba(245,158,11,.35)') : C.lineSoft,
+        lw: active ? 1.8 : 1
+      });
+      txt(ctx, String(i + 1).padStart(2, '0'), n.x + 12, n.y + 14, {
+        size:6.4, color: isLit ? main : C.dim, weight:700
+      });
+      txt(ctx, n.t, n.x + 12, n.y + 33, {
+        size:10.2, weight:700, color: isLit ? (isLast ? '#ffb3b3' : mainHi) : C.dim
+      });
+      txt(ctx, n.s, n.x + 12, n.y + 50, { size:7, color: isLit ? C.muted : 'rgba(148,163,184,.28)' });
+      if (active){
+        const pulse = .5 + .5 * Math.sin(lt * 7);
+        glow(ctx, n.x + n.w / 2, n.y + n.h / 2, 54, red ? 'rgba(239,68,68,.22)' : 'rgba(245,158,11,.2)', .35 + .25 * pulse);
+      }
+      if (isLast && allLit){
+        const pulse = .5 + .5 * Math.sin(lt * 4);
+        glow(ctx, n.x + n.w / 2, n.y + n.h / 2, 70, 'rgba(239,68,68,.28)', .35 + .2 * pulse);
+      }
+    }
+
+    // 底部证据徽标
+    const bw = 180, by = 348;
+    const badges = [
+      { t:'A 代码确认', s:'重初始化 / 阶梯 / 双卡锁', col:C.green },
+      { t:'B 静态推断', s:'op_mode 未清 → 空转', col:C.amber },
+      { t:'B 行为确认', s:'phase 强制 0', col:C.amber },
+      { t:'实测 137 MB/s', s:'UHS-II 通路', col:C.blue }
+    ];
+    for (let i = 0; i < badges.length; i++){
+      const x = 24 + i * 193;
+      box(ctx, x, by, bw, 32, { r:5, fill:'rgba(255,255,255,.015)', stroke:C.lineSoft });
+      dot(ctx, x + 11, by + 11, 3, badges[i].col);
+      txt(ctx, badges[i].t, x + 19, by + 11, { size:7.2, color:C.text, weight:600 });
+      txt(ctx, badges[i].s, x + 11, by + 23, { size:6.2, color:C.dim });
+    }
+
+    // 结尾
+    if (allLit){
+      box(ctx, 214, 390, 392, 26, { r:13, fill:'rgba(239,68,68,.07)', stroke:'rgba(239,68,68,.3)' });
+      txt(ctx, '越错越重启，越重启越错 —— 闭环', 410, 403, { size:8.2, color:C.redHi, align:'center', weight:700 });
+    } else {
+      txt(ctx, '卡越快 → 声明的档位越多 → 试错越多 → 整卡重启越多', 410, 403, {
+        size:7.6, color:C.muted, align:'center'
+      });
+    }
+    end(ctx);
+  }
+
+  function enter(){}
+  function update(t){ draw(t); }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   11 / 播放控制、分幕、进度、键盘
+   ============================================================================= */
+const scenes = $$('.scene');
+const modules = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9, scene10, scene11];
+const META = [
+  { name: '模式',   title: 'SD 卡的九种速度模式与两排触点' },
+  { name: '协商',   title: '速度是谈出来的，不是测出来的' },
+  { name: '失败',   title: '调谐失败，整张卡被拔插一次' },
+  { name: '概念',   title: '档位、频率、速度等级不是一回事' },
+  { name: '阶梯',   title: '5 → 4 → 3 → 2 → 1 → 0，每档一次电源循环' },
+  { name: '时钟',   title: '档位降了，油门没松' },
+  { name: '相位',   title: '对不上频，就把方向盘打死' },
+  { name: '悖论',   title: '快卡反而卡：可选档位更多' },
+  { name: '双卡',   title: '双卡排队，以及档位位图' },
+  { name: '怎么办', title: '不改固件能做的四件事' },
+  { name: '小结',   title: '不是卡慢，是错误恢复太贵' }
+];
+const DURATIONS = [26000, 26000, 30000, 30000, 28000, 29000, 30000, 28000, 30000, 29000, 30000];
+const N = modules.length;
+let sceneIndex = 0, elapsed = 0, playing = !REDUCED, lastTs = 0;
+let active = null, notesOpen = false, wasPlayingBeforeNotes = false;
+
+const chapters = $('#chapters');
+const progressFill = $('#progressFill');
+const sceneCount = $('#sceneCount');
+const playBtn = $('#playBtn'), playIcon = $('#playIcon'), playLabel = $('#playLabel');
+const prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn'), replayBtn = $('#replayBtn');
+
+const ICON_PAUSE = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+const ICON_PLAY = '<path d="M8 5l11 7-11 7z"/>';
+const ICON_REPLAY = '<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+
+function buildChapters(){
+  META.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chapter';
+    b.dataset.index = i;
+    b.setAttribute('role', 'tab');
+    b.title = m.name + '：' + m.title + '（' + (i + 1) + '/' + N + '）';
+    b.innerHTML = '<span class="ch-num">' + String(i + 1).padStart(2, '0') + '</span><span class="ch-name">' + m.name + '</span>';
+    b.addEventListener('click', function(){ activateScene(i); });
+    chapters.appendChild(b);
+  });
+}
+function updateChapters(){
+  const bs = chapters.children;
+  for (let i = 0; i < bs.length; i++){
+    bs[i].classList.toggle('is-current', i === sceneIndex);
+    bs[i].classList.toggle('is-done', i < sceneIndex);
+    bs[i].setAttribute('aria-selected', i === sceneIndex ? 'true' : 'false');
+  }
+}
+function updateProgress(){
+  const dur = DURATIONS[sceneIndex] || 1;
+  const frac = clamp(elapsed / dur, 0, 1);
+  progressFill.style.width = (((sceneIndex + frac) / N) * 100).toFixed(2) + '%';
+}
+let lastTransportKey = '';
+function updateTransport(){
+  const atEnd = sceneIndex === N - 1 && elapsed >= DURATIONS[N - 1] - 20;
+  if (REDUCED){
+    playBtn.disabled = true;
+    playBtn.title = '系统已开启“减少动态效果”；请用方向键 / 章节按钮切幕';
+  }
+  const key = playing + '|' + atEnd + '|' + sceneIndex;
+  if (key === lastTransportKey) return;
+  lastTransportKey = key;
+  if (playing){
+    playIcon.innerHTML = ICON_PAUSE;
+    playLabel.textContent = '暂停';
+    playBtn.setAttribute('aria-label', '暂停自动播放');
+  } else {
+    playIcon.innerHTML = atEnd ? ICON_REPLAY : ICON_PLAY;
+    playLabel.textContent = atEnd ? '重播' : '播放';
+    playBtn.setAttribute('aria-label', atEnd ? '从头重播' : '继续自动播放');
+  }
+  prevBtn.disabled = sceneIndex === 0;
+  nextBtn.disabled = sceneIndex === N - 1;
+  sceneCount.textContent = String(sceneIndex + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+}
+function setPlaying(v){
+  playing = !!v && !REDUCED;
+  app.classList.toggle('is-paused', !playing);
+  lastTs = performance.now();
+  updateTransport();
+}
+function activateScene(i, opts){
+  i = clamp(i, 0, N - 1);
+  sceneIndex = i;
+  elapsed = 0;
+  scenes.forEach((el, j) => {
+    el.classList.toggle('is-active', j === i);
+    el.setAttribute('aria-hidden', j === i ? 'false' : 'true');
+  });
+  if (active && active.leave){ try { active.leave(); } catch (e) {} }
+  active = modules[i];
+  if (active && active.enter){
+    try { active.enter(); } catch (e) { console.error('scene enter failed', i, e); }
+  }
+  scenes[i].scrollTop = 0;
+  updateChapters(); updateTransport(); updateProgress();
+  lastTransportKey = '';
+  if (!opts || !opts.silentHash){
+    try { history.replaceState(null, '', '#act-' + (i + 1)); } catch (e) {}
+  }
+}
+function goRelative(delta){
+  const next = clamp(sceneIndex + delta, 0, N - 1);
+  if (next === sceneIndex) return;
+  activateScene(next);
+}
+function togglePlay(){
+  if (REDUCED) return;
+  if (sceneIndex === N - 1 && elapsed >= DURATIONS[N - 1] - 30){
+    activateScene(0);
+    setPlaying(true);
+    return;
+  }
+  setPlaying(!playing);
+}
+function replayCurrent(){
+  activateScene(sceneIndex);
+  if (!REDUCED) setPlaying(true);
+}
+function restartAll(){
+  activateScene(0);
+  if (!REDUCED) setPlaying(true);
+}
+
+function tick(now){
+  if (!lastTs) lastTs = now;
+  let dt = now - lastTs;
+  lastTs = now;
+  if (dt < 0) dt = 0;
+  if (dt > 90) dt = 90;
+  if (playing && !notesOpen){
+    elapsed += dt;
+    const dur = DURATIONS[sceneIndex];
+    if (elapsed >= dur){
+      if (sceneIndex < N - 1){
+        activateScene(sceneIndex + 1);
+      } else {
+        elapsed = dur;
+        setPlaying(false);
+      }
+    }
+  }
+  if (active && active.update){
+    try { active.update(elapsed / 1000, dt / 1000, playing); }
+    catch (e) { console.error('scene update failed', sceneIndex, e); }
+  }
+  updateProgress();
+  updateTransport();
+  requestAnimationFrame(tick);
+}
+
+/* =============================================================================
+   12 / 弹层、键盘
+   ============================================================================= */
+const notesOverlay = $('#notesOverlay');
+const notesPanel = $('#notesPanel');
+const notesBtn = $('#notesBtn');
+const notesClose = $('#notesClose');
+let notesCloseTimer = 0;
+
+function openNotes(){
+  if (notesOpen) return;
+  clearTimeout(notesCloseTimer);
+  notesOpen = true;
+  wasPlayingBeforeNotes = playing;
+  if (playing) setPlaying(false);
+  notesOverlay.hidden = false;
+  notesClose.focus();
+  app.setAttribute('aria-hidden', 'true');
+  requestAnimationFrame(function(){ notesOverlay.classList.add('open'); });
+}
+function closeNotes(){
+  if (!notesOpen) return;
+  notesOpen = false;
+  notesOverlay.classList.remove('open');
+  app.removeAttribute('aria-hidden');
+  notesCloseTimer = window.setTimeout(function(){
+    notesOverlay.hidden = true;
+    if (wasPlayingBeforeNotes && !REDUCED) setPlaying(true);
+    wasPlayingBeforeNotes = false;
+    notesBtn.focus();
+  }, 220);
+}
+notesBtn.addEventListener('click', openNotes);
+notesClose.addEventListener('click', closeNotes);
+notesOverlay.addEventListener('click', function(e){ if (e.target === notesOverlay) closeNotes(); });
+
+function trapFocus(e){
+  if (!notesOpen || e.key !== 'Tab') return;
+  const f = $$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])', notesPanel)
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+
+document.addEventListener('keydown', function(e){
+  if (notesOpen){
+    if (e.key === 'Escape'){ e.preventDefault(); closeNotes(); }
+    trapFocus(e);
+    return;
+  }
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if (e.code === 'Space' || e.key === ' '){
+    if (tag === 'button' || tag === 'a') return;
+    e.preventDefault();
+    togglePlay();
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); goRelative(1); return; }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); goRelative(-1); return; }
+  if (e.key === 'Home'){ e.preventDefault(); activateScene(0); return; }
+  if (e.key === 'End'){ e.preventDefault(); activateScene(N - 1); return; }
+  if (e.key === 'r' || e.key === 'R'){
+    e.preventDefault();
+    if (e.shiftKey) restartAll(); else replayCurrent();
+    return;
+  }
+  if (e.key === '?' || (e.key === '/' && e.shiftKey)){ e.preventDefault(); openNotes(); return; }
+  if (e.key >= '1' && e.key <= '9'){ e.preventDefault(); activateScene(Number(e.key) - 1); return; }
+  if (e.key === '0'){ e.preventDefault(); activateScene(9); return; }
+  if (e.key === '-' || e.key === '_' || e.key === '='){ e.preventDefault(); activateScene(10); return; }
+});
+
+playBtn.addEventListener('click', togglePlay);
+replayBtn.addEventListener('click', replayCurrent);
+prevBtn.addEventListener('click', function(){ goRelative(-1); });
+nextBtn.addEventListener('click', function(){ goRelative(1); });
+
+/* =============================================================================
+   13 / 启动
+   ============================================================================= */
+buildChapters();
+let start = 0;
+const hm = /#act-(\d+)/.exec(location.hash || '');
+if (hm) start = clamp(Number(hm[1]) - 1, 0, N - 1);
+activateScene(start, { silentHash: true });
+window.addEventListener('hashchange', function(){
+  const m = /#act-(\d+)/.exec(location.hash || '');
+  if (!m) return;
+  const i = clamp(Number(m[1]) - 1, 0, N - 1);
+  if (i !== sceneIndex) activateScene(i, { silentHash: true });
+});
+if (!REDUCED) setPlaying(true);
+requestAnimationFrame(tick);
+
+})();
+</script>
+</body>
+</html>

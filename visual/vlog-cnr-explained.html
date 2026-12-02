@@ -1,0 +1,3585 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e14">
+<title>颜色，怎么就被抹平了？· 松下 V-Log 色度降噪解析</title>
+<style>
+/* =============================================================================
+   00 / 基础视觉系统
+   深色相机 UI：薄边框、琥珀色强调、等宽字、轻微辉光。
+   ============================================================================= */
+:root{
+  --bg:#0a0e14;
+  --bg-deep:#070a0f;
+  --panel:#0d141d;
+  --panel-2:#111a25;
+  --panel-3:#0a1017;
+  --line:rgba(148,163,184,.14);
+  --line-soft:rgba(148,163,184,.08);
+  --line-strong:rgba(148,163,184,.28);
+  --text:#e2e8f0;
+  --muted:#93a2b5;
+  --dim:#5f7084;
+  --blue:#3b82f6;
+  --blue-hi:#7db2ff;
+  --red:#ef4444;
+  --red-hi:#ff8b8b;
+  --green:#22c55e;
+  --green-hi:#86efac;
+  --amber:#f59e0b;
+  --amber-hi:#ffd166;
+  --cyan:#67e8f9;
+  --font:"SF Mono","Cascadia Code","Cascadia Mono",Consolas,"Roboto Mono","Noto Sans Mono CJK SC","Microsoft YaHei",monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --radius:12px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{color-scheme:dark}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font);font-size:13px;line-height:1.6;
+  overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid var(--amber);outline-offset:3px;
+}
+::selection{background:rgba(245,158,11,.24);color:#fff}
+.sr-only{
+  position:absolute!important;width:1px!important;height:1px!important;
+  padding:0!important;margin:-1px!important;overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;
+}
+[hidden]{display:none!important}
+
+/* 环境层 */
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+.backdrop::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(ellipse 46% 40% at 72% 6%,rgba(59,130,246,.12),transparent 64%),
+    radial-gradient(ellipse 48% 42% at 12% 100%,rgba(245,158,11,.055),transparent 66%),
+    radial-gradient(ellipse 36% 36% at 94% 88%,rgba(239,68,68,.045),transparent 62%);
+}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(148,163,184,.052) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.052) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 80% 74% at 50% 42%,#000 24%,transparent 80%);
+  opacity:.7;
+}
+.bg-scan{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0,rgba(255,255,255,.02) 1px,transparent 1px,transparent 4px);
+  opacity:.34;mix-blend-mode:soft-light;
+}
+.bg-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 44%,rgba(3,6,10,.62) 100%);
+}
+
+/* =============================================================================
+   01 / 应用骨架、顶栏
+   ============================================================================= */
+.app{position:relative;z-index:1;height:100svh;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.topbar{
+  position:relative;z-index:8;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:12px clamp(16px,3.2vw,48px);
+  border-bottom:1px solid var(--line);
+  background:rgba(9,13,19,.78);
+  backdrop-filter:blur(16px) saturate(120%);
+}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,158,11,.3) 24%,rgba(148,163,184,.11) 68%,transparent);
+}
+.brand{display:flex;align-items:center;gap:13px;min-width:0}
+.brand-mark{
+  position:relative;flex:0 0 auto;width:40px;height:40px;border-radius:9px;
+  display:grid;place-items:center;
+  border:1px solid rgba(148,163,184,.28);
+  background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 45%),#101822;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.3);
+  font-size:9px;font-weight:700;letter-spacing:.02em;color:var(--text);
+}
+.brand-mark::before,.brand-mark::after{content:"";position:absolute;background:var(--line-strong)}
+.brand-mark::before{width:18px;height:1px;top:7px;left:6px}
+.brand-mark::after{width:1px;height:18px;left:7px;top:6px}
+.brand-mark i{position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(245,158,11,.8)}
+.brand-copy{min-width:0}
+.eyebrow{
+  display:flex;align-items:center;gap:7px;color:var(--dim);font-size:8px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+}
+.eyebrow .slash{color:rgba(148,163,184,.35)}
+.brand h1{
+  margin:2px 0 0;font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.02em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.brand h1 span{color:var(--amber)}
+.top-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:9px;letter-spacing:.1em;white-space:nowrap}
+.status .dot{width:5px;height:5px;border-radius:50%;background:var(--green);box-shadow:0 0 10px rgba(34,197,94,.7);animation:softBlink 2.4s ease-in-out infinite}
+.status .sep{width:1px;height:13px;background:var(--line);margin:0 2px}
+.status b{font-weight:500;color:var(--text)}
+.notes-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 11px;
+  border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:9px;letter-spacing:.08em;
+  background:rgba(255,255,255,.018);transition:color .2s,border-color .2s,background .2s;
+}
+.notes-btn svg{width:13px;height:13px;flex:0 0 auto}
+.notes-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.055)}
+@keyframes softBlink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* =============================================================================
+   02 / 舞台、幕、通用文字
+   ============================================================================= */
+.stage{position:relative;min-height:0;overflow:hidden}
+.scene{
+  position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(9px);
+  transition:opacity .42s ease,transform .58s var(--ease),visibility 0s linear .42s;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent;
+}
+.scene::-webkit-scrollbar{width:6px;height:6px}
+.scene::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.scene.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;z-index:2;transition:opacity .45s ease,transform .65s var(--ease),visibility 0s}
+.scene-inner{
+  width:100%;max-width:1360px;min-height:100%;margin:0 auto;
+  padding:clamp(14px,2.2vh,28px) clamp(16px,3.4vw,48px);
+  display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);
+  align-items:center;gap:clamp(22px,3vw,46px);
+}
+.scene-copy{position:relative;z-index:2;align-self:center;min-width:0}
+.kicker{
+  display:flex;align-items:center;gap:11px;color:var(--dim);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;margin-bottom:clamp(12px,1.9vh,19px);
+}
+.act-no{
+  display:inline-flex;align-items:center;justify-content:center;min-width:51px;height:23px;padding:0 8px;
+  border:1px solid rgba(245,158,11,.32);border-radius:3px;color:var(--amber);
+  background:rgba(245,158,11,.045);font-size:9px;letter-spacing:.12em;
+}
+.kicker .thin{flex:1;max-width:24px;height:1px;background:var(--line)}
+.scene-copy h2{
+  margin:0 0 clamp(12px,1.8vh,19px);
+  font-size:clamp(25px,2.55vw,36px);font-weight:600;letter-spacing:-.055em;line-height:1.2;
+  text-wrap:balance;
+}
+.hl-red{color:var(--red-hi);text-shadow:0 0 24px rgba(239,68,68,.22)}
+.hl-green{color:var(--green-hi);text-shadow:0 0 24px rgba(34,197,94,.2)}
+.hl-blue{color:var(--blue-hi);text-shadow:0 0 24px rgba(59,130,246,.24)}
+.hl-amber,.accent{color:var(--amber-hi);text-shadow:0 0 24px rgba(245,158,11,.22)}
+.scene-copy p.lead{
+  margin:0 0 clamp(13px,1.9vh,20px);max-width:35em;color:#b0bdcb;
+  font-size:clamp(13px,1.05vw,14.5px);line-height:1.88;letter-spacing:-.01em;
+}
+.scene-copy p.lead strong{color:var(--text);font-weight:600}
+.scene-copy p.lead em{font-style:normal;color:var(--amber-hi)}
+.plain{
+  position:relative;margin:0 0 clamp(12px,1.7vh,18px);
+  padding:10px 12px 10px 14px;
+  border:1px solid rgba(245,158,11,.18);border-left:2px solid rgba(245,158,11,.65);
+  border-radius:0 8px 8px 0;background:rgba(245,158,11,.045);
+}
+.plain .tag{
+  display:inline-flex;align-items:center;gap:5px;margin-bottom:3px;
+  color:var(--amber);font-size:8px;letter-spacing:.18em;text-transform:uppercase;
+}
+.plain .tag::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(245,158,11,.7)}
+.plain p{margin:0;color:#c7c2b5;font-size:11.5px;line-height:1.78;letter-spacing:.005em}
+.footnote{color:var(--muted);font-size:9.5px;line-height:1.7;margin:12px 0 0;letter-spacing:.01em;opacity:.8}
+.footnote b{color:var(--muted);font-weight:500}
+.term{border-bottom:1px dotted rgba(245,158,11,.55);color:var(--amber-hi);cursor:help}
+.reveal{opacity:0;transform:translateY(9px)}
+.scene.is-active .reveal{animation:copyUp .72s var(--ease) both;animation-delay:var(--delay,.05s)}
+@keyframes copyUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.app.is-paused .scene.is-active .pulse{animation-play-state:paused}
+
+/* 视觉区与面板 */
+.visual{min-width:0;display:flex;flex-direction:column;justify-content:center}
+.panel{
+  position:relative;min-width:0;border:1px solid var(--line);border-radius:var(--radius);
+  background:
+    radial-gradient(120% 100% at 100% 0%,rgba(59,130,246,.06),transparent 55%),
+    linear-gradient(180deg,rgba(17,26,37,.92),rgba(10,16,23,.95));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 22px 60px rgba(0,0,0,.34);
+  overflow:hidden;
+}
+.panel::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(130deg,rgba(255,255,255,.05),transparent 26%);
+  opacity:.6;
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 13px;border-bottom:1px solid var(--line);
+  color:var(--muted);font-size:8px;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(7,12,18,.36);position:relative;z-index:1;
+}
+.panel-head>span:first-child{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.led{display:inline-block;width:5px;height:5px;border-radius:50%;flex:0 0 auto}
+.led.amber{background:var(--amber);box-shadow:0 0 9px rgba(245,158,11,.8)}
+.led.green{background:var(--green);box-shadow:0 0 9px rgba(34,197,94,.8)}
+.led.red{background:var(--red);box-shadow:0 0 9px rgba(239,68,68,.8)}
+.led.blue{background:var(--blue);box-shadow:0 0 9px rgba(59,130,246,.8)}
+.hud-code{color:var(--dim);font-size:7.5px;letter-spacing:.1em;white-space:nowrap}
+.panel-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 13px;border-top:1px solid var(--line-soft);
+  color:var(--dim);font-size:8px;letter-spacing:.06em;line-height:1.5;background:rgba(7,11,17,.28);
+}
+.panel-foot .amber{color:var(--amber)}
+.panel-foot .red{color:var(--red-hi)}
+.panel-foot .green{color:var(--green-hi)}
+.panel-body{padding:12px}
+.hint{color:var(--dim)}
+
+/* 通用数字标签 */
+.tag{
+  display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border-radius:3px;
+  border:1px solid var(--line);color:var(--muted);font-size:8px;line-height:1.4;letter-spacing:.06em;white-space:nowrap;
+}
+.tag.amber{border-color:rgba(245,158,11,.28);color:var(--amber);background:rgba(245,158,11,.045)}
+.tag.red{border-color:rgba(239,68,68,.3);color:var(--red-hi);background:rgba(239,68,68,.05)}
+.tag.green{border-color:rgba(34,197,94,.28);color:var(--green-hi);background:rgba(34,197,94,.045)}
+.tag.blue{border-color:rgba(59,130,246,.28);color:var(--blue-hi);background:rgba(59,130,246,.045)}
+
+/* =============================================================================
+   03 / 第一幕：三种颜色
+   ============================================================================= */
+.s1-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:12px}
+.s1-cell{margin:0;min-width:0}
+.s1-frame{
+  position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;
+  background:#0c1219;aspect-ratio:1/1;
+}
+.s1-frame canvas{display:block;width:100%;height:100%}
+.s1-frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 0 28px rgba(0,0,0,.45);border-radius:inherit;
+}
+.s1-badge{
+  position:absolute;top:7px;left:7px;z-index:2;padding:2px 5px;border-radius:3px;
+  font-size:7px;letter-spacing:.12em;text-transform:uppercase;
+  background:rgba(7,11,17,.72);border:1px solid rgba(148,163,184,.2);color:var(--muted);
+}
+.s1-badge.good{color:var(--green-hi);border-color:rgba(34,197,94,.32)}
+.s1-badge.bad{color:var(--red-hi);border-color:rgba(239,68,68,.32)}
+.s1-badge.warn{color:var(--amber-hi);border-color:rgba(245,158,11,.32)}
+.s1-cell figcaption{display:flex;flex-direction:column;gap:1px;margin-top:7px}
+.s1-cell figcaption b{font-size:10px;font-weight:600;color:var(--text)}
+.s1-cell figcaption span{font-size:8px;color:var(--dim);line-height:1.5}
+.s1-note{
+  margin:0 12px 12px;padding:7px 10px;border:1px solid var(--line-soft);border-radius:6px;
+  background:rgba(255,255,255,.014);color:var(--muted);font-size:9px;line-height:1.6;text-align:center;
+  transition:color .3s,border-color .3s;
+}
+.s1-note.hot{color:var(--amber-hi);border-color:rgba(245,158,11,.24)}
+
+/* =============================================================================
+   04 / 第二幕：邻居比对
+   ============================================================================= */
+.s2-layout{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:12px;padding:12px}
+.s2-grid-wrap{min-width:0}
+.s2-grid{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
+  padding:8px;border:1px solid var(--line);border-radius:8px;background:rgba(5,9,14,.5);
+  aspect-ratio:1/1;max-width:340px;margin:0 auto;
+}
+.s2-cell{
+  position:relative;display:grid;place-items:center;border-radius:4px;min-width:0;min-height:0;
+  border:1px solid rgba(255,255,255,.08);
+  transition:background .45s ease,box-shadow .25s,border-color .25s,transform .25s;
+  color:rgba(255,255,255,.82);font-size:8px;letter-spacing:.02em;
+  text-shadow:0 1px 2px rgba(0,0,0,.55);
+}
+.s2-cell.is-center{border-color:rgba(245,158,11,.85);box-shadow:0 0 0 2px rgba(245,158,11,.18),0 0 20px rgba(245,158,11,.22);z-index:2}
+.s2-cell.is-center::after{
+  content:"中心";position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);
+  color:var(--amber);font-size:7px;letter-spacing:.08em;white-space:nowrap;
+}
+.s2-cell.is-active{transform:scale(1.07);z-index:3;box-shadow:0 0 0 2px rgba(255,255,255,.55),0 0 18px rgba(255,255,255,.18)}
+.s2-cell.is-same{box-shadow:inset 0 0 0 1px rgba(34,197,94,.7),0 0 16px rgba(34,197,94,.12)}
+.s2-cell.is-edge{box-shadow:inset 0 0 0 1px rgba(239,68,68,.75),0 0 16px rgba(239,68,68,.13)}
+.s2-cell.is-merged{background:var(--merged-color)!important;color:rgba(255,255,255,.9)}
+.s2-grid-caption{text-align:center;margin-top:12px;color:var(--dim);font-size:8px;letter-spacing:.06em}
+.s2-read{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.s2-now{color:var(--muted);font-size:9px;letter-spacing:.04em}
+.s2-now b{color:var(--text);font-weight:500}
+.s2-eq{
+  margin:8px 0 10px;color:var(--muted);font-size:10px;letter-spacing:.03em;
+  font-variant-numeric:tabular-nums;
+}
+.s2-eq #s2val{color:var(--text)}
+.s2-eq strong{font-size:20px;color:var(--amber-hi);font-weight:600;margin-left:2px;text-shadow:0 0 18px rgba(245,158,11,.3)}
+.s2-ruler{
+  position:relative;height:26px;margin:2px 0 12px;border-bottom:1px solid rgba(148,163,184,.25);
+}
+.s2-ruler::before{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+  background:linear-gradient(90deg,rgba(34,197,94,.28),rgba(245,158,11,.3) 46%,rgba(239,68,68,.3));
+  opacity:.55;border-radius:2px;
+}
+.s2-threshold{position:absolute;left:46.25%;bottom:-4px;width:1px;height:34px;background:rgba(245,158,11,.8);box-shadow:0 0 10px rgba(245,158,11,.5)}
+.s2-threshold::after{
+  content:"阈值 148";position:absolute;left:50%;top:-15px;transform:translateX(-50%);
+  color:var(--amber);font-size:7px;letter-spacing:.04em;white-space:nowrap;
+}
+.s2-dot{
+  position:absolute;bottom:-4px;left:0;width:9px;height:9px;border-radius:50%;
+  background:#fff;border:2px solid #0a0e14;box-shadow:0 0 0 1px rgba(255,255,255,.65),0 0 14px rgba(255,255,255,.5);
+  transform:translate(-50%,50%);transition:left .42s var(--ease),background .2s;
+}
+.s2-dot.same{background:var(--green);box-shadow:0 0 0 1px rgba(34,197,94,.8),0 0 16px rgba(34,197,94,.5)}
+.s2-dot.edge{background:var(--red);box-shadow:0 0 0 1px rgba(239,68,68,.8),0 0 16px rgba(239,68,68,.5)}
+.s2-verdict{
+  min-height:48px;padding:8px 10px;border-radius:6px;border:1px solid var(--line);
+  background:rgba(255,255,255,.018);color:var(--muted);font-size:9px;line-height:1.7;
+  transition:border-color .2s,background .2s,color .2s;
+}
+.s2-verdict b{color:var(--text);font-weight:600}
+.s2-verdict.same{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.05);color:#b8e6c6}
+.s2-verdict.edge{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.05);color:#f1c0c0}
+.s2-formula{
+  margin-top:9px;padding-top:8px;border-top:1px solid var(--line-soft);
+  color:var(--dim);font-size:8px;line-height:1.7;letter-spacing:.01em;
+}
+.s2-formula span{color:rgba(148,163,184,.35);margin:0 3px}
+
+/* =============================================================================
+   05 / 第三幕：阈值试验台
+   ============================================================================= */
+.s3-stage{position:relative;margin:12px 12px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#070b10;aspect-ratio:2/1}
+.s3-stage canvas{display:block;width:100%;height:100%}
+.s3-half-label{
+  position:absolute;top:7px;z-index:2;padding:2px 6px;border-radius:3px;
+  background:rgba(5,9,14,.76);border:1px solid rgba(148,163,184,.18);
+  color:var(--muted);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;
+}
+.s3-half-label.left{left:8px}
+.s3-half-label.right{right:8px;color:var(--amber);border-color:rgba(245,158,11,.32)}
+.s3-divider{position:absolute;top:0;bottom:0;left:50%;width:1px;background:rgba(245,158,11,.55);box-shadow:0 0 14px rgba(245,158,11,.3);z-index:2}
+.s3-divider::after{
+  content:"";position:absolute;top:50%;left:50%;width:17px;height:17px;transform:translate(-50%,-50%);
+  border-radius:50%;border:1px solid rgba(245,158,11,.7);background:rgba(9,13,19,.9);
+  box-shadow:0 0 18px rgba(245,158,11,.25);
+}
+.s3-controls{padding:11px 12px 8px}
+.s3-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px;font-size:8px;letter-spacing:.08em;color:var(--dim)}
+.s3-topline b{color:var(--amber-hi);font-size:12px;font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.s3-topline .status-mini{max-width:60%;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:8px}
+.s3-ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.s3-ticks button{
+  padding:4px 3px;border:1px solid var(--line);border-radius:4px;color:var(--dim);
+  font-size:7.5px;letter-spacing:.02em;background:rgba(255,255,255,.012);
+  transition:color .15s,border-color .15s,background .15s;white-space:nowrap;
+}
+.s3-ticks button:hover,.s3-ticks button.is-on{color:var(--amber);border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.055)}
+.s3-meters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 10px}
+.s3-meter{padding:6px 8px;border:1px solid var(--line-soft);border-radius:5px;background:rgba(255,255,255,.012)}
+.s3-meter .m-top{display:flex;justify-content:space-between;color:var(--dim);font-size:7.5px;letter-spacing:.04em;margin-bottom:4px}
+.s3-meter .m-top b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+.s3-meter .m-track{height:3px;border-radius:9px;background:rgba(148,163,184,.14);overflow:hidden}
+.s3-meter .m-fill{display:block;height:100%;width:0;border-radius:9px;transition:width .12s linear}
+.s3-meter.detail .m-fill{background:linear-gradient(90deg,#22c55e,#86efac)}
+.s3-meter.noise .m-fill{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+
+/* =============================================================================
+   06 / 第四幕：V1.1 vs V2.0
+   ============================================================================= */
+.s4-compare{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 12px 8px}
+.s4-item{margin:0;min-width:0}
+.s4-frame{position:relative;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#070b10;aspect-ratio:4/3}
+.s4-frame canvas{display:block;width:100%;height:100%}
+.s4-tag{
+  position:absolute;top:7px;left:7px;z-index:2;padding:2px 6px;border-radius:3px;
+  background:rgba(5,9,14,.8);border:1px solid rgba(148,163,184,.2);color:var(--muted);
+  font-size:7px;letter-spacing:.12em;text-transform:uppercase;
+}
+.s4-tag.green{color:var(--green-hi);border-color:rgba(34,197,94,.32)}
+.s4-tag.red{color:var(--red-hi);border-color:rgba(239,68,68,.32)}
+.s4-item figcaption{margin-top:7px;display:flex;flex-direction:column;gap:1px}
+.s4-item figcaption b{font-size:10px;font-weight:600;color:var(--text)}
+.s4-item figcaption span{font-size:8px;color:var(--dim);line-height:1.5}
+.s4-item figcaption em{font-style:normal;color:var(--muted)}
+.s4-callouts{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 9px}
+.s4-callouts .tag{font-size:7.5px}
+.s4-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-top:1px solid var(--line-soft);background:var(--line-soft)}
+.s4-stat{padding:8px 10px;background:rgba(9,14,20,.9);display:flex;flex-direction:column;gap:1px}
+.s4-stat span{color:var(--dim);font-size:7.5px;letter-spacing:.08em;text-transform:uppercase}
+.s4-stat b{font-size:17px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.s4-stat em{font-style:normal;font-size:8px;color:var(--dim);letter-spacing:.02em}
+.s4-stat .bad{color:var(--red-hi)}
+.s4-stat .good{color:var(--green-hi)}
+.s4-stat .neutral{color:var(--blue-hi)}
+
+/* =============================================================================
+   07 / 第五幕：场景
+   ============================================================================= */
+.s5-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:10px 12px 8px}
+.s5-tab{
+  padding:5px 4px;border:1px solid var(--line);border-radius:4px;color:var(--dim);
+  font-size:8px;letter-spacing:.04em;background:rgba(255,255,255,.012);
+  transition:color .18s,border-color .18s,background .18s;
+}
+.s5-tab:hover{color:var(--text);border-color:var(--line-strong)}
+.s5-tab.is-on{color:var(--amber);border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.055)}
+.s5-stage{position:relative;margin:0 12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#070b10;aspect-ratio:16/10;touch-action:none;cursor:ew-resize}
+.s5-stage canvas{display:block;width:100%;height:100%}
+.s5-label{position:absolute;top:7px;z-index:2;padding:2px 6px;border-radius:3px;background:rgba(5,9,14,.74);border:1px solid rgba(148,163,184,.18);color:var(--muted);font-size:7.5px;letter-spacing:.08em}
+.s5-label.before{left:8px}
+.s5-label.after{right:8px;color:var(--amber);border-color:rgba(245,158,11,.3)}
+.s5-divider{position:absolute;top:0;bottom:0;left:54%;width:1px;background:rgba(255,255,255,.7);box-shadow:0 0 16px rgba(255,255,255,.25);z-index:2;pointer-events:none}
+.s5-divider::after{
+  content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:22px;height:22px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.5);background:rgba(9,13,19,.85);
+  color:var(--amber-hi);font-size:10px;line-height:1;
+}
+.s5-range-wrap{padding:9px 12px 0}
+.s5-caption{min-height:34px;padding:0 12px 8px;color:var(--muted);font-size:9px;line-height:1.7}
+.s5-caption b{color:var(--text);font-weight:600}
+
+/* =============================================================================
+   08 / 第六幕：ISO
+   ============================================================================= */
+.s6-chart-wrap{margin:11px 12px 0;border:1px solid var(--line);border-radius:8px;background:rgba(6,10,16,.55);aspect-ratio:2/1;overflow:hidden}
+.s6-chart-wrap canvas{display:block;width:100%;height:100%}
+.s6-readout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;margin:9px 12px 0;border:1px solid var(--line-soft);border-radius:6px;overflow:hidden;background:var(--line-soft)}
+.s6-cell{padding:7px 9px;background:rgba(9,14,20,.92)}
+.s6-cell span{display:block;color:var(--dim);font-size:7px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:1px}
+.s6-cell b{font-size:15px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--text)}
+.s6-cell b.amber{color:var(--amber-hi)}
+.s6-cell b.red{color:var(--red-hi)}
+.s6-cell b.green{color:var(--green-hi)}
+.s6-slider-wrap{padding:9px 12px 0}
+.s6-noise-wrap{position:relative;margin:2px 12px 10px;border:1px solid var(--line-soft);border-radius:6px;overflow:hidden;aspect-ratio:7.4/1;background:#070b10}
+.s6-noise-wrap canvas{display:block;width:100%;height:100%}
+.s6-noise-label{position:absolute;top:5px;z-index:2;color:rgba(226,232,240,.82);font-size:7px;letter-spacing:.1em;background:rgba(5,9,14,.55);padding:1px 4px;border-radius:2px}
+.s6-noise-label.left{left:6px}
+.s6-noise-label.right{right:6px;color:var(--amber-hi)}
+
+/* =============================================================================
+   08b / 第七幕：最高档被抄了七遍
+   ============================================================================= */
+.s7p-compare{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:5px;padding:11px 12px 6px;align-items:stretch}
+.s7p-side{position:relative;min-width:0;padding:8px 8px 7px;border:1px solid var(--line);border-radius:8px;background:rgba(5,9,14,.42)}
+.s7p-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;min-width:0}
+.s7p-head>span:first-child{font-size:9px;color:var(--text);font-weight:600;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s7p-head .tag{font-size:6.8px;padding:1px 4px}
+.s7p-rows{display:flex;flex-direction:column;gap:2px}
+.s7p-row{
+  display:grid;grid-template-columns:15px minmax(0,1fr) 33px;gap:6px;align-items:center;
+  height:21px;padding:0 3px;border:1px solid transparent;border-radius:3px;
+  transition:background .25s,border-color .25s;
+}
+.s7p-row .pnode{font-size:6.8px;color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
+.s7p-bar{height:5px;border-radius:5px;background:rgba(148,163,184,.11);overflow:hidden}
+.s7p-bar i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#1f9d53,#86efac);transition:width .5s var(--ease)}
+.s7p-side.vlog .s7p-bar i{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.s7p-val{font-size:7.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.s7p-row.is-top{border-color:rgba(245,158,11,.28);background:rgba(245,158,11,.045)}
+.s7p-row.is-top .pnode{color:var(--amber)}
+.s7p-row.is-hot{border-color:rgba(34,197,94,.55);background:rgba(34,197,94,.07)}
+.s7p-row.is-top.is-hot{border-color:rgba(245,158,11,.68);background:rgba(245,158,11,.1)}
+.s7p-side.vlog .s7p-row.is-copied{border-color:rgba(239,68,68,.32);background:rgba(239,68,68,.055)}
+.s7p-side.vlog .s7p-row.is-copied .pnode{color:var(--red-hi)}
+.s7p-side.vlog .s7p-row.is-copied .s7p-val{color:var(--red-hi)}
+.s7p-foot{margin-top:6px;padding-top:5px;border-top:1px solid var(--line-soft);font-size:7.5px;color:var(--dim);line-height:1.5}
+.s7p-beam{display:grid;place-items:center;color:var(--amber);font-size:17px;opacity:.25;transition:opacity .3s,text-shadow .3s}
+.s7p-beam.hot{opacity:1;text-shadow:0 0 16px rgba(245,158,11,.7)}
+.s7p-copyline{min-height:18px;padding:0 13px 5px;color:var(--muted);font-size:8.5px;line-height:1.55;transition:color .25s}
+.s7p-copyline.hot{color:var(--amber-hi)}
+.s7p-iso{padding:2px 13px 8px}
+.s7p-isotop{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--dim);font-size:7.5px;margin-bottom:1px}
+.s7p-isotop b{color:var(--amber-hi);font-size:9px;font-weight:600;letter-spacing:.02em}
+.s7p-readout{margin-top:2px;min-height:17px;font-size:8px;color:var(--muted);line-height:1.55}
+.s7p-readout b{color:var(--text);font-weight:600}
+.s7p-stamp{
+  position:absolute;right:7px;bottom:5px;padding:2px 5px;border:1px solid rgba(245,158,11,.65);
+  border-radius:3px;color:var(--amber);background:rgba(10,14,20,.92);
+  font-size:8px;letter-spacing:.06em;transform:rotate(-6deg) scale(.86);opacity:0;
+  transition:opacity .35s,transform .35s var(--ease);pointer-events:none;
+}
+.s7p-stamp.show{opacity:1;transform:rotate(-6deg) scale(1)}
+.s7p-side.vlog .s7p-foot{padding-right:64px}
+.s7p-code{
+  display:inline-flex;align-items:center;gap:4px;padding:1px 4px;border:1px solid rgba(34,197,94,.28);
+  border-radius:2px;color:var(--green-hi);font-size:6.5px;letter-spacing:.06em;
+}
+
+/* =============================================================================
+   08b / 第八幕：天平
+   ============================================================================= */
+.s7-stage{margin:11px 12px 0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:rgba(6,10,16,.55);aspect-ratio:16/10}
+.s7-stage canvas{display:block;width:100%;height:100%}
+.s7-ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin:9px 12px 11px;border:1px solid var(--line-soft);border-radius:6px;overflow:hidden;background:var(--line-soft)}
+.s7-item{padding:7px 9px;background:rgba(9,14,20,.92)}
+.s7-item span{display:block;color:var(--dim);font-size:7px;letter-spacing:.08em;text-transform:uppercase}
+.s7-item b{display:block;font-size:13px;font-weight:600;letter-spacing:-.02em;color:var(--text);font-variant-numeric:tabular-nums}
+.s7-item em{font-style:normal;font-size:7.5px;color:var(--dim)}
+.s7-item.good b{color:var(--green-hi)}
+.s7-item.bad b{color:var(--red-hi)}
+
+/* =============================================================================
+   09 / 第九幕：怎么办
+   ============================================================================= */
+.s8-inner{grid-template-columns:minmax(260px,340px) minmax(0,1fr)}
+.s8-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:center}
+.s8-card{
+  position:relative;padding:16px 16px 15px;border:1px solid var(--line);border-radius:9px;
+  background:linear-gradient(180deg,rgba(17,26,37,.8),rgba(9,14,20,.9));
+  transition:border-color .25s,background .25s,transform .25s,box-shadow .25s;
+  min-width:0;min-height:168px;display:flex;flex-direction:column;
+}
+.s8-card .s8-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.s8-card .s8-ico{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:6px;color:var(--amber);background:rgba(245,158,11,.045)}
+.s8-card .s8-ico svg{width:15px;height:15px}
+.s8-card .s8-tag{font-size:7px;padding:2px 6px}
+.s8-card h3{margin:0 0 5px;font-size:14px;line-height:1.35;font-weight:600;color:var(--text);letter-spacing:-.01em}
+.s8-card p{margin:0;color:var(--muted);font-size:10.8px;line-height:1.72}
+.s8-card em{font-style:normal;color:var(--amber-hi)}
+.s8-card.is-hot{border-color:rgba(245,158,11,.34);box-shadow:0 0 0 1px rgba(245,158,11,.08),0 0 28px rgba(245,158,11,.06);background:linear-gradient(180deg,rgba(30,25,18,.55),rgba(9,14,20,.9))}
+.s8-card.is-click{border-color:rgba(245,158,11,.6);transform:translateY(-2px)}
+.s8-quote{
+  position:relative;margin-top:10px;padding:10px 12px 10px 14px;border:1px solid rgba(245,158,11,.22);
+  border-left:2px solid var(--amber);border-radius:0 8px 8px 0;background:rgba(245,158,11,.04);
+  color:#d8d2c4;font-size:10px;line-height:1.75;
+}
+.s8-quote b{color:var(--amber-hi);font-weight:600}
+.s8-quote::after{content:"带走这一句";position:absolute;right:10px;top:-7px;padding:0 5px;background:#0b1119;color:var(--dim);font-size:7px;letter-spacing:.12em}
+
+/* =============================================================================
+   11 / 控件、滑杆
+   ============================================================================= */
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;display:block;width:100%;height:24px;
+  margin:0;background:transparent;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  height:5px;border-radius:9px;border:1px solid rgba(148,163,184,.2);
+  background:linear-gradient(90deg,rgba(34,197,94,.72),rgba(132,204,22,.66) 34%,rgba(245,158,11,.8) 64%,rgba(239,68,68,.85));
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;margin-top:-7px;border-radius:50%;
+  background:#0a0e14;border:2px solid var(--amber);
+  box-shadow:0 0 0 4px rgba(245,158,11,.13),0 0 16px rgba(245,158,11,.45);
+}
+input[type="range"]::-moz-range-track{
+  height:5px;border-radius:9px;border:1px solid rgba(148,163,184,.2);
+  background:linear-gradient(90deg,rgba(34,197,94,.72),rgba(132,204,22,.66) 34%,rgba(245,158,11,.8) 64%,rgba(239,68,68,.85));
+}
+input[type="range"]::-moz-range-thumb{
+  width:15px;height:15px;border-radius:50%;background:#0a0e14;border:2px solid var(--amber);
+  box-shadow:0 0 0 4px rgba(245,158,11,.13),0 0 16px rgba(245,158,11,.45);
+}
+.range-neutral::-webkit-slider-runnable-track{background:linear-gradient(90deg,rgba(59,130,246,.5),rgba(245,158,11,.75),rgba(239,68,68,.8))}
+.range-neutral::-moz-range-track{background:linear-gradient(90deg,rgba(59,130,246,.5),rgba(245,158,11,.75),rgba(239,68,68,.8))}
+
+/* =============================================================================
+   12 / 底栏、章节、进度
+   ============================================================================= */
+.transport{
+  position:relative;z-index:9;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:clamp(10px,2vw,22px);
+  padding:9px clamp(14px,3.2vw,48px);
+  border-top:1px solid var(--line);background:rgba(9,13,19,.84);
+  backdrop-filter:blur(16px) saturate(120%);
+}
+.transport::before{
+  content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,158,11,.24) 28%,rgba(148,163,184,.1) 70%,transparent);
+}
+.transport-left{display:flex;align-items:center;gap:7px}
+.play-btn{
+  display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px;
+  border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:8.5px;letter-spacing:.08em;
+  background:rgba(255,255,255,.018);transition:color .2s,border-color .2s,background .2s;
+}
+.play-btn svg{width:11px;height:11px}
+.play-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.05)}
+.play-btn:disabled{opacity:.42;cursor:default;color:var(--dim)}
+.play-btn:disabled:hover{border-color:var(--line);background:rgba(255,255,255,.018);color:var(--dim)}
+.icon-btn{
+  display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:6px;
+  color:var(--dim);background:rgba(255,255,255,.012);transition:color .2s,border-color .2s;font-size:12px;
+}
+.icon-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35)}
+.transport-center{min-width:0}
+.chapters{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.chapter{
+  position:relative;min-width:0;height:27px;padding:0 5px;border:1px solid var(--line);border-radius:4px;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  color:var(--dim);font-size:7.5px;letter-spacing:.03em;background:rgba(255,255,255,.01);
+  transition:color .18s,border-color .18s,background .18s;overflow:hidden;
+}
+.chapter .ch-num{font-variant-numeric:tabular-nums;opacity:.8}
+.chapter .ch-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chapter:hover{color:var(--muted);border-color:var(--line-strong)}
+.chapter.is-current{color:var(--amber);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.055)}
+.chapter.is-done{color:var(--muted)}
+.chapter.is-done .ch-num{color:var(--blue-hi)}
+.progress-track{height:2px;margin-top:6px;border-radius:9px;background:rgba(148,163,184,.12);overflow:hidden}
+.progress-fill{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--amber));transition:width .1s linear}
+.transport-right{display:flex;align-items:center;gap:6px}
+.count{color:var(--dim);font-size:8px;letter-spacing:.08em;margin-right:3px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nav-btn{
+  display:grid;place-items:center;width:31px;height:30px;border:1px solid var(--line);border-radius:6px;
+  color:var(--muted);background:rgba(255,255,255,.012);font-size:13px;transition:color .18s,border-color .18s,background .18s;
+}
+.nav-btn:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.045)}
+.nav-btn:disabled{opacity:.3;cursor:default}
+
+/* =============================================================================
+   13 / Tooltip、弹层
+   ============================================================================= */
+.tooltip{
+  position:fixed;z-index:90;max-width:280px;padding:7px 9px;border:1px solid rgba(245,158,11,.28);
+  border-radius:5px;background:rgba(7,11,17,.96);box-shadow:0 12px 30px rgba(0,0,0,.45);
+  color:var(--muted);font-size:9px;line-height:1.6;pointer-events:none;
+  opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;
+}
+.tooltip.is-visible{opacity:1;transform:none}
+.tooltip b{display:block;color:var(--amber-hi);font-weight:600;font-size:9px;margin-bottom:1px}
+.notes-overlay{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:22px;
+  background:rgba(3,6,10,.74);backdrop-filter:blur(9px);
+  opacity:0;transition:opacity .22s ease;
+}
+.notes-overlay.open{opacity:1}
+.notes-panel{
+  width:min(780px,100%);max-height:min(84vh,760px);display:flex;flex-direction:column;
+  border:1px solid var(--line-strong);border-radius:12px;overflow:hidden;
+  background:linear-gradient(180deg,#0e1621,#090e15);box-shadow:0 40px 120px rgba(0,0,0,.6);
+  transform:translateY(8px) scale(.99);transition:transform .24s var(--ease);
+}
+.notes-overlay.open .notes-panel{transform:none}
+.notes-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:16px 18px 13px;border-bottom:1px solid var(--line)}
+.notes-head .eyebrow{margin-bottom:4px}
+.notes-head h2{margin:0;font-size:18px;font-weight:600;letter-spacing:-.03em}
+.notes-head h2 span{color:var(--amber)}
+.notes-close{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:14px;flex:0 0 auto}
+.notes-close:hover{color:var(--amber-hi);border-color:rgba(245,158,11,.35)}
+.notes-body{overflow:auto;padding:16px 18px 20px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent}
+.notes-body::-webkit-scrollbar{width:6px}
+.notes-body::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.notes-body h3{margin:18px 0 8px;font-size:10px;color:var(--amber);letter-spacing:.12em;text-transform:uppercase}
+.notes-body h3:first-child{margin-top:0}
+.notes-body p{margin:0 0 9px;color:var(--muted);font-size:10.5px;line-height:1.8}
+.notes-body p b{color:var(--text);font-weight:600}
+.notes-body p em{font-style:normal;color:var(--amber-hi)}
+.notes-body ul{margin:0 0 10px;padding-left:16px;color:var(--muted);font-size:10px;line-height:1.8}
+.notes-body li{margin-bottom:3px}
+.notes-body li b{color:var(--text);font-weight:600}
+.notes-table{width:100%;border-collapse:collapse;margin:2px 0 12px;font-size:9px}
+.notes-table th,.notes-table td{padding:5px 7px;border-bottom:1px solid var(--line-soft);text-align:left;vertical-align:top;line-height:1.55}
+.notes-table th{color:var(--dim);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:7.5px}
+.notes-table td{color:var(--muted)}
+.notes-table td b{color:var(--text);font-weight:600}
+.notes-table td .amber{color:var(--amber-hi)}
+.notes-table td .red{color:var(--red-hi)}
+.notes-table td .green{color:var(--green-hi)}
+.kbd-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;color:var(--muted);font-size:9.5px;line-height:1.6}
+kbd{
+  display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:19px;padding:0 5px;
+  border:1px solid rgba(148,163,184,.28);border-bottom-color:rgba(148,163,184,.45);border-radius:3px;
+  background:rgba(255,255,255,.035);color:var(--text);font-size:8px;font-family:var(--font);
+}
+.notes-callout{
+  margin:10px 0 12px;padding:9px 11px;border:1px solid rgba(245,158,11,.18);border-left:2px solid rgba(245,158,11,.55);
+  border-radius:0 5px 5px 0;background:rgba(245,158,11,.04);color:#c9c1b1;font-size:9.5px;line-height:1.75;
+}
+.notes-callout b{color:var(--amber-hi)}
+
+/* =============================================================================
+   14 / 响应式
+   ============================================================================= */
+@media (max-width:1180px){
+  .scene-inner{grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:26px}
+  .scene-copy h2{font-size:clamp(25px,2.9vw,36px)}
+  .s2-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:1000px){
+  .scene{overflow:auto}
+  .scene-inner{grid-template-columns:1fr;align-items:start;gap:18px;padding-top:18px;padding-bottom:24px}
+  .scene-copy{max-width:none}
+  .scene-copy p.lead{max-width:44em}
+  .visual{width:100%;max-width:820px;margin:0 auto}
+  .scene-copy h2{font-size:clamp(25px,4.4vw,36px)}
+  .s1-strip{max-width:620px;margin:0 auto}
+  .s2-layout{max-width:620px;margin:0 auto}
+  .s4-compare{max-width:680px;margin:0 auto}
+  .s4-stats{max-width:680px;margin:0 auto}
+  .s8-grid{max-width:680px}
+  .s8-quote{max-width:680px}
+  .chapter .ch-name{display:none}
+  .chapter{height:24px}
+}
+@media (max-width:720px){
+  .notes-table thead{display:none}
+  .notes-table,.notes-table tbody,.notes-table tr,.notes-table td{display:block;width:100%}
+  .notes-table tr{padding:7px 0;border-bottom:1px solid var(--line-soft)}
+  .notes-table td{padding:0;border:0}
+  .notes-table td:nth-child(1){font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+  .notes-table td:nth-child(2){font-size:12px;color:var(--text);margin:2px 0 3px;line-height:1.55}
+  .notes-table td:nth-child(3){font-size:9px;color:var(--muted);line-height:1.6}
+  .topbar{padding:9px 14px;gap:10px}
+  .brand-mark{width:33px;height:33px;font-size:8px}
+  .brand h1{font-size:13px}
+  .eyebrow{font-size:7px;letter-spacing:.1em}
+  .status{display:none}
+  .notes-btn{padding:5px 8px;font-size:8px}
+  .notes-btn span{display:none}
+  .scene-inner{padding:14px 14px 22px;gap:14px}
+  .scene-copy h2{font-size:clamp(23px,7vw,30px);letter-spacing:-.045em}
+  .scene-copy p.lead{font-size:12.5px;line-height:1.8}
+  .plain p{font-size:11px}
+  .s1-strip{grid-template-columns:1fr 1fr 1fr;gap:5px;padding:8px}
+  .s1-cell figcaption b{font-size:8.5px}
+  .s1-cell figcaption span{font-size:7px}
+  .s1-badge{font-size:6px;top:4px;left:4px}
+  .s2-layout{grid-template-columns:1fr;gap:10px}
+  .s2-grid{max-width:270px}
+  .s2-read{padding-top:2px}
+  .s2-eq strong{font-size:17px}
+  .s3-stage{aspect-ratio:1.72/1;margin:9px 9px 0}
+  .s3-controls{padding:9px 9px 6px}
+  .s3-meters{padding:0 9px 8px;gap:5px}
+  .s3-ticks button{font-size:6.8px}
+  .s3-half-label{font-size:6.5px}
+  .s4-compare{padding:9px 9px 6px;gap:6px}
+  .s4-callouts{padding:0 9px 7px}
+  .s4-stats{grid-template-columns:repeat(3,1fr)}
+  .s4-stat{padding:6px 7px}
+  .s4-stat b{font-size:14px}
+  .s5-tabs{padding:8px 9px 6px}
+  .s5-stage{margin:0 9px;aspect-ratio:4/3}
+  .s5-range-wrap{padding:8px 9px 0}
+  .s5-caption{padding:0 9px 8px;font-size:8.5px}
+  .s6-chart-wrap{margin:9px 9px 0;aspect-ratio:1.72/1}
+  .s6-readout{margin:8px 9px 0}
+  .s6-cell{padding:6px 7px}
+  .s6-cell b{font-size:13px}
+  .s6-slider-wrap{padding:8px 9px 0}
+  .s6-noise-wrap{margin:2px 9px 9px;aspect-ratio:5/1}
+  .s7-stage{margin:9px 9px 0;aspect-ratio:1.9/1}
+  .s7-ledger{margin:6px 9px 6px;grid-template-columns:1fr 1fr}
+  .s7-ledger .s7-item{padding:5px 7px}
+  .s7-item:nth-child(3){grid-column:span 2}
+  .s8-grid{grid-template-columns:1fr;gap:6px}
+  .s8-card{padding:9px 10px}
+  .s8-inner{grid-template-columns:1fr}
+  .s8-quote{font-size:9.5px}
+  .transport{grid-template-columns:auto minmax(0,1fr) auto;gap:8px;padding:7px 10px}
+  .play-btn{padding:0 8px;height:28px}
+  .play-btn span{display:none}
+  .icon-btn{width:28px;height:28px}
+  .chapters{gap:3px}
+  .chapter{height:21px;padding:0 2px;font-size:6.5px;gap:2px}
+  .chapter .ch-num{font-size:6.5px}
+  .count{display:none}
+  .nav-btn{width:29px;height:28px}
+  .transport-right{gap:4px}
+  .footnote{font-size:9px}
+  .panel-head{padding:7px 10px;font-size:7px}
+  .hud-code{font-size:6.5px}
+  .panel-foot{padding:6px 10px;font-size:7px}
+  .notes-overlay{padding:10px}
+  .notes-panel{max-height:92vh}
+  .notes-head{padding:13px}
+  .notes-body{padding:13px}
+  .s3-meter .m-top{font-size:6.8px}
+}
+@media (max-width:520px){
+  .brand-copy .eyebrow{display:none}
+  .brand h1{margin-top:0;font-size:13px}
+}
+@media (max-width:420px){
+  .brand h1{font-size:12.5px}
+  .s1-strip{grid-template-columns:1fr 1fr 1fr}
+  .s1-cell figcaption span{display:none}
+  .s2-grid{gap:4px;padding:6px}
+  .s2-cell{font-size:7px}
+  .s3-half-label{font-size:6px;padding:1px 4px}
+  .s4-callouts .tag{font-size:6.8px;padding:1px 4px}
+  .s4-item figcaption span{font-size:7px}
+  .s6-cell b{font-size:12px}
+  .chapter{height:21px;font-size:6px}
+  .chapter .ch-num{display:inline;font-size:6px}
+  .s7p-compare{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);gap:3px;padding:8px 6px 4px}
+  .s7p-side{padding:5px 4px}
+  .s7p-head>span:first-child{font-size:7.5px}
+  .s7p-head .tag{display:none}
+  .s7p-row{grid-template-columns:12px minmax(0,1fr) 28px;gap:3px;height:19px;padding:0 2px}
+  .s7p-row .pnode,.s7p-val{font-size:6.3px}
+  .s7p-foot{font-size:6.5px}
+  .s7p-copyline{font-size:8px;padding:0 7px 4px}
+  .s7p-iso{padding:1px 7px 7px}
+  .s7p-isotop{font-size:6.5px}
+  .s7p-readout{font-size:7px}
+}
+@media (min-height:1000px){
+  .scene-inner{padding-top:38px;padding-bottom:38px}
+}
+/* 1366×768 / 1280×800 这类"宽但矮"的屏幕：把演示面板压扁一点，尽量不滚动 */
+@media (max-height:840px) and (min-width:1001px){
+  .scene-inner{padding-top:8px;padding-bottom:10px}
+  .s3-stage{aspect-ratio:2.2/1}
+  .s5-stage{aspect-ratio:1.95/1}
+  .s6-chart-wrap{aspect-ratio:2.5/1}
+  .s6-noise-wrap{aspect-ratio:8.4/1}
+  .s7-stage{aspect-ratio:1.85/1}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important}
+  .scene{transition-duration:.01ms!important}
+  .notes-overlay,.notes-panel{transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-scan"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div class="app" id="app">
+  <!-- ===================== 顶栏 ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span>CN</span><i></i></div>
+      <div class="brand-copy">
+        <div class="eyebrow">LUMIX S5M2 / S5M2X <span class="slash">/</span> V-LOG 色度降噪 <span class="slash">/</span> 中文解析</div>
+        <h1>颜色，怎么就被<span>抹平</span>了？</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="status" aria-hidden="true">
+        <span class="dot"></span><span>27 版固件</span>
+        <span class="sep"></span><span><b>26</b> 版同参数</span>
+      </div>
+      <button class="notes-btn" id="notesBtn" aria-haspopup="dialog" aria-controls="notesOverlay" aria-label="查看数据来源、术语与操作说明" title="查看数据来源、术语与操作说明">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.4M12 7.8v.1"/></svg>
+        <span>数据 &amp; 操作</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===================== 舞台 ===================== -->
+  <main class="stage" id="stage">
+
+    <!-- ============ 第一幕 / 两种颜色 ============ -->
+    <section class="scene" data-scene="1" aria-hidden="true" aria-labelledby="scene1-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 01</span><span class="thin"></span><span>先分清两种“颜色”</span></div>
+          <h2 id="scene1-title" class="reveal" style="--delay:.1s">颜色里混着<br><span class="hl-green">真实纹理</span>和<span class="hl-red">彩色噪点</span></h2>
+          <p class="lead reveal" style="--delay:.16s">相机记录的“颜色”，不只有你看见的树叶、皮肤和天空，也混着传感器随机产生的彩色斑点。<strong>降噪要做的，是把斑点拿掉，把纹理留下。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>一件彩色毛衣上落了彩沙。你要扫掉沙，但不能把毛线纹路一起扫平。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">示意图由程序生成。真实画面里，细色结构（树叶层次、肤色过渡）和色噪的空间频率很接近——这正是“分敌我”困难的原因。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel demo-panel">
+            <div class="panel-head"><span><i class="led amber"></i> COLOR / TEXTURE + NOISE</span><span class="hud-code">PROCEDURAL DEMO</span></div>
+            <div class="s1-strip">
+              <figure class="s1-cell">
+                <div class="s1-frame"><canvas id="s1A" role="img" aria-label="干净的颜色纹理：重叠的叶片，有叶脉和渐变"></canvas><span class="s1-badge good">真实</span></div>
+                <figcaption><b>① 真实颜色</b><span>叶脉、层次、渐变</span></figcaption>
+              </figure>
+              <figure class="s1-cell">
+                <div class="s1-frame"><canvas id="s1B" role="img" aria-label="同样的叶片上叠满彩色噪点"></canvas><span class="s1-badge warn">噪点</span></div>
+                <figcaption><b>② 叠上彩色噪点</b><span>随机、细碎、会闪</span></figcaption>
+              </figure>
+              <figure class="s1-cell">
+                <div class="s1-frame"><canvas id="s1C" role="img" aria-label="降噪之后：噪点没了，彩色纹理也被抹平，只剩明暗轮廓"></canvas><span class="s1-badge bad">降噪后</span></div>
+                <figcaption><b>③ 降噪之后</b><span>噪点没了，纹理也没了</span></figcaption>
+              </figure>
+            </div>
+            <div class="s1-note" id="s1note">目标：保留 ①，去掉 ②，别变成 ③</div>
+            <div class="panel-foot"><span>颜色通道：Cb / Cr · 亮度通道：Y</span><span class="hint">示意图，非真机样张</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第二幕 / 邻居比对 ============ -->
+    <section class="scene" data-scene="2" aria-hidden="true" aria-labelledby="scene2-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 02</span><span class="thin"></span><span>它怎么判断</span></div>
+          <h2 id="scene2-title" class="reveal" style="--delay:.1s">降噪靠“比邻居”：<br>像就抹，不像就留</h2>
+          <p class="lead reveal" style="--delay:.16s">相机逐像素看：<strong>我和旁边像不像？</strong>差得少，说明可能都是噪点，抹平；差得多，说明碰到了颜色边缘，保留。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>像认人：长得像的算一伙，差太多的算另一伙。门槛低一点，认错的人就多。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">数字是演示用的 10 bit 色度码（0–1023），不是传感器读数。真实固件里阈值分中频 / 低频、还随亮度分四段；这里只演示“比较—判断”这一件事。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led blue"></i> NEIGHBOR TEST / 8-BIT? NO, 10-BIT</span><span class="hud-code">CENTER = 610 · T = 148</span></div>
+            <div class="s2-layout">
+              <div class="s2-grid-wrap">
+                <div class="s2-grid" id="s2grid" role="img" aria-label="五乘五的色度码网格，中心像素 610，右侧一列颜色明显不同"></div>
+                <div class="s2-grid-caption">中心像素 610 · 右半边 780 左右</div>
+              </div>
+              <div class="s2-read">
+                <div class="s2-now">正在比较 <b id="s2who">第 1 个邻居</b></div>
+                <div class="s2-eq">| <span id="s2val">618</span> − 610 | = <strong id="s2delta">8</strong></div>
+                <div class="s2-ruler" aria-hidden="true">
+                  <div class="s2-threshold"></div>
+                  <div class="s2-dot" id="s2dot"></div>
+                </div>
+                <div class="s2-verdict" id="s2verdict">差 <b>8</b> 码，小于 148：<b>当成同一块</b>，抹平。</div>
+                <div class="s2-formula">差 ≤ 阈值 <span>→</span> 抹平 <span>·</span> 差 &gt; 阈值 <span>→</span> 保留</div>
+              </div>
+            </div>
+            <div class="panel-foot"><span>演示阈值 = <span class="amber">148</span>（V1.1 在基准 ISO 的暗端值）</span><span class="hint">8 个邻居走一遍约 10 秒</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第三幕 / 阈值 ============ -->
+    <section class="scene" data-scene="3" aria-hidden="true" aria-labelledby="scene3-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 03</span><span class="thin"></span><span>一个数字决定一切</span></div>
+          <h2 id="scene3-title" class="reveal" style="--delay:.1s">阈值，就是相机的<br><span class="accent">“宽容度”</span></h2>
+          <p class="lead reveal" style="--delay:.16s">阈值越大，相机越容易把不同的颜色当成“同一块”。<strong>1023 是 10 bit 的满量程——没有任何色差能超过它。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">注意方向</span>
+            <p>数字越大 ≠ 保留越多。数字越大 = 越宽容 = 越容易把邻居算成自己人 = 抹得越狠。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">真实参数不是一根滑块：它分中频 / 低频两级，还随亮度分四段——V2.0 暗部四段是 1023 / 768 / 512 / 256。这里用一根滑块演示“阈值越大越宽容”这一件事。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i> THRESHOLD / LIVE CHROMA FILTER</span><span class="hud-code" id="s3hud">T = 148</span></div>
+            <div class="s3-stage">
+              <canvas id="s3canvas" role="img" aria-label="左边是原图，右边是随阈值变化的色度滤波结果；阈值越高，颜色细节越平"></canvas>
+              <span class="s3-half-label left">原图</span>
+              <span class="s3-half-label right">处理后</span>
+              <div class="s3-divider" aria-hidden="true"></div>
+            </div>
+            <div class="s3-controls">
+              <div class="s3-topline"><span>宽容度（暗部阈值）</span><b id="s3T">T = 148</b><span class="status-mini" id="s3status">只抹很小的色差，细节还在</span></div>
+              <input type="range" id="s3slider" min="0" max="1023" step="1" value="148" aria-label="色度降噪阈值，0 到 1023">
+              <div class="s3-ticks">
+                <button type="button" data-t="37">很保守 · 37</button>
+                <button type="button" data-t="148" class="is-on">V1.1 · 148</button>
+                <button type="button" data-t="512">普通风格 · 512</button>
+                <button type="button" data-t="1023">V2.0 满量程 · 1023</button>
+              </div>
+            </div>
+            <div class="s3-meters">
+              <div class="s3-meter detail"><div class="m-top"><span>颜色细节保留</span><b id="s3detail">--</b></div><div class="m-track"><i class="m-fill" id="s3detailBar"></i></div></div>
+              <div class="s3-meter noise"><div class="m-top"><span>彩色噪点残留</span><b id="s3noise">--</b></div><div class="m-track"><i class="m-fill" id="s3noiseBar"></i></div></div>
+            </div>
+            <div class="panel-foot"><span>左：原图 · 右：同一张图经当前阈值处理</span><span class="hint">指标由本演示画面实测，仅示意</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第四幕 / V1.1 vs V2.0 ============ -->
+    <section class="scene" data-scene="4" aria-hidden="true" aria-labelledby="scene4-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 04</span><span class="thin"></span><span>S5M2 V1.1 → V2.0</span></div>
+          <h2 id="scene4-title" class="reveal" style="--delay:.1s">V1.1 横竖一样；<br>V2.0 <span class="hl-red">只抹一个方向</span></h2>
+          <p class="lead reveal" style="--delay:.16s">S5M2 的 V1.1 两个方向都是 148，是正常降噪。S5M2 的 V2.0 变成<strong>一个方向 1023（满量程），另一个方向 128（1/8）</strong>。颜色只朝一个方向被抹开。</p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>同一把刷子：V1.1 是打圈擦，V2.0 是只从上往下猛擦。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">方向按寄存器 H / V 命名：V 方向阈值 1023，H 方向经 <span class="term" data-tip="系数 k|固件里 k = 128，算出的 H 阈值 = V × 128 / 1024 = V / 8。V1.1 根本不读 k，H 和 V 拿同一个值。">k = 128</span> 缩放为 1/8。示意图把垂直方向画成重抹方向；真实画面里哪边先化开，取决于色度边缘的走向。<br><b>注意：</b>S5M2X 的公开 V1.1 已经是 1023 / 128 这套值——它没有公开的“轻”版本。S5M2 V1.1 发布于 2023-03-28，V2.0 发布于 2023-06-13；之后 26 个公开版本，这块参数一字未改。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led red"></i> SAME CHART / TWO DIRECTIONS</span><span class="hud-code">H = V × k / 1024</span></div>
+            <div class="s4-compare">
+              <figure class="s4-item">
+                <div class="s4-frame"><canvas id="s4A" role="img" aria-label="V1.1 处理后的彩色测试卡，横条竖条都还在"></canvas><span class="s4-tag green">V1.1</span></div>
+                <figcaption><b>148 / 148</b><span>横竖一样 · 各向同性</span></figcaption>
+              </figure>
+              <figure class="s4-item">
+                <div class="s4-frame"><canvas id="s4B" role="img" aria-label="V2.0 处理后的同一张测试卡：横条被抹成渐变，竖条还在"></canvas><span class="s4-tag red">V2.0</span></div>
+                <figcaption><b>1023 / 128</b><span>一个方向满格 · 各向异性</span></figcaption>
+              </figure>
+            </div>
+            <div class="s4-callouts">
+              <span class="tag green">竖条：沿左右变化 → 还在</span>
+              <span class="tag red">横条：沿上下变化 → 被抹掉</span>
+              <span class="tag amber">颜色沿垂直方向拉丝</span>
+            </div>
+            <div class="s4-stats">
+              <div class="s4-stat"><span>细色结构</span><b class="bad">0.40×</b><em>−8.0 dB · 只剩四成</em></div>
+              <div class="s4-stat"><span>彩色噪点</span><b class="good">0.45×</b><em>−6.9 dB · 幅度剩四成半</em></div>
+              <div class="s4-stat"><span>亮度细节</span><b class="neutral">1.00×</b><em>0 dB · 几乎无损</em></div>
+            </div>
+            <div class="panel-foot"><span>V2.0 暗部阈值：V = <span class="red">1023</span> · H = <span class="amber">128</span></span><span class="hint">示意图：同一张彩色测试卡</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第五幕 / 实际画面 ============ -->
+    <section class="scene" data-scene="5" aria-hidden="true" aria-labelledby="scene5-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 05</span><span class="thin"></span><span>看起来是什么样</span></div>
+          <h2 id="scene5-title" class="reveal" style="--delay:.1s">画面不会“糊”，<br>但会<span class="hl-red">掉色</span></h2>
+          <p class="lead reveal" style="--delay:.16s">亮度细节一点没丢，所以轮廓、发丝、毛孔还在；颜色细节被平均，所以肤色、树叶、霓虹都变成大块平涂。<strong>这就是“不糊，但说不上哪里不对”。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>像一张彩色照片被抽掉了彩色那层，只剩明暗轮廓和几块平涂的颜色。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">四个画面是程序生成的示意，处理方式与第 4 幕一致：只动颜色，亮度不动。真实强度以 0.40× / 0.45× 的实测为准。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i> REAL-WORLD / BEFORE ↔ AFTER</span><span class="hud-code">V2.0 DIRECTIONAL CHROMA FILTER</span></div>
+            <div class="s5-tabs" id="s5tabs" role="tablist" aria-label="选择场景">
+              <button class="s5-tab is-on" type="button" role="tab" aria-selected="true" data-tab="0">人像</button>
+              <button class="s5-tab" type="button" role="tab" aria-selected="false" data-tab="1">风景</button>
+              <button class="s5-tab" type="button" role="tab" aria-selected="false" data-tab="2">产品</button>
+              <button class="s5-tab" type="button" role="tab" aria-selected="false" data-tab="3">夜景</button>
+            </div>
+            <div class="s5-stage" id="s5stage">
+              <canvas id="s5canvas" role="img" aria-label="同一幅画面的前后对比，可左右拖动分割线"></canvas>
+              <span class="s5-label before">正常</span>
+              <span class="s5-label after">V-Log 现状</span>
+              <div class="s5-divider" id="s5divider" aria-hidden="true"></div>
+            </div>
+            <div class="s5-range-wrap"><input type="range" id="s5split" min="4" max="96" step="1" value="54" aria-label="前后对比分割位置"></div>
+            <div class="s5-caption" id="s5caption"><b>人像：</b>腮红、唇色边界变钝，皮肤像上了很厚的粉底；眼睛和发丝还在。</div>
+            <div class="panel-foot"><span>拖动分割线，或等它自己扫过去</span><span class="hint">四个场景均为程序生成</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第六幕 / ISO ============ -->
+    <section class="scene" data-scene="6" aria-hidden="true" aria-labelledby="scene6-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 06</span><span class="thin"></span><span>和 ISO 的关系</span></div>
+          <h2 id="scene6-title" class="reveal" style="--delay:.1s">更糟的是：<br>它和 ISO <span class="hl-red">完全无关</span></h2>
+          <p class="lead reveal" style="--delay:.16s">V2.0 的 7 个 ISO 节点逐字节相同。无论 ISO 多少，都用同一组最重参数。<strong>低 ISO 本来噪点就少，这一刀几乎全是净损失。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>雨刷器不跟雨量走，永远开最大档。小雨时，它刮掉的是你本来就干净的玻璃。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">图中 ISO 按普通风格等效表示；V-Log 基准 ISO 640 已经吃满。7 个增益节点的参数完全一致，所以“降 ISO 换细节”这条路不存在。S5M2 V2.0+ 与 S5M2X 的公开版本用的是同一套值。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led red"></i> ISO × DENOISE STRENGTH</span><span class="hud-code">7 / 7 NODES IDENTICAL</span></div>
+            <div class="s6-chart-wrap"><canvas id="s6chart" role="img" aria-label="图表：正常设计应随 ISO 升高而增强降噪，松下 V-Log 则始终维持在百分之百"></canvas></div>
+            <div class="s6-readout">
+              <div class="s6-cell"><span>ISO</span><b id="s6iso">640</b></div>
+              <div class="s6-cell"><span>噪点水平</span><b id="s6noiseText">中</b></div>
+              <div class="s6-cell"><span>降噪强度</span><b class="amber">100%</b></div>
+            </div>
+            <div class="s6-slider-wrap"><input type="range" id="s6slider" min="0" max="1000" step="1" value="530" aria-label="ISO 模拟滑块，从 100 到 12800"></div>
+            <div class="s6-noise-wrap"><canvas id="s6noise" role="img" aria-label="左为原片噪点，右为固定降噪后的结果"></canvas><span class="s6-noise-label left">原片</span><span class="s6-noise-label right">同一条降噪参数</span></div>
+            <div class="panel-foot"><span id="s6verdict">ISO 640：基准感光度 · 已经吃满</span><span class="hint">示意图 · ISO 为普通风格等效</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第七幕 / 最高档被抄了七遍 ============ -->
+    <section class="scene" data-scene="7" aria-hidden="true" aria-labelledby="scene7-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 07</span><span class="thin"></span><span>它从哪来的</span></div>
+          <h2 id="scene7-title" class="reveal" style="--delay:.1s">这不是“调大”，<br>是把<span class="hl-amber">最高档</span>抄了七遍</h2>
+          <p class="lead reveal" style="--delay:.16s">V2.0 的 <strong>1023 / 768 / 512 / 256</strong> 与 <strong>1023 / 480 / 120 / 60</strong>，正好等于普通 Photo Style 表里“最高 ISO”节点 6 的值。<strong>松下把这一行，抄到了 V-Log 的每一个 ISO 节点。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>把“暴雨模式”的雨刷速度设成默认档，还拆掉了雨量传感器。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">普通风格节点 0 = 512 / 384 / 256 / 128，节点 6 = 1023 / 768 / 512 / 256；中间节点只画趋势、不标数值。V-Log 的 7 个节点逐字节相同；S5M2X 从公开的 V1.1 起就已经是这套值。数值来自官方 <b>eep_fix</b> 参数表解析。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led amber"></i> PROVENANCE / COPY NODE 6</span><span class="hud-code"><span class="s7p-code">代码确认</span></span></div>
+            <div class="s7p-compare">
+              <div class="s7p-side">
+                <div class="s7p-head"><span>普通 Photo Style</span><span class="tag green">随 ISO 变</span></div>
+                <div class="s7p-rows" id="s7pOrd" role="img" aria-label="普通风格的七档 ISO 节点，阈值从低到高上升，最高节点是 1023"></div>
+                <div class="s7p-foot">低 ISO 轻 · 高 ISO 重</div>
+              </div>
+              <div class="s7p-beam" id="s7pBeam" aria-hidden="true">→</div>
+              <div class="s7p-side vlog">
+                <div class="s7p-head"><span>V-Log · V2.0+</span><span class="tag red">常数</span></div>
+                <div class="s7p-rows" id="s7pVlog" role="img" aria-label="V-Log 的七个 ISO 节点全部是同一个最高值 1023"></div>
+                <div class="s7p-foot">7 个节点，完全一样</div>
+                <div class="s7p-stamp" id="s7pStamp">最高档 × 7</div>
+              </div>
+            </div>
+            <div class="s7p-copyline" id="s7pCopyline">把普通风格“最高 ISO”那一行，复制到 V-Log 的 7 个节点…</div>
+            <div class="s7p-iso">
+              <div class="s7p-isotop"><span>把 ISO 拖一遍：看普通风格怎么变，V-Log 怎么不变</span><b id="s7pIsoLabel">ISO 100</b></div>
+              <input type="range" id="s7pIso" min="0" max="6" step="1" value="0" aria-label="ISO 节点，从低到高">
+              <div class="s7p-readout" id="s7pReadout"><b>ISO 100 · 普通：轻（512）</b> · V-Log：满（1023）</div>
+            </div>
+            <div class="panel-foot"><span>节点 6 的两组四元组 = V-Log 的两组四元组</span><span class="hint">中间节点为示意</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第八幕 / 天平 ============ -->
+    <section class="scene" data-scene="8" aria-hidden="true" aria-labelledby="scene8-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 08</span><span class="thin"></span><span>为什么官方说“改善”</span></div>
+          <h2 id="scene8-title" class="reveal" style="--delay:.1s">因为它称的是<br><span class="accent">另一本账</span></h2>
+          <p class="lead reveal" style="--delay:.16s">从“色噪大小”看，−6.9 dB 是实打实的改善；从“还能调出多少颜色”看，−8.0 dB 是实打实的损失。<strong>两个数字都是真的，只是不在同一本账上。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>体重秤说你瘦了，但它没称你丢的是脂肪还是肌肉。</p>
+          </div>
+          <p class="footnote reveal" style="--delay:.3s">官方更新履历只写了“V-Log 拍摄画质改善”，没有公布度量口径。这里解释的是“为什么他们会这么写”，不是读心。S5M2 V1.1 的 148 比普通风格 512 还轻 3.46×——在松下眼里，它才是需要被“归一”的异类。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="panel">
+            <div class="panel-head"><span><i class="led green"></i> TWO LEDGERS / ONE PICTURE</span><span class="hud-code">OFFICIAL KPI vs USER KPI</span></div>
+            <div class="s7-stage"><canvas id="s7canvas" role="img" aria-label="天平：左边是官方看到的色噪下降，右边是用户损失的颜色细节；右边的盖子正在打开"></canvas></div>
+            <div class="s7-ledger">
+              <div class="s7-item good"><span>官方看到的</span><b>色噪剩 0.45×</b><em>−6.9 dB · 确实更干净</em></div>
+              <div class="s7-item bad"><span>没进报表的</span><b>细色结构剩 0.40×</b><em>−8.0 dB · 颜色层次没了</em></div>
+              <div class="s7-item"><span>完全没动的</span><b>亮度 1.00×</b><em>0 dB · 所以“不糊”</em></div>
+            </div>
+            <div class="panel-foot"><span>同一件事，两个都真</span><span class="amber">正确工程 + 错误产品</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第九幕 / 怎么办 ============ -->
+    <section class="scene" data-scene="9" aria-hidden="true" aria-labelledby="scene9-title">
+      <div class="scene-inner s8-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 09</span><span class="thin"></span><span>你能做什么</span></div>
+          <h2 id="scene9-title" class="reveal" style="--delay:.1s">已经拍进去的，<br>后期<span class="hl-red">救不回来</span></h2>
+          <p class="lead reveal" style="--delay:.16s">被平均掉的颜色是信息缺失，不是噪声。你把细节抬回来多少，噪声也会跟着回来多少。<strong>能选的，是换一条拍摄路径，或者接受它。</strong></p>
+          <div class="plain reveal" style="--delay:.22s">
+            <span class="tag">大白话</span>
+            <p>牛奶已经兑了水，不能靠再加点奶粉把原来的牛奶变回来。</p>
+          </div>
+          <div class="s8-quote reveal" style="--delay:.3s">不是降噪太重，是<b>边缘保护被关掉了</b>。颜色被平均，明暗还在——所以它不糊，只是掉色。</div>
+          <p class="footnote reveal" style="--delay:.36s">本页数字来自 27 个官方固件的静态分析和同机型真机 A/B；不涉及任何设备写入。按“数据 &amp; 操作”看证据边界。</p>
+        </div>
+        <div class="visual reveal" style="--delay:.18s">
+          <div class="s8-grid">
+            <article class="s8-card" data-card="0">
+              <div class="s8-top"><span class="s8-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><span class="tag green s8-tag">推荐给大多数人</span></div>
+              <h3>用普通 Photo Style</h3>
+              <p>最省事。边缘保护还在（基准 ISO 512），颜色层次比 V-Log 现状多；代价是没有 V-Log 的宽容度和工作流。</p>
+            </article>
+            <article class="s8-card" data-card="1">
+              <div class="s8-top"><span class="s8-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 20h16"/></svg></span><span class="tag amber s8-tag">仅 S5M2 · 有风险</span></div>
+              <h3>给 S5M2 装 V1.1</h3>
+              <p>唯一公开的“轻”固件（148 起，随 ISO 升到 240）。S5M2X 公开版<em>没有</em>轻的；降级是否被接受未验证，整包旧代码回刷风险不可忽略。</p>
+            </article>
+            <article class="s8-card" data-card="2">
+              <div class="s8-top"><span class="s8-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 005.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5z"/></svg></span><span class="tag red s8-tag">高风险</span></div>
+              <h3>改 4 KB 参数</h3>
+              <p>服务模式改机内 EEPROM 的色度降噪参数，已有先例；<em>没有恢复通道</em>，改坏变砖，不建议普通用户碰。</p>
+            </article>
+            <article class="s8-card" data-card="3">
+              <div class="s8-top"><span class="s8-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="tag red s8-tag">此路不通</span></div>
+              <h3>后期补细节</h3>
+              <p>线性低通能抬回来，但噪声同倍回来，SNR 不变；锐化只会放大色块边界。<em>救不回颜色</em>。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== 底栏 ===================== -->
+  <footer class="transport">
+    <div class="transport-left">
+      <button class="play-btn" id="playBtn" aria-label="暂停自动播放">
+        <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <span id="playLabel">暂停</span>
+      </button>
+      <button class="icon-btn" id="replayBtn" title="重播本幕（R）" aria-label="重播本幕">↺</button>
+    </div>
+    <div class="transport-center">
+      <div class="chapters" id="chapters" role="tablist" aria-label="分幕导航"></div>
+      <div class="progress-track" aria-hidden="true"><i class="progress-fill" id="progressFill"></i></div>
+    </div>
+    <div class="transport-right">
+      <span class="count" id="sceneCount">01 / 08</span>
+      <button class="nav-btn" id="prevBtn" aria-label="上一幕">←</button>
+      <button class="nav-btn" id="nextBtn" aria-label="下一幕">→</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ===================== Tooltip ===================== -->
+<div class="tooltip" id="tooltip" role="tooltip" hidden><b id="tipTitle"></b><span id="tipBody"></span></div>
+
+<!-- ===================== 数据 / 操作弹层 ===================== -->
+<div class="notes-overlay" id="notesOverlay" hidden>
+  <section class="notes-panel" id="notesPanel" role="dialog" aria-modal="true" aria-labelledby="notesTitle">
+    <div class="notes-head">
+      <div>
+        <div class="eyebrow">EVIDENCE / GLOSSARY / CONTROLS</div>
+        <h2 id="notesTitle">数据从哪来，<span>怎么玩</span></h2>
+      </div>
+      <button class="notes-close" id="notesClose" aria-label="关闭">×</button>
+    </div>
+    <div class="notes-body" id="notesBody">
+      <h3>① 一句话结论</h3>
+      <p>V-Log 的颜色不是“降噪重了一点”，而是<em>边缘保护被顶到了 10 bit 满量程</em>：任何颜色差都会被当成噪声平均掉。于是色噪确实小了，但细色结构只剩四成，亮度却几乎不动——<b>画面不糊，只是掉色</b>。</p>
+
+      <h3>② 关键事实</h3>
+      <table class="notes-table">
+        <thead><tr><th>项目</th><th>数值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>公开固件</td><td><b>27 个</b></td><td>S5M2 14 版 + S5M2X 13 版</td></tr>
+          <tr><td>同参数版本</td><td><b>26 个</b></td><td>V1.1 之后，4 KB 参数块逐字节相同</td></tr>
+          <tr><td>S5M2 V1.1.5<br>2023-03-28</td><td><b class="green">148 / 111 / 74 / 37</b><br>k 不读，H = V</td><td>唯一公开的“轻”参数；随 ISO 从 148 爬到 240</td></tr>
+          <tr><td>S5M2 V2.0.2<br>2023-06-13</td><td><b class="red">1023 / 768 / 512 / 256</b><br>H = V × 128 / 1024 = V/8</td><td>暗部阈值顶满；与 S5M2X V1.1 同一次构建（相隔 3 分钟）</td></tr>
+          <tr><td>V2.0 的数值<br>从哪来</td><td><b class="amber">普通风格节点 6</b></td><td>普通 Photo Style 最高 ISO 的 1023 / 768 / 512 / 256 与 1023 / 480 / 120 / 60，逐字节相同；V-Log 的 7 个节点又全部相同</td></tr>
+          <tr><td>细色结构</td><td><b class="red">0.40×</b> · −8.0 dB</td><td>只剩四成；树篱 / 灌木，ISO 640，4:2:2 10 bit</td></tr>
+          <tr><td>彩色噪点</td><td><b class="green">0.45×</b> · −6.9 dB</td><td>幅度只剩四成半；“更干净”是真的</td></tr>
+          <tr><td>亮度</td><td><b>0.98–1.02×</b> · 0 dB</td><td>几乎无损，所以轮廓还在</td></tr>
+          <tr><td>阈值 1023</td><td><b>≈ 14.6 档</b>色度差</td><td>18% 灰附近，V-Log 1 档 ≈ 70.6 码</td></tr>
+          <tr><td>与 ISO 的关系</td><td><b>7 / 7 节点相同</b></td><td>ISO 640 与 51200 下发同一组参数</td></tr>
+        </tbody>
+      </table>
+
+      <h3>③ 证据边界</h3>
+      <div class="notes-callout"><b>强：</b>27 个官方包的版本矩阵、4 KB 块 SHA-256、字段值、H/V 指令级差异。<br><b>中：</b>0.40× / 0.45× 来自同机型真机 A/B（外部研究），本页未复测；场景解释为推断。<br><b>推断：</b>官方“改善”的度量口径与产品动机——官方只写了“V-Log 拍摄画质改善”，没有解释为什么。</div>
+      <p>没有说松下故意欺骗；也没有说所有画面都一样严重。这张页面想说的是：<b>同一句“画质改善”，从噪声看成立，从可调色的颜色细节看不成立。</b></p>
+      <p>本页对应报告 <b>190 / 200 / 202</b>；哈希、字段偏移与指令级证据见原报告。</p>
+
+      <h3>④ 术语翻译</h3>
+      <ul>
+        <li><b>色度：</b>颜色本身（偏什么色、有多艳），不含明暗。亮度细节还在，所以画面“不糊”；色度被平均，所以“掉色”。</li>
+        <li><b>阈值：</b>“多像才算同一块”的门槛。越大越宽容，越多色差被当成噪声抹掉。</li>
+        <li><b>各向同性 / 各向异性：</b>横竖两个方向一样狠 / 只朝一个方向狠。V2.0 是后者。</li>
+        <li><b>满量程：</b>10 bit 能表示的最大差值 1023。没有色差能超过它，所以边缘保护等于全关。</li>
+        <li><b>SNR：</b>信号和噪声的比值。把细节和噪声一起抬回来，SNR 不变——这就是“后期救不回来”的意思。</li>
+      </ul>
+
+      <h3>⑤ 操作</h3>
+      <div class="kbd-row"><kbd>空格</kbd><span>暂停 / 继续自动播放</span></div>
+      <div class="kbd-row"><kbd>←</kbd><kbd>→</kbd><span>上一幕 / 下一幕</span></div>
+      <div class="kbd-row"><kbd>R</kbd><span>重播本幕</span><kbd>Shift</kbd><kbd>R</kbd><span>从头重播</span></div>
+      <div class="kbd-row"><kbd>1</kbd>–<kbd>9</kbd><span>跳到指定幕</span><kbd>Home</kbd><kbd>End</kbd><span>第一幕 / 最后一幕</span></div>
+      <div class="kbd-row"><kbd>?</kbd><span>打开这个面板</span><kbd>Esc</kbd><span>关闭</span></div>
+      <p style="margin-top:10px">本页是单文件、纯原生、离线可用；不加载任何外部字体、脚本或图片。图表与画面由 Canvas / SVG 程序生成。</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* =============================================================================
+   00 / 小工具
+   ============================================================================= */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (a, b, x) => {
+  const t = clamp((x - a) / (b - a), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+const easeInOut = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+const app = $('#app');
+const TAU = Math.PI * 2;
+
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function makeCanvas(w, h){
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  return c;
+}
+function fitCanvas(cv){
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.max(1, Math.round(r.width));
+  const h = Math.max(1, Math.round(r.height));
+  const pw = Math.max(1, Math.round(w * dpr));
+  const ph = Math.max(1, Math.round(h * dpr));
+  if (cv.width !== pw || cv.height !== ph){ cv.width = pw; cv.height = ph; }
+  const ctx = cv.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w, h, dpr };
+}
+function fillBg(ctx, w, h, color){
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = color || '#070b10';
+  ctx.fillRect(0, 0, w, h);
+}
+function roundRect(ctx, x, y, w, h, r){
+  const rr = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rr, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rr);
+  ctx.arcTo(x + w, y + h, x, y + h, rr);
+  ctx.arcTo(x, y + h, x, y, rr);
+  ctx.arcTo(x, y, x + w, y, rr);
+  ctx.closePath();
+}
+function lerpColor(a, b, t){
+  return [Math.round(lerp(a[0], b[0], t)), Math.round(lerp(a[1], b[1], t)), Math.round(lerp(a[2], b[2], t))];
+}
+function rgba(c, a){
+  return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')';
+}
+function hsl(h, s, l, a){
+  return 'hsla(' + ((h % 360) + 360) % 360 + ',' + s + '%,' + l + '%,' + (a == null ? 1 : a) + ')';
+}
+function hslToRgb(h, s, l){
+  h = ((h % 360) + 360) % 360; s /= 100; l /= 100;
+  const c = (1 - Math.abs(2 * l - 1)) * s;
+  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
+  const m = l - c / 2;
+  let r = 0, g = 0, b = 0;
+  if (h < 60){ r = c; g = x; }
+  else if (h < 120){ r = x; g = c; }
+  else if (h < 180){ g = c; b = x; }
+  else if (h < 240){ g = x; b = c; }
+  else if (h < 300){ r = x; b = c; }
+  else { r = c; b = x; }
+  return [Math.round((r + m) * 255), Math.round((g + m) * 255), Math.round((b + m) * 255)];
+}
+/* 生成"同一亮度、不同颜色"的色块：用来证明色度滤波只动颜色，不动明暗。 */
+function colorAtLuma(h, s, targetY){
+  let lo = 0, hi = 100, rgb = [128, 128, 128];
+  for (let i = 0; i < 14; i++){
+    const mid = (lo + hi) / 2;
+    rgb = hslToRgb(h, s, mid);
+    const y = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2];
+    if (y < targetY) lo = mid; else hi = mid;
+  }
+  return 'rgb(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ')';
+}
+function seededRandom(seed){ return mulberry32(seed >>> 0); }
+
+/* 在给定矩形容器里等比放下 src，返回实际绘制矩形 */
+function drawFit(ctx, src, x, y, w, h){
+  const s = Math.min(w / src.width, h / src.height);
+  const dw = src.width * s, dh = src.height * s;
+  const dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+  ctx.drawImage(src, dx, dy, dw, dh);
+  return { x: dx, y: dy, w: dw, h: dh };
+}
+
+/* =============================================================================
+   01 / 色度滤波：只在 Cb / Cr 上做，保留亮度 Y
+   这不是固件的逐位复刻，而是一个"阈值双边滤波"的示意：
+   差值 <= T 的邻居权重大，差值越大权重越小；T = 1023 时全部平均。
+   ============================================================================= */
+function getPlanes(img){
+  const w = img.width, h = img.height, n = w * h, d = img.data;
+  const Y = new Float32Array(n), Cb = new Float32Array(n), Cr = new Float32Array(n);
+  for (let i = 0, p = 0; i < n; i++, p += 4){
+    const r = d[p], g = d[p + 1], b = d[p + 2];
+    const y = 0.299 * r + 0.587 * g + 0.114 * b;
+    Y[i] = y; Cb[i] = b - y; Cr[i] = r - y;
+  }
+  return { w, h, Y, Cb, Cr };
+}
+function gaussWeights(radius){
+  const sigma = Math.max(.9, radius * .56);
+  const a = []; let sum = 0;
+  for (let i = -radius; i <= radius; i++){
+    const v = Math.exp(-(i * i) / (2 * sigma * sigma));
+    a.push(v); sum += v;
+  }
+  return a.map(v => v / sum);
+}
+/* 沿一个轴做带阈值的高斯平均。T 是 10 bit 色度码；RGB 差值 ×4 映射到码。 */
+function filterAxis(Cb, Cr, w, h, T, axis, weights, passes){
+  const radius = (weights.length - 1) / 2;
+  let srcB = Cb, srcR = Cr;
+  let outB = new Float32Array(w * h), outR = new Float32Array(w * h);
+  const steps = passes || 1;
+  for (let pass = 0; pass < steps; pass++){
+    for (let y = 0; y < h; y++){
+      for (let x = 0; x < w; x++){
+        const i = y * w + x;
+        const cb = srcB[i], cr = srcR[i];
+        let wsum = 0, bs = 0, rs = 0;
+        for (let k = -radius; k <= radius; k++){
+          const nx = axis === 'x' ? x + k : x;
+          const ny = axis === 'y' ? y + k : y;
+          if (nx < 0 || nx >= w || ny < 0 || ny >= h) continue;
+          const j = ny * w + nx;
+          const diff = Math.max(Math.abs(srcB[j] - cb), Math.abs(srcR[j] - cr)) * 4;
+          let range;
+          if (diff <= T) range = 1;
+          else { const q = (diff - T) / 30; range = Math.exp(-q * q); }
+          const ww = weights[k + radius] * range;
+          wsum += ww; bs += srcB[j] * ww; rs += srcR[j] * ww;
+        }
+        outB[i] = wsum > 0 ? bs / wsum : cb;
+        outR[i] = wsum > 0 ? rs / wsum : cr;
+      }
+    }
+    if (pass < steps - 1){
+      srcB = outB; srcR = outR;
+      outB = new Float32Array(w * h); outR = new Float32Array(w * h);
+    }
+  }
+  return { Cb: outB, Cr: outR };
+}
+function planesToImage(w, h, Y, Cb, Cr){
+  const img = new ImageData(w, h);
+  const d = img.data;
+  for (let i = 0, p = 0; i < w * h; i++, p += 4){
+    const y = Y[i], cr = Cr[i], cb = Cb[i];
+    const r = y + cr;
+    const b = y + cb;
+    const g = (y - 0.299 * r - 0.114 * b) / 0.587;
+    d[p] = clamp(r, 0, 255);
+    d[p + 1] = clamp(g, 0, 255);
+    d[p + 2] = clamp(b, 0, 255);
+    d[p + 3] = 255;
+  }
+  return img;
+}
+function filterImage(img, opt){
+  const o = opt || {};
+  const T = o.T == null ? 1023 : o.T;
+  const Tv = o.Tv == null ? T : o.Tv;
+  const Th = o.Th == null ? T : o.Th;
+  const radius = o.radius == null ? 3 : o.radius;
+  const wts = gaussWeights(radius);
+  const p = getPlanes(img);
+  let v = filterAxis(p.Cb, p.Cr, img.width, img.height, Tv, 'y', wts, o.passesV || 1);
+  let h = filterAxis(v.Cb, v.Cr, img.width, img.height, Th, 'x', wts, o.passesH || 1);
+  return { img: planesToImage(img.width, img.height, p.Y, h.Cb, h.Cr), planes: { w: img.width, h: img.height, Y: p.Y, Cb: h.Cb, Cr: h.Cr } };
+}
+function canvasFromImage(img){
+  const c = makeCanvas(img.width, img.height);
+  c.getContext('2d', { willReadFrequently: true }).putImageData(img, 0, 0);
+  return c;
+}
+function filterCanvas(src, opt){
+  const g = src.getContext('2d', { willReadFrequently: true });
+  return canvasFromImage(filterImage(g.getImageData(0, 0, src.width, src.height), opt).img);
+}
+
+/* 色度高频能量 / 区域标准差：第三幕的"细节"与"噪点"读数 */
+function hfEnergy(P, x0, x1, y0, y1){
+  const { Cb, Cr, w, h } = P;
+  let sum = 0, n = 0;
+  for (let y = Math.max(0, y0); y < Math.min(h - 1, y1); y++){
+    for (let x = Math.max(0, x0); x < Math.min(w - 1, x1); x++){
+      const i = y * w + x, j = i + 1, k = i + w;
+      sum += Math.abs(Cb[j] - Cb[i]) + Math.abs(Cr[j] - Cr[i])
+           + Math.abs(Cb[k] - Cb[i]) + Math.abs(Cr[k] - Cr[i]);
+      n += 2;
+    }
+  }
+  return n ? sum / n : 0;
+}
+function regionStd(P, x0, x1, y0, y1){
+  const { Cb, Cr, w, h } = P;
+  let n = 0, sb = 0, sr = 0, sb2 = 0, sr2 = 0;
+  for (let y = Math.max(0, y0); y < Math.min(h, y1); y++){
+    for (let x = Math.max(0, x0); x < Math.min(w, x1); x++){
+      const i = y * w + x;
+      const b = Cb[i], r = Cr[i];
+      sb += b; sr += r; sb2 += b * b; sr2 += r * r; n++;
+    }
+  }
+  if (!n) return 0;
+  const vb = Math.max(0, sb2 / n - (sb / n) * (sb / n));
+  const vr = Math.max(0, sr2 / n - (sr / n) * (sr / n));
+  return Math.sqrt((vb + vr) / 2);
+}
+/* 局部带通噪声：先减掉 9×9 的局部平均，再求均方根。
+   这样既不会被整块灰底的慢漂移带偏，也能抓住 3–9 px 的彩色噪点。 */
+function localNoise(P, x0, x1, y0, y1, radius){
+  const { Cb, Cr, w, h } = P;
+  const r = radius || 4;
+  let sum = 0, n = 0;
+  for (let y = Math.max(r, y0); y < Math.min(h - r, y1); y++){
+    for (let x = Math.max(r, x0); x < Math.min(w - r, x1); x++){
+      let mb = 0, mr = 0, c = 0;
+      for (let dy = -r; dy <= r; dy++){
+        for (let dx = -r; dx <= r; dx++){
+          const j = (y + dy) * w + (x + dx);
+          mb += Cb[j]; mr += Cr[j]; c++;
+        }
+      }
+      mb /= c; mr /= c;
+      const i = y * w + x;
+      const db = Cb[i] - mb, dr = Cr[i] - mr;
+      sum += db * db + dr * dr; n++;
+    }
+  }
+  return Math.sqrt(sum / Math.max(1, n * 2));
+}
+
+/* =============================================================================
+   02 / 第一幕：叶片纹理、噪点与"降噪之后"
+   ============================================================================= */
+const scene1 = (function(){
+  const cvA = $('#s1A'), cvB = $('#s1B'), cvC = $('#s1C');
+  const note = $('#s1note');
+  const W = 340, H = 340;
+  let base = null, noisyStatic = null, processed = null;
+  let noiseFrame = null, noiseSeed = 1;
+  let lastNoiseStamp = -1, noteKey = '';
+
+  function drawLeaf(g, cx, cy, len, wid, rot, hue, sat, light, alpha){
+    g.save();
+    g.translate(cx, cy);
+    g.rotate(rot);
+    const L = len, Wd = wid;
+    const grad = g.createLinearGradient(-Wd, 0, Wd, 0);
+    grad.addColorStop(0, hsl(hue - 16, sat, Math.max(10, light - 18), alpha));
+    grad.addColorStop(.45, hsl(hue, sat, light + 6, alpha));
+    grad.addColorStop(1, hsl(hue + 14, sat, Math.max(12, light - 10), alpha));
+    g.beginPath();
+    g.moveTo(0, -L / 2);
+    g.bezierCurveTo(Wd, -L * .26, Wd * .92, L * .22, 0, L / 2);
+    g.bezierCurveTo(-Wd * .92, L * .22, -Wd, -L * .26, 0, -L / 2);
+    g.closePath();
+    g.fillStyle = grad;
+    g.fill();
+    // 叶脉：亮线 + 暗线，保留一点亮度结构，让降噪后还能看见"骨架"
+    g.lineCap = 'round';
+    g.strokeStyle = 'rgba(238,255,217,' + (.26 * alpha) + ')';
+    g.lineWidth = 1.25;
+    g.beginPath(); g.moveTo(0, -L / 2 + 3); g.lineTo(0, L / 2 - 3); g.stroke();
+    g.strokeStyle = 'rgba(4,12,8,' + (.32 * alpha) + ')';
+    g.lineWidth = .7;
+    for (let i = 1; i <= 11; i++){
+      const y = -L / 2 + (i / 12) * L;
+      const side = i % 2 ? 1 : -1;
+      const reach = Wd * (.42 + .34 * Math.sin(i * 1.7));
+      g.beginPath();
+      g.moveTo(0, y);
+      g.quadraticCurveTo(side * reach * .62, y + L * .035, side * reach, y + L * .095);
+      g.stroke();
+      g.strokeStyle = 'rgba(250,255,227,' + (.12 * alpha) + ')';
+      g.beginPath();
+      g.moveTo(side * 1.2, y + 1);
+      g.quadraticCurveTo(side * reach * .58, y - L * .004, side * reach * .92, y + L * .075);
+      g.stroke();
+      g.strokeStyle = 'rgba(4,12,8,' + (.3 * alpha) + ')';
+    }
+    // 随机彩色小斑，模拟"细色结构"
+    const rr = mulberry32(Math.round(cx * 13 + cy * 7 + hue * 11));
+    for (let i = 0; i < 46; i++){
+      const u = (rr() * 2 - 1) * Wd * .78;
+      const v = (rr() * 2 - 1) * L * .4;
+      const h2 = hue + (rr() * 44 - 22);
+      g.fillStyle = hsl(h2, 72, 38 + rr() * 30, .22 + rr() * .25);
+      g.beginPath();
+      g.ellipse(u, v, .7 + rr() * 1.7, .5 + rr() * .9, rr() * TAU, 0, TAU);
+      g.fill();
+    }
+    g.restore();
+  }
+
+  function drawBase(){
+    const c = makeCanvas(W, H), g = c.getContext('2d', { willReadFrequently: true });
+    const rr = mulberry32(20231202);
+    const bg = g.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#10221c');
+    bg.addColorStop(.42, '#0b1715');
+    bg.addColorStop(.76, '#17111a');
+    bg.addColorStop(1, '#0a0e13');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // 大色块底：让画面有红绿蓝的分布
+    const blobs = [
+      [.22, .18, .42, '#1d4d3b', .54],
+      [.82, .22, .34, '#6b3e2a', .45],
+      [.16, .82, .4, '#4a2142', .44],
+      [.78, .78, .42, '#173e51', .5]
+    ];
+    for (const [x, y, r, col, a] of blobs){
+      const gr = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * W);
+      gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalAlpha = a; g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    }
+    g.globalAlpha = 1;
+    // 叶层
+    drawLeaf(g, W * .34, H * .42, H * .78, W * .24, -.52, 146, 48, 31, 1);
+    drawLeaf(g, W * .62, H * .35, H * .7, W * .21, .46, 98, 42, 38, .96);
+    drawLeaf(g, W * .5, H * .62, H * .74, W * .2, -.12, 172, 43, 28, .94);
+    drawLeaf(g, W * .22, H * .72, H * .56, W * .17, .92, 26, 52, 38, .9);
+    drawLeaf(g, W * .78, H * .66, H * .6, W * .19, -.78, 318, 34, 32, .88);
+    // 背景里的细彩色针脚：降噪后最先消失的那一类
+    g.lineCap = 'round';
+    for (let i = 0; i < 90; i++){
+      const x = rr() * W, y = rr() * H;
+      const h = rr() * 360;
+      g.strokeStyle = hsl(h, 68, 55, .2 + rr() * .25);
+      g.lineWidth = .8 + rr() * 1.2;
+      g.beginPath();
+      g.moveTo(x, y);
+      g.lineTo(x + (rr() * 2 - 1) * 15, y + (rr() * 2 - 1) * 15);
+      g.stroke();
+    }
+    // 水滴 / 高光，制造亮度细节
+    for (let i = 0; i < 11; i++){
+      const x = 40 + rr() * (W - 80), y = 30 + rr() * (H - 60), r = 2.5 + rr() * 5;
+      const gr = g.createRadialGradient(x - r * .3, y - r * .3, 0, x, y, r);
+      gr.addColorStop(0, 'rgba(255,255,238,.65)');
+      gr.addColorStop(.35, 'rgba(220,250,235,.18)');
+      gr.addColorStop(1, 'rgba(4,10,8,.02)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = .7;
+      g.beginPath(); g.arc(x, y, r, 0, TAU); g.stroke();
+    }
+    // 暗角
+    const vg = g.createRadialGradient(W * .5, H * .45, W * .2, W * .5, H * .5, W * .74);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(2,5,8,.6)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    return c;
+  }
+
+  /* 生成"只改色度、不改亮度"的噪点：
+     每像素保持原 Y，只给 Cb / Cr 叠加低频色斑 + 细颗粒。
+     这样经过色度滤波后，噪点真的会消失，而亮度细节原样保留。 */
+  function makeChromaNoisy(seed, amp){
+    const g = base.getContext('2d', { willReadFrequently: true });
+    const img = g.getImageData(0, 0, W, H);
+    const d = img.data;
+    const rr = mulberry32(seed);
+    const gw = 30, gh = 30;
+    const fc = new Float32Array(gw * gh), fr = new Float32Array(gw * gh);
+    for (let i = 0; i < gw * gh; i++){
+      fc[i] = rr() * 2 - 1;
+      fr[i] = rr() * 2 - 1;
+    }
+    function sample(field, fx, fy){
+      const x0 = Math.floor(fx), y0 = Math.floor(fy);
+      const x1 = Math.min(gw - 1, x0 + 1), y1 = Math.min(gh - 1, y0 + 1);
+      const tx = fx - x0, ty = fy - y0;
+      const a = field[y0 * gw + x0], b = field[y0 * gw + x1];
+      const c = field[y1 * gw + x0], e = field[y1 * gw + x1];
+      return lerp(lerp(a, b, tx), lerp(c, e, tx), ty);
+    }
+    for (let y = 0; y < H; y++){
+      const fy = y / (H - 1) * (gh - 1);
+      for (let x = 0; x < W; x++){
+        const p = (y * W + x) * 4;
+        const r = d[p], gg = d[p + 1], b = d[p + 2];
+        const Y = 0.299 * r + 0.587 * gg + 0.114 * b;
+        const fx = x / (W - 1) * (gw - 1);
+        const nCb = sample(fc, fx, fy) * amp + (rr() * 2 - 1) * amp * .32;
+        const nCr = sample(fr, fx, fy) * amp + (rr() * 2 - 1) * amp * .32;
+        const cb = (b - Y) + nCb, cr = (r - Y) + nCr;
+        const r2 = Y + cr, b2 = Y + cb;
+        const g2 = (Y - 0.299 * r2 - 0.114 * b2) / 0.587;
+        d[p] = clamp(r2, 0, 255);
+        d[p + 1] = clamp(g2, 0, 255);
+        d[p + 2] = clamp(b2, 0, 255);
+      }
+    }
+    return canvasFromImage(img);
+  }
+
+  function enter(){
+    if (!base){
+      base = drawBase();
+      noisyStatic = makeChromaNoisy(31, 30);
+      processed = filterCanvas(noisyStatic, { T: 1023, radius: 8, passesV: 2, passesH: 2 });
+    }
+    noiseSeed = 1; lastNoiseStamp = -1; noteKey = '';
+    noiseFrame = makeChromaNoisy(101, 30);
+  }
+  function update(t, dt, playing){
+    const A = fitCanvas(cvA), B = fitCanvas(cvB), C = fitCanvas(cvC);
+    if (!A.w || !B.w || !C.w) return;
+    // A: 干净
+    fillBg(A.ctx, A.w, A.h, '#070b10');
+    A.ctx.imageSmoothingQuality = 'high';
+    A.ctx.drawImage(base, 0, 0, A.w, A.h);
+    // B: 噪点（低帧率刷新，省性能）
+    const amount = REDUCED ? 1 : smoothstep(.7, 2.2, t);
+    if (playing && (t - lastNoiseStamp > .11 || lastNoiseStamp < 0)){
+      lastNoiseStamp = t;
+      noiseSeed++;
+      noiseFrame = makeChromaNoisy(noiseSeed * 19 + 7, 30);
+    }
+    fillBg(B.ctx, B.w, B.h, '#070b10');
+    B.ctx.imageSmoothingQuality = 'high';
+    B.ctx.drawImage(base, 0, 0, B.w, B.h);
+    if (amount > 0 && noiseFrame){
+      B.ctx.save();
+      B.ctx.globalAlpha = amount;
+      B.ctx.drawImage(noiseFrame, 0, 0, B.w, B.h);
+      B.ctx.restore();
+    }
+    // C: 降噪
+    const reveal = REDUCED ? 1 : easeInOut(smoothstep(1.6, 4.2, t));
+    fillBg(C.ctx, C.w, C.h, '#070b10');
+    C.ctx.imageSmoothingQuality = 'high';
+    C.ctx.drawImage(base, 0, 0, C.w, C.h);
+    if (reveal > 0){
+      C.ctx.save();
+      C.ctx.globalAlpha = reveal;
+      C.ctx.drawImage(processed, 0, 0, C.w, C.h);
+      C.ctx.restore();
+    }
+    if (reveal > 0 && reveal < 1){
+      const y = reveal * C.h;
+      const gr = C.ctx.createLinearGradient(0, y - 18, 0, y + 18);
+      gr.addColorStop(0, 'rgba(245,158,11,0)');
+      gr.addColorStop(.5, 'rgba(245,158,11,.55)');
+      gr.addColorStop(1, 'rgba(245,158,11,0)');
+      C.ctx.fillStyle = gr; C.ctx.fillRect(0, y - 18, C.w, 36);
+    }
+    // 文案（只在阶段变化时写 DOM）
+    let key = 's1';
+    if (t >= 2.4) key = 's3';
+    else if (t >= 1.15) key = 's2';
+    if (key !== noteKey){
+      noteKey = key;
+      if (key === 's1') note.textContent = '① 真实颜色：有层次、有渐变、有细小色斑';
+      else if (key === 's2') note.textContent = '② 真实颜色 + 彩色噪点：传感器不会告诉你哪个是哪个';
+      else note.textContent = '③ 降噪：噪点没了，彩色纹理也被一起抹平了';
+      note.classList.toggle('hot', key === 's3');
+    }
+  }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   03 / 第二幕：8 个邻居的判定
+   ============================================================================= */
+const scene2 = (function(){
+  const grid = $('#s2grid');
+  const who = $('#s2who'), valEl = $('#s2val'), deltaEl = $('#s2delta');
+  const dot = $('#s2dot'), verdict = $('#s2verdict');
+  const VALUES = [
+    [604, 612, 618, 780, 790],
+    [600, 608, 612, 785, 792],
+    [606, 610, 614, 782, 788],
+    [602, 606, 616, 778, 786],
+    [608, 612, 620, 784, 794]
+  ];
+  const CENTER = 610, T = 148;
+  const ring = [6, 7, 8, 13, 18, 17, 16, 11];
+  const cells = [];
+  let lastKey = '', state = null;
+
+  function colorFor(v){
+    const t = clamp((v - 560) / 250, 0, 1);
+    const h = lerp(202, 26, t);
+    const s = lerp(48, 72, t);
+    const l = lerp(48, 54, t);
+    return hsl(h, s, l);
+  }
+  function build(){
+    for (let y = 0; y < 5; y++){
+      for (let x = 0; x < 5; x++){
+        const i = y * 5 + x;
+        const cell = document.createElement('div');
+        cell.className = 's2-cell';
+        cell.dataset.i = i;
+        cell.style.background = colorFor(VALUES[y][x]);
+        cell.textContent = VALUES[y][x];
+        if (i === 12) cell.classList.add('is-center');
+        grid.appendChild(cell);
+        cells[i] = cell;
+      }
+    }
+  }
+  function resetGrid(){
+    cells.forEach((c, i) => {
+      c.className = 's2-cell';
+      if (i === 12) c.classList.add('is-center');
+      const y = Math.floor(i / 5), x = i % 5;
+      c.style.background = colorFor(VALUES[y][x]);
+      c.textContent = VALUES[y][x];
+    });
+  }
+  function setState(next){
+    const key = JSON.stringify(next);
+    if (key === lastKey) return;
+    if (state && state.phase === 'done' && (next.phase === 'intro' || (next.phase === 'scan' && next.step === 0))){
+      resetGrid();
+    }
+    lastKey = key;
+    state = next;
+    // 清掉扫描高亮
+    cells.forEach(c => c.classList.remove('is-active'));
+    if (next.phase === 'intro'){
+      who.textContent = '第 1 个邻居';
+      valEl.textContent = CENTER;
+      deltaEl.textContent = '0';
+      dot.style.left = '0%';
+      dot.classList.remove('same', 'edge');
+      verdict.className = 's2-verdict';
+      verdict.innerHTML = '先看中心像素。接下来把周围 8 个邻居逐个比一遍。';
+      return;
+    }
+    if (next.phase === 'done'){
+      cells.forEach((c, i) => {
+        c.classList.remove('is-active');
+        if (i === 12) return;
+        if (ring.indexOf(i) < 0) return;
+        const same = Math.abs(VALUES[Math.floor(i / 5)][i % 5] - CENTER) <= T;
+        if (same){
+          c.classList.add('is-merged');
+          c.textContent = CENTER;
+          c.style.background = colorFor(CENTER);
+        }
+      });
+      dot.style.left = '0%';
+      dot.classList.remove('same', 'edge');
+      const sameCount = ring.filter(i => Math.abs(VALUES[Math.floor(i / 5)][i % 5] - CENTER) <= T).length;
+      verdict.className = 's2-verdict same';
+      verdict.innerHTML = '<b>' + sameCount + ' 个邻居被当成同类</b>，抹平成中心色；<b>' + (8 - sameCount) + ' 个超过阈值</b>，作为边缘留下。';
+      return;
+    }
+    const i = ring[next.step];
+    const v = VALUES[Math.floor(i / 5)][i % 5];
+    const d = Math.abs(v - CENTER);
+    const same = d <= T;
+    cells[i].classList.add('is-active');
+    if (same) cells[i].classList.add('is-same');
+    else cells[i].classList.add('is-edge');
+    who.textContent = '第 ' + (next.step + 1) + ' 个邻居';
+    valEl.textContent = v;
+    deltaEl.textContent = d;
+    dot.style.left = Math.min(100, d / 320 * 100) + '%';
+    dot.classList.toggle('same', same);
+    dot.classList.toggle('edge', !same);
+    verdict.className = 's2-verdict ' + (same ? 'same' : 'edge');
+    verdict.innerHTML = '差 <b>' + d + '</b> 码，' + (same ? '小于' : '大于') + ' ' + T + '：<b>' + (same ? '当成同一块，抹平。' : '这是颜色边缘，保留。') + '</b>';
+  }
+  function enter(){
+    if (!cells.length) build();
+    lastKey = '';
+    state = null;
+    resetGrid();
+  }
+  function update(t){
+    if (REDUCED){
+      setState({ phase: 'done' });
+      return;
+    }
+    const start = 1.2;
+    if (t < start){
+      setState({ phase: 'intro' });
+      return;
+    }
+    const cycle = 14.6;
+    let lt = (t - start) % cycle;
+    if (lt < 9.2){
+      const step = Math.min(7, Math.floor(lt / 1.15));
+      setState({ phase: 'scan', step });
+    } else {
+      setState({ phase: 'done' });
+    }
+  }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   04 / 第三幕：阈值实时滤波
+   ============================================================================= */
+const scene3 = (function(){
+  const cv = $('#s3canvas'), slider = $('#s3slider');
+  const TEl = $('#s3T'), hud = $('#s3hud'), status = $('#s3status');
+  const detailEl = $('#s3detail'), detailBar = $('#s3detailBar');
+  const noiseEl = $('#s3noise'), noiseBar = $('#s3noiseBar');
+  const ticks = $$('.s3-ticks button');
+  const SW = 176, SH = 112;
+  let src = null, srcImg = null, srcPlanes = null, srcHF = 1, srcNoiseHF = 1;
+  let filteredCanvas = null, currentT = 148, manual = false, lastComputed = -1, lastComputeAt = 0;
+  let statusKey = '';
+
+  function makeSource(){
+    const c = makeCanvas(SW, SH), g = c.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#1b2027'; g.fillRect(0, 0, SW, SH);
+    // 背景细网格（亮度结构，滤波不会动它）
+    g.strokeStyle = 'rgba(255,255,255,.055)'; g.lineWidth = 1;
+    for (let x = 0; x < SW; x += 8){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, SH); g.stroke(); }
+    for (let y = 0; y < SH; y += 8){ g.beginPath(); g.moveTo(0, y); g.lineTo(SW, y); g.stroke(); }
+    // 细节区：竖条
+    for (let i = 0; i < 8; i++){
+      g.fillStyle = hsl(i * 45, 82, 56);
+      g.fillRect(8 + i * 12, 8, 10, 42);
+    }
+    // 细节区：1 px 横条（最容易被高阈值抹掉）
+    for (let j = 0; j < 18; j++){
+      g.fillStyle = hsl(180 + j * 19, 76, 54);
+      g.fillRect(8, 56 + j * 1.6, 92, 1);
+    }
+    // 色环 + 棋盘
+    for (let i = 0; i < 8; i++){
+      g.beginPath(); g.arc(62, 80, 18, i * TAU / 8, (i + 1) * TAU / 8); g.lineTo(62, 80);
+      g.fillStyle = hsl(i * 45 + 18, 84, 55); g.fill();
+    }
+    g.fillStyle = 'rgba(10,14,18,.75)'; g.beginPath(); g.arc(62, 80, 8, 0, TAU); g.fill();
+    for (let y = 0; y < 5; y++){
+      for (let x = 0; x < 5; x++){
+        g.fillStyle = ((x + y) % 2) ? hsl(28, 82, 56) : hsl(206, 76, 48);
+        g.fillRect(94 + x * 3.2, 64 + y * 3.2, 3.2, 3.2);
+      }
+    }
+    // 噪点区：平坦灰底 + 低幅度彩色噪点（只改色度，不改亮度）
+    g.fillStyle = '#737980'; g.fillRect(124, 8, 44, 96);
+    {
+      const rw = 44, rh = 96;
+      const nd = g.getImageData(124, 8, rw, rh), dd = nd.data;
+      const rr = mulberry32(7741);
+      const gw = 12, gh = 26;
+      const f1 = new Float32Array(gw * gh), f2 = new Float32Array(gw * gh);
+      for (let i = 0; i < gw * gh; i++){ f1[i] = rr() * 2 - 1; f2[i] = rr() * 2 - 1; }
+      function samp(f, fx, fy){
+        const x0 = Math.min(gw - 2, Math.floor(fx)), y0 = Math.min(gh - 2, Math.floor(fy));
+        const tx = fx - x0, ty = fy - y0;
+        return lerp(lerp(f[y0 * gw + x0], f[y0 * gw + x0 + 1], tx), lerp(f[(y0 + 1) * gw + x0], f[(y0 + 1) * gw + x0 + 1], tx), ty);
+      }
+      for (let y = 0; y < rh; y++){
+        for (let x = 0; x < rw; x++){
+          const p = (y * rw + x) * 4;
+          const r = dd[p], gg = dd[p + 1], b = dd[p + 2];
+          const Y = 0.299 * r + 0.587 * gg + 0.114 * b;
+          const fx = x / (rw - 1) * (gw - 1), fy = y / (rh - 1) * (gh - 1);
+          const nCb = samp(f1, fx, fy) * 26 + (rr() * 2 - 1) * 8;
+          const nCr = samp(f2, fx, fy) * 26 + (rr() * 2 - 1) * 8;
+          const r2 = Y + (r - Y) + nCr;
+          const b2 = Y + (b - Y) + nCb;
+          const g2 = (Y - 0.299 * r2 - 0.114 * b2) / 0.587;
+          dd[p] = clamp(r2, 0, 255);
+          dd[p + 1] = clamp(g2, 0, 255);
+          dd[p + 2] = clamp(b2, 0, 255);
+        }
+      }
+      g.putImageData(nd, 124, 8);
+    }
+    // 分隔线
+    g.fillStyle = 'rgba(245,158,11,.28)'; g.fillRect(118, 0, 1, SH);
+    return c;
+  }
+  function compute(T){
+    const p = filterImage(srcImg, { T: T, radius: 8, passesV: 2, passesH: 2 });
+    filteredCanvas = canvasFromImage(p.img);
+    const x0 = Math.round(SW * .05), x1 = Math.round(SW * .62);
+    const y0 = Math.round(SH * .1), y1 = Math.round(SH * .9);
+    const nx0 = Math.round(SW * .74), nx1 = Math.round(SW * .94);
+    const ny0 = Math.round(SH * .16), ny1 = Math.round(SH * .84);
+    const outHF = hfEnergy(p.planes, x0, x1, y0, y1);
+    const outNoiseHF = localNoise(p.planes, nx0, nx1, ny0, ny1, 4);
+    const detail = clamp(outHF / Math.max(1e-4, srcHF), 0, 1.2);
+    const noise = clamp(outNoiseHF / Math.max(1e-4, srcNoiseHF), 0, 1.2);
+    detailEl.textContent = Math.round(detail * 100) + '%';
+    noiseEl.textContent = Math.round(noise * 100) + '%';
+    detailBar.style.width = Math.round(clamp(detail, 0, 1) * 100) + '%';
+    noiseBar.style.width = Math.round(clamp(noise, 0, 1) * 100) + '%';
+    lastComputed = T;
+    lastComputeAt = performance.now();
+  }
+  function updateUI(){
+    const T = Math.round(currentT);
+    TEl.textContent = 'T = ' + T;
+    hud.textContent = 'T = ' + T;
+    slider.value = T;
+    ticks.forEach(b => b.classList.toggle('is-on', Math.abs(Number(b.dataset.t) - T) < 3));
+    let key, text;
+    if (T < 60){ key = 'low'; text = '几乎不抹：噪点还在'; }
+    else if (T < 240){ key = 'v11'; text = 'V1.1 附近：抹掉小色差，细节还在'; }
+    else if (T < 760){ key = 'normal'; text = '普通风格附近：细节明显变软'; }
+    else { key = 'max'; text = '满量程：颜色被抹平，噪点也没了'; }
+    status.textContent = text;
+    status.style.color = key === 'max' ? 'var(--red-hi)' : key === 'v11' ? 'var(--green-hi)' : 'var(--muted)';
+    statusKey = key;
+  }
+  function setT(T, user){
+    const nt = clamp(T, 0, 1023);
+    if (user){ manual = true; }
+    if (Math.abs(nt - currentT) < .01) return;
+    currentT = nt;
+    updateUI();
+    if (user) window.__cnrBump && window.__cnrBump();
+  }
+  function autoT(t){
+    const pts = [[0, 148], [3.2, 148], [6.3, 512], [9.3, 512], [12.8, 1023], [18.6, 1023], [20.8, 148], [26, 148]];
+    for (let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i + 1];
+      if (t >= a[0] && t <= b[0]){
+        const u = smoothstep(a[0], b[0], t);
+        return lerp(a[1], b[1], u);
+      }
+    }
+    return 148;
+  }
+  function draw(){
+    const { ctx, w, h } = fitCanvas(cv);
+    if (!w || !filteredCanvas) return;
+    ctx.fillStyle = '#060a0f'; ctx.fillRect(0, 0, w, h);
+    const gap = 10, pad = 10;
+    const halfW = Math.floor((w - gap) / 2);
+    const boxW = halfW - pad * 2, boxH = h - pad * 2;
+    const rectL = { x: pad, y: pad, w: boxW, h: boxH };
+    const rectR = { x: halfW + gap + pad, y: pad, w: boxW, h: boxH };
+    // 左：原图
+    ctx.save();
+    roundRect(ctx, rectL.x, rectL.y, rectL.w, rectL.h, 5); ctx.clip();
+    ctx.fillStyle = '#0d1219'; ctx.fillRect(rectL.x, rectL.y, rectL.w, rectL.h);
+    const a = drawFit(ctx, src, rectL.x, rectL.y, rectL.w, rectL.h);
+    ctx.restore();
+    // 右：处理后
+    ctx.save();
+    roundRect(ctx, rectR.x, rectR.y, rectR.w, rectR.h, 5); ctx.clip();
+    ctx.fillStyle = '#0d1219'; ctx.fillRect(rectR.x, rectR.y, rectR.w, rectR.h);
+    const b = drawFit(ctx, filteredCanvas, rectR.x, rectR.y, rectR.w, rectR.h);
+    ctx.restore();
+    // 同一细节区域的框
+    const fx = .27, fy = .44, fw = .2, fh = .25;
+    [a, b].forEach((r, idx) => {
+      const x = r.x + r.w * fx, y = r.y + r.h * fy, ww = r.w * fw, hh = r.h * fh;
+      ctx.strokeStyle = idx === 0 ? 'rgba(255,255,255,.42)' : 'rgba(245,158,11,.62)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      roundRect(ctx, x, y, ww, hh, 3); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = idx === 0 ? 'rgba(255,255,255,.5)' : 'rgba(245,158,11,.8)';
+      ctx.font = '7px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+      ctx.fillText('同一区域', x, y - 3);
+    });
+    // 分隔线 + 边框
+    ctx.strokeStyle = 'rgba(148,163,184,.18)'; ctx.lineWidth = 1;
+    ctx.strokeRect(rectL.x, rectL.y, rectL.w, rectL.h);
+    ctx.strokeRect(rectR.x, rectR.y, rectR.w, rectR.h);
+    // 背景细标注
+    ctx.fillStyle = 'rgba(148,163,184,.5)';
+    ctx.font = '7px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.fillText('原始色度', rectL.x + 5, rectL.y + rectL.h - 5);
+    ctx.fillText('T = ' + Math.round(currentT), rectR.x + 5, rectR.y + rectR.h - 5);
+  }
+  function enter(){
+    if (!src){
+      src = makeSource();
+      srcImg = src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, SW, SH);
+      srcPlanes = getPlanes(srcImg);
+      srcHF = hfEnergy(srcPlanes, Math.round(SW * .05), Math.round(SW * .62), Math.round(SH * .1), Math.round(SH * .9));
+      srcNoiseHF = localNoise(srcPlanes, Math.round(SW * .74), Math.round(SW * .94), Math.round(SH * .16), Math.round(SH * .84), 4);
+    }
+    manual = REDUCED;
+    currentT = 148;
+    lastComputed = -1;
+    updateUI();
+    compute(148);
+    draw();
+  }
+  function update(t){
+    if (!manual && !REDUCED){
+      const target = Math.round(autoT(t));
+      if (Math.abs(target - currentT) >= 1) setT(target, false);
+    }
+    if (lastComputed !== Math.round(currentT) && performance.now() - lastComputeAt > 58){
+      compute(Math.round(currentT));
+    }
+    draw();
+  }
+  slider.addEventListener('input', function(){
+    setT(Number(slider.value), true);
+    compute(Math.round(currentT));
+    draw();
+  });
+  ticks.forEach(btn => {
+    btn.addEventListener('click', function(){
+      setT(Number(btn.dataset.t), true);
+      compute(Math.round(currentT));
+      draw();
+    });
+  });
+  return { enter, update };
+})();
+
+/* =============================================================================
+   05 / 第四幕：V1.1 vs V2.0 的方向性
+   ============================================================================= */
+const scene4 = (function(){
+  const cvA = $('#s4A'), cvB = $('#s4B');
+  const CW = 280, CH = 210;
+  let chart = null, fooA = null, fooB = null;
+
+  function makeChart(){
+    const c = makeCanvas(CW, CH), g = c.getContext('2d', { willReadFrequently: true });
+    g.fillStyle = '#171c23'; g.fillRect(0, 0, CW, CH);
+    // 背景细网格（亮度结构）
+    g.strokeStyle = 'rgba(255,255,255,.045)'; g.lineWidth = 1;
+    for (let x = 0; x < CW; x += 14){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, CH); g.stroke(); }
+    for (let y = 0; y < CH; y += 14){ g.beginPath(); g.moveTo(0, y); g.lineTo(CW, y); g.stroke(); }
+    // 顶部彩虹条：所有色相亮度相同，滤波后应该变成一条灰带
+    const rainbow = g.createLinearGradient(8, 0, CW - 8, 0);
+    for (let i = 0; i <= 8; i++){
+      rainbow.addColorStop(i / 8, colorAtLuma(i * 45, 88, 128));
+    }
+    g.fillStyle = rainbow; g.fillRect(8, 8, CW - 16, 16);
+    // 左：竖条（颜色沿 x 变）
+    g.fillStyle = 'rgba(255,255,255,.82)';
+    g.font = '8px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    g.fillText('竖条 / H', 10, 38);
+    for (let i = 0; i < 8; i++){
+      g.fillStyle = colorAtLuma(i * 45, 88, 128);
+      g.fillRect(10 + i * 14, 44, 12, 64);
+    }
+    // 右：横条（颜色沿 y 变）
+    g.fillStyle = 'rgba(255,255,255,.82)';
+    g.fillText('横条 / V', 152, 38);
+    for (let i = 0; i < 8; i++){
+      g.fillStyle = colorAtLuma(i * 45 + 20, 88, 128);
+      g.fillRect(152, 44 + i * 8, 116, 7);
+    }
+    // 红绿边圆：方向性涂抹会比较明显
+    g.beginPath(); g.arc(70, 156, 28, 0, TAU); g.fillStyle = colorAtLuma(4, 88, 128); g.fill();
+    g.beginPath(); g.arc(70, 156, 10, 0, TAU); g.fillStyle = colorAtLuma(130, 88, 128); g.fill();
+    g.beginPath(); g.arc(70, 156, 4, 0, TAU); g.fillStyle = colorAtLuma(52, 88, 128); g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1;
+    g.beginPath(); g.arc(70, 156, 28, 0, TAU); g.stroke();
+    // 右侧：噪声块（等亮度色点，滤波后理应变成平灰）
+    g.fillStyle = 'rgb(128,128,128)'; g.fillRect(150, 140, 118, 58);
+    g.fillStyle = 'rgba(255,255,255,.72)';
+    g.fillText('彩色噪点', 154, 136);
+    const rr = mulberry32(99);
+    for (let i = 0; i < 420; i++){
+      g.fillStyle = colorAtLuma(rr() * 360, 75, 128);
+      const s = .7 + rr() * 2.2;
+      g.fillRect(151 + rr() * 116, 141 + rr() * 56, s, s);
+    }
+    // 中央小字：亮度边缘
+    g.fillStyle = 'rgba(255,255,255,.86)';
+    g.font = 'bold 13px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    g.fillText('COLOR', 104, 128);
+    g.fillStyle = 'rgba(0,0,0,.55)';
+    g.fillText('COLOR', 104, 141);
+    return c;
+  }
+  function compute(){
+    const g = chart.getContext('2d', { willReadFrequently: true });
+    const img = g.getImageData(0, 0, CW, CH);
+    // V1.1：两个方向同一个阈值 148
+    {
+      const p = filterImage(img, { Tv: 148, Th: 148, radius: 3, passesV: 1, passesH: 1 });
+      fooA = canvasFromImage(p.img);
+    }
+    // V2.0：V 方向满量程（两遍，视觉上更明显），H 方向 128
+    {
+      const p = filterImage(img, { Tv: 1023, Th: 128, radius: 5, passesV: 3, passesH: 1 });
+      fooB = canvasFromImage(p.img);
+    }
+  }
+  function drawOne(cv, filtered, reveal){
+    const { ctx, w, h } = fitCanvas(cv);
+    if (!w || !filtered) return;
+    ctx.fillStyle = '#060a0f'; ctx.fillRect(0, 0, w, h);
+    const pad = 7;
+    const rect = { x: pad, y: pad, w: w - pad * 2, h: h - pad * 2 };
+    ctx.save();
+    roundRect(ctx, rect.x, rect.y, rect.w, rect.h, 5); ctx.clip();
+    ctx.fillStyle = '#0d1219'; ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+    const r = drawFit(ctx, chart, rect.x, rect.y, rect.w, rect.h);
+    if (reveal > 0){
+      ctx.save();
+      ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h * reveal); ctx.clip();
+      ctx.drawImage(filtered, r.x, r.y, r.w, r.h);
+      ctx.restore();
+    }
+    if (reveal > 0 && reveal < 1){
+      const y = r.y + r.h * reveal;
+      const gr = ctx.createLinearGradient(0, y - 14, 0, y + 14);
+      gr.addColorStop(0, 'rgba(245,158,11,0)');
+      gr.addColorStop(.5, 'rgba(245,158,11,.6)');
+      gr.addColorStop(1, 'rgba(245,158,11,0)');
+      ctx.fillStyle = gr; ctx.fillRect(r.x, y - 14, r.w, 28);
+    }
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(148,163,184,.18)'; ctx.lineWidth = 1;
+    ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+  }
+  function enter(){
+    if (!chart){ chart = makeChart(); compute(); }
+  }
+  function update(t){
+    const revealA = REDUCED ? 1 : smoothstep(.8, 3.0, t);
+    const revealB = REDUCED ? 1 : smoothstep(1.3, 4.1, t);
+    drawOne(cvA, fooA, revealA);
+    drawOne(cvB, fooB, revealB);
+  }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   06 / 第五幕：四个场景的"正常 / V-Log 现状"
+   ============================================================================= */
+const scene5 = (function(){
+  const cv = $('#s5canvas'), stage = $('#s5stage'), divider = $('#s5divider');
+  const splitInput = $('#s5split'), caption = $('#s5caption');
+  const tabs = $$('.s5-tab');
+  const W = 360, H = 225;
+  const CAPTIONS = [
+    '<b>人像：</b>腮红、唇色边界变钝，皮肤像上了很厚的粉底；眼睛、发丝、毛孔还在——所以是“塑料感”，不是“糊”。',
+    '<b>风景：</b>树叶的绿色层次并成一片，晚霞的品红→橙过渡变成几段色带；山脊轮廓反而更清楚。',
+    '<b>产品：</b>釉色花纹和金属上的彩色反光被抹开，材质的“贵气”下降；高光形状还在。',
+    '<b>夜景：</b>暗部色噪少了（这是好处），但霓虹边缘化开、小灯牌糊成光团，彩色光会顺着一个方向拉丝。'
+  ];
+  const cache = [];
+  let cur = 0, manual = false, split = .54, lastNoise = 0;
+
+  function vignette(g){
+    const vg = g.createRadialGradient(W * .5, H * .45, W * .14, W * .5, H * .5, W * .72);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(3,6,10,.52)');
+    g.fillStyle = vg; g.fillRect(0, 0, W, H);
+  }
+  function drawPortrait(g){
+    const rr = seededRandom(521);
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#262c35'); bg.addColorStop(.55, '#171c24'); bg.addColorStop(1, '#0d1117');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // 背景散景
+    for (let i = 0; i < 14; i++){
+      const x = rr() * W, y = rr() * H * .7, r = 8 + rr() * 30;
+      const col = i % 2 ? [200, 80, 110] : [40, 130, 150];
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, rgba(col, .14)); gr.addColorStop(1, rgba(col, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+    // 肩 / 衣服
+    g.fillStyle = '#173a37';
+    g.beginPath();
+    g.moveTo(0, H); g.lineTo(0, H * .88);
+    g.bezierCurveTo(W * .16, H * .76, W * .31, H * .72, W * .5, H * .72);
+    g.bezierCurveTo(W * .69, H * .72, W * .84, H * .76, W, H * .88);
+    g.lineTo(W, H); g.closePath(); g.fill();
+    for (let i = 0; i < 8; i++){
+      g.strokeStyle = hsl(165 + i * 12, 42, 30 + i * 4, .65);
+      g.lineWidth = 2;
+      g.beginPath(); g.moveTo(0, H * (.88 + i * .014)); g.lineTo(W, H * (.92 + i * .014)); g.stroke();
+    }
+    // 脖子
+    const ng = g.createLinearGradient(W * .45, 0, W * .56, 0);
+    ng.addColorStop(0, '#e2ad86'); ng.addColorStop(.55, '#cd8f68'); ng.addColorStop(1, '#a46649');
+    g.fillStyle = ng;
+    roundRect(g, W * .442, H * .61, W * .116, H * .2, 12); g.fill();
+    // 头发底色
+    g.fillStyle = '#1a1214';
+    g.beginPath(); g.ellipse(W * .5, H * .39, W * .28, H * .405, 0, 0, TAU); g.fill();
+    // 脸
+    const fg = g.createLinearGradient(W * .29, H * .18, W * .68, H * .7);
+    fg.addColorStop(0, '#f0c39e'); fg.addColorStop(.38, '#e0aa82'); fg.addColorStop(.78, '#c88964'); fg.addColorStop(1, '#a9694e');
+    g.fillStyle = fg;
+    g.beginPath(); g.ellipse(W * .5, H * .43, W * .205, H * .285, 0, 0, TAU); g.fill();
+    // 侧面阴影
+    const sg = g.createLinearGradient(W * .55, 0, W * .7, 0);
+    sg.addColorStop(0, 'rgba(120,60,45,0)'); sg.addColorStop(1, 'rgba(90,40,32,.3)');
+    g.fillStyle = sg;
+    g.beginPath(); g.ellipse(W * .54, H * .44, W * .16, H * .27, .1, 0, TAU); g.fill();
+    // 耳朵
+    g.fillStyle = '#cc8f69';
+    g.beginPath(); g.ellipse(W * .295, H * .45, W * .022, H * .045, 0, 0, TAU); g.fill();
+    g.beginPath(); g.ellipse(W * .705, H * .45, W * .022, H * .045, 0, 0, TAU); g.fill();
+    // 刘海
+    g.fillStyle = '#241619';
+    g.beginPath();
+    g.moveTo(W * .28, H * .36);
+    g.bezierCurveTo(W * .3, H * .16, W * .44, H * .12, W * .52, H * .22);
+    g.bezierCurveTo(W * .58, H * .14, W * .72, H * .17, W * .73, H * .35);
+    g.bezierCurveTo(W * .66, H * .27, W * .56, H * .28, W * .51, H * .35);
+    g.bezierCurveTo(W * .44, H * .27, W * .34, H * .28, W * .28, H * .36);
+    g.closePath(); g.fill();
+    // 发丝高光（细色结构）
+    for (let i = 0; i < 9; i++){
+      g.strokeStyle = i % 3 === 0 ? 'rgba(150,70,100,.5)' : 'rgba(220,170,130,.28)';
+      g.lineWidth = 1;
+      g.beginPath();
+      g.moveTo(W * (.28 + rr() * .2), H * .2);
+      g.quadraticCurveTo(W * (.34 + rr() * .2), H * (.28 + rr() * .1), W * (.3 + rr() * .4), H * .37);
+      g.stroke();
+    }
+    // 眼睛
+    function eye(cx, cy, dir){
+      g.fillStyle = '#f3e6dc';
+      g.beginPath(); g.ellipse(cx, cy, W * .036, H * .018, 0, 0, TAU); g.fill();
+      g.fillStyle = '#5b3a2b';
+      g.beginPath(); g.arc(cx + dir * 1.5, cy, W * .0145, 0, TAU); g.fill();
+      g.fillStyle = '#140e0d';
+      g.beginPath(); g.arc(cx + dir * 1.5, cy, W * .0075, 0, TAU); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.85)';
+      g.beginPath(); g.arc(cx - 2 + dir * 1.5, cy - 2, W * .0038, 0, TAU); g.fill();
+      g.strokeStyle = '#241312'; g.lineWidth = 2; g.lineCap = 'round';
+      g.beginPath(); g.arc(cx, cy + 1, W * .038, Math.PI * 1.08, Math.PI * 1.92); g.stroke();
+    }
+    eye(W * .41, H * .435, -1);
+    eye(W * .59, H * .435, 1);
+    // 眉毛
+    g.strokeStyle = '#33201d'; g.lineWidth = 3; g.lineCap = 'round';
+    g.beginPath(); g.arc(W * .41, H * .39, W * .045, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    g.beginPath(); g.arc(W * .59, H * .39, W * .045, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    // 鼻子 / 阴影
+    g.strokeStyle = 'rgba(115,60,48,.5)'; g.lineWidth = 1.5;
+    g.beginPath(); g.moveTo(W * .495, H * .46); g.quadraticCurveTo(W * .48, H * .51, W * .503, H * .515); g.stroke();
+    g.fillStyle = 'rgba(255,234,210,.25)';
+    g.beginPath(); g.ellipse(W * .49, H * .46, W * .012, H * .018, -.2, 0, TAU); g.fill();
+    // 腮红（低频色度，但边界被抹后会糊）
+    for (const cx of [W * .355, W * .645]){
+      const bg2 = g.createRadialGradient(cx, H * .508, 0, cx, H * .508, W * .075);
+      bg2.addColorStop(0, 'rgba(214,72,80,.42)');
+      bg2.addColorStop(.6, 'rgba(210,80,85,.2)');
+      bg2.addColorStop(1, 'rgba(210,80,85,0)');
+      g.fillStyle = bg2;
+      g.beginPath(); g.ellipse(cx, H * .508, W * .082, H * .055, 0, 0, TAU); g.fill();
+    }
+    // 嘴唇
+    const lg = g.createLinearGradient(0, H * .55, 0, H * .6);
+    lg.addColorStop(0, '#c2505c'); lg.addColorStop(.55, '#a53342'); lg.addColorStop(1, '#7f2433');
+    g.fillStyle = lg;
+    g.beginPath();
+    g.moveTo(W * .445, H * .567);
+    g.quadraticCurveTo(W * .47, H * .552, W * .5, H * .563);
+    g.quadraticCurveTo(W * .53, H * .552, W * .557, H * .567);
+    g.quadraticCurveTo(W * .53, H * .6, W * .5, H * .6);
+    g.quadraticCurveTo(W * .47, H * .6, W * .445, H * .567);
+    g.closePath(); g.fill();
+    g.fillStyle = 'rgba(255,210,205,.3)';
+    g.beginPath(); g.ellipse(W * .49, H * .573, W * .018, H * .004, -.1, 0, TAU); g.fill();
+    // 雀斑：细色点
+    for (let i = 0; i < 34; i++){
+      const side = i % 2 ? 1 : -1;
+      g.fillStyle = 'rgba(150,82,55,' + (.16 + rr() * .25) + ')';
+      g.beginPath();
+      g.arc(W * (.5 + side * (.11 + rr() * .065)), H * (.48 + rr() * .05), .7 + rr() * 1.1, 0, TAU);
+      g.fill();
+    }
+    // 耳环
+    g.fillStyle = '#f0a63a'; g.beginPath(); g.arc(W * .287, H * .535, 3.2, 0, TAU); g.fill();
+    g.fillStyle = '#3bd6c7'; g.beginPath(); g.arc(W * .713, H * .535, 3.2, 0, TAU); g.fill();
+    // 面颊上的细色彩点：左右各一片，滤波后会消失
+    for (let i = 0; i < 64; i++){
+      const side = i % 2 ? 1 : -1;
+      const cx = W * (.5 + side * (.115 + rr() * .06));
+      const cy = H * (.49 + rr() * .045);
+      g.fillStyle = hsl(rr() * 360, 68, 55, .22 + rr() * .3);
+      g.beginPath(); g.arc(cx, cy, .5 + rr() * .9, 0, TAU); g.fill();
+    }
+    // 发卡：高饱和小花
+    const fx = W * .655, fy = H * .245;
+    for (let i = 0; i < 6; i++){
+      g.fillStyle = hsl(i * 60 + 300, 82, 55, .9);
+      g.beginPath();
+      g.ellipse(fx + Math.cos(i * TAU / 6) * 6, fy + Math.sin(i * TAU / 6) * 6, 4.2, 2.6, i * TAU / 6, 0, TAU);
+      g.fill();
+    }
+    g.fillStyle = '#ffe36e'; g.beginPath(); g.arc(fx, fy, 2.8, 0, TAU); g.fill();
+    // 彩色围巾：横向细色带，垂直方向滤波后会糊成一片
+    g.save();
+    g.beginPath();
+    g.moveTo(W * .28, H * .7);
+    g.bezierCurveTo(W * .38, H * .76, W * .62, H * .76, W * .72, H * .7);
+    g.lineTo(W * .8, H * .9); g.lineTo(W * .2, H * .9); g.closePath();
+    g.fillStyle = '#2a2430'; g.fill();
+    g.clip();
+    for (let i = 0; i < 12; i++){
+      g.fillStyle = hsl(300 + i * 24, 72, 55, .7);
+      g.fillRect(W * .18, H * (.68 + i * .02), W * .64, 2.2);
+    }
+    g.restore();
+    // 衣服上的彩色纹样
+    for (let i = 0; i < 22; i++){
+      g.fillStyle = hsl(150 + rr() * 170, 66, 46 + rr() * 18, .5);
+      g.fillRect(rr() * W, H * (.84 + rr() * .15), 2 + rr() * 7, 1 + rr() * 2);
+    }
+    vignette(g);
+  }
+
+  function drawLandscape(g){
+    const rr = seededRandom(808);
+    const sky = g.createLinearGradient(0, 0, 0, H * .72);
+    sky.addColorStop(0, '#142543'); sky.addColorStop(.38, '#3b4a75');
+    sky.addColorStop(.68, '#a55d5b'); sky.addColorStop(.86, '#e39b58'); sky.addColorStop(1, '#f0c078');
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    // 太阳
+    const sunX = W * .71, sunY = H * .33;
+    const sg = g.createRadialGradient(sunX, sunY, 0, sunX, sunY, W * .24);
+    sg.addColorStop(0, 'rgba(255,240,190,.95)');
+    sg.addColorStop(.12, 'rgba(255,212,135,.8)');
+    sg.addColorStop(.45, 'rgba(255,160,90,.2)');
+    sg.addColorStop(1, 'rgba(255,140,80,0)');
+    g.fillStyle = sg; g.beginPath(); g.arc(sunX, sunY, W * .24, 0, TAU); g.fill();
+    g.fillStyle = '#ffe8b0'; g.beginPath(); g.arc(sunX, sunY, W * .035, 0, TAU); g.fill();
+    // 云
+    for (let i = 0; i < 7; i++){
+      const x = rr() * W, y = H * (.12 + rr() * .22), w = 40 + rr() * 100, h = 5 + rr() * 9;
+      g.fillStyle = 'rgba(' + (i % 2 ? '40,50,80' : '240,170,150') + ',' + (.12 + rr() * .12) + ')';
+      g.beginPath(); g.ellipse(x, y, w, h, rr() * .1, 0, TAU); g.fill();
+    }
+    // 远山
+    g.fillStyle = '#4d4768';
+    g.beginPath(); g.moveTo(0, H * .62);
+    for (let x = 0; x <= W; x += 30) g.lineTo(x, H * .54 + Math.sin(x * .021 + 1.2) * H * .045);
+    g.lineTo(W, H * .72); g.lineTo(0, H * .72); g.closePath(); g.fill();
+    g.fillStyle = '#5c506b';
+    g.beginPath(); g.moveTo(0, H * .68);
+    for (let x = 0; x <= W; x += 26) g.lineTo(x, H * .62 + Math.cos(x * .03) * H * .03);
+    g.lineTo(W, H * .78); g.lineTo(0, H * .78); g.closePath(); g.fill();
+    // 中景绿丘
+    const hills = g.createLinearGradient(0, H * .62, 0, H);
+    hills.addColorStop(0, '#3d6845'); hills.addColorStop(.45, '#2e5237'); hills.addColorStop(1, '#183322');
+    g.fillStyle = hills;
+    g.beginPath(); g.moveTo(0, H * .74);
+    g.bezierCurveTo(W * .2, H * .63, W * .42, H * .72, W * .56, H * .66);
+    g.bezierCurveTo(W * .72, H * .6, W * .88, H * .7, W, H * .68);
+    g.lineTo(W, H); g.lineTo(0, H); g.closePath(); g.fill();
+    // 小房子
+    g.fillStyle = '#d7b28c'; g.fillRect(W * .2, H * .64, W * .07, H * .09);
+    g.fillStyle = '#a33e37';
+    g.beginPath(); g.moveTo(W * .18, H * .645); g.lineTo(W * .235, H * .6); g.lineTo(W * .29, H * .645); g.closePath(); g.fill();
+    g.fillStyle = '#f8d173'; g.fillRect(W * .222, H * .67, W * .012, H * .02);
+    // 树冠：大量小簇，靠颜色和明暗堆出层次
+    for (let i = 0; i < 250; i++){
+      const x = W * (.02 + rr() * .96);
+      const y = H * (.46 + rr() * .37);
+      const r = 2 + rr() * 8;
+      const hue = 92 + rr() * 58;
+      g.fillStyle = hsl(hue, 42 + rr() * 34, 17 + rr() * 24, .78);
+      g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+      if (i % 3 === 0){
+        g.fillStyle = 'rgba(220,255,175,' + (.1 + rr() * .18) + ')';
+        g.beginPath(); g.arc(x - r * .25, y - r * .3, r * .45, 0, TAU); g.fill();
+      }
+    }
+    // 树干
+    g.strokeStyle = '#38271f'; g.lineWidth = 5; g.lineCap = 'round';
+    for (const [x, y, hh] of [[.14, .84, .2], [.78, .8, .24], [.9, .88, .17]]){
+      g.beginPath(); g.moveTo(W * x, H * y); g.quadraticCurveTo(W * (x + .015), H * (y - hh * .5), W * (x + .02), H * (y - hh)); g.stroke();
+    }
+    // 前景草
+    for (let i = 0; i < 420; i++){
+      const x = rr() * W, y = H * (.78 + rr() * .22);
+      g.strokeStyle = hsl(86 + rr() * 60, 45 + rr() * 30, 18 + rr() * 26, .8);
+      g.lineWidth = .8 + rr() * 1.2;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rr() * 2 - 1) * 5, y - 3 - rr() * 9); g.stroke();
+    }
+    // 花
+    for (let i = 0; i < 38; i++){
+      g.fillStyle = hsl(rr() < .5 ? 330 + rr() * 30 : 38 + rr() * 20, 80, 57, .8);
+      g.beginPath(); g.arc(rr() * W, H * (.76 + rr() * .2), 1 + rr() * 2, 0, TAU); g.fill();
+    }
+    vignette(g);
+  }
+
+  function drawProduct(g){
+    const rr = seededRandom(404);
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#1e2128'); bg.addColorStop(.62, '#11151b'); bg.addColorStop(1, '#090c10');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // 桌面
+    const table = g.createLinearGradient(0, H * .7, 0, H);
+    table.addColorStop(0, '#2b2320'); table.addColorStop(1, '#100d0c');
+    g.fillStyle = table; g.fillRect(0, H * .7, W, H * .3);
+    // 布
+    g.fillStyle = '#5a292b';
+    g.beginPath(); g.moveTo(W * .05, H * .73);
+    g.bezierCurveTo(W * .24, H * .67, W * .4, H * .76, W * .52, H * .7);
+    g.bezierCurveTo(W * .7, H * .64, W * .83, H * .74, W * .98, H * .69);
+    g.lineTo(W, H * .88); g.lineTo(0, H * .9); g.closePath(); g.fill();
+    for (let i = 0; i < 10; i++){
+      g.strokeStyle = i % 2 ? 'rgba(228,156,72,.28)' : 'rgba(50,120,120,.3)';
+      g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(0, H * (.75 + i * .014)); g.quadraticCurveTo(W * .5, H * (.72 + i * .014), W, H * (.76 + i * .014)); g.stroke();
+    }
+    // 花瓶：沿 y 变化的花纹，正是垂直方向滤波会抹掉的东西
+    const cx = W * .37;
+    g.beginPath();
+    g.moveTo(cx - W * .085, H * .72);
+    g.bezierCurveTo(cx - W * .15, H * .63, cx - W * .12, H * .44, cx - W * .055, H * .38);
+    g.lineTo(cx - W * .045, H * .3);
+    g.lineTo(cx + W * .045, H * .3);
+    g.lineTo(cx + W * .055, H * .38);
+    g.bezierCurveTo(cx + W * .13, H * .45, cx + W * .15, H * .66, cx + W * .085, H * .72);
+    g.closePath();
+    g.save(); g.clip();
+    const glaze = g.createLinearGradient(cx - W * .12, 0, cx + W * .12, 0);
+    glaze.addColorStop(0, '#12343c'); glaze.addColorStop(.28, '#1c6a70'); glaze.addColorStop(.5, '#2f9f9a'); glaze.addColorStop(.78, '#14515f'); glaze.addColorStop(1, '#0b2b36');
+    g.fillStyle = glaze; g.fillRect(cx - W * .16, H * .28, W * .32, H * .46);
+    for (let i = 0; i < 4; i++){
+      const y = H * (.4 + i * .07);
+      g.strokeStyle = i % 2 ? 'rgba(238,168,74,.85)' : 'rgba(240,228,198,.72)';
+      g.lineWidth = 2.4;
+      g.beginPath(); g.moveTo(cx - W * .15, y);
+      g.quadraticCurveTo(cx, y + 5, cx + W * .15, y - 2); g.stroke();
+    }
+    // 釉面高光
+    const hl = g.createLinearGradient(cx - W * .06, 0, cx - W * .01, 0);
+    hl.addColorStop(0, 'rgba(255,255,255,0)'); hl.addColorStop(.45, 'rgba(255,255,245,.42)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = hl; g.fillRect(cx - W * .07, H * .3, W * .07, H * .4);
+    g.restore();
+    g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(cx - W * .085, H * .72); g.lineTo(cx + W * .085, H * .72); g.stroke();
+    // 金属球
+    const sx = W * .72, sy = H * .56, sr = W * .115;
+    const mg = g.createRadialGradient(sx - sr * .35, sy - sr * .35, sr * .08, sx, sy, sr);
+    mg.addColorStop(0, '#f4e6c8'); mg.addColorStop(.18, '#b9a27b'); mg.addColorStop(.46, '#4d4a43'); mg.addColorStop(.7, '#23272a'); mg.addColorStop(1, '#07090b');
+    g.fillStyle = mg; g.beginPath(); g.arc(sx, sy, sr, 0, TAU); g.fill();
+    // 球面上的彩色反光
+    g.fillStyle = 'rgba(240,160,70,.55)';
+    g.beginPath(); g.ellipse(sx + sr * .35, sy + sr * .28, sr * .2, sr * .1, .6, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(80,190,220,.5)';
+    g.beginPath(); g.ellipse(sx - sr * .42, sy + sr * .2, sr * .16, sr * .08, -.5, 0, TAU); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.8)';
+    g.beginPath(); g.ellipse(sx - sr * .38, sy - sr * .4, sr * .07, sr * .035, -.6, 0, TAU); g.fill();
+    // 杯子
+    g.fillStyle = '#d9d1c0';
+    g.beginPath(); g.ellipse(W * .56, H * .73, W * .08, H * .022, 0, 0, TAU); g.fill();
+    g.fillStyle = '#b9ad98';
+    g.beginPath(); g.ellipse(W * .56, H * .725, W * .055, H * .013, 0, 0, TAU); g.fill();
+    g.fillStyle = '#40342d';
+    g.beginPath(); g.ellipse(W * .56, H * .724, W * .045, H * .009, 0, 0, TAU); g.fill();
+    // 背景微弱彩色光斑
+    for (let i = 0; i < 6; i++){
+      const x = rr() * W, y = H * (.1 + rr() * .35), r = 20 + rr() * 40;
+      const col = i % 2 ? [40, 110, 130] : [160, 90, 60];
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, rgba(col, .07)); gr.addColorStop(1, rgba(col, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+    vignette(g);
+  }
+
+  function drawNight(g){
+    const rr = seededRandom(919);
+    const bg = g.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, '#050a12'); bg.addColorStop(.55, '#0a1522'); bg.addColorStop(1, '#03070c');
+    g.fillStyle = bg; g.fillRect(0, 0, W, H);
+    // 楼房
+    for (let i = 0; i < 9; i++){
+      const bw = W * (.08 + rr() * .13), bh = H * (.28 + rr() * .42);
+      const x = W * (.03 + i * .11), y = H - bh;
+      g.fillStyle = i % 2 ? '#0b1119' : '#070c13'; g.fillRect(x, y, bw, bh);
+      for (let j = 0; j < 18; j++){
+        if (rr() < .52) continue;
+        g.fillStyle = rr() < .7 ? 'rgba(240,170,80,.55)' : 'rgba(70,190,210,.45)';
+        g.fillRect(x + 3 + rr() * (bw - 7), y + 4 + rr() * (bh - 9), 1.5 + rr() * 2, 1.5);
+      }
+    }
+    // 霓虹招牌
+    function neon(x, y, ww, hh, col, label){
+      g.save();
+      g.shadowColor = col; g.shadowBlur = 22;
+      g.fillStyle = 'rgba(5,8,12,.82)';
+      roundRect(g, x, y, ww, hh, 4); g.fill();
+      g.strokeStyle = col; g.lineWidth = 2; g.stroke();
+      g.shadowBlur = 12;
+      g.fillStyle = '#fff8e8';
+      g.font = 'bold 11px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(label, x + ww / 2, y + hh / 2 + .5);
+      g.restore();
+    }
+    neon(W * .1, H * .22, W * .19, H * .11, '#ff3f9a', 'BAR');
+    neon(W * .62, H * .16, W * .22, H * .1, '#31e4ff', '24H');
+    neon(W * .69, H * .4, W * .17, H * .09, '#ff9d32', 'HOTEL');
+    // 小店灯带
+    g.strokeStyle = 'rgba(255,70,140,.55)'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(W * .06, H * .44); g.lineTo(W * .34, H * .44); g.stroke();
+    g.strokeStyle = 'rgba(50,210,230,.4)';
+    g.beginPath(); g.moveTo(W * .58, H * .54); g.lineTo(W * .9, H * .54); g.stroke();
+    // 湿地面反光
+    for (const [x, col] of [[.2, '255,63,154'], [.73, '49,228,255'], [.77, '255,157,50']]){
+      const gr = g.createLinearGradient(0, H * .68, 0, H);
+      gr.addColorStop(0, 'rgba(' + col + ',.32)'); gr.addColorStop(1, 'rgba(' + col + ',0)');
+      g.fillStyle = gr; g.fillRect(W * (x - .06), H * .68, W * .12, H * .32);
+    }
+    // 散景
+    for (let i = 0; i < 9; i++){
+      const x = rr() * W, y = H * (.6 + rr() * .2), r = 2 + rr() * 7;
+      const col = rr() < .5 ? [255, 180, 80] : [80, 190, 220];
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, rgba(col, .5)); gr.addColorStop(1, rgba(col, 0));
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
+    }
+    // 雨
+    for (let i = 0; i < 120; i++){
+      g.strokeStyle = 'rgba(180,210,235,' + (.03 + rr() * .06) + ')';
+      g.lineWidth = .6;
+      const x = rr() * W, y = rr() * H;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x - 1, y + 8 + rr() * 10); g.stroke();
+    }
+    // 暗部彩色噪点
+    for (let i = 0; i < 380; i++){
+      g.fillStyle = hsl(rr() * 360, 70, 50, .16 + rr() * .28);
+      g.fillRect(rr() * W, H * (.6 + rr() * .4), .8 + rr() * 1.4, .8 + rr() * 1.4);
+    }
+    vignette(g);
+  }
+
+  function makeScene(i){
+    const c = makeCanvas(W, H), g = c.getContext('2d', { willReadFrequently: true });
+    if (i === 0) drawPortrait(g);
+    else if (i === 1) drawLandscape(g);
+    else if (i === 2) drawProduct(g);
+    else drawNight(g);
+    return c;
+  }
+  function getData(i){
+    if (!cache[i]){
+      const src = makeScene(i);
+      const img = src.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H);
+      const p = filterImage(img, { Tv: 1023, Th: 128, radius: 5, passesV: 4, passesH: 2 });
+      cache[i] = { src: src, filtered: canvasFromImage(p.img) };
+    }
+    return cache[i];
+  }
+  function drawCover(ctx, img, w, h){
+    // 用 contain：短屏时宁可左右留黑边，也不要把人物头顶裁掉
+    const s = Math.min(w / img.width, h / img.height);
+    const dw = img.width * s, dh = img.height * s;
+    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
+  }
+  function selectTab(i, user){
+    cur = i;
+    if (user){ manual = true; window.__cnrBump && window.__cnrBump(); }
+    tabs.forEach((b, j) => {
+      b.classList.toggle('is-on', j === i);
+      b.setAttribute('aria-selected', j === i ? 'true' : 'false');
+    });
+    caption.innerHTML = CAPTIONS[i];
+    getData(i);
+  }
+  function draw(){
+    const { ctx, w, h } = fitCanvas(cv);
+    if (!w) return;
+    const data = getData(cur);
+    ctx.fillStyle = '#060a0f'; ctx.fillRect(0, 0, w, h);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+    drawCover(ctx, data.src, w, h);
+    const sx = Math.round(w * split);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(sx, 0, w - sx, h); ctx.clip();
+    drawCover(ctx, data.filtered, w, h);
+    ctx.restore();
+    ctx.restore();
+    divider.style.left = (split * 100).toFixed(2) + '%';
+    // 一条很细的提示线
+    ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(sx + .5, 0); ctx.lineTo(sx + .5, h); ctx.stroke();
+  }
+  function enter(){
+    manual = REDUCED;
+    cur = 0; split = .54;
+    splitInput.value = 54;
+    selectTab(0, false);
+    draw();
+  }
+  function update(t){
+    if (!manual){
+      const idx = Math.floor(t / 7) % 4;
+      if (idx !== cur) selectTab(idx, false);
+      const u = (t % 7) / 7;
+      split = .5 + .15 * Math.sin(u * TAU);
+      splitInput.value = Math.round(split * 100);
+    }
+    draw();
+  }
+  tabs.forEach((b, i) => b.addEventListener('click', () => selectTab(i, true)));
+  splitInput.addEventListener('input', () => {
+    manual = true;
+    split = clamp(Number(splitInput.value) / 100, .04, .96);
+    window.__cnrBump && window.__cnrBump();
+    draw();
+  });
+  // 舞台拖动，比滑杆更直观
+  let dragging = false;
+  stage.addEventListener('pointerdown', e => {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true; manual = true;
+    stage.setPointerCapture && stage.setPointerCapture(e.pointerId);
+    window.__cnrBump && window.__cnrBump();
+    const r = stage.getBoundingClientRect();
+    split = clamp((e.clientX - r.left) / r.width, .04, .96);
+    splitInput.value = Math.round(split * 100);
+    draw();
+  });
+  stage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const r = stage.getBoundingClientRect();
+    split = clamp((e.clientX - r.left) / r.width, .04, .96);
+    splitInput.value = Math.round(split * 100);
+    draw();
+  });
+  function endDrag(e){
+    dragging = false;
+    if (stage.releasePointerCapture && e && e.pointerId != null){
+      try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  return { enter, update };
+})();
+
+/* =============================================================================
+   07 / 第六幕：ISO 与固定强度
+   ============================================================================= */
+const scene6 = (function(){
+  const chart = $('#s6chart'), noiseCv = $('#s6noise'), slider = $('#s6slider');
+  const isoEl = $('#s6iso'), noiseText = $('#s6noiseText'), verdict = $('#s6verdict');
+  const MIN = 100, MAX = 12800;
+  let iso = 640, manual = false, lastNoiseAt = 0, lastNoiseIso = -1, raw = null, after = null;
+  let basePatch = null, noiseSeed = 1;
+
+  function sliderToIso(v){ return MIN * Math.pow(MAX / MIN, clamp(v, 0, 1000) / 1000); }
+  function isoToSlider(v){ return Math.log(clamp(v, MIN, MAX) / MIN) / Math.log(MAX / MIN) * 1000; }
+  function tOf(v){ return Math.log(clamp(v, MIN, MAX) / MIN) / Math.log(MAX / MIN); }
+  function autoIso(t){
+    const pts = [[0, 100], [3, 100], [9.5, 12800], [12.5, 12800], [18, 100], [27, 100]];
+    for (let i = 0; i < pts.length - 1; i++){
+      const a = pts[i], b = pts[i + 1];
+      if (t >= a[0] && t <= b[0]){
+        const u = smoothstep(a[0], b[0], t);
+        return Math.round(Math.exp(lerp(Math.log(a[1]), Math.log(b[1]), u)));
+      }
+    }
+    return 100;
+  }
+  function patchBase(){
+    const w = 180, h = 60, c = makeCanvas(w, h), g = c.getContext('2d', { willReadFrequently: true });
+    // 皮肤 / 树叶 / 天空三条竖带
+    const bands = [
+      { x: 0, w: 60, a: '#d8a37c', b: '#b67858' },
+      { x: 60, w: 60, a: '#5d8a46', b: '#2f5a35' },
+      { x: 120, w: 60, a: '#80a3c4', b: '#4d6f96' }
+    ];
+    for (const b of bands){
+      const gr = g.createLinearGradient(0, 0, 0, h);
+      gr.addColorStop(0, b.a); gr.addColorStop(1, b.b);
+      g.fillStyle = gr; g.fillRect(b.x, 0, b.w, h);
+    }
+    // 亮度细节：细线 / 圆环，滤波不会动
+    g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = .8;
+    for (let i = 0; i < 9; i++){ g.beginPath(); g.moveTo(0, 5 + i * 6); g.lineTo(w, 5 + i * 6); g.stroke(); }
+    g.strokeStyle = 'rgba(0,0,0,.25)';
+    for (let i = 0; i < 6; i++){ g.beginPath(); g.arc(25 + i * 28, 30, 8, 0, TAU); g.stroke(); }
+    g.fillStyle = 'rgba(255,255,255,.5)';
+    g.fillRect(0, 0, w, 1); g.fillRect(0, h - 1, w, 1);
+    return c;
+  }
+  function refreshNoise(){
+    if (!basePatch) basePatch = patchBase();
+    const g = basePatch.getContext('2d', { willReadFrequently: true });
+    const img = g.getImageData(0, 0, basePatch.width, basePatch.height);
+    const d = img.data;
+    const amp = lerp(2.5, 36, tOf(iso));
+    const rr = mulberry32(noiseSeed++ * 31 + 7);
+    for (let i = 0, p = 0; i < d.length; i += 4, p++){
+      // 彩色噪点：R/B 反向、G 小幅；亮度基本不动
+      const a = (rr() * 2 - 1) * amp;
+      const b = (rr() * 2 - 1) * amp;
+      d[i] = clamp(d[i] + a, 0, 255);
+      d[i + 1] = clamp(d[i + 1] + (a + b) * .28, 0, 255);
+      d[i + 2] = clamp(d[i + 2] + b, 0, 255);
+    }
+    raw = canvasFromImage(img);
+    after = canvasFromImage(filterImage(img, { T: 1023, radius: 3, passesV: 1, passesH: 1 }).img);
+    lastNoiseAt = performance.now();
+    lastNoiseIso = iso;
+    drawNoise();
+  }
+  function drawNoise(){
+    const { ctx, w, h } = fitCanvas(noiseCv);
+    if (!w || !raw) return;
+    ctx.fillStyle = '#060a0f'; ctx.fillRect(0, 0, w, h);
+    const half = Math.floor(w / 2);
+    ctx.drawImage(raw, 0, 0, half, h);
+    ctx.drawImage(after, half, 0, w - half, h);
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(half, 0, 1, h);
+    ctx.strokeStyle = 'rgba(148,163,184,.2)'; ctx.lineWidth = 1; ctx.strokeRect(.5, .5, w - 1, h - 1);
+  }
+  function updateUI(){
+    const n = Math.round(iso);
+    isoEl.textContent = n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n);
+    const tt = tOf(iso);
+    const label = tt < .22 ? '很少' : tt < .44 ? '少' : tt < .68 ? '中' : '很多';
+    noiseText.textContent = label;
+    noiseText.className = tt < .44 ? 'green' : tt < .68 ? 'amber' : 'red';
+    let v;
+    if (iso < 500) v = '净损失：噪点很少，降噪仍然 100%';
+    else if (iso < 3000) v = '不划算：噪点中等，降噪仍然 100%';
+    else v = '有必要，但颜色细节照样被抹';
+    verdict.textContent = 'ISO ' + n + '：' + v;
+    verdict.style.color = iso < 3000 ? 'var(--red-hi)' : 'var(--muted)';
+    slider.value = Math.round(isoToSlider(iso));
+  }
+  function drawChart(){
+    const { ctx, w, h } = fitCanvas(chart);
+    if (!w) return;
+    ctx.fillStyle = '#070b10'; ctx.fillRect(0, 0, w, h);
+    const L = Math.max(38, w * .07), R = 10, T = 20, B = 24;
+    const cw = w - L - R, ch = h - T - B;
+    const xFor = v => L + cw * tOf(v);
+    const yFor = v => T + ch * (1 - v / 100);
+    // 网格
+    ctx.strokeStyle = 'rgba(148,163,184,.1)'; ctx.lineWidth = 1;
+    for (let v = 0; v <= 100; v += 25){
+      const y = yFor(v);
+      ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(w - R, y); ctx.stroke();
+    }
+    const isoTicks = [100, 400, 1600, 6400, 12800];
+    for (const v of isoTicks){
+      const x = xFor(v);
+      ctx.strokeStyle = 'rgba(148,163,184,.08)';
+      ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, h - B); ctx.stroke();
+      ctx.fillStyle = 'rgba(148,163,184,.58)';
+      ctx.font = '7px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(v >= 1000 ? (v / 1000) + 'k' : String(v), x, h - B + 12);
+    }
+    // 标签
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(148,163,184,.55)';
+    ctx.font = '7px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.fillText('降噪强度', L, 12);
+    for (const v of [0, 50, 100]){
+      ctx.textAlign = 'right';
+      ctx.fillText(v + '%', L - 5, yFor(v) + 2.5);
+    }
+    // 正常设计：随 ISO 上升
+    const ideal = v => 8 + 88 * Math.pow(tOf(v), .85);
+    // 松下实际：固定
+    const actual = 98;
+    // 降噪过剩区域
+    ctx.beginPath();
+    ctx.moveTo(L, yFor(actual));
+    ctx.lineTo(w - R, yFor(actual));
+    for (let x = w - R; x >= L; x -= 3){
+      const isoAt = MIN * Math.pow(MAX / MIN, (x - L) / cw);
+      ctx.lineTo(x, yFor(ideal(isoAt)));
+    }
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(239,68,68,.075)';
+    ctx.fill();
+    // 虚线 ideal
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = 'rgba(34,197,94,.78)'; ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    for (let x = L; x <= w - R; x += 2){
+      const isoAt = MIN * Math.pow(MAX / MIN, (x - L) / cw);
+      const y = yFor(ideal(isoAt));
+      if (x === L) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
+    // 实际线
+    ctx.strokeStyle = 'rgba(245,158,11,.92)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(L, yFor(actual)); ctx.lineTo(w - R, yFor(actual)); ctx.stroke();
+    // 当前 ISO
+    const cx = xFor(iso), iy = yFor(ideal(iso)), ay = yFor(actual);
+    ctx.save();
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = 'rgba(255,255,255,.32)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(cx, T); ctx.lineTo(cx, h - B); ctx.stroke();
+    ctx.restore();
+    // 当前差距括号
+    const gap = actual - ideal(iso);
+    if (gap > 8){
+      const bx = cx + 8;
+      ctx.strokeStyle = 'rgba(239,68,68,.7)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(bx, iy); ctx.lineTo(bx, ay); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx - 3, iy); ctx.lineTo(bx + 3, iy); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(bx - 3, ay); ctx.lineTo(bx + 3, ay); ctx.stroke();
+      ctx.fillStyle = 'rgba(255,139,139,.9)';
+      ctx.font = '7px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('−' + Math.round(gap), bx + 5, (iy + ay) / 2 + 2.5);
+    }
+    // 圆点
+    ctx.fillStyle = '#0a0e14';
+    ctx.strokeStyle = 'rgba(34,197,94,.95)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(cx, iy, 4, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(245,158,11,.95)';
+    ctx.beginPath(); ctx.arc(cx, ay, 4, 0, TAU); ctx.fill(); ctx.stroke();
+    // 顶部小字
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(245,158,11,.9)';
+    ctx.fillText('实际：固定 100%', w - R, 12);
+    ctx.fillStyle = 'rgba(34,197,94,.8)';
+    ctx.fillText('正常设计：随 ISO 上升', w - R, 21);
+    // V-Log 基准
+    const bx = xFor(640);
+    ctx.save(); ctx.setLineDash([2, 4]);
+    ctx.strokeStyle = 'rgba(148,163,184,.3)';
+    ctx.beginPath(); ctx.moveTo(bx, T); ctx.lineTo(bx, h - B); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(148,163,184,.55)';
+    ctx.textAlign = 'center';
+    ctx.fillText('640 基准', bx, h - B + 12);
+  }
+  function enter(){
+    iso = 640; manual = REDUCED;
+    updateUI();
+    refreshNoise();
+    drawChart();
+  }
+  function update(t, dt, playing){
+    if (!manual && !REDUCED){
+      iso = autoIso(t);
+      updateUI();
+    }
+    drawChart();
+    if (playing && performance.now() - lastNoiseAt > 100){
+      refreshNoise();
+    }
+  }
+  slider.addEventListener('input', function(){
+    manual = true;
+    iso = Math.round(sliderToIso(Number(slider.value)));
+    updateUI();
+    window.__cnrBump && window.__cnrBump();
+    refreshNoise();
+    drawChart();
+  });
+  return { enter, update };
+})();
+
+/* =============================================================================
+   07b / 第七幕：普通风格最高档被抄了七遍
+   ============================================================================= */
+const scene7 = (function(){
+  const ordEl = $('#s7pOrd'), vlogEl = $('#s7pVlog'), slider = $('#s7pIso');
+  const isoLabel = $('#s7pIsoLabel'), readout = $('#s7pReadout');
+  const copyline = $('#s7pCopyline'), stamp = $('#s7pStamp'), beam = $('#s7pBeam');
+  const ORD = [512, 570, 630, 700, 790, 900, 1023];
+  const ISO_LABELS = ['ISO 100', 'ISO 200', 'ISO 400', 'ISO 800', 'ISO 1600', 'ISO 6400', 'ISO 12800'];
+  let built = false, manual = false, ordRows = [], vlogRows = [];
+  let lastPos = -1, lastFill = -1, done = false;
+
+  function rowHTML(i, value, width){
+    return '<span class="pnode">' + i + '</span>'
+      + '<span class="s7p-bar"><i style="width:' + width + '%"></i></span>'
+      + '<span class="s7p-val">' + value + '</span>';
+  }
+  function build(){
+    ordRows = []; vlogRows = [];
+    for (let i = 0; i < 7; i++){
+      const o = document.createElement('div');
+      o.className = 's7p-row' + (i === 6 ? ' is-top' : '');
+      const ov = i === 0 ? '512' : i === 6 ? '1023' : '—';
+      o.innerHTML = rowHTML(i, ov, ORD[i] / 1023 * 100);
+      o.title = i === 6 ? '普通风格 · 最高 ISO 节点 6：1023 / 768 / 512 / 256' : '普通风格 · 节点 ' + i + '（中间为示意）';
+      ordEl.appendChild(o); ordRows.push(o);
+
+      const v = document.createElement('div');
+      v.className = 's7p-row';
+      v.innerHTML = rowHTML(i, '—', 0);
+      v.title = 'V-Log V2.0+：7 个节点都是 1023 / 768 / 512 / 256';
+      vlogEl.appendChild(v); vlogRows.push(v);
+    }
+    built = true;
+  }
+  function fillVlog(n){
+    if (n === lastFill) return;
+    lastFill = n;
+    vlogRows.forEach((row, i) => {
+      const fill = row.querySelector('.s7p-bar i');
+      const val = row.querySelector('.s7p-val');
+      if (i < n){
+        row.classList.add('is-copied');
+        fill.style.width = '100%';
+        val.textContent = '1023';
+      } else {
+        row.classList.remove('is-copied');
+        fill.style.width = '0%';
+        val.textContent = '—';
+      }
+    });
+  }
+  function setDone(){
+    if (done) return;
+    done = true;
+    beam.classList.remove('hot');
+    copyline.classList.add('hot');
+    copyline.textContent = '节点 6 已复制到 7 个节点：1023 / 768 / 512 / 256 + 1023 / 480 / 120 / 60。';
+    stamp.classList.add('show');
+  }
+  function setPos(pos){
+    pos = clamp(pos, 0, 6);
+    if (pos === lastPos) return;
+    lastPos = pos;
+    slider.value = pos;
+    isoLabel.textContent = ISO_LABELS[pos];
+    ordRows.forEach((r, i) => r.classList.toggle('is-hot', i === pos));
+    if (pos === 0){
+      readout.innerHTML = '<b>ISO 100 · 普通：轻（512）</b> · V-Log：满（1023）';
+    } else if (pos === 6){
+      readout.innerHTML = '<b>ISO 12800 · 普通：重（1023）</b> · V-Log：还是满（1023）';
+    } else {
+      readout.innerHTML = '<b>' + ISO_LABELS[pos] + ' · 普通：随 ISO 上升（中间为示意）</b> · V-Log：仍然 1023';
+    }
+  }
+  function reset(){
+    done = false; lastPos = -1; lastFill = -1;
+    fillVlog(0);
+    setPos(0);
+    beam.classList.add('hot');
+    copyline.classList.remove('hot');
+    copyline.textContent = '把普通风格“最高 ISO”那一行，复制到 V-Log 的 7 个节点…';
+    stamp.classList.remove('show');
+  }
+  function enter(){
+    if (!built) build();
+    manual = REDUCED;
+    reset();
+    if (REDUCED){
+      fillVlog(7);
+      setDone();
+      setPos(6);
+    }
+  }
+  function update(t){
+    if (REDUCED){
+      if (lastFill !== 7){ fillVlog(7); setDone(); setPos(6); }
+      return;
+    }
+    if (manual) return;
+    if (t > 1.15) beam.classList.add('hot');
+    if (t > 1.7){
+      const n = clamp(Math.floor((t - 1.7) / .34) + 1, 0, 7);
+      fillVlog(n);
+      if (n >= 7) setDone();
+    }
+    let pos;
+    if (t < 5.4) pos = 0;
+    else if (t < 9.5) pos = Math.round(6 * smoothstep(5.4, 9.5, t));
+    else if (t < 12.5) pos = 6;
+    else if (t < 15.5) pos = Math.round(6 * (1 - smoothstep(12.5, 15.5, t)));
+    else pos = 0;
+    setPos(pos);
+  }
+  slider.addEventListener('input', function(){
+    manual = true;
+    fillVlog(7);
+    setDone();
+    setPos(Number(slider.value));
+    window.__cnrBump && window.__cnrBump();
+  });
+  return { enter, update };
+})();
+
+/* =============================================================================
+   08 / 第八幕：天平
+   ============================================================================= */
+const scene8 = (function(){
+  const cv = $('#s7canvas');
+  let entered = 0;
+
+  function drawPan(ctx, ex, ey, drop, pw, ph, color, big, small, sub){
+    const cx = ex, cy = ey + drop;
+    // 链条
+    ctx.strokeStyle = 'rgba(148,163,184,.34)'; ctx.lineWidth = 1;
+    for (const dx of [-pw * .36, 0, pw * .36]){
+      ctx.beginPath(); ctx.moveTo(ex, ey); ctx.lineTo(cx + dx, cy - ph / 2); ctx.stroke();
+    }
+    // 盘
+    ctx.fillStyle = 'rgba(9,14,20,.96)';
+    ctx.strokeStyle = color; ctx.lineWidth = 1.5;
+    roundRect(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 7);
+    ctx.fill(); ctx.stroke();
+    // 顶部沿
+    ctx.strokeStyle = color; ctx.globalAlpha = .55;
+    ctx.beginPath(); ctx.moveTo(cx - pw * .3, cy - ph / 2 + 2); ctx.lineTo(cx + pw * .3, cy - ph / 2 + 2); ctx.stroke();
+    ctx.globalAlpha = 1;
+    // 文案
+    ctx.textAlign = 'center';
+    ctx.fillStyle = color;
+    ctx.font = '700 ' + Math.round(Math.max(12, pw * .13)) + 'px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.fillText(big, cx, cy - 1);
+    ctx.fillStyle = 'rgba(226,232,240,.82)';
+    ctx.font = Math.round(Math.max(7, pw * .062)) + 'px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.fillText(small, cx, cy + ph * .22);
+    ctx.fillStyle = 'rgba(148,163,184,.58)';
+    ctx.font = Math.round(Math.max(6, pw * .05)) + 'px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.fillText(sub, cx, cy + ph * .42);
+  }
+
+  function draw(t){
+    const { ctx, w, h } = fitCanvas(cv);
+    if (!w) return;
+    ctx.fillStyle = '#060a0f'; ctx.fillRect(0, 0, w, h);
+    // 背景网格
+    ctx.strokeStyle = 'rgba(148,163,184,.055)'; ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 36){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 36){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+    const px = w * .5, py = h * .25, L = w * .285, drop = h * .34;
+    const reveal = REDUCED ? 1 : smoothstep(2.4, 5.0, t);
+    const ang = (-9 + 21 * reveal) * Math.PI / 180;
+    const exL = px - L * Math.cos(ang), eyL = py - L * Math.sin(ang);
+    const exR = px + L * Math.cos(ang), eyR = py + L * Math.sin(ang);
+    // 底座阴影
+    ctx.fillStyle = 'rgba(0,0,0,.35)';
+    ctx.beginPath(); ctx.ellipse(px, h * .91, w * .18, h * .035, 0, 0, TAU); ctx.fill();
+    // 支架
+    ctx.strokeStyle = 'rgba(148,163,184,.45)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px, h * .86); ctx.stroke();
+    ctx.fillStyle = '#111923';
+    ctx.strokeStyle = 'rgba(148,163,184,.34)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(px - w * .09, h * .88); ctx.lineTo(px + w * .09, h * .88); ctx.lineTo(px + w * .035, h * .8); ctx.lineTo(px - w * .035, h * .8); ctx.closePath();
+    ctx.fill(); ctx.stroke();
+    // 横梁
+    const beam = ctx.createLinearGradient(exL, eyL, exR, eyR);
+    beam.addColorStop(0, 'rgba(148,163,184,.45)');
+    beam.addColorStop(.5, 'rgba(245,158,11,.8)');
+    beam.addColorStop(1, 'rgba(148,163,184,.45)');
+    ctx.strokeStyle = beam; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(exL, eyL); ctx.lineTo(exR, eyR); ctx.stroke();
+    ctx.strokeStyle = 'rgba(7,11,17,.9)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(exL, eyL); ctx.lineTo(exR, eyR); ctx.stroke();
+    // 端点
+    for (const [x, y] of [[exL, eyL], [exR, eyR]]){
+      ctx.fillStyle = '#0a0e14'; ctx.strokeStyle = 'rgba(245,158,11,.7)'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(x, y, 3.4, 0, TAU); ctx.fill(); ctx.stroke();
+    }
+    // 支点
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(px, py, 5, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(245,158,11,.16)';
+    ctx.beginPath(); ctx.arc(px, py, 11, 0, TAU); ctx.fill();
+    // 左盘：官方看到的
+    const pw = Math.min(150, w * .27), ph = Math.max(44, h * .16);
+    drawPan(ctx, exL, eyL, drop, pw, ph, '#22c55e', '−6.9 dB', '色噪', '松下的报表');
+    // 右盘：没进报表的代价
+    drawPan(ctx, exR, eyR, drop, pw, ph, '#ef4444', '−8.0 dB', '颜色细节', '你的画面');
+    // 盖子
+    if (reveal < .995){
+      const cx = exR, cy = eyR + drop;
+      ctx.save();
+      ctx.globalAlpha = 1 - reveal;
+      ctx.fillStyle = 'rgba(9,13,19,.96)';
+      roundRect(ctx, cx - pw / 2 - 2, cy - ph / 2 - 2, pw + 4, ph + 4, 8); ctx.fill();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(245,158,11,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(245,158,11,.8)';
+      ctx.textAlign = 'center';
+      ctx.font = '700 ' + Math.round(ph * .48) + 'px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+      ctx.fillText('?', cx, cy + ph * .12);
+      ctx.fillStyle = 'rgba(148,163,184,.6)';
+      ctx.font = '7px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+      ctx.fillText('没被称的那一边', cx, cy + ph * .36);
+      ctx.restore();
+    }
+    // 角标
+    ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(34,197,94,.72)';
+    ctx.font = '8px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.fillText('官方 KPI', 12, 16);
+    ctx.textAlign = 'right';
+    ctx.fillStyle = 'rgba(239,68,68,.72)';
+    ctx.fillText('用户 KPI', w - 12, 16);
+    // 中央说明
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(148,163,184,.6)';
+    ctx.font = '8px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.fillText('同一幅画面 · 两种度量', px, h * .955);
+    // 天平平衡提示
+    if (reveal > .96){
+      ctx.fillStyle = 'rgba(239,68,68,.8)';
+      ctx.font = '7.5px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+      ctx.fillText('代价出现，秤就翻过去了', px, h * .07);
+    }
+  }
+  function enter(){
+    entered = 0;
+  }
+  function update(t){
+    draw(t);
+  }
+  return { enter, update };
+})();
+
+/* =============================================================================
+   09b / 第九幕：卡片
+   ============================================================================= */
+const scene9 = (function(){
+  const cards = $$('.s8-card');
+  let hot = -1, manual = false;
+  function clear(){
+    cards.forEach(c => c.classList.remove('is-hot', 'is-click'));
+    hot = -1;
+    manual = false;
+  }
+  function enter(){
+    clear();
+  }
+  function update(t){
+    if (REDUCED || manual) return;
+    const n = Math.floor(t / 3.2) % cards.length;
+    if (n === hot) return;
+    hot = n;
+    cards.forEach((c, i) => c.classList.toggle('is-hot', i === n));
+  }
+  cards.forEach((c, i) => {
+    c.addEventListener('click', function(){
+      manual = true;
+      hot = -1;
+      cards.forEach(x => x.classList.remove('is-hot', 'is-click'));
+      c.classList.add('is-click');
+      window.__cnrBump && window.__cnrBump();
+    });
+  });
+  return { enter, update };
+})();
+
+/* =============================================================================
+   10 / 播放控制、分幕、进度、键盘
+   ============================================================================= */
+const scenes = $$('.scene');
+const modules = [scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9];
+const META = [
+  { name: '两种颜色', title: '颜色里混着真实纹理和彩色噪点' },
+  { name: '邻居比对', title: '像，就抹；不像，就留' },
+  { name: '阈值', title: '阈值就是相机的宽容度' },
+  { name: '两个版本', title: 'V1.1 横竖一样重，V2.0 只抹一个方向' },
+  { name: '实际画面', title: '不糊，但掉色' },
+  { name: 'ISO', title: '和 ISO 完全无关' },
+  { name: '最高档', title: '把普通风格最高 ISO 的那一行抄了七遍' },
+  { name: '两本账', title: '为什么官方说“改善”' },
+  { name: '怎么办', title: '已经拍进去的，后期救不回来' }
+];
+const DURATIONS = [21000, 23000, 27000, 26000, 30000, 27000, 28000, 25000, 24000];
+const N = modules.length;
+let sceneIndex = 0, elapsed = 0, playing = !REDUCED, lastTs = 0;
+let active = null, notesOpen = false, wasPlayingBeforeNotes = false;
+
+const chapters = $('#chapters');
+const progressFill = $('#progressFill');
+const sceneCount = $('#sceneCount');
+const playBtn = $('#playBtn'), playIcon = $('#playIcon'), playLabel = $('#playLabel');
+const prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn'), replayBtn = $('#replayBtn');
+
+const ICON_PAUSE = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+const ICON_PLAY = '<path d="M8 5l11 7-11 7z"/>';
+const ICON_REPLAY = '<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+
+function buildChapters(){
+  META.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chapter';
+    b.dataset.index = i;
+    b.setAttribute('role', 'tab');
+    b.title = m.title + '（' + (i + 1) + '/' + N + '）';
+    b.innerHTML = '<span class="ch-num">' + String(i + 1).padStart(2, '0') + '</span><span class="ch-name">' + m.name + '</span>';
+    b.addEventListener('click', function(){ activateScene(i); });
+    chapters.appendChild(b);
+  });
+}
+function updateChapters(){
+  const bs = chapters.children;
+  for (let i = 0; i < bs.length; i++){
+    bs[i].classList.toggle('is-current', i === sceneIndex);
+    bs[i].classList.toggle('is-done', i < sceneIndex);
+    bs[i].setAttribute('aria-selected', i === sceneIndex ? 'true' : 'false');
+  }
+}
+function updateProgress(){
+  const dur = DURATIONS[sceneIndex] || 1;
+  const frac = clamp(elapsed / dur, 0, 1);
+  progressFill.style.width = (((sceneIndex + frac) / N) * 100).toFixed(2) + '%';
+}
+let lastTransportKey = '';
+function updateTransport(){
+  const atEnd = sceneIndex === N - 1 && elapsed >= DURATIONS[N - 1] - 20;
+  if (REDUCED){
+    playBtn.disabled = true;
+    playBtn.title = '系统已开启“减少动态效果”；请用方向键 / 章节按钮切幕';
+  }
+  const key = playing + '|' + atEnd + '|' + sceneIndex;
+  if (key === lastTransportKey) return;
+  lastTransportKey = key;
+  if (playing){
+    playIcon.innerHTML = ICON_PAUSE;
+    playLabel.textContent = '暂停';
+    playBtn.setAttribute('aria-label', '暂停自动播放');
+  } else {
+    playIcon.innerHTML = atEnd ? ICON_REPLAY : ICON_PLAY;
+    playLabel.textContent = atEnd ? '重播' : '播放';
+    playBtn.setAttribute('aria-label', atEnd ? '从头重播' : '继续自动播放');
+  }
+  prevBtn.disabled = sceneIndex === 0;
+  nextBtn.disabled = sceneIndex === N - 1;
+  sceneCount.textContent = String(sceneIndex + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+}
+function setPlaying(v){
+  playing = !!v && !REDUCED;
+  app.classList.toggle('is-paused', !playing);
+  lastTs = performance.now();
+  updateTransport();
+}
+function activateScene(i, opts){
+  i = clamp(i, 0, N - 1);
+  sceneIndex = i;
+  elapsed = 0;
+  sceneElsSetActive(i);
+  if (active && active.leave){ try { active.leave(); } catch (e) {} }
+  active = modules[i];
+  if (active && active.enter){
+    try { active.enter(); } catch (e) { console.error('scene enter failed', i, e); }
+  }
+  const el = scenes[i];
+  el.scrollTop = 0;
+  updateChapters(); updateTransport(); updateProgress();
+  if (!opts || !opts.silentHash){
+    try { history.replaceState(null, '', '#act-' + (i + 1)); } catch (e) {}
+  }
+}
+function sceneElsSetActive(i){
+  scenes.forEach((el, j) => {
+    el.classList.toggle('is-active', j === i);
+    el.setAttribute('aria-hidden', j === i ? 'false' : 'true');
+  });
+}
+function bumpTimer(){
+  elapsed = 0;
+  updateProgress();
+}
+window.__cnrBump = bumpTimer;
+
+function goRelative(delta){
+  const next = clamp(sceneIndex + delta, 0, N - 1);
+  if (next === sceneIndex) return;
+  activateScene(next);
+}
+function togglePlay(){
+  if (REDUCED) return;
+  if (sceneIndex === N - 1 && elapsed >= DURATIONS[N - 1] - 30){
+    activateScene(0);
+    setPlaying(true);
+    return;
+  }
+  setPlaying(!playing);
+}
+function replayCurrent(){
+  activateScene(sceneIndex);
+  if (!REDUCED) setPlaying(true);
+}
+function restartAll(){
+  activateScene(0);
+  if (!REDUCED) setPlaying(true);
+}
+
+function tick(now){
+  if (!lastTs) lastTs = now;
+  let dt = now - lastTs;
+  lastTs = now;
+  if (dt < 0) dt = 0;
+  if (dt > 90) dt = 90;
+  if (playing && !notesOpen){
+    elapsed += dt;
+    const dur = DURATIONS[sceneIndex];
+    if (elapsed >= dur){
+      if (sceneIndex < N - 1){
+        activateScene(sceneIndex + 1);
+      } else {
+        elapsed = dur;
+        setPlaying(false);
+      }
+    }
+  }
+  if (active && active.update){
+    try { active.update(elapsed / 1000, dt / 1000, playing); }
+    catch (e) { console.error('scene update failed', sceneIndex, e); }
+  }
+  updateProgress();
+  updateTransport();
+  requestAnimationFrame(tick);
+}
+
+/* =============================================================================
+   11 / 弹层、Tooltip、键盘
+   ============================================================================= */
+const notesOverlay = $('#notesOverlay');
+const notesPanel = $('#notesPanel');
+const notesBtn = $('#notesBtn');
+const notesClose = $('#notesClose');
+let notesCloseTimer = 0;
+
+function openNotes(){
+  if (notesOpen) return;
+  clearTimeout(notesCloseTimer);
+  notesOpen = true;
+  wasPlayingBeforeNotes = playing;
+  if (playing) setPlaying(false);
+  notesOverlay.hidden = false;
+  notesClose.focus();
+  app.setAttribute('aria-hidden', 'true');
+  requestAnimationFrame(function(){ notesOverlay.classList.add('open'); });
+}
+function closeNotes(){
+  if (!notesOpen) return;
+  notesOpen = false;
+  notesOverlay.classList.remove('open');
+  app.removeAttribute('aria-hidden');
+  notesCloseTimer = window.setTimeout(function(){
+    notesOverlay.hidden = true;
+    if (wasPlayingBeforeNotes && !REDUCED) setPlaying(true);
+    wasPlayingBeforeNotes = false;
+    notesBtn.focus();
+  }, 220);
+}
+notesBtn.addEventListener('click', openNotes);
+notesClose.addEventListener('click', closeNotes);
+notesOverlay.addEventListener('click', function(e){ if (e.target === notesOverlay) closeNotes(); });
+
+function trapFocus(e){
+  if (!notesOpen || e.key !== 'Tab') return;
+  const f = $$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])', notesPanel)
+    .filter(el => !el.disabled && el.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+}
+
+document.addEventListener('keydown', function(e){
+  if (notesOpen){
+    if (e.key === 'Escape'){ e.preventDefault(); closeNotes(); }
+    trapFocus(e);
+    return;
+  }
+  const tag = (e.target && e.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+  if (e.code === 'Space' || e.key === ' '){
+    if (tag === 'button' || tag === 'a') return;
+    e.preventDefault(); togglePlay(); return;
+  }
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown'){
+    if (tag === 'button' || tag === 'a') return;
+    e.preventDefault(); goRelative(1); return;
+  }
+  if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp'){
+    if (tag === 'button' || tag === 'a') return;
+    e.preventDefault(); goRelative(-1); return;
+  }
+  if (k === 'Home'){ e.preventDefault(); activateScene(0); return; }
+  if (k === 'End'){ e.preventDefault(); activateScene(N - 1); return; }
+  if (k === '?' || k === 'h' || k === 'H'){ e.preventDefault(); openNotes(); return; }
+  if (k === 'Escape'){ return; }
+  if (k === 'r' || k === 'R'){
+    e.preventDefault();
+    if (e.shiftKey) restartAll(); else replayCurrent();
+    return;
+  }
+  if (/^[1-9]$/.test(k)){ e.preventDefault(); activateScene(Number(k) - 1); }
+});
+
+playBtn.addEventListener('click', togglePlay);
+prevBtn.addEventListener('click', function(){ goRelative(-1); });
+nextBtn.addEventListener('click', function(){ goRelative(1); });
+replayBtn.addEventListener('click', replayCurrent);
+
+/* Tooltip */
+const tooltip = $('#tooltip'), tipTitle = $('#tipTitle'), tipBody = $('#tipBody');
+let tipTimer = 0;
+function hideTip(){
+  tooltip.classList.remove('is-visible');
+  tipTimer = window.setTimeout(function(){ tooltip.hidden = true; }, 150);
+}
+function showTip(el, x, y){
+  clearTimeout(tipTimer);
+  const parts = (el.getAttribute('data-tip') || '').split('|');
+  tipTitle.textContent = parts[0] || '';
+  tipBody.textContent = parts[1] || '';
+  tooltip.hidden = false;
+  tooltip.classList.add('is-visible');
+  const pad = 12;
+  const r = tooltip.getBoundingClientRect();
+  let left = x + 14, top = y + 14;
+  if (left + r.width > window.innerWidth - pad) left = x - r.width - 12;
+  if (top + r.height > window.innerHeight - pad) top = y - r.height - 12;
+  tooltip.style.left = Math.max(pad, left) + 'px';
+  tooltip.style.top = Math.max(pad, top) + 'px';
+}
+let tipTarget = null;
+document.addEventListener('pointerover', function(e){
+  const el = e.target.closest('[data-tip]');
+  if (!el || el === tipTarget) return;
+  tipTarget = el;
+  showTip(el, e.clientX, e.clientY);
+});
+document.addEventListener('pointermove', function(e){
+  if (!tipTarget) return;
+  const el = e.target.closest('[data-tip]');
+  if (el !== tipTarget){ hideTip(); tipTarget = null; return; }
+  showTip(el, e.clientX, e.clientY);
+});
+document.addEventListener('pointerout', function(e){
+  if (!tipTarget) return;
+  if (e.relatedTarget && tipTarget.contains(e.relatedTarget)) return;
+  hideTip(); tipTarget = null;
+});
+document.addEventListener('pointerdown', function(e){
+  if (e.pointerType === 'touch'){
+    const el = e.target.closest('[data-tip]');
+    if (el){ showTip(el, e.clientX, e.clientY); clearTimeout(tipTimer); tipTimer = window.setTimeout(hideTip, 3200); }
+  }
+});
+window.addEventListener('scroll', hideTip, true);
+window.addEventListener('resize', hideTip);
+
+/* =============================================================================
+   12 / 启动
+   ============================================================================= */
+buildChapters();
+setPlaying(!REDUCED);
+let initial = 0;
+const hm = (location.hash || '').match(/act-(\d{1,2})/);
+if (hm) initial = clamp(Number(hm[1]) - 1, 0, N - 1);
+activateScene(initial);
+updateTransport();
+updateProgress();
+requestAnimationFrame(function(ts){
+  lastTs = ts;
+  requestAnimationFrame(tick);
+});
+})();
+</script>
+</body>
+</html>
