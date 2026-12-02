@@ -6,10 +6,14 @@ firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **2026-12-01 deep-dive series:** 30 Chinese-language reports are indexed in
-> [docs/README.md](docs/README.md) — firmware walkthrough, key recovery (key withheld), PDAF gating,
-> IMX410 readout modes, colour-pipeline diff, hidden features — plus two interactive explainers in
-> [visual/](visual/).
+> **Chinese research series — two batches, 44 reports.** Full index: [docs/README.md](docs/README.md)
+> and [docs/INDEX.md](docs/INDEX.md).
+> *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
+> IMX410 readout modes, colour-pipeline diff, hidden features.
+> *Batch 2 (2026-12-02, 14 reports)* — QEMU emulator running the real S5M2X firmware, the VeriSilicon
+> NBG model format and the Acuity toolchain that produces it, DFD-off / PDAF-only patches, ARRI LogC3
+> and Leica portability studies, a user manual and a one-page summary.
+> Two interactive explainers live in [visual/](visual/), an emulator screenshot in [images/](images/).
 
 ---
 
@@ -362,8 +366,11 @@ most directly saves other people time.
 │   ├── 19-s5-userspace-reverse.md  S5 cam.fcgi/psm/ptpip: what transfers
 │   ├── 20-remaining-directions.md    what is left, ranked
 │   ├── 21-config-write-bypass.md   0x9422 writes what 0x9403 refuses ★
-│   ├── README.md                   index for the 2026-12-01 Chinese deep-dive series
-│   └── 127..158-*.md               30 Chinese reports (see docs/README.md)
+│   ├── README.md                   two-batch Chinese series index (44 reports)
+│   ├── INDEX.md                    classified index: one-liners, key findings, status
+│   └── 127..173-*.md               44 Chinese reports (see docs/README.md)
+├── images/
+│   └── 166-s5m2-emulator-lcd.png   emulator first-boot screenshot (960x640)
 ├── visual/
 │   ├── pdaf-explained.html         11-act PDAF animation (Chinese)
 │   └── ai-af-dataflow.html         AI-AF data-flow diagram (Chinese)

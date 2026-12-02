@@ -5,9 +5,13 @@
 
 [English README](README.md)
 
-> **2026-12-01 深度研究系列：** 30 份中文报告见 [docs/README.md](docs/README.md)（固件逐部分详解、
-> 密钥收编〔本体已脱敏〕、PDAF 门控、IMX410 读出模式、色彩管线差分、隐藏功能），另有两个交互式
-> 讲解页面在 [visual/](visual/)。
+> **中文研究系列（两批，共 44 份）：** 完整索引见 [docs/README.md](docs/README.md) 与
+> [docs/INDEX.md](docs/INDEX.md)。
+> *第一批 2026-12-01（30 份）*：固件逐部分详解、密钥收编〔本体已脱敏〕、PDAF 门控、IMX410 读出模式、
+> 色彩管线差分、隐藏功能。
+> *第二批 2026-12-02（14 份）*：用 QEMU 跑真机 S5M2X 固件的模拟器、VeriSilicon NBG 模型格式与能产出它的
+> Acuity 工具链、关 DFD 走纯 PDAF 的补丁、ARRI LogC3 与徕卡系统移植可行性、使用手册与一页纸总结。
+> 另有两个交互式讲解页面在 [visual/](visual/)，一张模拟器截图在 [images/](images/)。
 
 ---
 
