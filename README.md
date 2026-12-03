@@ -6,7 +6,7 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **Chinese research series — eight batches, 137 reports.** Full index: [docs/README.md](docs/README.md)
+> **Chinese research series — eight batches, 138 reports.** Full index: [docs/README.md](docs/README.md)
 > and [docs/INDEX.md](docs/INDEX.md).
 > *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
 > IMX410 readout modes, colour-pipeline diff, hidden features.
@@ -31,10 +31,11 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 > (8 GiB physical / 6 GiB address space); a **redrawn 0x48 accessibility map** (the non-secure world
 > sees only a 2 GiB window); the three EL3 stub defects pinned down; a flash-fault triage report;
 > and the batch-5 archive note (public edition).
-> *Batch 8 (2026-12-03, late; 8 reports + 244 update)* — **4 KiB / 4 sessions / ≈8 s to the key**
+> *Batch 8 (2026-12-03, late; 9 reports + 244 update)* — **4 KiB / 4 sessions / ≈8 s to the key**
 > (the key sits at `window+0xB90`), the **TrustZone `0x4_80000000` boundary**, a 1000-slot SMU ledger,
 > an 8 GiB usage audit, the emulator synced to `eeb9469`, a QEMU check of the factory `.upd` recovery
-> channel (still returns `0xC201`), the first `blindkey.py fetch` hardware run, and the S1R2 audit.
+> channel (still returns `0xC201`), the first `blindkey.py fetch` hardware run, the S1R2 audit, and
+> **SD-card boot** (U-Boot layer workable; Boot ROM still not).
 > Six interactive explainers live in [visual/](visual/), twelve figures in [images/](images/).
 
 ---
@@ -91,7 +92,7 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
 | Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
 | Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 137 public | numbered 126–261 (1–125 are earlier internal records, not published) |
+| Reports | ✅ 138 public | numbered 126–262 (1–125 are earlier internal records, not published) |
 
 ---
 
@@ -379,6 +380,11 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
 - **S1R2 audit**: removed copied 114-word / 36-session / 928-frame parameters; the recipe is now
   190/260 words, one process per session, no USB reset; `blindkey.py selftest` 15/15.
   → [docs/261](docs/261-S1R2影响审计与清理.md)
+- **SD-card boot has two layers**: at the U-Boot layer it is practical — patch only the U-Boot
+  inside `program`, use an MBR+FAT32 rescue card with the official `kernel.gz`/DTB, and QEMU
+  reaches `Starting kernel ...`; no card falls back to NAND. At the Boot ROM layer it is still
+  unusable: loader1 only reads NAND and has no SD header fields, and the retail MDR is NAND.
+  → [docs/262](docs/262-SD卡启动系统深挖.md)
 
 ---
 
@@ -485,7 +491,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 ├── README.zh-CN.md           Chinese translation
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (eight batches, 137 reports)
+│   ├── README.md             Chinese series index (eight batches, 138 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
@@ -494,7 +500,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── 202..229-*.md         batch 4 (23 Chinese reports)
 │   ├── 235..250-*.md         batch 5 (30 Chinese reports)
 │   ├── 230/231/234/251..253  batch 6 (6 Chinese reports)
-│   └── 254..261-*.md         batch 8 (8 Chinese reports; 244 updated)
+│   └── 254..262-*.md         batch 8 (9 Chinese reports; 244 updated)
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
 │   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
@@ -564,6 +570,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-03 | 235–250 (30) | **0x48 64-bit read**, **blind key sweep closed**, **recovery story corrected** (factory `.upd` rescues Linux/rootfs/program), 27-version feature archaeology (0 removals), 510 TCBs, de-Linux-ification study, 12-part system framework | `0caf738` |
 | 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `1f612e5` |
 | 2026-12-03 | 244 update + 254–261 (8) | **4 KiB / 4 sessions / ≈8 s key recovery**, **TrustZone boundary**, 1000-slot SMU ledger, 8 GiB usage audit, emulator `eeb9469`, recovery-channel QEMU (`0xC201`), blindkey hardware run, S1R2 audit; `tools/blindkey` 1.1.0 | `eceea4f` |
+| 2026-12-03 | 262 (follow-up) | **SD-card boot deep dive**: loader1 reads NAND only and has no SD header fields; the U-Boot layer can boot from an MBR+FAT32 card with the stock `kernel.gz`/DTB; the Boot ROM SD path is still unproven | `PENDING` |
 
 ---
 
