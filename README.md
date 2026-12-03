@@ -1,4 +1,4 @@
-# LUMIX DC-S5M2X Research
+﻿# LUMIX DC-S5M2X Research
 
 Reverse engineering notes, format documentation and tooling for the **Panasonic LUMIX DC-S5M2X**
 (platform code **MC8223X**, also sold as **S5IIX**; Milbeaut **SC2006A/B** / pvc04v, 4× Cortex-A53,
@@ -608,7 +608,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `1f612e5` |
 | 2026-12-03 | 244 update + 254–261 (8) | **4 KiB / 4 sessions / ≈8 s key recovery**, **TrustZone boundary**, 1000-slot SMU ledger, 8 GiB usage audit, emulator `eeb9469`, recovery-channel QEMU (`0xC201`), blindkey hardware run, S1R2 audit; `tools/blindkey` 1.1.0 | `eceea4f` |
 | 2026-12-03 | 262 (follow-up) | **SD-card boot deep dive**: loader1 reads NAND only and has no SD header fields; the U-Boot layer can boot from an MBR+FAT32 card with the stock `kernel.gz`/DTB; the Boot ROM SD path is still unproven | `a7ef722` |
-| 2026-12-03 | 265 + af-research 000–004b (7) + 2 explainers | **450 MiB "unattributed" memory = address-space complement** (≈68 MiB real data, 308 hardware reads); **mode 18 vs 23** (horizontal merge kills PDAF); **13×5 is a geometric selector, not a downsample**; two patches = "build PD area when DFD is available"; **Nikon Z6 base `0x10000000` and module layout**; `pdaf-explained.html` 18 acts, new `memory-8g-explained.html` 15 acts | `BATCH9_CONTENT` |
+| 2026-12-03 | 265 + af-research 000–004b (7) + 2 explainers | **450 MiB "unattributed" memory = address-space complement** (≈68 MiB real data, 308 hardware reads); **mode 18 vs 23** (horizontal merge kills PDAF); **13×5 is a geometric selector, not a downsample**; two patches = "build PD area when DFD is available"; **Nikon Z6 base `0x10000000` and module layout**; `pdaf-explained.html` 18 acts, new `memory-8g-explained.html` 15 acts | `15b11e5` |
 
 ---
 

@@ -1,4 +1,4 @@
-# DC-S5M2X 研究文档总索引（126–265）
+﻿# DC-S5M2X 研究文档总索引（126–265）
 
 > 相机：Panasonic LUMIX DC-S5M2X（平台码 **MC8223X**，海外名 S5IIX；Socionext Milbeaut SC2006B，4×Cortex-A53）
 > 固件：V2.7 为主，V2.1 / V2.6 作对照
@@ -66,7 +66,7 @@
 | 第六次提交 | 6 份报告 + 两份 README + 本索引 + `docs/README`（`1f612e5`） | 见 252（第五批说明）；254 已在第八批发布 |
 | 第七次（计划） | 254–256（安全世界 / SMU / 模拟器） | 未单独提交，并入第八批 |
 | 第八次提交 | **9 份新报告 + 244 更新 + 1 张图 + 两份 README + 本索引 + `docs/README` + `tools/blindkey`**（`eceea4f` + `a7ef722`） | 254–262；见 263（本地归档说明） |
-| 第九次提交 | **1 份主系列报告（265）+ af-research 6 份 + 2 个 HTML 更新/新增 + 两份 README + 本索引 + `docs/README` + af-research 证据/脚本** | 见 267（本地归档说明）；本行在内容提交后补记 commit |
+| 第九次提交 | **1 份主系列报告（265）+ af-research 6 份 + 2 个 HTML 更新/新增 + 两份 README + 本索引 + `docs/README` + af-research 证据/脚本** | 见 267（本地归档说明）；内容提交 `15b11e5` |
 
 **状态图例**：✅ 已发布　⏸ 暂缓（不公开）　📄 本地（未发布）
 

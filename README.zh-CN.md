@@ -1,4 +1,4 @@
-# LUMIX DC-S5M2X 逆向研究
+﻿# LUMIX DC-S5M2X 逆向研究
 
 面向 **Panasonic LUMIX DC-S5M2X**（平台代号 **MC8223X**，海外名 S5IIX，Milbeaut **SC2006A/B** / pvc04v，
 4× Cortex-A53，Linux 4.19.124 + ThreadX RTOS）**V2.7 固件**的逆向记录、格式文档与工具集。
@@ -532,7 +532,7 @@ Linux / rootfs / `program` 砖有一条 RTOS 早期的原厂 `.upd` 全分区通
 | 2026-12-03 | 230 / 231 / 234 / 251–253（6 份） | **DDR 训练记录 `0x65F8` 定案**（8 GiB 物理 / 6 GiB 地址空间）、**0x48 非安全 2 GiB 窗口**（地图重绘）、EL3 stub 三版硬伤定案、闪光灯故障分流、第五批归档说明（公开版） | `1f612e5` |
 | 2026-12-03 | 244 更新 + 254–261（8 份） | **4 KiB / 4 会话 / ≈8 秒找钥匙**、**TrustZone 边界**、SMU 1000 槽账本、8 GiB 占用审计、模拟器 `eeb9469`、恢复通道 QEMU（`0xC201`）、blindkey 首跑、S1R2 审计；`tools/blindkey` 升到 1.1.0 | `eceea4f` |
 | 2026-12-03 | 262（补传 1 份） | **SD 卡启动系统深挖**：loader1 只走 NAND、无 SD 头字段；U-Boot 层可用 MBR+FAT32 + 官方 `kernel.gz`/DTB 从 SD 启动；Boot ROM 的 SD 路径仍未证 | `a7ef722` |
-| 2026-12-03 | 265 + af-research 000–004b（7 份）+ 2 个 HTML | **450 MiB“未归因内存”= 地址空间补集**（真实内容 ≈68 MiB，308 点真机扫描）；**mode 18 vs 23**（水平合并杀死 PDAF）；**13×5 是几何选择层、不是降采样**；两处补丁 = “DFD 可用时也建 PD 区”；**尼康 Z6 基址 `0x10000000` 与模块布局**；`pdaf-explained.html` 18 幕、新增 `memory-8g-explained.html` 15 幕 | `BATCH9_CONTENT` |
+| 2026-12-03 | 265 + af-research 000–004b（7 份）+ 2 个 HTML | **450 MiB“未归因内存”= 地址空间补集**（真实内容 ≈68 MiB，308 点真机扫描）；**mode 18 vs 23**（水平合并杀死 PDAF）；**13×5 是几何选择层、不是降采样**；两处补丁 = “DFD 可用时也建 PD 区”；**尼康 Z6 基址 `0x10000000` 与模块布局**；`pdaf-explained.html` 18 幕、新增 `memory-8g-explained.html` 15 幕 | `15b11e5` |
 
 ---
 
