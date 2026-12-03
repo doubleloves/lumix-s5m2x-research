@@ -1,0 +1,24 @@
+0037dc50: stp     x19, x20, [sp, #-0x20]!                     
+0037dc54: stp     x21, x30, [sp, #0x10]                       
+0037dc58: mov     x19, x0                                     
+0037dc5c: mov     x20, x1                                     
+0037dc60: mov     x2, #0x30d8                                 
+0037dc64: mov     x0, #0xaeac                                 
+0037dc68: add     x1, x19, x0                                 
+0037dc6c: add     x0, x20, #0xb0                              
+0037dc70: bl      #0x10a4                                     ; f_000010a4
+0037dc74: mov     x2, #0x30b                                  
+0037dc78: mov     x1, #0xdf86                                 
+0037dc7c: add     x1, x19, x1                                 
+0037dc80: mov     x3, #0x3188                                 
+0037dc84: add     x0, x20, x3                                 
+0037dc88: bl      #0x10a4                                     ; f_000010a4
+0037dc8c: add     x0, x19, #0xc, lsl #12                      
+0037dc90: ldrh    w0, [x0, #0x1f84]                           
+0037dc94: strh    w0, [x20, #0xa8]                            
+0037dc98: ldp     x21, x30, [sp, #0x10]                       
+0037dc9c: ldr     w0, [x19, #8]                               
+0037dca0: str     w0, [x20, #0xac]                            
+0037dca4: ldp     x19, x20, [sp], #0x20                       
+0037dca8: ret                                                 
+0037dcac: udf     #0                                          

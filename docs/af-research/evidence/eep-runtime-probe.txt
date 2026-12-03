@@ -1,0 +1,140 @@
+# 模拟器运行时 eep 探针记录（L2）
+
+日期：2026-12-03
+主机：209（QEMU 9.2.4 自制机器模型 `s5m2`）
+目的：在运行时读出 `18_eep_fix +0x56A0`，改写为 65，读回。
+结论：**未达成目标**。gdb 物理内存读写链路已打通，但 eep 参数块没有在扫描窗口里出现。
+下面是原始过程和读数，失败也记录，避免下一轮重复。
+
+---
+
+## 1. 环境与方法
+
+- S5M2X V2.7 全套组件：`x27/rtos_x27.bin`、`kernel_x27.img`、`dtb_x27_cam.dtb`、
+  `rfs1/2_x27.image`、`06_compress_pr.v27x.bin`。
+- 启动：`run.sh --camera-ui --display none`，`S5M2_RTOS_ANY=1`、`S5M2_GPU_VG=gc355`、
+  `S5M2_LENS_GPIO=4`，QMP + `-gdb tcp:127.0.0.1:<port>`。
+- 读内存：gdbstub `qSupported` → `Qqemu.PhyMemMode:1` → `m<addr>,<len>`；
+  写内存：`M<addr>,<len>:<hex>`。
+- 关键修正：set 包必须写成 `Qqemu.PhyMemMode:1`（带 `Q` 前缀），
+  否则 QEMU 回空包，后续读全是 `E22`（虚拟地址翻译失败）。
+
+## 2. S5M2X V2.7：卡在"相机 UI 不起来"
+
+### 2.1 第一次：`--rtos-payload` 被拒
+
+```
+qemu-system-aarch64: s5m2: '.../06_compress_pr.v27x.bin' does not contain a
+recognized stock compress_pr block
+```
+
+原因：当前 QEMU 构建把 V3.7 的 `S5M2_PAYLOAD_UNPACKED_SIZE/SIZE` 写死为
+`0x225C580 / 0xE176AD`；V2.7 容器头是 `0x227C200 / 0xE1942B`，哈希校验不过。
+
+### 2.2 第二次：`--rtos-lz4` 用了错误的块偏移
+
+先用 `0x200` 偏移截取，LZ4 解压失败（`-14783524`）。
+逐偏移尝试后确认：**V2.7 的 LZ4 块在容器 `+0x800`，长度 `0xE1942B`**。
+
+```
+off=0x800 size=0xE1942B -> 36160000   ← 成功
+```
+
+解压产物 SHA-256：
+
+```
+75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333
+```
+
+与本地 `local-work/compress_pr_app.bin` 完全一致（◆）。
+
+### 2.3 第三次：块对了，RTOS 仍不起 UI
+
+QEMU 日志出现：
+
+```
+s5m2: staged RTOS LZ4 payload
+s5m2: custom RTOS block SHA-256 9022f911...
+s5m2: RTOS 镜像副本 @0x10f926000
+s5m2: CPU1 -> RTOS entry 0x40f926000
+```
+
+但 100–120 s 后：
+
+```
+QMP screendump -> 800x600（应为 960x640）
+OSD 0x4212D9F40 -> 全 0
+```
+
+`800x600` = GPU/VG 未启用的默认 framebuffer；`960x640` 才是相机 UI（◆，报告 221 §2）。
+说明 RTOS/相机应用没有进入业务模式，不是"等得不够"。
+
+### 2.4 第四次：手工补 RTOS descriptor
+
+QEMU 在 `lowram + 0x80100`（PA `0x400080100`）写 8 字节 descriptor：
+`u32 unpacked`、`u32 packed`、`u8 0`。启动时读到的是 V3.7 值：
+
+```
+before: 80 c5 25 02 2b 90 e1 00 00   (0x225C580 / 0xE176AD)
+```
+
+用 gdbstub 改成 V2.7 值：
+
+```
+after : 00 c2 27 02 2b 94 e1 00 00   (0x227C200 / 0xE1942B)
+```
+
+继续运行 100 s，OSD 仍全 0，截图仍 `800x600`（◆）。
+⇒ descriptor 不是唯一原因；V2.7 RTOS 在这个构建上还有别的兼容问题。
+
+### 2.5 eep 扫描
+
+在 `0x10F000000` 与 `0x40F000000` 各扫 16 MiB，找 `18_eep_fix +0x5D80` 的
+96 字节签名：
+
+```
+hits []
+```
+
+`+0x56A0` 读数全 0（不是 80，也不是 65）。这与"相机应用未进入业务模式、
+eep 尚未加载"一致；**不能据此判断真机 eep 值是 0**。
+
+## 3. S5M2 V3.7（兄弟固件）：UI 起来了，eep 仍没找到
+
+用默认 V3.7 组件启动，`S5M2_GPU_VG=gc355`：
+
+- 截图 `960x640`，先显示 `Please set the time zone`；
+- 发 7 次 QMP 按键（ret×3 → wheel-up → ret×3）后到达取景页，
+  画面显示 `MP4 4K 420/8L 29.97p / FULL / P / MF / BODY`（◆）；
+- 在 `0x10F000000 / 0x40F000000 / 0x400000000 / 0x420000000` 各扫 16 MiB，
+  仍未命中签名；`hits []`。
+
+⇒ 即使 UI 到了取景页，eep 参数块也没有出现在这些窗口里。
+可能原因（◇，未验证）：
+
+1. eep 不是整块常驻，按需从 NAND/EEPROM 读；
+2. eep 在内存里是加密/重排后的形态，签名不匹配；
+3. eep 在别的地址段（例如 RTOS 的 0x4_2xxxxxxx 缓冲区）。
+
+## 4. 结论与边界
+
+- ✅ gdbstub 物理内存读写可用；descriptor 读写已验证（before/after 都是实测）。
+- ✅ V2.7 LZ4 块偏移/长度/解压 SHA 已验证。
+- ❌ S5M2X 模型没有进入相机 UI；eep 参数块没有定位到。
+- ❌ 因此 **"运行时读到 80 / 改写为 65" 没有完成**；L2 只能算"工具链打通"，
+  不能算"目标验证通过"。
+- 下一步（按性价比）：
+  1. 在 V3.7 上用 `setup_ui.py` 的 OSD 结构确认按键流程，再扫 RTOS 的
+     `0x4_2Cxxxxxx–0x4_2DExxxxx` 图像/工作缓冲；
+  2. 在 `0x1_1CD7CC5C`（`ldr x1,[x23,#0xdd0]`）下断点，直接读 x23/eep 指针；
+  3. 或者放弃模拟器 L2，直接做真机 RAM 写 A/B（§5.6）。
+
+## 5. 复现脚本
+
+```
+tools/af_probe3.py      # 定点读，验证 gdb 物理模式
+tools/af_probe4.py      # S5M2X + 扫 16MiB 窗口
+tools/af_probe5.py      # -S + 改 descriptor + 扫窗口
+tools/af_probe_v37.py   # V3.7 兄弟固件 + QMP 按键 + 扫窗口
+tools/unpack_v27.py     # 从 0x800 解 V2.7 LZ4 块
+```

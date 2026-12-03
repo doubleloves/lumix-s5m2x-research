@@ -1,0 +1,10 @@
+00389c48: ldr     w1, [x1, #0x6ec]                            
+00389c4c: str     w1, [x0, #0xd4]                             
+00389c50: ldr     x0, [x19, #0xef8]                           
+00389c54: ldrb    w1, [x0, #0x6d]                             
+00389c58: cbz     w1, #0x389e4c                               
+00389c5c: mov     w1, #6                                      
+00389c60: strb    wzr, [x0, #0xb5]                            
+00389c64: str     w1, [x0, #0x98]                             
+00389c68: ldr     x0, [x19, #0xef8]                           
+00389c6c: mov     w1, #1                                      

@@ -1,0 +1,30 @@
+00376b58: ret                                                 
+00376b5c: ldrb    w0, [x1, #0xcc]                             
+00376b60: cmp     w0, #5                                      
+00376b64: b.ne    #0x376ad8                                   
+00376b68: mov     x0, x21                                     
+00376b6c: bl      #0x83cca0                                   ; f_0083cca0
+00376b70: cmp     w0, #0x1e                                   
+00376b74: b.ls    #0x376ad8                                   
+00376b78: ldr     x1, [x19, #0x258]                           
+00376b7c: ldr     w0, [x1, #0x788]                            
+00376b80: cmp     w0, #0                                      
+00376b84: cset    w22, eq                                     
+00376b88: add     w0, w0, #1                                  
+00376b8c: cmp     w0, #2                                      
+00376b90: csel    w0, w0, wzr, ls                             
+00376b94: str     w0, [x1, #0x788]                            
+00376b98: b       #0x376ae0                                   ; f_00376ae0
+00376b9c: str     x26, [sp, #0x38]                            
+00376ba0: adrp    x21, #0x379000                              
+00376ba4: ldr     x26, [x21, #0x270]                          
+00376ba8: mov     x0, x26                                     
+00376bac: bl      #0x83be50                                   ; f_0083be50
+00376bb0: tst     w0, #0xff                                   
+00376bb4: b.eq    #0x376bec                                   
+00376bb8: mov     x0, x26                                     
+00376bbc: bl      #0x83cca0                                   ; f_0083cca0
+00376bc0: cmp     w0, #0x78                                   
+00376bc4: b.ls    #0x376bec                                   
+00376bc8: ldr     w0, [x22, #0xd40]                           
+00376bcc: cbnz    w0, #0x376bec                               

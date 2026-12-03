@@ -1,0 +1,92 @@
+0037d310: stp     x19, x20, [sp, #-0x70]!                     
+0037d314: stp     x21, x22, [sp, #0x10]                       
+0037d318: stp     x23, x24, [sp, #0x20]                       
+0037d31c: stp     x25, x26, [sp, #0x30]                       
+0037d320: stp     x27, x28, [sp, #0x40]                       
+0037d324: adrp    x0, #0x37d000                               
+0037d328: ldr     x25, [x0, #0x4c0]                           
+0037d32c: mov     w0, #-1                                     
+0037d330: mov     x22, #0                                     
+0037d334: mov     w24, #0                                     
+0037d338: str     x30, [sp, #0x50]                            
+0037d33c: str     x25, [sp, #0x68]                            
+0037d340: strb    wzr, [x25]                                  
+0037d344: strb    wzr, [x25, #1]                              
+0037d348: str     w0, [x25, #4]                               
+0037d34c: adrp    x0, #0x37d000                               
+0037d350: ldr     x20, [x0, #0x4c8]                           ; *0x37d4c8 -> "../af/af_pd_set_area.h"
+0037d354: nop                                                 
+0037d358: and     w23, w22, #0xff                             
+0037d35c: mov     x28, #0                                     
+0037d360: b       #0x37d370                                   ; f_0037d370
+0037d364: add     x28, x28, #1                                
+0037d368: cmp     x28, #0x29                                  
+0037d36c: b.eq    #0x37d3f0                                   
+0037d370: add     w4, w24, w28, uxth                          
+0037d374: and     w25, w4, #0xffff                            
+0037d378: and     w21, w28, #0xff                             
+0037d37c: mov     x0, #8                                      
+0037d380: add     x19, x0, w25, uxtw #4                       
+0037d384: mov     w27, #2                                     
+0037d388: mov     w26, #-0x800000                             
+0037d38c: ldr     x0, [sp, #0x68]                             
+0037d390: add     x19, x19, x0                                
+0037d394: mov     w3, #0xc3                                   
+0037d398: mov     x2, x20                                     
+0037d39c: mov     x1, x28                                     
+0037d3a0: mov     w0, #1                                      
+0037d3a4: bl      #0x98b460                                   ; f_0098b460
+0037d3a8: mov     w3, #0xc4                                   
+0037d3ac: mov     x2, x20                                     
+0037d3b0: mov     x1, x22                                     
+0037d3b4: mov     w0, #1                                      
+0037d3b8: bl      #0x98b460                                   ; f_0098b460
+0037d3bc: strb    w21, [x19]                                  
+0037d3c0: strb    w23, [x19, #1]                              
+0037d3c4: strh    w25, [x19, #2]                              
+0037d3c8: mov     w0, #0xff                                   
+0037d3cc: strh    w0, [x19, #0xc]                             
+0037d3d0: strh    w0, [x19, #0xe]                             
+0037d3d4: cmp     w27, #1                                     
+0037d3d8: stp     w26, w26, [x19, #4]                         
+0037d3dc: mov     x0, #0x30b0                                 
+0037d3e0: add     x19, x19, x0                                
+0037d3e4: b.eq    #0x37d364                                   
+0037d3e8: mov     w27, #1                                     
+0037d3ec: b       #0x37d394                                   ; f_0037d394
+0037d3f0: add     w24, w24, #0x29                             
+0037d3f4: and     w24, w24, #0xffff                           
+0037d3f8: add     x22, x22, #1                                
+0037d3fc: cmp     w24, #0x30b                                 
+0037d400: b.ne    #0x37d358                                   
+0037d404: adrp    x0, #0x37d000                               
+0037d408: ldr     x3, [x0, #0x4d0]                            
+0037d40c: mov     w19, w27                                    
+0037d410: adrp    x0, #0x37d000                               
+0037d414: ldr     x21, [x0, #0x4c0]                           
+0037d418: mov     x20, #0x96b8                                
+0037d41c: mov     x2, #0x96b8                                 
+0037d420: mov     x1, x21                                     
+0037d424: mov     x0, x3                                      
+0037d428: bl      #0x10a4                                     ; f_000010a4
+0037d42c: strb    w19, [x0, #1]                               
+0037d430: add     w19, w19, #1                                
+0037d434: add     x3, x0, x20                                 
+0037d438: cmp     w19, #0x10                                  
+0037d43c: b.ne    #0x37d41c                                   
+0037d440: adrp    x0, #0x37d000                               
+0037d444: ldr     x20, [x0, #0x4d8]                           
+0037d448: mov     w19, #0                                     
+0037d44c: adrp    x0, #0x37d000                               
+0037d450: ldr     x23, [x0, #0x4e0]                           
+0037d454: mov     x21, #0x3498                                
+0037d458: mov     w22, #-1                                    
+0037d45c: mov     w0, w19                                     
+0037d460: mov     x2, #0x3498                                 
+0037d464: mov     w1, #0                                      
+0037d468: madd    x0, x0, x21, x23                            
+0037d46c: bl      #0x25c                                      ; f_0000025c
+0037d470: add     w19, w19, #1                                
+0037d474: cmp     w19, #8                                     
+0037d478: str     w22, [x20]                                  
+0037d47c: add     x20, x20, x21                               

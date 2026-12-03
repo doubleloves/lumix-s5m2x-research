@@ -1,0 +1,52 @@
+0038a020: stp     x19, x20, [sp, #-0x30]!                     
+0038a024: stp     x21, x22, [sp, #0x10]                       
+0038a028: adrp    x1, #0x38a000                               
+0038a02c: ldr     x1, [x1, #0xf0]                             
+0038a030: str     x30, [sp, #0x20]                            
+0038a034: ldr     x20, [x1]                                   
+0038a038: sub     w1, w0, #1                                  
+0038a03c: mov     w22, #0                                     
+0038a040: cmp     w1, #5                                      
+0038a044: b.hi    #0x38a054                                   
+0038a048: adrp    x2, #0x38a000                               
+0038a04c: ldr     x2, [x2, #0xf8]                             
+0038a050: ldr     w22, [x2, w1, uxtw #2]                      
+0038a054: adrp    x21, #0x38a000                              
+0038a058: ldr     x19, [x21, #0x100]                          
+0038a05c: str     w0, [x19, #0xb8]                            
+0038a060: mov     x0, x20                                     
+0038a064: bl      #0x37de40                                   ; f_0037de40
+0038a068: str     x0, [x19, #0xc0]                            
+0038a06c: cbz     x0, #0x38a0b4                               
+0038a070: bl      #0x3746a0                                   ; f_003746a0
+0038a074: tst     w0, #0xff                                   
+0038a078: b.ne    #0x38a0b4                                   
+0038a07c: ldr     w0, [x19, #0xb8]                            
+0038a080: cmp     w0, #5                                      
+0038a084: b.ne    #0x38a0c8                                   
+0038a088: ldr     x2, [x21, #0x100]                           
+0038a08c: mov     x1, x20                                     
+0038a090: adrp    x0, #0x38a000                               
+0038a094: ldr     x0, [x0, #0x108]                            
+0038a098: bl      #0x388100                                   ; f_00388100
+0038a09c: and     w0, w0, #0xff                               
+0038a0a0: eor     w0, w0, #1                                  
+0038a0a4: ldp     x21, x22, [sp, #0x10]                       
+0038a0a8: ldr     x30, [sp, #0x20]                            
+0038a0ac: ldp     x19, x20, [sp], #0x30                       
+0038a0b0: ret                                                 
+0038a0b4: mov     w0, #0                                      
+0038a0b8: ldp     x21, x22, [sp, #0x10]                       
+0038a0bc: ldr     x30, [sp, #0x20]                            
+0038a0c0: ldp     x19, x20, [sp], #0x30                       
+0038a0c4: ret                                                 
+0038a0c8: mov     w0, w22                                     
+0038a0cc: bl      #0x3768d0                                   ; f_003768d0
+0038a0d0: ldr     x2, [x21, #0x100]                           
+0038a0d4: mov     x1, x20                                     
+0038a0d8: adrp    x0, #0x38a000                               
+0038a0dc: ldr     x0, [x0, #0x108]                            
+0038a0e0: bl      #0x388100                                   ; f_00388100
+0038a0e4: and     w0, w0, #0xff                               
+0038a0e8: eor     w0, w0, #1                                  
+0038a0ec: b       #0x38a0a4                                   ; f_0038a0a4

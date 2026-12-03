@@ -1,0 +1,28 @@
+00346c40: udiv    w24, w1, w2                                 
+00346c44: asr     w20, w20, w3                                
+00346c48: and     w20, w20, #0xffff                           
+00346c4c: udiv    w20, w20, w2                                
+00346c50: mov     w1, #1                                      
+00346c54: mov     w0, #0                                      
+00346c58: bl      #0x356c20                                   ; f_00356c20
+00346c5c: ldr     x1, [x23, #0xdd0]                           
+00346c60: add     x1, x1, #4, lsl #12                         
+00346c64: ldrh    w1, [x1, #0x16a0]                           
+00346c68: cmp     w1, #0x64                                   
+00346c6c: mov     w2, #0x64                                   
+00346c70: csel    w1, w1, w2, ls                              
+00346c74: and     w2, w1, #0xffff                             
+00346c78: cmp     w2, #0xa                                    
+00346c7c: mov     w2, #0xa                                    
+00346c80: csel    w1, w1, w2, hs                              
+00346c84: mov     w3, #0x64                                   
+00346c88: sub     w3, w3, w1, uxth                            
+00346c8c: sub     w2, w22, w19                                
+00346c90: and     w2, w2, #0xffff                             
+00346c94: mul     w2, w2, w3                                  
+00346c98: mov     w4, #0x851f                                 
+00346c9c: movk    w4, #0x51eb, lsl #16                        
+00346ca0: umull   x2, w2, w4                                  
+00346ca4: ubfx    x2, x2, #0x26, #0xf                         
+00346ca8: sub     w1, w20, w24                                
+00346cac: and     w1, w1, #0xffff                             

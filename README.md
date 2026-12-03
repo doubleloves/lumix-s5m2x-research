@@ -6,8 +6,8 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **Chinese research series — eight batches, 138 reports.** Full index: [docs/README.md](docs/README.md)
-> and [docs/INDEX.md](docs/INDEX.md).
+> **Chinese research series — nine batches, 145 reports** (139 main series + 6 af-research focus reports).
+> Full index: [docs/README.md](docs/README.md) and [docs/INDEX.md](docs/INDEX.md).
 > *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
 > IMX410 readout modes, colour-pipeline diff, hidden features.
 > *Batch 2 (2026-12-02, 14 reports)* — QEMU emulator running the real S5M2X firmware, the VeriSilicon
@@ -36,7 +36,15 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 > an 8 GiB usage audit, the emulator synced to `eeb9469`, a QEMU check of the factory `.upd` recovery
 > channel (still returns `0xC201`), the first `blindkey.py fetch` hardware run, the S1R2 audit, and
 > **SD-card boot** (U-Boot layer workable; Boot ROM still not).
-> Six interactive explainers live in [visual/](visual/), twelve figures in [images/](images/).
+> *Batch 9 (2026-12-03, late; 1 main report + 6 af-research reports + 2 explainers)* — **the 450 MiB of
+> "unattributed" low memory is an address-space complement**: 308 hardware point reads show only
+> ≈67.7 MiB is real data and ≈374 MiB is zeros / `0xFF` / pseudo-values; the SMU pool starts at
+> `0x4_2D0E0000` and never enters the low region, and `0x4_2` is readable (so it is not the secure
+> world). The new **af-research sub-series** answers the four PDAF "why"s (mode 18's horizontal merge
+> vs mode 23, four different gate types, `0x388100` as a qualification check, 13×5 as a geometric
+> selector), compares Sony / Nikon / Panasonic same-frame strategy, and pins the Nikon Z6 3.80 base
+> address `0x10000000` and its module layout.
+> Seven interactive explainers live in [visual/](visual/), twelve figures in [images/](images/).
 
 ---
 
@@ -92,7 +100,7 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
 | Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
 | Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 138 public | numbered 126–262 (1–125 are earlier internal records, not published) |
+| Reports | ✅ 145 public | 139 main series (126–265) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
 
 ---
 
@@ -386,6 +394,32 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
   unusable: loader1 only reads NAND and has no SD header fields, and the retail MDR is NAND.
   → [docs/262](docs/262-SD卡启动系统深挖.md)
 
+### 3.16 Batch 9: the 450 MiB low-memory ledger, and the af-research focus series
+
+- **The 450 MiB "unattributed" memory is not hidden memory — it is an address-space complement**:
+  the low region `0x4_00000000–0x4_2D0E0000` is 720.875 MiB; seven known owners account for
+  325.0237 MiB and six holes for 395.8513 MiB. After 308 hardware `0x48` point reads, real data is
+  **≈67.693 MiB (15.0%)**, `0xFA` fill is 9 MiB (2.0%), and ≈374 MiB (83%) is zeros / `0xFF` /
+  single-offset pseudo-values / alignment / reserved. → [docs/265](docs/265-低区450MiB未归因内存真相.md)
+- **The SMU pool starts at `0x4_2D0E0000` and never enters the low region**: the lowest non-secure
+  allocation is exactly at the pool start; zero allocations below it. → [docs/265](docs/265-低区450MiB未归因内存真相.md)
+- **`0x4_2` is readable**: `0x4_20000000` returned `0x40F1FBE7` (float 7.562), so report 253's
+  "secure world" label was wrong; the real wall is `0x4_80000000`. → [docs/265](docs/265-低区450MiB未归因内存真相.md)
+- **1080p60 full-frame has no PDAF because of horizontal merging, not silicon**: mode 18
+  (3042×1718, h=2, v=2) adds the left/right half-pixels away; the same sensor already has mode 23
+  (6084×1352, h=1, v=3, 60p) with field-identical timing (HD=616 / VD=2600).
+  → [docs/af-research/003](docs/af-research/003-四个为什么.md)
+- **13×5 is not a 12:1 downsample of the 779 PD points**: `0x3915B0` is a pure geometric leaf
+  function (box → rectangle), and S1R2 has an instruction-for-instruction identical copy.
+  → [docs/af-research/003](docs/af-research/003-四个为什么.md)
+- **The two 4-byte patches are not "PDAF-first"**: they make the PD area get built even when DFD is
+  available; `0x374450` itself is not bypassed. → [docs/af-research/003](docs/af-research/003-四个为什么.md)
+- **Nikon Z6 3.80**: the eg module is loaded at `0x10000000 + offset`; the dec container is
+  `0x20 sig + 0x20 spaces + 0x40 dir + 4×32 B entries + 0xD0 payload`; the task manifest has 277
+  entries of 28 B; ex1620 is not the task creator and the PDAF/CONTAF/AFLENS entries remain unfound.
+  → [docs/af-research/004](docs/af-research/004-尼康对焦运作逻辑.md),
+  [004b](docs/af-research/004b-尼康AF任务入口.md)
+
 ---
 
 ## 4. Two write primitives
@@ -491,7 +525,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 ├── README.zh-CN.md           Chinese translation
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (eight batches, 138 reports)
+│   ├── README.md             Chinese series index (nine batches, 145 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
@@ -500,7 +534,9 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── 202..229-*.md         batch 4 (23 Chinese reports)
 │   ├── 235..250-*.md         batch 5 (30 Chinese reports)
 │   ├── 230/231/234/251..253  batch 6 (6 Chinese reports)
-│   └── 254..262-*.md         batch 8 (9 Chinese reports; 244 updated)
+│   ├── 254..262-*.md         batch 8 (9 Chinese reports; 244 updated)
+│   ├── 265-*.md              batch 9 (low-memory ledger; real data ≈68 MiB of 450 MiB)
+│   └── af-research/          batch 9 focus sub-series (000–004b) + text evidence + read-only tools
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
 │   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
@@ -511,7 +547,8 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── 256-stock-loader1-menu.png    factory Loader1 cold boot into the camera menu
 │   └── sd-card-explained-preview.png explainer preview
 ├── visual/
-│   ├── pdaf-explained.html           11-act PDAF explainer (Chinese)
+│   ├── pdaf-explained.html           18-act PDAF / AF strategy explainer (Chinese)
+│   ├── memory-8g-explained.html      15-act 8 GiB / low-memory ledger explainer (Chinese)
 │   ├── ai-af-dataflow.html           AI-AF data-flow diagram (Chinese)
 │   ├── vlog-cnr-explained.html       9-act V-Log chroma-NR explainer (Chinese)
 │   ├── sd-card-explained.html        11-act SD-card / UHS-II explainer (Chinese)
@@ -571,12 +608,16 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `1f612e5` |
 | 2026-12-03 | 244 update + 254–261 (8) | **4 KiB / 4 sessions / ≈8 s key recovery**, **TrustZone boundary**, 1000-slot SMU ledger, 8 GiB usage audit, emulator `eeb9469`, recovery-channel QEMU (`0xC201`), blindkey hardware run, S1R2 audit; `tools/blindkey` 1.1.0 | `eceea4f` |
 | 2026-12-03 | 262 (follow-up) | **SD-card boot deep dive**: loader1 reads NAND only and has no SD header fields; the U-Boot layer can boot from an MBR+FAT32 card with the stock `kernel.gz`/DTB; the Boot ROM SD path is still unproven | `a7ef722` |
+| 2026-12-03 | 265 + af-research 000–004b (7) + 2 explainers | **450 MiB "unattributed" memory = address-space complement** (≈68 MiB real data, 308 hardware reads); **mode 18 vs 23** (horizontal merge kills PDAF); **13×5 is a geometric selector, not a downsample**; two patches = "build PD area when DFD is available"; **Nikon Z6 base `0x10000000` and module layout**; `pdaf-explained.html` 18 acts, new `memory-8g-explained.html` 15 acts | `BATCH9_CONTENT` |
 
 ---
 
 ## 10. What is deliberately not here
 
 * **No firmware binaries.** No `.bin` update packages, no decrypted components, no `program`, no kernel `zImage`.
+* **No Sony / Nikon firmware content.** The af-research reports cite public download links, file offsets,
+  function names and in-firmware strings only; no firmware bytes, no XOR/AES keys, no decrypted images.
+  The derived files under the local `work/sonynikon/` directory are not published.
 * **No key material.** Both model keys appear only as the first 8 hex digits of `SHA-256(key)`
   (`1948cf9f…` / `6a813558`).
 * **No data extracted from a camera.** No LDB contents, no serial numbers, no EEPROM dumps, no Wi-Fi

@@ -1,0 +1,37 @@
+﻿claim,source,address_or_page,grade
+S1R2 只有 PDAF 门控禁用/判区 6 连败/内部 state 5 漏桶超时后，外层才回退 DFD(state 3)或对比度(state 2),PDF1,p.4,◆ PDF 静态
+S1R2 判区 6 连败置锁存；锁存后需 3 连成恢复；+0xf4==9 绕过,PDF2,p.3-5,◆ PDF 静态
+S1R2 进入 PDAF 前有 10 项硬禁用检查（全 0 才放行）,PDF2,p.5-6,◆ PDF 静态
+S1R2 曝光三阈值：光圈<=1800(F18.0)、param2<=1835、param1>=0,PDF2,p.6-7,◆ PDF 静态
+S1R2 外层 22 项 int16 调度表；state 4 初始化默认；state 19/20 同默认尾,PDF2,p.3-4,◆ PDF 静态
+S1R2 内层相位 state 5 是漏桶超时（异常累加、正常递减），阈值 0/150/300/500/1000/2000/3500，+0xf4==6 减半,PDF2,p.3-5,◆ PDF 静态
+S1R2 无同帧加权融合；任一时点只有一个 state 在跑,PDF2,p.3-5,◇ 结构推断
+S1R2 V1.3 五项追焦改动：5/86 平滑、20→5、死区扣除+原始位置列、中心 80→65、180ms 保持、630 指令 ROI 过滤,PDF1,p.8-11,◆ PDF 静态
+S1R2 V1.3 未改 AI：10 个网络权重 50..59 与 17_eep_adj 逐字节不变,PDF1,p.8,◆ PDF 静态
+S1R2 主体估计受 GetSensorFps<=60 + 5 项前置检查门控；门控只跳过估计计算，识别框通道仍工作,PDF1 p.3 / PDF2 p.8,PDF1 p.3; PDF2 p.8,◆ PDF 静态
+S1R2 41×19=779 网格；内部坐标 8144×5424；步距 173×260；起点 (525,242),PDF1,p.5-6,◆ PDF 静态
+S1R2 代码缺陷审计：count=779 越界证伪；af_cont INT32_MIN 边界成立但未证可达；lensFocus 5/86 是误读,PDF2,p.9-11,◆ PDF 静态
+S5M2X DFD 优先：0x374450 非 0 → 0x388100 早退返回 1，PD 区不写；0x38A020 双重门+取反,194,§4/5/6,◆ 反汇编
+S5M2X 同帧无回退：DFD 失败置 cam+0x700 bit4/5；PDAF 未就绪停 status+0x98=5；下一帧重判,194,§9,◆ 反汇编
+S5M2X 跨帧级联：PDAF 粗→AF 状态 3(0x38F144)→残差(0x38FE4C)→0x3408B0 投 DFD 请求(state=3)→下一帧 0x33F920 服务,194,§8.2/§11.2,◆ 反汇编
+S5M2X 779 个 PDAF 点 = 41×19；AFFrameDisplay 315 区；PDAFFrame 3120B=4+779×4,134,§2.1.2,◆ 反汇编+公开资料
+S5M2X AI：VIP NPU 跑 7 个 VPMN(nanodet)；XM6 CDNN 做 DetectionOutputLayer(阈值/NMS)；检测按 AF 请求触发,209/133,§2/§3,◆ 静态
+S5M2X 实测：合焦 200-350ms；OneShot 311 vs 268ms；AF 点误差 196.2/1000 vs AI 4.4/1000,133,§3/§4,★ 实测
+S5M2X 1080p60 全画幅无 PDAF（h-mix>1）；APS-C 有 PDAF（h=1）,142,§4,◆ 寄存器表
+S5M2X 固件含 S1R2 全部 AF 模块名：af_dfd_main.c/af_cont.c/af_pd_*/af_subject_estimation.c/sfw_front_module_tracking.c/iefw_trk_me_task.c/lensFocus/lens_manager/UIEventAFCustomSet,本次扫描,file 0x14F4DE0..0x1500E68 / 0x1D8B570 / 0x20AAF08,◆ 字符串
+S5M2X eep AF 参数块与 S1R2 对齐：+0x5D90 逐值相同；+0x5DAE/5DB0/5DB2=20；+0x56A0=80；+0x5DB8=100；+0xAD72/74=5/86,本次扫描,S5M2X V2.7 18_eep_fix.bin,◆ 数据
+S5M2X 未找到 S1R2 的 0/150/300/500/1000/2000/3500 连续 u16/u32 超时表,本次扫描,compress_pr_app.bin,○ 未命中≠不存在
+S1R2 V1.6 主程序已解密并校验：pr_S1R2_V16.bin 37,857,360 B，SHA-256 与 PDF 一致,239 §①,local-work/afcompare/s1r2_pr_V16.bin,◆
+S1R2 V1.6 pr SHA-256 matches PDF,239 §①,"9193b854... / 37,857,360 B",◆
+S1R2 V1.6 eep SHA-256 matches PDF,239 §①,"51eca181... / 131,072 B",◆
+S1R2 22-state table verified (values + targets),239 §②,0x11EA3D474 / base 0x11D7319B8,◆
+S1R2 6-fail latch and 3-success recovery verified,239 §③,0x11D783564 / 0x11D78364C,◆
+S1R2 10 gates verified; +0xea4 bit2,239 §④,0x11D711EF0,◆
+S5M2X lensFocus reads +0xAD72/+0xAD74 = 5/86 (not 0/5),239 §⑥,0x11D1AE268 / 0x11D1AE264,◆
+S5M2X speed gates read +0x5DAE/5DB0/5DB2 = 20,239 §⑥,0x11CD5D000 / CFD8 / CEC8,◆
+S5M2X center read +0x56A0 = 80,239 §⑥,0x11CD7CC64,◆
+S1R2 af_cont has 8-insn state multiplier block absent in S5M2X,239 §⑦,0x11D71C5A0..B8,◆
+S5M2X ROI filter present: +0x5596/97/85 reads at 0x11CD95F84 / 0x11CDBC9CC,239 §⑨,S5M2X V2.7,◆
+S1R2 af_cont history update 706 insns vs S5M2X 289; S5M2X lacks float/cneg blocks,239 §⑦,0x11D71B170 vs 0x11CD5BE90,◆
+S5M2X center-retain crop code instruction-identical to S1R2; only +0x56A0 80 vs 65 differs,239 §⑥,0x11CD7CC64 vs 0x11D73CA44,◆
+Offline eep 80->65 sample produced (single byte 0x56A0 0x50->0x41),patches,SHA f2205de0...,◆

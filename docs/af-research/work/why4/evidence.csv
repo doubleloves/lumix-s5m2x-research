@@ -1,0 +1,32 @@
+id,question,claim,evidence_addr,evidence_kind,level
+Q1-1,1,FF FHD59.94 -> RecMode list1 key 0/1/118/119 -> eSM 42 -> SDM 18,0x209E8B8 = 0x00000012,data dump + report143,hard
+Q1-2,1,mode 18 = 3042x1718 h=2 v=2 H_active=3032 V_active=1708,0x20C3960 (sensor_modes.csv row 18),struct,hard
+Q1-3,1,mode 18 and mode 23 have identical TG timing at 59.94 (HD=616 VD=2600),mode_fps.csv lines 64/76,table,hard
+Q1-4,1,mode 23 = 6084x1352 h=1 v=3 H_active=6064 V_active=1342 (3:2),0x20C3420,struct,hard
+Q1-5,1,PD pairs are horizontal L/R; h>=2 destroys them; v does not,report142 4.1/4.2,analysis,hard
+Q1-6,1,PD interval is configured (IntervalH/IntervalV[0..1]) and start row must match Bayer phase,strings 0x20E6B78/0x20E6ED0/0x20E6C00; code 0xA13C94 reads mode +0x24/+0x26,string+code,hard
+Q1-7,1,physical PD row/col map,not found (no imx410 strings in kernel/RTOS; registers via DD_I2C),none,unknown
+Q1-8,1,Sony/Nikon 1080p readout mode,not proven from their firmware (av-cam has no IMX410 strings),inference only,soft
+Q2-1,2,0x374450 does not read image area/eSM/PD pixel count,0x374450-0x37469C,disasm,hard
+Q2-2,2,0x374450 output forced to 0 by ctx+0x818[0] bit4,0x3745DC-0x3745EC,disasm,hard
+Q2-3,2,0x388100 early-returns after 12 instructions when DFD available,0x388114-0x38812C,disasm,hard
+Q2-4,2,0x38A020 double gate + eor #1,0x38A070/0x38A098/0x38A0E0/0x38A0A0,disasm,hard
+Q2-5,2,PD-area failure codes 3/4,0x388274 / 0x38828C,disasm,hard
+Q2-6,2,status+0x98=6 write gated by status+0x6D,0x389C58,disasm,hard
+Q2-7,2,fps>30 and >120 branches in AF main,0x376B6C / 0x376BBC,disasm,hard
+Q2-8,2,AF-C speed gate reads eep+0x5DB2/5DB0/5DAE,0x326EC8 / 0x326FD8 / 0x327000 (x3=eep+0x4000),disasm,hard
+Q2-9,2,center-retention reads eep+0x56A0 clamp 10..100,0x346C64 (VA 0x11CD7CC64),disasm,hard
+Q2-10,2,S1R2 10 hard gates + 3 exposure gates,report238 2.2 / report239,analysis,hard
+Q3-1,3,0x38A020 has 5 call sites,0x32B088/0x32C894/0x32D604/0x34BE7C/0x3797A8,blscan,hard
+Q3-2,3,callers exit / set AF state 3 when PD area invalid,0x32AF98 / 0x32C344 / 0x32D228 / 0x34BCC8 / 0x37974C,disasm,hard
+Q3-3,3,0x389390 has 3 direct callers incl. DFD task,0x33C444 / 0x3797DC / 0x38DD88,blscan,hard
+Q3-4,3,PD result table = 2 planes x 779 x 16B (plane stride 0x30B0),0x37D310-0x37D3F0,disasm,hard
+Q3-5,3,per-frame snapshot 0x30D8 + 779B coverage map,0x37DC50-0x37DC88,disasm,hard
+Q3-6,3,779-cell peak search,0x37C790 (#0x29 / #0x30B / #0xC36),disasm,hard
+Q3-7,3,patch bytes: 0x38A078 b.ne -> nop; 0x38811C cbz -> b,0x38A078:0x540001E1 / 0x38811C:0x340000A0,data,hard
+Q4-1,4,13x5 mapper is a pure geometry leaf function (4 u16 outputs),0x3915B0-0x39164C,disasm,hard
+Q4-2,4,callers use corner cells (0,0) and (12,4) to define the whole grid,0x39521C / 0x395248,disasm,hard
+Q4-3,4,PD path uses 41/19 constants + 779-byte coverage map; no 65-entry buffer,0x388188-0x3881F0,disasm,hard
+Q4-4,4,S1R2 has the same 13x5 function instruction-for-instruction,S1R2 0x11D78ECF0 vs S5M2X 0x3915B0,disasm,hard
+Q4-5,4,S1R2 call sites use the same two-corner pattern,0x11D79296C (0,0) / 0x11D792998 (12,4),disasm,hard
+Q4-6,4,13x5 final owner (UI vs AI),only proven to be geometry; no log strings in caller 0x391770,unknown,unknown

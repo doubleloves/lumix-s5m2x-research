@@ -1,0 +1,40 @@
+003915b0: and     w0, w0, #0xff                               
+003915b4: and     w1, w1, #0xff                               
+003915b8: and     w4, w4, #0xffff                             
+003915bc: and     w5, w5, #0xffff                             
+003915c0: add     w8, w4, #1                                  
+003915c4: sub     w0, w0, #6                                  
+003915c8: mul     w4, w4, w0                                  
+003915cc: add     w2, w4, w2, uxth                            
+003915d0: and     w2, w2, #0xffff                             
+003915d4: sub     w4, w2, w8, lsr #1                          
+003915d8: and     w4, w4, #0xffff                             
+003915dc: add     w2, w2, w8, lsr #1                          
+003915e0: and     w2, w2, #0xffff                             
+003915e4: sxth    w8, w2                                      
+003915e8: add     w0, w5, #1                                  
+003915ec: sub     w1, w1, #2                                  
+003915f0: mul     w5, w5, w1                                  
+003915f4: add     w3, w5, w3, uxth                            
+003915f8: and     w3, w3, #0xffff                             
+003915fc: sub     w1, w3, w0, lsr #1                          
+00391600: and     w1, w1, #0xffff                             
+00391604: sxth    w5, w1                                      
+00391608: add     w3, w3, w0, lsr #1                          
+0039160c: and     w3, w3, #0xffff                             
+00391610: sxth    w0, w3                                      
+00391614: sxth    w9, w4                                      
+00391618: cmp     w9, #0                                      
+0039161c: csel    w4, w4, wzr, gt                             
+00391620: strh    w4, [x6]                                    
+00391624: cmp     w8, #0                                      
+00391628: csel    w2, w2, wzr, gt                             
+0039162c: strh    w2, [x7]                                    
+00391630: cmp     w5, #0                                      
+00391634: csel    w1, w1, wzr, gt                             
+00391638: cmp     w0, #0                                      
+0039163c: csel    w3, w3, wzr, gt                             
+00391640: ldp     x2, x0, [sp]                                
+00391644: strh    w1, [x2]                                    
+00391648: strh    w3, [x0]                                    
+0039164c: ret                                                 

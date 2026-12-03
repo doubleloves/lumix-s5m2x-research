@@ -2170,10 +2170,13 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
   display:inline-block;width:3px;height:3px;margin-right:5px;border-radius:50%;
   background:var(--amber);vertical-align:2px;box-shadow:0 0 5px rgba(245,158,11,.6);
 }
-.chapters{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.chapters{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px}
+.chapters-long .chapter{justify-content:center;gap:0;padding:0 2px}
+.chapters-long .chapter .label{display:none}
+.chapters-long .chapter .num{font-size:8.2px;letter-spacing:.04em;color:var(--muted)}
 .chapter{
-  position:relative;min-width:0;height:31px;padding:0 8px;
-  display:flex;align-items:center;gap:6px;
+  position:relative;min-width:0;height:31px;padding:0 5px;
+  display:flex;align-items:center;gap:4px;
   overflow:hidden;
   border:1px solid var(--line-soft);border-radius:3px;
   background:rgba(255,255,255,.012);
@@ -2502,8 +2505,8 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
 
 /* ---- 第 6–11 幕的响应式 ---- */
 @media (max-width: 1280px){
-  /* 窄一点的桌面放不下 11 个标签：退回 6 × 2 */
-  .chapters{grid-template-columns:repeat(6,minmax(0,1fr))}
+  /* 窄一点的桌面放不下 18 个标签：退回 9 × 2 */
+  .chapters{grid-template-columns:repeat(9,minmax(0,1fr))}
 }
 @media (max-width: 1180px){
   .act6-body{padding:11px 12px 9px}
@@ -2599,6 +2602,393 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
 .app.is-paused .scene.is-active *::before,
 .app.is-paused .scene.is-active *::after{animation-play-state:paused}
 
+/* =========================================================================
+   12 / 第 12–18 幕：四方架构、索尼 / 尼康原理、DFD、根因、收益、方案
+   配色沿用：索尼 = 蓝 / 尼康 = 青 / S1R2 = 绿 / S5M2X = 琥珀
+   ========================================================================= */
+
+/* ---- 12.0 证据等级：◆ 实测 / ◇ 推断 / ○ 未闭环 ---- */
+.evd{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:1px 5px;border-radius:2px;
+  border:1px solid var(--line);color:var(--muted);
+  background:rgba(255,255,255,.02);
+  font-size:6.6px;line-height:1.6;letter-spacing:.04em;
+  white-space:nowrap;vertical-align:1px;
+}
+.evd b{font-size:8px;font-weight:500;line-height:1}
+.evd.meas{color:var(--green-hi);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.055)}
+.evd.inf{color:var(--amber);border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.05);border-style:dashed}
+.evd.open{color:var(--red-hi);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.05);border-style:dashed}
+.ev-strip{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;
+  margin-top:11px;padding-top:9px;border-top:1px solid var(--line-soft);
+  color:var(--dim);font-size:6.8px;line-height:1.5;
+}
+.ev-strip>span.k{letter-spacing:.12em;margin-right:2px;color:var(--dim)}
+.ev-strip .note{margin-left:auto;color:var(--dim);opacity:.8}
+.ev-cell{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:2px 6px;border:1px solid var(--line-soft);border-radius:2px;
+  color:var(--muted);font-size:6.8px;line-height:1.5;
+}
+.ev-cell b{font-size:8.5px;font-weight:500;line-height:1}
+.ev-cell.meas.on{color:var(--green-hi);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.045)}
+.ev-cell.inf.on{color:var(--amber);border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.045)}
+.ev-cell.open.on{color:var(--red-hi);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.045)}
+.ev-cell.off{opacity:.34}
+
+/* ---- 12.1 第 12 幕：四方对焦架构 ---- */
+.scene-inner.scene12{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;max-width:1480px;padding-top:clamp(12px,1.7vh,20px);padding-bottom:clamp(10px,1.4vh,16px)}
+.a12-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:clamp(11px,1.7vh,17px)}
+.a12-head-left{min-width:0;max-width:760px}
+.a12-head .kicker{margin-bottom:8px}
+.a12-head h2{margin:0;font-size:clamp(25px,2.9vw,42px);line-height:1.12;font-weight:600;letter-spacing:-.05em}
+.a12-sub{max-width:438px;margin:0 0 2px;color:var(--muted);font-size:10.4px;line-height:1.8;letter-spacing:-.01em}
+.a12-sub strong{color:var(--text);font-weight:500}
+.a12-sub em{font-style:normal;color:var(--amber-hi)}
+.arch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.arch-col{
+  position:relative;display:flex;flex-direction:column;min-width:0;
+  padding:10px 11px 9px;
+  border:1px solid var(--line);border-top:2px solid rgba(var(--brand-rgb),.72);border-radius:8px;
+  background:linear-gradient(180deg,rgba(var(--brand-rgb),.045),rgba(5,9,14,.55) 46%);
+  opacity:0;transform:translateY(10px);
+}
+.scene.is-active .arch-col{animation:archIn .6s var(--ease) both;animation-delay:calc(.2s + var(--i) * .09s)}
+@keyframes archIn{to{opacity:1;transform:none}}
+.arch-col.sony{--brand:var(--blue-hi);--brand-rgb:59,130,246}
+.arch-col.nikon{--brand:var(--cyan);--brand-rgb:103,232,249}
+.arch-col.s1r2{--brand:var(--green-hi);--brand-rgb:34,197,94}
+.arch-col.s5m2x{--brand:var(--amber-hi);--brand-rgb:245,158,11;border-color:rgba(245,158,11,.22);border-top-color:rgba(245,158,11,.9);background:linear-gradient(180deg,rgba(245,158,11,.075),rgba(5,9,14,.55) 46%)}
+.arch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:6px}
+.arch-brand{display:block;color:var(--brand);font-size:6.2px;letter-spacing:.16em;line-height:1.4;opacity:.9}
+.arch-head h3{margin:1px 0 0;font-size:13px;font-weight:500;line-height:1.2;letter-spacing:-.02em;white-space:nowrap}
+.arch-strategy{margin:0 0 6px;color:var(--text);font-size:10.4px;line-height:1.42;letter-spacing:-.015em;min-height:30px}
+.arch-strategy i{font-style:normal;color:var(--brand);font-size:9px}
+.arch-strategy small{display:block;color:var(--dim);font-size:6.5px;letter-spacing:.03em;margin-top:2px;line-height:1.4}
+.arch-svg{width:100%;height:auto;display:block;margin:0 0 5px;overflow:visible}
+.arch-svg .n-box{fill:rgba(8,13,20,.74);stroke:rgba(148,163,184,.2);stroke-width:.8}
+.arch-svg .n-box.n-hot{fill:rgba(245,158,11,.09);stroke:rgba(245,158,11,.5)}
+.arch-svg .n-box.n-soft{fill:rgba(var(--brand-rgb),.08);stroke:rgba(var(--brand-rgb),.38)}
+.arch-svg .n-title{fill:#dce6f2;font-size:8.4px;font-family:var(--font);font-weight:500}
+.arch-svg .n-sub{fill:#7f90a4;font-size:6.2px;font-family:var(--font)}
+.arch-svg .flow-line{stroke:rgba(var(--brand-rgb),.48);stroke-width:1;fill:none}
+.arch-svg .flow-dash{stroke:rgba(var(--brand-rgb),.55);stroke-width:1;fill:none;stroke-dasharray:3 4;animation:archDash 1.1s linear infinite}
+@keyframes archDash{to{stroke-dashoffset:-14}}
+.arch-svg .arrow-head{fill:rgba(var(--brand-rgb),.7)}
+.arch-svg .lane-line{stroke:rgba(var(--brand-rgb),.18);stroke-width:1;stroke-dasharray:2 3}
+.arch-svg .blk{fill:rgba(var(--brand-rgb),.16);stroke:rgba(var(--brand-rgb),.4);stroke-width:.6}
+.arch-svg .blk.dim{fill:rgba(148,163,184,.05);stroke:rgba(148,163,184,.16)}
+.arch-svg .cursor{stroke:rgba(245,158,11,.7);stroke-width:.8;stroke-dasharray:2 2}
+.arch-svg .tag-red{fill:rgba(239,68,68,.14);stroke:rgba(239,68,68,.45);stroke-width:.7}
+.arch-svg .t-red{fill:#ffb4b4;font-size:6px;font-family:var(--font)}
+.arch-code{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line-soft)}
+.arch-code span{color:var(--dim);font-size:6.1px;letter-spacing:.04em;line-height:1.4}
+.arch-code b{color:var(--brand);font-size:6.7px;font-weight:400;letter-spacing:.01em;line-height:1.45;word-break:break-all}
+.arch-note{margin:5px 0 0;color:var(--muted);font-size:6.7px;line-height:1.55;opacity:.82}
+.arch-note b{color:var(--text);font-weight:500}
+.arch-bottom{margin-top:9px}
+.arch-band{display:flex;align-items:center;flex-wrap:wrap;gap:5px 7px;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.012)}
+.ab-k{color:var(--dim);font-size:6.8px;letter-spacing:.1em;margin-right:2px}
+.ab-item{display:inline-flex;align-items:baseline;gap:5px;padding:2px 7px;border-radius:2px;font-size:7px;color:var(--muted);border:1px solid var(--line-soft)}
+.ab-item b{font-weight:500;font-size:7.6px}
+.ab-item.blue{color:#b9d4ff;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.045)}
+.ab-item.blue b{color:var(--blue-hi)}
+.ab-item.cyan{color:#b5f2fb;border-color:rgba(103,232,249,.28);background:rgba(103,232,249,.04)}
+.ab-item.cyan b{color:var(--cyan)}
+.ab-item.amber{color:#ffe3a3;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.045)}
+.ab-item.amber b{color:var(--amber-hi)}
+.ab-warn{margin-left:auto;color:var(--amber-hi);font-size:7.1px;letter-spacing:.01em}
+
+/* ---- 12.2 第 13 幕：索尼 Fast Hybrid AF ---- */
+.sony-body{padding:9px 12px 8px}
+.sony-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.sony-metric{padding:6px 8px;border:1px solid var(--line-soft);border-radius:4px;background:rgba(255,255,255,.012);min-width:0}
+.sony-metric span{display:block;color:var(--dim);font-size:6px;letter-spacing:.1em;line-height:1.4}
+.sony-metric b{font-size:17px;font-weight:500;line-height:1.15;color:var(--blue-hi);font-variant-numeric:tabular-nums}
+.sony-metric>b>span{display:inline;font-size:inherit;color:inherit;letter-spacing:0;margin:0;line-height:inherit}
+.sony-metric b em{font-style:normal;font-size:7px;color:var(--muted);margin-left:2px}
+.sony-metric strong{display:block;font-size:8.6px;color:var(--text);font-weight:500;line-height:1.5;margin-top:1px}
+.sony-metric.is-lock b{color:var(--green-hi)}
+.sony-svg{width:100%;height:auto;display:block}
+.sony-svg .rail{stroke:rgba(148,163,184,.22);stroke-width:1.4}
+.sony-svg .rail-tick{stroke:rgba(148,163,184,.16);stroke-width:1}
+.sony-svg .chart-grid{stroke:rgba(148,163,184,.08);stroke-width:.7}
+.sony-svg .chart-axis{fill:#6b7c90;font-size:6.2px;font-family:var(--font)}
+.sony-svg .phase-line{fill:none;stroke:var(--blue-hi);stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.sony-svg .phase-area{fill:rgba(59,130,246,.08);stroke:none}
+.sony-svg .phase-dot{fill:#fff;stroke:var(--blue);stroke-width:1.6}
+.sony-svg .lens-body{fill:#101a26;stroke:rgba(125,178,255,.55);stroke-width:.8}
+.sony-svg .lens-mark{fill:rgba(125,178,255,.28);stroke:var(--blue-hi);stroke-width:.7}
+.sony-svg .lens-beam{stroke:rgba(125,178,255,.2);stroke-width:.7;stroke-dasharray:2 3}
+.sony-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:1px}
+.sony-step{padding:3px 5px;border:1px solid var(--line-soft);border-radius:2px;color:var(--dim);font-size:6.3px;text-align:center;line-height:1.4}
+.sony-step.on{color:var(--blue-hi);border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.06)}
+.sony-step.done{color:var(--green-hi);border-color:rgba(34,197,94,.28);background:rgba(34,197,94,.04)}
+.code-trail{margin-top:6px;border-top:1px solid var(--line-soft);padding-top:5px;display:grid;gap:2px}
+.ct-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;font-size:6.4px;line-height:1.45}
+.ct-row span{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ct-row b{color:var(--blue-hi);font-weight:400;font-size:6.2px;white-space:nowrap}
+.ct-row.note span{white-space:normal;color:var(--dim);font-size:6.2px}
+.ct-row.note b{color:var(--dim)}
+
+/* ---- 12.3 第 14 幕：尼康 RTOS 任务调度 ---- */
+.nik-body{padding:8px 11px 7px}
+.nik-byte-row{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:5px;color:var(--dim);font-size:5.9px}
+.nik-byte-row i{font-style:normal;padding:1px 4px;border:1px solid var(--line-soft);border-radius:2px}
+.nik-byte-row i.hot{color:var(--cyan);border-color:rgba(103,232,249,.3);background:rgba(103,232,249,.04)}
+.nik-table{border:1px solid var(--line-soft);border-radius:4px;overflow:hidden;margin-bottom:6px}
+.nik-row{display:grid;grid-template-columns:52px 72px minmax(0,1fr) 62px;gap:6px;align-items:center;padding:2.5px 7px;border-bottom:1px solid var(--line-soft);font-size:6.2px;line-height:1.4}
+.nik-row:last-child{border-bottom:0}
+.nik-row.head{background:rgba(255,255,255,.014);color:var(--dim);font-size:5.6px;letter-spacing:.08em}
+.nik-row .addr{color:var(--dim);font-size:5.9px}
+.nik-row .tname{color:var(--text);font-size:6.9px}
+.nik-row .tdesc{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nik-row .tstate{color:var(--dim);font-size:5.8px;text-align:right;white-space:nowrap}
+.nik-row.is-task{background:rgba(103,232,249,.035)}
+.nik-row.is-task .tname{color:var(--cyan)}
+.nik-row.is-task .tstate{color:var(--cyan)}
+.nik-svg{width:100%;height:auto;display:block;border:1px solid var(--line-soft);border-radius:4px;background:rgba(4,8,13,.5)}
+.nik-svg .lane{stroke:rgba(148,163,184,.14);stroke-width:1}
+.nik-svg .lane-label{fill:#8ea0b5;font-size:6.4px;font-family:var(--font)}
+.nik-svg .sched-block{fill:rgba(103,232,249,.16);stroke:rgba(103,232,249,.38);stroke-width:.6;rx:2}
+.nik-svg .sched-block.is-on{fill:rgba(103,232,249,.84);stroke:#d6fbff}
+.nik-svg .sched-cursor{stroke:rgba(245,158,11,.75);stroke-width:.9;stroke-dasharray:2 2}
+.nik-svg .sched-time{fill:#6b7c90;font-size:5.7px;font-family:var(--font)}
+.nik-svg .sched-note{fill:#8ea0b5;font-size:5.9px;font-family:var(--font)}
+.nik-dump{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px}
+.dump-cell{padding:4px 7px;border:1px solid var(--line-soft);border-radius:3px;min-width:0}
+.dump-cell span{display:block;color:var(--dim);font-size:5.6px;letter-spacing:.08em}
+.dump-cell b{display:block;color:var(--cyan);font-size:6.4px;font-weight:400;margin-top:1px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nik-caveat{display:flex;gap:5px;align-items:flex-start;margin-top:5px;padding:4px 7px;border:1px dashed rgba(239,68,68,.28);border-radius:3px;color:var(--muted);font-size:6.1px;line-height:1.5}
+.nik-caveat b{color:var(--red-hi);font-weight:500;white-space:nowrap}
+.nik-caveat span{min-width:0}
+
+/* ---- 12.4 第 15 幕：松下 DFD ---- */
+.dfd-body{padding:9px 12px 8px}
+.dfd-canvas{width:100%;display:block;aspect-ratio:760 / 420;border:1px solid var(--line-soft);border-radius:6px;background:#060a10}
+.dfd-mobile{display:none}
+.dfd-warn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:6px}
+.dfd-warn span{padding:3px 6px;border:1px solid rgba(239,68,68,.2);border-radius:3px;color:#f0a5a5;font-size:6.3px;line-height:1.45;background:rgba(239,68,68,.035);text-align:center}
+.dfd-warn b{color:var(--red-hi);font-weight:500}
+
+/* ---- 12.5 第 16 幕：S5M2X 追焦根因 ---- */
+.scene-inner.scene16{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0;max-width:1480px}
+.rc-head{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;margin-bottom:9px}
+.rc-head-left{min-width:0;max-width:780px}
+.rc-head .kicker{margin-bottom:7px}
+.rc-head h2{margin:0;font-size:clamp(24px,2.8vw,40px);line-height:1.12;font-weight:600;letter-spacing:-.05em}
+.rc-sub{max-width:430px;margin:0 0 2px;color:var(--muted);font-size:10px;line-height:1.75;letter-spacing:-.01em}
+.rc-sub b{color:var(--amber-hi);font-weight:500}
+.rc-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(340px,.84fr);gap:12px;align-items:stretch}
+.rc-table{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:rgba(6,10,16,.5);display:flex;flex-direction:column}
+.rc-tr{display:grid;grid-template-columns:22px minmax(0,1.12fr) minmax(0,1.1fr) 76px;gap:7px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--line-soft);font-size:7px;line-height:1.45;opacity:0;transform:translateY(4px)}
+.rc-tr:not(.head){flex:1;min-height:44px}
+.scene.is-active .rc-tr{animation:rowIn .45s var(--ease) both;animation-delay:calc(.18s + var(--i) * .07s)}
+.rc-tr:last-child{border-bottom:0}
+.rc-tr.head{background:rgba(255,255,255,.014);color:var(--dim);font-size:5.8px;letter-spacing:.08em;opacity:1;transform:none;animation:none}
+.rc-no{display:grid;place-items:center;width:18px;height:15px;border-radius:2px;border:1px solid var(--line-soft);color:var(--dim);font-size:6px}
+.rc-tr.is-main .rc-no{border-color:rgba(245,158,11,.42);color:var(--amber);background:rgba(245,158,11,.05)}
+.rc-name{color:var(--text);font-size:7.4px;font-weight:500;line-height:1.45;min-width:0}
+.rc-name em{display:block;font-style:normal;font-size:6.1px;color:var(--dim);font-weight:400;margin-top:1px;line-height:1.4}
+.rc-ev{color:var(--muted);font-size:6.5px;line-height:1.5;min-width:0}
+.rc-ev b{color:var(--blue-hi);font-weight:400;font-size:6.2px}
+.rc-verdict{text-align:right;font-size:6.6px;line-height:1.5;white-space:nowrap}
+.rc-verdict.ok{color:var(--green-hi)}
+.rc-verdict.main{color:var(--amber-hi)}
+.rc-verdict.no{color:var(--red-hi)}
+.rc-verdict i{font-style:normal;display:block;color:var(--dim);font-size:5.8px;margin-top:1px}
+.rc-chain{border:1px solid var(--line);border-radius:8px;background:rgba(6,10,16,.5);padding:5px 6px 4px;display:flex;flex-direction:column;min-width:0}
+.rc-chain-title{padding:2px 5px 4px;color:var(--dim);font-size:5.8px;letter-spacing:.12em;line-height:1.4}
+.rc-chain svg{width:100%;height:auto;max-height:445px;display:block}
+.rc-node{opacity:.34;transition:opacity .3s ease}
+.rc-node.is-lit{opacity:1}
+.rc-node rect{fill:rgba(8,13,20,.88);stroke:rgba(148,163,184,.2);stroke-width:.8;transition:stroke .3s,fill .3s}
+.rc-node.is-lit rect{fill:rgba(245,158,11,.055);stroke:rgba(245,158,11,.42)}
+.rc-node.result.is-lit rect{fill:rgba(239,68,68,.075);stroke:rgba(239,68,68,.46)}
+.rc-node.final.is-lit rect{fill:rgba(239,68,68,.1);stroke:rgba(239,68,68,.6)}
+.rc-node .t1{fill:#e2e8f0;font-size:8px;font-family:var(--font);font-weight:500}
+.rc-node .t2{fill:#7f90a4;font-size:6.1px;font-family:var(--font)}
+.rc-node .badge{fill:#f59e0b;font-size:5.6px;font-family:var(--font)}
+.rc-node.result .t1,.rc-node.final .t1{fill:#ffc9c9}
+.rc-link{fill:none;stroke:rgba(245,158,11,.38);stroke-width:1.2}
+.rc-link-base{fill:none;stroke:rgba(148,163,184,.12);stroke-width:1.2}
+.rc-dot{fill:#ffd166;stroke:rgba(245,158,11,.4);stroke-width:2}
+.rc-counter{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px}
+.rc-counter div{padding:5px 7px;border:1px solid var(--line-soft);border-radius:4px;font-size:6.5px;line-height:1.5;color:var(--muted);min-width:0}
+.rc-counter b{display:block;color:var(--amber-hi);font-size:7px;margin-bottom:1px;font-weight:500;line-height:1.4}
+.rc-counter .x{color:var(--red-hi)}
+.rc-flip{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px;font-size:6.4px}
+.rc-flip span{padding:2px 6px;border:1px solid var(--line-soft);border-radius:2px;color:var(--muted)}
+.rc-flip b{color:var(--amber-hi);font-weight:500}
+
+/* ---- 12.6 第 17 幕：收益排序 ---- */
+.rank-body{padding:9px 12px 8px}
+.rank-list{display:flex;flex-direction:column;gap:3px}
+.rank-row{display:grid;grid-template-columns:19px minmax(0,1fr) 76px 50px;gap:6px;align-items:center;padding:5px 7px;border:1px solid var(--line-soft);border-radius:4px;background:rgba(255,255,255,.01);opacity:0;transform:translateY(5px)}
+.scene.is-active .rank-row{animation:rankIn .5s var(--ease) both;animation-delay:calc(.16s + var(--i) * .08s)}
+@keyframes rankIn{to{opacity:1;transform:none}}
+.rank-row.is-first{border-color:rgba(245,158,11,.32);background:rgba(245,158,11,.035)}
+.rank-row.is-dead{opacity:.55}
+.rank-row.is-dead .rank-name b{text-decoration:line-through;text-decoration-color:rgba(239,68,68,.55)}
+.rank-no{display:grid;place-items:center;width:17px;height:14px;border-radius:2px;border:1px solid var(--line-soft);color:var(--dim);font-size:5.8px}
+.rank-row.is-first .rank-no{color:var(--amber);border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.06)}
+.rank-name{min-width:0}
+.rank-name b{display:block;color:var(--text);font-size:8.2px;font-weight:500;line-height:1.4}
+.rank-name span{display:block;color:var(--dim);font-size:6.3px;line-height:1.4;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-stars{color:var(--amber);font-size:8px;letter-spacing:.01em;white-space:nowrap;text-align:right}
+.rank-stars .off{color:rgba(148,163,184,.16)}
+.rank-stars i{font-style:normal;display:block;color:var(--dim);font-size:5.6px;margin-top:1px;letter-spacing:0}
+.risk-chip{justify-self:end;padding:1px 5px;border-radius:2px;font-size:5.9px;line-height:1.55;white-space:nowrap;border:1px solid var(--line-soft);color:var(--muted)}
+.risk-chip.low{color:var(--green-hi);border-color:rgba(34,197,94,.28);background:rgba(34,197,94,.045)}
+.risk-chip.mid{color:var(--amber-hi);border-color:rgba(245,158,11,.28);background:rgba(245,158,11,.045)}
+.risk-chip.high{color:var(--red-hi);border-color:rgba(239,68,68,.28);background:rgba(239,68,68,.045)}
+.rank-dead{color:var(--red-hi);font-size:5.8px;text-align:right;line-height:1.4}
+.neg-box{margin-top:7px;padding:6px 8px;border:1px dashed rgba(239,68,68,.3);border-radius:4px;background:rgba(239,68,68,.03)}
+.neg-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.neg-head b{color:var(--red-hi);font-size:7.6px;font-weight:500}
+.neg-head span{color:var(--dim);font-size:5.8px}
+.neg-box p{margin:2px 0 0;color:var(--muted);font-size:6.7px;line-height:1.55}
+.neg-box p b{color:var(--text);font-weight:500}
+.scan-grid{display:flex;gap:2px;margin-top:4px}
+.scan-grid i{flex:1;height:12px;border:1px solid rgba(148,163,184,.12);border-radius:1px;display:grid;place-items:center;font-style:normal;font-size:5px;color:rgba(148,163,184,.35)}
+.scan-grid i.hit{border-color:rgba(34,197,94,.4);color:var(--green-hi);background:rgba(34,197,94,.06)}
+
+/* ---- 12.7 第 18 幕：三层优化方案 ---- */
+.plan-body{padding:8px 12px 7px}
+.layer-stack{display:flex;flex-direction:column;gap:5px}
+.layer{position:relative;padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:rgba(255,255,255,.012);opacity:0;transform:translateY(8px)}
+.scene.is-active .layer{animation:layerIn .55s var(--ease) both;animation-delay:calc(.22s + var(--i) * .17s)}
+@keyframes layerIn{to{opacity:1;transform:none}}
+.layer.param{border-left:2px solid rgba(34,197,94,.7)}
+.layer.code{border-left:2px solid rgba(245,158,11,.7)}
+.layer.arch{border-left:2px solid rgba(168,85,247,.7)}
+.layer-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.layer-head b{font-size:8.2px;color:var(--text);font-weight:500}
+.layer-head b em{font-style:normal;color:var(--dim);font-size:6px;font-weight:400;margin-left:4px;letter-spacing:.06em}
+.layer-head span{font-size:5.8px;color:var(--dim);letter-spacing:.08em;white-space:nowrap}
+.layer p{margin:2px 0 0;color:var(--muted);font-size:6.9px;line-height:1.55}
+.layer p b{color:var(--text);font-weight:500}
+.layer-tags{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}
+.layer-tags span{padding:1px 5px;border-radius:2px;border:1px solid var(--line-soft);font-size:5.8px;line-height:1.5;color:var(--muted)}
+.layer-tags .good{color:var(--green-hi);border-color:rgba(34,197,94,.25)}
+.layer-tags .warn{color:var(--amber-hi);border-color:rgba(245,158,11,.25)}
+.layer-tags .bad{color:var(--red-hi);border-color:rgba(239,68,68,.25)}
+.patch{display:grid;grid-template-columns:50px 84px 10px 84px 30px;gap:4px;align-items:center;margin-top:4px}
+.patch-addr{color:var(--dim);font-size:5.9px}
+.bytes{display:flex;gap:1.5px}
+.bytes i{font-style:normal;width:18px;height:14px;display:grid;place-items:center;border:1px solid var(--line-soft);border-radius:2px;font-size:5.9px;color:var(--muted);background:rgba(0,0,0,.25)}
+.bytes.new i{color:var(--green-hi);border-color:rgba(34,197,94,.35);background:rgba(34,197,94,.06)}
+.patch-arrow{color:var(--dim);text-align:center;font-size:7px}
+.patch-note{color:var(--green-hi);font-size:5.9px}
+.plan-warn{margin-top:4px;color:var(--dim);font-size:6px;line-height:1.5}
+.plan-warn b{color:var(--amber-hi);font-weight:500}
+.risk-ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:7px;border-top:1px solid var(--line-soft);padding-top:6px}
+.risk-step{font-size:5.9px;color:var(--dim);line-height:1.5}
+.risk-step b{display:block;font-size:7px;color:var(--muted);font-weight:500;margin-bottom:1px}
+.risk-step.green b{color:var(--green-hi)}
+.risk-step.amber b{color:var(--amber-hi)}
+.risk-step.purple b{color:var(--purple-hi)}
+
+/* ---- 12.8 跳幕 HUD ---- */
+.jump-hud{
+  position:fixed;left:50%;bottom:82px;z-index:90;
+  transform:translate(-50%,8px);
+  padding:7px 12px;border:1px solid rgba(245,158,11,.4);border-radius:5px;
+  background:rgba(9,14,21,.96);box-shadow:0 12px 32px rgba(0,0,0,.5);
+  color:var(--amber-hi);font-size:9px;letter-spacing:.04em;line-height:1.5;
+  opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;
+}
+.jump-hud.is-on{opacity:1;transform:translate(-50%,0)}
+.jump-hud b{color:#fff;font-weight:600}
+
+/* ---- 12.9 新幕响应式 ---- */
+@media (max-width: 1280px){
+  .arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arch-strategy{min-height:0}
+  .arch-svg{max-height:180px}
+  .rc-grid{grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr)}
+}
+@media (max-width: 980px){
+  .scene-inner.scene12,.scene-inner.scene16{display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+  .a12-head,.rc-head{display:block}
+  .a12-sub,.rc-sub{max-width:720px;margin-top:7px}
+  .arch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .arch-svg{max-height:none}
+  .rc-grid{grid-template-columns:1fr}
+  .rc-table{order:1}
+  .rc-chain{order:2}
+}
+@media (max-width: 760px){
+  .arch-grid{grid-template-columns:1fr}
+  .arch-col{padding:8px 9px}
+  .arch-strategy{font-size:9.6px}
+  .arch-band{gap:4px 5px;padding:6px 8px}
+  .ab-warn{margin-left:0;width:100%}
+  .a12-head h2,.rc-head h2{font-size:clamp(23px,7vw,31px)}
+  .a12-sub,.rc-sub{font-size:9px;line-height:1.7}
+  .sony-metrics{grid-template-columns:1fr 1fr}
+  .sony-metric:nth-child(3){grid-column:1/-1}
+  .sony-metric b{font-size:15px}
+  .code-trail .ct-row{font-size:6px}
+  .nik-row{grid-template-columns:46px 64px minmax(0,1fr);gap:4px;padding:2.5px 5px}
+  .nik-row .tstate{display:none}
+  .nik-row.head{grid-template-columns:46px 64px minmax(0,1fr)}
+  .nik-row.head span:nth-child(4){display:none}
+  .nik-dump{grid-template-columns:1fr}
+  .dfd-warn{grid-template-columns:1fr}
+  .dfd-canvas{display:none}
+  .dfd-mobile{display:block;padding:9px 10px 8px;border:1px solid var(--line-soft);border-radius:6px;background:#060a10}
+  .dfdm-kernels{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dfdm-k{text-align:center;min-width:0}
+  .dfdm-k b{display:block;color:var(--amber-hi);font-size:7.6px;font-weight:500;line-height:1.4;letter-spacing:.04em}
+  .dfdm-k.b b{color:var(--cyan)}
+  .dfdm-k i{display:block;width:82px;height:82px;margin:8px auto 6px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,130,.95) 0%,rgba(245,158,11,.36) 48%,rgba(245,158,11,.08) 78%,transparent 100%);animation:dfdmPulse 3.2s ease-in-out infinite}
+  .dfdm-k.b i{background:radial-gradient(circle,rgba(180,248,255,.95) 0%,rgba(103,232,249,.32) 42%,rgba(103,232,249,.07) 74%,transparent 100%);animation-delay:-1.6s}
+  @keyframes dfdmPulse{0%,100%{transform:scale(.68);filter:blur(1px)}50%{transform:scale(1.1);filter:blur(4px)}}
+  .dfdm-k span{display:block;color:var(--muted);font-size:6.2px;line-height:1.45}
+  .dfdm-meter{margin-top:9px;padding-top:7px;border-top:1px solid var(--line-soft)}
+  .dfdm-mhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:var(--muted);font-size:6.4px;letter-spacing:.08em}
+  .dfdm-mhead b{color:var(--amber-hi);font-size:15px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .dfdm-track{position:relative;height:7px;margin-top:5px;border:1px solid rgba(148,163,184,.18);border-radius:2px;background:linear-gradient(90deg,rgba(103,232,249,.18),rgba(245,158,11,.28))}
+  .dfdm-track i{position:absolute;left:0;top:0;bottom:0;width:75%;background:linear-gradient(90deg,rgba(103,232,249,.28),rgba(245,158,11,.55));transition:width .12s linear}
+  .dfdm-track em{position:absolute;top:-3px;bottom:-3px;left:88.9%;width:1px;background:rgba(34,197,94,.8)}
+  .dfdm-mfoot{display:flex;justify-content:space-between;gap:8px;margin-top:4px;color:var(--dim);font-size:5.8px}
+  .dfdm-caption{margin-top:7px;padding-top:6px;border-top:1px solid var(--line-soft);color:var(--dim);font-size:6.2px;text-align:center;letter-spacing:.06em}
+  .dfdm-caption span{color:var(--amber);margin:0 3px}
+  .rc-tr{grid-template-columns:20px minmax(0,1fr) 66px;grid-template-areas:"no name verdict" "no ev verdict";row-gap:1px;align-items:start;gap:4px 6px;padding:5px 6px;font-size:6.5px}
+  .rc-tr.head{grid-template-columns:20px minmax(0,1fr) 66px;grid-template-areas:"no name verdict";align-items:center}
+  .rc-tr.head .c-ev{display:none}
+  .rc-no{grid-area:no;margin-top:1px}
+  .rc-name{grid-area:name;font-size:6.9px}
+  .rc-ev{display:block;grid-area:ev;font-size:5.9px;color:var(--dim);line-height:1.5;margin-top:1px}
+  .rc-verdict{grid-area:verdict;font-size:6px;align-self:center}
+  .rc-tr.head .c-no,.rc-tr.head .c-name,.rc-tr.head .c-verdict{grid-area:auto}
+  .rc-tr.head .c-no{grid-column:1}
+  .rc-tr.head .c-name{grid-column:2}
+  .rc-tr.head .c-verdict{grid-column:3}
+  .rc-counter{grid-template-columns:1fr}
+  .rank-row{grid-template-columns:17px minmax(0,1fr) 64px 46px;gap:4px;padding:4px 5px}
+  .rank-name b{font-size:6.9px}
+  .rank-name span{font-size:5.6px}
+  .rank-stars{font-size:6.6px}
+  .patch{grid-template-columns:44px 78px 8px 78px 26px;gap:3px}
+  .bytes i{width:16px;height:13px;font-size:5.4px}
+  .layer p{font-size:6.1px}
+  .jump-hud{bottom:76px}
+}
+@media (max-width: 400px){
+  .arch-grid{grid-template-columns:1fr}
+  .rank-row{grid-template-columns:16px minmax(0,1fr) 58px 44px;gap:3px}
+  .risk-chip{grid-column:auto;justify-self:end}
+  .rank-stars{grid-column:auto;text-align:right}
+  .rc-tr{grid-template-columns:18px minmax(0,1fr) 58px;grid-template-areas:"no name verdict" "no ev verdict"}
+  .rc-tr.head{grid-template-columns:18px minmax(0,1fr) 58px;grid-template-areas:"no name verdict"}
+  .rc-verdict{grid-column:auto;grid-area:verdict;text-align:right}
+  .rc-tr.head .rc-verdict{display:block;grid-area:verdict}
+}
+
 @media (prefers-reduced-motion: reduce){
   .scene.is-active *,
   .scene.is-active *::before,
@@ -2644,7 +3034,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
   </header>
 
   <!-- =====================================================================
-       舞台：11 幕全部在这里，只有 .is-active 的一幕可见
+       舞台：18 幕全部在这里，只有 .is-active 的一幕可见
        ===================================================================== -->
   <main class="stage" id="stage">
 
@@ -3692,10 +4082,631 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
       </div>
     </section>
 
+    <!-- ===================== 第十二幕 / 四方对焦架构 ===================== -->
+    <section class="scene" data-scene="12" aria-hidden="true" aria-labelledby="scene12-title">
+      <div class="scene-inner scene12">
+        <div class="a12-head">
+          <div class="a12-head-left">
+            <div class="kicker reveal" style="--delay:.04s"><span class="act-no">ACT 12</span><span class="thin"></span><span>ARCHITECTURE / SAME FRAME</span></div>
+            <h2 id="scene12-title" class="reveal" style="--delay:.08s">同一个快门瞬间，<br><span class="hl-amber">谁给谁让路</span>？</h2>
+          </div>
+          <p class="a12-sub reveal" style="--delay:.14s">四台机器的差别不是“谁的点多”，而是<strong>同一帧里相位与反差谁先谁后、谁能让谁</strong>。索尼 / 尼康是两通道先后或交替参与；松下是严格二选一——<em>三者不在同一层面。</em></p>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-col sony" style="--i:0">
+            <header class="arch-head">
+              <div><span class="arch-brand">SONY</span><h3>α7 III</h3></div>
+              <span class="evd meas"><b>◆</b>反汇编</span>
+            </header>
+            <div class="arch-strategy">相位粗定<br><i>→</i> 反差精调<small>顺序混合 · 不是并行加权</small></div>
+            <svg class="arch-svg" viewBox="0 0 260 150" role="img" aria-label="索尼顺序混合：相位粗定后反差精调">
+              <defs><marker id="arS" markerWidth="5" markerHeight="5" refX="3.6" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" class="arrow-head"/></marker></defs>
+              <rect x="30" y="3" width="200" height="25" rx="3" class="n-box"/>
+              <text x="130" y="13" text-anchor="middle" class="n-title">PDAF 相位差</text>
+              <text x="130" y="22" text-anchor="middle" class="n-sub">determine_defocus_group 0x87A0</text>
+              <line x1="130" y1="28" x2="130" y2="37" class="flow-dash" marker-end="url(#arS)"/>
+              <rect x="30" y="38" width="200" height="25" rx="3" class="n-box"/>
+              <text x="130" y="48" text-anchor="middle" class="n-title">镜头粗动 · 单次到位</text>
+              <text x="130" y="57" text-anchor="middle" class="n-sub">WorldFastest 0x258704 / 0x25877C</text>
+              <line x1="130" y1="63" x2="130" y2="72" class="flow-dash" marker-end="url(#arS)"/>
+              <rect x="30" y="73" width="200" height="25" rx="3" class="n-box n-soft"/>
+              <text x="130" y="83" text-anchor="middle" class="n-title">CDAF 峰值搜索</text>
+              <text x="130" y="92" text-anchor="middle" class="n-sub">SCANLESS AF 0x7D80–0x81F2</text>
+              <line x1="130" y1="98" x2="130" y2="107" class="flow-dash" marker-end="url(#arS)"/>
+              <rect x="30" y="108" width="200" height="23" rx="3" class="n-box"/>
+              <text x="130" y="123" text-anchor="middle" class="n-title">合焦</text>
+              <text x="130" y="142" text-anchor="middle" class="n-sub">同一帧内串行：先粗后精</text>
+            </svg>
+            <div class="arch-code"><span>determine_defocus_group</span><b>0x87A0–0x910C</b></div>
+            <p class="arch-note"><b>SCANLESS</b> = 不做全行程扫描；0x7ED0 日志串引用 ympc / csum / cpeak / defocus。</p>
+          </article>
+
+          <article class="arch-col nikon" style="--i:1">
+            <header class="arch-head">
+              <div><span class="arch-brand">NIKON</span><h3>Z6</h3></div>
+              <span class="evd meas"><b>◆</b>任务表</span>
+            </header>
+            <div class="arch-strategy">相位 / 反差<br><i>⇄</i> 任务级交替<small>RTOS 调度器轮流放行</small></div>
+            <svg class="arch-svg" viewBox="0 0 260 150" role="img" aria-label="尼康在 RTOS 调度层交替 PDAF、CONTAF、AFLENS 三个任务">
+              <rect x="40" y="2" width="190" height="16" rx="3" class="n-box n-soft"/>
+              <text x="135" y="13" text-anchor="middle" class="n-title">RTOS 调度器 · 0x1F737E0</text>
+              <text x="6" y="38" class="n-sub">PDAF</text>
+              <text x="6" y="70" class="n-sub">CONTAF</text>
+              <text x="6" y="102" class="n-sub">AFLENS</text>
+              <line x1="44" y1="34" x2="250" y2="34" class="lane-line"/>
+              <line x1="44" y1="66" x2="250" y2="66" class="lane-line"/>
+              <line x1="44" y1="98" x2="250" y2="98" class="lane-line"/>
+              <rect x="46" y="26" width="36" height="14" rx="2" class="blk"/>
+              <rect x="120" y="26" width="28" height="14" rx="2" class="blk"/>
+              <rect x="190" y="26" width="22" height="14" rx="2" class="blk"/>
+              <rect x="88" y="58" width="30" height="14" rx="2" class="blk"/>
+              <rect x="152" y="58" width="32" height="14" rx="2" class="blk"/>
+              <rect x="64" y="90" width="20" height="14" rx="2" class="blk"/>
+              <rect x="110" y="90" width="24" height="14" rx="2" class="blk"/>
+              <rect x="214" y="90" width="16" height="14" rx="2" class="blk"/>
+              <line x1="70" y1="18" x2="70" y2="108" class="cursor"/>
+              <text x="130" y="126" text-anchor="middle" class="n-title">三个独立任务，轮流被调度</text>
+              <text x="130" y="140" text-anchor="middle" class="n-sub">不是同一个函数里的 if / else</text>
+            </svg>
+            <div class="arch-code"><span>任务表 · 28 B / 条</span><b>0x1F737E0 起 · 间距 0x1C</b></div>
+            <p class="arch-note">官方说的“自动交替”发生在<b>调度层</b>：PDAF / CONTAF / AFLENS 各自是一个 RTOS 任务。</p>
+          </article>
+
+          <article class="arch-col s1r2" style="--i:2">
+            <header class="arch-head">
+              <div><span class="arch-brand">PANASONIC</span><h3>S1R2</h3></div>
+              <span class="evd meas"><b>◆</b>反汇编</span>
+            </header>
+            <div class="arch-strategy">PDAF 主<br><i>↘</i> DFD 回退<small>任一时点只有一个通道</small></div>
+            <svg class="arch-svg" viewBox="0 0 260 150" role="img" aria-label="松下 S1R2：PDAF 为主，DFD 回退，单通道">
+              <defs><marker id="arR" markerWidth="5" markerHeight="5" refX="3.6" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" class="arrow-head"/></marker></defs>
+              <rect x="40" y="3" width="180" height="25" rx="3" class="n-box n-soft"/>
+              <text x="130" y="13" text-anchor="middle" class="n-title">af_cont 仲裁</text>
+              <text x="130" y="22" text-anchor="middle" class="n-sub">0x11D71B170–0x11D71BC78</text>
+              <line x1="130" y1="28" x2="130" y2="44" class="flow-dash"/>
+              <line x1="130" y1="44" x2="76" y2="44" class="flow-line"/>
+              <line x1="130" y1="44" x2="184" y2="44" class="flow-line"/>
+              <line x1="76" y1="44" x2="76" y2="55" class="flow-dash" marker-end="url(#arR)"/>
+              <line x1="184" y1="44" x2="184" y2="55" class="flow-dash" marker-end="url(#arR)"/>
+              <rect x="18" y="56" width="116" height="38" rx="3" class="n-box"/>
+              <text x="76" y="70" text-anchor="middle" class="n-title">PDAF 主通道</text>
+              <text x="76" y="82" text-anchor="middle" class="n-sub">门控 0x11D71C514</text>
+              <rect x="142" y="56" width="100" height="38" rx="3" class="n-box"/>
+              <text x="192" y="70" text-anchor="middle" class="n-title">DFD 回退</text>
+              <text x="192" y="82" text-anchor="middle" class="n-sub">失败才切</text>
+              <text x="130" y="112" text-anchor="middle" class="n-title">单通道 · 不同帧可切换</text>
+              <text x="130" y="126" text-anchor="middle" class="n-sub">PDAF 优先，DFD 兜底</text>
+              <text x="130" y="142" text-anchor="middle" class="n-sub">不是同帧并行</text>
+            </svg>
+            <div class="arch-code"><span>af_cont 主流程</span><b>0x11D71B170–0x11D71BC78</b></div>
+            <p class="arch-note">S1R2 的“回退”是<b>跨帧</b>的：这一帧用 PDAF，失败后下一帧才考虑 DFD。</p>
+          </article>
+
+          <article class="arch-col s5m2x" style="--i:3">
+            <header class="arch-head">
+              <div><span class="arch-brand">PANASONIC</span><h3>S5M2X</h3></div>
+              <span class="evd meas"><b>◆</b>反汇编</span>
+            </header>
+            <div class="arch-strategy">同帧严格二选一<br><i>DFD</i> 优先<small>PD 区一个字节都不写</small></div>
+            <svg class="arch-svg" viewBox="0 0 260 150" role="img" aria-label="松下 S5M2X：DFD 优先，命中后直接返回 1，PD 区不写">
+              <defs><marker id="arX" markerWidth="5" markerHeight="5" refX="3.6" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5 Z" class="arrow-head"/></marker></defs>
+              <rect x="30" y="3" width="200" height="25" rx="3" class="n-box"/>
+              <text x="130" y="13" text-anchor="middle" class="n-title">判 DFD 可用</text>
+              <text x="130" y="22" text-anchor="middle" class="n-sub">0x374450 · 读镜头位置 / 距离表</text>
+              <line x1="130" y1="28" x2="130" y2="40" class="flow-dash"/>
+              <line x1="130" y1="40" x2="72" y2="40" class="flow-line"/>
+              <line x1="130" y1="40" x2="188" y2="40" class="flow-line"/>
+              <text x="96" y="37" text-anchor="middle" class="n-sub">可 用</text>
+              <text x="164" y="37" text-anchor="middle" class="n-sub">不 可</text>
+              <line x1="72" y1="40" x2="72" y2="50" class="flow-dash" marker-end="url(#arX)"/>
+              <line x1="188" y1="40" x2="188" y2="50" class="flow-dash" marker-end="url(#arX)"/>
+              <rect x="12" y="51" width="120" height="38" rx="3" class="tag-red"/>
+              <text x="72" y="64" text-anchor="middle" class="t-red">0x388100 → return 1</text>
+              <text x="72" y="75" text-anchor="middle" class="t-red">PD 区 0 字节</text>
+              <text x="72" y="84" text-anchor="middle" class="t-red">DFD 拿走本帧</text>
+              <rect x="140" y="51" width="108" height="38" rx="3" class="n-box"/>
+              <text x="194" y="64" text-anchor="middle" class="n-title">PDAF 区</text>
+              <text x="194" y="76" text-anchor="middle" class="n-sub">0x38A020 双重门</text>
+              <text x="130" y="108" text-anchor="middle" class="n-title">同帧二选一 · DFD 优先</text>
+              <text x="130" y="122" text-anchor="middle" class="n-sub">跨帧级联，不换通道重试</text>
+              <text x="130" y="140" text-anchor="middle" class="n-sub">PD 观测被整帧掐断</text>
+            </svg>
+            <div class="arch-code"><span>DFD 早退 / PD 门控</span><b>0x388100 · 0x38A020</b></div>
+            <p class="arch-note">这是四方里<b>唯一“同帧只准一个通道”</b>的架构，也是追焦根因的起点。</p>
+          </article>
+        </div>
+
+        <div class="arch-bottom reveal" style="--delay:.58s">
+          <div class="arch-band">
+            <span class="ab-k">三种“融合”不是一回事</span>
+            <span class="ab-item blue"><b>先后参与</b>索尼 · 同帧串行</span>
+            <span class="ab-item cyan"><b>交替参与</b>尼康 · 调度层轮转</span>
+            <span class="ab-item amber"><b>严格二选一</b>松下 · 同帧互斥</span>
+            <span class="ab-warn">★ 不能都叫“相位 + 反差混合”</span>
+          </div>
+        </div>
+
+        <div class="ev-strip reveal" style="--delay:.66s">
+          <span class="k">EVIDENCE</span>
+          <span class="ev-cell meas on"><b>◆</b>实测 / 反汇编命中</span>
+          <span class="ev-cell inf on"><b>◇</b>推断：策略命名</span>
+          <span class="ev-cell open off"><b>○</b>未闭环</span>
+          <span class="note">四机未同条件并排实测；“谁让谁”是对分支 / 任务表的机制概括。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 第十三幕 / 索尼 Fast Hybrid AF ===================== -->
+    <section class="scene" data-scene="13" aria-hidden="true" aria-labelledby="scene13-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 13</span><span class="thin"></span><span>SONY / FAST HYBRID</span></div>
+          <h2 id="scene13-title" class="reveal" style="--delay:.1s">先粗后精：<br>相位<span class="hl-blue">送到位</span>，<br>反差把它<span class="accent">拧准</span></h2>
+          <p class="lead reveal" style="--delay:.16s">IMX410 的 PDAF 像素 L / R 成对掩膜；读出后做一维相关，找零交叉得到视差，再乘 K 换成离焦量。<strong>镜头先粗动到粗定位置，CDAF 只在附近做峰值搜索。</strong>顺序混合，不是并行加权。</p>
+          <div class="formula reveal" style="--delay:.23s">
+            <span>Δφ</span><span class="arrow">→</span><span>视差</span><span class="arrow">→</span><span>离焦量</span><span class="arrow">→</span><b>粗动</b><span class="arrow">→</span><b class="em">峰值搜索</b>
+          </div>
+          <div class="ev-row reveal" style="--delay:.29s">
+            <span class="ev-tag code">◆ 反汇编</span><span>0x87A0 / 0x7D80</span>
+            <span class="ev-tag infer">◇ 机制</span><span>K 系数未逐镜头标定</span>
+          </div>
+          <p class="footnote reveal" style="--delay:.35s"><b>WorldFastest</b> 的 NG 日志写着 Not SCANLESS_ONEMOVE / is_afc / VX9109 or DSC Lens / half speed now——说明“单次到位”与“半速”是有门控的，不是永远全速。</p>
+          <div class="ev-strip reveal" style="--delay:.4s">
+            <span class="k">EVIDENCE</span>
+            <span class="ev-cell meas on"><b>◆</b>地址与日志串</span>
+            <span class="ev-cell inf on"><b>◇</b>视差 → 离焦的物理解释</span>
+            <span class="ev-cell open off"><b>○</b>未闭环</span>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="panel sony-panel">
+            <div class="panel-head">
+              <span><i class="led"></i> SONY / FAST HYBRID AF · 单帧</span>
+              <span class="hud-code">PDAF → LENS → CDAF</span>
+            </div>
+            <div class="sony-body">
+              <div class="sony-metrics">
+                <div class="sony-metric"><span>PHASE / 相位差</span><b><span id="sonyNewPhase">96.0</span><em>a.u.</em></b></div>
+                <div class="sony-metric"><span>LENS / 位置</span><b><span id="sonyLensPct">0</span><em>%</em></b></div>
+                <div class="sony-metric" id="sonyStateBox"><span>STATE / 当前阶段</span><strong id="sonyNewState">PDAF 测距</strong></div>
+              </div>
+              <svg id="sonySvg" class="sony-svg" viewBox="0 0 760 250" role="img" aria-label="索尼先相位粗定、再反差峰值搜索的镜头位置与离焦量动画">
+                <text x="60" y="14" class="chart-axis">LENS POSITION / 镜头位置</text>
+                <text x="60" y="26" class="chart-axis">近</text>
+                <text x="700" y="26" text-anchor="end" class="chart-axis">远</text>
+                <line x1="60" y1="46" x2="700" y2="46" class="rail"/>
+                <line x1="60" y1="38" x2="60" y2="54" class="rail-tick"/>
+                <line x1="220" y1="40" x2="220" y2="52" class="rail-tick"/>
+                <line x1="380" y1="38" x2="380" y2="54" class="rail-tick"/>
+                <line x1="540" y1="40" x2="540" y2="52" class="rail-tick"/>
+                <line x1="700" y1="38" x2="700" y2="54" class="rail-tick"/>
+                <line x1="700" y1="30" x2="700" y2="64" stroke="rgba(34,197,94,.4)" stroke-dasharray="2 3"/>
+                <text x="700" y="24" text-anchor="middle" class="chart-axis" style="fill:#86efac">合焦</text>
+                <g id="sonyLensG" transform="translate(60,0)">
+                  <rect x="-11" y="31" width="22" height="30" rx="4" class="lens-body"/>
+                  <rect x="-5" y="36" width="10" height="20" rx="2" class="lens-mark"/>
+                  <line x1="0" y1="61" x2="0" y2="74" class="lens-beam"/>
+                  <path d="M-4 63 L0 68 L4 63" fill="none" stroke="rgba(125,178,255,.7)" stroke-width="1"/>
+                </g>
+                <line x1="60" y1="100" x2="700" y2="100" class="chart-grid"/>
+                <text x="60" y="94" class="chart-axis">|Δφ| / 离焦量</text>
+                <line x1="60" y1="130" x2="700" y2="130" class="chart-grid"/>
+                <line x1="60" y1="170" x2="700" y2="170" class="chart-grid"/>
+                <line x1="60" y1="210" x2="700" y2="210" class="chart-grid"/>
+                <line x1="60" y1="228" x2="700" y2="228" class="rail"/>
+                <line x1="220" y1="100" x2="220" y2="228" class="chart-grid"/>
+                <line x1="380" y1="100" x2="380" y2="228" class="chart-grid"/>
+                <line x1="540" y1="100" x2="540" y2="228" class="chart-grid"/>
+                <line x1="700" y1="100" x2="700" y2="228" class="chart-grid"/>
+                <polygon id="sonyPhaseArea" class="phase-area" points="60,228"/>
+                <polyline id="sonyPhaseLine" class="phase-line" points="60,228"/>
+                <circle id="sonyPhaseDot" class="phase-dot" cx="60" cy="228" r="3.2"/>
+                <text x="60" y="244" class="chart-axis">t = 0</text>
+                <text x="380" y="244" text-anchor="middle" class="chart-axis">粗定</text>
+                <text x="700" y="244" text-anchor="end" class="chart-axis">峰值搜索 → 合焦</text>
+              </svg>
+              <div class="sony-steps">
+                <span class="sony-step" data-step="1">① PDAF 测距</span>
+                <span class="sony-step" data-step="2">② 粗定 · 单次移动</span>
+                <span class="sony-step" data-step="3">③ CDAF 精调</span>
+              </div>
+              <div class="code-trail">
+                <div class="ct-row"><span>determine_defocus_group · 分组 / 定方向</span><b>0x87A0–0x910C</b></div>
+                <div class="ct-row"><span>SCANLESS AF · 0x7ED0 日志串</span><b>0x7D80–0x81F2</b></div>
+                <div class="ct-row"><span>SCANLESS-RANGE · 中心窗口门控</span><b>0x8164–0x8192</b></div>
+                <div class="ct-row"><span>WorldFastest · 单次到位 / 半速门控</span><b>0x258704 / 0x2588CC</b></div>
+                <div class="ct-row"><span>IMX410 driver · SetRead / ZAF</span><b>0x1DB6EA / 0x1DB712</b></div>
+                <div class="ct-row note"><span>架构线索：Camera2::LC::PhaseAF::State::CPafStateTrackSelect · MovieContrastAF::CBaseDirMode</span><b>C++ 模块</b></div>
+              </div>
+            </div>
+            <div class="panel-foot"><span>镜头轨迹是机制示意，不是实机逐帧记录</span><span>顺序混合 · 先粗后精</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 第十四幕 / 尼康：任务调度层交替 ===================== -->
+    <section class="scene" data-scene="14" aria-hidden="true" aria-labelledby="scene14-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 14</span><span class="thin"></span><span>NIKON / RTOS SCHEDULER</span></div>
+          <h2 id="scene14-title" class="reveal compact" style="--delay:.1s">“自动交替”，<br>在<span class="hl-green">任务调度层</span></h2>
+          <p class="lead reveal" style="--delay:.16s">“AF 标签表”是误读。0x1F737E0 起是一张 <strong>RTOS 任务表</strong>：28 B / 条（16 B 名称 + 3×u32），相邻条目间距 0x1C。<strong>PDAF / CONTAF / AFLENS 是三个独立任务</strong>，由调度器轮流放行——不是同一个函数里的分支。</p>
+          <div class="data-row reveal" style="--delay:.22s">
+            <div><span>TASK RECORD</span><strong>28<em>B / 条</em></strong></div>
+            <div><span>ENTRY STRIDE</span><strong>0x1C<em>字节</em></strong></div>
+          </div>
+          <div class="formula reveal" style="--delay:.28s">
+            <span>PDAF 任务</span><span class="arrow">⇄</span><span>CONTAF 任务</span><span class="arrow">⇄</span><b class="em">AFLENS 任务</b>
+          </div>
+          <p class="footnote reveal" style="--delay:.34s">架构：ARMv7-A 32 位、ARM + Thumb-2 混合；入口 0xCC 是 ARM 启动桩，应用 0x80EEE 是 Thumb-2。<b>PDAF/AF dump 函数 0x80EEE–0x81C62 同时引用 A:\Af%03d.bin 和 A:\PdAf%03d.bin</b>——尼康能把原始 PDAF 数据 dump 到 SD 卡。</p>
+          <div class="ev-strip reveal" style="--delay:.4s">
+            <span class="k">EVIDENCE</span>
+            <span class="ev-cell meas on"><b>◆</b>任务表 / 字符串</span>
+            <span class="ev-cell inf on"><b>◇</b>调度语义</span>
+            <span class="ev-cell open on"><b>○</b>视差函数未定位</span>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="panel nik-panel">
+            <div class="panel-head">
+              <span><i class="led"></i> NIKON Z6 / RTOS TASK TABLE</span>
+              <span class="hud-code">0x1F737E0 · 28 B · STRIDE 0x1C</span>
+            </div>
+            <div class="nik-body">
+              <div class="nik-byte-row"><i class="hot">16 B 名称</i><i class="hot">u32</i><i class="hot">u32</i><i class="hot">u32</i><i>= 28 B / 条</i><i>间距 0x1C</i></div>
+              <div class="nik-table">
+                <div class="nik-row head"><span>ADDR</span><span>TASK</span><span>ROLE</span><span>STATE</span></div>
+                <div class="nik-row"><span class="addr">0x1F737E0</span><span class="tname">AF_AREA</span><span class="tdesc">区域 / 扫描配置</span><span class="tstate">ENTRY</span></div>
+                <div class="nik-row"><span class="addr">+0x1C</span><span class="tname">APP_OBS</span><span class="tdesc">观测 / 状态发布</span><span class="tstate">ENTRY</span></div>
+                <div class="nik-row"><span class="addr">+0x38</span><span class="tname">APPCOMM</span><span class="tdesc">应用通信</span><span class="tstate">ENTRY</span></div>
+                <div class="nik-row is-task"><span class="addr">+0x54</span><span class="tname">PDAF</span><span class="tdesc">相位检测任务</span><span class="tstate">◆ TASK</span></div>
+                <div class="nik-row is-task"><span class="addr">+0x70</span><span class="tname">CONTAF</span><span class="tdesc">反差检测任务</span><span class="tstate">◆ TASK</span></div>
+                <div class="nik-row is-task"><span class="addr">+0x8C</span><span class="tname">AFLENS</span><span class="tdesc">镜头驱动任务</span><span class="tstate">◆ TASK</span></div>
+              </div>
+              <svg id="nikSvg" class="nik-svg" viewBox="0 0 760 160" role="img" aria-label="尼康 RTOS 三个 AF 任务轮流获得时间片的调度示意">
+                <text x="6" y="31" class="lane-label">PDAF</text>
+                <text x="6" y="63" class="lane-label">CONTAF</text>
+                <text x="6" y="95" class="lane-label">AFLENS</text>
+                <line x1="64" y1="25" x2="732" y2="25" class="lane"/>
+                <line x1="64" y1="57" x2="732" y2="57" class="lane"/>
+                <line x1="64" y1="89" x2="732" y2="89" class="lane"/>
+                <g id="nikBlocks"></g>
+                <line id="nikCursor" class="sched-cursor" x1="64" y1="8" x2="64" y2="100"/>
+                <text x="64" y="116" class="sched-time">0 s</text>
+                <text x="231" y="116" class="sched-time">1 s</text>
+                <text x="398" y="116" class="sched-time">2 s</text>
+                <text x="565" y="116" class="sched-time">3 s</text>
+                <text x="732" y="116" text-anchor="end" class="sched-time">4 s</text>
+                <text x="64" y="140" class="sched-note">三个任务轮流获得时间片 · 同一时刻只有一个在跑</text>
+                <text x="732" y="140" text-anchor="end" class="sched-note">调度周期为示意</text>
+              </svg>
+              <div class="nik-dump">
+                <div class="dump-cell"><span>DUMP · CONTRAST</span><b>A:\Af%03d.bin</b></div>
+                <div class="dump-cell"><span>DUMP · PHASE</span><b>A:\PdAf%03d.bin</b></div>
+              </div>
+              <div class="nik-caveat"><b>○ 未闭环</b><span>Z6 的 PDAF 视差函数、3D 追踪状态机、主体检测函数尚未定位；0.80EEE 一带 0 个直接调用者、0 个字面量指针 ⇒ 函数指针 / 回调注册。不拿任务名冒充函数地址。</span></div>
+            </div>
+            <div class="panel-foot"><span>AF 模式串 0x3071D0：AF-S / AF-C / AF-A / AF-F</span><span>开关名 0x61EDFC · ID_SW0_AEAF_LOCK</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 第十五幕 / 松下 DFD ===================== -->
+    <section class="scene" data-scene="15" aria-hidden="true" aria-labelledby="scene15-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 15</span><span class="thin"></span><span>PANASONIC / DFD</span></div>
+          <h2 id="scene15-title" class="reveal" style="--delay:.1s">DFD：用<span class="hl-amber">两个模糊核</span>，<br>猜出深度</h2>
+          <p class="lead reveal" style="--delay:.16s">同一场景用两个不同的模糊核（不同 f/# 或不同球差）各拍一次，比较两个 <strong>PSF 的锐度比</strong>，再由标定曲线反推深度。不需要 PD 像素，不需要额外光学元件——<em>只用已有镜头 + 两次曝光。</em></p>
+          <div class="formula reveal" style="--delay:.23s">
+            <span>核 A</span><span>+</span><span>核 B</span><span class="arrow">→</span><span>锐度比</span><span class="arrow">→</span><b class="em">深度</b>
+          </div>
+          <div class="ev-row reveal" style="--delay:.29s">
+            <span class="ev-tag code">◆ 代码/机制</span><span>DFD 通道独立存在</span>
+            <span class="ev-tag infer">◇ 推断</span><span>锐度比 → 深度 的标定曲线</span>
+          </div>
+          <p class="footnote reveal" style="--delay:.35s"><b>致命弱点：</b>需要至少两个不同模糊核 ⇒ 镜头光圈变化时失效；对焦过程中模糊核在变 ⇒ 失效；运动目标被帧间运动污染。这就是 DFD 不能替代 PDAF 追焦的原因。</p>
+          <div class="ev-strip reveal" style="--delay:.4s">
+            <span class="k">EVIDENCE</span>
+            <span class="ev-cell meas on"><b>◆</b>DFD 模块与调用</span>
+            <span class="ev-cell inf on"><b>◇</b>PSF / 标定解释</span>
+            <span class="ev-cell open off"><b>○</b>未闭环</span>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="panel dfd-panel">
+            <div class="panel-head">
+              <span><i class="led amber"></i> PANASONIC / DFD · TWO KERNELS</span>
+              <span class="hud-code">PSF A × PSF B → DEPTH</span>
+            </div>
+            <div class="dfd-body">
+              <canvas id="dfdCanvas" class="dfd-canvas" aria-label="两个不同模糊核的点扩散函数、锐度比与深度曲线动画"></canvas>
+              <div class="dfd-mobile" aria-hidden="true">
+                <div class="dfdm-kernels">
+                  <div class="dfdm-k a"><b>核 A · f/2.8</b><i></i><span>大模糊核 · 边缘更软</span></div>
+                  <div class="dfdm-k b"><b>核 B · f/4.0</b><i></i><span>小模糊核 · 边缘更锐</span></div>
+                </div>
+                <div class="dfdm-meter">
+                  <div class="dfdm-mhead"><span>SHARPNESS RATIO</span><b id="dfdmRatio">0.906</b></div>
+                  <div class="dfdm-track"><i id="dfdmBar"></i><em></em></div>
+                  <div class="dfdm-mfoot"><span>离焦越远 · 比值越低</span><span>合焦 ≈ 0.906</span></div>
+                </div>
+                <div class="dfdm-caption">两个模糊核 <span>→</span> 锐度比 <span>→</span> 深度</div>
+              </div>
+              <div class="dfd-warn">
+                <span><b>光圈变化</b> · 核变了</span>
+                <span><b>对焦过程中</b> · 核在变</span>
+                <span><b>运动目标</b> · 帧间污染</span>
+              </div>
+            </div>
+            <div class="panel-foot"><span>两个 PSF 的锐度比随离焦变化；方向靠镜头历史判定</span><span>示意图 · 非线性标定</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 第十六幕 / S5M2X 追焦根因 ===================== -->
+    <section class="scene" data-scene="16" aria-hidden="true" aria-labelledby="scene16-title">
+      <div class="scene-inner scene16">
+        <div class="rc-head">
+          <div class="rc-head-left">
+            <div class="kicker reveal" style="--delay:.04s"><span class="act-no">ACT 16</span><span class="thin"></span><span>ROOT CAUSE / S5M2X</span></div>
+            <h2 id="scene16-title" class="reveal" style="--delay:.08s">为什么 S5M2X 追焦<br>不如索尼 / 尼康？</h2>
+          </div>
+          <p class="rc-sub reveal" style="--delay:.14s">六个候选里，真正的主要矛盾只有两个：<b>DFD-first 抢走测量权</b> + <b>低速门控把预测清零</b>。其余是“选谁 / 覆盖”的次要矛盾，或者伪命题。</p>
+        </div>
+
+        <div class="rc-grid">
+          <div class="rc-table reveal" style="--delay:.2s">
+            <div class="rc-tr head"><span class="c-no">#</span><span class="c-name">候选原因</span><span class="c-ev">证据</span><span class="c-verdict">结论</span></div>
+            <div class="rc-tr is-main" style="--i:0">
+              <span class="rc-no">①</span>
+              <span class="rc-name">DFD 优先，同帧二选一<em>PD 区一个字节都不写</em></span>
+              <span class="rc-ev"><b>0x388100</b> 早退 · <b>0x38A020</b> 双重门</span>
+              <span class="rc-verdict main">成立 · 主因<i>抢走测量权</i></span>
+            </div>
+            <div class="rc-tr" style="--i:1">
+              <span class="rc-no">②</span>
+              <span class="rc-name">779 点被 13×5 网格降采样<em>65 个格点决定“选谁”</em></span>
+              <span class="rc-ev"><b>13×5 = 65</b> 格 · 0x3915B0</span>
+              <span class="rc-verdict ok">成立 · 次要<i>选谁问题</i></span>
+            </div>
+            <div class="rc-tr" style="--i:2">
+              <span class="rc-no">③</span>
+              <span class="rc-name">ROI 80% 中心保留<em>边缘目标被牺牲</em></span>
+              <span class="rc-ev">eep <b>+0x56A0 = 80</b></span>
+              <span class="rc-verdict ok">成立 · 边缘<i>覆盖问题</i></span>
+            </div>
+            <div class="rc-tr is-main" style="--i:3">
+              <span class="rc-no">④</span>
+              <span class="rc-name">缺速度自适应门控<em>20 把低速当静止</em></span>
+              <span class="rc-ev">eep <b>+0x5DAE / 5DB0 / 5DB2 = 20</b></span>
+              <span class="rc-verdict main">成立 · 主因<i>把预测清零</i></span>
+            </div>
+            <div class="rc-tr" style="--i:4">
+              <span class="rc-no">⑤</span>
+              <span class="rc-name">缺预测<em>听起来最像，其实不成立</em></span>
+              <span class="rc-ev"><b>10 槽历史 + 二阶倒数外推</b> 在 af_cont 里</span>
+              <span class="rc-verdict no">❌ 不成立<i>预测在，输入被饿死</i></span>
+            </div>
+            <div class="rc-tr" style="--i:5">
+              <span class="rc-no">⑥</span>
+              <span class="rc-name">AI 模型小<em>7 个 NanoDet 320×256</em></span>
+              <span class="rc-ev">主体检测输入 <b>320×256 Y</b> / 320×128 UV</span>
+              <span class="rc-verdict ok">成立 · 天花板<i>长期，不是主因</i></span>
+            </div>
+          </div>
+
+          <div class="rc-chain reveal" style="--delay:.28s">
+            <div class="rc-chain-title">CAUSAL CHAIN / 从 DFD 到体感</div>
+            <svg id="rootChain" viewBox="0 0 460 412" role="img" aria-label="S5M2X 追焦根因因果链动画">
+              <path id="rootPathBase" class="rc-link-base" d="M230 46 L230 376"/>
+              <path id="rootPath" class="rc-link" d="M230 46 L230 376"/>
+              <g class="rc-node" data-node="0">
+                <rect x="34" y="2" width="392" height="50" rx="4"/>
+                <text x="48" y="20" class="t1">① DFD 优先 · 同帧二选一</text>
+                <text x="48" y="35" class="t2">0x388100 直接 return 1 · PD 区 0 字节</text>
+                <text x="48" y="46" class="badge">◆ 分支命中</text>
+              </g>
+              <g class="rc-node" data-node="1">
+                <rect x="34" y="72" width="392" height="50" rx="4"/>
+                <text x="48" y="90" class="t1">② PD 区不建 · 相位观测缺失</text>
+                <text x="48" y="105" class="t2">0x38A020 双重门 · af_cont 收不到速度</text>
+                <text x="48" y="116" class="badge">◆ 分支命中</text>
+              </g>
+              <g class="rc-node" data-node="2">
+                <rect x="34" y="142" width="392" height="50" rx="4"/>
+                <text x="48" y="160" class="t1">③ 只能靠镜头位置历史外推</text>
+                <text x="48" y="175" class="t2">10 槽历史 + 二阶外推 · 滞后 1 帧</text>
+                <text x="48" y="186" class="badge">◆ 结构在</text>
+              </g>
+              <g class="rc-node" data-node="3">
+                <rect x="34" y="212" width="392" height="50" rx="4"/>
+                <text x="48" y="230" class="t1">④ 低速目标被 20 门控清零</text>
+                <text x="48" y="245" class="t2">eep +0x5DAE / 5DB0 / 5DB2 = 20</text>
+                <text x="48" y="256" class="badge">◆ 参数命中</text>
+              </g>
+              <g class="rc-node result" data-node="4">
+                <rect x="34" y="282" width="392" height="50" rx="4"/>
+                <text x="48" y="300" class="t1">⑤ 输出：线性“慢半拍” / 随机“选错格”</text>
+                <text x="48" y="315" class="t2">13×5 网格决定“选谁”，不是“测得多准”</text>
+                <text x="48" y="326" class="badge">◇ 机制推断</text>
+              </g>
+              <g class="rc-node final" data-node="5">
+                <rect x="34" y="352" width="392" height="50" rx="4"/>
+                <text x="48" y="370" class="t1">⑥ 用户体感：不如索尼 / 尼康</text>
+                <text x="48" y="385" class="t2">不是“算法不会”，是“输入被饿死”</text>
+                <text x="48" y="396" class="badge">◇ 体感归纳</text>
+              </g>
+              <circle id="rootDot" class="rc-dot" cx="230" cy="46" r="3.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="rc-counter reveal" style="--delay:.46s">
+          <div><b>★ 反直觉 1 · “缺预测”是伪命题</b>预测一直在：10 槽历史 + 二阶倒数外推。缺的是喂给它的相位速度观测。</div>
+          <div><b>★ 反直觉 2 · “AI 不够强”不是主因</b>S1R2 的追焦提升没动 AI 权重，改的是控制律 / 参数；模型小是长期天花板。</div>
+        </div>
+
+        <div class="ev-strip reveal" style="--delay:.54s">
+          <span class="k">EVIDENCE</span>
+          <span class="ev-cell meas on"><b>◆</b>分支 / eep / 模型结构</span>
+          <span class="ev-cell inf on"><b>◇</b>因果链与体感</span>
+          <span class="ev-cell open on"><b>○</b>补丁未刷机验证</span>
+          <span class="note">主要矛盾 = ① + ④；②③ 次要；⑤ 伪命题；⑥ 长期天花板。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 第十七幕 / 收益排序 ===================== -->
+    <section class="scene" data-scene="17" aria-hidden="true" aria-labelledby="scene17-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 17</span><span class="thin"></span><span>PRIORITY / BENEFIT</span></div>
+          <h2 id="scene17-title" class="reveal" style="--delay:.1s">改哪个最值？<br>先动<span class="hl-green">参数</span>，<br>再动<span class="hl-red">代码</span></h2>
+          <p class="lead reveal" style="--delay:.16s">按收益 × 风险排序：第一优先是优先级翻转，但风险也最高；第二是 eep 两个参数，风险最低、可回滚。<strong>收益最高不等于最该先做。</strong></p>
+          <div class="formula reveal" style="--delay:.23s">
+            <span>收益 ★★★★★</span><span class="arrow">≠</span><span>风险最低</span><span class="arrow">→</span><b class="em">分层推进</b>
+          </div>
+          <p class="footnote reveal" style="--delay:.29s"><b>180 ms 被否证：</b>compress_pr_app.bin 全文件按 6 种指令形式 × 3 种偏移扫描，0 命中；同法对照 +0x16A0 能命中 0x11CD7CC64，说明扫描器没问题。改 100→180 是空转。</p>
+          <div class="ev-strip reveal" style="--delay:.35s">
+            <span class="k">EVIDENCE</span>
+            <span class="ev-cell meas on"><b>◆</b>扫描结果 / 补丁字节</span>
+            <span class="ev-cell inf on"><b>◇</b>收益 / 风险评级</span>
+            <span class="ev-cell open on"><b>○</b>未真机验证</span>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="panel rank-panel">
+            <div class="panel-head">
+              <span><i class="led amber"></i> CHANGE / BENEFIT × RISK</span>
+              <span class="hud-code">1 = 最值 · 6 = 最后</span>
+            </div>
+            <div class="rank-body">
+              <div class="rank-list">
+                <div class="rank-row is-first" style="--i:0">
+                  <span class="rank-no">1</span>
+                  <span class="rank-name"><b>优先级翻转 · PD 先建区</b><span>两处 4 字节补丁 · 前提 PD-capable</span></span>
+                  <span class="rank-stars">★★★★★<i>收益</i></span>
+                  <span class="risk-chip high">高风险</span>
+                </div>
+                <div class="rank-row" style="--i:1">
+                  <span class="rank-no">2</span>
+                  <span class="rank-name"><b>速度门控 20→5 + 中心 80→65</b><span>只改 eep · 可回滚</span></span>
+                  <span class="rank-stars">★★★<span class="off">★</span><i>收益</i></span>
+                  <span class="risk-chip low">低风险</span>
+                </div>
+                <div class="rank-row" style="--i:2">
+                  <span class="rank-no">3</span>
+                  <span class="rank-name"><b>13×5 网格 → 主体框直接落 41×19</b><span>代码级 · 选谁问题</span></span>
+                  <span class="rank-stars">★★★<span class="off">★★</span><i>收益</i></span>
+                  <span class="risk-chip mid">中风险</span>
+                </div>
+                <div class="rank-row is-dead" style="--i:3">
+                  <span class="rank-no">4</span>
+                  <span class="rank-name"><b>180ms 保持 + 2 败 1 胜滞回</b><span>扫描 0 命中 → 改不动</span></span>
+                  <span class="rank-stars">★★<span class="off">★★★</span><i>收益</i></span>
+                  <span class="risk-chip high">否证</span>
+                </div>
+                <div class="rank-row" style="--i:4">
+                  <span class="rank-no">5</span>
+                  <span class="rank-name"><b>AI / ReID 升级</b><span>权重 / 模型 · 长期天花板</span></span>
+                  <span class="rank-stars">★★<span class="off">★★★</span><i>收益</i></span>
+                  <span class="risk-chip high">高风险</span>
+                </div>
+                <div class="rank-row" style="--i:5">
+                  <span class="rank-no">6</span>
+                  <span class="rank-name"><b>6 败 3 胜 + 漏桶</b><span>策略级 · 收益最低</span></span>
+                  <span class="rank-stars">★<span class="off">★★★★</span><i>收益</i></span>
+                  <span class="risk-chip high">高风险</span>
+                </div>
+              </div>
+
+              <div class="neg-box">
+                <div class="neg-head"><b>180 ms 被否证</b><span>compress_pr_app.bin · 6 形式 × 3 偏移</span></div>
+                <p>全文件 <b>18 组扫描 0 命中</b>；同法对照 <b>+0x16A0</b> 能命中 <b>0x11CD7CC64</b> ⇒ 扫描器没问题 ⇒ 改 100→180 是空转。</p>
+                <div class="scan-grid" aria-hidden="true"><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i><i>0</i></div>
+              </div>
+            </div>
+            <div class="panel-foot"><span>收益 / 风险是研究判断，不是实测 A/B</span><span>★ 180 ms 保持没有可改的常量</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 第十八幕 / 三层优化方案 ===================== -->
+    <section class="scene" data-scene="18" aria-hidden="true" aria-labelledby="scene18-title">
+      <div class="scene-inner">
+        <div class="scene-copy">
+          <div class="kicker reveal" style="--delay:.06s"><span class="act-no">ACT 18</span><span class="thin"></span><span>ROADMAP / THREE LAYERS</span></div>
+          <h2 id="scene18-title" class="reveal" style="--delay:.1s">三层方案：<br><span class="hl-green">零风险</span> → 刷机 → 长期</h2>
+          <p class="lead reveal" style="--delay:.16s">第一层只改 eep：中心保留 80→65（ROI 从 72% 缩到 45.1%），速度门控 20→5，<strong>两个都能回滚</strong>。第二层要刷 program：两处 4 字节补丁 + 8 条状态倍率 + 2 败 1 胜轻量滞回。第三层学索尼 SCANLESS、尼康 3D 追踪，ROI 直接落 41×19。</p>
+          <div class="data-row reveal" style="--delay:.23s">
+            <div><span>CODE PATCH</span><strong>2<em>处 · 4 B</em></strong></div>
+            <div><span>EEP PARAMS</span><strong>80→65<em> · 20→5</em></strong></div>
+          </div>
+          <div class="ev-row reveal" style="--delay:.29s">
+            <span class="ev-tag measured">◆ 补丁字节</span><span>0x38A078 / 0x38811C</span>
+            <span class="ev-tag infer">◇ 收益</span><span>未刷机验证</span>
+          </div>
+          <p class="footnote reveal" style="--delay:.35s"><b>前提与风险：</b>补丁只在 PD-capable 模式成立；优先级翻转后两个控制器会抢镜头。第一层的 eep 改动可以回滚；第二层写坏 compress_pr 是死路，必须先有恢复通道。</p>
+          <div class="ev-strip reveal" style="--delay:.4s">
+            <span class="k">EVIDENCE</span>
+            <span class="ev-cell meas on"><b>◆</b>补丁 / 参数地址</span>
+            <span class="ev-cell inf on"><b>◇</b>预期收益</span>
+            <span class="ev-cell open on"><b>○</b>未真机验证</span>
+          </div>
+        </div>
+
+        <div class="visual">
+          <div class="panel plan-panel">
+            <div class="panel-head">
+              <span><i class="led"></i> OPTIMIZATION / THREE LAYERS</span>
+              <span class="hud-code">EEP → PROGRAM → ARCHITECTURE</span>
+            </div>
+            <div class="plan-body">
+              <div class="layer-stack">
+                <div class="layer param" style="--i:0">
+                  <div class="layer-head"><b>第一层 · 参数级<em>零风险 · 只改 eep</em></b><span>可回滚</span></div>
+                  <p>中心保留 <b>80 → 65</b>：ROI 从 72% 缩到 45.1%，代价是覆盖换精度。速度门控 <b>20 → 5</b>：让低速目标也进入预测。</p>
+                  <div class="layer-tags"><span class="good">零风险</span><span class="good">eep 回滚</span><span class="warn">覆盖下降</span></div>
+                </div>
+                <div class="layer code" style="--i:1">
+                  <div class="layer-head"><b>第二层 · 代码级<em>要刷 program · 中高风险</em></b><span>4 B × 2</span></div>
+                  <p>优先级翻转：两处 4 字节补丁。补 8 条状态倍率指令，加 2 败 1 胜轻量滞回。</p>
+                  <div class="patch"><span class="patch-addr">0x38A078</span><span class="bytes old"><i>e1</i><i>01</i><i>00</i><i>54</i></span><span class="patch-arrow">→</span><span class="bytes new"><i>1f</i><i>20</i><i>03</i><i>d5</i></span><span class="patch-note">NOP</span></div>
+                  <div class="patch"><span class="patch-addr">0x38811C</span><span class="bytes old"><i>a0</i><i>00</i><i>00</i><i>34</i></span><span class="patch-arrow">→</span><span class="bytes new"><i>05</i><i>00</i><i>00</i><i>14</i></span><span class="patch-note">B</span></div>
+                  <p class="plan-warn"><b>前提：</b>仅 PD-capable 模式；两控制器会抢镜头。</p>
+                </div>
+                <div class="layer arch" style="--i:2">
+                  <div class="layer-head"><b>第三层 · 架构级<em>长期 · 人周</em></b><span>人周</span></div>
+                  <p>学索尼的 SCANLESS 智能搜索，学尼康的 3D 追踪，ROI 直接落 <b>41×19</b>，不再先降到 13×5。</p>
+                  <div class="layer-tags"><span class="bad">高投入</span><span class="warn">需要代码重构</span><span>不改 AI 权重也能先改控制律</span></div>
+                </div>
+              </div>
+              <div class="risk-ladder">
+                <div class="risk-step green"><b>参数级 · 0</b>分钟级 · 可回滚</div>
+                <div class="risk-step amber"><b>代码级 · 中高</b>刷机 · 抢镜头</div>
+                <div class="risk-step purple"><b>架构级 · 高</b>人周 · 重构</div>
+              </div>
+            </div>
+            <div class="panel-foot"><span>补丁字节来自静态分析，未在真机 / 模拟器写回</span><span>先有恢复通道再谈第二层</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- =====================================================================
-       底部控制台：播放、上下幕、进度条、1–11 分幕按钮
+       底部控制台：播放、上下幕、进度条、1–18 分幕按钮
        ===================================================================== -->
   <footer class="dock">
     <div class="dock-inner">
@@ -3719,7 +4730,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
           <span class="now" id="chapterNow"><b>01</b><span>/</span>PDAF 是什么</span>
           <span class="auto" id="autoReadout"><i class="live-dot"></i>AUTO · NEXT 00:08</span>
         </div>
-        <div class="chapters" id="chapters" role="group" aria-label="分幕进度">
+        <div class="chapters chapters-long" id="chapters" role="group" aria-label="分幕进度">
           <button class="chapter is-current" type="button" data-index="0" aria-label="第 1 幕：PDAF 是什么" aria-current="step"><span class="num">01</span><span class="label">PDAF 像素</span><i class="fill"></i></button>
           <button class="chapter" type="button" data-index="1" aria-label="第 2 幕：正常 PDAF 如何工作"><span class="num">02</span><span class="label">合焦波形</span><i class="fill"></i></button>
           <button class="chapter" type="button" data-index="2" aria-label="第 3 幕：全画幅水平混合 hmix"><span class="num">03</span><span class="label">水平混合</span><i class="fill"></i></button>
@@ -3731,11 +4742,18 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
           <button class="chapter" type="button" data-index="8" aria-label="第 9 幕：13 点 OneShot 实测"><span class="num">09</span><span class="label">实测时间</span><i class="fill"></i></button>
           <button class="chapter" type="button" data-index="9" aria-label="第 10 幕：能怎么办"><span class="num">10</span><span class="label">能怎么办</span><i class="fill"></i></button>
           <button class="chapter" type="button" data-index="10" aria-label="第 11 幕：索尼其他型号"><span class="num">11</span><span class="label">索尼机型</span><i class="fill"></i></button>
+          <button class="chapter" type="button" data-index="11" aria-label="第 12 幕：四方对焦架构对比"><span class="num">12</span><span class="label">四方架构</span><i class="fill"></i></button>
+          <button class="chapter" type="button" data-index="12" aria-label="第 13 幕：索尼 Fast Hybrid AF"><span class="num">13</span><span class="label">索尼混合</span><i class="fill"></i></button>
+          <button class="chapter" type="button" data-index="13" aria-label="第 14 幕：尼康任务调度层交替"><span class="num">14</span><span class="label">尼康调度</span><i class="fill"></i></button>
+          <button class="chapter" type="button" data-index="14" aria-label="第 15 幕：松下 DFD 的独有与弱点"><span class="num">15</span><span class="label">DFD 独有</span><i class="fill"></i></button>
+          <button class="chapter" type="button" data-index="15" aria-label="第 16 幕：S5M2X 追焦不如人的根因"><span class="num">16</span><span class="label">追焦根因</span><i class="fill"></i></button>
+          <button class="chapter" type="button" data-index="16" aria-label="第 17 幕：改动收益排序"><span class="num">17</span><span class="label">收益排序</span><i class="fill"></i></button>
+          <button class="chapter" type="button" data-index="17" aria-label="第 18 幕：三层优化方案"><span class="num">18</span><span class="label">三层方案</span><i class="fill"></i></button>
         </div>
       </div>
 
       <div class="dock-tools">
-        <div class="key-hint"><kbd>SPACE</kbd> 播放 <kbd>←</kbd><kbd>→</kbd> 切幕 <kbd>1</kbd>–<kbd>0</kbd> 分幕 <kbd>−</kbd> 第 11 幕</div>
+        <div class="key-hint"><kbd>SPACE</kbd> 播放 <kbd>←</kbd><kbd>→</kbd> 切幕 <kbd>1</kbd>–<kbd>9</kbd> 分幕 <kbd>1</kbd>+<kbd>0</kbd>–<kbd>8</kbd> 第 10–18 幕 <kbd>R</kbd> 重播</div>
         <button class="mini-notes" id="notesBtnBottom" type="button" aria-label="查看证据边界" title="证据边界">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.4M12 7.8v.1"/></svg>
         </button>
@@ -3747,6 +4765,8 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
 <div class="tooltip" id="tooltip" role="tooltip" aria-hidden="true">
   <strong id="tooltipTitle"></strong><span id="tooltipBody"></span>
 </div>
+
+<div class="jump-hud" id="jumpHud" aria-hidden="true"></div>
 
 <!-- =======================================================================
      证据边界弹层：把“事实”和“推断”分开，避免动画暗示过度确定
@@ -3837,6 +4857,30 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
         </ul>
       </div>
       <div class="note-section">
+        <h3><span class="tag fact">事实 / 可验证</span> 第十二–十八幕新增的硬信息</h3>
+        <ul class="note-list">
+          <li><b>索尼：</b><code>determine_defocus_group 0x87A0–0x910C</code>、<code>SCANLESS AF 0x7D80–0x81F2</code>（0x7ED0 引用 “SCANLESS Data ympc %d csum %d cpeak %d defocus %d analoggain %x”；0x7F18 / 0x7F3A / 0x7F54 / 0x7F82 / 0x7FB6 引用 ScanlessDisabled / Animal AF / Face AF / CenterOnlyLens）、<code>SCANLESS-RANGE 0x8164–0x8192</code>、<code>WorldFastest 0x258704 / 0x25877C / 0x2588CC</code>。Android Camera2 类名 <code>CPafStateTrackSelect</code> / <code>CBaseDirMode</code> 也在固件里。</li>
+          <li><b>尼康：</b><code>0x1F737E0</code> 起是 RTOS 任务表，28 B / 条（16 B 名称 + 3×u32），相邻条目间距 0x1C；<code>PDAF / CONTAF / AFLENS</code> 是三个独立任务。PDAF/AF dump 函数 <code>0x80EEE–0x81C62</code> 同时引用 <code>A:\Af%03d.bin</code> 与 <code>A:\PdAf%03d.bin</code>；Thumb BL/BLX 全模块扫描为 0 个直接调用者、0 个字面量指针 ⇒ 函数指针 / 回调注册。入口 0xCC 是 ARM 启动桩，应用 0x80EEE 是 Thumb-2；AF 模式串 0x3071D0，开关名 0x61EDFC。</li>
+          <li><b>松下：</b>S1R2 的 <code>af_cont 0x11D71B170–0x11D71BC78</code>、门控 <code>0x11D71C514</code>；S5M2X 的 <code>0x374450</code> 判 DFD、<code>0x388100</code> 直接返回 1、<code>0x38A020</code> 双重门。eep 参数 <code>+0x56A0 = 80</code>、<code>+0x5DAE / +0x5DB0 / +0x5DB2 = 20</code>；7 个 NanoDet 模型，输入 320×256 Y + 320×128 UV。</li>
+          <li><b>DFD：</b>独立的 <code>af_dfd_main.c 0x33F8D4–0x340A90</code>（主流程 0x33F920）与 PDAF / CDAF 并列；DFD 可用时 PDAF 区整帧不写，是代码里的早退，不是“共用一条流水线”。</li>
+          <li><b>180 ms 否证：</b><code>compress_pr_app.bin</code> 全文件按 6 种指令形式 × 3 种偏移扫描，0 命中；同法对照 <code>+0x16A0</code> 能命中 <code>0x11CD7CC64</code>，说明扫描器本身有效。改 100→180 没有可改的常量。</li>
+          <li><b>补丁字节：</b><code>0x38A078: e1 01 00 54 → 1f 20 03 d5 (NOP)</code>；<code>0x38811C: a0 00 00 34 → 05 00 00 14 (B)</code>。只是静态分析给出的候选，没有刷机。</li>
+          <li><b>预测链路：</b><code>af_cont</code> 里有 10 槽历史 + 二阶倒数外推；“缺预测”不成立，缺的是相位速度观测。</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3><span class="tag infer">推断 / 未闭环</span> 新幕没有假装知道的部分</h3>
+        <ul class="note-list">
+          <li><b>“同帧谁让谁”是机制概括，不是固件变量名。</b>四台机器没有同条件并排实测；“先后 / 交替 / 严格二选一”是对分支与任务表的解释。</li>
+          <li><b>索尼七步顺序是教科书解释 + 代码分组。</b>一维相关、零交叉、视差 × K 的公式没有逐镜头标定；K 与 f/#、焦距、PD 基线的关系是物理解释，不是从固件里读出的常数。</li>
+          <li><b>尼康“调度层交替”由任务表 + 官方说法推得。</b>调度策略、优先级、时间片长度未逐项追踪；三个任务名不等于三个函数地址。</li>
+          <li><b>DFD 的 PSF / 锐度比 / 深度曲线是示意。</b>真实标定曲线、两次曝光的具体实现、光圈变化时的降级路径未提取；“失效”条件是由原理推出的边界。</li>
+          <li><b>根因的主次排序是研究判断。</b>① DFD-first 与 ④ 低速门控是主要矛盾，这个权重不是 A/B 实测；②③ 是“选谁 / 覆盖”，⑤ 是伪命题，⑥ 是长期天花板。</li>
+          <li><b>补丁的收益与风险未验证。</b>两处 4 字节补丁只做了静态分析；优先级翻转后两个控制器抢镜头的实际行为未知；S1R2 的追焦提升“没动 AI 权重”来自版本对比结论，不是本页新测。</li>
+          <li><b>○ 未闭环①：</b>Z6 的 PDAF 视差函数、3D 追踪状态机、主体检测函数未定位（试了 6 种方法）；<b>○ 未闭环②：</b>S5M2X 补丁没有写回真机 / 模拟器；<b>○ 未闭环③：</b>180 ms 的“空转”是扫描结论，不是运行时证明。</li>
+        </ul>
+      </div>
+      <div class="note-section">
         <h3><span class="tag illus">动画说明</span> 画面不是工程图</h3>
         <ul class="note-list">
           <li>所有像素阵列均为局部、放大、非等比例的示意。实际传感器像素数以千万计，PDAF 稀疏地分布在其上。</li>
@@ -3849,7 +4893,7 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
       </div>
     </div>
     <footer class="notes-foot">
-      <span>依据：本机 PTP 实测 + 固件反汇编记录（PDAF 模式门控分析、779 点结构分析、13×5 网格、AF 协同/仲裁信号流）+ 报告 134 的公开资料核对<br>研究文件为项目内部资料，本页只做可视化呈现。</span>
+      <span>依据：本机 PTP 实测 + 固件反汇编记录（PDAF 模式门控、779 点结构、13×5 网格、AF 协同/仲裁、四方架构对比、索尼 SCANLESS、尼康 RTOS 任务表、DFD、追焦根因）+ 报告 134 的公开资料核对<br>研究文件为项目内部资料，本页只做可视化呈现。</span>
       <button class="notes-ok" id="notesOk" type="button">返回动画</button>
     </footer>
   </section>
@@ -3873,8 +4917,8 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
   const scenes = $$('.scene');
   const chapterButtons = $$('.chapter');
 
-  // 每一幕的自动停留时间（毫秒）。前五幕 8.5–10 秒；新幕内容更多，放到 9.6–15 秒。
-  const DURATIONS = [8500, 10000, 9900, 9500, 10000, 11000, 12000, 15000, 11000, 10000, 9600];
+  // 每一幕的自动停留时间（毫秒）。前十一幕沿用；第 12–18 幕内容更多，放到 13–18 秒。
+  const DURATIONS = [8500, 10000, 9900, 9500, 10000, 11000, 12000, 15000, 11000, 10000, 9600, 16000, 15000, 15000, 17000, 18000, 13000, 14000];
   const CHAPTERS = [
     { short: 'PDAF 像素', full: 'PDAF 是什么' },
     { short: '合焦波形', full: '正常 PDAF 如何工作' },
@@ -3886,7 +4930,14 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
     { short: '协同仲裁', full: 'DFD 与 PDAF 协同仲裁' },
     { short: '实测时间', full: '13 点 OneShot 实测' },
     { short: '能怎么办', full: '能改的与不能改的' },
-    { short: '索尼机型', full: '索尼其他型号' }
+    { short: '索尼机型', full: '索尼其他型号' },
+    { short: '四方架构', full: '四方对焦架构对比' },
+    { short: '索尼混合', full: '索尼 Fast Hybrid AF' },
+    { short: '尼康调度', full: '尼康任务调度层交替' },
+    { short: 'DFD 独有', full: '松下 DFD 的独有与弱点' },
+    { short: '追焦根因', full: 'S5M2X 追焦不如人的根因' },
+    { short: '收益排序', full: '改动收益排序' },
+    { short: '三层方案', full: '参数 / 代码 / 架构三层方案' }
   ];
 
   const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -4295,6 +5346,11 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
     } else if (sceneIndex === 7) {
       measureCoopScene();
       renderCoop();
+    } else if (sceneIndex === 14) {
+      sizeDfd();
+      renderDfd(elapsed / 1000);
+    } else if (sceneIndex === 15) {
+      stepRoot(elapsed / 1000);
     }
   });
 
@@ -5332,6 +6388,421 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
   }
 
   // =========================================================================
+  // 01B / 第 13–16 幕的新增动画
+  // =========================================================================
+
+  // ---- 第十三幕：索尼顺序混合 · 镜头位置 / 离焦量 ----
+  const sonyLensG = $('#sonyLensG');
+  const sonyPhaseEl = $('#sonyNewPhase');
+  const sonyLensPctEl = $('#sonyLensPct');
+  const sonyStateEl = $('#sonyNewState');
+  const sonyStateBox = $('#sonyStateBox');
+  const sonyPhaseLine = $('#sonyPhaseLine');
+  const sonyPhaseArea = $('#sonyPhaseArea');
+  const sonyPhaseDot = $('#sonyPhaseDot');
+  const sonyStepEls = $$('.sony-step');
+
+  function sonyErrorAt(t) {
+    if (t < 1) return 96;
+    if (t < 1.9) {
+      const k = (t - 1) / 0.9;
+      const e = k * k * (3 - 2 * k);
+      return 96 - 66 * e;
+    }
+    return 30 * Math.exp(-1.25 * (t - 1.9)) * Math.abs(Math.cos(5.2 * (t - 1.9))) + 0.35;
+  }
+
+  function stepSony(t) {
+    if (!sonyLensG) return;
+    const err = sonyErrorAt(t);
+    const x = 60 + 640 * (1 - err / 96);
+    sonyLensG.setAttribute('transform', 'translate(' + x.toFixed(1) + ',0)');
+    sonyPhaseEl.textContent = err.toFixed(1);
+    sonyLensPctEl.textContent = String(Math.round((x - 60) / 640 * 100));
+
+    let state = 'PDAF 测距';
+    let step = 0;
+    if (t >= 1.9) { state = 'CDAF 峰值搜索'; step = 2; }
+    else if (t >= 1) { state = '镜头粗动 · 单次到位'; step = 1; }
+    if (t >= 4.6) { state = '合焦 · 精调完成'; step = 3; }
+    sonyStateEl.textContent = state;
+    sonyStateBox.classList.toggle('is-lock', t >= 4.6);
+
+    sonyStepEls.forEach(function (el, i) {
+      el.classList.toggle('on', t < 4.6 && i === Math.min(step, 2));
+      el.classList.toggle('done', t >= 4.6 || i < step);
+    });
+
+    const end = Math.min(t, 7.2);
+    let pts = '';
+    for (let s = 0; s <= end + 0.001; s += 0.06) {
+      const e = sonyErrorAt(s);
+      const px = 60 + (s / 7.2) * 640;
+      const py = 228 - Math.min(96, e) * 1.05;
+      pts += px.toFixed(1) + ',' + py.toFixed(1) + ' ';
+    }
+    if (!pts) pts = '60,228 ';
+    sonyPhaseLine.setAttribute('points', pts);
+    const lastX = 60 + (Math.min(t, 7.2) / 7.2) * 640;
+    sonyPhaseArea.setAttribute('points', '60,228 ' + pts + lastX.toFixed(1) + ',228');
+
+    const cx = 60 + (Math.min(t, 7.2) / 7.2) * 640;
+    const cy = 228 - Math.min(96, err) * 1.05;
+    sonyPhaseDot.setAttribute('cx', cx.toFixed(1));
+    sonyPhaseDot.setAttribute('cy', cy.toFixed(1));
+  }
+
+  // ---- 第十四幕：尼康 RTOS 三个 AF 任务的时间片 ----
+  const nikSvg = $('#nikSvg');
+  const nikBlocksG = $('#nikBlocks');
+  const nikCursor = $('#nikCursor');
+  const nikBlockEls = [];
+  const NIK_CYCLE = 4;
+  const NIK_SCHED = [
+    { lane: 0, start: 0.00, end: 1.00 },
+    { lane: 0, start: 2.00, end: 2.80 },
+    { lane: 0, start: 3.40, end: 3.90 },
+    { lane: 1, start: 1.00, end: 1.80 },
+    { lane: 1, start: 2.80, end: 3.40 },
+    { lane: 2, start: 0.40, end: 0.80 },
+    { lane: 2, start: 1.80, end: 2.20 },
+    { lane: 2, start: 3.90, end: 4.00 }
+  ];
+  const NIK_LANE_Y = [31, 63, 95];
+
+  function buildNikonSched() {
+    if (!nikBlocksG) return;
+    NIK_SCHED.forEach(function (b) {
+      const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+      const px = 66 + b.start * 166;
+      const pw = Math.max(6, (b.end - b.start) * 166);
+      rect.setAttribute('x', px.toFixed(1));
+      rect.setAttribute('y', String(NIK_LANE_Y[b.lane] - 8));
+      rect.setAttribute('width', pw.toFixed(1));
+      rect.setAttribute('height', '16');
+      rect.setAttribute('rx', '2');
+      rect.setAttribute('class', 'sched-block');
+      rect.dataset.start = String(b.start);
+      rect.dataset.end = String(b.end);
+      rect.dataset.lane = String(b.lane);
+      nikBlocksG.appendChild(rect);
+      nikBlockEls.push(rect);
+    });
+  }
+
+  function stepNikon(t) {
+    if (!nikSvg || !nikCursor) return;
+    const u = ((t % NIK_CYCLE) + NIK_CYCLE) % NIK_CYCLE;
+    const x = 66 + u * 166;
+    nikCursor.setAttribute('x1', x.toFixed(1));
+    nikCursor.setAttribute('x2', x.toFixed(1));
+    nikBlockEls.forEach(function (el) {
+      const s = Number(el.dataset.start);
+      const e = Number(el.dataset.end);
+      el.classList.toggle('is-on', u >= s && u <= e);
+    });
+  }
+
+  // ---- 第十五幕：DFD 两个模糊核 / 锐度比 / 深度曲线 ----
+  const dfdCanvas = $('#dfdCanvas');
+  const dfdmRatioEl = $('#dfdmRatio');
+  const dfdmBarEl = $('#dfdmBar');
+  let dfdCtx = null;
+  let psfSpriteA = null;
+  let psfSpriteB = null;
+
+  function makePsfSprite(warm) {
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 128;
+    const x = c.getContext('2d');
+    const g = x.createRadialGradient(64, 64, 0, 64, 64, 63);
+    if (warm) {
+      g.addColorStop(0, 'rgba(255,215,130,.95)');
+      g.addColorStop(.42, 'rgba(245,158,11,.4)');
+      g.addColorStop(.76, 'rgba(245,158,11,.13)');
+      g.addColorStop(1, 'rgba(245,158,11,0)');
+    } else {
+      g.addColorStop(0, 'rgba(180,248,255,.95)');
+      g.addColorStop(.42, 'rgba(103,232,249,.36)');
+      g.addColorStop(.76, 'rgba(103,232,249,.11)');
+      g.addColorStop(1, 'rgba(103,232,249,0)');
+    }
+    x.fillStyle = g;
+    x.fillRect(0, 0, 128, 128);
+    return c;
+  }
+
+  function sizeDfd() {
+    if (!dfdCanvas) return;
+    const rect = dfdCanvas.getBoundingClientRect();
+    const w = rect.width || 720;
+    if (w < 10) return;
+    // 逻辑坐标固定 760×420；缓冲区最多 1:1，避免大屏上白画 1.25 倍像素。
+    const s = Math.min(1, w / 760);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dfdCanvas.width = Math.round(760 * s * dpr);
+    dfdCanvas.height = Math.round(420 * s * dpr);
+    dfdCtx = dfdCanvas.getContext('2d');
+    if (!dfdCtx) return;
+    dfdCtx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
+    dfdStatic = null;
+    buildDfdStatic();
+  }
+
+  function dfdBlur(def) {
+    const d = Math.min(1.7, Math.abs(def));
+    return [6 + 30 * d, 5 + 15 * d];
+  }
+
+  function dfdRatio(def) {
+    const d = Math.min(1.7, Math.abs(def));
+    const sa = 1 / (1 + Math.pow((6 + 30 * d) / 9, 2));
+    const sb = 1 / (1 + Math.pow((5 + 15 * d) / 9, 2));
+    return sa / sb;
+  }
+
+  let dfdStatic = null;
+
+  function dfdText(ctx, txt, x, y, color, size, align) {
+    ctx.fillStyle = color || '#93a2b5';
+    ctx.font = (size || 8) + 'px "Cascadia Mono", Consolas, "Microsoft YaHei", monospace';
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(txt, x, y);
+  }
+
+  // 背景、坐标轴、标定曲线都是静态层：只在尺寸变化时重绘一次。
+  function buildDfdStatic() {
+    if (!dfdCanvas) return;
+    const rect = dfdCanvas.getBoundingClientRect();
+    const w = rect.width || 720;
+    if (w < 10) return;
+    const s = Math.min(1, w / 760);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const c = document.createElement('canvas');
+    c.width = Math.round(760 * s * dpr);
+    c.height = Math.round(420 * s * dpr);
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(s * dpr, 0, 0, s * dpr, 0, 0);
+
+    const bg = ctx.createLinearGradient(0, 0, 0, 420);
+    bg.addColorStop(0, '#080d14');
+    bg.addColorStop(1, '#05080d');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 760, 420);
+
+    ctx.strokeStyle = 'rgba(148,163,184,.05)';
+    ctx.lineWidth = 1;
+    for (let gx = 20; gx < 760; gx += 40) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 420); ctx.stroke();
+    }
+    for (let gy = 20; gy < 420; gy += 40) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(760, gy); ctx.stroke();
+    }
+
+    dfdText(ctx, 'KERNEL A · f/2.8', 55, 24, '#ffd166', 9);
+    dfdText(ctx, 'KERNEL B · f/4.0', 245, 24, '#b5f2fb', 9);
+    dfdText(ctx, 'PSF · 点扩散函数', 55, 158, '#5f7084', 7);
+    dfdText(ctx, 'PSF · 点扩散函数', 245, 158, '#5f7084', 7);
+    dfdText(ctx, 'EDGE RESPONSE', 55, 222, '#5f7084', 6.4);
+    dfdText(ctx, 'EDGE RESPONSE', 245, 222, '#5f7084', 6.4);
+
+    // 锐度比仪表底盘
+    ctx.fillStyle = 'rgba(9,14,21,.55)';
+    ctx.strokeStyle = 'rgba(148,163,184,.14)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(432, 34, 296, 110, 5);
+    else ctx.rect(432, 34, 296, 110);
+    ctx.fill();
+    ctx.stroke();
+    dfdText(ctx, 'SHARPNESS RATIO', 446, 52, '#93a2b5', 7.5);
+
+    const gaugeX = 446, gaugeW = 266, gaugeY = 78;
+    const ratioMin = 0.15, ratioMax = 1.0;
+    const grd = ctx.createLinearGradient(gaugeX, 0, gaugeX + gaugeW, 0);
+    grd.addColorStop(0, 'rgba(103,232,249,.22)');
+    grd.addColorStop(.7, 'rgba(245,158,11,.32)');
+    grd.addColorStop(1, 'rgba(239,68,68,.3)');
+    ctx.fillStyle = grd;
+    ctx.fillRect(gaugeX, gaugeY, gaugeW, 7);
+    ctx.strokeStyle = 'rgba(148,163,184,.18)';
+    ctx.strokeRect(gaugeX, gaugeY, gaugeW, 7);
+
+    const refNorm = Math.max(0, Math.min(1, (dfdRatio(0) - ratioMin) / (ratioMax - ratioMin)));
+    ctx.setLineDash([2, 3]);
+    ctx.strokeStyle = 'rgba(34,197,94,.7)';
+    ctx.beginPath();
+    ctx.moveTo(gaugeX + refNorm * gaugeW, gaugeY - 5);
+    ctx.lineTo(gaugeX + refNorm * gaugeW, gaugeY + 12);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    dfdText(ctx, 'at focus ≈ ' + dfdRatio(0).toFixed(3), 530, 110, '#6b7c90', 7);
+
+    // 深度轴 + 标定曲线
+    const cx0 = 55, cx1 = 710, cy0 = 250, cy1 = 386;
+    ctx.strokeStyle = 'rgba(148,163,184,.14)';
+    ctx.beginPath();
+    ctx.moveTo(cx0, cy0); ctx.lineTo(cx0, cy1); ctx.lineTo(cx1, cy1);
+    ctx.stroke();
+    dfdText(ctx, 'RATIO → |DEPTH|', 55, 244, '#93a2b5', 7.5);
+    dfdText(ctx, '1.2 m', 55, 401, '#5f7084', 6.5);
+    dfdText(ctx, '3.0 m · FOCUS', 382, 401, '#86efac', 6.5, 'center');
+    dfdText(ctx, '5.2 m', 710, 401, '#5f7084', 6.5, 'right');
+
+    ctx.beginPath();
+    for (let dd = 1.2; dd <= 5.2; dd += 0.04) {
+      const r = dfdRatio(dd - 3);
+      const px = cx0 + ((dd - 1.2) / 4.0) * (cx1 - cx0);
+      const py = cy1 - ((r - 0.15) / 0.85) * (cy1 - cy0);
+      if (dd === 1.2) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(245,158,11,.75)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const focusX = cx0 + ((3 - 1.2) / 4.0) * (cx1 - cx0);
+    ctx.setLineDash([3, 4]);
+    ctx.strokeStyle = 'rgba(34,197,94,.35)';
+    ctx.beginPath();
+    ctx.moveTo(focusX, cy0); ctx.lineTo(focusX, cy1);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    dfdStatic = c;
+  }
+
+  function renderDfd(t) {
+    const cycle = t % 10;
+    const invalid = cycle > 7.2;
+    const wobble = invalid ? 0.55 * Math.sin(t * 7.5) : 0;
+    const dist = 3.0 + 1.45 * Math.sin(t * 0.9) + wobble;
+    const def = dist - 3.0;
+    const blur = dfdBlur(def);
+    const ra = blur[0], rb = blur[1];
+    const ratio = dfdRatio(def);
+    const ratioMin = 0.15, ratioMax = 1.0;
+    const norm = Math.max(0, Math.min(1, (ratio - ratioMin) / (ratioMax - ratioMin)));
+    if (dfdmRatioEl) dfdmRatioEl.textContent = ratio.toFixed(3);
+    if (dfdmBarEl) dfdmBarEl.style.width = (norm * 100).toFixed(1) + '%';
+
+    if (!dfdCtx) sizeDfd();
+    if (!dfdCtx) return;
+    if (!dfdStatic) buildDfdStatic();
+    const ctx = dfdCtx;
+    ctx.clearRect(0, 0, 760, 420);
+    if (dfdStatic) ctx.drawImage(dfdStatic, 0, 0, 760, 420);
+    if (!psfSpriteA) { psfSpriteA = makePsfSprite(true); psfSpriteB = makePsfSprite(false); }
+
+    function psf(cx, cy, r, warm) {
+      const sprite = warm ? psfSpriteA : psfSpriteB;
+      const rr = Math.max(1, r);
+      ctx.drawImage(sprite, cx - rr, cy - rr, rr * 2, rr * 2);
+      ctx.strokeStyle = warm ? 'rgba(255,209,102,.3)' : 'rgba(103,232,249,.3)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(1, r * 0.72), 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = warm ? 'rgba(255,209,102,.22)' : 'rgba(103,232,249,.22)';
+      ctx.beginPath();
+      ctx.moveTo(cx - 6, cy); ctx.lineTo(cx + 6, cy);
+      ctx.moveTo(cx, cy - 6); ctx.lineTo(cx, cy + 6);
+      ctx.stroke();
+    }
+
+    psf(125, 92, ra, true);
+    psf(315, 92, rb, false);
+
+    function edge(x0, y0, w, h, blurPx, color) {
+      ctx.beginPath();
+      for (let i = 0; i <= w; i += 2) {
+        const y = y0 - h / (1 + Math.exp(-(i - w / 2) / Math.max(1.6, blurPx * 0.34)));
+        if (i === 0) ctx.moveTo(x0 + i, y);
+        else ctx.lineTo(x0 + i, y);
+      }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.3;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(148,163,184,.1)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0); ctx.lineTo(x0 + w, y0);
+      ctx.stroke();
+    }
+    edge(55, 208, 150, 40, ra, 'rgba(255,209,102,.85)');
+    edge(245, 208, 150, 40, rb, 'rgba(103,232,249,.85)');
+
+    const gaugeX = 446, gaugeW = 266, gaugeY = 78;
+    const markX = gaugeX + norm * gaugeW;
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.moveTo(markX, gaugeY - 3);
+    ctx.lineTo(markX - 4, gaugeY - 10);
+    ctx.lineTo(markX + 4, gaugeY - 10);
+    ctx.closePath();
+    ctx.fill();
+    dfdText(ctx, ratio.toFixed(3), 446, 110, '#ffd166', 17);
+    dfdText(ctx, invalid ? 'TOO FAST · 不可用' : 'TRACKING · 有效', 446, 130, invalid ? '#ff8b8b' : '#86efac', 7.5);
+
+    const cx0 = 55, cx1 = 710, cy0 = 250, cy1 = 386;
+    const curX = cx0 + ((Math.max(1.2, Math.min(5.2, dist)) - 1.2) / 4.0) * (cx1 - cx0);
+    const curY = cy1 - ((ratio - 0.15) / 0.85) * (cy1 - cy0);
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(curX, curY, 3.6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,209,102,.4)';
+    ctx.beginPath();
+    ctx.moveTo(curX, curY + 5); ctx.lineTo(curX, cy1);
+    ctx.stroke();
+
+    dfdText(ctx, 'SUBJECT ' + dist.toFixed(2) + ' m', 55, 232, '#93a2b5', 7.5);
+    dfdText(ctx, 'FOCUS 3.00 m', 210, 232, '#86efac', 7.5);
+    dfdText(ctx, '|Δ| ' + Math.abs(def).toFixed(2) + ' m', 340, 232, Math.abs(def) < 0.12 ? '#86efac' : '#ffd166', 7.5);
+
+    if (invalid) {
+      ctx.fillStyle = 'rgba(239,68,68,.055)';
+      ctx.fillRect(0, 0, 760, 420);
+      ctx.setLineDash([6, 5]);
+      ctx.strokeStyle = 'rgba(239,68,68,.55)';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(3, 3, 754, 414);
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(9,14,21,.9)';
+      ctx.fillRect(260, 316, 240, 46);
+      ctx.strokeStyle = 'rgba(239,68,68,.5)';
+      ctx.strokeRect(260, 316, 240, 46);
+      dfdText(ctx, 'DFD INVALID · 对焦中', 380, 335, '#ff8b8b', 9, 'center');
+      dfdText(ctx, '模糊核在变 · 标定失效', 380, 350, '#d99', 7, 'center');
+    }
+  }
+
+  // ---- 第十六幕：因果链 ----
+  const rootPath = $('#rootPath');
+  const rootDot = $('#rootDot');
+  const rootNodes = $$('#rootChain .rc-node');
+  let rootPathLen = 0;
+
+  function stepRoot(t) {
+    if (!rootPath) return;
+    if (!rootPathLen) rootPathLen = rootPath.getTotalLength();
+    const p = clamp((t - 0.3) / 5.0, 0, 1);
+    rootPath.style.strokeDasharray = String(rootPathLen);
+    rootPath.style.strokeDashoffset = String(rootPathLen * (1 - p));
+    const pt = rootPath.getPointAtLength(rootPathLen * p);
+    rootDot.setAttribute('cx', pt.x.toFixed(1));
+    rootDot.setAttribute('cy', pt.y.toFixed(1));
+    rootDot.style.opacity = (p > 0.002 && p < 0.994) ? '1' : '0';
+    rootNodes.forEach(function (n, i) {
+      const threshold = (i / rootNodes.length) * 0.92;
+      n.classList.toggle('is-lit', p >= threshold);
+    });
+  }
+
+  // =========================================================================
   // 02 / 幕切换与自动推进
   // =========================================================================
   const chapterNow = $('#chapterNow');
@@ -5424,6 +6895,14 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
     if (index === 7) {
       resetCoopScene();
     }
+    if (index === 12) stepSony(0);
+    if (index === 13) stepNikon(0);
+    if (index === 14) {
+      sizeDfd();
+      renderDfd(0);
+      window.requestAnimationFrame(function () { sizeDfd(); renderDfd(0); });
+    }
+    if (index === 15) stepRoot(0);
   }
 
   function activateScene(index, options) {
@@ -5516,6 +6995,10 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
       if (sceneIndex === 1) updateFocusTimeline();
       if (sceneIndex === 6) stepAct7Demo(dt);
       if (sceneIndex === 7) stepCoop(dt);
+      if (sceneIndex === 12) stepSony(elapsed / 1000);
+      if (sceneIndex === 13) stepNikon(elapsed / 1000);
+      if (sceneIndex === 14) renderDfd(elapsed / 1000);
+      if (sceneIndex === 15) stepRoot(elapsed / 1000);
 
       if (elapsed >= currentDuration()) {
         if (sceneIndex < scenes.length - 1) {
@@ -5569,10 +7052,37 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
     });
   });
 
+  // 数字跳幕：1–9 直达第 1–9 幕；1 后再按 0–8 到第 10–18 幕。
+  // 按 1 会等待 380 ms 以便区分“第 1 幕”和“第 1x 幕”，HUD 会提示。
+  const jumpHud = $('#jumpHud');
+  let jumpPrefix = 0;
+  let jumpTimer = 0;
+
+  function showJump(html) {
+    if (!jumpHud) return;
+    jumpHud.innerHTML = html;
+    jumpHud.classList.add('is-on');
+    jumpHud.setAttribute('aria-hidden', 'false');
+  }
+
+  function clearJump() {
+    if (jumpTimer) { window.clearTimeout(jumpTimer); jumpTimer = 0; }
+    jumpPrefix = 0;
+    if (jumpHud) {
+      jumpHud.classList.remove('is-on');
+      jumpHud.setAttribute('aria-hidden', 'true');
+    }
+  }
+
   document.addEventListener('keydown', function (e) {
     if (noteState.open) {
       if (e.key === 'Escape') { e.preventDefault(); closeNotes(); }
       if (e.key === 'Tab') trapNotesFocus(e);
+      return;
+    }
+    if (e.key === 'Escape' && jumpPrefix) {
+      e.preventDefault();
+      clearJump();
       return;
     }
     const tag = (e.target && e.target.tagName || '').toLowerCase();
@@ -5580,21 +7090,56 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
     if (e.code === 'Space') {
       if (tag === 'button' || tag === 'a') return; // 让按钮自己处理空格
       e.preventDefault();
+      clearJump();
       togglePlayback();
     } else if (e.key === 'ArrowRight') {
       e.preventDefault();
+      clearJump();
       goRelative(1);
     } else if (e.key === 'ArrowLeft') {
       e.preventDefault();
+      clearJump();
       goRelative(-1);
+    } else if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault();
+      clearJump();
+      activateScene(0);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      clearJump();
+      activateScene(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      clearJump();
+      activateScene(scenes.length - 1);
     } else if (/^[0-9]$/.test(e.key)) {
-      // 1–9 直接到第 1–9 幕；0 到第 10 幕；- 到第 11 幕。
       e.preventDefault();
       const n = Number(e.key);
+      if (jumpPrefix === 1) {
+        clearJump();
+        if (n <= 8) activateScene(9 + n);
+        else activateScene(0);
+        return;
+      }
+      if (n === 1) {
+        jumpPrefix = 1;
+        showJump('<b>1_</b> · 再按 0–8 跳到第 10–18 幕');
+        jumpTimer = window.setTimeout(function () {
+          jumpTimer = 0;
+          jumpPrefix = 0;
+          if (jumpHud) {
+            jumpHud.classList.remove('is-on');
+            jumpHud.setAttribute('aria-hidden', 'true');
+          }
+          activateScene(0);
+        }, 380);
+        return;
+      }
       const target = n === 0 ? 9 : n - 1;
       if (target < scenes.length) activateScene(target);
     } else if (e.key === '-' || e.key === '_') {
       e.preventDefault();
+      clearJump();
       if (scenes.length > 10) activateScene(10);
     }
   });
@@ -5753,6 +7298,10 @@ input[type=range]::-moz-range-thumb{width:11px;height:11px;border:2px solid #1a1
   buildAfViz();
   buildAct7Demo();
   buildCoop();
+  buildNikonSched();
+  stepSony(0);
+  stepNikon(0);
+  stepRoot(0);
   updateFocus(-72);
   updateTransport();
   updateChapters();

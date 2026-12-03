@@ -1,0 +1,55 @@
+# 候选 A：18_eep_fix +0x56A0 80 -> 65（离线样本核对）
+
+日期：2026-12-03
+对象：S5M2X V2.7 `18_eep_fix.bin`（131,072 B）
+方法：逐字节 diff + SHA-256；样本 = 本地私有补丁样本（不发布）
+
+## 结果（◆ 实测）
+
+```
+offset     0x56A0 (u16, little-endian)
+old        80 = 0x0050  bytes: 50 00
+new        65 = 0x0041  bytes: 41 00
+diff bytes 1  -> 0x56A0
+```
+
+SHA-256：
+
+```
+original  43a58802a3a37536a5ffcdc7ce0ed3b36b930d6712f5b37d8b1bfd5a7661b3f5
+patched   f2205de07e7fdbd155dea2815d7128698c49981419601249e3f54c32402ebaad
+```
+
+复现：
+
+```powershell
+python local-work/afcompare\patches\make_eep_patch.py
+```
+
+脚本内的断言：
+
+```python
+assert old == 80 and new == 65
+assert len(diff) == 1 and diff[0] == OFF
+```
+
+## 消费者核对（◆ 实测，Capstone）
+
+```
+VA 0x1_1CD7CC64  ldrh w1, [x1, #0x16a0]   ; x1 = eep + 0x4000 -> eep+0x56A0
+VA 0x1_1CD7CC68  cmp  w1, #0x64            ; clamp upper 100
+VA 0x1_1CD7CC78  cmp  w2, #0xa             ; clamp lower 10
+VA 0x1_1CD7CC88  sub  w3, w3, w1, uxth     ; w3 = 100 - r
+VA 0x1_1CD7CCA0  umull / ubfx #0x26,#0xf   ; /200
+```
+
+复现：
+
+```powershell
+python tools/disasm_crop.py
+```
+
+## 边界
+
+- 本文件证明：补丁字节正确、消费者会读这个 u16、算术可复算。
+- 本文件不证明：AF 行为会变好。功能验证见 `../../000-项目总览与路线图.md` §5.6。

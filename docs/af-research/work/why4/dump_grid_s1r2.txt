@@ -1,0 +1,32 @@
+0x11D78ECF0: and      w0, w0, #0xff
+0x11D78ECF4: and      w1, w1, #0xff
+0x11D78ECF8: and      w4, w4, #0xffff
+0x11D78ECFC: and      w5, w5, #0xffff
+0x11D78ED00: add      w8, w4, #1
+0x11D78ED04: sub      w0, w0, #6
+0x11D78ED08: mul      w4, w4, w0
+0x11D78ED0C: add      w2, w4, w2, uxth
+0x11D78ED10: and      w2, w2, #0xffff
+0x11D78ED14: sub      w4, w2, w8, lsr #1
+0x11D78ED18: and      w4, w4, #0xffff
+0x11D78ED1C: add      w2, w2, w8, lsr #1
+0x11D78ED20: and      w2, w2, #0xffff
+0x11D78ED24: sxth     w8, w2
+0x11D78ED28: add      w0, w5, #1
+0x11D78ED2C: sub      w1, w1, #2
+0x11D78ED30: mul      w5, w5, w1
+0x11D78ED34: add      w3, w5, w3, uxth
+0x11D78ED38: and      w3, w3, #0xffff
+0x11D78ED3C: sub      w1, w3, w0, lsr #1
+0x11D78ED40: and      w1, w1, #0xffff
+0x11D78ED44: sxth     w5, w1
+0x11D78ED48: add      w3, w3, w0, lsr #1
+0x11D78ED4C: and      w3, w3, #0xffff
+0x11D78ED50: sxth     w0, w3
+0x11D78ED54: sxth     w9, w4
+0x11D78ED58: cmp      w9, #0
+0x11D78ED5C: csel     w4, w4, wzr, gt
+0x11D78ED60: strh     w4, [x6]
+0x11D78ED64: cmp      w8, #0
+0x11D78ED68: csel     w2, w2, wzr, gt
+0x11D78ED6C: strh     w2, [x7]

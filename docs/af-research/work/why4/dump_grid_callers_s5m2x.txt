@@ -1,0 +1,104 @@
+003951c0: adrp    x2, #0x395000                               
+003951c4: ldr     x3, [x2, #0x908]                            
+003951c8: str     x2, [sp, #0x90]                             
+003951cc: ldrsh   w2, [x3]                                    
+003951d0: ldrsh   w3, [x3, #0xa]                              
+003951d4: sub     w2, w2, w3                                  
+003951d8: cmp     w2, #0                                      
+003951dc: csetm   w11, ne                                     
+003951e0: csinc   w11, w11, wzr, le                           
+003951e4: mov     x19, x1                                     
+003951e8: add     x14, sp, #0xd6                              
+003951ec: add     x7, sp, #0xd4                               
+003951f0: add     x6, sp, #0xcc                               
+003951f4: mov     w5, w21                                     
+003951f8: mov     w4, w20                                     
+003951fc: mov     w3, w23                                     
+00395200: mov     w2, w22                                     
+00395204: mov     w1, #0                                      
+00395208: str     x14, [sp, #8]                               
+0039520c: str     x0, [sp, #0x98]                             
+00395210: add     x0, sp, #0xce                               
+00395214: str     x0, [sp]                                    
+00395218: mov     w0, #0                                      
+0039521c: bl      #0x3915b0                                   ; f_003915b0
+00395220: add     x0, sp, #0xd2                               
+00395224: add     x7, sp, #0xd0                               
+00395228: add     x6, sp, #0xd4                               
+0039522c: mov     w5, w21                                     
+00395230: mov     w4, w20                                     
+00395234: mov     w3, w23                                     
+00395238: mov     w2, w22                                     
+0039523c: mov     w1, #4                                      
+00395240: stp     x14, x0, [sp]                               
+00395244: mov     w0, #0xc                                    
+00395248: bl      #0x3915b0                                   ; f_003915b0
+0039524c: ldrh    w6, [sp, #0xcc]                             
+00395250: ldr     w0, [sp, #0xa4]                             
+00395254: cmp     w6, w0                                      
+00395258: b.hs    #0x395264                                   
+0039525c: mov     w6, w0                                      
+00395260: strh    w0, [sp, #0xcc]                             
+00395264: ldrh    w0, [sp, #0xce]                             
+00395268: ldr     w1, [sp, #0xac]                             
+0039526c: cmp     w0, w1                                      
+00395270: b.hs    #0x39527c                                   
+00395274: mov     w0, w1                                      
+00395278: strh    w1, [sp, #0xce]                             
+0039527c: ldrh    w7, [sp, #0xd0]                             
+00395280: ldr     w1, [sp, #0xa8]                             
+00395284: cmp     w7, w1                                      
+00395288: b.ls    #0x395294                                   
+0039528c: mov     w7, w1                                      
+00395290: strh    w1, [sp, #0xd0]                             
+00395294: ldrh    w1, [sp, #0xd2]                             
+00395298: ldr     w2, [sp, #0xb0]                             
+0039529c: cmp     w1, w2                                      
+003952a0: b.ls    #0x3952ac                                   
+003952a4: mov     w1, w2                                      
+003952a8: strh    w2, [sp, #0xd2]                             
+003952ac: strb    w11, [sp, #0x20]                            
+003952b0: strb    w13, [sp, #0x18]                            
+003952b4: strb    w12, [sp, #0x10]                            
+003952b8: strh    w1, [sp, #8]                                
+003952bc: strh    w0, [sp]                                    
+003952c0: mov     w5, w21                                     
+003952c4: mov     w4, w20                                     
+003952c8: mov     w3, w23                                     
+003952cc: mov     w2, w22                                     
+003952d0: mov     w1, w27                                     
+003952d4: mov     w0, w10                                     
+003952d8: bl      #0x391e30                                   ; f_00391e30
+003952dc: and     w1, w0, #0xff                               
+003952e0: add     x2, sp, #0xde                               
+003952e4: add     x7, sp, #0xda                               
+003952e8: add     x6, sp, #0xd8                               
+003952ec: mov     w5, w21                                     
+003952f0: mov     w4, w20                                     
+003952f4: mov     w3, w23                                     
+003952f8: str     w1, [sp, #0xa0]                             
+003952fc: ldr     x1, [x28, #0x858]                           
+00395300: strb    w0, [x1]                                    
+00395304: adrp    x0, #0x395000                               
+00395308: ldr     x0, [x0, #0x910]                            
+0039530c: ldrb    w1, [x0]                                    
+00395310: adrp    x0, #0x395000                               
+00395314: ldr     x0, [x0, #0x918]                            
+00395318: ldrb    w0, [x0]                                    
+0039531c: str     x2, [sp, #8]                                
+00395320: add     x2, sp, #0xdc                               
+00395324: str     x2, [sp]                                    
+00395328: mov     w2, w22                                     
+0039532c: bl      #0x3915b0                                   ; f_003915b0
+00395330: ldrh    w1, [sp, #0xd8]                             
+00395334: ldrh    w0, [sp, #0xda]                             
+00395338: add     w1, w1, w0                                  
+0039533c: lsr     w1, w1, #1                                  
+00395340: ldrh    w2, [sp, #0xdc]                             
+00395344: ldrh    w0, [sp, #0xde]                             
+00395348: add     w2, w2, w0                                  
+0039534c: lsr     w2, w2, #1                                  
+00395350: ldr     x0, [sp, #0x90]                             
+00395354: ldr     x3, [x0, #0x908]                            
+00395358: adrp    x22, #0x395000                              
+0039535c: ldr     x0, [x22, #0x920]                           
