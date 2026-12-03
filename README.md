@@ -6,7 +6,7 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **Chinese research series — five batches, 123 reports.** Full index: [docs/README.md](docs/README.md)
+> **Chinese research series — six batches, 129 reports.** Full index: [docs/README.md](docs/README.md)
 > and [docs/INDEX.md](docs/INDEX.md).
 > *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
 > IMX410 readout modes, colour-pipeline diff, hidden features.
@@ -27,7 +27,11 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 > the **factory `.upd` early-boot full-partition reflash channel** (correcting “no recovery channel”),
 > 27-version feature archaeology (zero removals), 510 TCBs measured, a de-Linux-ification study,
 > the 12-part system framework, and a from-zero-to-cracked workflow trilogy.
-> Five interactive explainers live in [visual/](visual/), eleven figures in [images/](images/).
+> *Batch 6 (2026-12-03, 6 reports)* — the **DDR training record is `0x65F8` (26,104 B), not 9,340 B**
+> (8 GiB physical / 6 GiB address space); a **redrawn 0x48 accessibility map** (the non-secure world
+> sees only a 2 GiB window); the three EL3 stub defects pinned down; a flash-fault triage report;
+> and the batch-5 archive note (public edition).
+> Six interactive explainers live in [visual/](visual/), eleven figures in [images/](images/).
 
 ---
 
@@ -81,7 +85,7 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
 | Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
 | Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 123 public | numbered 126–250 (1–125 are earlier internal records, not published) |
+| Reports | ✅ 129 public | numbered 126–253 (1–125 are earlier internal records, not published) |
 
 ---
 
@@ -325,6 +329,29 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
 - **De-Linux-ification is unrealistic**: 30–60 person-months, more than the maintenance it saves;
   keep Linux and fix U-Boot / drivers instead. → [docs/250](docs/250-去Linux化与重构路线.md)
 
+### 3.14 Batch 6: the DDR training record, the accessibility map, and the EL3 stub post-mortem
+
+- **The DDR training record is `0x65F8` = 26,104 B, not `0x247C` = 9,340 B**: a 0x4BF-entry
+  self-describing table at `+0x4000` (8 B each: register index + low/high) maps the anonymous
+  0x902 image back to real PHY registers; the save routine ends with `cursor += 0x25F8` and writes
+  NAND partition 1 sector 0. → [docs/251](docs/251-DDR训练结果解析与8GiB定论.md)
+- **8 GiB physical, 6 GiB addressable**: the teardown confirms 2×4 GB LPDDR4X-4266; the measured
+  boundary is `0x5_80000000`, and one 32-bit read past it aborts on the bus; loader1 only trains
+  PHY and does not program DRAM-controller rank / capacity / decode.
+  → [docs/251](docs/251-DDR训练结果解析与8GiB定论.md)
+- **Why 0x48 cannot read above `0x4_80000000`: a TrustZone world boundary**. The 0x48 physical read
+  is a Linux user-space mmap (`/dev/exmem`), i.e. the non-secure world, which sees only a 2 GiB
+  window; video remains at `0x4_C27E0000`, and RTOS/ISP live in secure EL1. What 236-d needs is a
+  readability caveat, not an address fix. → [docs/253](docs/253-DRAM可访问地图重绘.md)
+- **The three EL3 stub defects**: the 116 B stub swallows every SMC (the SD DMA window is never
+  updated); the 156 B stub uses the SiP arguments as a cache-flush range (2.69e9 iterations,
+  matching the observed 4 s / 11 s hangs); the 224 B stub did execute — it wrote the arm magic
+  back at the end, so it looked as if it had not. → [docs/230](docs/230-EL3读flash失败根因分析.md),
+  [docs/234](docs/234-224B-stub不执行原因分析.md)
+- **The flash sits on the RTOS side**: no hot-shoe/flash node in the device tree, no `stb_*` in the
+  kernel or rootfs; the report triages external flash faults by recognition / settings / protocol /
+  exposure. → [docs/231](docs/231-闪光灯故障分析.md)
+
 ---
 
 ## 4. Two write primitives
@@ -430,14 +457,15 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 ├── README.zh-CN.md           Chinese translation
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (five batches, 123 reports)
+│   ├── README.md             Chinese series index (six batches, 129 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
 │   ├── 127..173-*.md         batches 1–2 (44 Chinese reports)
 │   ├── 174..201-*.md         batch 3 (27 Chinese reports)
 │   ├── 202..229-*.md         batch 4 (23 Chinese reports)
-│   └── 235..250-*.md         batch 5 (30 Chinese reports)
+│   ├── 235..250-*.md         batch 5 (30 Chinese reports)
+│   └── 230/231/234/251..253  batch 6 (6 Chinese reports)
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
 │   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
@@ -504,6 +532,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-02 | 174–201 (27) | **image-quality case closed** (V-Log CNR 148→1023), **no recovery channel**, **S5M2 key confirmed**, ≈10.6 Gbps backend, runtime memory patching, DFD/PDAF arbitration, SD-card bug | `a2d67b1` |
 | 2026-12-02 | 202–229 (23) | emulator past first screen, lens handshake, **U-Boot SD-boot patch verified and fixed**, **EL3/SMC entry**, 32-bit DRAM alias, EEPROM backup (`policy=1`), 8-byte SD-driver fix, public-work survey | `1fe1b5c` |
 | 2026-12-03 | 235–250 (30) | **0x48 64-bit read**, **blind key sweep closed**, **recovery story corrected** (factory `.upd` rescues Linux/rootfs/program), 27-version feature archaeology (0 removals), 510 TCBs, de-Linux-ification study, 12-part system framework | `0caf738` |
+| 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `PENDING` |
 
 ---
 
@@ -518,7 +547,8 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
   another researcher's private repository; passages in batch 3 that touch the same work are **paraphrased**,
   with no repository name, internal path, filename or quoted line.
 * **No material on non-target bodies.** Sibling-model research stays out of the public tree; reports
-  213 / 216 / 208 are trimmed accordingly, and batch-3 report 186 has been withdrawn.
+  213 / 216 / 208 are trimmed accordingly, and batch-3 report 186 has been withdrawn. Batch-6 reports
+  232 and 233 also stay local.
 * **No server credentials.** Public IPs, SSH accounts and passwords are replaced with
   `<emulator-host>` / `<user>` / `[REDACTED]`; only RFC1918 lab addresses remain where needed.
 * **No turnkey exploitation.** The exFAT generator produces a *verification image* for a camera you own.
