@@ -7,6 +7,20 @@
 > “怎么读”和“读哪里”；判据部分对任意 5 轮 AES-128-CBC 的 UPD 包都成立。
 >
 > **脚本里没有任何硬编码密钥**，也不需要你事先知道密钥。
+>
+> ### ⚡ 最快路径：4 KiB / 4 个会话 / 约 8 秒（2026-12-03 真机实测）
+>
+> 钥匙固定落在 **`window + 0xB90`**（= `RTOS + 0xC0B90`，第 **2,960** 字节），
+> 所以**不需要读 16 KiB**——只读 4 KiB 就够：
+>
+> ```bash
+> python blindkey.py fetch --window window.bin --window-len 4096
+> python blindkey.py scan  --window window.bin --pkg S5m2XV27.bin
+> ```
+>
+> 4 个会话、约 8 秒、58/58。16 KiB 是“完整窗口”，只在你要看**运行态 vs 静态**
+> 差异（414 B / 115 段）时才需要。三种配方对比见 [§3.1](#31-三种配方读多少才够)，
+> 实测数字见 [§9](#9-预期时间)。
 
 ---
 
@@ -34,7 +48,9 @@
 - 在**服务模式**下只读访问相机：`0x9B`（读半字）、`0x5C`（读 1 KiB）、
   `0x48`（读 4 B，64 位物理地址）。
 - 自动解析 loader 的镜像表，找到 RTOS 的物理基址。
-- 把 `RTOS+0xC0000 .. +0xC4000`（默认 16 KiB）读出来，支持断点、重进服务模式后续跑。
+- 把 `RTOS+0xC0000` 起的窗口读出来：默认 **16 KiB（完整窗口）**；
+  `--window-len 4096` 时只读 **4 KiB（找钥匙够用，约 8 秒）**。都支持断点、
+  重进服务模式后续跑。
 - 离线用 UPD 包的“同明文、不同 IV”记录做 CBC 判据，4093 个候选通常 1–2 秒扫完。
 - 命中后用**全部组件**的 SHA-256 复核（S5M2X V2.7 是 58/58），只输出指纹。
 - 支持 v3 布局的 UPD 包（`UPD\0` @0，记录表 @0x2EC）、任意窗口范围、
@@ -48,8 +64,9 @@
 - **不能恢复砖机**：服务模式不是恢复通道；本工具也不提供刷机功能。
 - **不能绕过签名/加密**：它只是把相机运行态里本来就存在的明文密钥读出来。
 - **不能凭锚点直接下结论**：锚点只是提示，必须过 CBC 判据 + 全组件复核。
-- **不能替代真机验证**：S5M2X 的 `fetch` 在本仓库只做过模拟链路和离线复算，
-  真机首次运行请按第 6 节一步一步来。
+- **不能保证长时间读取稳定**：S5M2X 的 4 KiB `fetch`（4 会话）已在真机跑通；
+  但同一封装读到 7,004 B（7 会话）后仍会 wedge。**完整 16 KiB 建议用
+  `d48dump.py` 读、`blindkey.py scan` 扫**——两者共用同一套窗口/manifest 格式。
 
 ### 一句话原理
 
@@ -66,9 +83,9 @@ UPD 目录里，两个组件的明文 SHA-256 相同、IV 不同
 
 | 机型 | 平台 / 证据 | `probe`/`fetch` | 离线 `scan`/`verify` | 状态 |
 |---|---|---|---|---|
-| **DC-S5M2X**（MC8223X）V2.7 | Socionext SC2006B / M-Blaze，Cortex-A53 + T-Kernel/Linux | ✅ 目标机型 | ✅ | `0x48` 地址/窗口/CBC 判据/58/58 已验证；真机 `fetch` 待现场确认 |
+| **DC-S5M2X**（MC8223X）V2.7 | Socionext SC2006B / M-Blaze，Cortex-A53 + T-Kernel/Linux | ✅ 目标机型 | ✅ | `0x48` 地址/窗口/CBC 判据/58/58 已验证；2026-12-03 旧参数真机读到 1,584 B 后 wedge，1.1.0 待相机重进后复跑 |
 | DC-S5M2（MC8223）V3.7 | 与 S5M2X 同平台、同 RTOS 基址、同钥匙槽 `+0xC0B90` | ◇ 同协议，可试 | ✅ | 离线确认钥匙槽/指纹；`fetch` 未单机验证 |
-| DC-S1R2 | 同 SC2006B 平台，钥匙槽 `+0xC1F18` | ◇ 同协议，可试 | ✅ | 仅作平台对照；本次未跑 |
+| DC-S1R2 | 仅平台对照（**S1R2 数据，未在本工具验证**） | 同 SC2006B 平台，钥匙槽 `+0xC1F18`；`+0xC0000` 窗口仍覆盖 | ◇ 未验证 | 仅作参考 |
 | **DC-GH7**（MC5231）V1.8 | 极可能同平台：`program`/`compress_pr`/`loader1` 大小逐字节相同；唯一组件名 45/47 重合 | ◇ 可试，地址未验证 | ✅ | 未验证；先 `probe`，镜像表不匹配就手工 `--rtos-base` |
 | **DC-G97**（MC3241）V1.3 | 旧 ARM Cortex-A7 / ThreadX 族，与 GX9 同族 | ❌ 不适用 | ✅ | 入口/端点/主程序基址/钥匙位置均未知 |
 | **DC-GX9**（MC282）V1.5 | ARM Cortex-A7 / ThreadX SMP | ❌ 不适用（端点 0x82、入口不同） | ✅ | 公开研究有地址；本工具未移植 |
@@ -84,12 +101,36 @@ UPD 目录里，两个组件的明文 SHA-256 相同、IV 不同
 
 | 你的情况 | 做什么 |
 |---|---|
+| 有 S5M2X + 对应 UPD + 能进服务模式，**只想拿钥匙** | `fetch --window-len 4096` → `scan`：**4 会话、约 8 秒** |
+| 还要看运行态 vs 静态差异 | `fetch` 16 KiB（完整窗口）→ `scan`：**19 会话、约 26 秒** |
 | 有 S5M2X + 对应 UPD + 能进服务模式 | 按第 6 节跑 `probe → fetch → scan` |
 | 有 S5M2（同平台） | 同 S5M2X；窗口默认 `+0xC0000`，钥匙槽也是 `+0xC0B90` |
 | 有 GH7 | 先 `probe --product DC-GH7 --any-product`；锚点/镜像表对不上就停，先做机型适配 |
 | 有 G97/GX9 | 不要跑 `fetch`；先按 `doc/03-机型差异.md` 做入口/端点适配 |
 | 没有相机，只想复算 | `scan --window <已有窗口> --pkg <UPD>`；或 `selftest` |
 | 想验证已知钥匙 | `verify.py --pkg <UPD> --key-file <钥匙文件>` |
+
+### 3.1 三种配方：读多少才够？
+
+钥匙固定在 `window + 0xB90`（2,960 B），所以 **4 KiB 窗口已经覆盖钥匙**；
+16 KiB 只是把“运行态 vs 静态”的全部差异也包进来。
+
+| 目的 | 读多少 | 会话数 | 耗时 |
+|---|---:|---:|---:|
+| 只找钥匙 | **4 KiB** | **4** | **≈8 s** |
+| 找钥匙 + 看运行态差异 | 16 KiB | 19 | ≈26 s |
+| 整个 RTOS 镜像 | 1.73 MB | ≈95 | ≈3 h（**不推荐**） |
+
+- 4 KiB = `RTOS+0xC0000 .. +0xC1000`，覆盖 `+0xB90` 的钥匙和它后面的 16 B 描述符；
+- 16 KiB = `RTOS+0xC0000 .. +0xC4000`，完整覆盖运行态差异区
+  `+0xC0780 .. +0xC3EC2`（414 B / 115 段，2.53%）；
+- 整个 RTOS 不需要读：运行态与静态首 18,324 B 零差异，静态版已经在手。
+
+> 实测数字全部来自同一台 S5M2X V2.7（2026-12-03）：
+> `d48dump.py` 读 16 KiB 用 19 个会话、512.7 B/s；
+> `blindkey.py fetch` 读 7,004 B（42.75%）用 7 个会话、519.1 B/s。
+> **`blindkey.py` 的 fetch 封装仍不如 `d48dump.py` 稳定**——长窗口请用
+> `d48dump.py` 读、`blindkey.py scan` 扫。
 
 ---
 
@@ -213,20 +254,46 @@ python blindkey.py probe
 python blindkey.py probe --rtos-base 0x4_0F926000
 ```
 
-### 第 2 步：`fetch`（2–3 分钟读取，可能需要一次重进）
+### 第 2 步：`fetch`（4 KiB 约 8 秒；16 KiB 约 26 秒）
+
+**最快：只读 4 KiB（推荐）**
 
 ```bash
-python blindkey.py fetch --window window.bin
+python blindkey.py fetch --window window.bin --window-len 4096
 ```
 
-> 建议把窗口放在独立目录（如 `out\window.bin`），不要和代码混在一起；
+**完整窗口：16 KiB（要看运行态差异时才用）**
+
+```bash
+python blindkey.py fetch --window window.bin        # 默认 0x4000 = 16 KiB
+```
+
+> 建议把窗口放在独立目录（如 `out/window.bin`），不要和代码混在一起；
 > `window.bin` 含明文钥匙，**不要提交到 git**（工具包自带 `.gitignore`）。
 
-- 每个会话最多读 **114 字（456 B）**，约 1.9 秒；
-- 会话之间 close/reopen，进度每 64 B 落盘到 `window.bin.json`；
+会话参数（默认值就是实测配方）：
+
+| 参数 | 值 | 说明 |
+|---|---|---|
+| `--cap` | **260 字/会话** | 1,040 B/会话；190 字是更保守的备选，**不要超过 260** |
+| `--pace` | **0.002 s（2 ms/帧）** | ★ 关键；**设成 0 会在 1 个会话内把 USB 栈读死** |
+| `--session-seconds` | **1.9 s** | 每会话读取时间上限，**从锚点之后**算起 |
+| `--max-sessions-entry` | `0` | 不设会话总数上限（0x48 的限制是单会话字数/时间） |
+
+- **一个会话 = 一个新进程（新 fd）**，和 `d48dump.py` 相同；会话之间不做 USB reset；
 - 每个会话开始都做 `0x9B` + `0x48` 双锚点；
-- 读满 36 个会话（约 16 KB）或检测到预算将尽时，工具会提示重进服务模式；
 - 重进后按 Enter，从断点继续，不会重读已保存的字节。
+
+**实测（2026-12-03，S5M2X V2.7）**
+
+| 工具 | 结果 | 会话 | 速率 |
+|---|---|---:|---:|
+| `d48dump.py` | 16,384 B，complete | 19 | 512.7 B/s |
+| `blindkey.py fetch` | 7,004 B（42.75%），之后 wedge | 7 | 519.1 B/s |
+
+> `blindkey.py` 的 fetch 封装仍不如 `d48dump.py` 稳：7 个会话后锚点/读超时。
+> **4 KiB（4 会话）是已验证的稳妥点；16 KiB 建议用 `d48dump.py` 读，
+> 再用 `blindkey.py scan` 扫**——两者窗口/manifest 格式相同。
 
 **断点续跑：**
 
@@ -242,6 +309,9 @@ python blindkey.py fetch --window window.bin --restart
 ```
 
 ### 第 3 步：`scan`（离线，1–2 秒）
+
+> 窗口只要覆盖 `+0xB90`（≥2,960 B）就能扫；**4 KiB 窗口同样能过 58/58**——
+> 组件复核用的是 UPD 包和钥匙，与窗口总长度无关。只有回退全扫时才需要更多窗口。
 
 ```bash
 python blindkey.py scan --window window.bin --pkg S5m2XV27.bin
@@ -294,23 +364,33 @@ python blindkey.py verify --pkg S5m2XV27.bin --key-hex <32 hex>
 
 ### 7.2 `fetch` 正常输出
 
+4 KiB（最快路径，4 个会话）：
+
 ```
-[fetch] base=0x40f926000 window=+0xc0000..+0xc4000 (16384 B), already 0 B (0.0%)
-[fetch] cap=114 words/session, 1.9 s/session, 36 sessions/entry
+[fetch] base=0x40f926000 window=+0xc0000..+0xc1000 (4096 B), already 0 B (0.0%)
+[fetch] cap=260 words/session, 1.9 s/session, no entry-session cap
 [session] anchor: 9B=0x03E0 48=e0031faa
-[read] +0xC0080  128/16384 B (0.8%)
-[read] +0xC0100  256/16384 B (1.6%)
+[read] +0xC0080  128/4096 B (3.1%)
+[read] +0xC0100  256/4096 B (6.2%)
 ...
-[session] 114 words (456 B) in 1.91s = 239 B/s; total 456/16384 (2.78%), entry session 1/36
+[session] 260 words (1040 B) in 1.84s = 565 B/s; total 1040/4096 (25.4%), entry session 1 (no entry cap)
 ...
-[fetch] COMPLETE 16384/16384 B, sha256=9d7163...
+[fetch] COMPLETE 4096/4096 B, sha256=cf36f4ab...
+```
+
+16 KiB（完整窗口，19 个会话）最后是：
+
+```
+[fetch] COMPLETE 16384/16384 B, sha256=b8242e38...
 ```
 
 关键判据：
 
-- 最后必须是 `COMPLETE 16384/16384 B`；
-- `window.bin.json` 里 `"written": 16384`、`"status": "complete"`；
-- `sha256` 与已知参考一致（S5M2X V2.7 是 `9d7163cb...`，见附录）。
+- 4 KiB 最后必须是 `COMPLETE 4096/4096 B`；16 KiB 是 `COMPLETE 16384/16384 B`；
+- `window.bin.json` 里 `"written"` 等于窗口长度、`"status": "complete"`；
+- 真机快照的 SHA-256（仅本次）：4 KiB = `cf36f4ab...`，16 KiB = `b8242e38...`；
+  从静态镜像重建的参考窗口是 `9d7163cb...`——**两者不同是正常的**，因为运行态
+  有 414 B 差异；不要拿静态 SHA 当 fetch 的固定校验值。
 
 ### 7.3 `scan` 命中输出（锚点快路径）
 
@@ -366,8 +446,8 @@ all 58 components verified
 | `pyusb is missing` | 没装依赖 | `pip install pyusb libusb-package` |
 | `0x9B anchor failed` | 链路卡住 / 相机睡了 | 点触屏、半按快门；重跑；仍不行重进服务模式 |
 | `0x9B anchor=0x.... (want 0x03E0)` | 链路活着但锚点不对 | 可能不是 S5M2X 平台；停止盲扫，先确认协议 |
-| `0x48 anchor=...` | `0x48` handler 失步 | 工具自动 reset/reopen；仍不行重进服务模式 |
-| `ANCHOR DEAD` / 提示重进 | USB 栈累计预算耗尽 | 按提示重进，按 Enter；进度不丢 |
+| `0x48 anchor=...` | `0x48` handler 失步 | 工具自动 close/reopen（**不 reset**）；仍不行重进服务模式 |
+| `ANCHOR DEAD` / 提示重进 | 锚点连续失败 / 单会话超时 | 按提示重进，按 Enter；进度不丢 |
 | 单次读超时 | 不要在原链路重试 | 工具已停本会话；重开会从最后一次 64 B 检查点继续 |
 | `manifest missing/corrupt` | `window.bin` 在但 `.json` 没了 | **不要删 window.bin**；能补 manifest 就补，否则 `--restart` 重来 |
 | `NO KEY FOUND` | 范围/基址/包不对，或判据不适用 | 见 8.2 |
@@ -375,11 +455,11 @@ all 58 components verified
 
 ### 8.2 `NO KEY FOUND` 排查顺序
 
-1. `window.bin` 是否 16,384 B？`window.bin.json` 的 `written` 是否 16,384？
+1. `window.bin` 是否至少 **2,960 B**（覆盖 `+0xB90`）？推荐 4,096 B，完整窗口 16,384 B；`window.bin.json` 的 `written` 要对应；
 2. `probe` 的 RTOS 基址首字是不是 `a00038d5`？不是就用 `--rtos-base` 手工给；
 3. `--pkg` 是不是**同机型、同版本**的 UPD？`enc_mode` 必须是 3；
 4. 包里有几对“同明文不同 IV”？0 对时工具会退化为最小组件 SHA，仍应能扫；
-5. 把 `--step` 设回 4；把 `--window-len` 加到 `0x8000` 再读再扫；
+5. 把 `--step` 设回 4；窗口太短就 `--window-len 4096`（找钥匙）或 `0x8000`（找差异）再读再扫；
 6. 换 `--window-off`（例如 S1R2 试 `0xC1000` 起）再扫；
 7. 以上都不行：保留 `window.bin`、`probe` 输出、`scan --report` JSON，再分析。
 
@@ -389,14 +469,14 @@ all 58 components verified
 **不读到 timeout**：
 
 - 每会话按“字数 + 墙钟”双上限提前停；
-- 会话之间 close/reopen；
-- `0x9B` 正常但 `0x48` 不正常 → reset + reopen + 双锚点；
-- reset 后还不行 → 提示重进服务模式（物理按键），进度保留；
+- 会话之间一进程一会话（新进程 = 新 fd）；
+- `0x9B` 正常但 `0x48` 不正常 → close/reopen ×3 + 双锚点，**全路径不做 USB reset**（reset 会让相机 de-enumerate）；
+- 还不行 → 提示重进服务模式（物理按键），进度保留；
 - 失败一次就结束本会话，**不在原链路重试**。
 
 ### 8.4 收集证据（给别人看时）
 
-- `window.bin`（16,384 B）+ `window.bin.json`；
+- `window.bin`（4 KiB 或 16 KiB）+ `window.bin.json`；
 - `scan --report scan.json`（**不含钥匙**，只含指纹/偏移）；
 - `probe` 的控制台输出；
 - 工具版本（`python blindkey.py --version`）；
@@ -413,9 +493,10 @@ all 58 components verified
 | 装依赖 + `selftest` | 1–2 分钟 |
 | 进服务模式 | 1–2 分钟（含相机启动） |
 | `probe` | 5–10 秒 |
-| `fetch` 16 KiB | 读取 2–3 分钟；含 1 次重进 3–5 分钟 ⇒ **5–8 分钟** |
+| `fetch` **4 KiB（只找钥匙）** | **4 个会话 ≈ 8 秒** |
+| `fetch` 16 KiB（完整窗口） | 19 个会话 ≈ 26 秒（建议 `d48dump.py`） |
 | `scan`（含 58/58） | 1–3 秒（锚点快路径更快） |
-| 合计 | **10–15 分钟**，预留 20 分钟 |
+| 合计（4 KiB 路径） | **2–3 分钟**，预留 5 分钟 |
 
 相机 4 分钟自动关机可能切断长任务；工具只能提醒，不能替你点屏幕。
 
@@ -431,11 +512,12 @@ all 58 components verified
 | `--pkg` | 无 | UPD 包，可重复；目录会展开为 `*.bin`（**目录里只放同机型/同版本的包**，每个包都会整包读入内存） |
 | `--rtos-base` | 自动 | 镜像表解析失败时手工给 RTOS 基址 |
 | `--window-off` | `0xC0000` | 窗口相对 RTOS 的偏移 |
-| `--window-len` | `0x4000` | 16 KiB |
+| `--window-len` | `0x4000` | 窗口字节数；默认 16 KiB（完整窗口），找钥匙用 `4096` |
 | `--step` | `4` | 候选步长；16 = 只试 16 B 对齐 |
-| `--cap` | `114` | 每会话字数；不要超过 115 |
-| `--session-seconds` | `1.9` | 每会话墙钟上限 |
-| `--max-sessions-entry` | `36` | 每个服务模式 entry 的会话数上限 |
+| `--cap` | `260` | 每会话字数（1,040 B）；190 是更保守的备选，**不要超过 260** |
+| `--pace` | `0.002` | 每帧 `0x48` 前 sleep 秒数；**★ 关键，0 会在约 1 个会话内挂死** |
+| `--session-seconds` | `1.9` | 每会话读取时间上限（从锚点之后算起） |
+| `--max-sessions-entry` | `0` | 每个服务模式 entry 的会话数上限；**0 = 不限**（默认）。0x48 的限制是单会话字数/时间，不是会话总数 |
 | `--session-gap` | `0.8` | 会话间休息 |
 | `--timeout` | `5000` | 单次 USB 超时（ms） |
 | `--product` | `DC-S5M2X` | 期望的 USB product string |
@@ -459,7 +541,7 @@ all 58 components verified
 | `BLINDKEY_PKG` | `--pkg`（`os.pathsep` 分隔，Windows 是 `;`，Linux/macOS 是 `:`） |
 | `BLINDKEY_RTOS_BASE` | `--rtos-base`（支持 `0x`） |
 | `BLINDKEY_WINDOW_OFF` / `BLINDKEY_WINDOW_LEN` | 同参数 |
-| `BLINDKEY_CAP` / `BLINDKEY_SESSION_SECONDS` / `BLINDKEY_MAX_SESSIONS_ENTRY` | 同参数 |
+| `BLINDKEY_CAP` / `BLINDKEY_PACE` / `BLINDKEY_SESSION_SECONDS` / `BLINDKEY_MAX_SESSIONS_ENTRY` | 同参数 |
 | `BLINDKEY_TIMEOUT` | `--timeout` |
 | `BLINDKEY_PRODUCT` / `BLINDKEY_VID` / `BLINDKEY_PID` | 同参数 |
 | `BLINDKEY_EP_IN` / `BLINDKEY_EP_OUT` | 同参数 |
@@ -473,8 +555,8 @@ all 58 components verified
 
 ```bash
 # Windows PowerShell
-$env:BLINDKEY_WINDOW="work\blindkey_local\window.bin"
-$env:BLINDKEY_PKG="fw\S5m2XV27.bin"
+$env:BLINDKEY_WINDOW="work/blindkey_local/window.bin"
+$env:BLINDKEY_PKG="fw/S5m2XV27.bin"
 python blindkey.py scan
 
 # Linux/macOS

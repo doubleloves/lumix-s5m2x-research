@@ -1,11 +1,15 @@
 # `tools/` — research tooling
 
-Four independent tools. All of them are **read-only with respect to the camera** except
-the Pico firmware (which is a USB device you build yourself) and the exFAT image
-generator (which produces a file you may choose to write to a sacrificial card).
+The tools in this directory are independent. All of them are **read-only with respect
+to the camera** except the Pico firmware (which is a USB device you build yourself) and
+the exFAT image generator (which produces a file you may choose to write to a sacrificial
+card).
 
 | Directory | Language | What it does | Needs hardware |
 |---|---|---|---|
+| [`blindkey/`](blindkey/) | Python 3 + pyusb | service-mode 0x9B/0x5C/0x48 reads; offline UPD-oracle key scan; 4 KiB / 4-session fast path | camera in service mode (`04DA:2370`) |
+| [`rtosdump/`](rtosdump/) | Python 3 + pyusb | `0x48` DRAM dumper with one-process-per-session; 16 KiB / 19 sessions verified | camera in service mode |
+| [`ddrtrain/`](ddrtrain/) | Python 3 | parse the DDR training record (`0x65F8`) and MMIO/PHY tables | no |
 | [`updfmt/`](updfmt/) | Python 3 | parse / verify / unpack / repack a UPD package | no |
 | [`ptp/`](ptp/) | Python 3 + pyusb | PTP session, property reads, 0x9108 TLV decoder | camera in PC(Tether) mode |
 | [`exfat/`](exfat/) | Python 3 | build a malicious-exFAT test image; verify it offline | sacrificial card (optional) |

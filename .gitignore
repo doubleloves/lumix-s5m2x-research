@@ -40,6 +40,8 @@ keys/
 # the blind-key scanner is a tool, not key material (audited: no key bytes)
 !tools/blindkey/
 !tools/blindkey/**
+# a report about the tool is documentation, not key material
+!docs/259-blindkey-fetch*.md
 *.key
 *.pem
 *.pfx

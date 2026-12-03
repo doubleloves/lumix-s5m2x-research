@@ -6,7 +6,7 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **Chinese research series — six batches, 129 reports.** Full index: [docs/README.md](docs/README.md)
+> **Chinese research series — eight batches, 137 reports.** Full index: [docs/README.md](docs/README.md)
 > and [docs/INDEX.md](docs/INDEX.md).
 > *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
 > IMX410 readout modes, colour-pipeline diff, hidden features.
@@ -31,7 +31,11 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 > (8 GiB physical / 6 GiB address space); a **redrawn 0x48 accessibility map** (the non-secure world
 > sees only a 2 GiB window); the three EL3 stub defects pinned down; a flash-fault triage report;
 > and the batch-5 archive note (public edition).
-> Six interactive explainers live in [visual/](visual/), eleven figures in [images/](images/).
+> *Batch 8 (2026-12-03, late; 8 reports + 244 update)* — **4 KiB / 4 sessions / ≈8 s to the key**
+> (the key sits at `window+0xB90`), the **TrustZone `0x4_80000000` boundary**, a 1000-slot SMU ledger,
+> an 8 GiB usage audit, the emulator synced to `eeb9469`, a QEMU check of the factory `.upd` recovery
+> channel (still returns `0xC201`), the first `blindkey.py fetch` hardware run, and the S1R2 audit.
+> Six interactive explainers live in [visual/](visual/), twelve figures in [images/](images/).
 
 ---
 
@@ -44,7 +48,8 @@ device.
 
 It has **two independent write primitives** — arbitrary plaintext to arbitrary flash addresses
 through the update container, and a settings-partition write through the camera's own config import,
-both verified on hardware — plus a slow **4-byte read primitive** (`0x48`, ~429 B/s), and stops short
+both verified on hardware — plus a **4-byte read primitive** (`0x48`, ~512 B/s with a 260-word
+session), and stops short
 of code execution on the device. The second one turned out
 to be a **write-policy bypass**: it changes settings that the camera's own `0x9403` write command refuses.
 
@@ -61,14 +66,15 @@ own body, most of it is read-only or fully reversible, and the destructive steps
 L0  download + unpack firmware                      ✅
 L1  write arbitrary flash (any address, plaintext)  ✅  ← we are here
 L2  execute custom code (on the device)             ❌
-L3  read arbitrary memory (read primitive)          ◐  0x48: 4 B/read, ~429 B/s
+L3  read arbitrary memory (read primitive)          ◐  0x48: 4 B/read, ~512 B/s
 L4  fully decrypt the firmware                      ✅  offline; keys withheld (docs/127, docs/199)
 ```
 
-> **The core conclusion (updated 2026-12-03):** *"We now have two independent persistent flash write
-> primitives, and a read primitive has appeared."* `0x48` reads 4 bytes at an arbitrary 64-bit physical
-> address (~429 B/s) — enough for targeted reads, far too slow for bulk dumps: 16 KiB took 35 sessions
-> and about 11 minutes. The bottleneck has moved from *"cannot read"* to *"reads too slowly"*.
+> **The core conclusion (updated 2026-12-03, late):** *"We now have two independent persistent flash write
+> primitives, and a working read primitive."* `0x48` reads 4 bytes at an arbitrary 64-bit physical
+> address (~512 B/s measured). The key sits at `window+0xB90`, so **4 KiB / 4 sessions / ≈8 s** is
+> enough for a complete key recovery; 16 KiB takes 19 sessions (~26 s) and adds the 414 B
+> runtime-vs-static difference. The bottleneck has moved from *"cannot read"* to *"how much to read"*.
 
 ---
 
@@ -80,12 +86,12 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | White-box coverage | ✅ every image | RTOS / U-Boot / Linux kernel / two rootfs / application / NPU models |
 | Version comparison | ✅ byte-exact | S5M2X 13 × S5M2 14; core NR and LUT pipelines show **0 differences** |
 | Write primitives | ✅ two | arbitrary flash address (policy-gated) + settings partition (no gate) |
-| Read primitive | ◐ 4 bytes/read | `0x48`: arbitrary 64-bit physical address, ~429 B/s — targeted reads only |
+| Read primitive | ◐ 4 bytes/read | `0x48`: arbitrary 64-bit physical address, ~512 B/s; 4 KiB / 4 sessions / ≈8 s gets the key |
 | Code execution on device | ❌ | runtime patching works in the emulator, not on hardware |
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
 | Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
 | Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 129 public | numbered 126–253 (1–125 are earlier internal records, not published) |
+| Reports | ✅ 137 public | numbered 126–261 (1–125 are earlier internal records, not published) |
 
 ---
 
@@ -352,6 +358,28 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
   kernel or rootfs; the report triages external flash faults by recognition / settings / protocol /
   exposure. → [docs/231](docs/231-闪光灯故障分析.md)
 
+### 3.15 Batch 8: 4 KiB to the key, the TrustZone boundary, and the SMU ledger
+
+- **4 KiB / 4 sessions / ≈8 s is enough to recover the key**: the key is at `window+0xB90`
+  (2,960 B), so there is no need to read 16 KiB; 16 KiB only adds the 414 B / 115-run
+  runtime-vs-static difference. Measured: `blindkey.py fetch` reached 7,004 B in 7 sessions
+  (519.1 B/s) before wedging; `d48dump.py` read the full 16 KiB in 19 sessions (512.7 B/s).
+  → [docs/244](docs/244-盲扫找钥匙方法与通用脚本.md) (top addendum), [tools/blindkey](tools/blindkey/README.md)
+- **`0x4_80000000` is a TrustZone boundary, not the DRAM size**: EL3 wrote three `MILBEAUT`
+  records plus 384 KiB of `0xFF` above it, so >2 GiB is writable; the non-secure world (and
+  therefore 0x48) sees only a 2 GiB window. → [docs/254](docs/254-安全世界读取方案.md),
+  [docs/260](docs/260-8GiB实际占用审计.md)
+- **The SMU ledger has 1000 slots, only 119 used**: 1.73 GiB is registered; "4 GiB non-secure /
+  2100.52 MiB free" was a ledger view, not readability. → [docs/255](docs/255-SMU内存分配完整解析.md)
+- **The emulator was synced to `eeb9469`**: 53 commits / 49 files, 15/15 QTests pass; still no
+  8 GiB support. → [docs/256](docs/256-s5m2-emulator更新.md)
+- **The factory `.upd` recovery channel returns `0xC201` in QEMU**: the handler can be forced to
+  run, but the normal boot path never reaches it and it writes no NAND, so "self-made package
+  can be flashed" still has no evidence. → [docs/258](docs/258-恢复通道QEMU验证.md)
+- **S1R2 audit**: removed copied 114-word / 36-session / 928-frame parameters; the recipe is now
+  190/260 words, one process per session, no USB reset; `blindkey.py selftest` 15/15.
+  → [docs/261](docs/261-S1R2影响审计与清理.md)
+
 ---
 
 ## 4. Two write primitives
@@ -457,7 +485,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 ├── README.zh-CN.md           Chinese translation
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (six batches, 129 reports)
+│   ├── README.md             Chinese series index (eight batches, 137 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
@@ -465,7 +493,8 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── 174..201-*.md         batch 3 (27 Chinese reports)
 │   ├── 202..229-*.md         batch 4 (23 Chinese reports)
 │   ├── 235..250-*.md         batch 5 (30 Chinese reports)
-│   └── 230/231/234/251..253  batch 6 (6 Chinese reports)
+│   ├── 230/231/234/251..253  batch 6 (6 Chinese reports)
+│   └── 254..261-*.md         batch 8 (8 Chinese reports; 244 updated)
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
 │   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
@@ -473,6 +502,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── 202-fig1-cnr-v11-v20.png      V-Log CNR V1.1 vs V2.0
 │   ├── 218-SD卡UHS-II.svg/.png       UHS-II hardware, paths and speed table
 │   ├── 219-gpu-with/without.png      emulator UI with and without the GPU model
+│   ├── 256-stock-loader1-menu.png    factory Loader1 cold boot into the camera menu
 │   └── sd-card-explained-preview.png explainer preview
 ├── visual/
 │   ├── pdaf-explained.html           11-act PDAF explainer (Chinese)
@@ -486,7 +516,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── ptp/       minimal PTP client + capability decoder
 │   ├── exfat/     malicious-exFAT generator and offline verifier
 │   ├── pico/      RP2040 mass-storage emulator, UF2 converter
-│   ├── blindkey/  16 KiB blind key sweep (offline replay + on-device fetch)
+│   ├── blindkey/  4 KiB fast sweep / 16 KiB full window (offline replay + on-device fetch)
 │   ├── rtosdump/  0x48 64-bit-address dumper
 │   └── ddrtrain/  DDR training / PHY-register dump
 
@@ -533,6 +563,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-02 | 202–229 (23) | emulator past first screen, lens handshake, **U-Boot SD-boot patch verified and fixed**, **EL3/SMC entry**, 32-bit DRAM alias, EEPROM backup (`policy=1`), 8-byte SD-driver fix, public-work survey | `1fe1b5c` |
 | 2026-12-03 | 235–250 (30) | **0x48 64-bit read**, **blind key sweep closed**, **recovery story corrected** (factory `.upd` rescues Linux/rootfs/program), 27-version feature archaeology (0 removals), 510 TCBs, de-Linux-ification study, 12-part system framework | `0caf738` |
 | 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `1f612e5` |
+| 2026-12-03 | 244 update + 254–261 (8) | **4 KiB / 4 sessions / ≈8 s key recovery**, **TrustZone boundary**, 1000-slot SMU ledger, 8 GiB usage audit, emulator `eeb9469`, recovery-channel QEMU (`0xC201`), blindkey hardware run, S1R2 audit; `tools/blindkey` 1.1.0 | `PENDING` |
 
 ---
 
