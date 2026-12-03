@@ -532,7 +532,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-02 | 174–201 (27) | **image-quality case closed** (V-Log CNR 148→1023), **no recovery channel**, **S5M2 key confirmed**, ≈10.6 Gbps backend, runtime memory patching, DFD/PDAF arbitration, SD-card bug | `a2d67b1` |
 | 2026-12-02 | 202–229 (23) | emulator past first screen, lens handshake, **U-Boot SD-boot patch verified and fixed**, **EL3/SMC entry**, 32-bit DRAM alias, EEPROM backup (`policy=1`), 8-byte SD-driver fix, public-work survey | `1fe1b5c` |
 | 2026-12-03 | 235–250 (30) | **0x48 64-bit read**, **blind key sweep closed**, **recovery story corrected** (factory `.upd` rescues Linux/rootfs/program), 27-version feature archaeology (0 removals), 510 TCBs, de-Linux-ification study, 12-part system framework | `0caf738` |
-| 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `PENDING` |
+| 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `1f612e5` |
 
 ---
 
