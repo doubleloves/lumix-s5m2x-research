@@ -1,4 +1,4 @@
-﻿# LUMIX DC-S5M2X Research
+# LUMIX DC-S5M2X Research
 
 Reverse engineering notes, format documentation and tooling for the **Panasonic LUMIX DC-S5M2X**
 (platform code **MC8223X**, also sold as **S5IIX**; Milbeaut **SC2006A/B** / pvc04v, 4× Cortex-A53,
@@ -100,7 +100,7 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
 | Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
 | Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 145 public | 139 main series (126–265) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
+| Reports | ✅ 156 public | 150 main series (126–286) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
 
 ---
 
@@ -209,18 +209,24 @@ same critical path as `compress_pr`, and no one has shown that the update UI sur
 → [docs/184](docs/184-带宽极限调研.md), [docs/188](docs/188-1080p帧率极限.md),
 [docs/182](docs/182-真机只读普查.md), [docs/153](docs/153-隐藏功能与未实现功能.md)
 
-### 3.7 Autofocus: not a fused decision, a same-frame either/or
+### 3.7 Autofocus: PDAF first, DFD only when the aperture gate fails (major correction, 2026-12-03)
 
-The common belief is that DFD and PDAF run together and are weighted. The disassembly says otherwise:
+Report 194 used to say "DFD is primary, same-frame either/or, DFD first". That is wrong. Reports
+**285 / 286** overturn it with instruction-level evidence:
 
-- `0x374450` first decides whether **DFD is usable** (lens position, distance window, mode flags, DFD state);
-- if usable → `0x388100` returns early and **not a single byte of the PD area is written**; the frame goes to DFD;
-- if not → the PD area is built and the frame goes to PDAF;
-- **a failure does not switch channels** — it sets an error bit or parks in "not ready", and the next frame decides again.
+- `0x374450` is **not a DFD test**; it maps **lens position → aperture F-number**. The table is 28 entries
+  (`100…2200`) = **F1.0–F22 in 1/3 stops**, indexed by `0xC0C0C0C1` + `umull` + `lsr #0x26` (÷85);
+- thresholds are `eep+0x5C26 = 800` (**F8.0**) by default and `eep+0x5C7E = 1800` (**F18.0**) on the special path;
+- `0x388100` returns early on **"F-number > threshold" (aperture stopped down)**, not on "DFD available";
+  there is **no h/SDM predicate anywhere** in the gate;
+- the order is therefore **PDAF first; if the PD area cannot be built, the frame falls back to DFD/contrast**;
+  a failure does not switch channels, the next frame re-decides;
+- 1080p60 has no PDAF because `h=2` merges the phase pixels in-sensor, not because of the AF layer (`h=1` keeps them).
+→ [docs/285](docs/285-S1R2的PDAF优先能否移植.md), [docs/286](docs/286-对焦模式重大更正的独立复核.md),
+[docs/194](docs/194-协同对焦判定逻辑.md) (errata header added; original text kept for the record)
 
 "Cooperative" only exists **across frames**: PDAF pushes the lens close, and once AF sequence state 3 is
 reached, DFD computes a residual and issues one correction request.
-→ [docs/194](docs/194-协同对焦判定逻辑.md), [docs/133](docs/133-追焦失败根因分析.md)
 
 A practical corollary: **PIXEL/PIXEL is not "another resolution" but a 1:1 centre crop**, and it uses the
 APS-C family's `h=1` readout — so on the full-frame 1080p60 mode that has no PDAF, switching to
@@ -420,6 +426,29 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
   → [docs/af-research/004](docs/af-research/004-尼康对焦运作逻辑.md),
   [004b](docs/af-research/004b-尼康AF任务入口.md)
 
+### 3.17 Batch 10: the aperture gate, the SD-boot master report, and no software recovery for `compress_pr`
+
+- **Major AF correction (194 overturned)**: `0x374450` is an aperture/F-number gate, not a DFD gate; the
+  order is **PDAF first, fall back to DFD when the gate fails**. No h/SDM predicate in the gate;
+  1080p60 lost PDAF because of `h=2`.
+  → [docs/285](docs/285-S1R2的PDAF优先能否移植.md), [docs/286](docs/286-对焦模式重大更正的独立复核.md)
+- **All five h=1 patches verified in QEMU**: SDM14 struct, TG record, eSM42→SDM14 (through the real
+  selector `0x83CCF0`), and two per-mode constants. That verification report itself carries non-target-model
+  values and stays local.
+- **Ten AF parameters matched 10/10 on hardware**: the camera takes the default F8 branch
+  (`cam+0x14F8=0x101` / `cam+0xBA4=0x400C`).
+- **eep write is prepared but not performed**: patch and rollback list ready; preconditions in
+  [docs/282](docs/282-compress_pr变砖的恢复方案.md).
+- **Three SD-boot paths**: A patch U-Boot (actionable, 264 B diff for min2), B stub loader1 (external study,
+  no ROM dump), C stubby (compiles, but ARMv7 cannot reach the high DRAM window — needs an AArch64
+  trampoline + DDR init + signature). → [docs/268](docs/268-SD启动与救砖总报告.md),
+  [docs/269](docs/269-stubby移植SC2006B.md)
+- **A broken `compress_pr` cannot be recovered in software**: RTOS spins at the LZ4 check (`b .`), so the
+  service mode / updater / USB never come up. Only the loader1-stage factory `.upd` full-partition channel
+  can rescue Linux / rootfs / `program` bricks. → [docs/282](docs/282-compress_pr变砖的恢复方案.md)
+- **CineD quote corrected**: CineD never tested the S5M2/S5M2X; the wording was personal taste, not a proof.
+  → [docs/275](docs/275-CineD的V-Log降噪证据溯源.md), [docs/274](docs/274-S1M2与G9M2的色彩管线对比.md)
+
 ---
 
 ## 4. Two write primitives
@@ -609,6 +638,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-03 | 244 update + 254–261 (8) | **4 KiB / 4 sessions / ≈8 s key recovery**, **TrustZone boundary**, 1000-slot SMU ledger, 8 GiB usage audit, emulator `eeb9469`, recovery-channel QEMU (`0xC201`), blindkey hardware run, S1R2 audit; `tools/blindkey` 1.1.0 | `eceea4f` |
 | 2026-12-03 | 262 (follow-up) | **SD-card boot deep dive**: loader1 reads NAND only and has no SD header fields; the U-Boot layer can boot from an MBR+FAT32 card with the stock `kernel.gz`/DTB; the Boot ROM SD path is still unproven | `a7ef722` |
 | 2026-12-03 | 265 + af-research 000–004b (7) + 2 explainers | **450 MiB "unattributed" memory = address-space complement** (≈68 MiB real data, 308 hardware reads); **mode 18 vs 23** (horizontal merge kills PDAF); **13×5 is a geometric selector, not a downsample**; two patches = "build PD area when DFD is available"; **Nikon Z6 base `0x10000000` and module layout**; `pdaf-explained.html` 18 acts, new `memory-8g-explained.html` 15 acts | `15b11e5` |
+| 2026-12-03 | 268–286 (11) + 190 / 194 updates | **major AF correction** (`0x374450` is an aperture/F-number gate; PDAF first, DFD on gate failure); **all five h=1 patches verified in QEMU**; ten AF parameters matched 10/10 on hardware (default F8 branch); **no software recovery for a broken `compress_pr`**; three SD-boot paths and rescue matrix; CineD quote traced (never tested S5M2); S1M2/G9M2 colour pipeline; the 180-shot burst limit | `BATCH10_CONTENT` |
 
 ---
 
