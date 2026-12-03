@@ -812,7 +812,7 @@ python work/program_decomp\parse_program.py
 
 # 2) 在 Linux 工具机解 squashfs
 #    （Debian 13 的 unsquashfs 4.6.1，LZO 支持）
-ssh yp@192.168.5.209
+ssh <user>@192.168.5.209
 cd /home/<user>/prog
 ~/sqfs/usr/bin/unsquashfs -d root0 -no-progress slram0.sqfs
 ~/sqfs/usr/bin/unsquashfs -d root1 -no-progress slram1.sqfs

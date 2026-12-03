@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """upd.py -- Panasonic LUMIX UPD firmware-container tool.
 
-Supports S5 / S5M2 / S5M2X / S9 / S1 / S1R / S1H / BS1H / S1M2 / S1RM2 style packages
+Supports S5 / S5M2 / S5M2X / S1 / S1R / S1H / BS1H / S1M2 / S1RM2 style packages
 (the container layout is the same across the MC801/MC8xxx families).
 
 Commands

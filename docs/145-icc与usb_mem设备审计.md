@@ -29,7 +29,7 @@
 | 项 | 结论 | 证据 |
 |---|---|---|
 | 驱动 | `iefwcpuiccdrv.ko`（30,872 B，Proprietary，"Inter CPU Communication driver"） | `.modinfo`：`description=Inter CPU Communication driver`、`author=Panasonic`、`license=Proprietary`、`srcversion=6D2B3FDB...` |
-| 源码 | **GPL 未发布**。`.rodata.str` 内嵌路径 `/home/v10.tange.yuki/linux_branch/Linux_MC8223/pvcpf/root/usr/src/pf/cpu/driver/iefw_cpu_iccdrv_linux.h` | 与 sdd/nvmd 同一套私有 "pf" 代码 |
+| 源码 | **GPL 未发布**。`.rodata.str` 内嵌路径 `/home/<build-user>/linux_branch/Linux_MC8223/pvcpf/root/usr/src/pf/cpu/driver/iefw_cpu_iccdrv_linux.h` | 与 sdd/nvmd 同一套私有 "pf" 代码 |
 | 主设备号 | **123**（`icc_major` 默认 0x7b，模块参数可改） | `.data+0x48 = 0x7b`；`init_module+0x48`：`ldr w0,[.data+0x48]; lsl #20` → `register_chrdev_region(MKDEV(123,0), 7, "iccdrv")` |
 | 注册的子设备 | **7 个**（minor 0..6），不是 16 | `init_module+0x16c..0x200`：循环 `w22=0..6`，每次 `cdev_init(dev+0x10, &iccdrv_fops)` + `cdev_add(MKDEV(123, i), 1)`；`register_chrdev_region` 的 count 也是 7 |
 | 节点 | rootfs0 squashfs 里静态 `icc0..15`（c 123:0..15，0666） | 报告 139 附录 A |

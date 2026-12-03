@@ -1,0 +1,5 @@
+numpy>=1.24
+pyusb>=1.2.1
+# Windows: bundles the libusb-1.0 DLL so pyusb works without a manual driver setup.
+# On Linux the system libusb is normally enough; this package is harmless there too.
+libusb-package>=1.0.26.2

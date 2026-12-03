@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+"""P9c: constant propagation over the boot monitor -> MMIO access map (fixed mem operand)."""
+from pathlib import Path
+from capstone import Cs, CS_ARCH_ARM64, CS_MODE_ARM
+
+BASE = 0x08200000
+p = Path(r"work\smcentry\bootmon_27_full.bin").read_bytes()
+md = Cs(CS_ARCH_ARM64, CS_MODE_ARM)
+md.detail = True
+md.skipdata = True
+insns = list(md.disasm(p, BASE))
+
+def sh_of(op):
+    try:
+        s = op.shift
+        if s.type != 0:
+            return s.value
+    except Exception:
+        pass
+    return 0
+
+regs = {}
+acc = []
+
+WRITERS = {"ldr","ldrh","ldrb","ldrsw","ldur","ldurb","ldurh","adr","adrp","mrs",
+           "lsl","lsr","asr","and","orr","eor","add","sub","subs","adds","mul","udiv",
+           "csel","csinc","cset","csetm","ubfx","ubfiz","sbfx","mvn","tst","cmp","neg",
+           "sxtw","sxtb","sxth","uxtw","bfi","bfxil","ccmp","ldp","ldnp","rev","clz"}
+
+for ins in insns:
+    m = ins.mnemonic
+    if ins.id == 0 or m.startswith(".byte"):
+        continue
+    ops = ins.operands
+    try:
+        if m == "movz" and len(ops) == 2:
+            regs[ops[0].reg] = (ops[1].imm & 0xFFFF) << sh_of(ops[1])
+        elif m == "movk" and len(ops) == 2:
+            r = ops[0].reg
+            if r in regs:
+                s = sh_of(ops[1])
+                regs[r] = (regs[r] & ~(0xFFFF << s)) | ((ops[1].imm & 0xFFFF) << s)
+        elif m == "mov" and len(ops) == 2 and ops[1].type == 2:
+            regs[ops[0].reg] = ops[1].imm
+        elif m == "orr" and len(ops) == 3 and ops[1].type == 1 and ops[2].type == 2:
+            a = regs.get(ops[1].reg)
+            if a is not None:
+                regs[ops[0].reg] = a | ((ops[2].imm & 0xFFFFFFFF) << sh_of(ops[2]))
+        elif m == "add" and len(ops) == 3 and ops[1].type == 1 and ops[2].type == 2:
+            a = regs.get(ops[1].reg)
+            if a is not None:
+                regs[ops[0].reg] = a + ((ops[2].imm & 0xFFFFFFFF) << sh_of(ops[2]))
+        elif m == "adrp" and len(ops) == 2:
+            regs[ops[0].reg] = ops[1].imm
+        elif m in ("str","strh","strb","strw","stur","sturh","sturb",
+                   "ldr","ldrh","ldrb","ldrsw","ldur","ldurh","ldurb","ldrsh","ldursh",
+                   "ldp","stp","ldnp","stnp") and len(ops) >= 2:
+            mo = None
+            if ops[1].type == 3:
+                mo = ops[1].mem
+            if mo is not None and regs.get(mo.base) is not None:
+                acc.append((regs[mo.base] + mo.disp, ins.address, m))
+            if ops[0].type == 1 and m.startswith("ld"):
+                regs.pop(ops[0].reg, None)
+        else:
+            if ops and ops[0].type == 1 and m in WRITERS:
+                regs.pop(ops[0].reg, None)
+    except Exception:
+        pass
+    if m in ("b","bl","br","blr","ret","cbz","cbnz","tbz","tbnz","eret"):
+        regs = {}
+
+seen = {}
+for a, site, kind in acc:
+    seen.setdefault(a, []).append((site, kind))
+
+print("total accesses:", len(acc), "distinct:", len(seen))
+for a in sorted(seen):
+    sites = seen[a]
+    print(f"0x{a:011x}  n={len(sites):3d}  first@0x{sites[0][0]:08x} {sites[0][1]}")

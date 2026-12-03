@@ -1,0 +1,2822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e14">
+<title>S1R2 × S5M2X · 同平台，两种产品人格</title>
+<style>
+/* =========================================================================
+   00 / 基础视觉系统
+   与 system-explained / pdaf-explained / vlog-cnr-explained 同一套语言：
+   深色相机 UI、薄边框、琥珀强调、等宽字、轻微辉光。
+   ========================================================================= */
+:root{
+  --bg:#0a0e14;
+  --bg-deep:#070a0f;
+  --panel:#0d141d;
+  --panel-2:#111a25;
+  --panel-3:#0a1017;
+  --line:rgba(148,163,184,.14);
+  --line-soft:rgba(148,163,184,.08);
+  --line-strong:rgba(148,163,184,.28);
+  --text:#e2e8f0;
+  --muted:#93a2b5;
+  --dim:#5f7084;
+  --s1:#3b82f6;
+  --s1-hi:#7db2ff;
+  --s1-soft:rgba(59,130,246,.10);
+  --s5:#f59e0b;
+  --s5-hi:#ffd166;
+  --s5-soft:rgba(245,158,11,.10);
+  --good:#22c55e;
+  --good-hi:#86efac;
+  --bad:#ef4444;
+  --bad-hi:#ff8b8b;
+  --warn:#f59e0b;
+  --warn-hi:#ffd166;
+  --purple:#a855f7;
+  --purple-hi:#d8b4fe;
+  --cyan:#67e8f9;
+  --font:"Cascadia Code","Cascadia Mono","SF Mono",Consolas,"Roboto Mono","Noto Sans Mono CJK SC","Microsoft YaHei",monospace;
+  --radius:12px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font);font-size:13px;line-height:1.6;
+  overflow:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--s5);outline-offset:3px}
+::selection{background:rgba(245,158,11,.24);color:#fff}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+[hidden]{display:none!important}
+.mono-num{font-variant-numeric:tabular-nums}
+
+/* 环境层 */
+.backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+.backdrop::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(ellipse 44% 40% at 70% 6%,rgba(59,130,246,.14),transparent 64%),
+    radial-gradient(ellipse 50% 44% at 14% 100%,rgba(245,158,11,.075),transparent 65%),
+    radial-gradient(ellipse 38% 38% at 94% 88%,rgba(168,85,247,.05),transparent 60%);
+}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(148,163,184,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.055) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 80% 75% at 50% 42%,#000 25%,transparent 80%);
+  opacity:.68;
+}
+.bg-scan{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0,rgba(255,255,255,.022) 1px,transparent 1px,transparent 4px);
+  opacity:.38;mix-blend-mode:soft-light;
+}
+.bg-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(3,6,10,.66) 100%)}
+
+/* =========================================================================
+   01 / 骨架与顶栏
+   ========================================================================= */
+.app{position:relative;z-index:1;height:100svh;height:100vh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.topbar{
+  position:relative;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:12px clamp(14px,3vw,44px);
+  border-bottom:1px solid var(--line);
+  background:rgba(9,13,19,.78);backdrop-filter:blur(16px) saturate(120%);
+}
+.topbar::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,158,11,.32) 24%,rgba(59,130,246,.24) 58%,transparent);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  position:relative;flex:0 0 auto;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;
+  border:1px solid rgba(148,163,184,.28);
+  background:linear-gradient(145deg,rgba(255,255,255,.07),transparent 45%),#101822;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 8px 20px rgba(0,0,0,.3);
+  font-size:7px;font-weight:700;letter-spacing:.02em;line-height:1.1;color:var(--text);text-align:center;
+}
+.brand-mark b{color:var(--s1-hi);font-weight:700}
+.brand-mark em{color:var(--s5-hi);font-style:normal;font-weight:700}
+.brand-mark::before,.brand-mark::after{content:"";position:absolute;background:var(--line-strong)}
+.brand-mark::before{width:18px;height:1px;top:6px;left:5px}
+.brand-mark::after{width:1px;height:18px;left:6px;top:5px}
+.brand-mark i{position:absolute;right:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--s5);box-shadow:0 0 10px rgba(245,158,11,.8)}
+.brand-copy{min-width:0}
+.eyebrow{display:flex;align-items:center;gap:7px;color:var(--dim);font-size:8px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.eyebrow .slash{color:rgba(148,163,184,.35)}
+.brand h1{margin:2px 0 0;font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1 .b{color:var(--s1-hi)}
+.brand h1 .a{color:var(--s5-hi)}
+.top-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.status{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:8.5px;letter-spacing:.1em;white-space:nowrap}
+.status .dot{width:5px;height:5px;border-radius:50%;background:var(--good);box-shadow:0 0 10px rgba(34,197,94,.7);animation:softBlink 2.4s ease-in-out infinite}
+.status .sep{width:1px;height:13px;background:var(--line);margin:0 2px}
+.status b{font-weight:500;color:var(--text)}
+.status .c1{color:var(--s1-hi)}
+.status .c5{color:var(--s5-hi)}
+.notes-btn{
+  display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:6px 10px;
+  border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:9px;letter-spacing:.06em;
+  background:rgba(255,255,255,.018);transition:color .2s,border-color .2s,background .2s;
+}
+.notes-btn svg{width:13px;height:13px;flex:0 0 auto}
+.notes-btn:hover{color:var(--s5-hi);border-color:rgba(245,158,11,.42);background:rgba(245,158,11,.055)}
+@keyframes softBlink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* =========================================================================
+   02 / 幕容器与通用文字
+   ========================================================================= */
+.stage{position:relative;min-height:0;overflow:hidden}
+.scene{
+  position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(9px);
+  transition:opacity .42s ease,transform .58s var(--ease),visibility 0s linear .42s;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent;
+}
+.scene::-webkit-scrollbar{width:6px;height:6px}
+.scene::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.scene.is-active{opacity:1;visibility:visible;pointer-events:auto;transform:none;z-index:2;transition:opacity .45s ease,transform .65s var(--ease),visibility 0s}
+.scene-inner{
+  width:100%;max-width:1480px;min-height:100%;margin:0 auto;
+  padding:clamp(16px,2.4vh,30px) clamp(16px,3.4vw,54px);
+  display:grid;grid-template-columns:minmax(226px,330px) minmax(0,1fr);
+  align-items:center;gap:clamp(18px,3vw,46px);
+}
+.scene-copy{position:relative;z-index:2;align-self:center;min-width:0}
+.kicker{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:clamp(10px,1.8vh,18px)}
+.act-no{display:inline-flex;align-items:center;justify-content:center;min-width:49px;height:22px;padding:0 7px;border:1px solid rgba(245,158,11,.32);border-radius:3px;color:var(--s5);background:rgba(245,158,11,.045);font-size:8.5px;letter-spacing:.12em}
+.kicker .thin{flex:1;max-width:22px;height:1px;background:var(--line)}
+.scene-copy h2{margin:0 0 clamp(10px,1.7vh,16px);font-size:clamp(25px,2.8vw,40px);font-weight:600;letter-spacing:-.055em;line-height:1.14;text-wrap:balance}
+.scene-copy h2 .hl-blue{color:var(--s1-hi);text-shadow:0 0 22px rgba(59,130,246,.26)}
+.scene-copy h2 .hl-amber{color:var(--s5-hi);text-shadow:0 0 24px rgba(245,158,11,.22)}
+.scene-copy h2 .hl-green{color:var(--good-hi);text-shadow:0 0 22px rgba(34,197,94,.22)}
+.scene-copy h2 .hl-red{color:var(--bad-hi);text-shadow:0 0 22px rgba(239,68,68,.23)}
+.scene-copy p.lead{margin:0 0 clamp(10px,1.8vh,18px);max-width:38em;color:#b0bdcb;font-size:clamp(12px,1vw,13.5px);line-height:1.85;letter-spacing:-.01em}
+.scene-copy p.lead strong{color:var(--text);font-weight:600}
+.scene-copy p.lead em{font-style:normal;color:var(--s5-hi)}
+.scene-copy p.lead code{color:var(--cyan);font-size:.94em;background:rgba(103,232,249,.06);border:1px solid rgba(103,232,249,.14);border-radius:3px;padding:0 4px}
+.footnote{color:var(--muted);font-size:9.5px;line-height:1.7;margin:10px 0 0;letter-spacing:.015em;opacity:.86}
+.footnote b{color:var(--muted);font-weight:500}
+.footnote code{color:var(--cyan);font-size:.95em}
+.reveal{opacity:0;transform:translateY(9px)}
+.scene.is-active .reveal{animation:copyUp .72s var(--ease) both;animation-delay:var(--delay,.05s)}
+@keyframes copyUp{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:6px;padding:4px 7px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:8.5px;line-height:1;background:rgba(255,255,255,.016)}
+.swatch{display:inline-block;width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+.swatch.blue{background:var(--s1);box-shadow:0 0 7px rgba(59,130,246,.42)}
+.swatch.amber{background:var(--s5);box-shadow:0 0 7px rgba(245,158,11,.38)}
+.swatch.green{background:var(--good);box-shadow:0 0 7px rgba(34,197,94,.35)}
+.swatch.red{background:var(--bad);box-shadow:0 0 7px rgba(239,68,68,.38)}
+.swatch.purple{background:var(--purple);box-shadow:0 0 7px rgba(168,85,247,.4)}
+.swatch.cyan{background:var(--cyan);box-shadow:0 0 7px rgba(103,232,249,.35)}
+.swatch.gray{background:#465366;border:1px solid rgba(226,232,240,.14)}
+.formula{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:12px 0 0;padding:9px 11px;border:1px solid var(--line);border-left:2px solid var(--s5);border-radius:4px;background:linear-gradient(90deg,rgba(245,158,11,.06),rgba(255,255,255,.012));color:var(--muted);font-size:10px;letter-spacing:.02em}
+.formula b{color:var(--text);font-weight:600}
+.formula .arrow{color:var(--s5);font-size:12px}
+.formula .em{color:var(--s5-hi)}
+.data-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft)}
+.data-row>div{padding:8px 2px}
+.data-row>div+div{padding-left:14px;border-left:1px solid var(--line)}
+.data-row span{display:block;color:var(--dim);font-size:7.5px;letter-spacing:.13em;margin-bottom:1px}
+.data-row strong{font-size:19px;line-height:1.2;font-weight:500;color:var(--text)}
+.data-row strong em{font-style:normal;font-size:9px;color:var(--muted);margin-left:3px}
+.data-row strong.is-amber{color:var(--s5-hi)}
+.data-row strong.is-blue{color:var(--s1-hi)}
+.data-row strong.is-green{color:var(--good-hi)}
+.data-row strong.is-red{color:var(--bad-hi)}
+
+/* 证据等级 */
+.ev{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:14px;padding:0 3px;border-radius:3px;font-size:8px;line-height:1;vertical-align:1px;margin-left:3px;font-weight:600;letter-spacing:0}
+.ev.fact{color:var(--good-hi);border:1px solid rgba(34,197,94,.35);background:rgba(34,197,94,.08)}
+.ev.infer{color:var(--s5-hi);border:1px solid rgba(245,158,11,.35);background:rgba(245,158,11,.08)}
+.ev.open{color:var(--purple-hi);border:1px solid rgba(168,85,247,.35);background:rgba(168,85,247,.08)}
+
+/* =========================================================================
+   03 / 通用面板、画布、chip
+   ========================================================================= */
+.visual{min-width:0;align-self:center}
+.panel{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,rgba(255,255,255,.025),transparent 36%),linear-gradient(180deg,rgba(16,24,34,.96),rgba(9,14,20,.98));box-shadow:0 24px 65px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.045);overflow:hidden}
+.panel::before{content:"";position:absolute;left:18px;right:18px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.45),rgba(59,130,246,.32),transparent);opacity:.55;pointer-events:none}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:36px;padding:8px 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:8.5px;letter-spacing:.13em;text-transform:uppercase}
+.panel-head>span{display:inline-flex;align-items:center;gap:7px;min-width:0}
+.led{width:5px;height:5px;border-radius:50%;background:var(--good);box-shadow:0 0 8px rgba(34,197,94,.7);flex:0 0 auto}
+.led.amber{background:var(--s5);box-shadow:0 0 8px rgba(245,158,11,.65)}
+.led.blue{background:var(--s1);box-shadow:0 0 8px rgba(59,130,246,.7)}
+.led.red{background:var(--bad);box-shadow:0 0 8px rgba(239,68,68,.65)}
+.hud-code{color:var(--muted);font-size:8px;letter-spacing:.06em;white-space:nowrap;opacity:.75}
+.panel-body{padding:12px clamp(11px,1.6vw,18px)}
+.panel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 14px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:8px;line-height:1.5;letter-spacing:.035em;opacity:.84;flex-wrap:wrap}
+.panel-foot .hint{color:var(--dim)}
+.panel-foot .amber{color:var(--s5)}
+.panel-foot .blue{color:var(--s1-hi)}
+.scene.is-active .panel{animation:panelIn .7s var(--ease) both;animation-delay:.06s}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
+.cv-wrap{position:relative;width:100%;min-width:0}
+.cv-wrap canvas{display:block;width:100%;height:100%}
+.cv-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.012) 0,rgba(255,255,255,.012) 1px,transparent 1px,transparent 3px);opacity:.35;mix-blend-mode:soft-light}
+.cv-h{height:clamp(250px,34vh,340px)}
+.cv-h-lg{height:clamp(340px,48vh,470px)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted);font-size:8.5px;white-space:nowrap;background:rgba(255,255,255,.015)}
+.chip b{color:var(--text);font-weight:500}
+.chip.blue{border-color:rgba(59,130,246,.24);background:rgba(59,130,246,.04)}
+.chip.blue b{color:var(--s1-hi)}
+.chip.amber{border-color:rgba(245,158,11,.24);background:rgba(245,158,11,.04)}
+.chip.amber b{color:var(--s5-hi)}
+.chip.green{border-color:rgba(34,197,94,.24);background:rgba(34,197,94,.04)}
+.chip.green b{color:var(--good-hi)}
+.chip.red{border-color:rgba(239,68,68,.24);background:rgba(239,68,68,.04)}
+.chip.red b{color:var(--bad-hi)}
+.chip.purple{border-color:rgba(168,85,247,.24);background:rgba(168,85,247,.04)}
+.chip.purple b{color:var(--purple-hi)}
+
+/* 宽幕 */
+.scene-inner.wide{display:block;max-width:1480px;padding-top:clamp(15px,2.2vh,26px);padding-bottom:clamp(15px,2.2vh,26px)}
+.wide-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,3vw,46px);align-items:end;margin-bottom:clamp(12px,1.8vh,20px)}
+.wide-head .scene-copy{align-self:end}
+.wide-head .lead{margin-bottom:0;max-width:48em}
+.wide-aside{align-self:end;display:flex;flex-wrap:wrap;gap:7px;justify-content:flex-end}
+
+/* =========================================================================
+   04 / ACT 01 · 两台机器
+   ========================================================================= */
+.duel{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative}
+.machine{
+  --mc:var(--s1);--mc-hi:var(--s1-hi);--mc-soft:rgba(59,130,246,.08);
+  position:relative;border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:13px 14px 12px;
+  background:linear-gradient(160deg,rgba(255,255,255,.03),transparent 36%),linear-gradient(180deg,rgba(15,23,33,.97),rgba(8,12,18,.98));
+  overflow:hidden;min-width:0;
+}
+.machine.s5{--mc:var(--s5);--mc-hi:var(--s5-hi);--mc-soft:rgba(245,158,11,.08)}
+.machine::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--mc),transparent);opacity:.7}
+.machine::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 50% at 50% 0,var(--mc-soft),transparent 70%)}
+.m-head{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.m-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 6px;border:1px solid color-mix(in srgb,var(--mc) 36%,transparent);border-radius:3px;color:var(--mc-hi);font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;background:var(--mc-soft)}
+.m-code{color:var(--dim);font-size:8px;letter-spacing:.12em}
+.m-title{position:relative;z-index:1;margin:7px 0 2px;font-size:clamp(22px,2.1vw,30px);line-height:1.1;font-weight:600;letter-spacing:-.05em;color:var(--text)}
+.m-title span{color:var(--mc-hi)}
+.m-sub{position:relative;z-index:1;color:var(--muted);font-size:8.5px;letter-spacing:.03em;margin-bottom:8px}
+.m-canvas{position:relative;z-index:1;height:96px;border:1px solid var(--line-soft);border-radius:5px;overflow:hidden;background:#06090d}
+.m-canvas canvas{display:block;width:100%;height:100%}
+.m-specs{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:8px;border-top:1px solid var(--line-soft)}
+.m-spec{padding:5px 0 4px;border-bottom:1px solid var(--line-soft);min-width:0}
+.m-spec span{display:block;color:var(--dim);font-size:6.8px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-spec b{display:block;color:var(--text);font-size:9.4px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-spec b em{font-style:normal;color:var(--muted);font-size:7.5px;margin-left:2px}
+.m-spec.hot b{color:var(--mc-hi)}
+.m-tags{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.m-tags span{padding:2px 5px;border:1px solid var(--line-soft);border-radius:3px;color:var(--dim);font-size:6.8px;line-height:1.4}
+.same-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.same-item{position:relative;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:rgba(255,255,255,.016);min-width:0}
+.same-item b{display:block;color:var(--good-hi);font-size:8.6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.same-item > span{display:block;color:var(--dim);font-size:7px;line-height:1.4;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.same-item .ev{display:inline-flex;white-space:nowrap;overflow:visible;text-overflow:clip;margin-top:0}
+.same-item::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2px;border-radius:2px;background:var(--good);opacity:.5}
+
+/* =========================================================================
+   05 / ACT 02 · 同源 / 两个剪法
+   ========================================================================= */
+.tree-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px}
+.tree-panel,.diff-panel{min-width:0}
+.tree-box{padding:10px 12px;border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.012)}
+.tree-root{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid rgba(34,197,94,.28);border-radius:4px;color:var(--good-hi);font-size:8.5px;background:rgba(34,197,94,.05)}
+.tree-root i{width:5px;height:5px;border-radius:50%;background:var(--good);box-shadow:0 0 7px rgba(34,197,94,.7)}
+.tree{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;margin-top:8px}
+.tree-node{display:flex;align-items:center;gap:5px;padding:3px 5px;border-left:1px solid var(--line);color:var(--muted);font-size:7.8px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tree-node::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--dim);flex:0 0 auto}
+.tree-node.hot{color:var(--s5-hi);border-left-color:rgba(245,158,11,.35)}
+.tree-node.hot::before{background:var(--s5)}
+.tree-node.ok{color:var(--good-hi)}
+.tree-node.ok::before{background:var(--good)}
+.tree-node.dim{color:var(--dim)}
+.diff-body{padding:10px 12px 8px}
+.diff-bars{height:148px}
+.diff-note{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:2px}
+.diff-note div{border:1px solid var(--line-soft);border-radius:5px;padding:6px 8px;background:rgba(255,255,255,.012)}
+.diff-note span{display:block;color:var(--dim);font-size:6.8px;letter-spacing:.08em}
+.diff-note b{display:block;color:var(--text);font-size:10px;font-weight:500;margin-top:1px}
+.diff-note b em{font-style:normal;color:var(--muted);font-size:7px}
+.correction{display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;align-items:start;margin-top:11px;padding:9px 11px;border:1px solid rgba(34,197,94,.22);border-left:2px solid var(--good);border-radius:5px;background:linear-gradient(90deg,rgba(34,197,94,.05),rgba(255,255,255,.012))}
+.correction .ci{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(34,197,94,.35);color:var(--good-hi);font-size:11px;background:rgba(34,197,94,.08)}
+.correction b{color:var(--good-hi);font-weight:600;font-size:9.5px}
+.correction p{margin:2px 0 0;color:var(--muted);font-size:8.4px;line-height:1.65}
+.correction code{color:var(--cyan);font-size:.95em}
+
+/* =========================================================================
+   06 / ACT 03 · 对焦架构
+   ========================================================================= */
+.focus-panel .panel-body{padding:0}
+#focusCv{height:clamp(360px,42vh,420px)}
+.scene[data-scene="3"] .scene-inner.wide{padding-top:12px;padding-bottom:10px}
+.scene[data-scene="3"] .wide-head{margin-bottom:10px}
+.scene[data-scene="3"] .focus-legend{padding:6px 14px}
+.scene[data-scene="3"] .fs-col{padding:6px 12px}
+.focus-legend{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:rgba(255,255,255,.012)}
+.focus-legend span{display:inline-flex;align-items:center;gap:5px;color:var(--dim);font-size:7.4px;letter-spacing:.02em;white-space:nowrap}
+.focus-legend i{width:12px;height:2px;border-radius:2px;background:var(--c,var(--muted));opacity:.8}
+.focus-legend i.dash{background:repeating-linear-gradient(90deg,var(--c,var(--muted)) 0 2px,transparent 2px 4px)}
+.focus-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line-soft)}
+.fs-col{padding:8px 12px;min-width:0}
+.fs-col+.fs-col{border-left:1px solid var(--line-soft)}
+.fs-col span{display:block;color:var(--dim);font-size:6.8px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.fs-col b{display:block;font-size:9.5px;font-weight:500;color:var(--text);line-height:1.5}
+.fs-col.blue b{color:var(--s1-hi)}
+.fs-col.amber b{color:var(--s5-hi)}
+.fs-col b em{font-style:normal;color:var(--muted);font-size:7.4px}
+.focus-mobile{display:none}
+.focus-mobile .fm-lane{border:1px solid var(--line);border-radius:7px;padding:9px 10px;background:rgba(255,255,255,.012)}
+.focus-mobile .fm-lane+.fm-lane{margin-top:8px}
+.focus-mobile h4{margin:0 0 6px;font-size:9px;font-weight:600;color:var(--c,var(--text))}
+.focus-mobile ol{list-style:none;margin:0;padding:0;counter-reset:fm}
+.focus-mobile li{position:relative;padding:5px 0 5px 18px;color:var(--muted);font-size:8.2px;line-height:1.5;border-left:1px solid var(--line);margin-left:5px}
+.focus-mobile li::before{counter-increment:fm;content:counter(fm);position:absolute;left:-7px;top:6px;width:13px;height:13px;border-radius:50%;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);color:var(--dim);font-size:6px}
+.focus-mobile li b{color:var(--text);font-weight:500}
+.focus-mobile .fm-branch{color:var(--bad-hi)}
+
+/* =========================================================================
+   07 / ACT 04 · 参数表
+   ========================================================================= */
+.ptable{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:rgba(7,11,16,.55)}
+.phead,.pmain{display:grid;grid-template-columns:minmax(126px,1.35fr) minmax(100px,1fr) minmax(100px,1fr) 92px 18px;gap:8px;align-items:center}
+.phead{padding:7px 11px;border-bottom:1px solid var(--line);color:var(--dim);font-size:6.9px;letter-spacing:.11em;text-transform:uppercase;background:rgba(255,255,255,.018)}
+.prow{border-bottom:1px solid var(--line-soft);opacity:0;transform:translateY(5px)}
+.prow:last-child{border-bottom:0}
+.scene.is-active .prow{animation:rowIn .5s var(--ease) both;animation-delay:calc(.08s + var(--i) * .045s)}
+@keyframes rowIn{to{opacity:1;transform:none}}
+.pmain{width:100%;padding:7px 11px;text-align:left;transition:background .2s}
+.pmain:hover{background:rgba(255,255,255,.025)}
+.prow.open .pmain{background:rgba(245,158,11,.035)}
+.pname{display:flex;align-items:center;gap:6px;min-width:0}
+.pname code{color:var(--cyan);font-size:8.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pname span{color:var(--dim);font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pval{font-size:8.4px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pval.s1{color:var(--s1-hi)}
+.pval.s5{color:var(--s5-hi)}
+.pval em{font-style:normal;color:var(--dim);font-size:7px}
+.pverdict{display:inline-flex;align-items:center;justify-content:center;padding:2px 5px;border-radius:3px;font-size:7px;line-height:1.4;white-space:nowrap;border:1px solid var(--line)}
+.pverdict.same{color:var(--good-hi);border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.07)}
+.pverdict.old{color:var(--s5-hi);border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.07)}
+.pverdict.miss{color:var(--bad-hi);border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.07)}
+.pchev{color:var(--dim);font-size:9px;transition:transform .3s;text-align:center}
+.prow.open .pchev{transform:rotate(90deg);color:var(--s5)}
+.pdetail{max-height:0;overflow:hidden;transition:max-height .42s var(--ease);background:rgba(255,255,255,.012)}
+.pdetail-in{padding:9px 12px 11px 12px;border-top:1px solid var(--line-soft);display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,235px);gap:12px}
+.pdetail p{margin:0 0 5px;color:var(--muted);font-size:8.3px;line-height:1.7}
+.pdetail p:last-child{margin-bottom:0}
+.pdetail b{color:var(--text);font-weight:500}
+.pdetail code{color:var(--cyan);font-size:.95em}
+.pdetail .mini{display:flex;flex-direction:column;gap:4px;justify-content:center}
+.pdetail .mini span{display:flex;align-items:center;gap:5px;color:var(--dim);font-size:7px}
+.pdetail .mini i{width:5px;height:5px;border-radius:50%;background:var(--c,var(--dim));flex:0 0 auto}
+.crop-demo{display:flex;align-items:center;gap:7px;max-width:196px;margin-left:auto}
+.crop-frame{position:relative;flex:0 0 132px;width:132px;aspect-ratio:4/3;border:1px solid var(--line);border-radius:3px;background:rgba(59,130,246,.035);overflow:hidden}
+.crop-in{position:absolute;left:50%;top:50%;width:var(--keep,80%);height:var(--keep,80%);transform:translate(-50%,-50%);border:1px dashed rgba(245,158,11,.7);background:rgba(245,158,11,.06);transition:width .5s var(--ease),height .5s var(--ease)}
+.crop-frame::after{content:"";position:absolute;left:50%;top:50%;width:1px;height:100%;transform:translate(-50%,-50%);background:rgba(148,163,184,.16)}
+.crop-frame::before{content:"";position:absolute;left:0;top:50%;width:100%;height:1px;transform:translateY(-50%);background:rgba(148,163,184,.16)}
+.crop-btns{display:flex;flex-direction:column;gap:4px}
+.crop-btns button{padding:3px 6px;border:1px solid var(--line);border-radius:3px;color:var(--dim);font-size:7px;background:rgba(255,255,255,.015)}
+.crop-btns button.on{color:#170f04;background:var(--s5);border-color:var(--s5)}
+.ptable-hint{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;color:var(--dim);font-size:7.5px;flex-wrap:wrap}
+.ptable-hint .k{color:var(--s5-hi)}
+
+/* =========================================================================
+   08 / ACT 05 · 四个差距
+   ========================================================================= */
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gap{
+  --gc:var(--bad);--gc-hi:var(--bad-hi);--gc-soft:rgba(239,68,68,.06);
+  position:relative;border:1px solid var(--line);border-radius:9px;padding:10px 12px 9px;min-width:0;overflow:hidden;
+  background:linear-gradient(155deg,rgba(255,255,255,.025),transparent 38%),linear-gradient(180deg,rgba(14,21,30,.96),rgba(8,12,18,.98));
+  opacity:0;transform:translateY(8px);
+}
+.gap.amber{--gc:var(--s5);--gc-hi:var(--s5-hi);--gc-soft:rgba(245,158,11,.06)}
+.gap.green{--gc:var(--good);--gc-hi:var(--good-hi);--gc-soft:rgba(34,197,94,.06)}
+.scene.is-active .gap{animation:gapIn .55s var(--ease) both;animation-delay:calc(.06s + var(--i) * .08s)}
+@keyframes gapIn{to{opacity:1;transform:none}}
+.gap::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--gc);opacity:.75}
+.gap-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gap-sev{display:inline-flex;align-items:center;gap:5px;padding:2px 6px;border:1px solid color-mix(in srgb,var(--gc) 34%,transparent);border-radius:3px;color:var(--gc-hi);font-size:6.9px;letter-spacing:.09em;text-transform:uppercase;background:var(--gc-soft)}
+.gap-sev i{width:4px;height:4px;border-radius:50%;background:var(--gc);box-shadow:0 0 6px var(--gc)}
+.gap-idx{color:var(--dim);font-size:7px;letter-spacing:.1em}
+.gap h3{margin:6px 0 3px;font-size:13px;font-weight:600;letter-spacing:-.02em;line-height:1.3;color:var(--text)}
+.gap .gv{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:8.4px;line-height:1.5;color:var(--muted)}
+.gap .gv b{color:var(--s1-hi);font-weight:500}
+.gap .gv em{color:var(--s5-hi);font-style:normal;font-weight:500}
+.gap .gv .vs{color:var(--dim);font-size:6.8px}
+.gap p{margin:5px 0 0;color:var(--muted);font-size:7.9px;line-height:1.62}
+.gap p b{color:var(--text);font-weight:500}
+.gap p code{color:var(--cyan);font-size:.95em}
+.gap-bar{display:flex;align-items:center;gap:5px;margin-top:7px;color:var(--dim);font-size:6.8px}
+.gap-bar .track{flex:1;height:3px;border-radius:2px;background:rgba(148,163,184,.12);overflow:hidden}
+.gap-bar .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,color-mix(in srgb,var(--gc) 55%,transparent),var(--gc));border-radius:2px}
+.scene.is-active .gap-bar .track i{animation:barGrow .9s var(--ease) both;animation-delay:calc(.4s + var(--i) * .08s)}
+@keyframes barGrow{to{width:var(--w,100%)}}
+.gap.green{box-shadow:0 0 0 1px rgba(34,197,94,.06),0 12px 30px rgba(0,0,0,.18)}
+.gap.green .gap-sev{animation:greenPulse 2.6s ease-in-out infinite}
+@keyframes greenPulse{0%,100%{box-shadow:0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 0 14px rgba(34,197,94,.18)}}
+.have-strip{margin-top:10px;border:1px solid rgba(34,197,94,.18);border-radius:7px;padding:7px 10px;background:linear-gradient(90deg,rgba(34,197,94,.045),rgba(255,255,255,.012));display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.have-strip b{color:var(--good-hi);font-size:8px;font-weight:600;letter-spacing:.05em;white-space:nowrap}
+.have-strip span{padding:2px 6px;border:1px solid rgba(34,197,94,.2);border-radius:3px;color:var(--muted);font-size:7px;white-space:nowrap}
+.have-strip em{color:var(--dim);font-style:normal;font-size:7px;margin-left:auto}
+.why-box{margin-top:10px;border-left:2px solid var(--s5);padding:6px 10px;background:rgba(245,158,11,.03);color:var(--muted);font-size:8px;line-height:1.65}
+.why-box b{color:var(--s5-hi);font-weight:500}
+
+/* =========================================================================
+   09 / ACT 06 · 破解路径
+   ========================================================================= */
+.root-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(258px,.75fr);gap:12px}
+.root-panel .panel-body{padding:0}
+#rootCv{height:clamp(340px,47vh,440px)}
+.root-stats{display:flex;flex-direction:column;gap:8px;min-width:0}
+.root-stat{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:rgba(255,255,255,.014);min-width:0}
+.root-stat span{display:block;color:var(--dim);font-size:6.8px;letter-spacing:.1em;text-transform:uppercase}
+.root-stat b{display:block;color:var(--text);font-size:11px;font-weight:500;line-height:1.4;margin-top:1px}
+.root-stat b em{font-style:normal;color:var(--muted);font-size:7.5px}
+.root-stat.green{border-color:rgba(34,197,94,.22);background:linear-gradient(90deg,rgba(34,197,94,.04),rgba(255,255,255,.012))}
+.root-stat.green b{color:var(--good-hi)}
+.root-stat.red{border-color:rgba(239,68,68,.2);background:linear-gradient(90deg,rgba(239,68,68,.04),rgba(255,255,255,.012))}
+.root-stat.red b{color:var(--bad-hi)}
+.root-stat.amber{border-color:rgba(245,158,11,.2);background:linear-gradient(90deg,rgba(245,158,11,.04),rgba(255,255,255,.012))}
+.root-stat.amber b{color:var(--s5-hi)}
+.root-fails{margin-top:2px;border:1px solid rgba(239,68,68,.18);border-left:2px solid var(--bad);border-radius:5px;padding:7px 9px;background:rgba(239,68,68,.03)}
+.root-fails b{display:block;color:var(--bad-hi);font-size:8px;font-weight:600;letter-spacing:.04em;margin-bottom:3px}
+.root-fails p{margin:0 0 3px;color:var(--muted);font-size:7.4px;line-height:1.55}
+.root-fails p:last-child{margin-bottom:0}
+.root-fails code{color:var(--cyan);font-size:.96em}
+.root-verdict{margin-top:2px;padding:8px 10px;border:1px solid rgba(34,197,94,.24);border-radius:6px;background:linear-gradient(90deg,rgba(34,197,94,.06),rgba(255,255,255,.012));color:var(--good-hi);font-size:10px;font-weight:600;letter-spacing:.02em;text-align:center}
+.root-verdict span{display:block;color:var(--muted);font-size:7.2px;font-weight:400;margin-top:2px;letter-spacing:.02em}
+.root-mobile{display:none}
+
+/* =========================================================================
+   10 / ACT 07 · 0x48 帧
+   ========================================================================= */
+.frame-panel .panel-body{padding:0}
+.frame-top{padding:8px 13px 7px;border-bottom:1px solid var(--line-soft)}
+.frame-label{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin-bottom:3px}
+.frame-label span{display:flex;align-items:center;justify-content:center;height:14px;border-radius:2px;font-size:6.4px;letter-spacing:.03em;white-space:nowrap;overflow:hidden}
+.frame-label .l-type{grid-column:span 1;color:var(--s1-hi);background:rgba(59,130,246,.08)}
+.frame-label .l-op{grid-column:span 1;color:var(--s5-hi);background:rgba(245,158,11,.08)}
+.frame-label .l-fixed{grid-column:span 2;color:var(--dim);background:rgba(148,163,184,.06)}
+.frame-label .l-select{grid-column:span 2;color:var(--purple-hi);background:rgba(168,85,247,.08)}
+.frame-label .l-addr{grid-column:span 8;color:var(--s5-hi);background:rgba(245,158,11,.08)}
+.frame-label .l-sum{grid-column:span 1;color:var(--bad-hi);background:rgba(239,68,68,.08)}
+.frame-label .l-zero{grid-column:span 1;color:var(--dim);background:rgba(148,163,184,.06)}
+.byte-grid{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.byte{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:34px;padding:2px 1px;border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.012);transition:border-color .2s,background .2s,transform .2s;cursor:default}
+.byte b{font-size:9.4px;line-height:1.2;font-weight:600;color:var(--text);letter-spacing:0}
+.byte span{font-size:5.6px;line-height:1.2;color:var(--dim);margin-top:2px;white-space:nowrap}
+.byte.f-type{border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.055)}
+.byte.f-type b{color:var(--s1-hi)}
+.byte.f-fixed{border-color:rgba(148,163,184,.18);background:rgba(148,163,184,.035)}
+.byte.f-select{border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.055)}
+.byte.f-select b{color:var(--purple-hi)}
+.byte.f-addr{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.055)}
+.byte.f-addr b{color:var(--s5-hi)}
+.byte.f-op{border-color:rgba(245,158,11,.34);background:rgba(245,158,11,.075)}
+.byte.f-op b{color:var(--s5-hi)}
+.byte.f-data{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.065)}
+.byte.f-data b{color:var(--good-hi)}
+.byte.f-sum{border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.055)}
+.byte.f-sum b{color:var(--bad-hi)}
+.byte.f-zero{border-color:rgba(148,163,184,.18);background:rgba(148,163,184,.035)}
+.byte.pulse{animation:bytePulse 1.8s ease-in-out infinite}
+.byte-info{margin:5px 0 0;color:var(--dim);font-size:7.4px;line-height:1.55;min-height:22px}
+.byte-info code{color:var(--cyan);font-size:.95em}
+.reads-note{margin:5px 0 0;padding-top:4px;border-top:1px dashed var(--line-soft);color:var(--bad-hi);font-size:6.8px;line-height:1.5}
+@keyframes bytePulse{0%,100%{box-shadow:0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 12px rgba(245,158,11,.18)}}
+.frame-arrow{display:flex;align-items:center;justify-content:center;gap:8px;padding:3px 0;color:var(--dim);font-size:7px;letter-spacing:.08em}
+.frame-arrow i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(245,158,11,.4),transparent)}
+.frame-arrow b{color:var(--s5-hi);font-weight:500}
+.frame-bottom{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:0;border-top:1px solid var(--line-soft)}
+.addr-map{padding:8px 13px;border-right:1px solid var(--line-soft);min-width:0}
+.addr-map h4{margin:0 0 5px;color:var(--muted);font-size:7.2px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.bit-row{display:flex;align-items:center;gap:4px;margin-bottom:4px}
+.bit-row span{display:inline-flex;align-items:center;justify-content:center;padding:3px 6px;border:1px solid var(--line);border-radius:3px;color:var(--muted);font-size:7px;line-height:1.3;background:rgba(255,255,255,.014);white-space:nowrap}
+.bit-row span b{color:var(--s5-hi);font-weight:500}
+.bit-row .bar{flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(245,158,11,.55),rgba(59,130,246,.3))}
+.caution{margin-top:7px;padding:7px 9px;border:1px solid rgba(239,68,68,.22);border-left:2px solid var(--bad);border-radius:4px;background:rgba(239,68,68,.035);color:var(--muted);font-size:7.4px;line-height:1.55}
+.caution b{color:var(--bad-hi);font-weight:500}
+.caution code{color:var(--cyan);font-size:.96em}
+.reads{padding:8px 13px;min-width:0}
+.reads h4{margin:0 0 5px;color:var(--muted);font-size:7.2px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.read-row{display:grid;grid-template-columns:minmax(96px,1.05fr) minmax(78px,.95fr) minmax(0,1.25fr);gap:6px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line-soft);font-size:7.4px}
+.read-row:last-child{border-bottom:0}
+.read-row .ad{color:var(--s5-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.read-row .dt{color:var(--cyan);font-variant-numeric:tabular-nums;white-space:nowrap}
+.read-row .nt{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.read-row.key .nt{color:var(--good-hi)}
+.rate-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:5px 13px;border-top:1px solid var(--line-soft);background:rgba(255,255,255,.012);color:var(--muted);font-size:7.4px;line-height:1.5}
+.rate-line b{color:var(--s5-hi);font-weight:500}
+.rate-line .dotline{width:3px;height:3px;border-radius:50%;background:var(--dim)}
+.usb-wrap{padding:0 13px 4px;background:rgba(255,255,255,.008)}
+.usb-wrap canvas{display:block;width:100%;height:100%}
+#usbCv{height:50px}
+.frame-legend{display:flex;flex-wrap:wrap;gap:5px;padding:4px 13px 6px;border-top:1px solid var(--line-soft)}
+.frame-legend span{display:inline-flex;align-items:center;gap:4px;color:var(--dim);font-size:6.6px;white-space:nowrap}
+.frame-legend i{width:7px;height:7px;border-radius:2px;background:var(--c)}
+
+/* =========================================================================
+   11 / ACT 08 · 硬件对比
+   ========================================================================= */
+.pitch-strip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;border-bottom:1px solid var(--line-soft)}
+.pitch-left{min-width:0;border-right:1px solid var(--line-soft)}
+.pitch-left .pitch-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px 0;color:var(--dim);font-size:6.8px;letter-spacing:.1em;text-transform:uppercase}
+#pitchCv{height:132px}
+.pitch-stats{display:grid;grid-template-columns:1fr 1fr;gap:0;align-content:center;padding:8px 12px}
+.pitch-stat{padding:5px 0;min-width:0}
+.pitch-stat span{display:block;color:var(--dim);font-size:6.4px;letter-spacing:.09em;text-transform:uppercase}
+.pitch-stat b{display:block;color:var(--text);font-size:11px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitch-stat b em{font-style:normal;color:var(--muted);font-size:7px}
+.pitch-stat.blue b{color:var(--s1-hi)}
+.pitch-stat.amber b{color:var(--s5-hi)}
+.hw-table{width:100%;border-collapse:collapse}
+.hw-table th{text-align:left;padding:5px 10px;border-bottom:1px solid var(--line);color:var(--dim);font-size:6.4px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;background:rgba(255,255,255,.016)}
+.hw-table th:nth-child(2){color:var(--s1-hi)}
+.hw-table th:nth-child(3){color:var(--s5-hi)}
+.hw-table td{padding:5px 10px;border-bottom:1px solid var(--line-soft);color:var(--muted);font-size:7.7px;line-height:1.45;vertical-align:top}
+.hw-table tr:last-child td{border-bottom:0}
+.hw-table td:first-child{color:var(--dim);font-size:6.8px;letter-spacing:.04em;white-space:nowrap}
+.hw-table td.s1{color:var(--s1-hi)}
+.hw-table td.s5{color:var(--s5-hi)}
+.hw-table td .sub{display:block;color:var(--dim);font-size:6.6px;margin-top:1px}
+.hw-table .same{color:var(--good-hi);font-size:6.6px;border:1px solid rgba(34,197,94,.24);border-radius:3px;padding:1px 4px;white-space:nowrap}
+.hw-table .diff{color:var(--s5-hi);font-size:6.6px;border:1px solid rgba(245,158,11,.24);border-radius:3px;padding:1px 4px;white-space:nowrap}
+.hw-foot{padding:7px 12px;border-top:1px solid var(--line-soft);color:var(--dim);font-size:7.2px;line-height:1.55}
+.hw-foot b{color:var(--muted);font-weight:500}
+.hw-foot code{color:var(--cyan);font-size:.95em}
+
+/* =========================================================================
+   12 / ACT 09 · 能力对比
+   ========================================================================= */
+.cap-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(250px,.78fr);gap:12px}
+.cap-panel .panel-body{padding:0}
+#tpCv{height:clamp(300px,40vh,372px)}
+.cap-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.cap-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.cap-stat{border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:rgba(255,255,255,.014);min-width:0}
+.cap-stat span{display:block;color:var(--dim);font-size:6.4px;letter-spacing:.09em;text-transform:uppercase}
+.cap-stat b{display:block;color:var(--text);font-size:16px;font-weight:500;line-height:1.25;margin-top:1px}
+.cap-stat b em{font-style:normal;color:var(--muted);font-size:7.5px;margin-left:2px}
+.cap-stat.amber b{color:var(--s5-hi)}
+.cap-stat.green b{color:var(--good-hi)}
+.cap-stat.blue b{color:var(--s1-hi)}
+.cap-stat.red b{color:var(--bad-hi)}
+.cap-note{border:1px solid var(--line);border-left:2px solid var(--s1);border-radius:5px;padding:8px 10px;background:rgba(59,130,246,.03);color:var(--muted);font-size:7.8px;line-height:1.65}
+.cap-note b{color:var(--s1-hi);font-weight:500}
+.cap-note .big{color:var(--text);font-size:15px;font-weight:500;line-height:1.25;display:block;margin-bottom:2px}
+.hard-walls{border:1px solid rgba(239,68,68,.18);border-left:2px solid var(--bad);border-radius:5px;padding:7px 9px;background:rgba(239,68,68,.028)}
+.hard-walls h4{margin:0 0 4px;color:var(--bad-hi);font-size:7.6px;font-weight:600;letter-spacing:.06em}
+.hard-walls p{margin:0 0 3px;color:var(--muted);font-size:7.3px;line-height:1.5}
+.hard-walls p:last-child{margin-bottom:0}
+.hard-walls code{color:var(--cyan);font-size:.95em}
+
+/* =========================================================================
+   13 / ACT 10 · 结论
+   ========================================================================= */
+.learn-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.learn-col{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:linear-gradient(180deg,rgba(14,21,30,.95),rgba(8,12,18,.98));min-width:0}
+.learn-head{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:9px;font-weight:600;letter-spacing:.02em}
+.learn-col.good .learn-head{color:var(--good-hi);background:rgba(34,197,94,.04)}
+.learn-col.bad .learn-head{color:var(--bad-hi);background:rgba(239,68,68,.04)}
+.learn-col.warn .learn-head{color:var(--s5-hi);background:rgba(245,158,11,.04)}
+.learn-head .ico{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;border:1px solid currentColor;font-size:9px;line-height:1}
+.learn-body{padding:7px 9px 8px;display:flex;flex-direction:column;gap:6px}
+.learn-item{border:1px solid var(--line-soft);border-radius:5px;padding:6px 7px;background:rgba(255,255,255,.012);min-width:0}
+.learn-item h5{margin:0;color:var(--text);font-size:8.4px;font-weight:600;line-height:1.4}
+.learn-item p{margin:2px 0 0;color:var(--muted);font-size:7.3px;line-height:1.55}
+.learn-item p b{color:var(--text);font-weight:500}
+.learn-item p code{color:var(--cyan);font-size:.95em}
+.learn-meta{display:flex;align-items:center;gap:5px;margin-top:4px;color:var(--dim);font-size:6.5px;flex-wrap:wrap}
+.learn-meta .meter{flex:1;height:2px;border-radius:2px;background:rgba(148,163,184,.12);overflow:hidden}
+.learn-meta .meter i{display:block;height:100%;border-radius:2px;background:var(--c,var(--s5));width:var(--w,60%)}
+.learn-meta .tag{color:var(--c,var(--s5));border:1px solid color-mix(in srgb,var(--c,var(--s5)) 30%,transparent);border-radius:2px;padding:0 3px;font-size:6px;white-space:nowrap}
+.patch-order{margin-top:10px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:rgba(255,255,255,.012)}
+.patch-order h4{margin:0 0 6px;color:var(--dim);font-size:6.9px;letter-spacing:.1em;text-transform:uppercase;font-weight:400}
+.patch-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.patch-step{position:relative;padding:5px 6px;border:1px solid var(--line-soft);border-radius:4px;background:rgba(255,255,255,.012);min-width:0}
+.patch-step:not(:last-child)::after{content:"›";position:absolute;right:-5px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:10px;z-index:1}
+.patch-step b{display:block;color:var(--muted);font-size:7.2px;font-weight:500;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.patch-step span{display:block;color:var(--dim);font-size:6.2px;line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.patch-step.good{border-color:rgba(34,197,94,.24)}
+.patch-step.good b{color:var(--good-hi)}
+.patch-step.warn{border-color:rgba(245,158,11,.24)}
+.patch-step.warn b{color:var(--s5-hi)}
+.patch-step.bad{border-color:rgba(239,68,68,.24)}
+.patch-step.bad b{color:var(--bad-hi)}
+
+/* =========================================================================
+   14 / ACT 11 · 一句话
+   ========================================================================= */
+.final-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(18px,3vw,44px);align-items:center}
+#finalCv{height:clamp(300px,42vh,390px)}
+.final-lines{display:flex;flex-direction:column;gap:8px}
+.final-line{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid var(--line-soft);opacity:0;transform:translateY(6px)}
+.scene.is-active .final-line{animation:copyUp .6s var(--ease) both;animation-delay:calc(.2s + var(--i) * .12s)}
+.final-line .n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid var(--line);border-radius:50%;color:var(--dim);font-size:7px;margin-top:1px}
+.final-line p{margin:0;color:var(--muted);font-size:9.4px;line-height:1.65}
+.final-line p b{color:var(--text);font-weight:500}
+.final-line p .blue{color:var(--s1-hi)}
+.final-line p .amber{color:var(--s5-hi)}
+.final-line p .green{color:var(--good-hi)}
+.final-line p .red{color:var(--bad-hi)}
+.final-stamp{margin-top:12px;border:1px solid rgba(34,197,94,.24);border-radius:8px;padding:10px 12px;background:linear-gradient(90deg,rgba(34,197,94,.055),rgba(255,255,255,.012));text-align:center}
+.final-stamp b{display:block;color:var(--good-hi);font-size:13px;letter-spacing:.08em;font-weight:600}
+.final-stamp span{display:block;color:var(--muted);font-size:7.6px;margin-top:3px;letter-spacing:.03em}
+
+/* =========================================================================
+   15 / 底部控制条
+   ========================================================================= */
+.dock{position:relative;z-index:9;border-top:1px solid var(--line);background:rgba(8,12,18,.9);backdrop-filter:blur(16px) saturate(120%);padding:8px clamp(14px,3vw,44px)}
+.dock::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(59,130,246,.28) 28%,rgba(245,158,11,.28) 72%,transparent)}
+.dock-inner{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2vw,26px)}
+.transport{display:flex;align-items:center;gap:5px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1px solid var(--line);border-radius:6px;color:var(--muted);background:rgba(255,255,255,.015);transition:color .2s,border-color .2s,background .2s}
+.icon-btn svg{width:15px;height:15px}
+.icon-btn:hover{color:var(--s5-hi);border-color:rgba(245,158,11,.36);background:rgba(245,158,11,.05)}
+.icon-btn:disabled{opacity:.3;cursor:not-allowed}
+.play-btn{display:inline-flex;align-items:center;gap:7px;min-width:78px;height:30px;padding:0 9px;border:1px solid rgba(245,158,11,.32);border-radius:6px;color:var(--s5-hi);font-size:8px;letter-spacing:.05em;background:rgba(245,158,11,.045);transition:color .2s,border-color .2s,background .2s}
+.play-btn svg{width:13px;height:13px}
+.play-btn:hover{background:rgba(245,158,11,.09);border-color:rgba(245,158,11,.5)}
+.play-btn .i-play,.play-btn .i-replay{display:none}
+.play-btn[data-state="paused"] .i-pause{display:none}
+.play-btn[data-state="paused"] .i-play{display:block}
+.play-btn[data-state="ended"] .i-pause{display:none}
+.play-btn[data-state="ended"] .i-replay{display:block}
+.timeline{min-width:0}
+.timeline-meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;color:var(--dim);font-size:6.9px;letter-spacing:.03em;white-space:nowrap}
+.timeline-meta .now{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.timeline-meta .now b{color:var(--s5-hi);font-weight:500}
+.timeline-meta .now span{color:var(--dim)}
+.timeline-meta .auto{display:inline-flex;align-items:center;gap:5px;color:var(--dim);font-size:6.6px}
+.live-dot{display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--good);box-shadow:0 0 6px rgba(34,197,94,.7);animation:softBlink 2s ease-in-out infinite}
+.chapters{display:flex;gap:3px;min-width:0}
+.chapter{position:relative;flex:1;min-width:0;height:27px;border:1px solid var(--line-soft);border-radius:3px;background:rgba(255,255,255,.012);padding:0 4px;display:flex;align-items:center;gap:4px;overflow:hidden;transition:border-color .2s,background .2s}
+.chapter:hover{border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.035)}
+.chapter .ch-idx{color:var(--dim);font-size:6px;letter-spacing:.02em;flex:0 0 auto}
+.chapter .ch-name{color:var(--dim);font-size:6.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.chapter .fill{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,rgba(245,158,11,.55),var(--s5));transition:width .18s linear}
+.chapter.is-done{border-color:rgba(34,197,94,.16)}
+.chapter.is-done .ch-idx,.chapter.is-done .ch-name{color:rgba(134,239,172,.55)}
+.chapter.is-done .fill{background:linear-gradient(90deg,rgba(34,197,94,.4),var(--good));width:100%!important}
+.chapter.is-current{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.06)}
+.chapter.is-current .ch-idx,.chapter.is-current .ch-name{color:var(--s5-hi)}
+.dock-tools{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:0}
+.key-hint{display:flex;align-items:center;gap:3px;color:var(--dim);font-size:6.2px;letter-spacing:.02em;white-space:nowrap}
+.key-hint kbd{display:inline-flex;align-items:center;justify-content:center;min-width:15px;height:15px;padding:0 3px;border:1px solid var(--line);border-radius:2px;color:var(--muted);font-size:6px;background:rgba(255,255,255,.018);font-family:inherit}
+.mini-notes{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border:1px solid var(--line);border-radius:5px;color:var(--muted);background:rgba(255,255,255,.015)}
+.mini-notes svg{width:12px;height:12px}
+.mini-notes:hover{color:var(--s5-hi);border-color:rgba(245,158,11,.36)}
+
+/* =========================================================================
+   16 / 证据弹层
+   ========================================================================= */
+.overlay{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:clamp(12px,3vw,36px);background:rgba(4,7,11,.8);backdrop-filter:blur(12px);opacity:0;transition:opacity .22s ease}
+.overlay.open{opacity:1}
+.notes-panel{width:min(960px,100%);max-height:88vh;display:flex;flex-direction:column;border:1px solid var(--line-strong);border-radius:12px;background:linear-gradient(180deg,rgba(15,23,33,.995),rgba(7,11,16,.995));box-shadow:0 40px 100px rgba(0,0,0,.55);transform:translateY(10px) scale(.995);transition:transform .28s var(--ease)}
+.overlay.open .notes-panel{transform:none}
+.notes-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:15px 18px 12px;border-bottom:1px solid var(--line)}
+.notes-kicker{color:var(--dim);font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:2px}
+.notes-head h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.03em}
+.notes-close{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line);border-radius:5px;color:var(--muted);flex:0 0 auto}
+.notes-close svg{width:13px;height:13px}
+.notes-close:hover{color:var(--bad-hi);border-color:rgba(239,68,68,.35)}
+.notes-body{overflow:auto;padding:4px 18px 8px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent}
+.notes-body::-webkit-scrollbar{width:6px}
+.notes-body::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
+.note-section{padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.note-section:last-child{border-bottom:0}
+.note-section h3{display:flex;align-items:center;gap:7px;margin:0 0 6px;color:var(--text);font-size:9px;font-weight:500;letter-spacing:.03em}
+.tag{display:inline-flex;align-items:center;padding:2px 5px;border-radius:3px;font-size:7px;line-height:1.3;letter-spacing:.03em;font-weight:500}
+.tag.fact{color:var(--good-hi);border:1px solid rgba(34,197,94,.3);background:rgba(34,197,94,.07)}
+.tag.infer{color:var(--s5-hi);border:1px solid rgba(245,158,11,.3);background:rgba(245,158,11,.07)}
+.tag.open{color:var(--purple-hi);border:1px solid rgba(168,85,247,.3);background:rgba(168,85,247,.07)}
+.tag.illus{color:var(--s1-hi);border:1px solid rgba(59,130,246,.3);background:rgba(59,130,246,.07)}
+.note-list{margin:0;padding:0 0 0 14px}
+.note-list li{color:var(--muted);font-size:8.5px;line-height:1.72;margin-bottom:3px}
+.note-list li b{color:var(--text);font-weight:500}
+.note-list code{color:var(--cyan);font-size:.95em}
+.notes-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 18px;border-top:1px solid var(--line);color:var(--dim);font-size:7.2px;line-height:1.5;flex-wrap:wrap}
+.notes-ok{padding:6px 12px;border:1px solid rgba(245,158,11,.35);border-radius:5px;color:var(--s5-hi);font-size:8px;background:rgba(245,158,11,.05)}
+.notes-ok:hover{background:rgba(245,158,11,.1)}
+
+/* =========================================================================
+   17 / 响应式
+   ========================================================================= */
+@media (max-width:1180px){
+  .scene-inner{grid-template-columns:minmax(210px,290px) minmax(0,1fr);gap:26px}
+  .scene-copy h2{font-size:clamp(24px,2.7vw,34px)}
+  .key-hint{display:none}
+  .chapter .ch-name{font-size:5.9px}
+}
+@media (max-width:980px){
+  .scene-inner{grid-template-columns:1fr;align-items:start;gap:18px;padding-top:20px;padding-bottom:24px}
+  .scene-copy{max-width:none}
+  .visual{width:100%}
+  .scene-copy p.lead{max-width:none}
+  .wide-head{grid-template-columns:1fr;gap:10px}
+  .wide-aside{justify-content:flex-start}
+  .duel{grid-template-columns:1fr}
+  .same-strip{grid-template-columns:1fr 1fr}
+  .tree-grid{grid-template-columns:1fr}
+  .root-grid{grid-template-columns:1fr}
+  .cap-grid{grid-template-columns:1fr}
+  .final-grid{grid-template-columns:1fr}
+  .learn-grid{grid-template-columns:1fr}
+  .gaps{grid-template-columns:1fr}
+  .pitch-strip{grid-template-columns:1fr}
+  .pitch-left{border-right:0;border-bottom:1px solid var(--line-soft)}
+  .hw-table td,.hw-table th{padding-left:7px;padding-right:7px}
+  .patch-flow{grid-template-columns:1fr 1fr 1fr}
+  .patch-step:nth-child(3)::after{display:none}
+  .status{display:none}
+  .topbar{padding:10px 16px}
+  .brand h1{font-size:13px}
+}
+@media (max-width:820px){
+  .focus-panel{display:none}
+  .focus-mobile{display:block}
+  .focus-stats{grid-template-columns:1fr}
+  .fs-col+.fs-col{border-left:0;border-top:1px solid var(--line-soft)}
+  .phead{display:none}
+  .pmain{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:7px 22px 7px 11px;position:relative}
+  .pname{flex:1 1 100%}
+  .pmain .pval.s1,.pmain .pval.s5{display:block;flex:1 1 42%;font-size:7.8px}
+  .pmain .pval.s1::before{content:"S1R2 ";color:var(--s1);font-size:6px}
+  .pmain .pval.s5::before{content:"S5M2X ";color:var(--s5);font-size:6px}
+  .pmain .pverdict{display:none}
+  .pchev{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+  .prow.open .pchev{transform:translateY(-50%) rotate(90deg)}
+  .pname code{font-size:8px}
+  .pname span{display:inline;white-space:normal;font-size:6.4px}
+  .pdetail-in{grid-template-columns:1fr}
+  .root-panel{display:none}
+  .byte-grid{grid-template-columns:repeat(16,minmax(0,1fr))}
+  .frame-label{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:4px}
+  .frame-label span{flex:0 0 auto;height:16px;padding:0 5px;font-size:5.8px}
+  .frame-label .l-sum{grid-column:span 1}
+  .frame-bottom{grid-template-columns:1fr}
+  .addr-map{border-right:0;border-bottom:1px solid var(--line-soft)}
+  .read-row{grid-template-columns:minmax(96px,1.1fr) minmax(72px,.9fr) minmax(0,1fr)}
+  .root-mobile{display:block;margin-top:9px}
+  .root-mobile .rm-lane{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:rgba(255,255,255,.012);font-size:8px;line-height:1.55;color:var(--muted)}
+  .root-mobile .rm-lane+.rm-lane{margin-top:6px}
+  .root-mobile b{color:var(--text);font-weight:500}
+  .root-mobile .ok{color:var(--good-hi)}
+  .root-mobile .no{color:var(--bad-hi)}
+  .root-mobile .warn{color:var(--s5-hi)}
+  .hw-table{display:block;overflow-x:auto}
+  .hw-table thead,.hw-table tbody{display:block;min-width:560px}
+  .chapters{gap:2px}
+  .chapter{height:22px;padding:0 2px}
+  .chapter .ch-name{display:none}
+  .chapter .ch-idx{font-size:5.6px}
+  .dock-inner{gap:10px}
+  .play-btn{min-width:32px;padding:0 7px}
+  .play-btn span{display:none}
+  .timeline-meta .now{font-size:6.2px}
+  .timeline-meta .auto{display:none}
+  .notes-body{padding-left:14px;padding-right:14px}
+}
+@media (max-width:640px){
+  .topbar{gap:8px}
+  .brand-mark{width:36px;height:36px;font-size:6px}
+  .brand h1{font-size:11.5px;white-space:normal;line-height:1.3}
+  .eyebrow{font-size:6.5px;letter-spacing:.1em;white-space:normal}
+  .notes-btn{min-height:30px;padding:5px 7px;font-size:0}
+  .notes-btn span{display:none}
+  .notes-btn svg{width:14px;height:14px}
+  .scene-inner{padding:14px 12px 20px}
+  .scene-copy h2{font-size:clamp(22px,6.4vw,30px)}
+  .scene-copy p.lead{font-size:11.5px;line-height:1.75}
+  .footnote{font-size:8.5px}
+  .same-strip{grid-template-columns:1fr}
+  .machine{padding:11px 11px 10px}
+  .m-specs{grid-template-columns:1fr 1fr;gap:0 8px}
+  .m-spec b{font-size:8.4px}
+  .pitch-stats{padding:6px 9px}
+  .cap-stat-grid{grid-template-columns:1fr 1fr}
+  .patch-flow{grid-template-columns:1fr 1fr}
+  .patch-step:nth-child(2)::after{display:none}
+  .patch-step:nth-child(4)::after{display:none}
+  .dock{padding:6px 9px}
+  .dock-inner{grid-template-columns:auto minmax(0,1fr);gap:7px}
+  .transport{gap:3px}
+  .icon-btn{width:25px;height:25px}
+  .play-btn{min-width:27px;height:25px;padding:0 5px}
+  .dock-tools{display:none}
+  .timeline-meta{display:none}
+  .chapters{margin-top:0}
+  .chapter{height:18px}
+  .chapter .ch-idx{font-size:5px}
+  .notes-head h2{font-size:15px}
+  .note-list li{font-size:8px}
+  .notes-foot{font-size:6.6px}
+  .byte{min-height:34px}
+  .byte b{font-size:8px}
+  .byte span{display:none}
+  .frame-label span{font-size:5.4px}
+  .read-row{font-size:6.8px;grid-template-columns:minmax(84px,1.1fr) minmax(64px,.9fr) minmax(0,1fr)}
+  .rate-line{font-size:6.8px}
+  .pitch-left .pitch-head{font-size:6px}
+  .final-line p{font-size:8.4px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+@keyframes dashMove{to{stroke-dashoffset:-12}}
+
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-scan"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span><b>S1</b><br><em>S5</em></span><i></i></div>
+      <div class="brand-copy">
+        <div class="eyebrow">LUMIX <span class="slash">/</span> FULL-MACHINE COMPARISON <span class="slash">/</span> 中文解析</div>
+        <h1><span class="b">S1R2</span> × <span class="a">S5M2X</span> · 同平台，两种产品人格</h1>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="status" aria-hidden="true">
+        <span class="dot"></span><span class="c1">MC8244</span>
+        <span class="sep"></span><span class="c5">MC8223X</span>
+        <span class="sep"></span><span><b>11</b> ACTS</span>
+      </div>
+      <button class="notes-btn" id="notesBtn" type="button" aria-haspopup="dialog" aria-controls="evidenceOverlay" title="查看事实与推断边界">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.4M12 7.8v.1"/></svg>
+        <span>证据边界</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <!-- ===================== 01 / 两台机器 ===================== -->
+    <section class="scene" data-scene="1" aria-hidden="true" aria-labelledby="scene1-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 01</span><span class="thin"></span><span>TWO MACHINES</span></div>
+            <h2 id="scene1-title" class="reveal" style="--delay:.1s">两台机器，<span class="hl-blue">S1R2</span> 与 <span class="hl-amber">S5M2X</span></h2>
+            <p class="lead reveal" style="--delay:.16s">一台是 <strong>44.3 MP 高像素旗舰</strong>，一台是 <strong>24.2 MP 视频旗舰</strong>。它们不是同一块板子，却共享同一套 Socionext Milbeaut 平台语言：4×A53、T-Kernel + Linux 4.19.124、5 轮 AES + LZ4 容器、41×19 的 PDAF 网格。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip blue"><b>MC8244</b> · SC2006A</span>
+            <span class="chip amber"><b>MC8223X</b> · SC2006B</span>
+            <span class="chip green"><b>779</b> PD 点 · 两边同</span>
+            <span class="chip purple"><b>◇</b> 同源 AF 树</span>
+          </div>
+        </div>
+
+        <div class="duel">
+          <article class="machine s1 reveal" style="--delay:.24s">
+            <div class="m-head"><span class="m-badge">HIGH-RES FLAGSHIP</span><span class="m-code">MC8244 · SC2006A</span></div>
+            <h3 class="m-title">DC-<span>S1R2</span></h3>
+            <div class="m-sub">IMX366 · 44.3 MP 全画幅 · 高像素旗舰</div>
+            <div class="m-canvas"><canvas id="s1Sensor" aria-label="S1R2 传感器像素阵列示意"></canvas></div>
+            <div class="m-specs">
+              <div class="m-spec hot"><span>SoC</span><b>SC2006A <em>4×A53</em></b></div>
+              <div class="m-spec hot"><span>Sensor</span><b>IMX366 <em>44.3 MP</em></b></div>
+              <div class="m-spec"><span>Pixel pitch</span><b>4.38 µm</b></div>
+              <div class="m-spec"><span>Readout</span><b>8144 × 5424</b></div>
+              <div class="m-spec"><span>AF points</span><b>779 <em>41×19</em></b></div>
+              <div class="m-spec"><span>AI stack</span><b>10 <em>网络 50–59</em></b></div>
+            </div>
+            <div class="m-tags"><span>V1.2 / 1.3 / 1.6</span><span>61 记录</span><span>T-Kernel + Linux</span><span>高像素优先</span></div>
+          </article>
+
+          <article class="machine s5 reveal" style="--delay:.3s">
+            <div class="m-head"><span class="m-badge">VIDEO FLAGSHIP</span><span class="m-code">MC8223X · SC2006B</span></div>
+            <h3 class="m-title">DC-<span>S5M2X</span></h3>
+            <div class="m-sub">IMX410 · 24.2 MP 全画幅 · 视频旗舰</div>
+            <div class="m-canvas"><canvas id="s5Sensor" aria-label="S5M2X 传感器像素阵列示意"></canvas></div>
+            <div class="m-specs">
+              <div class="m-spec hot"><span>SoC</span><b>SC2006B <em>M20V · GP2</em></b></div>
+              <div class="m-spec hot"><span>Sensor</span><b>IMX410 <em>24.2 MP</em></b></div>
+              <div class="m-spec"><span>Pixel pitch</span><b>5.94 µm</b></div>
+              <div class="m-spec"><span>Readout</span><b>6084 × 4070</b></div>
+              <div class="m-spec"><span>AF points</span><b>779 <em>41×19</em></b></div>
+              <div class="m-spec"><span>AI stack</span><b>7 <em>VPMN 50–56</em></b></div>
+            </div>
+            <div class="m-tags"><span>V2.7</span><span>36.16 MB app</span><span>3 RTOS + 1 Linux</span><span>视频优先</span></div>
+          </article>
+        </div>
+
+        <div class="same-strip">
+          <div class="same-item reveal" style="--delay:.36s"><b>同族平台</b><span>SC2006 / M20V 家族，不是同一颗芯片</span></div>
+          <div class="same-item reveal" style="--delay:.4s"><b>同容器</b><span>5 轮 AES-128-CBC + SHA-256 + LZ4 + 92 B TOC</span></div>
+          <div class="same-item reveal" style="--delay:.44s"><b>同网格</b><span>41×19 = 779 个 PDAF 采样点</span></div>
+          <div class="same-item reveal" style="--delay:.48s"><b>同源码树 ◇</b><span>AF 模块名一一对应</span></div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.52s">S1R2 的口径是 <b>MC8244 / SC2006A</b>；S5M2X 是 <b>MC8223X / SC2006B / M20V</b>（= GoPro GP2 “Karine”）。两者同属 SC2006 家族，但传感器、ISP、AI 栈、核分区都不同。“同源码树”依据是模块名、eep 布局与 779 网格三重自洽，未做全镜像控制流比对 <span class="ev infer">◇</span>。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 02 / 同源，两个剪法 ===================== -->
+    <section class="scene" data-scene="2" aria-hidden="true" aria-labelledby="scene2-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 02</span><span class="thin"></span><span>SAME TREE / DIFFERENT PRUNING</span></div>
+            <h2 id="scene2-title" class="reveal" style="--delay:.1s">同源代码，<br><span class="hl-amber">为什么结果不同</span></h2>
+            <p class="lead reveal" style="--delay:.16s">S1R2 的 AF 模块名，在 S5M2X 里几乎能一一对上；eep 的 <code>+0x5D90</code> 八项表甚至逐值相同。但 S5M2X 不是“旧版本”，而是同一棵树按视频定位剪出的<strong>简化分支</strong>：该有的 5/86 和 ROI 有，该补的倍率块和预测块没有。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip blue"><b>706</b> S1R2 af_cont</span>
+            <span class="chip amber"><b>289</b> S5M2X af_cont</span>
+            <span class="chip amber"><b>−8</b> 状态倍率</span>
+            <span class="chip green"><b>5/86 + ROI</b> 已有</span>
+          </div>
+        </div>
+
+        <div class="tree-grid">
+          <div class="panel tree-panel reveal" style="--delay:.24s">
+            <div class="panel-head"><span><i class="led blue"></i> SAME AF SOURCE TREE</span><span class="hud-code">MODULE NAMES · eep LAYOUT · 779 GRID</span></div>
+            <div class="tree-box">
+              <span class="tree-root"><i></i>AF source tree · 同名模块</span>
+              <div class="tree">
+                <div class="tree-node dim">af_dfd_main.c</div>
+                <div class="tree-node hot">af_cont.c</div>
+                <div class="tree-node dim">af_pd_set_area.c</div>
+                <div class="tree-node dim">af_pd_judge_area.c</div>
+                <div class="tree-node dim">af_pd_scan.c</div>
+                <div class="tree-node dim">af_pblm_main.c</div>
+                <div class="tree-node dim">af_subject_estimation.c</div>
+                <div class="tree-node dim">sfw_front_module_tracking.c</div>
+                <div class="tree-node dim">iefw_trk_me_task.c</div>
+                <div class="tree-node ok">lensFocus.c</div>
+                <div class="tree-node dim">lens_manager</div>
+                <div class="tree-node dim">UIEventAFCustomSet</div>
+              </div>
+            </div>
+            <div class="panel-foot"><span class="hint">字符串在 S5M2X <code>compress_pr_app.bin</code> 中全部存在</span><span class="blue">◇ 同源强推断</span></div>
+          </div>
+
+          <div class="panel diff-panel reveal" style="--delay:.3s">
+            <div class="panel-head"><span><i class="led amber"></i> FUNCTION-LEVEL DIFF</span><span class="hud-code">af_cont · 归一化后</span></div>
+            <div class="diff-body">
+              <div class="cv-wrap diff-bars"><canvas id="diffBars" aria-label="af_cont 指令数对比"></canvas></div>
+              <div class="diff-note">
+                <div><span>S1R2 历史更新</span><b>706 条 <em>· 0xB08 B</em></b></div>
+                <div><span>S5M2X 历史更新</span><b>289 条 <em>· 0x484 B</em></b></div>
+                <div><span>S1R2 cneg/csel · 浮点</span><b>12 · 11</b></div>
+                <div><span>S5M2X cneg/csel · 浮点</span><b>3 · 3</b></div>
+              </div>
+            </div>
+            <div class="panel-foot"><span class="hint">速度门控函数 229 vs 225 条，唯一语义差异是 8 条状态倍率</span><span class="amber">×4 / ×2 / ×1</span></div>
+          </div>
+        </div>
+
+        <div class="correction reveal" style="--delay:.38s">
+          <div class="ci">✓</div>
+          <div>
+            <b>重要更正：5/86 与 ROI 不是差距</b>
+            <p>238 曾判 S5M2X 的 lensFocus 是 0/5；239 逐指令复核后更正为：S5M2X 实际读 <code>+0xAD72 / +0xAD74 = 5 / 86</code>（参数对后移 2 字节），慢速平滑本来就有；ROI 过滤也已在 <code>0x11CD95F84 / 0x11CDBC9CC</code> 读到 <code>+0x5596/97/85</code>。真正落后的是 <b>20/80/100</b>、<b>缺状态倍率块</b>、<b>缺坐标预测浮点块</b>。</p>
+          </div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.44s">S5M2X 的 <code>af_cont</code> 速度门控函数在 <b>0x11CD5CE44–0x11CD5D1CC</b>，S1R2 在 <b>0x11D71C514–0x11D71C8AC</b>。两边控制流和立即数（<code>#0x3fff</code>、<code>#0x3e8</code>、<code>0xc8</code>）一致，差异集中在状态倍率、结构体偏移和代码生成 <span class="ev fact">◆</span>。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 03 / 对焦架构 ===================== -->
+    <section class="scene" data-scene="3" aria-hidden="true" aria-labelledby="scene3-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 03</span><span class="thin"></span><span>AF ARCHITECTURE</span></div>
+            <h2 id="scene3-title" class="reveal" style="--delay:.1s">对焦架构：<span class="hl-blue">PDAF 主</span> vs <span class="hl-amber">DFD 主</span></h2>
+            <p class="lead reveal" style="--delay:.16s">这是全片的核心差异，<strong>不是参数，是控制流方向</strong>：S1R2 先建 PD 区，PDAF 判区失败才回退 DFD；S5M2X 先问 DFD 可不可用，可用就在建 PD 区之前早退——PD 区一个字节都不写。两台都没有同帧融合。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip blue"><b>10 + 3</b> 硬门控 + 曝光</span>
+            <span class="chip blue"><b>6 败 3 胜</b> 滞回</span>
+            <span class="chip amber"><b>0x374450 → 0x388100</b> 早退</span>
+            <span class="chip red"><b>0 B</b> PD 区写入</span>
+          </div>
+        </div>
+
+        <div class="panel focus-panel reveal" style="--delay:.24s">
+          <div class="panel-head"><span><i class="led amber"></i> CHANNEL FLOW / SIDE BY SIDE</span><span class="hud-code">SAME-FRAME: ONE CHANNEL ONLY · NO FUSION</span></div>
+          <div class="cv-wrap"><canvas id="focusCv" aria-label="S1R2 与 S5M2X 对焦通道并排对比"></canvas></div>
+          <div class="focus-legend">
+            <span><i style="--c:#3b82f6"></i>S1R2 主路径</span>
+            <span><i class="dash" style="--c:#3b82f6"></i>S1R2 失败回退</span>
+            <span><i style="--c:#f59e0b"></i>S5M2X 主路径</span>
+            <span><i class="dash" style="--c:#f59e0b"></i>S5M2X 无 PD 分支</span>
+            <span><i style="--c:#5f7084"></i>被跳过 / 0 字节</span>
+            <span><i style="--c:#ef4444"></i>失败 / 锁存</span>
+          </div>
+          <div class="focus-stats">
+            <div class="fs-col blue"><span>S1R2 · PDAF FIRST</span><b>10 项硬门控 + 3 项曝光 · 6 败 3 胜 · 漏桶 0–3500 ms<br><em>PDAF 成功就不投 DFD；DFD 是失败后的替补</em></b></div>
+            <div class="fs-col amber"><span>S5M2X · DFD FIRST</span><b>0x374450 非 0 → 0x388100 早退 · PD 区 0 字节<br><em>“协同”是跨帧：PDAF 粗 → DFD 残差 → 下一帧补一步；但 DFD 优先又常让 PDAF 不是当前通道</em></b></div>
+          </div>
+        </div>
+
+        <div class="focus-mobile reveal" style="--delay:.24s">
+          <div class="fm-lane" style="--c:var(--s1-hi)">
+            <h4>S1R2 · PDAF 主 / DFD 回退</h4>
+            <ol>
+              <li><b>入口门控 10 + 3</b>：AF 状态、镜头能力、模式组合、镜头子系统、全局禁止、运行配置；再加曝光三阈值。</li>
+              <li><b>建 PD 区</b>：门控里没有“DFD 是否可用”，建区是默认动作。</li>
+              <li><b>判区 / PDAF</b>：成功 ≤1 就继续追焦；失败计数 1→6。</li>
+              <li><b>6 连败或漏桶超时</b>：锁存 → DFD state 3；再不行 → 对比度 state 2。<span class="fm-branch">失败才回退，不是融合。</span></li>
+            </ol>
+          </div>
+          <div class="fm-lane" style="--c:var(--s5-hi)">
+            <h4>S5M2X · DFD 主 / PDAF 被跳过</h4>
+            <ol>
+              <li><b>0x374450：DFD 可用？</b>读镜头位置、28 项距离表、模式/镜头标志、DFD 状态、共享块 bit4。</li>
+              <li><b>可用 → 0x388100 早退</b>：写 status+0x9C = 1/2，返回 1；PD 区一个字节都不写。</li>
+              <li><b>不可用 → 建 PD 区 → PDAF</b>：只有这条路才会出现“PDAF 粗”。</li>
+              <li><b>状态 3 → DFD 残差</b>：跨帧投递，下一帧 0x33F920 补一步。<span class="fm-branch">同帧不换通道。</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.3s">S5M2X 的 <code>status+0x9C</code> 写 0–4：0=PD 区建立成功，1=DFD 已武装，2=距离窗口优先，3=AF 区没有落在 PD 像素上，4=形态/模式不支持。这个字段在 AF 模块内没有读者，只是对外状态码 <span class="ev fact">◆</span>。另：<b>1080p60 全画幅没有 PDAF</b>（h-mix 把 L/R 相加），APS-C 1080p60 才有——所以“PDAF 优先”不能无条件照搬。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 04 / 参数级对比 ===================== -->
+    <section class="scene" data-scene="4" aria-hidden="true" aria-labelledby="scene4-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 04</span><span class="thin"></span><span>PARAMETER DIFF</span></div>
+            <h2 id="scene4-title" class="reveal" style="--delay:.1s">参数级对比：<span class="hl-green">同</span>、<span class="hl-amber">旧</span>、<span class="hl-red">缺</span></h2>
+            <p class="lead reveal" style="--delay:.16s">两边共用同一套 <code>18_eep_fix</code> 布局。逐项看，真正要动的只有 <strong>20 / 80 / 100</strong> 三个旧值；<strong>5/86 与 ROI 已经具备</strong>，曝光三阈值与 <code>+0x5D90</code> 表逐值相同。<em>点击每一行展开消费者与风险。</em></p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip green"><b>4</b> 项同</span>
+            <span class="chip amber"><b>2</b> 项旧值</span>
+            <span class="chip red"><b>2</b> 项缺判据/缺代码</span>
+          </div>
+        </div>
+
+        <div class="panel reveal" style="--delay:.24s">
+          <div class="panel-head"><span><i class="led amber"></i> 18_eep_fix · PARAMETER DIFF</span><span class="hud-code">CLICK A ROW TO EXPAND · ◆ 直读</span></div>
+          <div class="ptable">
+            <div class="phead"><span>参数 / 含义</span><span>S1R2 V1.6</span><span>S5M2X V2.7</span><span>判定</span><span></span></div>
+
+            <div class="prow" style="--i:0">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0x5D90</code><span>u16[8] 缩放/步长表</span></span>
+                <span class="pval s1">18,24,48,72,96,192,384,384</span>
+                <span class="pval s5">18,24,48,72,96,192,384,384</span>
+                <span class="pverdict same">逐值相同</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p><b>同一套 eep 布局的直接证据。</b>S1R2 V1.6 与 S5M2X V2.7 在这个 offset 上八个 u16 全部相同，不是“大致对齐”，是逐字节相同。它说明两台机器共享同一套 AF 参数块与同一棵源码树的参数语义。</p><p>判读：<b>同源布局</b>。它本身不是可调项，但它是“参数可试搬”的前提。</p></div>
+                <div class="mini"><span><i style="--c:var(--good)"></i>S1R2：18,24,48,72,96,192,384,384</span><span><i style="--c:var(--good)"></i>S5M2X：完全相同</span><span><i style="--c:var(--s1)"></i>证据：◆ eep 直读</span></div>
+              </div></div>
+            </div>
+
+            <div class="prow" style="--i:1">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0x5DAE / 5DB0 / 5DB2</code><span>AF-C 低速门控</span></span>
+                <span class="pval s1">5 / 5 / 5 <em>→ 有效 5/10/20</em></span>
+                <span class="pval s5">20 / 20 / 20 <em>固定</em></span>
+                <span class="pverdict miss">缺代码 + 值</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p>S1R2 的 eep 值是 5，但代码按状态乘 <b>×1 / ×2 / ×4</b>，有效门控是 <b>5 / 10 / 20</b>。S5M2X 固定 20，且缺这 8 条状态倍率指令。</p><p><b>只改 eep 会变成固定 5</b>——比 S1R2 的 5/10/20 更激进，所有状态都被放宽。要接近 S1R2，必须先补倍率块，再改 eep。</p></div>
+                <div class="mini"><span><i style="--c:var(--s1)"></i>S1R2 读取点：0x11D71C6EC / 0x11D71B504 / 0x11D71C598</span><span><i style="--c:var(--s5)"></i>S5M2X：0x11CD5D000 / CFD8 / CEC8</span><span><i style="--c:var(--bad)"></i>证据：◆ 指令直读</span></div>
+              </div></div>
+            </div>
+
+            <div class="prow" style="--i:2">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0x56A0</code><span>AF 区域中心保留比例</span></span>
+                <span class="pval s1">65 <em>%</em></span>
+                <span class="pval s5">80 <em>%</em></span>
+                <span class="pverdict old">旧值 · 最稳</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p>两边的裁剪代码<b>逐指令同构</b>：<code>ldrh +0x56A0</code> → 钳位 [10,100] → <code>w3 = 100 − r</code> → <code>(宽×w3)/200</code>、<code>(高×w3)/200</code> → 四边向中心收缩。唯一的语义差异就是 eep 值 65 vs 80。</p><p><b>这是风险最低的 A/B：</b>只改一个 u16，可逆；离线样本 <code>18_eep_fix_V27_56A0_65.bin</code> 已生成（<code>0x56A0: 0x50 → 0x41</code>），仍需模拟器验证。</p></div>
+                <div>
+                  <div class="crop-demo">
+                    <div class="crop-frame"><i class="crop-in" id="cropIn" style="--keep:80%"></i></div>
+                    <div class="crop-btns"><button class="crop-btn on" type="button" data-keep="80">80%</button><button class="crop-btn" type="button" data-keep="65">65%</button></div>
+                  </div>
+                  <div class="mini" style="margin-top:5px"><span><i style="--c:var(--s1)"></i>S1R2 消费者 0x11D73CA44</span><span><i style="--c:var(--s5)"></i>S5M2X 消费者 0x11CD7CC64</span></div>
+                </div>
+              </div></div>
+            </div>
+
+            <div class="prow" style="--i:3">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0x5DB8</code><span>PDAF 区域状态保持</span></span>
+                <span class="pval s1">180 <em>ms + 判据</em></span>
+                <span class="pval s5">100 <em>ms，无判据</em></span>
+                <span class="pverdict miss">缺判据</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p>S1R2 有一个<b>独立谓词</b>：<code>ldrh w0,[eep+0x5DB8]; cmp w0,w2; cset w0,ls</code>（读 180，和传入值比较，返回“保持时间是否已到”），另有三处 <code>ldrh +0x5DB8</code> 判据，读取点 <code>0x11D77E118 / 0x11D77E52C / 0x11D7823A0</code>。</p><p>S5M2X 全镜像<b>没有同构的 ldrh 谓词</b>：唯一的 <code>ldrh +0x1DB8</code> 在 <code>0x11D2387BC</code>，是连续 <code>ldrh/strb</code> 的参数块拷贝；32-bit <code>ldr [x0,#0x1db8]</code> 在 <code>0x11D90AE1C</code>，是另一个消费者。<b>只改 100→180 很可能无效。</b></p></div>
+                <div class="mini"><span><i style="--c:var(--bad)"></i>S1R2：180 + 三处 ldrh 判据</span><span><i style="--c:var(--bad)"></i>S5M2X：100，无数值谓词</span><span><i style="--c:var(--purple)"></i>◇ 缺失是强推断，不是绝对证明</span></div>
+              </div></div>
+            </div>
+
+            <div class="prow" style="--i:4">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0xAD70/72</code> <span>vs</span> <code>+0xAD72/74</code><span>lensFocus 5/86</span></span>
+                <span class="pval s1">5 / 86</span>
+                <span class="pval s5">5 / 86 <em>偏移 +2</em></span>
+                <span class="pverdict same">已具备</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p>S1R2 读 <code>+0xAD70 = 5</code>、<code>+0xAD72 = 86</code>；S5M2X 读 <code>+0xAD72 = 5</code>、<code>+0xAD74 = 86</code>。结构逐指令同构，只是参数对后移 2 字节。</p><p><b>5 是保底最低推进量，不是单步上限；86 是大/小残差的分流阈值。</b>旧报告把它读成“限速 ±5 / 超过 86 才限幅”，方向正好相反。</p><p><b>5/86 平滑两边都有。</b>不要再搬；改错 offset 反而会破坏 S5M2X 现有的慢速微调平滑。这是 238 被 239 更正的关键一处。</p></div>
+                <div class="mini"><span><i style="--c:var(--good)"></i>S1R2 读取点：0x11DBE30AC / A8</span><span><i style="--c:var(--good)"></i>S5M2X：0x11D1AE268 / 264</span><span><i style="--c:var(--good)"></i>结论：不是差距</span></div>
+              </div></div>
+            </div>
+
+            <div class="prow" style="--i:5">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0x5596 / 5597 / 5585</code><span>ROI 过滤参数</span></span>
+                <span class="pval s1">有 <em>V1.3 新增 630 指令</em></span>
+                <span class="pval s5">有 <em>同参数</em></span>
+                <span class="pverdict same">已具备</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p>S1R2 V1.3 的 <code>af_pd_set_area.c</code> 新增 630 指令主体/ROI 过滤与裁剪；S5M2X 在 <code>0x11CD95F84 / 0x11CDBC9CC</code> 等处也读 <code>+0x5596 / +0x5597 / +0x5585</code>（eep+0x5000 基址）。</p><p><b>ROI 过滤不需要搬。</b>函数地址/结构偏移不同，但参数语义已在。旧口径“五项全没吃到”不成立。</p></div>
+                <div class="mini"><span><i style="--c:var(--good)"></i>S1R2：630 指令净新增（不是 642）</span><span><i style="--c:var(--good)"></i>S5M2X：同构参数消费者已定位</span><span><i style="--c:var(--good)"></i>结论：已具备</span></div>
+              </div></div>
+            </div>
+
+            <div class="prow" style="--i:6">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0x5C7E / 5C42 / 5C46</code><span>曝光三阈值</span></span>
+                <span class="pval s1">1800 / 1835 / 0</span>
+                <span class="pval s5">1800 / 1835 / 0</span>
+                <span class="pverdict same">逐值相同</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p>这是 S1R2 “10 项硬门控 + 3 项曝光”里的三项：光圈转换值 ≤1800（严格 &gt; F18.0 才拒绝）、有符号曝光量 param2 ≤1835、param1 ≥0。</p><p>两边逐值相同。它说明 <b>S5M2X 并不缺曝光门控参数</b>；缺的是 10 项硬门控里更上层的状态/镜头/模式检查。</p></div>
+                <div class="mini"><span><i style="--c:var(--good)"></i>S1R2 读取点：0x11D7864B0 / C8 / E8</span><span><i style="--c:var(--good)"></i>S5M2X：0x11CDAA654 / 5C0 / 5CC</span><span><i style="--c:var(--good)"></i>结论：不是差距</span></div>
+              </div></div>
+            </div>
+
+            <div class="prow" style="--i:7">
+              <button class="pmain" type="button" aria-expanded="false">
+                <span class="pname"><code>+0x5CA4 / AC90 / 596E</code><span>超时覆盖 / PDAF 能力 / 连拍阈值</span></span>
+                <span class="pval s1">0 / 0 / 2432</span>
+                <span class="pval s5">0 / 0 / 2432</span>
+                <span class="pverdict same">逐值相同</span><span class="pchev">›</span>
+              </button>
+              <div class="pdetail"><div class="pdetail-in">
+                <div><p><code>+0x5CA4 = 0</code>：相位内部 state 5 漏桶的外部覆盖为 0（S1R2 V1.6）。<code>+0xAC90 = 0</code>：PDAF 能力不强制开/关，动态查镜头。 <code>+0x596E = 2432</code>：电子连拍阈值。</p><p>三项两边相同。它们不是追焦差距的来源；差距在 <b>20/80/100 + 倍率块 + 预测块 + 10 门控/6 败 3 胜</b>。</p></div>
+                <div class="mini"><span><i style="--c:var(--good)"></i>S1R2：0 / 0 / 2432</span><span><i style="--c:var(--good)"></i>S5M2X：0 / 0 / 2432</span><span><i style="--c:var(--good)"></i>结论：同源布局</span></div>
+              </div></div>
+            </div>
+          </div>
+          <div class="panel-foot"><span class="hint">点击行展开 · 绿色 = 已具备 · 琥珀 = 旧值 · 红色 = 缺代码/缺判据</span><span class="amber">唯一“单 u16 可逆”的是 +0x56A0</span></div>
+        </div>
+
+        <div class="ptable-hint reveal" style="--delay:.3s"><span>证据：◆ eep 直读 + 指令消费者；S1R2 V1.6 / S5M2X V2.7</span><span class="k">80→65：离线样本已生成，仍待模拟器 A/B</span></div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 / 四个差距 ===================== -->
+    <section class="scene" data-scene="5" aria-hidden="true" aria-labelledby="scene5-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 05</span><span class="thin"></span><span>FOUR GAPS / SEVERITY</span></div>
+            <h2 id="scene5-title" class="reveal" style="--delay:.1s">四个差距，<span class="hl-red">不是“有开关没开”</span></h2>
+            <p class="lead reveal" style="--delay:.16s">S5M2X 里有 S1R2 的骨架，但没有把新策略编进当前路径。四处差距按“改动量 × 风险”分级：一处<strong>单参数</strong>、一处需要<strong>补判据</strong>、一处需要<strong>补 8 条指令</strong>、一处需要<strong>重实现状态机</strong>。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip green"><b>1</b> 单 u16</span>
+            <span class="chip amber"><b>1</b> 补判据</span>
+            <span class="chip red"><b>2</b> 需重实现</span>
+            <span class="chip green"><b>2</b> 已具备</span>
+          </div>
+        </div>
+
+        <div class="gaps">
+          <article class="gap" style="--i:0">
+            <div class="gap-top"><span class="gap-sev"><i></i>RED · 缺代码 + 值</span><span class="gap-idx">GAP 01</span></div>
+            <h3>低速门控：20 → 5 × {1,2,4}</h3>
+            <div class="gv"><b>S1R2 5×{1,2,4} = 5/10/20</b><span class="vs">VS</span><em>S5M2X 固定 20</em></div>
+            <p>S1R2 的 <code>af_cont</code> 多 8 条状态倍率指令：<code>ldr w0,[+0x10]</code> → <code>cbz</code> → <code>lsl #2</code>（×4）/ <code>add</code>（×2）/ <code>csel</code>。S5M2X 在 <code>0x11CD5CEC8</code> 之后直接往下走，没有这段。<b>只改 eep 会让所有状态固定 5</b>，比 S1R2 更激进。</p>
+            <div class="gap-bar"><span>改动量</span><div class="track"><i style="--w:86%"></i></div><span>缺 8 条指令</span></div>
+          </article>
+
+          <article class="gap green" style="--i:1">
+            <div class="gap-top"><span class="gap-sev"><i></i>GREEN · 单参数可逆</span><span class="gap-idx">GAP 02</span></div>
+            <h3>中心保留：80 → 65</h3>
+            <div class="gv"><b>S1R2 65%</b><span class="vs">VS</span><em>S5M2X 80%</em></div>
+            <p>两边裁剪代码逐指令同构：<code>ldrh +0x56A0</code> → 钳位 [10,100] → 四边向中心收缩。唯一的语义差异就是一个 u16。<b>这是最稳的单参数补丁</b>；离线样本 <code>18_eep_fix_V27_56A0_65.bin</code> 已就绪，下一步只等模拟器 A/B。</p>
+            <div class="gap-bar"><span>改动量</span><div class="track"><i style="--w:18%"></i></div><span>1 个 u16</span></div>
+          </article>
+
+          <article class="gap amber" style="--i:2">
+            <div class="gap-top"><span class="gap-sev"><i></i>AMBER · 值有了，判据没有</span><span class="gap-idx">GAP 03</span></div>
+            <h3>区域保持：100 → 180 ms</h3>
+            <div class="gv"><b>S1R2 180 ms + 独立谓词</b><span class="vs">VS</span><em>S5M2X 100 ms，无判据</em></div>
+            <p>S1R2 有 <code>ldrh +0x5DB8; cmp; cset ls</code> 的独立谓词，另有三处 <code>ldrh</code> 判据。S5M2X 全镜像没有同构的 <code>ldrh +0x1DB8</code> 谓词，只有参数块拷贝和一个 32-bit 读取。<b>只改值很可能无效，要先补保持判据。</b></p>
+            <div class="gap-bar"><span>改动量</span><div class="track"><i style="--w:64%"></i></div><span>值 + 判据</span></div>
+          </article>
+
+          <article class="gap" style="--i:3">
+            <div class="gap-top"><span class="gap-sev"><i></i>RED · 需重实现</span><span class="gap-idx">GAP 04</span></div>
+            <h3>10 门控 + 6 败 3 胜 + 漏桶</h3>
+            <div class="gv"><b>S1R2 逐指令确认</b><span class="vs">VS</span><em>S5M2X 未发现</em></div>
+            <p>S1R2 的 10 项硬门控、6 败锁存、3 胜恢复、0/150/300/500/1000/2000/3500 ms 漏桶都已在 V1.6 实包对上。S5M2X 已分析 AF 路径里<b>没有对应物</b>；按连续阈值表扫全镜像 0 命中（○ 未命中 ≠ 不存在）。这不是 eep 能解决的，要新状态/计数器或 hook。</p>
+            <div class="gap-bar"><span>改动量</span><div class="track"><i style="--w:100%"></i></div><span>状态机级</span></div>
+          </article>
+        </div>
+
+        <div class="have-strip reveal" style="--delay:.4s">
+          <b>已经具备，不用搬：</b>
+          <span>lensFocus 5/86</span><span>ROI 过滤</span><span>曝光 1800/1835/0</span><span>+0x5D90 八项表</span><span>779 / 41×19 网格</span>
+          <em>5/86 与 ROI 是 239 对 238 的关键更正</em>
+        </div>
+        <div class="why-box reveal" style="--delay:.46s"><b>为什么不是“开隐藏开关”：</b>同一棵源码树，但 S1R2 的新策略没有以 <code>if(0)</code> 的形式编进 S5M2X 的当前路径；S5M2X 已有 5/86 与 ROI，却仍是 20/80/100 的旧调校——这更像“按产品定位裁剪的早期简化分支”，不是“被关掉的功能”。要借鉴，只能改参数、改控制流或重实现。</div>
+
+        <p class="footnote reveal" style="--delay:.5s">S1R2 的 6 败 / 3 胜不是“6 次失败才换通道”这么简单：<code>cmp #5</code> 放行前 5 次，第 6 次置锁存；<code>cmp #2</code> 放行前 2 次成功，第 3 次清锁存。漏桶的阈值表是 <b>0 / 150 / 300 / 500 / 1000 / 2000 / 3500 ms</b>，<code>P+0xf4 == 6</code> 时减半，<code>eep+0x5ca4</code> 非 0 可外部覆盖（V1.6 = 0）<span class="ev fact">◆</span>。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 06 / 破解路径 ===================== -->
+    <section class="scene" data-scene="6" aria-hidden="true" aria-labelledby="scene6-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 06</span><span class="thin"></span><span>ROOTING PATH</span></div>
+            <h2 id="scene6-title" class="reveal" style="--delay:.1s">破解路径：<span class="hl-red">EL3 硬挂</span> vs <span class="hl-green">0x48 直读</span></h2>
+            <p class="lead reveal" style="--delay:.16s">S1R2 的钥匙不是“破”出来的，是“读”出来的：服务模式 <code>0x48</code> 直接按 64 位物理地址读 DRAM，在 RTOS 运行时镜像里滑扫 16 字节窗口。<strong>全程没有读 NAND、没有执行 EL3 代码、没有破解 AES。</strong></p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip green"><b>0</b> 行 EL3 代码</span>
+            <span class="chip green"><b>0</b> 次 NAND 读</span>
+            <span class="chip green"><b>0</b> 次 AES 破解</span>
+            <span class="chip amber"><b>1.79 MB</b> DRAM 镜像</span>
+          </div>
+        </div>
+
+        <div class="root-grid">
+          <div class="panel root-panel reveal" style="--delay:.24s">
+            <div class="panel-head"><span><i class="led green"></i> READ, DON'T CRACK</span><span class="hud-code">0x48 · 64-BIT PHYSICAL ADDRESS</span></div>
+            <div class="cv-wrap"><canvas id="rootCv" aria-label="S1R2 0x48 直读路径与 S5M2X EL3 路径对比"></canvas></div>
+            <div class="panel-foot"><span class="hint">蓝 = S1R2 已验证路径 · 琥珀 = S5M2X 新路径 · 红 = EL3 旧路径的三次翻车</span><span class="amber">慢，但稳</span></div>
+          </div>
+
+          <div class="root-stats reveal" style="--delay:.3s">
+            <div class="root-stat green"><span>S1R2 · 已验证</span><b>1.79 MB RTOS 镜像 <em>· 基址 0x4_0F9C6000</em></b></div>
+            <div class="root-stat green"><span>S1R2 · 三重验证</span><b>38/38 CBC 判据 · 57/57 段 digest <em>· 28 B 空洞</em></b></div>
+            <div class="root-stat"><span>S1R2 · 钥匙位置</span><b>RTOS + 0xC1F18 <em>· 指纹 a6d1aa3baa1386ce</em></b></div>
+            <div class="root-stat amber"><span>S5M2X · 已验证</span><b>0x48 可读 DRAM <em>· 钥匙 PA 0x4_0F9E6B90</em></b></div>
+            <div class="root-stat green"><span>S5M2X · 指纹匹配</span><b>1948cf9f9517602f <em>· 只出现指纹</em></b></div>
+            <div class="root-fails">
+              <b>我们过去三次翻车（EL3 stub）</b>
+              <p><code>116 B</code> 版吞掉所有 SMC → SD 地址窗不更新 → USB 几秒内死。</p>
+              <p><code>156 B</code> 版把 SMC 的 x1/x2 当缓冲区 → flush 26.9 亿次 → 4.5–10.8 s。</p>
+              <p><code>224 B</code> 版即使读函数返回 0，数据也没落到 buffer。</p>
+            </div>
+            <div class="root-verdict">0x48 才是正路<span>根因在我们的 stub，不在 EL3；S1R2 早就用这条</span></div>
+          </div>
+        </div>
+
+        <div class="root-mobile">
+          <div class="rm-lane"><b>S1R2：</b>服务模式 <code>0x48</code> → DRAM <code>0x4_0F9C6000</code> → 1.79 MB → 16 B 窗口滑扫 → <span class="ok">钥匙指纹 a6d1aa3baa1386ce</span>。不读 NAND、不跑 EL3、不破 AES。</div>
+          <div class="rm-lane"><b>S5M2X：</b>旧路 EL3 stub <span class="no">三次翻车</span>（吞 SMC / 26.9 亿次 flush / 数据不落地）；新路 <code>0x48</code> → <code>0x4_0F926000</code> / <code>0x4_0F9E6B90</code> → <span class="ok">钥匙指纹 1948cf9f9517602f 匹配</span>。</div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.38s">“0x48 读出来”不等于“能改固件”：签名覆盖头部，改内容后段 SHA 变 → 头部变 → ECDSA 失效。S1R2 的钥匙只用于解密 UPD，跨机型无效（对 G9M2 / 另一同代机型 / S1M2 均不通过）。本页只展示方法与指纹，不展示钥匙本体。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 07 / 0x48 帧 ===================== -->
+    <section class="scene" data-scene="7" aria-hidden="true" aria-labelledby="scene7-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 07</span><span class="thin"></span><span>0x48 PROTOCOL</span></div>
+            <h2 id="scene7-title" class="reveal" style="--delay:.1s">0x48：<span class="hl-amber">把 64 位地址塞进 16 字节</span></h2>
+            <p class="lead reveal" style="--delay:.16s">请求帧 <code>08 00 FF 48 00 03</code> + 8 字节小端物理地址 + 校验 + <code>00</code>；应答 <code>08 00 FF 49 03</code> + 4 字节数据 + 校验 + <code>00</code>。地址不是 <code>[8:12]</code> 的页号，而是 <code>[6:14]</code> 的完整 u64。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip amber"><b>4 B</b> / 事务</span>
+            <span class="chip green"><b>≈1244 B/s</b> 实测</span>
+            <span class="chip red"><b>勿动 [12:14]</b></span>
+            <span class="chip purple"><b>00 03</b> 选择子</span>
+          </div>
+        </div>
+
+        <div class="panel frame-panel reveal" style="--delay:.24s">
+          <div class="panel-head"><span><i class="led amber"></i> REQUEST / 16 BYTES</span><span class="hud-code">08 00 FF 48 00 03 · u64 LE · sum[1:14]</span></div>
+          <div class="frame-top">
+            <div class="frame-label">
+              <span class="l-type">TYPE</span><span class="l-fixed">FIXED</span><span class="l-op">OP</span><span class="l-select">SELECT</span><span class="l-addr">ADDRESS [6:14] · 64-BIT LE</span><span class="l-sum">CHK</span><span class="l-zero">0</span>
+            </div>
+            <div class="byte-grid" id="reqGrid">
+              <div class="byte f-type" data-info="[0] 帧类型 0x08：与 0x9B 相同的类别字节"><b>08</b><span>类型</span></div>
+              <div class="byte f-fixed" data-info="[1] 固定 0x00"><b>00</b><span>固定</span></div>
+              <div class="byte f-fixed" data-info="[2] 固定 0xFF"><b>FF</b><span>固定</span></div>
+              <div class="byte f-op" data-info="[3] opcode 0x48：64 位物理地址读"><b>48</b><span>opcode</span></div>
+              <div class="byte f-select" data-info="[4] 选择子低字节，固定 0x00"><b>00</b><span>选择</span></div>
+              <div class="byte f-select" data-info="[5] 选择子高字节，固定 0x03；语义未定，按不透明常量照抄"><b>03</b><span>选择</span></div>
+              <div class="byte f-addr" data-info="[6] 地址 bit 0–7"><b>00</b><span>a0</span></div>
+              <div class="byte f-addr" data-info="[7] 地址 bit 8–15"><b>00</b><span>a1</span></div>
+              <div class="byte f-addr" data-info="[8] 地址 bit 16–23 = 0x20（低 16 位为 0 时，看起来像 0x820）"><b>20</b><span>a2</span></div>
+              <div class="byte f-addr" data-info="[9] 地址 bit 24–31 = 0x08"><b>08</b><span>a3</span></div>
+              <div class="byte f-addr" data-info="[10] 地址 bit 32–39：要读 0x4_xxxxxxxx，0x04 落在这里"><b>00</b><span>a4</span></div>
+              <div class="byte f-addr" data-info="[11] 地址 bit 40–47"><b>00</b><span>a5</span></div>
+              <div class="byte f-addr" data-info="[12] 地址 bit 48–55：勿填非 0，否则地址 ≥ 2^48，会打崩服务模式"><b>00</b><span>a6</span></div>
+              <div class="byte f-addr" data-info="[13] 地址 bit 56–63：保持 0x00"><b>00</b><span>a7</span></div>
+              <div class="byte f-sum" data-info="[14] 校验：sum(frame[1:14]) &amp; 0xFF = 0x72"><b>72</b><span>校验</span></div>
+              <div class="byte f-zero" data-info="[15] 固定 0x00；注意 S1R2 的 0x9B 校验在 [15]，0x48 在 [14]，不要统一"><b>00</b><span>固定</span></div>
+            </div>
+            <p class="byte-info" id="byteInfo">点击任意字节查看字段。这是读 <code>0x08200000</code> 的成功帧，应答 <code>E0 03 1F AA</code>（<code>mov x0, xzr</code>）。</p>
+          </div>
+
+          <div class="frame-arrow"><span>bulk OUT 0x01</span><i></i><b>→</b><i></i><span>bulk IN 0x81 · 1 B 类型 + 16 B 应答</span></div>
+
+          <div class="frame-top" style="border-top:1px solid var(--line-soft)">
+            <div class="frame-label">
+              <span class="l-type">TYPE</span><span class="l-fixed">FIXED</span><span class="l-op">ACK</span><span class="l-select" style="grid-column:span 1">ECHO</span><span class="l-addr" style="grid-column:span 4">DATA [5:9]</span><span class="l-fixed" style="grid-column:span 5">ZERO</span><span class="l-sum">CHK</span><span class="l-zero">0</span>
+            </div>
+            <div class="byte-grid" id="respGrid">
+              <div class="byte f-type"><b>08</b><span>类型</span></div>
+              <div class="byte f-fixed"><b>00</b><span>固定</span></div>
+              <div class="byte f-fixed"><b>FF</b><span>固定</span></div>
+              <div class="byte f-op"><b>49</b><span>0x48+1</span></div>
+              <div class="byte f-select"><b>03</b><span>回显</span></div>
+              <div class="byte f-data"><b>E0</b><span>data0</span></div>
+              <div class="byte f-data"><b>03</b><span>data1</span></div>
+              <div class="byte f-data"><b>1F</b><span>data2</span></div>
+              <div class="byte f-data"><b>AA</b><span>data3</span></div>
+              <div class="byte f-zero"><b>00</b><span>0</span></div>
+              <div class="byte f-zero"><b>00</b><span>0</span></div>
+              <div class="byte f-zero"><b>00</b><span>0</span></div>
+              <div class="byte f-zero"><b>00</b><span>0</span></div>
+              <div class="byte f-zero"><b>00</b><span>0</span></div>
+              <div class="byte f-sum"><b>F7</b><span>校验</span></div>
+              <div class="byte f-zero"><b>00</b><span>固定</span></div>
+            </div>
+            <p class="byte-info">应答码 <code>0x49 = 0x48 + 1</code>；数据在 <code>[5:9]</code>；<code>[4] = 0x03</code> 疑似宽度/状态回显，<b>语义未定，勿当数据</b>；<code>[14]</code> 是校验，<code>[15] = 0</code>。</p>
+          </div>
+
+          <div class="frame-bottom">
+            <div class="addr-map">
+              <h4>地址怎么放（[6:14] 的 8 个字节）</h4>
+              <div class="bit-row"><span><b>[6:8]</b> bit 0–15</span><div class="bar"></div><span>低 16 位</span></div>
+              <div class="bit-row"><span><b>[8:12]</b> bit 16–47</span><div class="bar"></div><span>不是页号，没有 ×0x10000</span></div>
+              <div class="bit-row"><span><b>[12:14]</b> bit 48–63</span><div class="bar"></div><span>全是 0，别动</span></div>
+              <div class="caution"><b>已实测的崩法：</b>把 <code>00 04</code> 放进 <code>[12:14]</code>，地址变成 <code>0x0004_0000_0820_0000</code>（51 位）→ 总线异常 → 服务模式应用/USB 栈死 → 主机报 Pipe error → 相机以 PID <code>2382</code> 重新枚举。这不是“字段规则”，是非法地址的后果。</div>
+            </div>
+            <div class="reads">
+              <h4>我们在 S5M2X 上读到的</h4>
+              <div class="read-row"><span class="ad">0x08200000</span><span class="dt">E0 03 1F AA</span><span class="nt">mov x0, xzr</span></div>
+              <div class="read-row"><span class="ad">0x08200004</span><span class="dt">E1 03 1F AA</span><span class="nt">mov x1, xzr（4 B 粒度）</span></div>
+              <div class="read-row"><span class="ad">0x4_0F926000</span><span class="dt">A0 00 38 D5</span><span class="nt">mrs x0, mpidr_el1 · RTOS 基址</span></div>
+              <div class="read-row key"><span class="ad">0x4_0F9E6B90</span><span class="dt">指纹匹配</span><span class="nt">1948cf9f9517602f · 不显示钥匙</span></div>
+              <p class="reads-note">0x48 读不到 NAND：NAND 不在 CPU 物理地址空间里；要读 flash 仍得走 EL3 + NAND 驱动。</p>
+            </div>
+          </div>
+
+          <div class="rate-line">
+            <span><b>4 B / 事务</b> · 6 个 USB 事务换 4 字节</span><span class="dotline"></span>
+            <span>实测 <b>≈1244 B/s</b>；S1R2 加 10 ms pacing 时 ≈429 B/s</span><span class="dotline"></span>
+            <span>连续读 <b>2–3 KB</b> 后会话句柄耗尽 → 重开 fd + <code>0x9B @0x08200000</code> 锚点自检</span>
+          </div>
+          <div class="usb-wrap"><canvas id="usbCv" aria-label="USB 事务与 4 字节数据搬运示意"></canvas></div>
+          <div class="frame-legend">
+            <span><i style="--c:#3b82f6"></i>类型</span><span><i style="--c:#5f7084"></i>固定</span><span><i style="--c:#f59e0b"></i>opcode / 地址</span><span><i style="--c:#a855f7"></i>选择子</span><span><i style="--c:#22c55e"></i>数据</span><span><i style="--c:#ef4444"></i>校验</span>
+          </div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.3s">0x48 的 handler 不在 EL3 boot monitor（129,024 B / 32,256 条指令里 0 处 <code>cmp #0x48/#0x9B/#0x9C</code>，无 USB 字符串、无 USB3 控制器引用），也不在 RTOS / U-Boot；证据指向 Linux gadget 路径，但具体函数未钉死 <span class="ev open">○</span>。<code>[4:6]=00 03</code> 与应答 <code>[4]=0x03</code> 的语义都未证实，按不透明常量照抄。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 08 / 硬件对比 ===================== -->
+    <section class="scene" data-scene="8" aria-hidden="true" aria-labelledby="scene8-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 08</span><span class="thin"></span><span>HARDWARE</span></div>
+            <h2 id="scene8-title" class="reveal" style="--delay:.1s">硬件：<span class="hl-blue">44.3 MP</span> vs <span class="hl-amber">24.2 MP</span></h2>
+            <p class="lead reveal" style="--delay:.16s">同族 SoC、同一套容器、同一个 41×19 网格；但传感器、像素间距、AI 栈、核分区都不同。硬件表里，真正“相同”的只有接口与骨架，<strong>不是硅片</strong>。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip blue"><b>4.38 µm</b> 像素间距</span>
+            <span class="chip amber"><b>5.94 µm</b> 像素间距</span>
+            <span class="chip green"><b>779</b> 同网格</span>
+            <span class="chip purple"><b>◇</b> 同族不同配置</span>
+          </div>
+        </div>
+
+        <div class="panel reveal" style="--delay:.24s">
+          <div class="panel-head"><span><i class="led blue"></i> SILICON / SENSOR / STACK</span><span class="hud-code">DIFF ≠ INFERIOR · SAME ≠ IDENTICAL</span></div>
+          <div class="pitch-strip">
+            <div class="pitch-left">
+              <div class="pitch-head"><span>PIXEL PITCH / 同一视场下的采样单元</span><span>S1R2 4.38 µm · S5M2X 5.94 µm</span></div>
+              <div class="cv-wrap"><canvas id="pitchCv" aria-label="4.38 微米与 5.94 微米像素间距对比"></canvas></div>
+            </div>
+            <div class="pitch-stats">
+              <div class="pitch-stat blue"><span>有效像素</span><b>44.3 MP <em>+83%</em></b></div>
+              <div class="pitch-stat amber"><span>有效像素</span><b>24.2 MP</b></div>
+              <div class="pitch-stat blue"><span>像素面积</span><b>19.18 µm² <em>54%</em></b></div>
+              <div class="pitch-stat amber"><span>像素面积</span><b>35.28 µm²</b></div>
+              <div class="pitch-stat blue"><span>读出窗口</span><b>8144 × 5424</b></div>
+              <div class="pitch-stat amber"><span>读出窗口</span><b>6084 × 4070</b></div>
+            </div>
+          </div>
+
+          <table class="hw-table">
+            <thead><tr><th>层面</th><th>S1R2</th><th>S5M2X</th><th>判定</th></tr></thead>
+            <tbody>
+              <tr><td>SoC / 机型码</td><td class="s1">SC2006A <span class="sub">MC8244 · 4×A53</span></td><td class="s5">SC2006B / M20V <span class="sub">MC8223X · GoPro GP2 同芯</span></td><td><span class="diff">不同</span></td></tr>
+              <tr><td>传感器</td><td class="s1">IMX366 <span class="sub">44.3 MP · 全画幅 BSI</span></td><td class="s5">IMX410 <span class="sub">24.2 MP · 全画幅 BSI · 松下定制 PDAF</span></td><td><span class="diff">不同</span></td></tr>
+              <tr><td>读出窗口</td><td class="s1">8144 × 5424</td><td class="s5">6084 × 4070</td><td><span class="diff">不同</span></td></tr>
+              <tr><td>像素间距</td><td class="s1">4.38 µm</td><td class="s5">5.94 µm</td><td><span class="diff">不同</span></td></tr>
+              <tr><td>AF 点 / 网格</td><td class="s1">779 <span class="sub">41×19</span></td><td class="s5">779 <span class="sub">41×19</span></td><td><span class="same">相同</span></td></tr>
+              <tr><td>AF 源码树</td><td class="s1">af_dfd_main / af_cont / af_pd_* <span class="sub">lensFocus / ROI</span></td><td class="s5">同名模块全部存在 <span class="sub">eep +0x5D90 逐值相同</span></td><td><span class="same">同源 ◇</span></td></tr>
+              <tr><td>AI 栈</td><td class="s1">10 个网络 <span class="sub">50–59</span></td><td class="s5">7 个 VPMN <span class="sub">NBG v1.14 · 50–56 · VIP + XM6</span></td><td><span class="diff">不同</span></td></tr>
+              <tr><td>容器 / 封装</td><td class="s1">5 轮 AES-128-CBC <span class="sub">SHA-256 · LZ4 · 0x200 头 · 92 B TOC</span></td><td class="s5">同 <span class="sub">同源工具链</span></td><td><span class="same">相同</span></td></tr>
+              <tr><td>CPU / OS</td><td class="s1">4×A53 <span class="sub">T-Kernel + Linux 4.19.124</span></td><td class="s5">4×A53 <span class="sub">3 RTOS + 1 Linux 4.19.124</span></td><td><span class="same">同族 ◇</span></td></tr>
+            </tbody>
+          </table>
+          <div class="hw-foot"><b>同族不同配置，不是同一块板子。</b> S5M2X 物理 <b>8 GiB LPDDR4X-4266</b>（2×4 GB），固件只映射低 <b>4 GiB</b>；上层 4 GiB 是否可访问未确认 <span class="ev open">○</span>。S1R2 的 4×A53 分工与内存口径未在本页展开。</div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.3s">“同 AF 源码树”是 ◇ 强推断：模块名、eep 布局、779 网格三重自洽，但没有做全镜像控制流比对。二进制函数不可直接搬；eep 参数可试搬；策略要重实现。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 09 / 能力对比 ===================== -->
+    <section class="scene" data-scene="9" aria-hidden="true" aria-labelledby="scene9-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 09</span><span class="thin"></span><span>CAPABILITY / THROUGHPUT</span></div>
+            <h2 id="scene9-title" class="reveal" style="--delay:.1s">能力：<span class="hl-amber">6K30 只用了 75%</span>，<span class="hl-green">mode 11 已到 88%</span></h2>
+            <p class="lead reveal" style="--delay:.16s">IMX410 的峰值是 <strong>994 Mpix/s</strong>。BM PYXIS 裁行跑到 95%，Z CAM 到 94%；S5M2X 的 6K30 是 742（75%），而模式表里已有的 mode 11 能到 871（88%）——只是它被接成了取景裁切，不是录制档。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip amber"><b>742</b> 6K30 Mpix/s</span>
+            <span class="chip green"><b>871</b> mode 11</span>
+            <span class="chip red"><b>10.6 Gbps</b> 后端墙</span>
+            <span class="chip blue"><b>948</b> PYXIS</span>
+          </div>
+        </div>
+
+        <div class="cap-grid">
+          <div class="panel cap-panel reveal" style="--delay:.24s">
+            <div class="panel-head"><span><i class="led amber"></i> IMX410 THROUGHPUT</span><span class="hud-code">PEAK 994.2 Mpix/s · 12-BIT</span></div>
+            <div class="cv-wrap"><canvas id="tpCv" aria-label="IMX410 各机型传感器吞吐对比"></canvas></div>
+            <div class="panel-foot"><span class="hint">条形 = 占 994.2 Mpix/s 峰值的比例；红色虚线 = 100% 物理峰值</span><span class="amber">6K30 是产品档，不是硅片极限</span></div>
+          </div>
+
+          <div class="cap-side reveal" style="--delay:.3s">
+            <div class="cap-stat-grid">
+              <div class="cap-stat blue"><span>S1R2 像素</span><b>44.3<em>MP</em></b></div>
+              <div class="cap-stat amber"><span>S5M2X 像素</span><b>24.2<em>MP</em></b></div>
+              <div class="cap-stat amber"><span>6K30 吞吐</span><b>75<em>%</em></b></div>
+              <div class="cap-stat green"><span>mode 11</span><b>88<em>%</em></b></div>
+            </div>
+            <div class="cap-note"><span class="big">+83% 像素，AF 反而更好 <span class="ev infer">◇</span></span><b>S1R2 的像素比我们高 83%，但它的追焦机制更先进。</b> 这说明差距不在像素数，也不在“传感器不够快”，而在控制策略与调校 <span class="ev infer">◇</span>。</div>
+            <div class="hard-walls">
+              <h4>真墙：不是固件能推开的</h4>
+              <p><code>6K60</code> = 1484 Mpix/s，<b>149%</b> 峰值；12-bit 17.8 Gbps 超 SLVS-EC 14.72 Gbps 有效载荷。</p>
+              <p><code>5.7K60</code> = 1039 Mpix/s，<b>104.5%</b>；<code>4K120</code> = 1061，<b>106.7%</b>。</p>
+              <p>后端 <code>10.6 Gbps</code>：6K30 HEVC 10.62、5.8K30 ProRes 10.58、C4K60 ProRes 10.61，三条都贴 100%。</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.38s">S5M2X 历史实测合焦 <b>200–350 ms</b>、OneShot 311 ms、AF 点误差原生 196.2/1000 vs AI 4.4/1000。S1R2 没有对应的同条件 A/B；“S1R2 AF 更好”目前是机制推断（◇），不是实测胜负。IMX410 的 6K30 742 Mpix/s 是这一档的编码/后端需求，不是传感器极限。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 10 / 结论 ===================== -->
+    <section class="scene" data-scene="10" aria-hidden="true" aria-labelledby="scene10-title">
+      <div class="scene-inner wide">
+        <div class="wide-head">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 10</span><span class="thin"></span><span>WHAT WE CAN LEARN</span></div>
+            <h2 id="scene10-title" class="reveal" style="--delay:.1s">结论：<span class="hl-green">能学</span>、<span class="hl-red">不能学</span>、<span class="hl-amber">要想清楚</span></h2>
+            <p class="lead reveal" style="--delay:.16s">按<strong>可行性</strong>排序，不是按“想要”排序。先做单参数，再做因果实验，最后才碰状态机。S1R2 的追焦优势主要来自控制律/调校，不是换了 AI——V1.3 的 10 个网络权重一字未改。</p>
+          </div>
+          <div class="wide-aside reveal" style="--delay:.2s">
+            <span class="chip green"><b>1</b> 个单 u16</span>
+            <span class="chip green"><b>1</b> 条已验证读通道</span>
+            <span class="chip amber"><b>3</b> 个高风险项</span>
+          </div>
+        </div>
+
+        <div class="learn-grid">
+          <div class="learn-col good reveal" style="--delay:.24s">
+            <div class="learn-head"><span class="ico">✓</span>能学 · 按可行性</div>
+            <div class="learn-body">
+              <div class="learn-item">
+                <h5>① 80 → 65 中心保留</h5>
+                <p>单 u16，消费者已定位，裁剪代码逐指令同构；离线样本 <code>18_eep_fix_V27_56A0_65.bin</code> 已就绪。可逆、单档位，<b>先做这个</b>。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--good)">风险低</span><span class="meter" style="--c:var(--good);--w:18%"><i></i></span><span>1 个 u16</span></div>
+              </div>
+              <div class="learn-item">
+                <h5>② 0x48 读 DRAM</h5>
+                <p>已在 S5M2X 验证：<code>0x08200000 / 0x08200004 / 0x4_0F926000 / 0x4_0F9E6B90</code> 全部命中。零代码注入、零拍照、零 flash 写；钥匙指纹 <code>1948cf9f9517602f</code> 匹配。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--good)">已验证</span><span class="meter" style="--c:var(--good);--w:12%"><i></i></span><span>读通道</span></div>
+              </div>
+              <div class="learn-item">
+                <h5>③ 滞回：6 败 3 胜 + 漏桶</h5>
+                <p>价值是“遮挡一帧不换通道”的粘性。但这不是 eep 参数，需要新状态/计数器；不要直接照搬 6/3，建议先做 <b>2 败 / 1 胜</b> 的轻量滞回，按 S5M2X 的 PD 质量重标定。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--s5)">需重写</span><span class="meter" style="--c:var(--s5);--w:72%"><i></i></span><span>二期</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="learn-col bad reveal" style="--delay:.3s">
+            <div class="learn-head"><span class="ico">×</span>不能学</div>
+            <div class="learn-body">
+              <div class="learn-item">
+                <h5>AI / 10 网络栈</h5>
+                <p>S5M2X 是 VIP + XM6 + 7 个 VPMN（NBG v1.14）；S1R2 是另一代 10 网络栈。模型格式/NPU 工具链不同，<b>不可搬</b>；而且 V1.3 的追焦提升不是换 AI——10 个网络权重一字未改。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--bad)">不做</span><span class="meter" style="--c:var(--bad);--w:100%"><i></i></span><span>模型级</span></div>
+              </div>
+              <div class="learn-item">
+                <h5>6K60 / 5.7K60</h5>
+                <p>6K60 = 1484 Mpix/s（<b>149%</b> 峰值）、12-bit 17.8 Gbps 超 SLVS-EC 14.72；5.7K60 = 1039（<b>104.5%</b>）。后端 10.6 Gbps 也是真墙。<b>不是固件能推开的。</b></p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--bad)">硬墙</span><span class="meter" style="--c:var(--bad);--w:100%"><i></i></span><span>硅片/后端</span></div>
+              </div>
+              <div class="learn-item">
+                <h5>把 Linux 扩成 4 核</h5>
+                <p>S5M2X 的 3 个 A53 归 RTOS，帧时序、ISP、编码都在上面。抢核会死，收益为 0——这不是“多核更快”，是“把硬实时核拿走”。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--bad)">不做</span><span class="meter" style="--c:var(--bad);--w:100%"><i></i></span><span>3+1 分区</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="learn-col warn reveal" style="--delay:.36s">
+            <div class="learn-head"><span class="ico">!</span>要想清楚</div>
+            <div class="learn-body">
+              <div class="learn-item">
+                <h5>20 → 5 低速门控</h5>
+                <p>S1R2 的有效门控是 <b>5/10/20</b>（按状态 ×1/×2/×4）。S5M2X 缺 8 条倍率指令；只改 eep 会固定 5，<b>比 S1R2 更激进</b>。先补倍率块，再改值。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--s5)">需补代码</span><span class="meter" style="--c:var(--s5);--w:78%"><i></i></span><span>8 条指令</span></div>
+              </div>
+              <div class="learn-item">
+                <h5>100 → 180 区域保持</h5>
+                <p>S1R2 有独立 <code>ldrh +0x5DB8; cmp; cset ls</code> 谓词；S5M2X 没有同构判据，只有参数块拷贝和一个 32-bit 读取。<b>只改值很可能无效</b>，要先补保持判据。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--s5)">缺判据</span><span class="meter" style="--c:var(--s5);--w:64%"><i></i></span><span>值 + 代码</span></div>
+              </div>
+              <div class="learn-item">
+                <h5>DFD 优先 → PDAF 优先</h5>
+                <p>这是最有价值、也最危险的一条。<code>0x374450</code> 恒 0 只是 2 条指令的<b>因果实验</b>（DFD 彻底停摆）；真正的落点是 <code>0x388100</code> 改成“先建 PD 区、失败再问 DFD”。必须模拟器 A/B，且不能照搬到无 PD 像素的 FF 1080p60。</p>
+                <div class="learn-meta"><span class="tag" style="--c:var(--bad)">控制流</span><span class="meter" style="--c:var(--bad);--w:92%"><i></i></span><span>模拟器先行</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="patch-order reveal" style="--delay:.42s">
+          <h4>建议验证顺序 / 先做可逆的，再做因果的，最后才动状态机</h4>
+          <div class="patch-flow">
+            <div class="patch-step good"><b>① 80→65</b><span>单 u16 · 离线样本已就绪</span></div>
+            <div class="patch-step warn"><b>② 0x374450 恒 0</b><span>2 条指令 · 只做因果诊断</span></div>
+            <div class="patch-step warn"><b>③ 0x388100 重排</b><span>先建 PD 区 · 失败再 DFD</span></div>
+            <div class="patch-step bad"><b>④ 6 败 3 胜 / 漏桶</b><span>新状态机 · 建议先 2/1</span></div>
+            <div class="patch-step bad"><b>⑤ 死区 / 预测块</b><span>逐函数反汇编 · 三期</span></div>
+          </div>
+        </div>
+
+        <p class="footnote reveal" style="--delay:.48s">80→65 的离线样本 SHA-256 已记录；模拟器 A/B 通过前不要上真机。S5M2X 的 <code>0x38F1E4</code> NOP（关 DFD 残差精修）是另一条低风险因果实验，用来判断“残差精修到底帮不帮忙”。</p>
+      </div>
+    </section>
+
+    <!-- ===================== 11 / 一句话 ===================== -->
+    <section class="scene" data-scene="11" aria-hidden="true" aria-labelledby="scene11-title">
+      <div class="scene-inner wide">
+        <div class="final-grid">
+          <div class="scene-copy">
+            <div class="kicker reveal" style="--delay:.05s"><span class="act-no">ACT 11</span><span class="thin"></span><span>ONE SENTENCE / END</span></div>
+            <h2 id="scene11-title" class="reveal" style="--delay:.1s">同平台，同源码树，<br><span class="hl-blue">对焦优先</span> vs <span class="hl-amber">视频优先</span></h2>
+            <p class="lead reveal" style="--delay:.16s">不是“谁更强”，而是同一棵树被剪成了两种产品人格。<strong>S1R2 把 PDAF 放在前面，S5M2X 把 DFD 放在前面</strong>——四种补丁可以缩小追焦差距，但有风险；破解路径上，0x48 才是正路。</p>
+
+            <div class="final-lines">
+              <div class="final-line" style="--i:0"><span class="n">01</span><p><b>同平台：</b>SC2006 家族、同一套容器、同一棵 AF 源码树 <span class="green">◇</span></p></div>
+              <div class="final-line" style="--i:1"><span class="n">02</span><p><b>优先级相反：</b><span class="blue">S1R2 = PDAF 主 / DFD 回退</span>；<span class="amber">S5M2X = DFD 主 / PDAF 被跳过</span></p></div>
+              <div class="final-line" style="--i:2"><span class="n">03</span><p><b>代码规模：</b>S5M2X 的 <code>af_cont</code> 是 289 条的简化版，S1R2 是 706 条</p></div>
+              <div class="final-line" style="--i:3"><span class="n">04</span><p><b>可补但别冒进：</b>追焦差距可靠 4 处补丁缩小；<span class="green">80→65 最稳</span>，20→5 与 100→180 要先补代码</p></div>
+              <div class="final-line" style="--i:4"><span class="n">05</span><p><b>破解路径：</b><span class="green">0x48 才是正路</span>——S1R2 早就用这个；EL3 硬挂的根因在我们的 stub，不在 EL3</p></div>
+            </div>
+
+            <div class="final-stamp reveal" style="--delay:.6s"><b>READ, DON'T CRACK</b><span>S1R2：PDAF-first · S5M2X：DFD-first · 0x48：64-bit physical read</span></div>
+            <p class="footnote reveal" style="--delay:.68s">证据边界：◆ 事实 ／ ◇ 推断 ／ ○ 未决。详见右上角“证据边界”。本页不包含任何密钥本体、序列号、公网地址或账号。</p>
+          </div>
+
+          <div class="visual reveal" style="--delay:.22s">
+            <div class="panel">
+              <div class="panel-head"><span><i class="led blue"></i> SAME ROOT / TWO BRANCHES</span><span class="hud-code">AF PRIORITY × PRODUCT POSITION</span></div>
+              <div class="cv-wrap"><canvas id="finalCv" aria-label="同源分叉：PDAF 优先与 DFD 优先，最终汇到 0x48"></canvas></div>
+              <div class="panel-foot"><span class="hint">蓝 = S1R2 的对焦优先 · 琥珀 = S5M2X 的视频优先</span><span class="amber">同源，不同剪法</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dock">
+    <div class="dock-inner">
+      <div class="transport" aria-label="播放控制">
+        <button class="icon-btn" id="prevBtn" type="button" aria-label="上一幕" title="上一幕（←）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="play-btn" id="playBtn" type="button" data-state="playing" aria-label="暂停自动播放">
+          <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+          <svg class="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.3-5.85"/><path d="M3.2 3.8v5.2h5.2"/></svg>
+          <span id="playText">暂停</span>
+        </button>
+        <button class="icon-btn" id="nextBtn" type="button" aria-label="下一幕" title="下一幕（→）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-meta">
+          <span class="now" id="chapterNow"><b>01</b><span>/</span>两台机器</span>
+          <span class="auto" id="autoReadout"><i class="live-dot"></i>AUTO · NEXT 00:16</span>
+        </div>
+        <div class="chapters" id="chapters" role="group" aria-label="分幕进度"></div>
+      </div>
+
+      <div class="dock-tools">
+        <div class="key-hint"><kbd>SPACE</kbd> 暂停 <kbd>←</kbd><kbd>→</kbd> 切幕 <kbd>R</kbd> 重播 <kbd>1</kbd>–<kbd>9</kbd><kbd>0</kbd><kbd>−</kbd> 跳幕</div>
+        <button class="mini-notes" id="notesBtnBottom" type="button" aria-label="查看证据边界" title="证据边界">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10.8v5.4M12 7.8v.1"/></svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<div class="overlay" id="evidenceOverlay" hidden>
+  <section class="notes-panel" role="dialog" aria-modal="true" aria-labelledby="evidenceTitle">
+    <header class="notes-head">
+      <div>
+        <div class="notes-kicker">EVIDENCE / BOUNDARIES</div>
+        <h2 id="evidenceTitle">哪些是事实，哪些是推断？</h2>
+      </div>
+      <button class="notes-close" id="evidenceClose" type="button" aria-label="关闭证据边界">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </header>
+    <div class="notes-body">
+      <div class="note-section">
+        <h3><span class="tag fact">◆ 事实</span> 本页依赖的硬信息</h3>
+        <ul class="note-list">
+          <li><b>机型与平台：</b>DC-S1R2 = MC8244 / SC2006A / IMX366；DC-S5M2X = MC8223X / SC2006B / M20V。两者同属 Socionext Milbeaut SC2006 家族，但不是同一颗芯片。</li>
+          <li><b>AF 机制：</b>S1R2 的 10 项硬门控、3 项曝光、6 败 3 胜、0–3500 ms 漏桶、22 状态表已在 V1.6 实包逐指令复核；S5M2X 的 <code>0x374450 → 0x388100</code> 早退、<code>status+0x9C</code> 码、跨帧残差级联已在 V2.7 逐指令确认。</li>
+          <li><b>参数：</b><code>+0x5D90</code> 八项表两边逐值相同；<code>+0x5DAE/B0/B2</code> 为 20 vs 5；<code>+0x56A0</code> 为 80 vs 65；<code>+0x5DB8</code> 为 100 vs 180；<code>+0xAD72/74 = 5/86</code> 两边都有（S5M2X 偏移 +2）。</li>
+          <li><b>破解路径：</b>S1R2 用 <code>0x48</code> 读出 1.79 MB RTOS 镜像，38/38 CBC 判据、57/57 段 digest；S5M2X 的 <code>0x48</code> 已实测可读 <code>0x08200000 / 0x08200004 / 0x4_0F926000 / 0x4_0F9E6B90</code>。</li>
+          <li><b>能力：</b>IMX410 峰值 994.2 Mpix/s；6K30 = 742（75%）；mode 11 = 870.8（88%）；BM PYXIS = 948（95%）。6K30 HEVC 后端 10.62 Gbps ≈ 100%。</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3><span class="tag infer">◇ 推断</span> 动画没有假装知道的部分</h3>
+        <ul class="note-list">
+          <li><b>同源 AF 源码树：</b>依据是 S1R2 全部 AF 模块名在 S5M2X 中存在、eep 参数布局逐值对齐、779/41×19 网格同构；没有做全镜像控制流比对。</li>
+          <li><b>S1R2 追焦更好：</b>两份 PDF 都没有 S1R2 vs S5M2X 的实拍 A/B。机制上“应该更好”，但不是实测胜负。</li>
+          <li><b>S5M2X 是简化分支：</b><code>af_cont</code> 历史更新 289 条 vs S1R2 706 条、缺 8 条状态倍率、缺坐标预测浮点块；但 5/86 与 ROI 已在，说明不是简单的“旧版本”。</li>
+          <li><b>180 ms 保持判据缺失：</b>S5M2X 全镜像没有同构的 <code>ldrh +0x1DB8</code> 谓词；这是强推断，不是绝对证明。</li>
+          <li><b>0x48 速率：</b>实测值受 pacing、会话重开、USB 栈影响；4 B/事务是确定的，B/s 是工程实测。</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3><span class="tag open">○ 未决</span> 还需要真机/模拟器闭环</h3>
+        <ul class="note-list">
+          <li><b>0x48 handler 的具体函数：</b>已排除 EL3 / RTOS / U-Boot，证据指向 Linux gadget 路径；没有钉死到函数。</li>
+          <li><b><code>[4:6]=00 03</code> 的语义：</b>所有成功帧都用它，但三种候选解释都未验证；按不透明常量照抄。</li>
+          <li><b>S5M2X 是否有 6 败 3 胜/漏桶：</b>全镜像按连续阈值表扫描 0 命中；未命中不等于不存在。</li>
+          <li><b>20→5 与 100→180 的实际效果：</b>前者缺倍率块，后者缺保持判据；只改 eep 可能无效或过激。</li>
+          <li><b>上层 4 GiB DRAM：</b>S5M2X 物理 8 GiB，固件只映射低 4 GiB；上层是否可访问未确认。</li>
+        </ul>
+      </div>
+      <div class="note-section">
+        <h3><span class="tag illus">来源</span> 主要依据</h3>
+        <ul class="note-list">
+          <li>238-S1R2与S5M2X对焦机制对比 · 239-S1R2明文包复核与参数消费者 · 239-破解流程与逻辑（S1R2学习版拆解） · 240-0x48协议语义解析</li>
+          <li>236-相机完整工作原理框架 及 a–k 子报告 · 235-IMX410全系调研与提升空间 · 194/168/133/142/209 等既有报告</li>
+          <li>本页只做可视化呈现；不含密钥本体、序列号、公网地址或账号。密钥只以指纹出现。</li>
+        </ul>
+      </div>
+    </div>
+    <footer class="notes-foot">
+      <span>◆ 指令/数据直读 · ◇ 多源自洽的强推断 · ○ 未验证<br>单文件、纯原生、离线可用 · 无外部依赖</span>
+      <button class="notes-ok" id="evidenceOk" type="button">返回动画</button>
+    </footer>
+  </section>
+</div>
+
+<script>
+/* =========================================================================
+   01 / 工具、状态、画布基础
+   单文件、无外部依赖。所有图形由脚本生成。
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const pad2 = n => String(n).padStart(2, '0');
+  const easeOut = t => { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); };
+  const easeInOut = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+  const FONT = '"Cascadia Code","Cascadia Mono","SF Mono",Consolas,"Microsoft YaHei",monospace';
+
+  const C = {
+    bg: '#0a0e14', panel: '#0d141d', text: '#e2e8f0', muted: '#93a2b5', dim: '#5f7084',
+    s1: '#3b82f6', s1h: '#7db2ff', s5: '#f59e0b', s5h: '#ffd166',
+    good: '#22c55e', goodh: '#86efac', bad: '#ef4444', badh: '#ff8b8b',
+    purple: '#a855f7', purpleh: '#d8b4fe', cyan: '#67e8f9', line: 'rgba(148,163,184,.14)'
+  };
+
+  function withA(hex, a) {
+    const n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+  function rr(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function tx(ctx, s, x, y, size, color, align, weight, alpha) {
+    ctx.save();
+    if (alpha !== undefined) ctx.globalAlpha = alpha;
+    ctx.font = (weight || 400) + ' ' + size + 'px ' + FONT;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(s, x, y);
+    ctx.restore();
+  }
+  function line(ctx, x1, y1, x2, y2, color, width, dash, alpha) {
+    ctx.save();
+    if (alpha !== undefined) ctx.globalAlpha = alpha;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width || 1;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function arrowHead(ctx, x, y, color, angle, size) {
+    ctx.save();
+    ctx.fillStyle = color;
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(-(size || 5), -(size || 5) * 0.55);
+    ctx.lineTo(-(size || 5), (size || 5) * 0.55);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+  function vlink(ctx, x, y1, y2, color, dash, alpha) {
+    line(ctx, x, y1, x, y2, color, 1.2, dash || [], alpha);
+    arrowHead(ctx, x, y2, color, Math.PI / 2, 4.5);
+  }
+  function hlink(ctx, x1, x2, y, color, dash, alpha) {
+    line(ctx, x1, y, x2, y, color, 1.2, dash || [], alpha);
+    arrowHead(ctx, x2, y, color, 0, 4.5);
+  }
+  function dotAt(ctx, x1, y1, x2, y2, p, color, r) {
+    const x = lerp(x1, x2, p), y = lerp(y1, y2, p);
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, r || 2.4, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.shadowColor = color;
+    ctx.shadowBlur = 9;
+    ctx.fill();
+    ctx.restore();
+  }
+  function prep(cv) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = cv.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width));
+    const h = Math.max(1, Math.round(rect.height));
+    if (cv._w !== w || cv._h !== h || cv._dpr !== dpr) {
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv._w = w; cv._h = h; cv._dpr = dpr;
+    }
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return ctx;
+  }
+  function halo(ctx, x, y, r, color, a) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, withA(color, a));
+    g.addColorStop(1, withA(color, 0));
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+
+  /* =========================================================================
+     02 / ACT 01 · 两块传感器
+     ========================================================================= */
+  function drawSensors(t) {
+    const a = $('#s1Sensor'), b = $('#s5Sensor');
+    if (a) drawSensor(a, true, C.s1, C.s1h, t);
+    if (b) drawSensor(b, false, C.s5, C.s5h, t + 2.1);
+  }
+  function drawSensor(cv, dense, col, hi, t) {
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (!w || !h) return;
+    const x = 7, y = 7, dw = w - 14, dh = h - 14;
+    const g = ctx.createLinearGradient(x, y, x + dw, y + dh);
+    g.addColorStop(0, withA(col, .13));
+    g.addColorStop(.55, 'rgba(8,13,19,.7)');
+    g.addColorStop(1, withA(col, .04));
+    rr(ctx, x, y, dw, dh, 4);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = withA(col, .3); ctx.lineWidth = 1; ctx.stroke();
+
+    const cols = dense ? 44 : 30;
+    const rows = 16;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x + 1, y + 1, dw - 2, dh - 2); ctx.clip();
+    ctx.strokeStyle = withA(col, .16);
+    ctx.lineWidth = .5;
+    for (let i = 1; i < cols; i++) {
+      const px = x + (dw * i) / cols;
+      ctx.beginPath(); ctx.moveTo(px, y); ctx.lineTo(px, y + dh); ctx.stroke();
+    }
+    for (let j = 1; j < rows; j++) {
+      const py = y + (dh * j) / rows;
+      ctx.beginPath(); ctx.moveTo(x, py); ctx.lineTo(x + dw, py); ctx.stroke();
+    }
+    const step = dense ? 4 : 3;
+    for (let j = 0; j < rows; j += step) {
+      for (let i = 0; i < cols; i += step) {
+        const px = x + (dw * (i + .5)) / cols;
+        const py = y + (dh * (j + .5)) / rows;
+        ctx.fillStyle = withA(col, .5);
+        ctx.fillRect(px - .7, py - .7, 1.4, 1.4);
+      }
+    }
+    const sy = y + (dh * ((t / 9000) % 1));
+    const sg = ctx.createLinearGradient(0, sy - 13, 0, sy + 13);
+    sg.addColorStop(0, withA(col, 0));
+    sg.addColorStop(.5, withA(col, .2));
+    sg.addColorStop(1, withA(col, 0));
+    ctx.fillStyle = sg;
+    ctx.fillRect(x, sy - 13, dw, 26);
+    ctx.strokeStyle = withA(hi, .6); ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, sy); ctx.lineTo(x + dw, sy); ctx.stroke();
+    ctx.restore();
+
+    tx(ctx, dense ? 'IMX366' : 'IMX410', x + 6, y + 10, 8.5, hi, 'left', 600);
+    tx(ctx, dense ? '44.3 MP' : '24.2 MP', x + 6, y + 21, 7, C.muted, 'left', 400);
+    tx(ctx, dense ? '8144 × 5424' : '6084 × 4070', x + dw - 6, y + dh - 9, 6.4, C.dim, 'right');
+    // corner brackets
+    ctx.strokeStyle = withA(hi, .45); ctx.lineWidth = 1;
+    const b = 7;
+    [[x + 3, y + 3, 1, 1], [x + dw - 3, y + 3, -1, 1], [x + 3, y + dh - 3, 1, -1], [x + dw - 3, y + dh - 3, -1, -1]].forEach(function (p) {
+      ctx.beginPath();
+      ctx.moveTo(p[0], p[1] + p[3] * b);
+      ctx.lineTo(p[0], p[1]);
+      ctx.lineTo(p[0] + p[2] * b, p[1]);
+      ctx.stroke();
+    });
+  }
+
+  /* =========================================================================
+     03 / ACT 02 · 指令数差分
+     ========================================================================= */
+  function drawDiff(t) {
+    const cv = $('#diffBars');
+    if (!cv) return;
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (w < 180 || h < 80) return;
+    const rows = [
+      { label: '历史更新', a: 706, b: 289 },
+      { label: '速度门控', a: 229, b: 225 },
+      { label: 'cneg/csel', a: 12, b: 3 },
+      { label: '浮点块', a: 11, b: 3 }
+    ];
+    const left = 30, right = w - 10, top = 22, bottom = h - 24;
+    const gw = (right - left) / rows.length;
+    const max = 706;
+    const p = easeOut(clamp(t / 1200, 0, 1));
+    // grid
+    for (let i = 0; i <= 2; i++) {
+      const gx = left + (right - left) * (i / 2);
+      line(ctx, gx, top, gx, bottom, 'rgba(148,163,184,.10)', 1, [3, 4]);
+    }
+    tx(ctx, '条', left - 6, top - 10, 6, C.dim, 'right');
+    // legend
+    tx(ctx, '■ S1R2', right - 78, 8, 6.2, C.s1h, 'left', 500);
+    tx(ctx, '■ S5M2X', right - 40, 8, 6.2, C.s5h, 'left', 500);
+    rows.forEach(function (r, i) {
+      const x0 = left + gw * i + gw * .16;
+      const bw = Math.min(20, gw * .2);
+      const gap = 4;
+      const ha = Math.max(1, (r.a / max) * (bottom - top)) * p;
+      const hb = Math.max(1, (r.b / max) * (bottom - top)) * p;
+      // bars
+      rr(ctx, x0, bottom - ha, bw, ha, 2); ctx.fillStyle = withA(C.s1, .8); ctx.fill();
+      rr(ctx, x0 + bw + gap, bottom - hb, bw, hb, 2); ctx.fillStyle = withA(C.s5, .85); ctx.fill();
+      // values
+      tx(ctx, String(r.a), x0 + bw / 2, bottom - ha - 6, 6.4, C.s1h, 'center', 500);
+      tx(ctx, String(r.b), x0 + bw + gap + bw / 2, bottom - hb - 6, 6.4, C.s5h, 'center', 500);
+      // label
+      tx(ctx, r.label, x0 + bw + gap / 2, bottom + 9, 6.4, C.muted, 'center');
+    });
+  }
+
+  /* =========================================================================
+     04 / ACT 03 · 对焦通道并排
+     ========================================================================= */
+  function focusNode(ctx, cx, cy, nw, nh, title, sub, col, alpha, fillA) {
+    ctx.save();
+    if (alpha !== undefined) ctx.globalAlpha = alpha;
+    rr(ctx, cx - nw / 2, cy - nh / 2, nw, nh, 5);
+    ctx.fillStyle = withA(col, fillA === undefined ? .075 : fillA);
+    ctx.fill();
+    ctx.strokeStyle = withA(col, .5);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.restore();
+    tx(ctx, title, cx, cy - 5.5, 9.1, col, 'center', 600, alpha);
+    tx(ctx, sub, cx, cy + 8, 6.9, C.muted, 'center', 400, alpha);
+  }
+  function drawFocus(t) {
+    const cv = $('#focusCv');
+    if (!cv) return;
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (w < 520 || h < 300) return;
+    const mid = w / 2;
+    const lx = 8, lw = mid - 14, rx = mid + 6, rw = w - rx - 8;
+
+    // lane backgrounds
+    rr(ctx, lx, 8, lw, h - 16, 9); ctx.fillStyle = withA(C.s1, .022); ctx.fill();
+    ctx.strokeStyle = withA(C.s1, .14); ctx.lineWidth = 1; ctx.stroke();
+    rr(ctx, rx, 8, rw, h - 16, 9); ctx.fillStyle = withA(C.s5, .022); ctx.fill();
+    ctx.strokeStyle = withA(C.s5, .14); ctx.lineWidth = 1; ctx.stroke();
+
+    // headers
+    tx(ctx, 'S1R2 · PDAF 主 / DFD 回退', lx + 12, 25, 10.5, C.s1h, 'left', 600);
+    tx(ctx, 'S5M2X · DFD 主 / PDAF 被跳过', rx + 12, 25, 10.5, C.s5h, 'left', 600);
+    tx(ctx, '10 门控 + 3 曝光 · 6 败 3 胜', lx + 12, 39, 6.8, C.dim, 'left');
+    tx(ctx, '0x374450 → 0x388100 · PD 区 0 B', rx + 12, 39, 6.8, C.dim, 'left');
+
+    const nw = Math.min(208, lw * .54), nh = h < 400 ? 36 : 40;
+    const lCx = lx + lw * .33, lBx = lx + lw * .79;
+    const rCx = rx + rw * .33, rBx = rx + rw * .79;
+    const yTop = 62, yBot = h - 64;
+    const yStep = (yBot - yTop) / 5;
+    const ys = [0, 1, 2, 3, 4, 5].map(function (i) { return yTop + yStep * i; });
+
+    // S1R2 main chain
+    focusNode(ctx, lCx, ys[0], nw, nh, '入口门控 10 + 3', 'AF 状态 · 镜头 · 模式 · 曝光', C.s1, 1);
+    focusNode(ctx, lCx, ys[1], nw, nh, '建 PD 区（默认动作）', '门控里没有 DFD 可用性', C.s1, 1);
+    focusNode(ctx, lCx, ys[2], nw, nh, '判区 / PDAF', '成功 ≤ 1 → 继续追焦', C.s1, 1);
+    focusNode(ctx, lCx, ys[3], nw, nh, 'PDAF 驱动', '相位 → 马达', C.s1, 1);
+    // S1R2 fallback
+    const failOn = (t % 9000) > 5200;
+    const failA = failOn ? 1 : .32;
+    focusNode(ctx, lBx, ys[2], nw * .82, nh, '失败计数 1 → 6', '判区 > 1', C.bad, failA);
+    focusNode(ctx, lBx, ys[3], nw * .82, nh, '6 连败 / 漏桶', '0–3500 ms · 锁存', C.bad, failA);
+    focusNode(ctx, lBx, ys[4], nw * .82, nh, 'DFD state 3', '失败后的替补', C.s5, failA);
+    focusNode(ctx, lBx, ys[5], nw * .82, nh, '对比度 state 2', '兜底', C.dim, failA * .85);
+
+    // S1R2 links
+    vlink(ctx, lCx, ys[0] + nh / 2, ys[1] - nh / 2, C.s1, [], 1);
+    vlink(ctx, lCx, ys[1] + nh / 2, ys[2] - nh / 2, C.s1, [], 1);
+    vlink(ctx, lCx, ys[2] + nh / 2, ys[3] - nh / 2, C.good, [], 1);
+    hlink(ctx, lCx + nw / 2, lBx - nw * .41, ys[2], C.bad, [4, 4], failA);
+    vlink(ctx, lBx, ys[2] + nh / 2, ys[3] - nh / 2, C.bad, [4, 4], failA);
+    vlink(ctx, lBx, ys[3] + nh / 2, ys[4] - nh / 2, C.s5, [4, 4], failA);
+    vlink(ctx, lBx, ys[4] + nh / 2, ys[5] - nh / 2, C.dim, [3, 4], failA * .85);
+    // success loop
+    ctx.save();
+    ctx.strokeStyle = withA(C.good, .5); ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(lCx - nw / 2, ys[3]);
+    ctx.bezierCurveTo(lCx - nw / 2 - 15, ys[3], lCx - nw / 2 - 15, ys[2], lCx - nw / 2, ys[2]);
+    ctx.stroke();
+    ctx.restore();
+    tx(ctx, '成功继续', lCx - nw / 2 - 11, (ys[2] + ys[3]) / 2, 6.2, C.goodh, 'right');
+    if (h > 365) {
+      tx(ctx, '失败 >1', (lCx + nw / 2 + lBx - nw * .41) / 2, ys[2] - 8, 6.2, C.badh, 'center');
+      tx(ctx, '6 败才降级 · 3 胜才恢复', lBx, ys[3] + nh / 2 + 5, 6.2, C.dim, 'center');
+    }
+
+    // S5M2X main no-DFD chain + yes branch
+    const noOn = (t % 9000) > 6200;
+    const noA = noOn ? 1 : .34;
+    focusNode(ctx, rCx, ys[0], nw, nh, '0x374450：DFD 可用？', '镜头位置 · 距离表 · 模式标志', C.s5, 1);
+    focusNode(ctx, rBx, ys[0], nw * .86, nh, '是 → 0x388100 早退', 'status+0x9C = 1/2', C.bad, 1);
+    focusNode(ctx, rBx, ys[1], nw * .86, nh, 'PD 区：0 字节', '一个字节都不写', C.dim, 1);
+    focusNode(ctx, rBx, ys[2], nw * .86, nh, 'DFD 主流程', '0x33F920 · state 3 才干活', C.s5, 1);
+    focusNode(ctx, rCx, ys[1], nw, nh, '建 PD 区', '只有“否”才会走', C.s1, noA);
+    focusNode(ctx, rCx, ys[2], nw, nh, 'PDAF 粗', '0x389390', C.s1, noA);
+    focusNode(ctx, rCx, ys[3], nw, nh, '状态 3 残差', '0x38F144 → 0x38FE4C', C.s5, noA);
+    focusNode(ctx, rCx, ys[4], nw, nh, '下一帧 DFD', '0x3408B0 → 0x33F920', C.s5, noA);
+
+    // S5M2X links
+    hlink(ctx, rCx + nw / 2, rBx - nw * .43, ys[0], C.s5, [], 1);
+    vlink(ctx, rBx, ys[0] + nh / 2, ys[1] - nh / 2, C.s5, [], 1);
+    vlink(ctx, rBx, ys[1] + nh / 2, ys[2] - nh / 2, C.s5, [], 1);
+    hlink(ctx, rCx + nw / 2, rBx - nw * .43, ys[0] + 15, C.dim, [3, 4], .3);
+    vlink(ctx, rCx, ys[0] + nh / 2, ys[1] - nh / 2, C.s1, [4, 4], noA);
+    vlink(ctx, rCx, ys[1] + nh / 2, ys[2] - nh / 2, C.s1, [4, 4], noA);
+    vlink(ctx, rCx, ys[2] + nh / 2, ys[3] - nh / 2, C.s5, [4, 4], noA);
+    vlink(ctx, rCx, ys[3] + nh / 2, ys[4] - nh / 2, C.s5, [4, 4], noA);
+    // next frame arrow (diagonal)
+    line(ctx, rCx + nw * .2, ys[4] + nh / 2, rBx - nw * .1, ys[2] + nh / 2 + 2, withA(C.s5, .5), 1, [3, 4], noA);
+    tx(ctx, '是', (rCx + nw / 2 + rBx - nw * .43) / 2, ys[0] - 8, 6.2, C.s5h, 'center');
+    tx(ctx, '否', rCx + nw / 2 + 5, ys[0] + 18, 6.2, C.dim, 'left');
+    if (h > 365) {
+      tx(ctx, '跨帧：PDAF 粗 → 残差 → 下一帧补一步', rCx, ys[4] + nh / 2 + 8, 6.2, C.dim, 'center');
+      tx(ctx, 'DFD 可用时，PD 区连建立都不建立', rBx, ys[2] + nh / 2 + 8, 6.2, C.badh, 'center');
+    }
+
+    // moving dots
+    const p = (t / 1600) % 1;
+    dotAt(ctx, lCx, ys[0] + nh / 2, lCx, ys[1] - nh / 2, (p + .02) % 1, C.s1h, 2.3);
+    dotAt(ctx, lCx, ys[1] + nh / 2, lCx, ys[2] - nh / 2, (p + .28) % 1, C.s1h, 2.3);
+    dotAt(ctx, lCx, ys[2] + nh / 2, lCx, ys[3] - nh / 2, (p + .54) % 1, C.goodh, 2.3);
+    if (failOn) {
+      dotAt(ctx, lCx + nw / 2, ys[2], lBx - nw * .41, ys[2], (p + .1) % 1, C.badh, 2.2);
+      dotAt(ctx, lBx, ys[3] + nh / 2, lBx, ys[4] - nh / 2, (p + .38) % 1, C.s5h, 2.2);
+    }
+    dotAt(ctx, rCx + nw / 2, ys[0], rBx - nw * .43, ys[0], (p + .12) % 1, C.s5h, 2.3);
+    dotAt(ctx, rBx, ys[0] + nh / 2, rBx, ys[1] - nh / 2, (p + .34) % 1, C.s5h, 2.3);
+    if (noOn) {
+      dotAt(ctx, rCx, ys[0] + nh / 2, rCx, ys[1] - nh / 2, (p + .2) % 1, C.s1h, 2.2);
+      dotAt(ctx, rCx, ys[2] + nh / 2, rCx, ys[3] - nh / 2, (p + .55) % 1, C.s5h, 2.2);
+    }
+
+    // bottom banner
+    const bw = Math.min(320, w - 40);
+    rr(ctx, mid - bw / 2, h - 28, bw, 19, 4);
+    ctx.fillStyle = withA(C.bad, .075); ctx.fill();
+    ctx.strokeStyle = withA(C.bad, .3); ctx.lineWidth = 1; ctx.stroke();
+    tx(ctx, '同帧：只有一个通道 · 没有融合', mid, h - 18.5, 7.4, C.badh, 'center', 600);
+  }
+
+  /* =========================================================================
+     05 / ACT 06 · 两条破解路径
+     ========================================================================= */
+  function rootNode(ctx, cx, cy, nw, nh, title, sub, col, alpha) {
+    ctx.save();
+    if (alpha !== undefined) ctx.globalAlpha = alpha;
+    rr(ctx, cx - nw / 2, cy - nh / 2, nw, nh, 5);
+    ctx.fillStyle = withA(col, .07); ctx.fill();
+    ctx.strokeStyle = withA(col, .42); ctx.lineWidth = 1; ctx.stroke();
+    ctx.restore();
+    tx(ctx, title, cx, cy - 6, 8.2, col, 'center', 600, alpha);
+    tx(ctx, sub, cx, cy + 7, 6.2, C.muted, 'center', 400, alpha);
+  }
+  function drawRoot(t) {
+    const cv = $('#rootCv');
+    if (!cv) return;
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (w < 420 || h < 260) return;
+    const labelW = 46, pad = 12;
+    const x0 = pad + labelW, x1 = w - pad;
+    const lanes = [
+      { y: h * .2, color: C.s1, label: 'S1R2', sub: '已验证' },
+      { y: h * .5, color: C.s5, label: 'S5M2X', sub: '0x48 新路' },
+      { y: h * .8, color: C.bad, label: 'S5M2X', sub: 'EL3 旧路' }
+    ];
+    lanes.forEach(function (l) {
+      line(ctx, pad, l.y, w - pad, l.y, 'rgba(148,163,184,.06)', 16, [], 1);
+      tx(ctx, l.label, pad + 2, l.y - 6, 7.2, l.color, 'left', 600);
+      tx(ctx, l.sub, pad + 2, l.y + 6, 5.8, C.dim, 'left');
+    });
+
+    // S1R2 path
+    const n1 = 5;
+    const nw1 = Math.min(116, (x1 - x0) / n1 - 7);
+    const gap1 = (x1 - x0) / n1;
+    const s1 = [
+      ['0x48', '64-bit read'],
+      ['DRAM', '0x4_0F9C6000'],
+      ['1.79 MB', 'RTOS runtime'],
+      ['16 B 滑扫', '同明文 / 不同 IV'],
+      ['KEY ✓', 'a6d1…86ce']
+    ];
+    s1.forEach(function (d, i) {
+      const cx = x0 + gap1 * i + gap1 / 2;
+      rootNode(ctx, cx, lanes[0].y, nw1, 38, d[0], d[1], i === 4 ? C.good : C.s1, 1);
+      if (i < n1 - 1) {
+        const nx = x0 + gap1 * (i + 1) + gap1 / 2;
+        hlink(ctx, cx + nw1 / 2, nx - nw1 / 2, lanes[0].y, C.s1, [], .85);
+      }
+    });
+    dotAt(ctx, x0 + gap1 * .5 + nw1 / 2, lanes[0].y, x0 + gap1 * 1.5 - nw1 / 2, lanes[0].y, (t / 1300) % 1, C.s1h, 2.4);
+    dotAt(ctx, x0 + gap1 * 1.5 + nw1 / 2, lanes[0].y, x0 + gap1 * 2.5 - nw1 / 2, lanes[0].y, (t / 1300 + .33) % 1, C.s1h, 2.4);
+    tx(ctx, '不读 NAND · 不跑 EL3 · 不破 AES', (x0 + x1) / 2, lanes[0].y + 28, 6.4, C.goodh, 'center', 500);
+
+    // S5M2X new path
+    const n2 = 4;
+    const nw2 = Math.min(150, (x1 - x0) / n2 - 8);
+    const gap2 = (x1 - x0) / n2;
+    const s5 = [
+      ['0x48', '64-bit read'],
+      ['DRAM', '0x4_0F926000'],
+      ['PA 0x4_0F9E6B90', 'RTOS 运行时'],
+      ['指纹匹配', '1948cf9f…602f']
+    ];
+    s5.forEach(function (d, i) {
+      const cx = x0 + gap2 * i + gap2 / 2;
+      rootNode(ctx, cx, lanes[1].y, nw2, 38, d[0], d[1], i === 3 ? C.good : C.s5, 1);
+      if (i < n2 - 1) {
+        const nx = x0 + gap2 * (i + 1) + gap2 / 2;
+        hlink(ctx, cx + nw2 / 2, nx - nw2 / 2, lanes[1].y, C.s5, [], .85);
+      }
+    });
+    dotAt(ctx, x0 + gap2 * .5 + nw2 / 2, lanes[1].y, x0 + gap2 * 1.5 - nw2 / 2, lanes[1].y, (t / 1200 + .15) % 1, C.s5h, 2.4);
+    dotAt(ctx, x0 + gap2 * 2.5 + nw2 / 2, lanes[1].y, x0 + gap2 * 3.5 - nw2 / 2, lanes[1].y, (t / 1200 + .48) % 1, C.goodh, 2.4);
+    tx(ctx, '零代码注入 · 零拍照 · 零 flash 写', (x0 + x1) / 2, lanes[1].y + 28, 6.4, C.s5h, 'center', 500);
+
+    // EL3 old path
+    const n3 = 3;
+    const nw3 = Math.min(190, (x1 - x0) / n3 - 16);
+    const gap3 = (x1 - x0) / n3;
+    const old = [
+      ['EL3 stub', '读 flash / 吞 SMC'],
+      ['flush 26.9 亿次', 'x1/x2 当缓冲'],
+      ['硬挂 / 数据不落地', 'USB 几秒内死']
+    ];
+    old.forEach(function (d, i) {
+      const cx = x0 + gap3 * i + gap3 / 2;
+      rootNode(ctx, cx, lanes[2].y, nw3, 38, d[0], d[1], C.bad, .9);
+      if (i < n3 - 1) {
+        const nx = x0 + gap3 * (i + 1) + gap3 / 2;
+        hlink(ctx, cx + nw3 / 2, nx - nw3 / 2, lanes[2].y, C.bad, [4, 4], .7);
+      }
+    });
+    // stop mark
+    const stopX = x1 - 8;
+    ctx.save();
+    ctx.strokeStyle = withA(C.bad, .9); ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(stopX - 5, lanes[2].y - 5); ctx.lineTo(stopX + 5, lanes[2].y + 5);
+    ctx.moveTo(stopX + 5, lanes[2].y - 5); ctx.lineTo(stopX - 5, lanes[2].y + 5); ctx.stroke();
+    ctx.restore();
+    tx(ctx, '×', w - 8, lanes[2].y - 14, 11, C.badh, 'right', 700);
+
+    // left axis notes
+    tx(ctx, '方法', pad + 2, h - 9, 6, C.dim, 'left', 500);
+    tx(ctx, '读', pad + 34, h - 9, 6, C.goodh, 'left', 500);
+    tx(ctx, '写', pad + 52, h - 9, 6, C.badh, 'left', 500);
+    halo(ctx, x0 + gap1 * 4.5, lanes[0].y, 26, C.good, .12);
+  }
+
+  /* =========================================================================
+     06 / ACT 07 · USB 事务
+     ========================================================================= */
+  function drawUsb(t) {
+    const cv = $('#usbCv');
+    if (!cv) return;
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (w < 260 || h < 40) return;
+    const labels = ['CTRL 0', 'OUT 16B', 'CTRL 1', 'IN 1B', 'CTRL 1', 'IN 16B'];
+    const n = labels.length;
+    const gap = 3;
+    const bw = (w - 96 - gap * (n - 1)) / n;
+    const y = 14, bh = 26;
+    const active = Math.floor((t / 800) % n);
+    for (let i = 0; i < n; i++) {
+      const x = 4 + i * (bw + gap);
+      rr(ctx, x, y, bw, bh, 3);
+      ctx.fillStyle = i === active ? withA(C.s5, .14) : 'rgba(255,255,255,.018)';
+      ctx.fill();
+      ctx.strokeStyle = i === active ? withA(C.s5, .55) : 'rgba(148,163,184,.16)';
+      ctx.lineWidth = 1; ctx.stroke();
+      tx(ctx, labels[i], x + bw / 2, y + 9, 6.2, i === active ? C.s5h : C.muted, 'center', 500);
+      tx(ctx, i < 2 || i === 3 || i === 5 ? 'bulk' : 'ctrl', x + bw / 2, y + 19, 5.2, C.dim, 'center');
+      if (i < n - 1) {
+        tx(ctx, '›', x + bw + gap / 2, y + bh / 2, 8, C.dim, 'center');
+      }
+    }
+    // 4-byte payload
+    const bx = w - 86, by = 8, bw2 = 82, bh2 = 38;
+    rr(ctx, bx, by, bw2, bh2, 4);
+    ctx.fillStyle = withA(C.good, .08); ctx.fill();
+    ctx.strokeStyle = withA(C.good, .35); ctx.lineWidth = 1; ctx.stroke();
+    tx(ctx, '4 BYTES', bx + bw2 / 2, by + 10, 6.2, C.goodh, 'center', 600);
+    tx(ctx, 'E0 03 1F AA', bx + bw2 / 2, by + 24, 7, C.cyan, 'center', 500);
+    line(ctx, bx - 8, h / 2, bx, h / 2, withA(C.good, .5), 1, [2, 2]);
+    tx(ctx, '一次事务换 4 字节 · 地址 +4 循环', 4, h - 5, 5.6, C.dim, 'left');
+  }
+
+  /* =========================================================================
+     07 / ACT 08 · 像素间距
+     ========================================================================= */
+  function drawPitch(t) {
+    const cv = $('#pitchCv');
+    if (!cv) return;
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (w < 220 || h < 80) return;
+    const mid = w / 2;
+    const halves = [
+      { x: 8, w: mid - 12, cell: 15, color: C.s1, label: '4.38 µm', area: '19.18 µm²', res: '8144 × 5424' },
+      { x: mid + 4, w: w - mid - 12, cell: 21, color: C.s5, label: '5.94 µm', area: '35.28 µm²', res: '6084 × 4070' }
+    ];
+    halves.forEach(function (hh, hi) {
+      rr(ctx, hh.x, 6, hh.w, h - 12, 5);
+      ctx.fillStyle = withA(hh.color, .03); ctx.fill();
+      ctx.strokeStyle = withA(hh.color, .18); ctx.lineWidth = 1; ctx.stroke();
+      tx(ctx, hh.label, hh.x + 7, 16, 8, hh.color, 'left', 600);
+      tx(ctx, hh.area, hh.x + hh.w - 7, 16, 6, C.dim, 'right');
+      const cols = 6, rows = 4;
+      const gw = cols * hh.cell + (cols - 1) * 2;
+      const gh = rows * hh.cell + (rows - 1) * 2;
+      const gx = hh.x + (hh.w - gw) / 2;
+      const gy = 26 + (h - 40 - gh) / 2;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const px = gx + c * (hh.cell + 2);
+          const py = gy + r * (hh.cell + 2);
+          const hot = (r === 1 && c === 2);
+          rr(ctx, px, py, hh.cell, hh.cell, 2);
+          ctx.fillStyle = hot ? withA(hh.color, .32) : withA(hh.color, .08);
+          ctx.fill();
+          ctx.strokeStyle = hot ? withA(hh.color, .75) : withA(hh.color, .26);
+          ctx.lineWidth = 1; ctx.stroke();
+          if (hot) {
+            const ph = (t % 1800) / 1800;
+            ctx.beginPath();
+            ctx.arc(px + hh.cell / 2, py + hh.cell / 2, hh.cell * (.3 + ph * .8), 0, Math.PI * 2);
+            ctx.strokeStyle = withA(hh.color, .5 * (1 - ph));
+            ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      }
+      tx(ctx, hh.res, hh.x + hh.w / 2, h - 7, 5.8, C.dim, 'center');
+      // photon
+      const ph = (t / 2400 + hi * .5) % 1;
+      const px = gx + 2 * (hh.cell + 2) + hh.cell / 2;
+      const py = gy + 1 * (hh.cell + 2) + hh.cell / 2;
+      const sy = 26 + (1 - ph) * (py - 26);
+      ctx.beginPath();
+      ctx.arc(px, sy, 1.8, 0, Math.PI * 2);
+      ctx.fillStyle = withA(C.cyan, .9);
+      ctx.shadowColor = C.cyan; ctx.shadowBlur = 6;
+      ctx.fill(); ctx.shadowBlur = 0;
+    });
+    line(ctx, mid, 10, mid, h - 10, 'rgba(148,163,184,.12)', 1, [3, 4]);
+  }
+
+  /* =========================================================================
+     08 / ACT 09 · IMX410 吞吐
+     ========================================================================= */
+  function drawThroughput(t) {
+    const cv = $('#tpCv');
+    if (!cv) return;
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (w < 300 || h < 180) return;
+    const rows = [
+      { name: 'BM PYXIS 6K', v: 948, pct: 95, col: C.s1, note: '95%' },
+      { name: 'Z CAM E2-F6 II', v: 931, pct: 94, col: C.s1, note: '94%' },
+      { name: 'S1M2E 2.4:1 60p', v: '871–925', pct: 88, col: C.purple, note: '88–93%' },
+      { name: 'S5M2X mode 11', v: 871, pct: 88, col: C.good, note: '88%' },
+      { name: 'S5M2X 6K30', v: 742, pct: 75, col: C.s5, note: '75%' },
+      { name: 'S5M2 6K30', v: 742, pct: 75, col: C.dim, note: '75%' }
+    ];
+    const labelW = Math.min(122, w * .25);
+    const valueW = 76;
+    const left = labelW + 8, right = w - valueW;
+    const top = 24, bottom = h - 22;
+    const rowH = (bottom - top) / rows.length;
+    const p = easeOut(clamp((t - 120) / 1200, 0, 1));
+
+    // grid
+    [0, .25, .5, .75, 1].forEach(function (f) {
+      const x = left + (right - left) * f;
+      line(ctx, x, top - 4, x, bottom + 2, 'rgba(148,163,184,.10)', 1, f === 1 ? [3, 3] : []);
+      tx(ctx, Math.round(f * 100) + '%', x, bottom + 10, 5.6, f === 1 ? C.badh : C.dim, 'center');
+    });
+    // 100% wall
+    line(ctx, right, top - 8, right, bottom + 2, withA(C.bad, .7), 1.2, [4, 3]);
+    tx(ctx, '994.2 Mpix/s', right, 8, 6, C.badh, 'right', 500);
+
+    rows.forEach(function (r, i) {
+      const cy = top + rowH * i + rowH / 2;
+      const bh = Math.min(15, rowH * .42);
+      tx(ctx, r.name, 8, cy, 6.8, i === 4 ? C.s5h : C.muted, 'left', i === 4 ? 600 : 400);
+      // track
+      rr(ctx, left, cy - bh / 2, right - left, bh, 3);
+      ctx.fillStyle = 'rgba(148,163,184,.045)'; ctx.fill();
+      // bar
+      const bw = (right - left) * (r.pct / 100) * p;
+      rr(ctx, left, cy - bh / 2, Math.max(1, bw), bh, 3);
+      ctx.fillStyle = withA(r.col, .72); ctx.fill();
+      if (i === 2) {
+        // range 88-93
+        const br = (right - left) * (.93) * p;
+        rr(ctx, left, cy - bh / 2, Math.max(1, br), bh, 3);
+        ctx.fillStyle = withA(r.col, .18); ctx.fill();
+      }
+      tx(ctx, r.note, right + 6, cy, 6.2, r.col, 'left', 600);
+      tx(ctx, String(r.v), right + 48, cy, 5.8, C.dim, 'left');
+    });
+    // annotation for 6K30
+    const y6 = top + rowH * 4 + rowH / 2;
+    tx(ctx, '产品档', right - 26, y6 - 12, 5.6, C.badh, 'center');
+  }
+
+  /* =========================================================================
+     09 / ACT 11 · 同源分叉
+     ========================================================================= */
+  function bezPoint(p0, p1, p2, p3, u) {
+    const v = 1 - u;
+    return {
+      x: v * v * v * p0.x + 3 * v * v * u * p1.x + 3 * v * u * u * p2.x + u * u * u * p3.x,
+      y: v * v * v * p0.y + 3 * v * v * u * p1.y + 3 * v * u * u * p2.y + u * u * u * p3.y
+    };
+  }
+  function drawFinal(t) {
+    const cv = $('#finalCv');
+    if (!cv) return;
+    const ctx = prep(cv);
+    const w = cv._w, h = cv._h;
+    if (w < 300 || h < 200) return;
+    const root = { x: 46, y: h / 2 };
+    const endTop = { x: w - 74, y: h * .22 };
+    const endBot = { x: w - 74, y: h * .78 };
+    const c1 = { x: w * .28, y: h / 2 };
+    const c2 = { x: w * .48, y: h * .16 };
+    const c3 = { x: w * .28, y: h / 2 };
+    const c4 = { x: w * .48, y: h * .84 };
+
+    // faint grid
+    for (let i = 1; i < 5; i++) {
+      line(ctx, 0, (h * i) / 5, w, (h * i) / 5, 'rgba(148,163,184,.045)', 1);
+    }
+    // curves
+    ctx.save();
+    ctx.strokeStyle = withA(C.s1, .7); ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(root.x, root.y); ctx.bezierCurveTo(c1.x, c1.y, c2.x, c2.y, endTop.x, endTop.y); ctx.stroke();
+    ctx.strokeStyle = withA(C.s5, .7);
+    ctx.beginPath(); ctx.moveTo(root.x, root.y); ctx.bezierCurveTo(c3.x, c3.y, c4.x, c4.y, endBot.x, endBot.y); ctx.stroke();
+    ctx.restore();
+
+    // moving particles
+    for (let k = 0; k < 3; k++) {
+      const u = ((t / 2600) + k / 3) % 1;
+      const pt = bezPoint(root, c1, c2, endTop, u);
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = C.s1h; ctx.shadowColor = C.s1h; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
+      const pb = bezPoint(root, c3, c4, endBot, u);
+      ctx.beginPath(); ctx.arc(pb.x, pb.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = C.s5h; ctx.shadowColor = C.s5h; ctx.shadowBlur = 8; ctx.fill(); ctx.shadowBlur = 0;
+    }
+
+    // root node
+    halo(ctx, root.x, root.y, 34, C.good, .12);
+    rr(ctx, root.x - 22, root.y - 22, 44, 44, 8);
+    ctx.fillStyle = withA(C.good, .09); ctx.fill();
+    ctx.strokeStyle = withA(C.good, .5); ctx.lineWidth = 1; ctx.stroke();
+    tx(ctx, 'AF', root.x, root.y - 5, 9, C.goodh, 'center', 700);
+    tx(ctx, 'TREE', root.x, root.y + 7, 5.6, C.muted, 'center', 500);
+    tx(ctx, 'SAME ROOT', root.x, root.y + 34, 6, C.dim, 'center', 500);
+
+    // product end nodes
+    const topNode = { x: endTop.x, y: endTop.y };
+    const botNode = { x: endBot.x, y: endBot.y };
+    rr(ctx, topNode.x - 38, topNode.y - 17, 76, 34, 6);
+    ctx.fillStyle = withA(C.s1, .08); ctx.fill();
+    ctx.strokeStyle = withA(C.s1, .45); ctx.lineWidth = 1; ctx.stroke();
+    tx(ctx, 'S1R2', topNode.x, topNode.y - 4, 9, C.s1h, 'center', 700);
+    tx(ctx, 'PDAF-first', topNode.x, topNode.y + 8, 6, C.muted, 'center');
+
+    rr(ctx, botNode.x - 38, botNode.y - 17, 76, 34, 6);
+    ctx.fillStyle = withA(C.s5, .08); ctx.fill();
+    ctx.strokeStyle = withA(C.s5, .45); ctx.lineWidth = 1; ctx.stroke();
+    tx(ctx, 'S5M2X', botNode.x, botNode.y - 4, 9, C.s5h, 'center', 700);
+    tx(ctx, 'video-first', botNode.x, botNode.y + 8, 6, C.muted, 'center');
+
+    // 0x48 rail on right
+    const railX = w - 18;
+    line(ctx, railX, endTop.y, railX, endBot.y, withA(C.good, .3), 1, [3, 4]);
+    rr(ctx, railX - 13, h / 2 - 15, 26, 30, 4);
+    ctx.fillStyle = withA(C.good, .08); ctx.fill();
+    ctx.strokeStyle = withA(C.good, .4); ctx.lineWidth = 1; ctx.stroke();
+    tx(ctx, '0x48', railX, h / 2 - 3, 6.4, C.goodh, 'center', 600);
+    tx(ctx, 'READ', railX, h / 2 + 7, 4.6, C.muted, 'center');
+    line(ctx, endTop.x + 38, endTop.y, railX - 13, endTop.y, withA(C.good, .25), 1, [2, 3]);
+    line(ctx, endBot.x + 38, endBot.y, railX - 13, endBot.y, withA(C.good, .25), 1, [2, 3]);
+
+    tx(ctx, '同一棵树', w * .5, 14, 6.2, C.dim, 'center', 500);
+    tx(ctx, '两种产品人格', w * .5, h - 10, 6.2, C.dim, 'center', 500);
+  }
+
+  /* =========================================================================
+     10 / 分幕、播放、UI
+     ========================================================================= */
+  const CHAPTERS = [
+    { short: '两台机器', full: '两台机器：S1R2 与 S5M2X' },
+    { short: '同源剪法', full: '同源代码：两个剪法' },
+    { short: '对焦架构', full: '对焦架构：PDAF 主 vs DFD 主' },
+    { short: '参数对比', full: '参数级对比：同 / 旧 / 缺' },
+    { short: '四个差距', full: '四个差距：红 / 黄 / 绿' },
+    { short: '破解路径', full: '破解路径：EL3 vs 0x48' },
+    { short: '0x48 协议', full: '0x48：64 位地址读的帧结构' },
+    { short: '硬件对比', full: '硬件：44.3 MP vs 24.2 MP' },
+    { short: '能力对比', full: '能力：吞吐、像素与硬墙' },
+    { short: '结论', full: '结论：能学 / 不能学 / 要想清楚' },
+    { short: '一句话', full: '一句话：同源，不同剪法' }
+  ];
+  const DURATIONS = [16000, 16000, 18000, 17000, 16000, 17000, 18000, 15000, 17000, 18000, 16000];
+  const app = $('#app');
+  const stage = $('#stage');
+  const scenes = $$('.scene');
+  const chapterWrap = $('#chapters');
+  const playBtn = $('#playBtn');
+  const playText = $('#playText');
+  const prevBtn = $('#prevBtn');
+  const nextBtn = $('#nextBtn');
+  const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  let idx = 0;
+  let elapsed = 0;
+  let playing = true;
+  let ended = false;
+  let lastTs = 0;
+  let uiTs = 0;
+  let lastAuto = '';
+  let openOverlayEl = null;
+  let overlayWasPlaying = false;
+  let overlayToken = 0;
+  let touchStartX = 0, touchStartY = 0, touchTracking = false;
+
+  const drawFns = [drawSensors, drawDiff, drawFocus, null, null, drawRoot, drawUsb, drawPitch, drawThroughput, null, drawFinal];
+  const chapterEls = [];
+
+  CHAPTERS.forEach(function (c, i) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chapter';
+    b.setAttribute('aria-label', c.full);
+    b.innerHTML = '<span class="ch-idx">' + pad2(i + 1) + '</span><span class="ch-name">' + c.short + '</span><i class="fill"></i>';
+    b.addEventListener('click', function () { activateScene(i); });
+    chapterWrap.appendChild(b);
+    chapterEls.push(b);
+  });
+
+  function updateTransport() {
+    playBtn.dataset.state = ended ? 'ended' : (playing ? 'playing' : 'paused');
+    playText.textContent = ended ? '重播' : (playing ? '暂停' : '播放');
+    playBtn.setAttribute('aria-label', ended ? '重新播放' : (playing ? '暂停自动播放' : '继续自动播放'));
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === scenes.length - 1;
+    app.classList.toggle('is-paused', !playing);
+  }
+  function updateChapters() {
+    const dur = DURATIONS[idx] || 16000;
+    for (let i = 0; i < chapterEls.length; i++) {
+      const b = chapterEls[i];
+      const cur = i === idx;
+      b.classList.toggle('is-current', cur);
+      b.classList.toggle('is-done', i < idx);
+      const fill = b.querySelector('.fill');
+      if (fill) {
+        const p = i < idx ? 100 : cur ? clamp((elapsed / dur) * 100, 0, 100) : 0;
+        fill.style.width = p.toFixed(1) + '%';
+      }
+      if (cur) b.setAttribute('aria-current', 'step');
+      else b.removeAttribute('aria-current');
+    }
+    const now = $('#chapterNow');
+    if (now) now.innerHTML = '<b>' + pad2(idx + 1) + '</b><span>/</span>' + CHAPTERS[idx].full;
+  }
+  function updateAutoReadout() {
+    let txt;
+    if (ended) txt = 'ENDED · R 重播';
+    else if (!playing) txt = 'PAUSED · SPACE 继续';
+    else {
+      const left = Math.max(0, (DURATIONS[idx] || 16000) - elapsed) / 1000;
+      txt = 'AUTO · NEXT 00:' + pad2(Math.ceil(left));
+    }
+    if (txt !== lastAuto) {
+      lastAuto = txt;
+      const el = $('#autoReadout');
+      if (el) el.innerHTML = '<i class="live-dot"></i>' + txt;
+    }
+  }
+
+  const DEFAULT_BYTE_INFO = '点击任意字节查看字段。这是读 <code>0x08200000</code> 的成功帧，应答 <code>E0 03 1F AA</code>（<code>mov x0, xzr</code>）。';
+  function resetExtras() {
+    $$('.prow.open').forEach(function (p) {
+      p.classList.remove('open');
+      const b = p.querySelector('.pmain');
+      if (b) b.setAttribute('aria-expanded', 'false');
+      const d = p.querySelector('.pdetail');
+      if (d) d.style.maxHeight = '0px';
+    });
+    $$('.crop-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.keep === '80'); });
+    const crop = $('#cropIn');
+    if (crop) crop.style.setProperty('--keep', '80%');
+    const info = $('#byteInfo');
+    if (info) info.innerHTML = DEFAULT_BYTE_INFO;
+    $$('.byte.pulse').forEach(function (b) { b.classList.remove('pulse'); });
+  }
+
+  function activateScene(index, options) {
+    options = options || {};
+    index = clamp(index, 0, scenes.length - 1);
+    scenes.forEach(function (s) {
+      s.classList.remove('is-active');
+      s.setAttribute('aria-hidden', 'true');
+    });
+    void stage.offsetWidth;
+
+    idx = index;
+    elapsed = 0;
+    ended = false;
+    lastTs = performance.now();
+    if (!options.keep) playing = true;
+
+    const current = scenes[idx];
+    current.classList.add('is-active');
+    current.setAttribute('aria-hidden', 'false');
+    current.scrollTop = 0;
+    resetExtras();
+
+    try {
+      if (history && history.replaceState) history.replaceState(null, '', '#act-' + (idx + 1));
+    } catch (err) { /* file:// 下忽略 */ }
+
+    updateTransport();
+    updateChapters();
+    updateAutoReadout();
+
+    requestAnimationFrame(function () {
+      if (idx !== index) return;
+      const fn = drawFns[idx];
+      if (fn) fn(0);
+    });
+  }
+
+  function goRelative(delta) {
+    const next = clamp(idx + delta, 0, scenes.length - 1);
+    if (next !== idx) activateScene(next);
+  }
+  function finishPlayback() {
+    elapsed = DURATIONS[idx] || 16000;
+    ended = true;
+    playing = false;
+    app.classList.add('is-paused');
+    updateTransport();
+    updateChapters();
+    updateAutoReadout();
+  }
+  function togglePlayback() {
+    if (ended) { activateScene(0); return; }
+    playing = !playing;
+    lastTs = performance.now();
+    app.classList.toggle('is-paused', !playing);
+    updateTransport();
+    updateAutoReadout();
+  }
+  function pauseForInteraction() {
+    if (playing) {
+      playing = false;
+      lastTs = performance.now();
+      updateTransport();
+      updateAutoReadout();
+    }
+  }
+
+  function tick(now) {
+    if (!lastTs) lastTs = now;
+    const dt = Math.min(now - lastTs, 90);
+    lastTs = now;
+
+    if (playing) {
+      elapsed += dt;
+      if (elapsed >= (DURATIONS[idx] || 16000)) {
+        if (idx < scenes.length - 1) {
+          activateScene(idx + 1, { keep: true });
+          requestAnimationFrame(tick);
+          return;
+        }
+        finishPlayback();
+      }
+    }
+
+    const fn = drawFns[idx];
+    if (fn) fn(elapsed);
+
+    if (now - uiTs > 120) {
+      updateChapters();
+      updateAutoReadout();
+      uiTs = now;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* =========================================================================
+     11 / 交互：参数表、裁剪演示、字节、弹层、键盘
+     ========================================================================= */
+  $$('.pmain').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const row = btn.closest('.prow');
+      if (!row) return;
+      const detail = row.querySelector('.pdetail');
+      const open = row.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (detail) detail.style.maxHeight = open ? detail.scrollHeight + 'px' : '0px';
+      pauseForInteraction();
+      if (open) {
+        window.setTimeout(function () {
+          if (row.classList.contains('open') && detail) detail.style.maxHeight = detail.scrollHeight + 'px';
+        }, 430);
+      }
+    });
+  });
+
+  $$('.crop-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      $$('.crop-btn').forEach(function (b) { b.classList.toggle('on', b === btn); });
+      const crop = $('#cropIn');
+      if (crop) crop.style.setProperty('--keep', (btn.dataset.keep || '80') + '%');
+      pauseForInteraction();
+    });
+  });
+
+  $$('#reqGrid .byte').forEach(function (el) {
+    el.addEventListener('click', function () {
+      $$('#reqGrid .byte').forEach(function (b) { b.classList.remove('pulse'); });
+      el.classList.add('pulse');
+      const info = $('#byteInfo');
+      if (info) info.innerHTML = el.getAttribute('data-info') || DEFAULT_BYTE_INFO;
+      pauseForInteraction();
+    });
+  });
+
+  const overlay = $('#evidenceOverlay');
+  function openOverlay(el) {
+    if (!el || openOverlayEl) return;
+    openOverlayEl = el;
+    overlayWasPlaying = playing && !ended;
+    if (playing) {
+      playing = false;
+      app.classList.add('is-paused');
+      updateTransport();
+      updateAutoReadout();
+    }
+    el.hidden = false;
+    requestAnimationFrame(function () { el.classList.add('open'); });
+    const close = el.querySelector('.notes-close');
+    if (close) close.focus();
+  }
+  function closeOverlay() {
+    if (!openOverlayEl) return;
+    const el = openOverlayEl;
+    openOverlayEl = null;
+    const token = ++overlayToken;
+    el.classList.remove('open');
+    window.setTimeout(function () {
+      if (token !== overlayToken) return;
+      el.hidden = true;
+      if (overlayWasPlaying && !ended) {
+        playing = true;
+        lastTs = performance.now();
+        app.classList.remove('is-paused');
+        updateTransport();
+        updateAutoReadout();
+      }
+      overlayWasPlaying = false;
+    }, 230);
+  }
+  const notesBtn = $('#notesBtn');
+  const notesBtnBottom = $('#notesBtnBottom');
+  if (notesBtn) notesBtn.addEventListener('click', function () { openOverlay(overlay); });
+  if (notesBtnBottom) notesBtnBottom.addEventListener('click', function () { openOverlay(overlay); });
+  const evidenceClose = $('#evidenceClose');
+  const evidenceOk = $('#evidenceOk');
+  if (evidenceClose) evidenceClose.addEventListener('click', closeOverlay);
+  if (evidenceOk) evidenceOk.addEventListener('click', closeOverlay);
+  if (overlay) overlay.addEventListener('click', function (e) { if (e.target === overlay) closeOverlay(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (openOverlayEl) {
+      if (e.key === 'Escape') { e.preventDefault(); closeOverlay(); }
+      return;
+    }
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+    if (e.code === 'Space') {
+      if (tag === 'button' || tag === 'a') return;
+      e.preventDefault();
+      togglePlayback();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault(); goRelative(1);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault(); goRelative(-1);
+    } else if (e.key === 'r' || e.key === 'R') {
+      e.preventDefault(); activateScene(0);
+    } else if (e.key === 'Home') {
+      e.preventDefault(); activateScene(0);
+    } else if (e.key === 'End') {
+      e.preventDefault(); activateScene(scenes.length - 1);
+    } else if (/^[0-9]$/.test(e.key)) {
+      e.preventDefault();
+      const n = Number(e.key);
+      const target = n === 0 ? 9 : n - 1;
+      if (target < scenes.length) activateScene(target);
+    } else if (e.key === '-' || e.key === '_') {
+      e.preventDefault(); activateScene(10);
+    }
+  });
+
+  // 触屏左右滑：表格/字节网格内不抢手势
+  if (stage) {
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) return;
+      const t = e.touches[0];
+      if (t.target && t.target.closest && t.target.closest('.ptable,.hw-table,.byte-grid,.chapter')) {
+        touchTracking = false;
+        return;
+      }
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      touchTracking = true;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (!touchTracking) return;
+      touchTracking = false;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (Math.abs(dx) > 70 && Math.abs(dy) < 55) goRelative(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      $$('canvas').forEach(function (cv) { cv._w = -1; });
+      const fn = drawFns[idx];
+      if (fn) fn(elapsed);
+      $$('.prow.open .pdetail').forEach(function (d) { d.style.maxHeight = d.scrollHeight + 'px'; });
+    }, 120);
+  });
+
+  /* =========================================================================
+     12 / 启动
+     ========================================================================= */
+  let start = 0;
+  const m = (location.hash || '').match(/^#act-(\d+)$/);
+  if (m) {
+    const n = Number(m[1]) - 1;
+    if (n >= 0 && n < scenes.length) start = n;
+  }
+  updateTransport();
+  activateScene(start);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

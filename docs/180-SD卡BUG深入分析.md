@@ -52,7 +52,7 @@ CMD6 function group 1（Access Mode / Bus Speed Mode）编码，SD 物理层规�
 - SD 规范 4.3.10 "Switch Function Command"、Table 4-11 的 Access Mode 组（[SD Physical Layer Simplified Spec v9.00](https://www.sdcard.org/cms/wp-content/themes/sdcard-org/dl.php?f=Part1_Physical_Layer_Simplified_Specification_Ver9.00.pdf)）；
 - `sdmmc-protocol` 0.5.4 的 CMD6 帮助函数明确写着 "0 = default/SDR12, 1 = high-speed/SDR25, 2 = SDR50, 3 = SDR104, 4 = DDR50"（[docs.rs](https://docs.rs/sdmmc-protocol/0.5.4/sdmmc_protocol/cmd/fn.cmd6_sd_access_mode.html)）；
 - `sdmmc-core` 的 Rust 枚举逐项给出 `Sdr25 = 0x1, Sdr50 = 0x2, Sdr104 = 0x3`（[docs.rs 源码](https://docs.rs/sdmmc-core/0.5.0/src/sdmmc_core/command/class/class10/cmd6/arg/access_mode.rs.html)）；
-- Linux 邮件列表亦指出 UHS-I 的 SDR50/SDR104/DDR50 是 "function group 1 bits 2–4"（[lore.kernel.org](https://lore.kernel.org/all/agg8f-Q_RnVI9Gyl@nxa18884-linux.ap.freescale.net/T/#u)）。
+- Linux 邮件列表亦指出 UHS-I 的 SDR50/SDR104/DDR50 是 "function group 1 bits 2–4"（lore.kernel.org 讨论串）。
 
 > 179 用的 "0=SDR12,1=SDR25,2=SDR50,3=SDR104,4=DDR50" 其实就是这张表；它错在把 **内部档位** 当成了 access mode。
 

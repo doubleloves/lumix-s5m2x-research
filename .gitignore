@@ -37,6 +37,9 @@ vmlinux*
 keys/
 *KEY*
 !docs/216-sys_key_service2函数体逆向.md
+# the blind-key scanner is a tool, not key material (audited: no key bytes)
+!tools/blindkey/
+!tools/blindkey/**
 *.key
 *.pem
 *.pfx

@@ -1,0 +1,12 @@
+# local sensitive outputs -- never commit these
+window.bin
+window.bin.json
+*.key
+key*.txt
+scan*.json
+*.log
+
+# python
+__pycache__/
+*.pyc
+.venv/

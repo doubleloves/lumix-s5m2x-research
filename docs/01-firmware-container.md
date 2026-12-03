@@ -55,7 +55,7 @@ Offsets are relative to the start of the file. All integers are little-endian.
 | 0x00 | 4 | char[4] | `UPD\0` | magic | `[code-proven]` |
 | 0x04 | 4 | u32 | `0x00000200` | outer header length; also the start of the signed region | `[code-proven]` |
 | 0x08 | 4 | u32 | `0x00000200` | repeated header length (unused by the parser we tested) | `[code-proven]` |
-| 0x0C | 8 | char[8] | `MC8223X\0` | **platform code**, not the marketing model name. S5 = `MC801`, S5M2 = `MC8223`, S9 = `MC8259`, S1M2 = `MC8243` | `[code-proven]` |
+| 0x0C | 8 | char[8] | `MC8223X\0` | **platform code**, not the marketing model name. S5 = `MC801`, S5M2 = `MC8223`, S1M2 = `MC8243` | `[code-proven]` |
 | 0x14 | 8 | u8[8] | 0 | reserved | `[code-proven]` |
 | 0x1C | 2 | u16 | `0x0274` | version word #1 (`0x0274` = V2.7.4; the low nibble is the "iteration" digit) | `[code-proven]` |
 | 0x1E | 2 | u16 | `0x0274` | version word #2 — **must equal #1** | `[code-proven]` |
@@ -213,7 +213,7 @@ P[i] = state ^ C[i-1]        (C[-1] = IV)
 
 The key is **per-platform, not per-component**. The DC-S5 key (`194364775255595d04e48de2b15e5c2c`) is
 public and decrypts all 41 encrypted S5 components (SHA-256 match 41/41). The same key does **not** work
-on MC8223/MC8259/MC8243 — 157 encrypted components tested, 0 hits — and no MC8xxx key has been found in
+on MC8223/MC8243 — 157 encrypted components tested, 0 hits — and no MC8xxx key has been found in
 any public source. `[code-proven]` for S5; `[observed]` for the negative MC8xxx result.
 
 > `flags` is not a reliable oracle for "is this encrypted?" on every platform (an early tooling note said
@@ -283,7 +283,6 @@ your own SHA-256 in the directory, and let the policy byte carry you past the si
 | MC801 (S5) | `UPD\0` | `MC801` | `0x02C0` (V2.9?) | 59 | TOC start and record size identical; `program.logical = 0x80000` |
 | MC8223 (S5M2) | `UPD\0` | `MC8223` | `0x0250` | 58 | same layout as S5M2X, different `program` size |
 | MC8223X (S5M2X) | `UPD\0` | `MC8223X` | `0x0274` | 58 | subject of this document |
-| MC8259 (S9) | `UPD\0` | `MC8259` | `0x0210` | 58 | same layout |
 | MC8243 (S1M2) | `UPD\0` | `MC8243` | `0x0150` | 62 | same layout |
 
 The `logical` addresses of `loader1` (`0x0`) and `program` (`0x80000`) are **identical across the S5,

@@ -6,7 +6,7 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **Chinese research series — four batches, 93 reports.** Full index: [docs/README.md](docs/README.md)
+> **Chinese research series — five batches, 123 reports.** Full index: [docs/README.md](docs/README.md)
 > and [docs/INDEX.md](docs/INDEX.md).
 > *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
 > IMX410 readout modes, colour-pipeline diff, hidden features.
@@ -22,7 +22,12 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 > (and the address bug that made the first version silently useless); the **EL3/SMC** entry point;
 > 32-bit DRAM aliasing; EEPROM backup forensics (`policy=1` confirmed); an **8-byte SD-driver fix**;
 > and a survey of public work on this generation.
-> Four interactive explainers live in [visual/](visual/), eleven figures in [images/](images/).
+> *Batch 5 (2026-12-03, 30 reports)* — the **0x48 64-bit physical-address read** (4 bytes per
+> transaction, verified on hardware), a **16 KiB blind key-window sweep** that closes the loop,
+> the **factory `.upd` early-boot full-partition reflash channel** (correcting “no recovery channel”),
+> 27-version feature archaeology (zero removals), 510 TCBs measured, a de-Linux-ification study,
+> the 12-part system framework, and a from-zero-to-cracked workflow trilogy.
+> Five interactive explainers live in [visual/](visual/), eleven figures in [images/](images/).
 
 ---
 
@@ -33,9 +38,10 @@ attack surface: how the update container is built, how the flash is laid out, wh
 kernel source actually contains, and which interfaces are reachable from a PC, a memory card or a USB
 device.
 
-It ends at **two independent write primitives** — arbitrary plaintext to arbitrary flash addresses
+It has **two independent write primitives** — arbitrary plaintext to arbitrary flash addresses
 through the update container, and a settings-partition write through the camera's own config import,
-both verified on hardware — and stops short of code execution on the device. The second one turned out
+both verified on hardware — plus a slow **4-byte read primitive** (`0x48`, ~429 B/s), and stops short
+of code execution on the device. The second one turned out
 to be a **write-policy bypass**: it changes settings that the camera's own `0x9403` write command refuses.
 
 There is also a purely **offline + emulator** branch: the real S5M2X firmware boots to the camera's
@@ -51,15 +57,14 @@ own body, most of it is read-only or fully reversible, and the destructive steps
 L0  download + unpack firmware                      ✅
 L1  write arbitrary flash (any address, plaintext)  ✅  ← we are here
 L2  execute custom code (on the device)             ❌
-L3  read arbitrary memory (read primitive)          ❌
+L3  read arbitrary memory (read primitive)          ◐  0x48: 4 B/read, ~429 B/s
 L4  fully decrypt the firmware                      ✅  offline; keys withheld (docs/127, docs/199)
 ```
 
-> **The core conclusion:** *"We now have two independent persistent flash write primitives. What we still
-> lack is a read primitive — that is the single missing piece."* In the MC8xxx generation the bottleneck is
-> not *"can we write"* but *"what do we write"*: we can place plaintext at any flash address, and we can
-> rewrite the settings partition, but we cannot read the existing contents, so read-modify-write is still
-> impossible.
+> **The core conclusion (updated 2026-12-03):** *"We now have two independent persistent flash write
+> primitives, and a read primitive has appeared."* `0x48` reads 4 bytes at an arbitrary 64-bit physical
+> address (~429 B/s) — enough for targeted reads, far too slow for bulk dumps: 16 KiB took 35 sessions
+> and about 11 minutes. The bottleneck has moved from *"cannot read"* to *"reads too slowly"*.
 
 ---
 
@@ -71,12 +76,12 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | White-box coverage | ✅ every image | RTOS / U-Boot / Linux kernel / two rootfs / application / NPU models |
 | Version comparison | ✅ byte-exact | S5M2X 13 × S5M2 14; core NR and LUT pipelines show **0 differences** |
 | Write primitives | ✅ two | arbitrary flash address (policy-gated) + settings partition (no gate) |
-| Read primitive | ❌ | every remaining path ends here |
+| Read primitive | ◐ 4 bytes/read | `0x48`: arbitrary 64-bit physical address, ~429 B/s — targeted reads only |
 | Code execution on device | ❌ | runtime patching works in the emulator, not on hardware |
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
-| Recovery channel | ❌ **none** | no UPD combo, no bootloader USB download; a corrected U-Boot SD-boot patch exists but is not a recovery channel |
-| Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 93 public | numbered 126–229 (1–125 are earlier internal records, not published) |
+| Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
+| Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
+| Reports | ✅ 123 public | numbered 126–250 (1–125 are earlier internal records, not published) |
 
 ---
 
@@ -137,25 +142,33 @@ frequency-domain zero, and 10-bit quantisation.
 → [docs/190](docs/190-V-Log色度降噪深挖.md), [docs/197](docs/197-寻找S5M2X-1.0固件.md),
 [docs/200](docs/200-S5M2各版本V-Log-CNR.md), [docs/187](docs/187-G9M2画质劣化调查.md)
 
-### 3.5 There is no recovery channel
+### 3.5 Recovery: what does not exist, and what does (corrected 2026-12-03)
+
+**The conclusion has two halves: there is still no channel that can rescue `loader1` / `compress_pr`; but
+the early RTOS boot path contains a factory `.upd` full-partition reflash channel that can rescue Linux /
+rootfs / `program` bricks.**
 
 | Channel you might assume | Reality |
 |---|---|
-| UPD key combo / boot-time button | **None.** U-Boot runs `bootdelay = -2`, `bootcmd` is a fixed string with no branches; `fastboot` / `dfu` / `button` / `gpio` / `recovery` match zero strings |
+| UPD key combo / boot-time button | **Not a general recovery entry.** U-Boot runs `bootdelay = -2`, `bootcmd` is a fixed string with no branches; `fastboot` / `dfu` / `button` / `gpio` / `recovery` match zero strings |
 | Bootloader-level USB download | **None.** No DFU, no fastboot, no UMS |
 | Service mode | Only an event gate inside psm — **not** an independent recovery entry |
-| Physical UART | **The only live channel** — and `usio_uart@e700070` is `disabled` in the factory DTB |
+| Physical UART | **The only live debug channel** — and `usio_uart@e700070` is `disabled` in the factory DTB |
+| **Factory `.upd` scan during early RTOS boot (new)** | **Exists.** VA `0x11D3BE710` (S5M2X V2.7) scans `a:\%s.upd` / `a:\%se.upd`, calls the full-partition executor and zeroes its version threshold; 154/154 instructions are identical to S5M2 V3.7. Trigger: SD card inserted + drive dial in position 6 + AF-ON + Playback + GPIO `0x89==1` |
 
-The consequence is blunt: **the updater itself lives inside `compress_pr`**. If that 16 MiB component's LZ4
-container is damaged — while packing, while writing, or on power loss — the RTOS side only checks "LZ4 is
-valid and the output length matches the header". Any failure is a silent `b .` spin: no UI, no update menu,
-no serial error. **From the user's point of view, that is a brick.**
+**⚠️ The boundary:** the channel itself lives inside `compress_pr`. Corrupt `compress_pr` and the channel
+disappears with it; power loss while writing `loader1` is equally fatal. **It is a recovery channel for
+"Linux / rootfs / program bricks", not for "compress_pr / loader1 bricks".**
+→ [docs/249](docs/249-原厂upd紧急刷写通道验证.md)
 
-That is exactly what the emulator shows when `compress_pr` is deliberately corrupted: RTOS spins on one
-instruction, the Linux kernel still comes up, and user space stalls waiting for RTOS — no camera process
-ever starts. → [docs/177](docs/177-模拟器剩余验证.md), [docs/175](docs/175-真机改动变砖风险评估.md)
+The original consequence still holds: **the updater itself lives inside `compress_pr`**. If that 16 MiB
+component's LZ4 container is damaged — while packing, while writing, or on power loss — the RTOS side only
+checks "LZ4 is valid and the output length matches the header". Any failure is a silent `b .` spin: no UI,
+no update menu, no serial error. **From the user's point of view, that is a brick.** That is exactly what
+the emulator shows when `compress_pr` is deliberately corrupted → [docs/177](docs/177-模拟器剩余验证.md),
+[docs/175](docs/175-真机改动变砖风险评估.md)
 
-**Batch 4 built the missing piece — and then found the bug in it.** The 409 B SD-first U-Boot script was
+**Batch 4 built the SD-boot piece — and then found the bug in it.** The 409 B SD-first U-Boot script was
 verified end-to-end in a minimal QEMU machine; its first version loaded `KERNEL.BIN` / `DTB.BI` outside
 U-Boot's known DRAM, so `fatload` was rejected and the boot silently fell back to NAND. The corrected
 addresses (`0x404000000` / `0x40C000000`) boot. It is still **not** a recovery channel: U-Boot sits on the
@@ -290,6 +303,28 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
 [docs/224](docs/224-DRAM别名探针与dump准备.md), [docs/228](docs/228-EL3入口与SMC触发方式.md),
 [docs/219](docs/219-GPU型号确认.md)
 
+### 3.13 Batch 5: 0x48 reads DRAM, the blind key sweep, and a corrected recovery story
+
+- **`0x48` takes a 64-bit physical address**: bytes `[6:14]` are one little-endian u64 PA, not a page
+  number; one transaction returns 4 bytes in ~3.1 ms. On hardware it read `0x08200000` back as
+  `0xAA1F03E0` (`mov x0, xzr`). → [docs/240](docs/240-0x48协议语义解析.md),
+  [docs/241](docs/241-S1R2如何读1.7MB不挂.md), [docs/242](docs/242-服务模式大块读命令调研.md)
+- **16 KiB is enough to find the key**: scanning the `0x4_0F9E6000` window produced 4,093 candidates,
+  exactly one hit at `+0xB90` (fingerprint `1948cf9f9517602f`), 58/58 checks passed.
+  → [docs/244](docs/244-盲扫找钥匙方法与通用脚本.md), [docs/246](docs/246-从零到破解的完整流程.md)
+- **The recovery story has two halves**: no channel can rescue `loader1` / `compress_pr`; a factory
+  `.upd` full-partition channel during early RTOS boot (VA `0x11D3BE710`, S5M2X V2.7) can rescue
+  Linux / rootfs / `program`; 154/154 instructions match S5M2 and the version threshold is zero.
+  The channel itself lives inside `compress_pr`. → [docs/249](docs/249-原厂upd紧急刷写通道验证.md)
+- **27 versions did not remove features**: 1,077 components match SHA-256 with 0 FAIL; the only net
+  removal is one `420/8-L` quality filter (16 recording modes remain; the format count stays 103→103).
+  → [docs/247](docs/247-版本更新中砍掉的功能.md)
+- **510 TCBs**: the hardware dump contains 508 application TCBs plus 2 kernel tasks missed by the
+  window; the stack area is 18.809 MiB, with 2.02% used at snapshot time (not a peak).
+  → [docs/248](docs/248-508个TCB的真机实测数据.md)
+- **De-Linux-ification is unrealistic**: 30–60 person-months, more than the maintenance it saves;
+  keep Linux and fix U-Boot / drivers instead. → [docs/250](docs/250-去Linux化与重构路线.md)
+
 ---
 
 ## 4. Two write primitives
@@ -395,13 +430,14 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 ├── README.zh-CN.md           Chinese translation
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (four batches, 93 reports)
+│   ├── README.md             Chinese series index (five batches, 123 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
 │   ├── 127..173-*.md         batches 1–2 (44 Chinese reports)
 │   ├── 174..201-*.md         batch 3 (27 Chinese reports)
-│   └── 202..229-*.md         batch 4 (23 Chinese reports)
+│   ├── 202..229-*.md         batch 4 (23 Chinese reports)
+│   └── 235..250-*.md         batch 5 (30 Chinese reports)
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
 │   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
@@ -414,12 +450,18 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── pdaf-explained.html           11-act PDAF explainer (Chinese)
 │   ├── ai-af-dataflow.html           AI-AF data-flow diagram (Chinese)
 │   ├── vlog-cnr-explained.html       9-act V-Log chroma-NR explainer (Chinese)
-│   └── sd-card-explained.html        11-act SD-card / UHS-II explainer (Chinese)
+│   ├── sd-card-explained.html        11-act SD-card / UHS-II explainer (Chinese)
+│   ├── system-explained.html         12-act system walkthrough (Chinese)
+│   └── s1r2-vs-s5m2x.html            11-act S1R2 vs S5M2X comparison (Chinese)
 ├── tools/
 │   ├── updfmt/    parse / verify / repack UPD containers
 │   ├── ptp/       minimal PTP client + capability decoder
 │   ├── exfat/     malicious-exFAT generator and offline verifier
-│   └── pico/      RP2040 mass-storage emulator, UF2 converter
+│   ├── pico/      RP2040 mass-storage emulator, UF2 converter
+│   ├── blindkey/  16 KiB blind key sweep (offline replay + on-device fetch)
+│   ├── rtosdump/  0x48 64-bit-address dumper
+│   └── ddrtrain/  DDR training / PHY-register dump
+
 └── data/          small synthetic samples (headers, record layouts)
 ```
 
@@ -427,8 +469,9 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 
 ## 8. Reproducing this
 
-Risk is cumulative. **Do not skip a tier.** The camera has no known recovery channel: a corrupt bootloader,
-`program` entry point or `compress_pr` bricks it (see [§3.5](#35-there-is-no-recovery-channel)).
+Risk is cumulative. **Do not skip a tier.** There is still no recovery channel for `loader1` /
+`compress_pr` — corrupting them bricks the camera. Linux / rootfs / `program` bricks can be rescued by
+the factory `.upd` early-boot channel described in §3.5.
 
 | Tier | What | Risk | Reversible |
 |---|---|---|---|
@@ -460,6 +503,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-02 | 160–173 (14) | emulator on real firmware, NBG/Acuity toolchain, DFD-off patch, user manual | `d835c41` |
 | 2026-12-02 | 174–201 (27) | **image-quality case closed** (V-Log CNR 148→1023), **no recovery channel**, **S5M2 key confirmed**, ≈10.6 Gbps backend, runtime memory patching, DFD/PDAF arbitration, SD-card bug | `a2d67b1` |
 | 2026-12-02 | 202–229 (23) | emulator past first screen, lens handshake, **U-Boot SD-boot patch verified and fixed**, **EL3/SMC entry**, 32-bit DRAM alias, EEPROM backup (`policy=1`), 8-byte SD-driver fix, public-work survey | `1fe1b5c` |
+| 2026-12-03 | 235–250 (30) | **0x48 64-bit read**, **blind key sweep closed**, **recovery story corrected** (factory `.upd` rescues Linux/rootfs/program), 27-version feature archaeology (0 removals), 510 TCBs, de-Linux-ification study, 12-part system framework | `PENDING` |
 
 ---
 
@@ -505,7 +549,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 
 Corrections with a source reference are very welcome — especially:
 
-* **a read primitive** — that is the whole game;
+* **a fast read primitive / bulk-dump path** — `0x48` gives 4 bytes per transaction; anything faster is worth more than a new finding;
 * **a recovery channel** — if you know any way to revive a corrupt `compress_pr`, that is worth more than any new finding;
 * the exact `ffsReadDir()` stack frame layout for the exFAT overflow,
 * whether the production DTS enables any `snrtos*` node,

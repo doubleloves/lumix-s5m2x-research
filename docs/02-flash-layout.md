@@ -185,7 +185,7 @@ cannot verify the S5M2X bytes because the components are AES-wrapped and the key
 
 * Package components with `flags = 3` are 5-round AES-128-CBC, IV from the directory.
 * On the S5 the key is public and all 41 encrypted components verify (SHA-256 41/41 after decryption).
-* On MC8223/MC8259/MC8243 the same key decrypts **nothing** (157 components, 0 hits), and no key has
+* On MC8223/MC8243 the same key decrypts **nothing** (157 components, 0 hits), and no key has
   been located: not in `program` (because it cannot be decrypted), not in the EEPROM images (469
   candidates tested), not in the RTOS `postboot` images as a raw 16-byte sequence. `[observed]`
 * Consequence: the MC8xxx `program` is opaque. This is the single biggest analytical gap in the whole
