@@ -2,11 +2,11 @@
 
 Reverse engineering notes, format documentation and tooling for the **Panasonic LUMIX DC-S5M2X**
 (platform code **MC8223X**, also sold as **S5IIX**; Milbeaut **SC2006A/B** / pvc04v, 4× Cortex-A53,
-Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
+Linux 4.19.124 + T-Kernel 1.00.01 RTOS), firmware **V2.7**.
 
 [中文版说明](README.zh-CN.md)
 
-> **Chinese research series — nine batches, 145 reports** (139 main series + 6 af-research focus reports).
+> **Chinese research series — eleven batches, 163 reports** (157 main series + 6 af-research focus reports).
 > Full index: [docs/README.md](docs/README.md) and [docs/INDEX.md](docs/INDEX.md).
 > *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
 > IMX410 readout modes, colour-pipeline diff, hidden features.
@@ -44,6 +44,18 @@ Linux 4.19.124 + ThreadX RTOS), firmware **V2.7**.
 > vs mode 23, four different gate types, `0x388100` as a qualification check, 13×5 as a geometric
 > selector), compares Sony / Nikon / Panasonic same-frame strategy, and pins the Nikon Z6 3.80 base
 > address `0x10000000` and its module layout.
+> *Batch 10 (2026-12-03, late; 11 reports + 190 / 194 updates)* — **major AF correction** (`0x374450` is an
+> aperture/F-number gate; PDAF first, DFD only when the gate fails; 194 gets an errata header and keeps its
+> original text); all five h=1 patches verified in QEMU; three SD-boot paths and the rescue matrix;
+> **no software recovery for a broken `compress_pr`**; CineD quote traced (never tested the S5M2); S1M2/G9M2
+> colour pipeline; the 180-shot burst limit.
+> *Batch 11 (2026-12-04, 7 reports)* — **HJ Shell has 185 commands, not 35**, and a **file-based debug console**
+> (boot-time SD `AUTO.TXT` + `wr` memory-to-card dumps) **works on the real body** (212 B DRAM patch, one-shot,
+> battery pull reverts). The **left-half viewfinder** narrows to the display path (changing `VdOut[18]` does
+> nothing; the 13-segment VOU register table is located, but MMIO reads need an EL3 read stub); the console-tee
+> patch is finalised; the **RTOS is a library-style T-Kernel** with three software-injection paths; and the
+> bottom layer of colour, AF/metering and AI is written down (41×19 PD grid, F8/F18 aperture gate, CC2's nine
+> matrices, 320×256 → 7×VPMN → 13×5 for AI). 374 (all non-target-model content) and 287–371 stay local.
 > Seven interactive explainers live in [visual/](visual/), twelve figures in [images/](images/).
 
 ---
@@ -58,8 +70,9 @@ device.
 It has **two independent write primitives** — arbitrary plaintext to arbitrary flash addresses
 through the update container, and a settings-partition write through the camera's own config import,
 both verified on hardware — plus a **4-byte read primitive** (`0x48`, ~512 B/s with a 260-word
-session), and stops short
-of code execution on the device. The second one turned out
+session), and **DRAM-only code execution on the real body** (one-shot, battery pull reverts it, see
+[docs/373](docs/373-真机文件式调试台首跑成功.md)); persistent / signed execution is still missing.
+The second write primitive turned out
 to be a **write-policy bypass**: it changes settings that the camera's own `0x9403` write command refuses.
 
 There is also a purely **offline + emulator** branch: the real S5M2X firmware boots to the camera's
@@ -69,12 +82,12 @@ time, a zero-risk way to *validate a patch* (see [§3.10](#310-the-emulator-a-ze
 Nothing here is a "jailbreak" for someone else's camera. Every procedure was performed on the authors'
 own body, most of it is read-only or fully reversible, and the destructive steps are explicitly marked.
 
-**Current state: L1 + L4 of L5.**
+**Current state: L1 + L2 (DRAM-only) + L4 of L5.**
 
 ```
 L0  download + unpack firmware                      ✅
 L1  write arbitrary flash (any address, plaintext)  ✅  ← we are here
-L2  execute custom code (on the device)             ❌
+L2  execute custom code (on the device)             ◐  DRAM patch only; battery pull reverts (docs/373)
 L3  read arbitrary memory (read primitive)          ◐  0x48: 4 B/read, ~512 B/s
 L4  fully decrypt the firmware                      ✅  offline; keys withheld (docs/127, docs/199)
 ```
@@ -96,11 +109,11 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | Version comparison | ✅ byte-exact | S5M2X 13 × S5M2 14; core NR and LUT pipelines show **0 differences** |
 | Write primitives | ✅ two | arbitrary flash address (policy-gated) + settings partition (no gate) |
 | Read primitive | ◐ 4 bytes/read | `0x48`: arbitrary 64-bit physical address, ~512 B/s; 4 KiB / 4 sessions / ≈8 s gets the key |
-| Code execution on device | ❌ | runtime patching works in the emulator, not on hardware |
+| Code execution on device | ◐ **DRAM only** | 373 runs a real shell auto-script + `wr` dump on hardware (212 B patch, one-shot, battery pull reverts); persistent execution still missing |
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
 | Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
 | Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 156 public | 150 main series (126–286) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
+| Reports | ✅ 163 public | 157 main series (126–286, 372–379) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
 
 ---
 
@@ -449,6 +462,40 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
 - **CineD quote corrected**: CineD never tested the S5M2/S5M2X; the wording was personal taste, not a proof.
   → [docs/275](docs/275-CineD的V-Log降噪证据溯源.md), [docs/274](docs/274-S1M2与G9M2的色彩管线对比.md)
 
+### 3.18 Batch 11: the file-based debug console, the left-half viewfinder, RTOS injection, and four bottom-layer maps
+
+- **HJ Shell has 185 commands, not 35**: 15 built-ins (table at file `0x1D61940`) + 170 externally registered
+  commands (table VA `0x11FD25D18`, count `0xAA`), including arbitrary memory/register read-write, VOU/plane/
+  AVIO debugging, EEPROM writes and file `wr/rd` — a complete debugger that only lacks a console backend.
+  → [docs/372](docs/372-HJShell能力全图与文件式调试台方案.md)
+- **The file-based console works on hardware**: a 212 B / 4-descriptor DRAM patch makes the shell execute
+  `AUTO.TXT` from the SD card at boot; both `wr` lines wrote `TEST.BIN` / `DESCB.BIN` and their bytes match
+  live memory. The hook sits in shell init, so the UI hangs at "Please wait" and a battery pull is the
+  rollback; the next version moves the trigger after live view starts. This is the first usable **DRAM-only
+  code-execution** mode. → [docs/373](docs/373-真机文件式调试台首跑成功.md)
+- **The left half is the display end showing a 3042-wide source rectangle 1:1**: `VdOut[18]` is 3042×1718,
+  and rewriting it to 6084×1138 changes nothing — the display does not read the VdOut/plan/desc chain. The
+  vout register table has 13 physical segments, but `wr` / `0x5C` MMIO reads all fail, so an **EL3 read stub**
+  is required. → [docs/375](docs/375-取景左半机制收敛与VOU寄存器地址.md),
+  [docs/376](docs/376-ConsoleTee补丁定案与读桩状态.md)
+- **Console tee is finalised**: `vout` printing is dropped by two printf gates (enable byte 0, global pointer
+  0), so the ring stays zero; three patches (write-entry branch, forced printf object, `JTUO` buffer in the
+  ring) plus an EL3 write stub recover the text without touching flash.
+- **The RTOS is a library-style T-Kernel and the boot chain does not verify signatures**: 510 TCBs, 54.92 MiB
+  BSS/heap, all business tasks in `compress_pr` (416 entries) + postboot (92 entries). Three injection paths:
+  one-shot SD loader, shell auto-script, persistent postboot; app / `program #0` bricks are unrecoverable.
+  → [docs/377](docs/377-RTOS底层机制与软件注入.md)
+- **Colour science at the bottom**: the whole R2Y `0x16300000` register chain; eep offsets of every 13-version
+  frozen block; CC2's nine matrices (V-Log `540 −39 11 / −20 591 −59 / 32 −306 786`), gamma's 49 nodes, the
+  TDL 17³ LUT; five lowest-level knobs; **ims 181 registers and SDM are not colour surfaces**.
+  → [docs/378](docs/378-色彩科学最低层参数.md)
+- **AF / metering / AI at the bottom**: a hard-wired 41×19 PD grid, the `0x374450` aperture gate (default F8,
+  special F18), the `0x388100` qualification chain and 16-slot frame ring; metering via CE_STAT_AEAWB +
+  RTOS decision; AI only selects the region (320×256 → 7×VPMN → 13×5). **PD sets focus, AE sets exposure,
+  AI only sets where to look.** → [docs/379](docs/379-对焦测光AI最底层逻辑.md)
+- **Two corrections along the way**: the README's earlier "ThreadX RTOS" is **T-Kernel 1.00.01** (377 gives
+  510 TCBs, TCB stride `0x150`, `tk_cre_tsk`), and 140's "35 shell commands" is **185**.
+
 ---
 
 ## 4. Two write primitives
@@ -554,7 +601,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 ├── README.zh-CN.md           Chinese translation
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (nine batches, 145 reports)
+│   ├── README.md             Chinese series index (eleven batches, 163 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
@@ -565,6 +612,8 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── 230/231/234/251..253  batch 6 (6 Chinese reports)
 │   ├── 254..262-*.md         batch 8 (9 Chinese reports; 244 updated)
 │   ├── 265-*.md              batch 9 (low-memory ledger; real data ≈68 MiB of 450 MiB)
+│   ├── 268..286-*.md         batch 10 (11 Chinese reports)
+│   ├── 372..379-*.md         batch 11 (7 Chinese reports; 374 stays local)
 │   └── af-research/          batch 9 focus sub-series (000–004b) + text evidence + read-only tools
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
@@ -639,6 +688,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-03 | 262 (follow-up) | **SD-card boot deep dive**: loader1 reads NAND only and has no SD header fields; the U-Boot layer can boot from an MBR+FAT32 card with the stock `kernel.gz`/DTB; the Boot ROM SD path is still unproven | `a7ef722` |
 | 2026-12-03 | 265 + af-research 000–004b (7) + 2 explainers | **450 MiB "unattributed" memory = address-space complement** (≈68 MiB real data, 308 hardware reads); **mode 18 vs 23** (horizontal merge kills PDAF); **13×5 is a geometric selector, not a downsample**; two patches = "build PD area when DFD is available"; **Nikon Z6 base `0x10000000` and module layout**; `pdaf-explained.html` 18 acts, new `memory-8g-explained.html` 15 acts | `15b11e5` |
 | 2026-12-03 | 268–286 (11) + 190 / 194 updates | **major AF correction** (`0x374450` is an aperture/F-number gate; PDAF first, DFD on gate failure); **all five h=1 patches verified in QEMU**; ten AF parameters matched 10/10 on hardware (default F8 branch); **no software recovery for a broken `compress_pr`**; three SD-boot paths and rescue matrix; CineD quote traced (never tested S5M2); S1M2/G9M2 colour pipeline; the 180-shot burst limit | `90b331a` |
+| 2026-12-04 | 372–379 (7; 374 stays local) | **HJ Shell 185 commands + file-based debug console on hardware** (212 B DRAM patch, `wr` dumps land, battery pull reverts); **left-half viewfinder** narrows to the display path (changing `VdOut[18]` does nothing; an EL3 read stub is needed) and the 13-segment VOU table; console-tee patch finalised; **library-style T-Kernel + three injection paths**; **bottom layer of colour / AF / metering / AI** (41×19 PD, F8/F18 gate, CC2's nine matrices, AI 13×5) | `3f85c74f65c1d11085d5d2af710acfa71db04ad5` |
 
 ---
 
