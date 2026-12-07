@@ -1,5 +1,18 @@
 # LUMIX DC-S5M2X Research
 
+> **中文导航（默认中文版见 [README.zh-CN.md](README.zh-CN.md)）**
+>
+> 本项目逆向分析 **Panasonic LUMIX DC-S5M2X**（MC8223X / S5IIX，Milbeaut SC2006A/B，
+> 4× Cortex-A53，Linux 4.19.124 + T-Kernel），固件 V2.7。中文研究系列共 **十一批 163 份**
+> （主系列 157 + 对焦专题 6），全部为静态分析 + 模拟器 + 只读实测，不碰真机固件。
+>
+> - **完整中文索引**：[docs/README.md](docs/README.md) · [docs/INDEX.md](docs/INDEX.md)
+> - **想快速了解**：[163 一页纸总结](docs/163-一页纸总结.md) → [162 使用手册](docs/162-使用手册.md)
+> - **画质"变差"的答案**：[200 V-Log CNR](docs/200-S5M2各版本V-Log-CNR.md) · [202 完整差异](docs/202-V1.1与V2.0的全部差异及降噪影响.md)
+> - **对焦为什么 1080p60 没 PDAF**：[138 模式门控](docs/138-PDAF模式门控分析.md) → [286 独立复核](docs/286-对焦模式重大更正的独立复核.md)
+> - **模拟器与工具**：[169 模拟器](docs/169-用S5M2X固件跑模拟器.md) · [tools/](tools/README.md)
+> - 下方为英文正文；中文全文请点开 [README.zh-CN.md](README.zh-CN.md)。
+
 Reverse engineering notes, format documentation and tooling for the **Panasonic LUMIX DC-S5M2X**
 (platform code **MC8223X**, also sold as **S5IIX**; Milbeaut **SC2006A/B** / pvc04v, 4× Cortex-A53,
 Linux 4.19.124 + T-Kernel 1.00.01 RTOS), firmware **V2.7**.
