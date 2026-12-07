@@ -1,6 +1,6 @@
-# LUMIX DC-S5M2X Research
-
 > **欢迎交流学习！B站：醒目不醒目** / Welcome to learn together! Bilibili: 醒目不醒目
+
+# LUMIX DC-S5M2X Research
 
 [中文版说明（默认）](README.md)
 
