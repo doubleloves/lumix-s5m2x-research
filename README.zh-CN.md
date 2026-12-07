@@ -534,7 +534,7 @@ A 是门槛高、范围广的通用写入；B 是门槛为零、但被限制在�
 │   ├── 256-stock-loader1-menu.png     原厂 Loader1 冷启动进入菜单（960×640）
 │   └── sd-card-explained-preview.png  讲解页预览图
 ├── visual/
-│   ├── pdaf-explained.html           18 幕 PDAF / 对焦策略交互讲解
+│   ├── pdaf-explained.html           更正版单页 PDAF / 对焦策略讲解
 │   ├── memory-8g-explained.html      15 幕 8 GiB / 低区内存账本讲解
 │   ├── ai-af-dataflow.html           AI 辅助反差对焦数据流
 │   ├── vlog-cnr-explained.html       9 幕 V-Log 色度降噪讲解

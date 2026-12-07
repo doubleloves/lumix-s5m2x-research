@@ -625,7 +625,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 │   ├── 256-stock-loader1-menu.png    factory Loader1 cold boot into the camera menu
 │   └── sd-card-explained-preview.png explainer preview
 ├── visual/
-│   ├── pdaf-explained.html           18-act PDAF / AF strategy explainer (Chinese)
+│   ├── pdaf-explained.html           corrected single-page PDAF / AF explainer (Chinese)
 │   ├── memory-8g-explained.html      15-act 8 GiB / low-memory ledger explainer (Chinese)
 │   ├── ai-af-dataflow.html           AI-AF data-flow diagram (Chinese)
 │   ├── vlog-cnr-explained.html       9-act V-Log chroma-NR explainer (Chinese)

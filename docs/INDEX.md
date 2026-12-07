@@ -60,7 +60,7 @@
 | 其中本地 | **20 份** | 159 / 186 / 203 / 206 / 214 / 217 / 232 / 233 / 262b / 263 / 264 / 266 / 267 / 270 / 273 / 276 / 277 / 280 / 283 / 284 |
 | af-research 子系列 | **6 份** | `docs/af-research/` 000–004b，已发布（另计，不占 126–286 编号） |
 | 公开 Markdown 合计 | **163 份** | 主系列 157 + af-research 6 |
-| 可视化页面 | **7 个** | pdaf（18 幕）/ memory-8g（15 幕）/ ai-af-dataflow / vlog-cnr / sd-card / system / s1r2-vs-s5m2x |
+| 可视化页面 | **7 个** | pdaf（更正版单页）/ memory-8g（15 幕）/ ai-af-dataflow / vlog-cnr / sd-card / system / s1r2-vs-s5m2x |
 | 图 | **12 张** | 166 截图 + 181 / 198 / 218 各一组 SVG/PNG + 202 图 + 219 两张对照图 + sd-card 预览图 + 256 菜单截图 |
 | 报告总大小 | **约 6.9 MB + 0.22 MB** | 主系列 180 份 Markdown ≈ 6.9 MB（新增 7 份 ≈ 36 KB）；af-research 6 份 ≈ 0.22 MB |
 | 第一次提交 | 36 个文件、26,585 行新增 | 见 159 |
@@ -189,8 +189,8 @@
 | # | 产物 | 一句话 | 关键内容 | 大小 | 证据 | 状态 |
 |---:|---|---|---|---:|---|---|
 | 154 | [AI 辅助反差对焦方案](154-AI辅助反差对焦方案.md) | 把“外部 AI 决定对谁、相机原生 AF 决定对准”的数据流重建为 6 环方案。 | ① 外部主机取 liveview（默认 640×432，可开 1280×720）→ 检测/跟踪 → 框中心换算成 0–1000 AF 点 → `0x9416` 连续下发 → `0x9401` 判合焦。<br>② 实测：AF 点误差 **196.2 → 4.4/1000**（约 45×），OneShot 合焦 311.1 → 267.9 ms（−14%）。<br>③ 拿不到可用相位差，不改 AF 算法，不驱动镜头闭环；外环只有 10–15 Hz。 | 15.1 KB | 实测+代码确认 | ✅ |
-| 158 | [PDAF 动画讲解稿](158-pdaf动画讲解稿.md) | 配套 `pdaf-explained.html` 的 11 幕讲解稿，按最终 HTML 逐幕写口语稿。 | ① 11 幕自动播放合计 **116.5 秒**，主讲解 **19–24 分钟**，含 Q&A 约 28–34 分钟。<br>② 三幕必须保留：第 3 幕（全画幅 FHD60 的 hmix）、第 8 幕（协同/仲裁）、第 9 幕（13 点实测）。<br>③ 全稿统一证据标签，并给出“不要情绪化差评 / 不要报代码里没有的时间常量 / 不要把三通道说成接力”三条红线。 | 55.5 KB | 公开资料+代码确认 | ✅ |
-| — | [pdaf-explained.html](../visual/pdaf-explained.html) | 18 幕交互式动画，解释 PDAF 原理、1080p60 门控、协同对焦与尼康/索尼对照；单文件、离线可用。 | 18 幕、可键盘控场（SPACE 暂停，←/→ 切幕，1–9/0/− 跳幕）；配套 158 讲解稿与 af-research 003。 | 388.7 KB | 公开资料+代码确认 | ✅ |
+| 158 | [PDAF 动画讲解稿](158-pdaf动画讲解稿.md) | 旧版 11 幕讲解稿（存档）；按最终 HTML 逐幕写口语稿。 | ① 11 幕自动播放合计 **116.5 秒**，主讲解 **19–24 分钟**，含 Q&A 约 28–34 分钟。<br>② 三幕必须保留：第 3 幕（全画幅 FHD60 的 hmix）、第 8 幕（协同/仲裁）、第 9 幕（13 点实测）。<br>③ 全稿统一证据标签，并给出“不要情绪化差评 / 不要报代码里没有的时间常量 / 不要把三通道说成接力”三条红线。 | 55.5 KB | 公开资料+代码确认 | ✅ |
+| — | [pdaf-explained.html](../visual/pdaf-explained.html) | 更正版单页：PDAF 原理、1080p60 h=2、PDAF 先/DFD 兜底、13×5 选择层与尼康/索尼对照；单文件、离线可用。 | 单页阅读；旧 11/18 幕动画与 158 讲解稿已存档。 | 8.2 KB | 公开资料+代码确认 | ✅ |
 | — | [memory-8g-explained.html](../visual/memory-8g-explained.html) | 15 幕交互式动画：8 GiB 物理内存全景、低区账本、SMU 池、450 MiB“未归因”到底是什么；单文件、离线可用。 | 15 幕；配套 265 / 255 / 260。 | 242.7 KB | 实测+代码确认 | ✅ |
 | — | [ai-af-dataflow.html](../visual/ai-af-dataflow.html) | AI 辅助反差对焦的 6 环数据流转图；单文件、离线可用。 | 采集 → AI 推理 → 坐标转换 → `0x9416` 下发 → 相机内部 AF → `0x9401` 反馈；配套 154。 | 72.7 KB | 公开资料+代码确认 | ✅ |
 
@@ -476,7 +476,7 @@ visual/      pdaf-explained.html、memory-8g-explained.html、
 
 | 页面 | 幕数 | 大小 | 主题 | 状态 |
 |---|---:|---:|---|---|
-| [pdaf-explained.html](../visual/pdaf-explained.html) | 11 | 290.8 KB | 追焦原理（DFD / PDAF / CDAF、AI 辅助反差、协同对焦） | ✅ |
+| [pdaf-explained.html](../visual/pdaf-explained.html) | 1 | 8.2 KB | 更正版：PDAF 原理、h=2、PDAF 先/DFD 兜底、13×5 | ✅ |
 | [ai-af-dataflow.html](../visual/ai-af-dataflow.html) | — | 72.7 KB | AI 辅助反差对焦数据流 | ✅ |
 | [vlog-cnr-explained.html](../visual/vlog-cnr-explained.html) | 9 | 174.2 KB | V-Log 色度降噪原理（含最高档抄七遍动画、真 Cb/Cr 滤波） | ✅ |
 | [sd-card-explained.html](../visual/sd-card-explained.html) | 11 | 165.8 KB | SD 卡快卡反而卡机制（含 UHS-II、17 引脚、时钟波形、眼图） | ✅ |

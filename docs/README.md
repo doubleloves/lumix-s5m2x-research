@@ -23,7 +23,7 @@ squashfs 解树、Capstone 反汇编、逐字节差分），辅以有限的**只
 - **第九批 2026-12-03 深夜（1 份主系列 + af-research 子系列 6 份 + 2 个 HTML）**：265 —— 低区 450 MiB
   “未归因内存”真相（地址补集、308 点真机扫描、真实内容 ≈67.7 MiB、SMU 不伸进低区、`0x4_2` 可读）；
   `af-research/` 000–004b —— 四个为什么（mode 18/23、四类门控、13×5 不是降采样、两处补丁语义）、
-  索尼/尼康/松下四方对比、尼康 Z6 3.80 的基址与模块布局；`pdaf-explained.html` 扩到 18 幕，
+  索尼/尼康/松下四方对比、尼康 Z6 3.80 的基址与模块布局；`pdaf-explained.html` 已重写为更正版（单页），
   新增 `memory-8g-explained.html`（15 幕）。263（本批上传说明）与 264（upd 通道 QEMU）留本地。
 - **第十批 2026-12-03 深夜（11 份 + 190 / 194 更新）**：268、269、271、272、274、275、278、279b、282、285、286 ——
   **对焦机制重大更正**（`0x374450` 是光圈/F 值门，不是 DFD 门；PDAF 先、光圈门不过才回退 DFD）；
@@ -75,7 +75,7 @@ squashfs 解树、Capstone 反汇编、逐字节差分），辅以有限的**只
 | 154 | [AI 辅助反差对焦方案](154-AI辅助反差对焦方案.md) | 外部 AI 决定"对谁"、相机原生 AF 决定"对准"的数据流方案 |
 | 155 | [eep 系数表与 NR 锐度分析](155-eep系数表与NR锐度分析.md) | `eep_fix` 0xC200–0x13200 系数表与 `hm_d_nw_*` 权重的语义定位 |
 | 156 | [隐藏色彩与服务菜单](156-隐藏色彩与服务菜单.md) | 3D LUT 加载、CSV 服务路径与隐藏色彩三线追查 |
-| 158 | [PDAF 动画讲解稿](158-pdaf动画讲解稿.md) | 配套 `pdaf-explained.html` 的 11 幕讲解稿 |
+| 158 | [PDAF 动画讲解稿](158-pdaf动画讲解稿.md) | 旧版 11 幕讲解稿（存档） |
 
 ### 第二批（2026-12-02 前段）
 
@@ -327,7 +327,7 @@ squashfs 解树、Capstone 反汇编、逐字节差分），辅以有限的**只
   [194](194-协同对焦判定逻辑.md) / [238](238-S1R2与S5M2X对焦机制对比.md)。
 - **想看索尼/尼康怎么做的**：[af-research/001](af-research/001-索尼尼康对焦系统对比.md) →
   [af-research/004](af-research/004-尼康对焦运作逻辑.md) → [004b](af-research/004b-尼康AF任务入口.md)。
-- **想看动画**：[pdaf-explained.html](../visual/pdaf-explained.html)（18 幕）→
+- **想看动画**：[pdaf-explained.html](../visual/pdaf-explained.html)（更正版单页）→
   [memory-8g-explained.html](../visual/memory-8g-explained.html)（15 幕）。
 
 ## 第十批（2026-12-03 深夜）
@@ -391,7 +391,7 @@ squashfs 解树、Capstone 反汇编、逐字节差分），辅以有限的**只
 
 | 文件 | 内容 |
 |---|---|
-| [pdaf-explained.html](../visual/pdaf-explained.html) | 18 幕交互式动画（388.7 KB），解释 PDAF 原理、1080p60 全画幅门控、协同对焦与索尼/尼康对照；单文件、离线可用 |
+| [pdaf-explained.html](../visual/pdaf-explained.html) | 更正版单页（8.2 KB）：PDAF 原理、1080p60 h=2、PDAF 先/DFD 兜底、13×5 选择层与索尼/尼康对照；单文件、离线可用 |
 | [memory-8g-explained.html](../visual/memory-8g-explained.html) | 15 幕交互式动画（242.7 KB）：8 GiB 物理内存全景、低区账本、SMU 池、450 MiB“未归因”到底是什么；单文件、离线可用 |
 | [ai-af-dataflow.html](../visual/ai-af-dataflow.html) | AI 辅助反差对焦的数据流转图，配套报告 154 |
 | [181-SD卡为什么会卡.svg](../images/181-SD卡为什么会卡.svg) | 一页看完 SD 卡"声明≠能跑""档位降了时钟没降"两个错位，配套报告 181（另有 PNG 版） |
