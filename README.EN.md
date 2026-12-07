@@ -518,28 +518,7 @@ admission policies, transports and device-tree `status` strings — not in explo
 
 ---
 
-## 6. How this compares to public work
-
-| Camera | Platform | Public state | Relation to this work |
-|---|---|---|---|
-| **DC-S5M2X** | MC8223X | **Nothing.** No decryption, no custom firmware, no tooling. | This repo is, to our knowledge, the first public material. |
-| **DC-S5** | MC801 | **Luminol** custom-firmware framework; AES key public, `program` fully decrypted. | Far ahead of us — but a different SoC and codebase. Techniques transfer; binaries do not. |
-| **DC-S5M2** | MC8223 | Only the **LumX** project (partial analysis). No key. | **We confirmed its model key and opened all 14 packages** ([199](docs/199-新密钥测试.md)). |
-| **DC-S1M2** | MC8243 | Two public research repositories. No AES key. | We reproduced the `0x9421` flow and went past it with the `0x9422` import. Their FunctionFS findings do not all apply to S5M2X. |
-| **DC-GH2** | — | `ptool`: pure software patch. | Ancient, weak-protection generation. Not comparable. |
-
-**Why MC8xxx is harder than the S5:** on the S5 the five-round AES key sits in plaintext inside `program`;
-on MC8xxx the key is *not* in the firmware, so all MC8xxx projects stall at "cannot decrypt `program`".
-The S5M2X-specific advantage is that we do not need the key at all — the write path bypasses it.
-
-**On the private work in this generation:** there is one in-depth, unpublished study of the same body. It is
-not part of this repository. We cite conclusions only, never text. Reports 187 / 196 / 201 exist precisely to
-check its conclusions against our own bytes — and 201 retracts two of *our own* earlier misreadings
-("one key per body" and "40/32 identical components" were our wording, not its findings).
-
----
-
-## 7. Repository layout
+## 6. Repository layout
 
 ```
 .
@@ -593,7 +572,7 @@ check its conclusions against our own bytes — and 201 retracts two of *our own
 
 ---
 
-## 8. Reproducing this
+## 7. Reproducing this
 
 Risk is cumulative. **Do not skip a tier.** There is still no recovery channel for `loader1` /
 `compress_pr` — corrupting them bricks the camera. Linux / rootfs / `program` bricks can be rescued by
@@ -617,7 +596,7 @@ the original bytes back. Flash is never touched.
 
 ---
 
-## 9. Changelog
+## 8. Changelog
 
 The rule in this repository is: **reports, index and README are updated in the same commit.** The procedure
 lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
@@ -640,7 +619,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 
 ---
 
-## 10. What is deliberately not here
+## 9. What is deliberately not here
 
 * **No firmware binaries.** No `.bin` update packages, no decrypted components, no `program`, no kernel `zImage`.
 * **No Sony / Nikon firmware content.** The af-research reports cite public download links, file offsets,
@@ -663,7 +642,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 
 ---
 
-## 11. Disclosure and ethics
+## 10. Disclosure and ethics
 
 * This project is **owner-performed research** on personally owned hardware. No device was accessed remotely,
   no third-party data was involved.
@@ -682,7 +661,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 
 ---
 
-## 12. Contributing
+## 11. Contributing
 
 Corrections with a source reference are very welcome — especially:
 
@@ -699,7 +678,7 @@ Please keep the evidence tags. An untagged claim will be treated as `[inferred]`
 
 ---
 
-## 13. License
+## 12. License
 
 Code: **MIT**. Documentation: **CC BY-NC 4.0** (non-commercial, attribution).
 See [LICENSE](LICENSE). Research use only; no warranty; you can brick your camera.
