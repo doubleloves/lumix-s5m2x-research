@@ -12,6 +12,8 @@
 > - **对焦为什么 1080p60 没 PDAF**：[138 模式门控](docs/138-PDAF模式门控分析.md) → [286 独立复核](docs/286-对焦模式重大更正的独立复核.md)
 > - **模拟器与工具**：[169 模拟器](docs/169-用S5M2X固件跑模拟器.md) · [tools/](tools/README.md)
 > - 下方为英文正文；中文全文请点开 [README.zh-CN.md](README.zh-CN.md)。
+>
+> **欢迎交流学习！B站：醒目不醒目**
 
 Reverse engineering notes, format documentation and tooling for the **Panasonic LUMIX DC-S5M2X**
 (platform code **MC8223X**, also sold as **S5IIX**; Milbeaut **SC2006A/B** / pvc04v, 4× Cortex-A53,

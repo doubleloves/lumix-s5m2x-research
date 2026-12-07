@@ -1,5 +1,7 @@
 # LUMIX DC-S5M2X 逆向研究
 
+> **欢迎交流学习！B站：醒目不醒目**
+
 面向 **Panasonic LUMIX DC-S5M2X**（平台代号 **MC8223X**，海外名 S5IIX，Milbeaut **SC2006A/B** / pvc04v，
 4× Cortex-A53，Linux 4.19.124 + T-Kernel 1.00.01 RTOS）**V2.7 固件**的逆向记录、格式文档与工具集。
 
