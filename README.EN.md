@@ -59,7 +59,7 @@ L4  fully decrypt the firmware                      ✅  offline; keys withheld 
 | Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
 | Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
 | Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 163 public | 157 main series (126–286, 372–379) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
+| Reports | ✅ 178 public | 172 main series (126–286, 372–379, 442–454) + 1 tutorial (ram-patch-tutorial) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
 
 ---
 
@@ -527,7 +527,7 @@ admission policies, transports and device-tree `status` strings — not in explo
 ├── README.zh-CN.md           compatibility redirect to README.md
 ├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
 ├── docs/
-│   ├── README.md             Chinese series index (eleven batches, 163 reports)
+│   ├── README.md             Chinese series index (twelve batches, 178 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
 │   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
@@ -617,6 +617,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-04 | 372–379 (7; 374 stays local) | **HJ Shell 185 commands + file-based debug console on hardware** (212 B DRAM patch, `wr` dumps land, battery pull reverts); **left-half viewfinder** narrows to the display path (changing `VdOut[18]` does nothing; an EL3 read stub is needed) and the 13-segment VOU table; console-tee patch finalised; **library-style T-Kernel + three injection paths**; **bottom layer of colour / AF / metering / AI** (41×19 PD, F8/F18 gate, CC2's nine matrices, AI 13×5) | `3f85c74f65c1d11085d5d2af710acfa71db04ad5` |
 | 2026-12-06 | PDAF correction (no new reports) | **Archived the 11/18-act PDAF animation** and replaced `pdaf-explained.html` with a corrected single-page edition; added errata headers to 134/158 (the `DFD-first` claim was overturned by 284/285/286 — real structure is **PDAF first, DFD on aperture-gate/coverage failure**; `0x374450` is an aperture gate, not a DFD test). README/INDEX/zh-CN synced. | `b225ce6` |
 | 2026-12-07 | 442–453 (12) + ram-patch-tutorial (1) | **Byte-level/register-level full teardown** (443, 15k lines), V21–V27 diff, DISP/format deep dive (445), **full-library consistency audit with 280 corrections** (446/453), project-wide chain audit (449), MakerNote-197 vs CameraIFD-89 non-correspondence (450), read-only subsystem list (451), SD-first/NAND-fallback plan (452), H1 left-half display-layer exclusion (442). Report 453 renumbered to resolve a 452 collision. | `3605d4f` |
+| 2026-12-07 | 444 full report + 454 (2, follow-up) | Backfilled two omitted batch-12 reports: the 3263-line byte-level version-diff full report (444) and the loader1/USB rescue claim check (454, 741 ADRPs, zero USB hits in loader1); fixed Chinese/English README progress-table and tree count mismatches (163/176 -> 178) and added the batch-12 table to `docs/INDEX.md`. Published copies generalise the private-repo name and build-machine usernames per checklist. | `PENDING` |
 
 ---
 
