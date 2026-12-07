@@ -4,58 +4,6 @@
 
 [中文版说明（默认）](README.md)
 
-> **Chinese research series — eleven batches, 163 reports** (157 main series + 6 af-research focus reports).
-> Full index: [docs/README.md](docs/README.md) and [docs/INDEX.md](docs/INDEX.md).
-> *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
-> IMX410 readout modes, colour-pipeline diff, hidden features.
-> *Batch 2 (2026-12-02, 14 reports)* — QEMU emulator running the real S5M2X firmware, the VeriSilicon
-> NBG model format and the Acuity toolchain, DFD-off / PDAF-only patches, ARRI LogC3 and Leica
-> portability studies, a user manual and a one-page summary.
-> *Batch 3 (2026-12-02, 27 reports)* — **the complete answer to "why did image quality get worse"**,
-> **the absence of any recovery channel**, **confirmation of the S5M2 model key**, the bandwidth
-> ceiling, runtime memory patching in the emulator, how DFD/PDAF are actually arbitrated, the SD-card
-> speed-negotiation bug, and full version-by-version firmware comparison.
-> *Batch 4 (2026-12-02, late, 23 reports)* — the emulator gets **past the first screen**; a lens model
-> and the lens command/response handshake; independent QEMU verification of the **U-Boot SD-boot patch**
-> (and the address bug that made the first version silently useless); the **EL3/SMC** entry point;
-> 32-bit DRAM aliasing; EEPROM backup forensics (`policy=1` confirmed); an **8-byte SD-driver fix**;
-> and a survey of public work on this generation.
-> *Batch 5 (2026-12-03, 30 reports)* — the **0x48 64-bit physical-address read** (4 bytes per
-> transaction, verified on hardware), a **16 KiB blind key-window sweep** that closes the loop,
-> the **factory `.upd` early-boot full-partition reflash channel** (correcting “no recovery channel”),
-> 27-version feature archaeology (zero removals), 510 TCBs measured, a de-Linux-ification study,
-> the 12-part system framework, and a from-zero-to-cracked workflow trilogy.
-> *Batch 6 (2026-12-03, 6 reports)* — the **DDR training record is `0x65F8` (26,104 B), not 9,340 B**
-> (8 GiB physical / 6 GiB address space); a **redrawn 0x48 accessibility map** (the non-secure world
-> sees only a 2 GiB window); the three EL3 stub defects pinned down; a flash-fault triage report;
-> and the batch-5 archive note (public edition).
-> *Batch 8 (2026-12-03, late; 9 reports + 244 update)* — **4 KiB / 4 sessions / ≈8 s to the key**
-> (the key sits at `window+0xB90`), the **TrustZone `0x4_80000000` boundary**, a 1000-slot SMU ledger,
-> an 8 GiB usage audit, the emulator synced to `eeb9469`, a QEMU check of the factory `.upd` recovery
-> channel (still returns `0xC201`), the first `blindkey.py fetch` hardware run, the S1R2 audit, and
-> **SD-card boot** (U-Boot layer workable; Boot ROM still not).
-> *Batch 9 (2026-12-03, late; 1 main report + 6 af-research reports + 2 explainers)* — **the 450 MiB of
-> "unattributed" low memory is an address-space complement**: 308 hardware point reads show only
-> ≈67.7 MiB is real data and ≈374 MiB is zeros / `0xFF` / pseudo-values; the SMU pool starts at
-> `0x4_2D0E0000` and never enters the low region, and `0x4_2` is readable (so it is not the secure
-> world). The new **af-research sub-series** answers the four PDAF "why"s (mode 18's horizontal merge
-> vs mode 23, four different gate types, `0x388100` as a qualification check, 13×5 as a geometric
-> selector), compares Sony / Nikon / Panasonic same-frame strategy, and pins the Nikon Z6 3.80 base
-> address `0x10000000` and its module layout.
-> *Batch 10 (2026-12-03, late; 11 reports + 190 / 194 updates)* — **major AF correction** (`0x374450` is an
-> aperture/F-number gate; PDAF first, DFD only when the gate fails; 194 gets an errata header and keeps its
-> original text); all five h=1 patches verified in QEMU; three SD-boot paths and the rescue matrix;
-> **no software recovery for a broken `compress_pr`**; CineD quote traced (never tested the S5M2); S1M2/G9M2
-> colour pipeline; the 180-shot burst limit.
-> *Batch 11 (2026-12-04, 7 reports)* — **HJ Shell has 185 commands, not 35**, and a **file-based debug console**
-> (boot-time SD `AUTO.TXT` + `wr` memory-to-card dumps) **works on the real body** (212 B DRAM patch, one-shot,
-> battery pull reverts). The **left-half viewfinder** narrows to the display path (changing `VdOut[18]` does
-> nothing; the 13-segment VOU register table is located, but MMIO reads need an EL3 read stub); the console-tee
-> patch is finalised; the **RTOS is a library-style T-Kernel** with three software-injection paths; and the
-> bottom layer of colour, AF/metering and AI is written down (41×19 PD grid, F8/F18 aperture gate, CC2's nine
-> matrices, 320×256 → 7×VPMN → 13×5 for AI). 374 (all non-target-model content) and 287–371 stay local.
-> Seven interactive explainers live in [visual/](visual/), twelve figures in [images/](images/).
-
 ---
 
 ## 1. What this project is
