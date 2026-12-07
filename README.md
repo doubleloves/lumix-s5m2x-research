@@ -1,773 +1,659 @@
-# LUMIX DC-S5M2X Research
+# LUMIX DC-S5M2X 逆向研究
 
-> **中文导航（默认中文版见 [README.zh-CN.md](README.zh-CN.md)）**
->
-> 本项目逆向分析 **Panasonic LUMIX DC-S5M2X**（MC8223X / S5IIX，Milbeaut SC2006A/B，
-> 4× Cortex-A53，Linux 4.19.124 + T-Kernel），固件 V2.7。中文研究系列共 **十一批 163 份**
-> （主系列 157 + 对焦专题 6），全部为静态分析 + 模拟器 + 只读实测，不碰真机固件。
->
-> - **完整中文索引**：[docs/README.md](docs/README.md) · [docs/INDEX.md](docs/INDEX.md)
-> - **想快速了解**：[163 一页纸总结](docs/163-一页纸总结.md) → [162 使用手册](docs/162-使用手册.md)
-> - **画质"变差"的答案**：[200 V-Log CNR](docs/200-S5M2各版本V-Log-CNR.md) · [202 完整差异](docs/202-V1.1与V2.0的全部差异及降噪影响.md)
-> - **对焦为什么 1080p60 没 PDAF**：[138 模式门控](docs/138-PDAF模式门控分析.md) → [286 独立复核](docs/286-对焦模式重大更正的独立复核.md)
-> - **模拟器与工具**：[169 模拟器](docs/169-用S5M2X固件跑模拟器.md) · [tools/](tools/README.md)
-> - 下方为英文正文；中文全文请点开 [README.zh-CN.md](README.zh-CN.md)。
->
 > **欢迎交流学习！B站：醒目不醒目**
 
-Reverse engineering notes, format documentation and tooling for the **Panasonic LUMIX DC-S5M2X**
-(platform code **MC8223X**, also sold as **S5IIX**; Milbeaut **SC2006A/B** / pvc04v, 4× Cortex-A53,
-Linux 4.19.124 + T-Kernel 1.00.01 RTOS), firmware **V2.7**.
+面向 **Panasonic LUMIX DC-S5M2X**（平台代号 **MC8223X**，海外名 S5IIX，Milbeaut **SC2006A/B** / pvc04v，
+4× Cortex-A53，Linux 4.19.124 + T-Kernel 1.00.01 RTOS）**V2.7 固件**的逆向记录、格式文档与工具集。
 
-[中文版说明](README.zh-CN.md)
+[English README](README.EN.md)
 
-> **Chinese research series — eleven batches, 163 reports** (157 main series + 6 af-research focus reports).
-> Full index: [docs/README.md](docs/README.md) and [docs/INDEX.md](docs/INDEX.md).
-> *Batch 1 (2026-12-01, 30 reports)* — firmware walkthrough, key recovery (key withheld), PDAF gating,
-> IMX410 readout modes, colour-pipeline diff, hidden features.
-> *Batch 2 (2026-12-02, 14 reports)* — QEMU emulator running the real S5M2X firmware, the VeriSilicon
-> NBG model format and the Acuity toolchain, DFD-off / PDAF-only patches, ARRI LogC3 and Leica
-> portability studies, a user manual and a one-page summary.
-> *Batch 3 (2026-12-02, 27 reports)* — **the complete answer to "why did image quality get worse"**,
-> **the absence of any recovery channel**, **confirmation of the S5M2 model key**, the bandwidth
-> ceiling, runtime memory patching in the emulator, how DFD/PDAF are actually arbitrated, the SD-card
-> speed-negotiation bug, and full version-by-version firmware comparison.
-> *Batch 4 (2026-12-02, late, 23 reports)* — the emulator gets **past the first screen**; a lens model
-> and the lens command/response handshake; independent QEMU verification of the **U-Boot SD-boot patch**
-> (and the address bug that made the first version silently useless); the **EL3/SMC** entry point;
-> 32-bit DRAM aliasing; EEPROM backup forensics (`policy=1` confirmed); an **8-byte SD-driver fix**;
-> and a survey of public work on this generation.
-> *Batch 5 (2026-12-03, 30 reports)* — the **0x48 64-bit physical-address read** (4 bytes per
-> transaction, verified on hardware), a **16 KiB blind key-window sweep** that closes the loop,
-> the **factory `.upd` early-boot full-partition reflash channel** (correcting “no recovery channel”),
-> 27-version feature archaeology (zero removals), 510 TCBs measured, a de-Linux-ification study,
-> the 12-part system framework, and a from-zero-to-cracked workflow trilogy.
-> *Batch 6 (2026-12-03, 6 reports)* — the **DDR training record is `0x65F8` (26,104 B), not 9,340 B**
-> (8 GiB physical / 6 GiB address space); a **redrawn 0x48 accessibility map** (the non-secure world
-> sees only a 2 GiB window); the three EL3 stub defects pinned down; a flash-fault triage report;
-> and the batch-5 archive note (public edition).
-> *Batch 8 (2026-12-03, late; 9 reports + 244 update)* — **4 KiB / 4 sessions / ≈8 s to the key**
-> (the key sits at `window+0xB90`), the **TrustZone `0x4_80000000` boundary**, a 1000-slot SMU ledger,
-> an 8 GiB usage audit, the emulator synced to `eeb9469`, a QEMU check of the factory `.upd` recovery
-> channel (still returns `0xC201`), the first `blindkey.py fetch` hardware run, the S1R2 audit, and
-> **SD-card boot** (U-Boot layer workable; Boot ROM still not).
-> *Batch 9 (2026-12-03, late; 1 main report + 6 af-research reports + 2 explainers)* — **the 450 MiB of
-> "unattributed" low memory is an address-space complement**: 308 hardware point reads show only
-> ≈67.7 MiB is real data and ≈374 MiB is zeros / `0xFF` / pseudo-values; the SMU pool starts at
-> `0x4_2D0E0000` and never enters the low region, and `0x4_2` is readable (so it is not the secure
-> world). The new **af-research sub-series** answers the four PDAF "why"s (mode 18's horizontal merge
-> vs mode 23, four different gate types, `0x388100` as a qualification check, 13×5 as a geometric
-> selector), compares Sony / Nikon / Panasonic same-frame strategy, and pins the Nikon Z6 3.80 base
-> address `0x10000000` and its module layout.
-> *Batch 10 (2026-12-03, late; 11 reports + 190 / 194 updates)* — **major AF correction** (`0x374450` is an
-> aperture/F-number gate; PDAF first, DFD only when the gate fails; 194 gets an errata header and keeps its
-> original text); all five h=1 patches verified in QEMU; three SD-boot paths and the rescue matrix;
-> **no software recovery for a broken `compress_pr`**; CineD quote traced (never tested the S5M2); S1M2/G9M2
-> colour pipeline; the 180-shot burst limit.
-> *Batch 11 (2026-12-04, 7 reports)* — **HJ Shell has 185 commands, not 35**, and a **file-based debug console**
-> (boot-time SD `AUTO.TXT` + `wr` memory-to-card dumps) **works on the real body** (212 B DRAM patch, one-shot,
-> battery pull reverts). The **left-half viewfinder** narrows to the display path (changing `VdOut[18]` does
-> nothing; the 13-segment VOU register table is located, but MMIO reads need an EL3 read stub); the console-tee
-> patch is finalised; the **RTOS is a library-style T-Kernel** with three software-injection paths; and the
-> bottom layer of colour, AF/metering and AI is written down (41×19 PD grid, F8/F18 aperture gate, CC2's nine
-> matrices, 320×256 → 7×VPMN → 13×5 for AI). 374 (all non-target-model content) and 287–371 stay local.
-> Seven interactive explainers live in [visual/](visual/), twelve figures in [images/](images/).
+> **中文研究系列（十一批，共 163 份；主系列 157 + af-research 对焦专题 6）：** 完整索引见 [docs/README.md](docs/README.md) 与
+> [docs/INDEX.md](docs/INDEX.md)。
+> *第一批 2026-12-01（30 份）*：固件逐部分详解、密钥收编〔本体已脱敏〕、PDAF 门控、IMX410 读出模式、
+> 色彩管线差分、隐藏功能。
+> *第二批 2026-12-02 前段（14 份）*：用 QEMU 跑真机 S5M2X 固件的模拟器、VeriSilicon NBG 模型格式与能产出它的
+> Acuity 工具链、关 DFD 走纯 PDAF 的补丁、ARRI LogC3 与徕卡系统移植可行性、使用手册与一页纸总结。
+> *第三批 2026-12-02 后段（27 份）*：**画质"变差"的完整答案**、**没有恢复通道**、**S5M2 钥匙确认**、
+> 带宽天花板、模拟器运行时内存补丁、协同对焦判定、SD 卡速度协商 BUG、13/14 个版本的全量固件对比。
+> *第四批 2026-12-02 晚间（23 份）*：模拟器**过了首屏**、镜头握手与 AF 卡点、**U-Boot SD 启动补丁的独立
+> 验证**（以及原补丁地址越界的 bug）、**EL3/SMC** 入口、32 位 DRAM 别名、EEPROM 备份与 `policy=1`、
+> 系统减负、SD 卡 UHS-II 与 **8 字节修复**、公开项目侦察。
+> *第五批 2026-12-03（30 份）*：**0x48 64 位物理地址读**与真机验证、**16 KiB 盲扫找钥匙闭环**、
+> **原厂 `.upd` 紧急刷写通道**（修正“没有恢复通道”）、27 版功能考古（0 砍）、510 个 TCB 实测、
+> 去 Linux 化评估、整机工作框架 236 系列、从零到破解的流程三件套。
+> *第六批 2026-12-03（6 份）*：**DDR 训练记录 0x65F8 定案**（物理 8 GiB / 地址空间 6 GiB）、
+> **0x48 可访问地图重绘**（非安全世界只有 2 GiB 窗口）、EL3 stub 三版硬伤定案、闪光灯故障分流诊断、
+> 第五批归档说明（公开版）。
+> *第八批 2026-12-03 晚（9 份 + 244 更新）*：**4 KiB / 4 会话 / 约 8 秒拿到钥匙**、
+> **安全世界 `0x4_80000000` 边界**、SMU 1000 槽账本、8 GiB 实际占用审计、模拟器同步 `eeb9469`、
+> 原厂 `.upd` 恢复通道 QEMU 验证（仍不能刷自制包）、blindkey 真机首跑、S1R2 影响审计、
+> SD 卡启动系统深挖（U-Boot 层可实操、Boot ROM 仍不可用）。
+> *第九批 2026-12-03 深夜（1 份主系列 + af-research 6 份 + 2 个 HTML）*：**低区 450 MiB“未归因内存”
+> 是地址空间补集**——308 点真机只读扫描后真实内容仅 ≈67.7 MiB，其余 ≈374 MiB 是 0 / F / 伪值；
+> SMU 池从 `0x4_2D0E0000` 才开始，`0x4_2` 实测可读。新的 **af-research 对焦专题**回答四个“为什么”
+> （mode 18 水平合并 vs mode 23、四类门控、`0x388100` 是资格检查、13×5 是几何选择层），
+> 对比索尼/尼康/松下同帧策略，并钉死尼康 Z6 3.80 的基址 `0x10000000` 与模块布局。
+> *第十批 2026-12-03 深夜（11 份 + 190 / 194 更新）*：**对焦机制重大更正**（`0x374450` 是光圈/F 值门，
+> PDAF 先、光圈门不过才回退 DFD；194 加勘误头原文保留）、h=1 五项补丁 QEMU 全验证、SD 启动三条路径与
+> 救砖矩阵、**`compress_pr` 写坏无软件恢复**、CineD 引文溯源（没测过 S5M2）、S1M2/G9M2 色彩管线、连拍 180 张真相。
+> *第十一批 2026-12-04（7 份）*：**HJ Shell 185 条命令**与**文件式调试台**（真机首跑：开机执行 SD 脚本 +
+> `wr` 落盘）；取景左半收敛到显示路径（改 `VdOut[18]` 无效）与 VOU 13 段寄存器表；console tee 三补丁定案；
+> **RTOS 库式 T-Kernel** 与三条软件注入路径；色彩/对焦/测光/AI 四套最底层参数表。
+> 374（整份非目标机型内容）与 287–371 留在本地，不上传。
+> 另外七个交互式讲解页面在 [visual/](visual/)，十二张图在 [images/](images/)。
 
 ---
 
-## 1. What this project is
+## 一、这是什么
 
-This repository documents an **independent, owner-performed** teardown of the S5M2X firmware and its
-attack surface: how the update container is built, how the flash is laid out, what the vendor's GPL
-kernel source actually contains, and which interfaces are reachable from a PC, a memory card or a USB
-device.
+本仓库记录对 S5M2X 固件及其攻击面的**独立、机主自行实施**的拆解：更新包如何构造、flash 如何布局、
+松下公开的 GPL 内核源码里到底改了什么、从 PC / 存储卡 / USB 设备能触达哪些接口。
 
-It has **two independent write primitives** — arbitrary plaintext to arbitrary flash addresses
-through the update container, and a settings-partition write through the camera's own config import,
-both verified on hardware — plus a **4-byte read primitive** (`0x48`, ~512 B/s with a 260-word
-session), and **DRAM-only code execution on the real body** (one-shot, battery pull reverts it, see
-[docs/373](docs/373-真机文件式调试台首跑成功.md)); persistent / signed execution is still missing.
-The second write primitive turned out
-to be a **write-policy bypass**: it changes settings that the camera's own `0x9403` write command refuses.
+研究停在**两条独立的写入原语**——通过更新包把任意明文写到任意 flash 地址，以及通过相机自身的配置导入
+写设置分区，两者均已在实机验证；真机代码执行也已在 **DRAM 补丁**这一档跑通（一次性、拔电池回滚，
+见 [docs/373](docs/373-真机文件式调试台首跑成功.md)），**持久化/签名固件执行仍然没有**。第二条后来被发现是一条**写策略绕过**：
+它能改相机自己的 `0x9403` 写命令拒绝写入的设置。
 
-There is also a purely **offline + emulator** branch: the real S5M2X firmware boots to the camera's
-first screen in QEMU, and inside the running guest we get a `uid=0` shell — which gives us, for the first
-time, a zero-risk way to *validate a patch* (see [§3.10](#310-the-emulator-a-zero-risk-way-to-validate-patches)).
+另有一条**纯离线 + 模拟器**的支线：真 S5M2X 固件已经能在 QEMU 里稳定跑到相机首屏，并且在运行的 guest 里
+拿到了 `uid=0` 的 shell——这让"验证一个补丁"第一次有了零风险的方式（见[第三节 §10](#10-模拟器在真固件上零风险验证补丁)）。
 
-Nothing here is a "jailbreak" for someone else's camera. Every procedure was performed on the authors'
-own body, most of it is read-only or fully reversible, and the destructive steps are explicitly marked.
+这里没有任何"破解别人相机"的内容。所有步骤都在作者自己的机身上完成，绝大多数只读或完全可回滚，
+有破坏性的步骤都单独标注了风险。
 
-**Current state: L1 + L2 (DRAM-only) + L4 of L5.**
+**当前进度：L1 + L2（DRAM-only）+ L4 / L5。** 这个等级不是严格线性的：解密是离线完成的；
+L2 只到"DRAM 补丁、拔电池即回原厂"这一档，持久化（写 flash/签名固件）执行仍然缺失。
 
 ```
-L0  download + unpack firmware                      ✅
-L1  write arbitrary flash (any address, plaintext)  ✅  ← we are here
-L2  execute custom code (on the device)             ◐  DRAM patch only; battery pull reverts (docs/373)
-L3  read arbitrary memory (read primitive)          ◐  0x48: 4 B/read, ~512 B/s
-L4  fully decrypt the firmware                      ✅  offline; keys withheld (docs/127, docs/199)
+L0  下载并解包固件                          ✅
+L1  任意 flash 明文写入（任意地址）          ✅  ← 我们在这里
+L2  执行自定义代码（真机）                   ◐  DRAM 补丁，拔电池回滚（见 docs/373）
+L3  任意内存读取（读原语）                   ◐  0x48：4 B/次，~512 B/s（260 字会话）
+L4  完整解密固件                            ✅  离线完成；密钥不公开（见 docs/127、docs/199）
 ```
 
-> **The core conclusion (updated 2026-12-03, late):** *"We now have two independent persistent flash write
-> primitives, and a working read primitive."* `0x48` reads 4 bytes at an arbitrary 64-bit physical
-> address (~512 B/s measured). The key sits at `window+0xB90`, so **4 KiB / 4 sessions / ≈8 s** is
-> enough for a complete key recovery; 16 KiB takes 19 sessions (~26 s) and adds the 414 B
-> runtime-vs-static difference. The bottleneck has moved from *"cannot read"* to *"how much to read"*.
+> **核心结论（2026-12-03 晚更新）：** 两条持久化 flash 写原语仍然成立；读原语已经出现——`0x48` 按 64 位
+> 物理地址一次读 4 字节（实测 ~512 B/s）。**钥匙固定在 `window+0xB90`，所以 4 KiB / 4 个会话 / 约 8 秒
+> 就能完成一次完整破解**；16 KiB 只要 19 个会话、约 26 秒（覆盖 414 B 运行态差异）。真正的瓶颈已从
+> "读不到"变成"要不要读更多"。
 
 ---
 
-## 2. Where the project stands
+## 二、目前做到哪一步
 
-| Dimension | State | Numbers |
+| 维度 | 状态 | 数字 |
 |---|---|---|
-| Unpack + decrypt | ✅ all 58 components | V2.7: 58 components; **13** S5M2X versions + **14** S5M2 versions = **27 official packages** |
-| White-box coverage | ✅ every image | RTOS / U-Boot / Linux kernel / two rootfs / application / NPU models |
-| Version comparison | ✅ byte-exact | S5M2X 13 × S5M2 14; core NR and LUT pipelines show **0 differences** |
-| Write primitives | ✅ two | arbitrary flash address (policy-gated) + settings partition (no gate) |
-| Read primitive | ◐ 4 bytes/read | `0x48`: arbitrary 64-bit physical address, ~512 B/s; 4 KiB / 4 sessions / ≈8 s gets the key |
-| Code execution on device | ◐ **DRAM only** | 373 runs a real shell auto-script + `wr` dump on hardware (212 B patch, one-shot, battery pull reverts); persistent execution still missing |
-| Emulator | ✅ past first screen | real S5M2X firmware 7/7 boots; 3/3 past the time-zone screen into live view; `uid=0` shell over UART `0xE700070` |
-| Recovery channel | ⚠️ **split** | still none for `compress_pr` / `loader1`; a factory `.upd` early-boot full-partition reflash channel can rescue Linux / rootfs / `program` bricks (`0x11D3BE710`, zero version threshold) |
-| Service mode / EL3 | ✅ verified | `0x9B`/`0x9C`/`0x5C` RAM access; **`0x48` 64-bit address read (4 B/read)**; EL3 stub entry `0x0820CC2C`; 55 MiB RTOS-state window mapped |
-| Reports | ✅ 163 public | 157 main series (126–286, 372–379) + 6 af-research (000–004b); 1–125 are earlier internal records, not published |
+| 固件解包与解密 | ✅ 全部 58 个组件可解 | V2.7 58 组件；S5M2X **13 个**版本、S5M2 **14 个**版本，合计 **27 个官方包** |
+| 白盒覆盖 | ✅ 逐部分拆完 | RTOS / U-Boot / Linux 内核 / 两份 rootfs / 主程序 / NPU 模型 |
+| 版本对比 | ✅ 全量逐字节 | S5M2X 13 版 × S5M2 14 版；核心 NR 与 LUT 管线 **0 差异** |
+| 写入原语 | ✅ 两条 | 任意 flash 地址（政策门） + 设置分区（零门槛） |
+| 读原语 | ◐ 4 B/次 | `0x48` 任意 64 位物理地址，实测 ~512 B/s；4 KiB / 4 会话 / 约 8 秒拿到钥匙 |
+| 真机代码执行 | ◐ 仅 DRAM | 373 真机跑通"shell 自动脚本 + `wr` 落盘"（212 B 补丁、一次性、拔电池回原厂）；持久化仍无 |
+| 模拟器 | ✅ 过首屏、进取景 | 真 S5M2X 固件 7/7 启动；3/3 从时区页进入取景；`uid=0` root shell（UART `0xE700070`） |
+| 恢复通道 | ⚠️ **分两半** | 对 `compress_pr` / `loader1` 仍不存在；RTOS 早期原厂 `.upd` 全分区通道可救 Linux / rootfs / `program` 砖（`0x11D3BE710`，门槛为零） |
+| 服务模式 / EL3 | ✅ 已验证 | `0x9B`/`0x9C`/`0x5C` RAM 读写；**`0x48` 64 位地址读（4 B/次）**；EL3 stub 入口 `0x0820CC2C`；55 MiB RTOS 状态窗口已定位 |
+| 报告 | ✅ 163 份公开 | 主系列 157 份（126–286、372–379）+ af-research 6 份（000–004b）；1–125 为更早的内部记录，未公开 |
 
 ---
 
-## 3. Key findings
+## 三、最重要的发现
 
-### 3.1 The update container is not encrypted end-to-end — the flash is plaintext
+### 1. 固件不是端到端加密的——flash 里是明文
 
-The `.bin` update package (`UPD\0`) wraps a 0x200-byte header, a 58-entry directory and a payload of
-components. 43 of them are wrapped in a **5-round AES-128-CBC** variant; the rest are plaintext. What
-matters is that the updater **decrypts before writing**: the flash itself holds plaintext. That is why an
-unencrypted component (`flags = 2`) can be written to any address without ever knowing the AES key.
-→ [docs/01](docs/01-firmware-container.md), [docs/02](docs/02-flash-layout.md), [docs/127](docs/127-AES密钥收编与组件重建.md)
+更新包（`UPD\0`）由 0x200 头部、58 条目录和组件数据组成。43 个组件用**五轮 AES-128-CBC** 封装，
+其余是明文。关键在于：更新器**先解密再写入**，所以 flash 本身存的是明文。正因如此，一个
+**明文组件（`flags = 2`）**可以在完全不知道 AES 密钥的情况下被写到任意地址。
+→ [docs/01](docs/01-firmware-container.md)、[docs/02](docs/02-flash-layout.md)、[docs/127](docs/127-AES密钥收编与组件重建.md)
 
-### 3.2 A one-byte policy flag gates the signature check — and a service menu writes it
+### 2. 一个字节的 policy 关掉签名检查——而服务菜单能写它
 
-`eep_fix + 0x1801A` is a little-endian `u16` policy value. With `1`, the updater skips the outer ECDSA
-signature (the per-component SHA-256 is still enforced). The value is reachable through the factory
-**ROM BACKUP** menu (`SDALL→DSC(FORCE)`), which copies EEPROM text files from the SD card back into the
-camera with no cryptographic check.
+`eep_fix + 0x1801A` 是一个小端 `u16` policy 值。置 `1` 后，更新器跳过外层的 ECDSA 签名校验
+（组件级 SHA-256 仍然强制）。这个值可以通过工厂 **ROM BACKUP** 菜单（`SDALL→DSC(FORCE)`）写入——
+该功能把 SD 卡上的 EEPROM 文本文件原样写回，没有任何密码学校验。
 
-> **One correction worth remembering:** the policy flag is **not** in the UPD package header. There is no
-> offset for it there. It lives only in the camera's `eep_fix`. → [docs/183](docs/183-我们的跳过验签方法.md)
+> **一处必须记住的更正：** policy **不在** UPD 包头里，任何偏移都没有。它只在相机的 `eep_fix` 里。
+> 照着"包头里有个 policy 字段"去改，只会白干、还可能改坏真正危险的字段。
+> → [docs/183](docs/183-我们的跳过验签方法.md)
 
-### 3.3 "Where does it go" is a directory field — hence arbitrary flash write
+### 3. "写到哪里"只是一个目录字段——于是有了任意 flash 写入
 
-Each 92-byte directory entry has a `logical` field at `+0x14`, which the updater treats as the **target
-flash address**. Change it, keep `flags = 2`, recompute the entry's SHA-256 over the new payload, fix the
-version words and the container CRC32, and the camera will write your bytes to that address. Verified both
-ways: a 64 KiB region turned 100 % `0xFF`, and restoring the original dump produced a **0-byte diff**.
-→ [docs/03](docs/03-arbitrary-flash-write.md)
+每条 92 字节目录记录在 `+0x14` 有个 `logical` 字段，更新器把它当作**目标 flash 地址**。
+改掉它、保持 `flags = 2`、按新载荷重算记录里的 SHA-256、同步四处版本字并重算容器 CRC32，
+相机就会把你的字节写到那个地址。正反两向都验证过：64 KiB 区域 100% 变成 `0xFF`；
+写回原始备份后**逐字节 0 差异**。→ [docs/03](docs/03-arbitrary-flash-write.md)
 
-### 3.4 The complete answer to "why did image quality get worse"
+### 4. 画质"变差"的完整答案
 
-This is the most important result of the third batch.
+这是第三批最重要的结果，也是用户最关心的那条抱怨的完整解释。
 
-**One change, then nothing for almost three years.** On the S5M2, **V1.1 (released 2023-03-28)** shipped
-V-Log chroma noise reduction at `148/111/74/37` (mild); from **V2.0 (released 2023-06-13)** onward it is
-`1023/768/512/256` — pinned to the top of the 10-bit range. Across 27 public packages (14 S5M2 + 13 S5M2X),
-the mild version's 4 KB block hash appears **exactly once**; the other **26 versions are identical**,
-including the latest S5M2 V3.7 and S5M2X V2.7.
+**一次性改动，之后近三年一字未改。** S5M2 的 **V1.1（发布 2023-03-28）** 的 V-Log 色度降噪
+是 `148/111/74/37`（轻）；**V2.0（发布 2023-06-13）** 起变成 `1023/768/512/256`——顶满 10 bit 量程。
+在 27 个公开包（S5M2 14 + S5M2X 13）里，轻版本的那个 4 KB 块哈希**只出现一次**，
+其余 **26 个版本全部相同**，包括最新的 S5M2 V3.7 与 S5M2X V2.7。
 
-**The boundary is known to the minute.** V1.1 was built 03-15 13:43 (mild); V2.0 was built 06-05 11:42 and
-S5M2X V1.1 at 06-05 11:45 — **three minutes apart, both already at 1023**. So there was never a gradual
-"each generation gets worse"; there was **one shared source change**.
+**边界可以精确到分钟。** V1.1 构建于 03-15 13:43（轻）；V2.0 构建于 06-05 11:42、
+S5M2X V1.1 构建于 06-05 11:45——**相隔 3 分钟，两台机器都已经是 1023**。所以不存在"某一代越改越差"，
+只有**那一次共享源码变更**。
 
-**The vendor calls it an improvement.** The release note says "improved image quality when shooting with
-V-Log". What actually happened is that chroma NR was pushed to its ceiling and the edge-preservation
-threshold was disabled, leaving a plain low-pass filter.
+**官方把它写成"改善"。** 更新说明里写的是"改善使用 V-Log 拍摄时的图像质量"。工程上发生的是
+色度降噪被顶到上限、色域边缘保护被关掉，只剩一个低通。
 
-**The cost is quantifiable.** At ISO 640, V-Log retains about **40 %** of fine chroma structure (−8.0 dB)
-and suppresses chroma noise by about **55 %** (45 % remaining, −6.9 dB), with the **luma channel at 0 dB**.
-All seven gain nodes are byte-identical — **the strength is independent of ISO, so lowering ISO does not help**.
+**代价可以量化。** ISO 640 的 V-Log 只保留约 **40%** 的细色结构（−8.0 dB），色噪压掉约 **55%**
+（残留 45%，−6.9 dB），**亮度通道 0 dB**。而且 7 个增益节点逐字节相同——**强度与 ISO 无关，降 ISO 没用**。
 
-**It is irreversible.** Boosting fine chroma by +8 dB brings the texture back and brings the old chroma noise
-back with it; SNR does not improve. The real loss sits in three places: 4:2:0 chroma Nyquist, the filter's
-frequency-domain zero, and 10-bit quantisation.
+**不可逆。** 抬 +8 dB 能把纹理"买回来"，但会把当年的色噪一起买回来；SNR 一点不涨。
+真正的信息损失在 4:2:0 的色度奈奎斯特、滤波器的频域零点、10 bit 量化这三处。
 
-→ [docs/190](docs/190-V-Log色度降噪深挖.md), [docs/197](docs/197-寻找S5M2X-1.0固件.md),
-[docs/200](docs/200-S5M2各版本V-Log-CNR.md), [docs/187](docs/187-G9M2画质劣化调查.md)
+→ [docs/190](docs/190-V-Log色度降噪深挖.md)、[docs/197](docs/197-寻找S5M2X-1.0固件.md)、
+[docs/200](docs/200-S5M2各版本V-Log-CNR.md)、[docs/187](docs/187-G9M2画质劣化调查.md)
 
-### 3.5 Recovery: what does not exist, and what does (corrected 2026-12-03)
+### 5. 恢复通道：哪些没有、哪些有（2026-12-03 修正）
 
-**The conclusion has two halves: there is still no channel that can rescue `loader1` / `compress_pr`; but
-the early RTOS boot path contains a factory `.upd` full-partition reflash channel that can rescue Linux /
-rootfs / `program` bricks.**
+**结论分两半：能救 `loader1` / `compress_pr` 的恢复通道仍然不存在；但 RTOS 早期有一条原厂 `.upd`
+全分区刷写通道，可以救 Linux / rootfs / `program` 砖。**
 
-| Channel you might assume | Reality |
+| 以为有的通道 | 实际 |
 |---|---|
-| UPD key combo / boot-time button | **Not a general recovery entry.** U-Boot runs `bootdelay = -2`, `bootcmd` is a fixed string with no branches; `fastboot` / `dfu` / `button` / `gpio` / `recovery` match zero strings |
-| Bootloader-level USB download | **None.** No DFU, no fastboot, no UMS |
-| Service mode | Only an event gate inside psm — **not** an independent recovery entry |
-| Physical UART | **The only live debug channel** — and `usio_uart@e700070` is `disabled` in the factory DTB |
-| **Factory `.upd` scan during early RTOS boot (new)** | **Exists.** VA `0x11D3BE710` (S5M2X V2.7) scans `a:\%s.upd` / `a:\%se.upd`, calls the full-partition executor and zeroes its version threshold; 154/154 instructions are identical to S5M2 V3.7. Trigger: SD card inserted + drive dial in position 6 + AF-ON + Playback + GPIO `0x89==1` |
+| UPD 组合键 / 开机按键 | **不是通用恢复入口。** U-Boot `bootdelay = -2`，`bootcmd` 是固定串、无分支；`fastboot` / `dfu` / `button` / `gpio` / `recovery` 命中 0 条 |
+| bootloader 级 USB 下载模式 | **没有。** 无 DFU、无 fastboot、无 UMS |
+| 服务模式 | 只是 psm 的事件门，**不是**独立恢复入口 |
+| 物理 UART | **唯一活着的调试通道**，但出厂 DTB 里 `usio_uart@e700070` 是 `disabled` |
+| **RTOS 早期原厂 `.upd` 扫描（新增）** | **有。** VA `0x11D3BE710`（S5M2X V2.7）扫 `a:\%s.upd` / `a:\%se.upd` 双槽，调全分区执行器并清零版本门槛；154/154 条指令与 S5M2 V3.7 相同。触发：插 SD 卡 + 驱动拨盘第 6 档 + AF-ON + Playback + GPIO `0x89==1` |
 
-**⚠️ The boundary:** the channel itself lives inside `compress_pr`. Corrupt `compress_pr` and the channel
-disappears with it; power loss while writing `loader1` is equally fatal. **It is a recovery channel for
-"Linux / rootfs / program bricks", not for "compress_pr / loader1 bricks".**
-→ [docs/249](docs/249-原厂upd紧急刷写通道验证.md)
+**⚠️ 这条通道的边界：** 它自己住在 `compress_pr` 里。刷坏 `compress_pr` 后通道随它一起消失；
+写 `loader1` 时断电也救不回来。**它是“Linux / rootfs / program 砖”的恢复通道，不是
+“compress_pr / loader1 砖”的恢复通道。** → [docs/249](docs/249-原厂upd紧急刷写通道验证.md)
 
-The original consequence still holds: **the updater itself lives inside `compress_pr`**. If that 16 MiB
-component's LZ4 container is damaged — while packing, while writing, or on power loss — the RTOS side only
-checks "LZ4 is valid and the output length matches the header". Any failure is a silent `b .` spin: no UI,
-no update menu, no serial error. **From the user's point of view, that is a brick.** That is exactly what
-the emulator shows when `compress_pr` is deliberately corrupted → [docs/177](docs/177-模拟器剩余验证.md),
-[docs/175](docs/175-真机改动变砖风险评估.md)
+原来的后果分析仍然成立：**更新器本身住在 `compress_pr` 里**。这个 16 MiB 组件的 LZ4 容器一旦在打包、
+写入或断电中损坏，RTOS 侧只检查“LZ4 合法 + 解出长度等于头部”，任何失败都是 `b .` 静默挂死——没有 UI、
+没有更新菜单、没有串口报错。**从用户视角，这就是砖。** 模拟器里把 `compress_pr` 故意改坏后看到的就是
+这个形态 → [docs/177](docs/177-模拟器剩余验证.md)、[docs/175](docs/175-真机改动变砖风险评估.md)
 
-**Batch 4 built the SD-boot piece — and then found the bug in it.** The 409 B SD-first U-Boot script was
-verified end-to-end in a minimal QEMU machine; its first version loaded `KERNEL.BIN` / `DTB.BI` outside
-U-Boot's known DRAM, so `fatload` was rejected and the boot silently fell back to NAND. The corrected
-addresses (`0x404000000` / `0x40C000000`) boot. It is still **not** a recovery channel: U-Boot sits on the
-same critical path as `compress_pr`, and no one has shown that the update UI survives a dead Linux/PSM.
-→ [docs/207](docs/207-SD卡启动与恢复通道方案.md), [docs/225](docs/225-U-Boot补丁的独立验证.md), [docs/223](docs/223-刷自制固件完整方案.md)
+### 6. 能做但不给的功能：门控在产品和菜单里，不在硬件里
 
-### 3.6 Features that exist but are not offered: the gate is in the product, not the silicon
+- **5.7K ProRes RAW**：固件里确实有 4 档（`5728×3024`，2769 / 2310 / 2217 / 2215 Mbps）和 RCM 通路，
+  但**菜单和 PTP 都不暴露**——`0x06000014` 没有 RAW 族、`0x0600001A` 没有 RAW profile。
+- **带宽不是理由**：这台机器的图像后端 ≈ **10.6 Gbps**，5.7K RAW 只需 6.23 Gbps（58%）；GH7 同款模式
+  跑的就是 2.8 Gbps。
+- 更反直觉的一条：**1939 Mbps 不是天花板**。同一张 ProRes 质量表里 C4K60 是 **1944**，比它还高——
+  1939 只是"529 Mpix/s × 3.666 bit/px"的换算结果。
+- **1080p 的帧率墙也不是带宽**：按 10.6 Gbps 纸面能到 426 fps，实际 180fps 已经吃到传感器行吞吐的 **99%**；
+  真 1080 行的天花板是 163–177 fps。
 
-- **5.7K ProRes RAW**: the firmware really contains four modes (`5728×3024`, 2769 / 2310 / 2217 / 2215 Mbps)
-  plus the RCM path, but **neither the menu nor PTP exposes them** — `0x06000014` has no RAW family,
-  `0x0600001A` has no RAW profile.
-- **Bandwidth is not the reason**: the image backend is ≈ **10.6 Gbps**, and 5.7K RAW needs 6.23 Gbps (58 %);
-  GH7 runs the same mode at 2.8 Gbps.
-- The counter-intuitive one: **1939 Mbps is not a ceiling**. In the same ProRes quality table, C4K60 is
-  **1944 Mbps**, five higher — 1939 is just "529 Mpix/s × 3.666 bit/px" converted into bits.
-- **The 1080p frame-rate wall is not bandwidth either**: 10.6 Gbps would allow 426 fps on paper, while the
-  actual 180 fps already consumes **99 %** of the sensor's row throughput; true 1080-line ceiling is 163–177 fps.
+→ [docs/184](docs/184-带宽极限调研.md)、[docs/188](docs/188-1080p帧率极限.md)、
+[docs/182](docs/182-真机只读普查.md)、[docs/153](docs/153-隐藏功能与未实现功能.md)
 
-→ [docs/184](docs/184-带宽极限调研.md), [docs/188](docs/188-1080p帧率极限.md),
-[docs/182](docs/182-真机只读普查.md), [docs/153](docs/153-隐藏功能与未实现功能.md)
+### 7. 追焦：PDAF 先，按「光圈门」回退 DFD（2026-12-03 重大更正）
 
-### 3.7 Autofocus: PDAF first, DFD only when the aperture gate fails (major correction, 2026-12-03)
+`194` 原来说"DFD 主、同帧二选一、DFD 优先"，这个结论已被 **285 / 286** 用逐指令证据推翻：
 
-Report 194 used to say "DFD is primary, same-frame either/or, DFD first". That is wrong. Reports
-**285 / 286** overturn it with instruction-level evidence:
+- `0x374450` **不是 DFD 判定**，它算的是「镜头位置 → 光圈 F 值」：
+  表是 28 项 **F1.0–F22 的 1/3 档序列**（`100…2200`），用 `0xC0C0C0C1` + `umull` + `lsr #0x26` 做 ÷85 索引；
+- 门限默认 `eep+0x5C26 = 800`（**F8.0**），特殊 `eep+0x5C7E = 1800`（**F18.0**）；
+- `0x388100` 的早退条件是 **「F 值 > 门限」（光圈收小）**，不是 DFD 可用；
+  门里 **0 处 h/SDM 判据**；
+- 所以顺序是 **PDAF 先；PD 建区失败 → 这一帧回退 DFD/反差**；失败不换通道，下一帧重判；
+- 1080p60 没有 PDAF 的原因不在 AF 层：`h=2` 把相位在片内合并掉了（`h=1` 就有）。
+→ [docs/285](docs/285-S1R2的PDAF优先能否移植.md)、[docs/286](docs/286-对焦模式重大更正的独立复核.md)、
+[docs/194](docs/194-协同对焦判定逻辑.md)（已加勘误头，原文保留以便追溯）
 
-- `0x374450` is **not a DFD test**; it maps **lens position → aperture F-number**. The table is 28 entries
-  (`100…2200`) = **F1.0–F22 in 1/3 stops**, indexed by `0xC0C0C0C1` + `umull` + `lsr #0x26` (÷85);
-- thresholds are `eep+0x5C26 = 800` (**F8.0**) by default and `eep+0x5C7E = 1800` (**F18.0**) on the special path;
-- `0x388100` returns early on **"F-number > threshold" (aperture stopped down)**, not on "DFD available";
-  there is **no h/SDM predicate anywhere** in the gate;
-- the order is therefore **PDAF first; if the PD area cannot be built, the frame falls back to DFD/contrast**;
-  a failure does not switch channels, the next frame re-decides;
-- 1080p60 has no PDAF because `h=2` merges the phase pixels in-sensor, not because of the AF layer (`h=1` keeps them).
-→ [docs/285](docs/285-S1R2的PDAF优先能否移植.md), [docs/286](docs/286-对焦模式重大更正的独立复核.md),
-[docs/194](docs/194-协同对焦判定逻辑.md) (errata header added; original text kept for the record)
+所谓"协同"只在**跨帧**：PDAF 先把镜头推到合焦附近，进入 AF 序列状态 3 后，DFD 再算一次残差、
+发一个修正请求。
 
-"Cooperative" only exists **across frames**: PDAF pushes the lens close, and once AF sequence state 3 is
-reached, DFD computes a residual and issues one correction request.
+顺带一条实用结论：**像素等倍（PIXEL/PIXEL）不是"另一种分辨率"，而是 1:1 中心裁切**，而且它走 APS-C
+同族的 `h=1` 读出模式——所以在全画幅 1080p60 没有 PDAF 的那一档，切到像素等倍**反而有 PDAF**。
+→ [docs/189](docs/189-三种图像区域对比.md)
 
-A practical corollary: **PIXEL/PIXEL is not "another resolution" but a 1:1 centre crop**, and it uses the
-APS-C family's `h=1` readout — so on the full-frame 1080p60 mode that has no PDAF, switching to
-PIXEL/PIXEL **gives you PDAF back**. → [docs/189](docs/189-三种图像区域对比.md)
+### 8. SD 卡"越快越卡"是相机自己的 bug
 
-### 3.8 The SD-card "faster card is slower" behaviour is the camera's own bug
+不是卡读得慢，是**错一次就把整张卡重启一遍**：
 
-It is not slow reading — it is **full card re-initialisation on the first error**:
+- 读写失败不降一档时钟，而是整卡断电、重上电、跑完 `CMD0/8/41/2/3/7/9/ACMD51/CMD6/CMD19`；
+- 初始化永远从最高档 SDR104 起，失败才逐档下探——**卡越好、声明的档位越多、试错越多**；
+- tuning 失败不降速，只把采样相位钉在 0 继续跑高时钟；
+- 重试阶梯**不重置当前档位**，下一档的第一遍仍用上一档的高时钟，阶梯会连续空转；
+- `pvc_dfs_lock` 让双卡的两槽重初始化串行化——这就是"低速卡 + 双卡会卡死"。
 
-- a read/write error does not drop one clock step; it powers the card down, brings it up, and replays
-  `CMD0/8/41/2/3/7/9/ACMD51/CMD6/CMD19`;
-- initialisation always starts at the highest mode (SDR104) and walks down — **the better the card, the more
-  modes it declares, the more failures it collects**;
-- a tuning failure does not lower the clock; it pins the sampling phase to 0 and keeps running at high clock;
-- the retry ladder **does not reset the current mode**, so the next attempt's first pass still uses the
-  previous (too high) clock and the ladder can spin through several full power cycles;
-- `pvc_dfs_lock` serialises both slots' re-initialisation — that is the "slow card + two cards = hang".
+实用结论：**换 UHS-II 卡可以绕过**（UHS-II 走另一条探测路径）。
+→ [docs/179](docs/179-SD卡速度协商BUG分析.md)、[docs/180](docs/180-SD卡BUG深入分析.md)、
+[docs/181](docs/181-SD卡为什么会卡.md)（图文版）
 
-Practical answer: **a UHS-II card bypasses it** (UHS-II is probed on a separate path).
-→ [docs/179](docs/179-SD卡速度协商BUG分析.md), [docs/180](docs/180-SD卡BUG深入分析.md),
-[docs/181](docs/181-SD卡为什么会卡.md)
+**第四批把“绕过去的路”和“它自己的坑”都补上了：** 两个卡槽都支持 UHS-II，`sdd.ko` 里有完整协议栈
+（196 个 `MD_SD*U2_*` 函数），mode 6 绕开 UHS-I 的 5→0 降档；实测 137 MB/s，高于 UHS-I 理论上限 104 MB/s。
+但一次 UHS2 传输错误会清掉 bit6、静默退回 UHS-I。而 UHS-I 那个 BUG 的根因只有 `sdd.ko` 里的 **8 个字节**
+（`0x31A8`、`0x2DD20`，可选 `0xD3E4`）。→ [docs/218](docs/218-SD卡UHS-II补齐分析.md)、
+[docs/229](docs/229-SD卡检测逻辑可改性调研.md)
 
-**Batch 4 explains the escape hatch — and its own trap.** Both slots support UHS-II; `sdd.ko` contains the
-complete stack (196 `MD_SD*U2_*` functions), and mode 6 bypasses the UHS-I 5→0 ladder. Measured 137 MB/s
-is above the 104 MB/s UHS-I ceiling. But one UHS2 transfer error clears bit 6 and silently drops back to
-UHS-I. The root cause of the UHS-I bug is only **8 bytes** in `sdd.ko` (`0x31A8`, `0x2DD20`, optional
-`0xD3E4`). → [docs/218](docs/218-SD卡UHS-II补齐分析.md), [docs/229](docs/229-SD卡检测逻辑可改性调研.md)
+### 9. 版本考古与钥匙
 
-### 3.9 Version archaeology and keys
+- **版本没有缺的。** S5M2X 公开 13 版（V1.1.2–V2.7.4）、S5M2 公开 14 版（1.1.5–3.7.4），我们全部在手。
+  松下的版本号不是连续递增的（1.x → 2.0 → 3.0 两次跳变），"缺 V1.2–V1.9"这个假设本身不成立。
+- **两台机器是一起出生的。** S5M2 的 2.0–3.7 与 S5M2X 的 1.1–2.7 一一对应：同日构建（多数相差 ≤5 分钟）、
+  13/13 发布日相同、12/12 次相邻升级的组件名单完全一致。
+- **钥匙是机型级的，不是"一机一钥"。** 一把 128-bit 钥匙解开了 S5M2 全部 14 个包、556/556 个加密组件
+  （SHA-256 逐条与目录一致，另有 209 次全零单块证明）；同一把钥匙在 S5M2X 与其它 9 个机型上 **0 命中**。
+  所以正确的说法是"**一机型一钥**"；机身内部是否另有单机密钥，本次没有验证。
 
-- **No versions are missing.** S5M2X has 13 public versions (V1.1.2–V2.7.4) and S5M2 has 14 (1.1.5–3.7.4);
-  we hold all of them. Panasonic's numbering is not monotonic (1.x → 2.0 → 3.0, two jumps), so the assumed
-  "missing V1.2–V1.9" never existed.
-- **The two bodies were born together.** S5M2 2.0–3.7 maps one-to-one onto S5M2X 1.1–2.7: same-day builds
-  (mostly within 5 minutes), 13/13 identical release dates, and 12/12 identical component-change lists
-  between adjacent releases.
-- **The key is per model, not per body.** One 128-bit key opens all 14 S5M2 packages and all 556/556
-  encrypted components (SHA-256 matching the TOC entry by entry, plus 209 all-zero single-block proofs);
-  the same key gets **0 hits** on S5M2X and on nine other models. The correct statement is **"one key per
-  model"**; whether a separate per-body key exists inside the camera was not tested.
+> 两把钥匙的本体都不公开，只留 `SHA-256(key)` 前 8 位指纹（S5M2X `1948cf9f…`、S5M2 `6a813558`）。
 
-> Neither key is published. Only the first 8 hex digits of `SHA-256(key)` are kept
-> (S5M2X `1948cf9f…`, S5M2 `6a813558`).
+→ [docs/191](docs/191-S5M2X固件全版本搜集.md)、[docs/192](docs/192-S5M2X全版本固件对比.md)、
+[docs/198](docs/198-S5M2全版本确认与历代对比.md)、[docs/199](docs/199-新密钥测试.md)
 
-→ [docs/191](docs/191-S5M2X固件全版本搜集.md), [docs/192](docs/192-S5M2X全版本固件对比.md),
-[docs/198](docs/198-S5M2全版本确认与历代对比.md), [docs/199](docs/199-新密钥测试.md)
+### 10. 模拟器：在真固件上零风险验证补丁
 
-### 3.10 The emulator: a zero-risk way to validate patches
+真 S5M2X V2.7 固件在 QEMU 里 **7/7** 组合能稳定跑到相机首屏。更有用的是一条：
+把 DTB 里 `disabled` 的 UART 打开后，`finit` 会在 `ttyUSI1` 上给你一个 `uid=0` 的 shell，
+这条 shell 在相机 UI 全死时仍然活着。
 
-The real S5M2X V2.7 firmware boots to the camera's first screen in QEMU in **7/7** combinations. More
-useful: enabling the DTB's `disabled` UART makes `finit` hand you a `uid=0` shell on `ttyUSI1`, and that
-shell stays alive even when the camera UI is completely dead.
+有了它，`/dev/exmem` + `devmem3` 可以写任意物理地址——DFD / SDM / ARRI 三套补丁因此能在
+**运行中的相机**里写入、逐字节回读命中，而 UI 与基线逐像素相同，写完再写回原字节即可恢复。
 
-With it, `/dev/exmem` + `devmem3` can write any physical address — so the DFD, SDM and ARRI patches were
-written into the **running camera**, read back byte-exact, with the UI pixel-identical to baseline, and
-written back to the original bytes afterwards.
+并且证明了"改的字节真的会被执行"：把 DFD 每帧服务入口改成 `mov w0,#0; ret` 后，其后一条指令的执行
+次数在 4 秒内从 **84 次掉到 0 次**，调用者从此不再调用它。
 
-It also proves the patched bytes are actually **executed**: after replacing the DFD per-frame service entry
-with `mov w0,#0; ret`, the instruction behind it dropped from **84 executions to 0** within four seconds,
-and the caller stopped calling it entirely.
+**边界也要说清楚：** 模拟器没有镜头和传感器，AF 与成像行为**无法验证**；"能启动 ≠ 功能对"。
+→ [docs/166](docs/166-s5m2-emulator部署.md)、[docs/172](docs/172-S5M2X模拟器握手修复.md)、
+[docs/173](docs/173-S5M2X模拟器改动验证.md)、[docs/185](docs/185-模拟器能力极限.md)
 
-**The limits matter too:** the emulator has no lens and no sensor, so AF and imaging behaviour **cannot** be
-validated; "it boots" is not "it works".
-→ [docs/166](docs/166-s5m2-emulator部署.md), [docs/172](docs/172-S5M2X模拟器握手修复.md),
-[docs/173](docs/173-S5M2X模拟器改动验证.md), [docs/185](docs/185-模拟器能力极限.md)
+**第四批真的把首屏过了。** 冷启动后 6 次 `ret` + 1 次 `wheel-up`，3/3 从“Please set the time zone”
+进入取景页，DFD 每帧服务随即 ~5 次/s。但 AF 仍不启动：没有镜头模型，相机停在 MF/BODY，`IAFPTSK`
+阻塞在一个没人投递的 IAF 邮箱上。镜头这一侧随后也打通了：`0x0DFFB000` bit2=1 + 最小应答
+`0x2AB→0x002A` 让 attached=1 并进入取景，但 AF 仍卡在“镜头类型/能力”这一层。
+→ [docs/221](docs/221-模拟器过首屏与AF观测.md)、[docs/222](docs/222-镜头模型与AF跑通.md)、
+[docs/226](docs/226-镜头协议逆向与AF跑通.md)、[docs/227](docs/227-AF任务创建条件与喂帧.md)
 
-**Batch 4 pushed it past the first screen.** Six `ret` presses plus one `wheel-up` after cold boot take it
-from "Please set the time zone" into live view (3/3), and the DFD per-frame service then runs at ~5 Hz.
-But AF still does not start: there is no lens model, the camera stays in MF/BODY, and `IAFPTSK` sits
-blocked on an IAF mailbox that nobody posts to. The lens itself was then brought up: toggling
-`0x0DFFB000` bit 2 and answering `0x2AB → 0x002A` gets `attached=1` and a live viewfinder, but AF remains
-gated on lens type/capability.
-→ [docs/221](docs/221-模拟器过首屏与AF观测.md), [docs/222](docs/222-镜头模型与AF跑通.md),
-[docs/226](docs/226-镜头协议逆向与AF跑通.md), [docs/227](docs/227-AF任务创建条件与喂帧.md)
+### 11. 其余攻击面要么在本地，要么是死的
 
-### 3.11 The rest of the surface is local or dead
+`ipcufs` 是唯一真正活着的 Linux↔RTOS 通道；24 个 `/dev/snrtos*` 节点在产品 DTS 里全是
+`status = "disabled"`；`pvc_mass_storage`（PID `0x2834`）和服务模式的 USB 个性（`0x2370`）没有关系。
+`0x9108` 的能力面就是 151 个对象，一个不多。→ [docs/07](docs/07-ptp-capabilities.md)、
+[docs/10](docs/10-ipc-surface.md)、[docs/11](docs/11-service-mode.md)
 
-`ipcufs` is the only live Linux↔RTOS channel; all 24 `/dev/snrtos*` nodes are `status = "disabled"` in the
-product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the service-mode personality
-(`0x2370`). The `0x9108` capability surface is exactly 151 objects, no more.
-→ [docs/07](docs/07-ptp-capabilities.md), [docs/10](docs/10-ipc-surface.md), [docs/11](docs/11-service-mode.md)
+### 12. 第四批：EL3、SMC 与内存到底在哪
 
-### 3.12 Batch 4: EL3, SMC, and where the memory actually is
+- `0x0820CC2C` 不是函数，是 `VBAR_EL3 = 0x0820C800` 的 `+0x400` 项（低 EL·AArch64·同步异常）里的第 12 条
+  指令 `bl 0x0820BDBC`，是整个 EL3 monitor 唯一通往 PSCI/SiP 派发器的 BL；任何 SMC 都会经过它。
+- “拍照会产生 SMC”是错的：RTOS 侧只有 3 条 `smc`（PSCI `CPU_OFF`/`SYSTEM_OFF`/`CPU_ON`），正常拍照不执行；
+  真机那串 SMC 来自 Linux `sdd.ko` 在 SD DMA 前后写 NoC 窗口。23:40 的实测只证明“那次拍照没有写卡”。
+- 服务模式的 32 位地址够不到 `0x4_0000_0000` 的 DRAM；实用读法是 EL3 stub + `0x5C` 块读（250–333 KB/s）。
+  RTOS 的运行时状态集中在 **54.92 MiB** 窗口（PA `0x4_1464EE20`–`0x4_17D3A5F0`），搬 55 MiB 就够全部
+  TCB、队列与栈。
+- CPU 侧 32 位→DRAM 别名大概率不存在（≈85%）；`0x0` 读回来是 loader SRAM。探针命中走 A（20–25 分钟），
+  不中走 B burst（22–55 分钟，取决于批量）。
+- GPU 是 **Vivante GC355 级 2D/OpenVG**，不是 Takumi GV380；无 3D，Linux 侧无 DRM/`/dev/dri`。
 
-- `0x0820CC2C` is not a function: it is entry `+0x400` (lower-EL AArch64 synchronous exception) of
-  `VBAR_EL3 = 0x0820C800`, and its 12th instruction is the only `bl` to the PSCI/SiP dispatcher. Any SMC passes it.
-- "Taking a photo produces an SMC" is false. The RTOS has only three `smc` instructions (PSCI
-  `CPU_OFF`/`SYSTEM_OFF`/`CPU_ON`); the SMC stream on hardware comes from Linux `sdd.ko` writing the NoC window
-  around SD DMA. The 23:40 test proved "that photo did not write the card", not "the entry is wrong".
-- Service mode's 32-bit address field cannot reach DRAM at `0x4_0000_0000`; the practical read path is an EL3
-  stub plus `0x5C` block reads at 250–333 KB/s. The RTOS's live state is concentrated in a **54.92 MiB** window
-  (`PA 0x4_1464EE20–0x4_17D3A5F0`), so 55 MiB is enough for all TCBs, queues and stacks.
-- A 32-bit CPU alias to DRAM is ~85% unlikely; `0x0` reads back as loader SRAM. If the probe hits, a full dump is
-  20–25 min; if not, a burst stub gives 22–55 min depending on batch size.
-- The GPU is a **Vivante GC355-class 2D/OpenVG** core, not Takumi GV380; there is no 3D and Linux has no
-  DRM/`/dev/dri`.
-
-→ [docs/210](docs/210-服务模式与易失RAM补丁操作手册.md), [docs/212](docs/212-RTOS观测方案.md),
-[docs/224](docs/224-DRAM别名探针与dump准备.md), [docs/228](docs/228-EL3入口与SMC触发方式.md),
+→ [docs/210](docs/210-服务模式与易失RAM补丁操作手册.md)、[docs/212](docs/212-RTOS观测方案.md)、
+[docs/224](docs/224-DRAM别名探针与dump准备.md)、[docs/228](docs/228-EL3入口与SMC触发方式.md)、
 [docs/219](docs/219-GPU型号确认.md)
 
-### 3.13 Batch 5: 0x48 reads DRAM, the blind key sweep, and a corrected recovery story
+### 13. 第五批：0x48 读 DRAM、盲扫找钥匙、恢复通道修正
 
-- **`0x48` takes a 64-bit physical address**: bytes `[6:14]` are one little-endian u64 PA, not a page
-  number; one transaction returns 4 bytes in ~3.1 ms. On hardware it read `0x08200000` back as
-  `0xAA1F03E0` (`mov x0, xzr`). → [docs/240](docs/240-0x48协议语义解析.md),
-  [docs/241](docs/241-S1R2如何读1.7MB不挂.md), [docs/242](docs/242-服务模式大块读命令调研.md)
-- **16 KiB is enough to find the key**: scanning the `0x4_0F9E6000` window produced 4,093 candidates,
-  exactly one hit at `+0xB90` (fingerprint `1948cf9f9517602f`), 58/58 checks passed.
-  → [docs/244](docs/244-盲扫找钥匙方法与通用脚本.md), [docs/246](docs/246-从零到破解的完整流程.md)
-- **The recovery story has two halves**: no channel can rescue `loader1` / `compress_pr`; a factory
-  `.upd` full-partition channel during early RTOS boot (VA `0x11D3BE710`, S5M2X V2.7) can rescue
-  Linux / rootfs / `program`; 154/154 instructions match S5M2 and the version threshold is zero.
-  The channel itself lives inside `compress_pr`. → [docs/249](docs/249-原厂upd紧急刷写通道验证.md)
-- **27 versions did not remove features**: 1,077 components match SHA-256 with 0 FAIL; the only net
-  removal is one `420/8-L` quality filter (16 recording modes remain; the format count stays 103→103).
-  → [docs/247](docs/247-版本更新中砍掉的功能.md)
-- **510 TCBs**: the hardware dump contains 508 application TCBs plus 2 kernel tasks missed by the
-  window; the stack area is 18.809 MiB, with 2.02% used at snapshot time (not a peak).
-  → [docs/248](docs/248-508个TCB的真机实测数据.md)
-- **De-Linux-ification is unrealistic**: 30–60 person-months, more than the maintenance it saves;
-  keep Linux and fix U-Boot / drivers instead. → [docs/250](docs/250-去Linux化与重构路线.md)
+- **`0x48` 是 64 位物理地址读**：帧的 `[6:14]` 就是一个 u64 PA，不是页号；一次 4 字节、约 3.1 ms，
+  真机读出 `0x08200000` 的第一条指令 `0xAA1F03E0`（`mov x0, xzr`）。→ [docs/240](docs/240-0x48协议语义解析.md)、
+  [docs/241](docs/241-S1R2如何读1.7MB不挂.md)、[docs/242](docs/242-服务模式大块读命令调研.md)
+- **16 KiB 足以找到钥匙**：在 `0x4_0F9E6000` 窗口上扫 4,093 个候选，唯一命中 `+0xB90`（指纹
+  `1948cf9f9517602f`），58/58 复核通过。→ [docs/244](docs/244-盲扫找钥匙方法与通用脚本.md)、
+  [docs/246](docs/246-从零到破解的完整流程.md)
+- **恢复通道要分两半说**：能救 `loader1` / `compress_pr` 的通道仍然不存在；但 RTOS 早期有一条原厂
+  `.upd` 全分区刷写通道（VA `0x11D3BE710`，S5M2X V2.7），154/154 条指令与 S5M2 相同、版本门槛为零，
+  可救 Linux / rootfs / `program` 砖。它自己住在 `compress_pr` 里。→ [docs/249](docs/249-原厂upd紧急刷写通道验证.md)
+- **27 个版本没有“砍功能”**：1,077 个组件 SHA-256 逐条一致、0 FAIL；净删除只有 1 个 `420/8-L`
+  画质过滤器（16 个录制项仍在，格式数 103→103）。→ [docs/247](docs/247-版本更新中砍掉的功能.md)
+- **510 个 TCB**：真机 dump 508 个应用 TCB + 2 个被漏掉的内核任务；栈区 18.809 MiB，实测用量 2.02%
+  （快照，不是峰值）。→ [docs/248](docs/248-508个TCB的真机实测数据.md)
+- **去 Linux 化不现实**：30–60 人月，收益抵不过维护成本；保留 Linux，改 U-Boot / 驱动更划算。
+  → [docs/250](docs/250-去Linux化与重构路线.md)
 
-### 3.14 Batch 6: the DDR training record, the accessibility map, and the EL3 stub post-mortem
+### 14. 第六批：DDR 训练记录、可访问地图与 EL3 stub 定案
 
-- **The DDR training record is `0x65F8` = 26,104 B, not `0x247C` = 9,340 B**: a 0x4BF-entry
-  self-describing table at `+0x4000` (8 B each: register index + low/high) maps the anonymous
-  0x902 image back to real PHY registers; the save routine ends with `cursor += 0x25F8` and writes
-  NAND partition 1 sector 0. → [docs/251](docs/251-DDR训练结果解析与8GiB定论.md)
-- **8 GiB physical, 6 GiB addressable**: the teardown confirms 2×4 GB LPDDR4X-4266; the measured
-  boundary is `0x5_80000000`, and one 32-bit read past it aborts on the bus; loader1 only trains
-  PHY and does not program DRAM-controller rank / capacity / decode.
-  → [docs/251](docs/251-DDR训练结果解析与8GiB定论.md)
-- **Why 0x48 cannot read above `0x4_80000000`: a TrustZone world boundary**. The 0x48 physical read
-  is a Linux user-space mmap (`/dev/exmem`), i.e. the non-secure world, which sees only a 2 GiB
-  window; video remains at `0x4_C27E0000`, and RTOS/ISP live in secure EL1. What 236-d needs is a
-  readability caveat, not an address fix. → [docs/253](docs/253-DRAM可访问地图重绘.md)
-- **The three EL3 stub defects**: the 116 B stub swallows every SMC (the SD DMA window is never
-  updated); the 156 B stub uses the SiP arguments as a cache-flush range (2.69e9 iterations,
-  matching the observed 4 s / 11 s hangs); the 224 B stub did execute — it wrote the arm magic
-  back at the end, so it looked as if it had not. → [docs/230](docs/230-EL3读flash失败根因分析.md),
+- **DDR 训练记录是 `0x65F8` = 26,104 B，不是 `0x247C` = 9,340 B**：`+0x4000` 还有 0x4BF 条
+  自描述表（每条 8 B：寄存器索引 + low/high），把匿名 0x902 镜像映射回真实 PHY 寄存器；保存函数
+  最后 `cursor += 0x25F8` 后写 NAND partition 1 sector 0。→ [docs/251](docs/251-DDR训练结果解析与8GiB定论.md)
+- **物理 8 GiB，能用 6 GiB**：拆机确认 2×4 GB LPDDR4X-4266；实测可用边界 `0x5_80000000`，
+  最后 2 GiB 一次 32 位读即总线异常，不在地址解码里；loader1 只做 PHY，不编程 DRAM 控制器
+  rank / 容量 / 解码。→ [docs/251](docs/251-DDR训练结果解析与8GiB定论.md)
+- **0x48 读不到 `0x4_80000000` 以上，是 TrustZone 世界边界**：0x48 的物理读走 Linux 用户态
+  mmap（`/dev/exmem`），非安全世界只能看到 2 GiB 窗口；video 仍在 `0x4_C27E0000`，RTOS/ISP
+  在安全 EL1 所以能访问。236-d 要改的不是地址，是“可读性口径”。
+  → [docs/253](docs/253-DRAM可访问地图重绘.md)
+- **EL3 stub 三版硬伤定案**：116 B 版吞掉所有 SMC（SD DMA 地址窗不更新）；156 B 版把 SiP 入参
+  当 flush 范围（2.69e9 次循环，正好覆盖 4 s / 11 s 卡死）；224 B 版不是没执行，而是出口把
+  arm magic 写回，看起来像没执行。→ [docs/230](docs/230-EL3读flash失败根因分析.md)、
   [docs/234](docs/234-224B-stub不执行原因分析.md)
-- **The flash sits on the RTOS side**: no hot-shoe/flash node in the device tree, no `stb_*` in the
-  kernel or rootfs; the report triages external flash faults by recognition / settings / protocol /
-  exposure. → [docs/231](docs/231-闪光灯故障分析.md)
+- **闪光灯不在 Linux 侧**：设备树没有热靴/闪光灯节点，内核与 rootfs 无 `stb_*`，代码在 RTOS
+  应用侧；报告按“识别 / 设置 / 协议 / 曝光”四线分流。→ [docs/231](docs/231-闪光灯故障分析.md)
 
-### 3.15 Batch 8: 4 KiB to the key, the TrustZone boundary, and the SMU ledger
+### 15. 第八批：4 KiB 找钥匙、安全世界边界与 SMU 账本
 
-- **4 KiB / 4 sessions / ≈8 s is enough to recover the key**: the key is at `window+0xB90`
-  (2,960 B), so there is no need to read 16 KiB; 16 KiB only adds the 414 B / 115-run
-  runtime-vs-static difference. Measured: `blindkey.py fetch` reached 7,004 B in 7 sessions
-  (519.1 B/s) before wedging; `d48dump.py` read the full 16 KiB in 19 sessions (512.7 B/s).
-  → [docs/244](docs/244-盲扫找钥匙方法与通用脚本.md) (top addendum), [tools/blindkey](tools/blindkey/README.md)
-- **`0x4_80000000` is a TrustZone boundary, not the DRAM size**: EL3 wrote three `MILBEAUT`
-  records plus 384 KiB of `0xFF` above it, so >2 GiB is writable; the non-secure world (and
-  therefore 0x48) sees only a 2 GiB window. → [docs/254](docs/254-安全世界读取方案.md),
-  [docs/260](docs/260-8GiB实际占用审计.md)
-- **The SMU ledger has 1000 slots, only 119 used**: 1.73 GiB is registered; "4 GiB non-secure /
-  2100.52 MiB free" was a ledger view, not readability. → [docs/255](docs/255-SMU内存分配完整解析.md)
-- **The emulator was synced to `eeb9469`**: 53 commits / 49 files, 15/15 QTests pass; still no
-  8 GiB support. → [docs/256](docs/256-s5m2-emulator更新.md)
-- **The factory `.upd` recovery channel returns `0xC201` in QEMU**: the handler can be forced to
-  run, but the normal boot path never reaches it and it writes no NAND, so "self-made package
-  can be flashed" still has no evidence. → [docs/258](docs/258-恢复通道QEMU验证.md)
-- **S1R2 audit**: removed copied 114-word / 36-session / 928-frame parameters; the recipe is now
-  190/260 words, one process per session, no USB reset; `blindkey.py selftest` 15/15.
+- **4 KiB / 4 会话 / 约 8 秒拿钥匙**：钥匙固定在 `window+0xB90`（2,960 B），所以不需要读
+  16 KiB；16 KiB 只用于覆盖运行态 vs 静态的 414 B / 115 段差异。实测 `blindkey.py fetch`
+  7,004 B / 7 会话 / 519.1 B/s 后 wedge，`d48dump.py` 16 KiB / 19 会话 / 512.7 B/s 读满。
+  → [docs/244](docs/244-盲扫找钥匙方法与通用脚本.md)（顶部 4 KiB 补充）、
+  [tools/blindkey](tools/blindkey/README.md)
+- **`0x48` 的 2 GiB 边界是 TrustZone，不是 DRAM 容量**：`0x4_80000000` 以上对非安全世界不可读；
+  EL3 在 `0x4_80000000` 写了三份 `MILBEAUT` + 384 KiB `0xFF`，说明 2 GiB 以上实打实可写。
+  → [docs/254](docs/254-安全世界读取方案.md)、[docs/260](docs/260-8GiB实际占用审计.md)
+- **SMU 1000 槽只用了 119 槽**：账本 1.73 GiB；“非安全 4 GiB / 空闲 2100.52 MiB”是账本口径，
+  `0x48` 能读的只有 2 GiB。→ [docs/255](docs/255-SMU内存分配完整解析.md)
+- **模拟器同步到 `eeb9469`**：53 commits / 49 files，15/15 QTest PASS；仍不支持 8 GiB。
+  → [docs/256](docs/256-s5m2-emulator更新.md)
+- **原厂 `.upd` 恢复通道在 QEMU 里只到 `0xC201`**：正常启动不走到该 handler，强行进入也不写 NAND，
+  所以“自制包可刷”仍无证据。→ [docs/258](docs/258-恢复通道QEMU验证.md)
+- **S1R2 影响审计**：清掉照抄的 114 字 / 36 会话 / 928 帧等参数，统一为 190/260 字、
+  一进程一会话、无 USB reset；`blindkey.py selftest` 15/15。
   → [docs/261](docs/261-S1R2影响审计与清理.md)
-- **SD-card boot has two layers**: at the U-Boot layer it is practical — patch only the U-Boot
-  inside `program`, use an MBR+FAT32 rescue card with the official `kernel.gz`/DTB, and QEMU
-  reaches `Starting kernel ...`; no card falls back to NAND. At the Boot ROM layer it is still
-  unusable: loader1 only reads NAND and has no SD header fields, and the retail MDR is NAND.
+- **SD 卡启动分两层**：U-Boot 层已经可实操——只改 `program` 里的 U-Boot，用 MBR+FAT32
+  救援卡 + 官方 `kernel.gz`/DTB 就能从 SD 走到 `Starting kernel ...`，无卡自动回 NAND；
+  Boot ROM 层仍不可用——loader1 只读 NAND、无 SD 头字段，零售 MDR=NAND。
   → [docs/262](docs/262-SD卡启动系统深挖.md)
 
-### 3.16 Batch 9: the 450 MiB low-memory ledger, and the af-research focus series
+### 16. 第九批：低区 450 MiB 账本与 af-research 对焦专题
 
-- **The 450 MiB "unattributed" memory is not hidden memory — it is an address-space complement**:
-  the low region `0x4_00000000–0x4_2D0E0000` is 720.875 MiB; seven known owners account for
-  325.0237 MiB and six holes for 395.8513 MiB. After 308 hardware `0x48` point reads, real data is
-  **≈67.693 MiB (15.0%)**, `0xFA` fill is 9 MiB (2.0%), and ≈374 MiB (83%) is zeros / `0xFF` /
-  single-offset pseudo-values / alignment / reserved. → [docs/265](docs/265-低区450MiB未归因内存真相.md)
-- **The SMU pool starts at `0x4_2D0E0000` and never enters the low region**: the lowest non-secure
-  allocation is exactly at the pool start; zero allocations below it. → [docs/265](docs/265-低区450MiB未归因内存真相.md)
-- **`0x4_2` is readable**: `0x4_20000000` returned `0x40F1FBE7` (float 7.562), so report 253's
-  "secure world" label was wrong; the real wall is `0x4_80000000`. → [docs/265](docs/265-低区450MiB未归因内存真相.md)
-- **1080p60 full-frame has no PDAF because of horizontal merging, not silicon**: mode 18
-  (3042×1718, h=2, v=2) adds the left/right half-pixels away; the same sensor already has mode 23
-  (6084×1352, h=1, v=3, 60p) with field-identical timing (HD=616 / VD=2600).
-  → [docs/af-research/003](docs/af-research/003-四个为什么.md)
-- **13×5 is not a 12:1 downsample of the 779 PD points**: `0x3915B0` is a pure geometric leaf
-  function (box → rectangle), and S1R2 has an instruction-for-instruction identical copy.
-  → [docs/af-research/003](docs/af-research/003-四个为什么.md)
-- **The two 4-byte patches are not "PDAF-first"**: they make the PD area get built even when DFD is
-  available; `0x374450` itself is not bypassed. → [docs/af-research/003](docs/af-research/003-四个为什么.md)
-- **Nikon Z6 3.80**: the eg module is loaded at `0x10000000 + offset`; the dec container is
-  `0x20 sig + 0x20 spaces + 0x40 dir + 4×32 B entries + 0xD0 payload`; the task manifest has 277
-  entries of 28 B; ex1620 is not the task creator and the PDAF/CONTAF/AFLENS entries remain unfound.
-  → [docs/af-research/004](docs/af-research/004-尼康对焦运作逻辑.md),
+- **450 MiB“未归因内存”不是藏起来的内存，是地址空间补集**：低区 `0x4_00000000–0x4_2D0E0000`
+  共 720.875 MiB；7 个已知所有者 325.0237 MiB + 6 个洞 395.8513 MiB。308 点真机 `0x48` 只读扫描后，
+  真实内容 **≈67.693 MiB（15.0%）**、`0xFA` 填充 9 MiB（2.0%）、其余 ≈374 MiB（83%）是
+  0 / `0xFF` / 单偏移伪值 / 对齐 / 保留。→ [docs/265](docs/265-低区450MiB未归因内存真相.md)
+- **SMU 池从 `0x4_2D0E0000` 才开始**：最低非安全分配正好在池起点，低于池起点的分配为 0 笔，
+  洞 F 不是 SMU。→ [docs/265](docs/265-低区450MiB未归因内存真相.md)
+- **`0x4_2` 实测可读**：`0x4_20000000 = 0x40F1FBE7`（浮点 7.562），253 的“安全世界”标注是错的；
+  真正的墙在 `0x4_80000000`。→ [docs/265](docs/265-低区450MiB未归因内存真相.md)
+- **1080p60 全画幅没有 PDAF 是水平合并造成的，不是硅片不给**：mode 18（3042×1718，h=2，v=2）
+  把左右半像素加没了；同一颗硅上现成有 mode 23（6084×1352，h=1，v=3，60p），帧时序与 mode 18
+  逐字段相同（HD=616 / VD=2600）。→ [docs/af-research/003](docs/af-research/003-四个为什么.md)
+- **13×5 不是 779 点的 12:1 降采样**：`0x3915B0` 是纯几何叶函数（框 → 矩形），
+  S1R2 有一模一样、逐指令相同的函数。→ [docs/af-research/003](docs/af-research/003-四个为什么.md)
+- **“两处 4 字节补丁 = PDAF 优先”这个说法已被 285/286 取代**：真正决定这一帧走 PDAF 的是光圈门
+  （默认 F≤8 通过），补丁不再需要；`0x374450` 的语义更正见 §三.7。
+  本批落成记录见本地 `287-第十批上传说明.md`（未发布）。
+- **尼康 Z6 3.80**：eg 模块基址 `0x10000000 + 偏移`；dec 容器 = 0x20 签名 + 0x20 空格 + 0x40 目录头
+  + 4×32 B 目录项 + 0xD0 载荷；任务清单 277 条 × 28 B；ex1620 不是任务创建者，
+  PDAF/CONTAF/AFLENS 三个入口仍未找到。→ [docs/af-research/004](docs/af-research/004-尼康对焦运作逻辑.md)、
   [004b](docs/af-research/004b-尼康AF任务入口.md)
 
-### 3.17 Batch 10: the aperture gate, the SD-boot master report, and no software recovery for `compress_pr`
+### 17. 第十批：光圈门定案、SD 启动总报告与 compress_pr 无恢复
 
-- **Major AF correction (194 overturned)**: `0x374450` is an aperture/F-number gate, not a DFD gate; the
-  order is **PDAF first, fall back to DFD when the gate fails**. No h/SDM predicate in the gate;
-  1080p60 lost PDAF because of `h=2`.
-  → [docs/285](docs/285-S1R2的PDAF优先能否移植.md), [docs/286](docs/286-对焦模式重大更正的独立复核.md)
-- **All five h=1 patches verified in QEMU**: SDM14 struct, TG record, eSM42→SDM14 (through the real
-  selector `0x83CCF0`), and two per-mode constants. That verification report itself carries non-target-model
-  values and stays local.
-- **Ten AF parameters matched 10/10 on hardware**: the camera takes the default F8 branch
-  (`cam+0x14F8=0x101` / `cam+0xBA4=0x400C`).
-- **eep write is prepared but not performed**: patch and rollback list ready; preconditions in
-  [docs/282](docs/282-compress_pr变砖的恢复方案.md).
-- **Three SD-boot paths**: A patch U-Boot (actionable, 264 B diff for min2), B stub loader1 (external study,
-  no ROM dump), C stubby (compiles, but ARMv7 cannot reach the high DRAM window — needs an AArch64
-  trampoline + DDR init + signature). → [docs/268](docs/268-SD启动与救砖总报告.md),
-  [docs/269](docs/269-stubby移植SC2006B.md)
-- **A broken `compress_pr` cannot be recovered in software**: RTOS spins at the LZ4 check (`b .`), so the
-  service mode / updater / USB never come up. Only the loader1-stage factory `.upd` full-partition channel
-  can rescue Linux / rootfs / `program` bricks. → [docs/282](docs/282-compress_pr变砖的恢复方案.md)
-- **CineD quote corrected**: CineD never tested the S5M2/S5M2X; the wording was personal taste, not a proof.
-  → [docs/275](docs/275-CineD的V-Log降噪证据溯源.md), [docs/274](docs/274-S1M2与G9M2的色彩管线对比.md)
+- **对焦机制重大更正（194 被推翻）**：`0x374450` 是光圈/F 值门，不是 DFD 门；顺序是
+  **PDAF 先、光圈门不过才回退 DFD**。门里 0 处 h/SDM 判据，1080p60 无 PDAF 的原因在 `h=2`。
+  → [docs/285](docs/285-S1R2的PDAF优先能否移植.md)、[docs/286](docs/286-对焦模式重大更正的独立复核.md)
+- **h=1 五项补丁在 QEMU 全部验证**：SDM14 结构体、TG 记录、eSM42→SDM14、两条 per-mode 常量；
+  eSM42→SDM14 走的是真实选表函数 `0x83CCF0`。这份验证报告本身含非目标机型数值，留在本地。
+- **真机十个 AF 参数 10/10 对上**：相机走默认 F8 分支（`cam+0x14F8=0x101` / `cam+0xBA4=0x400C`）。
+- **eep 写入准备完成，但还没写**：补丁与回滚清单已就绪，前置条件见 [docs/282](docs/282-compress_pr变砖的恢复方案.md)。
+- **SD 启动三条路径**：A 改 U-Boot（可实操，min2 264 B diff）、B loader1 打桩（外部研究，缺 ROM dump）、
+  C stubby（能编译，但 ARMv7 够不到高 DRAM，需 AArch64 跳板 + DDR + 签名）。
+  → [docs/268](docs/268-SD启动与救砖总报告.md)、[docs/269](docs/269-stubby移植SC2006B.md)
+- **compress_pr 写坏 = 软件救不回来**：RTOS 在 LZ4 校验点 `b .` 自旋，服务模式/更新器/USB 全起不来；
+  唯一可用的是 loader1 阶段的原厂 `.upd` 全分区通道（只救 Linux / rootfs / `program` 砖）。
+  → [docs/282](docs/282-compress_pr变砖的恢复方案.md)
+- **CineD 引文更正**：CineD 没有测 S5M2/S5M2X，原话是"个人口味"，不是"证明"。
+  → [docs/275](docs/275-CineD的V-Log降噪证据溯源.md)、[docs/274](docs/274-S1M2与G9M2的色彩管线对比.md)
 
-### 3.18 Batch 11: the file-based debug console, the left-half viewfinder, RTOS injection, and four bottom-layer maps
+### 18. 第十一批：文件式调试台、取景左半、RTOS 注入与四套最底层参数
 
-- **HJ Shell has 185 commands, not 35**: 15 built-ins (table at file `0x1D61940`) + 170 externally registered
-  commands (table VA `0x11FD25D18`, count `0xAA`), including arbitrary memory/register read-write, VOU/plane/
-  AVIO debugging, EEPROM writes and file `wr/rd` — a complete debugger that only lacks a console backend.
-  → [docs/372](docs/372-HJShell能力全图与文件式调试台方案.md)
-- **The file-based console works on hardware**: a 212 B / 4-descriptor DRAM patch makes the shell execute
-  `AUTO.TXT` from the SD card at boot; both `wr` lines wrote `TEST.BIN` / `DESCB.BIN` and their bytes match
-  live memory. The hook sits in shell init, so the UI hangs at "Please wait" and a battery pull is the
-  rollback; the next version moves the trigger after live view starts. This is the first usable **DRAM-only
-  code-execution** mode. → [docs/373](docs/373-真机文件式调试台首跑成功.md)
-- **The left half is the display end showing a 3042-wide source rectangle 1:1**: `VdOut[18]` is 3042×1718,
-  and rewriting it to 6084×1138 changes nothing — the display does not read the VdOut/plan/desc chain. The
-  vout register table has 13 physical segments, but `wr` / `0x5C` MMIO reads all fail, so an **EL3 read stub**
-  is required. → [docs/375](docs/375-取景左半机制收敛与VOU寄存器地址.md),
-  [docs/376](docs/376-ConsoleTee补丁定案与读桩状态.md)
-- **Console tee is finalised**: `vout` printing is dropped by two printf gates (enable byte 0, global pointer
-  0), so the ring stays zero; three patches (write-entry branch, forced printf object, `JTUO` buffer in the
-  ring) plus an EL3 write stub recover the text without touching flash.
-- **The RTOS is a library-style T-Kernel and the boot chain does not verify signatures**: 510 TCBs, 54.92 MiB
-  BSS/heap, all business tasks in `compress_pr` (416 entries) + postboot (92 entries). Three injection paths:
-  one-shot SD loader, shell auto-script, persistent postboot; app / `program #0` bricks are unrecoverable.
-  → [docs/377](docs/377-RTOS底层机制与软件注入.md)
-- **Colour science at the bottom**: the whole R2Y `0x16300000` register chain; eep offsets of every 13-version
-  frozen block; CC2's nine matrices (V-Log `540 −39 11 / −20 591 −59 / 32 −306 786`), gamma's 49 nodes, the
-  TDL 17³ LUT; five lowest-level knobs; **ims 181 registers and SDM are not colour surfaces**.
-  → [docs/378](docs/378-色彩科学最低层参数.md)
-- **AF / metering / AI at the bottom**: a hard-wired 41×19 PD grid, the `0x374450` aperture gate (default F8,
-  special F18), the `0x388100` qualification chain and 16-slot frame ring; metering via CE_STAT_AEAWB +
-  RTOS decision; AI only selects the region (320×256 → 7×VPMN → 13×5). **PD sets focus, AE sets exposure,
-  AI only sets where to look.** → [docs/379](docs/379-对焦测光AI最底层逻辑.md)
-- **Two corrections along the way**: the README's earlier "ThreadX RTOS" is **T-Kernel 1.00.01** (377 gives
-  510 TCBs, TCB stride `0x150`, `tk_cre_tsk`), and 140's "35 shell commands" is **185**.
+- **HJ Shell 有 185 条命令，不是 35 条**：15 条内置（表 file `0x1D61940`）+ 170 条外部注册
+  （表 VA `0x11FD25D18`，计数 `0xAA`），含任意内存/寄存器读写、VOU/平面/AVIO 调试、EEPROM 写、
+  文件 `wr/rd`——是一套完整调试器，只差 console 后端。→ [docs/372](docs/372-HJShell能力全图与文件式调试台方案.md)
+- **真机上把"shell 自动脚本 + wr 落盘"跑通了**：212 B / 4 条 DRAM 补丁，`AUTO.TXT` 两条 `wr` 全部执行，
+  `TEST.BIN` / `DESCB.BIN` 与真机内存一致。代价是钩子挂在 shell 初始化导致"请稍候"卡死，拔电池回原厂；
+  下一版把触发点移到取景之后。这是**真机代码执行的第一个可用档**（一次性、可回滚）。
+  → [docs/373](docs/373-真机文件式调试台首跑成功.md)
+- **取景左半 = 显示端按 3042×全高 的源矩形在 1:1 显示**：把 `VdOut[18]` 从 3042×1718 改成 6084×1138
+  取景不变 ⇒ 显示端不读 VdOut/plan/desc 这条链；vout 的 13 段寄存器表已定位，但 `wr`/`0x5C` 读 MMIO
+  全失败 ⇒ 下一步必须做 **EL3 读桩**（快门触发读 VOU/CE → 写 DRAM → 服务模式 `0x48` 读回）。
+  → [docs/375](docs/375-取景左半机制收敛与VOU寄存器地址.md)、[docs/376](docs/376-ConsoleTee补丁定案与读桩状态.md)
+- **console tee 补丁定案**：`vout` 的打印被 printf 两道门丢弃（enable=0 / 全局指针=0），所以 ring 恒 0；
+  三处补丁（write 入口跳桩、printf 强制对象、ring 内 `JTUO` 缓冲）+ EL3 写桩即可在不动 flash 的前提下取回文本。
+- **RTOS 是库式 T-Kernel，启动链不验签**：510 个 TCB、54.92 MiB BSS/堆、业务任务全在 `compress_pr`
+  （416 入口）+ postboot（92 入口）；加软件不必改内核，三条路分别是一次性 SD loader、shell 自动脚本、
+  持久化 postboot（app / `program #0` 不可救）。→ [docs/377](docs/377-RTOS底层机制与软件注入.md)
+- **色彩科学最低层**：R2Y `0x16300000` 全链寄存器；13 版冻结块的 eep 偏移；CC2 的 9 组矩阵
+  （V-Log `540 −39 11 / −20 591 −59 / 32 −306 786`）、gamma 49 节点、TDL 17³ LUT；5 个最底层可改点；
+  **ims 181 条与 SDM 不是色彩面**。→ [docs/378](docs/378-色彩科学最低层参数.md)
+- **对焦/测光/AI 的最底层**：PD 网格写死 41×19，光圈门 `0x374450` 默认 F8、特殊 F18；`0x388100`
+  资格链 + 16 槽帧环；测光走 CE_STAT_AEAWB 统计 + RTOS 决策；AI 只选区域（320×256 → 7×VPMN → 13×5）。
+  **PD 决定焦在哪，AE 决定曝光多少，AI 只决定看哪里**。→ [docs/379](docs/379-对焦测光AI最底层逻辑.md)
+- **顺手更正**：README 此前的"ThreadX RTOS"应为 **T-Kernel 1.00.01**（377 给出 510 TCB、TCB 步长
+  `0x150`、`tk_cre_tsk` 等直接证据）；140 的"35 条 shell 命令"应为 **185 条**。
 
 ---
 
-## 4. Two write primitives
+## 四、两条写入原语
 
-| | **Primitive A — update container** | **Primitive B — config import** |
+| | **原语 A——更新包** | **原语 B——配置导入** |
 |---|---|---|
-| Mechanism | a UPD package with a `flags = 2` record whose `logical` address is redirected | `0x9422 [0x080000A2]` + the 8,969,677-byte CAMSET blob |
-| Preconditions | service mode → `ROM BACKUP → SDALL→DSC(FORCE)` sets policy `1` | a normal USB tether session (`0x1002` + `0x9102`) |
-| Writes to | **any flash address you name** | **the settings partition only**, at offsets the camera chooses |
-| Integrity gate | per-component SHA-256, container CRC32, ECDSA (skipped by policy `1`) | **one additive checksum byte** |
-| Granularity in the verified test | a 128 KiB component region | one byte |
-| Reversible | only where the camera exports a text backup | **yes** — re-import a saved export |
-| Verified | 64 KiB → 100 % `0xFF`; restore = 0-byte diff | photostyle, ISO and five `0x9403`-refused settings applied and confirmed; restore = 0-byte diff |
-| API restrictions | n/a — it does not go through the API | **bypassed** — `0x9403` returns `0x201D`, the import returns `0x2001` |
-| Coverage | n/a | **the blob's fields only** — AF mode and drive mode diff 0 bytes |
-| Risk | **brick** if the target is on the boot path | settings corruption only |
-| Detail | [03](docs/03-arbitrary-flash-write.md), [183](docs/183-我们的跳过验签方法.md) | [17](docs/17-config-export-import.md), [21](docs/21-config-write-bypass.md) |
+| 机制 | UPD 包里一条 `flags = 2` 记录，把 `logical` 地址重定向 | `0x9422 [0x080000A2]` + 8,969,677 字节 CAMSET blob |
+| 前提 | 服务模式 → `ROM BACKUP → SDALL→DSC(FORCE)` 把 policy 置 `1` | 普通 USB Tether 会话（`0x1002` + `0x9102`） |
+| 写到哪 | **你指定的任意 flash 地址** | **只有设置分区**，偏移由相机决定 |
+| 完整性校验 | 组件 SHA-256、容器 CRC32、ECDSA（policy `1` 会跳过） | **1 字节加和校验** |
+| 实测粒度 | 128 KiB 组件区域 | 1 个字节 |
+| 可回滚 | 仅限相机能导出文本备份的区域 | **是**——重新导入备份的导出文件 |
+| 实测结论 | 64 KiB 100% 变 `0xFF`；写回后 0 字节差 | photostyle、ISO，以及五个 `0x9403` 拒绝的设置全部生效并确认（1 个经 PTP 读回、4 个经相机屏幕）；恢复后 0 字节差 |
+| API 限制 | 不涉及——它不走 API | **被绕过**——`0x9403` 返回 `0x201D`，配置导入返回 `0x2001` |
+| 覆盖范围 | 不涉及 | **只有 blob 里的字段**——AF 模式、驱动模式的菜单改动产生 0 字节差异 |
+| 风险 | 目标是启动路径时**变砖** | 仅设置异常 |
+| 详情 | [03](docs/03-arbitrary-flash-write.md)、[14 §1](docs/14-what-worked.md)、[183](docs/183-我们的跳过验签方法.md) | [17](docs/17-config-export-import.md)、[21](docs/21-config-write-bypass.md) |
 
-A is a general-purpose writer behind a high barrier. B is a low-barrier writer confined to one partition —
-it cannot name an address, cannot touch `eep_fix`/`program`, and cannot read flash. Neither primitive reads
-back the existing contents of flash or RAM.
+A 是门槛高、范围广的通用写入；B 是门槛为零、但被限制在一个分区内的写入——它不能指定地址、碰不到
+`eep_fix`/`program`，也读不了 flash。**两条原语都不能读回 flash 或 RAM 中的现有内容。**
 
-But B has one property A cannot match: **its reach is not the API's reach.** The settings write command
-`0x9403` refuses a group of fields with `0x201D` — `videoformat`, AF mode, drive mode, shutter, aperture,
-exposure range, WB colour temperature — and the config importer has no such check. **The policy lives in the
-command handler, not in the settings store.**
+但 B 有一条 A 给不了的性质：**它的可达范围不由 API 决定。** 设置写命令 `0x9403` 会用 `0x201D` 拒绝一组字段
+——`videoformat`、AF 模式、驱动模式、快门、光圈、曝光范围、WB 色温——而配置导入没有这道检查。
+**策略活在命令处理函数里，而不是设置数据库里。**
 
-| Field | Offset | Encoding | Application evidence |
+| 字段 | 偏移 | 编码 | 应用证据 |
 |---|---|---|---|
-| `videoformat` | `0x000A06` | format family + 3 | PTP read-back: `0x9408` → `3` |
-| WB colour temperature | `0x00D98E` | `u16` LE, Kelvin | **screen** → 5,000 K |
-| aperture | `0x00DA83` | `2·log2(N)` — f/8 → 6, f/11 → 7 | **screen** → f/8 |
-| shutter speed | `0x00DAA6` | `256 × Tv` — 1/125 → `0x0700`, 1/100 → `0x06AB` | **screen** → 1/100 |
-| shutter mode (speed / angle) | `0x002CBA` | `u8`: 0 = speed, 1 = angle | **screen** → unit switched to speed |
+| `videoformat` | `0x000A06` | 格式族值 + 3 | PTP 读回：`0x9408` → `3` |
+| WB 色温 | `0x00D98E` | `u16` 小端，Kelvin | **屏幕** → 5,000 K |
+| 光圈 | `0x00DA83` | `2·log2(N)`——f/8 → 6，f/11 → 7 | **屏幕** → f/8 |
+| 快门 | `0x00DAA6` | `256 × Tv`——1/125 → `0x0700`，1/100 → `0x06AB` | **屏幕** → 1/100 |
+| 快门模式（速度/角度） | `0x002CBA` | `u8`：0 = 速度，1 = 角度 | **屏幕** → 单位切回速度 |
 
-Two more are **not in the blob at all**: AF mode (`0x02000071`) and drive mode (`0x02000081`) produce a
-0-byte diff when changed in the menu. The config partition is a *subset* of the camera's settings.
-→ [docs/21](docs/21-config-write-bypass.md)
+还有两个**根本不在 blob 里**：AF 模式（`0x02000071`）和驱动模式（`0x02000081`）在菜单里改动后，
+导出差异是 **0 字节**。设置分区只是相机设置的一个**子集**。→ [docs/21](docs/21-config-write-bypass.md)
 
-### 4.1 Remaining directions
+### 4.1 剩余方向
 
-One piece is missing, and every live path ends at it — **a read primitive**.
+只缺一块，而且所有还活着的路径最后都撞在它上面——**一个读原语**。
 
-| # | Direction | Why it is still open | Detail |
+| # | 方向 | 为什么还开着 | 详情 |
 |---|---|---|---|
-| 1 | **Direct I/O trigger** | the only known route to arbitrary physical read; blocked by the camera's format-first USB admission | [05](docs/05-direct-io-backdoor.md) |
-| 2 | **`ptpip` 15740 pre-auth overflow** | single packet, `packet_length − 0x1C` into a 220-byte BSS buffer | [19 §4](docs/19-s5-userspace-reverse.md) |
-| 3 | **Finish the settings map** | the bypass works and five fields are proven; exposure range is unmapped | [21 §8](docs/21-config-write-bypass.md) |
-| 4 | **Blind `program` tail write** | needs a verified dump first — and there is **no recovery channel** (§3.5) | [175](docs/175-真机改动变砖风险评估.md) |
-| 5 | **The 78 untested opcodes** | `0x9423`, `0x9607`, `0x9902`–`0x9904`, `0x9922`–`0x9924` | [15 §7](docs/15-ptp-opcode-map.md) |
+| 1 | **触发 Direct I/O 后门** | 已知唯一通向任意物理读的路径；卡在相机"先格式化"的 U 盘准入策略 | [05](docs/05-direct-io-backdoor.md) |
+| 2 | **`ptpip` 15740 pre-auth 溢出** | 单包、`packet_length − 0x1C` 写进 220 字节 BSS 缓冲 | [19 §4](docs/19-s5-userspace-reverse.md) |
+| 3 | **补完设置地图** | 绕过方法已成立，五个字段已验证；曝光范围未定位 | [21 §8](docs/21-config-write-bypass.md) |
+| 4 | **盲写 `program` 尾部 + 官方包恢复** | 需要先有可验证的 dump；**但没有恢复通道**（见 §5） | [175](docs/175-真机改动变砖风险评估.md) |
+| 5 | **78 个未测 opcode** | `0x9423`、`0x9607`、`0x9902`–`0x9904`、`0x9922`–`0x9924` | [15 §7](docs/15-ptp-opcode-map.md) |
 
 ---
 
-## 5. What we tried and ruled out
+## 五、我们试过并排除的方向
 
-| Direction | What we expected | What happened |
+| 方向 | 原本的预期 | 实际结果 |
 |---|---|---|
-| SD-card exFAT | a 7.6 KB kernel stack write on card insert | the camera parses the card in ThreadX; the Linux driver never runs |
-| USB-stick exFAT | the same parser via the USB host path | the camera refuses a pre-authored filesystem and formats first |
-| Wi-Fi `cam.cgi` | a crash in a hand-written HTTP server | 1,560 malformed requests: zero 5xx, zero `err_*`, zero timeouts |
-| LDB journal `index` | a 23-bit index used as a write offset | replay works, but the index is bounded |
-| Linux↔RTOS IPC | a kernel primitive from PTP / USB / Wi-Fi / SD | real bugs, all behind disabled nodes or local-only paths |
-| Service mode / `pvc_mass_storage` | host SCSI → arbitrary DMA | 3-endpoint SuperSpeed composite, not the 2-endpoint gadget |
-| `facteth` factory service | open on retail | `err_param`; ports 5325/5326/5327 never open |
-| `X-LIGHTTPD-send-file` traversal | arbitrary file read | the chain is real but the path is a model constant; `type` is exact-match |
-| Six app-side opcodes over USB | a hidden write surface | `0x9105/06/09/0A/9114/9115` all return `0x2005` — BLE/Wi-Fi only |
-| `0x9415` as a settings write | a second write entry | `0x201D`; `0x9403` remains the only working PTP settings write |
-| AF mode / drive mode via config import | reachable once the offset was found | a **0-byte** blob diff — they are not in the settings partition |
+| SD 卡 exFAT 溢出 | 插卡时触发 7.6 KB 内核栈写 | 相机用 ThreadX 解析卡，Linux 驱动根本不运行 |
+| U 盘 exFAT | 走 USB 主机路径到达同一个解析器 | 相机拒绝外来文件系统，先格式化 |
+| Wi-Fi `cam.cgi` | 手写 HTTP 服务器崩溃 | 1,560 个畸形请求：0 个 5xx、0 个 `err_*`、0 个超时 |
+| LDB journal `index` | 23 位 index 被当作写偏移 | 回放真实存在，但 index 有边界检查 |
+| Linux↔RTOS IPC | 从 PTP / USB / Wi-Fi / SD 打到内核原语 | 漏洞真实，但都在禁用节点或仅本地路径之后 |
+| 服务模式 / `pvc_mass_storage` | 主机 SCSI → 任意 DMA | 3 端点 SuperSpeed composite，不是 2 端点 gadget |
+| `facteth` 工厂服务 | 零售机上开放 | `err_param`；5325/5326/5327 始终未开放 |
+| `X-LIGHTTPD-send-file` 穿越 | 任意文件读 | 链路真实存在，但路径是机型常量、`type` 精确匹配 |
+| 六个 App 侧 opcode 走 USB | 隐藏写面 | `0x9105/06/09/0A/9114/9115` 全部 `0x2005`——只在 BLE/Wi-Fi 侧 |
+| `0x9415` 作为设置写 | 第二个写入口 | `0x201D`；`0x9403` 仍是唯一可用的 PTP 设置写 |
+| AF 模式 / 驱动模式走配置导入 | 找到偏移就能写 | blob 差异 **0 字节**——它们根本不在设置分区里 |
 
-Every direction had a genuine bug or a genuine code path; every one failed on **reachability**. The distance
-between "a vulnerability exists" and "a vulnerability is reachable" was measured in operating systems,
-admission policies, transports and device-tree `status` strings — not in exploit mitigations.
+每个方向都有真实的 bug 或真实的代码路径，但都死在**可达性**上。在这台产品上，"漏洞存在"到
+"漏洞可利用"之间的距离，是用操作系统归属、准入策略、传输方式和 device-tree 的 `status` 字符串来衡量的。
 → [docs/13](docs/13-negative-results.md)
 
 ---
 
-## 6. How this compares to public work
+## 六、与公开工作的对比
 
-| Camera | Platform | Public state | Relation to this work |
+| 机型 | 平台 | 公开状态 | 与本项目的关系 |
 |---|---|---|---|
-| **DC-S5M2X** | MC8223X | **Nothing.** No decryption, no custom firmware, no tooling. | This repo is, to our knowledge, the first public material. |
-| **DC-S5** | MC801 | **Luminol** custom-firmware framework; AES key public, `program` fully decrypted. | Far ahead of us — but a different SoC and codebase. Techniques transfer; binaries do not. |
-| **DC-S5M2** | MC8223 | Only the **LumX** project (partial analysis). No key. | **We confirmed its model key and opened all 14 packages** ([199](docs/199-新密钥测试.md)). |
-| **DC-S1M2** | MC8243 | Two public research repositories. No AES key. | We reproduced the `0x9421` flow and went past it with the `0x9422` import. Their FunctionFS findings do not all apply to S5M2X. |
-| **DC-GH2** | — | `ptool`: pure software patch. | Ancient, weak-protection generation. Not comparable. |
+| **DC-S5M2X** | MC8223X | **空白**：没有解密、没有自制固件、没有工具 | 就我们所知，本仓库是第一份公开材料 |
+| **DC-S5** | MC801 | **Luminol** 自定义固件框架。AES 密钥公开，`program` 已完全解密 | 比我们走得远得多——但 SoC 和代码库都不同，技术可借鉴、二进制不可复用 |
+| **DC-S5M2** | MC8223 | 只有 **LumX** 项目（部分分析），无密钥 | **本项目已确认其机型钥匙并解开全部 14 个包**（[199](docs/199-新密钥测试.md)） |
+| **DC-S1M2** | MC8243 | 两个公开研究仓库，无 AES 密钥 | 我们复现了 `0x9421` 并推到 `0x9422` 导入；其 FunctionFS 结论不适用于 S5M2X |
+| **DC-GH2** | — | `ptool`：纯软件修改 | 老一代、保护弱，不可类比 |
 
-**Why MC8xxx is harder than the S5:** on the S5 the five-round AES key sits in plaintext inside `program`;
-on MC8xxx the key is *not* in the firmware, so all MC8xxx projects stall at "cannot decrypt `program`".
-The S5M2X-specific advantage is that we do not need the key at all — the write path bypasses it.
+**为什么 MC8xxx 比 S5 难：** S5 的密钥明文躺在 `program` 里；MC8xxx 的密钥不在固件里，
+所以所有 MC8xxx 项目都停在"解不开 `program`"。S5M2X 的特殊之处在于：我们**根本不需要那把密钥**，
+写入路径绕过了它。
 
-**On the private work in this generation:** there is one in-depth, unpublished study of the same body. It is
-not part of this repository. We cite conclusions only, never text. Reports 187 / 196 / 201 exist precisely to
-check its conclusions against our own bytes — and 201 retracts two of *our own* earlier misreadings
-("one key per body" and "40/32 identical components" were our wording, not its findings).
+**关于"外部同机型研究"：** 这一代唯一一份深度私有研究我们读过，但它不是本仓库的一部分。
+我们只引用结论、不复制原文；第三批里 187 / 196 / 201 三份报告做的就是"把它的结论与我们自己的字节对上"，
+其中 201 还撤回了我们此前对它的两处**误读**（"一机一钥"和"40/32 个组件"是我们自己的口径，不是它的结论）。
 
 ---
 
-## 7. Repository layout
+## 七、仓库结构
 
 ```
 .
-├── README.md                 this file
-├── README.zh-CN.md           Chinese translation
-├── LICENSE                   MIT for code, CC BY-NC 4.0 for documentation
+├── README.md                 中文主文档（本文件；GitHub 首页默认显示）
+├── README.EN.md              英文版
+├── README.zh-CN.md           指向本文件的兼容链接
+├── LICENSE                   代码 MIT，文档 CC BY-NC 4.0
 ├── docs/
-│   ├── README.md             Chinese series index (eleven batches, 163 reports)
-│   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
-│   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
-│   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
-│   ├── 127..173-*.md         batches 1–2 (44 Chinese reports)
-│   ├── 174..201-*.md         batch 3 (27 Chinese reports)
-│   ├── 202..229-*.md         batch 4 (23 Chinese reports)
-│   ├── 235..250-*.md         batch 5 (30 Chinese reports)
-│   ├── 230/231/234/251..253  batch 6 (6 Chinese reports)
-│   ├── 254..262-*.md         batch 8 (9 Chinese reports; 244 updated)
-│   ├── 265-*.md              batch 9 (low-memory ledger; real data ≈68 MiB of 450 MiB)
-│   ├── 268..286-*.md         batch 10 (11 Chinese reports)
-│   ├── 372..379-*.md         batch 11 (7 Chinese reports; 374 stays local)
-│   └── af-research/          batch 9 focus sub-series (000–004b) + text evidence + read-only tools
+│   ├── README.md             中文研究系列索引（十一批 163 份）
+│   ├── INDEX.md              分类总索引：一句话、关键结论、大小、证据等级、状态
+│   ├── UPDATE-CHECKLIST.md    每次加报告必须走的五步（防止 README 再落后）
+│   ├── 01..21-*.md           21 篇英文技术文档（容器、布局、内核、PTP、IPC、服务模式…）
+│   ├── 127..173-*.md         第一、二批中文报告（44 份）
+│   ├── 174..201-*.md         第三批中文报告（27 份）
+│   ├── 202..229-*.md         第四批中文报告（23 份）
+│   ├── 235..250-*.md         第五批中文报告（30 份）
+│   ├── 230/231/234/251..253  第六批中文报告（6 份）
+│   ├── 254..262-*.md         第八批中文报告（9 份；244 顶部更新）
+│   ├── 265-*.md              第九批：低区内存账本
+│   └── af-research/          第九批对焦专题（000–004b）+ 文本证据 + 只读脚本
 ├── images/
-│   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
-│   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
-│   ├── 198-fig1-timeline.svg/.png    S5M2 14 versions vs S5M2X 13 versions timeline
-│   ├── 202-fig1-cnr-v11-v20.png      V-Log CNR V1.1 vs V2.0
-│   ├── 218-SD卡UHS-II.svg/.png       UHS-II hardware, paths and speed table
-│   ├── 219-gpu-with/without.png      emulator UI with and without the GPU model
-│   ├── 256-stock-loader1-menu.png    factory Loader1 cold boot into the camera menu
-│   └── sd-card-explained-preview.png explainer preview
+│   ├── 166-s5m2-emulator-lcd.png     模拟器首屏（960×640）
+│   ├── 181-SD卡为什么会卡.svg/.png    SD 卡"越快越卡"一页图
+│   ├── 198-fig1-timeline.svg/.png     S5M2 14 版与 S5M2X 13 版对应时间线
+│   ├── 202-fig1-cnr-v11-v20.png       V-Log CNR V1.1 vs V2.0
+│   ├── 218-SD卡UHS-II.svg/.png        UHS-II 硬件、路径与速度表
+│   ├── 219-gpu-with/without.png       有/无 GPU 的模拟器 UI 对照
+│   ├── 256-stock-loader1-menu.png     原厂 Loader1 冷启动进入菜单（960×640）
+│   └── sd-card-explained-preview.png  讲解页预览图
 ├── visual/
-│   ├── pdaf-explained.html           corrected single-page PDAF / AF explainer (Chinese)
-│   ├── memory-8g-explained.html      15-act 8 GiB / low-memory ledger explainer (Chinese)
-│   ├── ai-af-dataflow.html           AI-AF data-flow diagram (Chinese)
-│   ├── vlog-cnr-explained.html       9-act V-Log chroma-NR explainer (Chinese)
-│   ├── sd-card-explained.html        11-act SD-card / UHS-II explainer (Chinese)
-│   ├── system-explained.html         12-act system walkthrough (Chinese)
-│   └── s1r2-vs-s5m2x.html            11-act S1R2 vs S5M2X comparison (Chinese)
+│   ├── pdaf-explained.html           更正版单页 PDAF / 对焦策略讲解
+│   ├── memory-8g-explained.html      15 幕 8 GiB / 低区内存账本讲解
+│   ├── ai-af-dataflow.html           AI 辅助反差对焦数据流
+│   ├── vlog-cnr-explained.html       9 幕 V-Log 色度降噪讲解
+│   ├── sd-card-explained.html        11 幕 SD 卡 / UHS-II 讲解
+│   ├── system-explained.html         12 幕整机工作原理
+│   └── s1r2-vs-s5m2x.html            11 幕 S1R2 与 S5M2X 对比
 ├── tools/
-│   ├── updfmt/    parse / verify / repack UPD containers
-│   ├── ptp/       minimal PTP client + capability decoder
-│   ├── exfat/     malicious-exFAT generator and offline verifier
-│   ├── pico/      RP2040 mass-storage emulator, UF2 converter
-│   ├── blindkey/  4 KiB fast sweep / 16 KiB full window (offline replay + on-device fetch)
-│   ├── rtosdump/  0x48 64-bit-address dumper
-│   └── ddrtrain/  DDR training / PHY-register dump
-
-└── data/          small synthetic samples (headers, record layouts)
+│   ├── updfmt/    UPD 解析 / 校验 / 重打包
+│   ├── ptp/       最小 PTP 客户端 + 能力树解码器
+│   ├── exfat/     恶意 exFAT 生成器 + 离线验证器
+│   ├── pico/      RP2040 U 盘模拟器、UF2 转换
+│   ├── blindkey/  4 KiB 快扫 / 16 KiB 完整窗口（离线复算 + 真机 fetch）
+│   ├── rtosdump/  0x48 64 位地址 dumper
+│   └── ddrtrain/  DDR 训练 / PHY 寄存器 dump
+└── data/          小样本（容器头、记录布局、能力描述符、LDB 块头）
 ```
 
 ---
 
-## 8. Reproducing this
+## 八、如何复现
 
-Risk is cumulative. **Do not skip a tier.** There is still no recovery channel for `loader1` /
-`compress_pr` — corrupting them bricks the camera. Linux / rootfs / `program` bricks can be rescued by
-the factory `.upd` early-boot channel described in §3.5.
+风险是累积的。**不要跳级。** 对 `loader1` / `compress_pr` 仍然没有恢复通道，写坏就是变砖；
+Linux / rootfs / `program` 砖有一条 RTOS 早期的原厂 `.upd` 全分区通道可救（见第三节 §5）。
 
-| Tier | What | Risk | Reversible |
+| 级别 | 做什么 | 风险 | 可回滚 |
 |---|---|---|---|
-| **0** | Parse an official update package you downloaded yourself. `tools/updfmt/upd.py info/list/verify`. | none (offline) | n/a |
-| **1** | Read-only USB: enumerate PTP, dump capabilities (`tools/ptp`), read Wi-Fi menus. | none | n/a |
-| **2** | Reversible settings: `ROM BACKUP → DSC→SD` (export only). | low | yes |
-| **3** | Config export → edit one byte → fix the checksum → `0x9422` import. **Export the 8,969,677-byte baseline first**, twice. | low | yes, with a baseline |
-| **4** | Write the policy byte: edit `S5M2XF.TXT` (`Hc00`, 14th value → `0001`), then `SDALL→DSC(FORCE)`. | medium | yes, if you kept the originals |
-| **5** | Custom package installation with a redirected `logical` field. **Back up the target region first and confirm it is not on the boot path.** | **high** | yes *if* the region is not on the boot path |
-| **6** | Anything touching `program` / loaders / bootloader / `compress_pr`. | **brick** | **no** |
+| **0** | 解析你自己下载的官方更新包：`tools/updfmt/upd.py info/list/verify` | 无（纯离线） | — |
+| **1** | 只读 USB：枚举 PTP、dump 能力树（`tools/ptp`）、读 Wi-Fi 菜单 | 无 | — |
+| **2** | 可逆设置：`ROM BACKUP → DSC→SD`（只导出），对比五个 `.TXT` | 低 | 是 |
+| **3** | 配置导出 → 改 1 字节 → 重算校验 → `0x9422` 导入。**先导出 8,969,677 字节基线并留两份** | 低 | 是（前提：有基线） |
+| **4** | 写 policy 字节：改 `S5M2XF.TXT`（`Hc00` 行第 14 个值 → `0001`），再 `SDALL→DSC(FORCE)` | 中 | 是（前提：原始文件已备份） |
+| **5** | 自制安装包 + 重定向 `logical`。**必须先备份目标区域，且确认它不在启动路径上** | **高** | 是（仅当该区域不在启动路径上） |
+| **6** | 任何触碰 `program` / loader / bootloader / `compress_pr` 的操作 | **变砖** | **否** |
 
-**Want to validate a patch without the risk?** Use the emulator path
-([docs/185](docs/185-模拟器能力极限.md)): patch the running guest through `/dev/exmem`, read it back, write
-the original bytes back. Flash is never touched.
+**想验证一个补丁又不想冒险：** 走模拟器那条线（[docs/185](docs/185-模拟器能力极限.md)）——
+在运行中的 guest 里用 `/dev/exmem` 打补丁、回读、再写回，全程不碰 flash。
 
-**Before any Tier ≥ 4 step:** export all five EEPROM regions, store them twice, and make a full-card image.
+**任何 4 级及以上操作之前：** 导出全部五个 EEPROM 区域、存两份、再做一张全卡镜像。
 
 ---
 
-## 9. Changelog
+## 九、更新日志
 
-The rule in this repository is: **reports, index and README are updated in the same commit.** The procedure
-lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
+本仓库的规矩是：**报告、索引、README 同时更新**。流程写在
+[docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md)。
 
-| Date | Added | Notes | Commit |
+| 日期 | 新增 | 说明 | 提交 |
 |---|---|---|---|
-| 2026-11-30 | Initial release | 21 English documents, tooling, both write primitives | `4ffaf38` |
-| 2026-12-01 | 127–158 (30) | firmware white-box, AF root cause, colour-pipeline diff, hidden features | `896b4cc` |
-| 2026-12-02 | 160–173 (14) | emulator on real firmware, NBG/Acuity toolchain, DFD-off patch, user manual | `d835c41` |
-| 2026-12-02 | 174–201 (27) | **image-quality case closed** (V-Log CNR 148→1023), **no recovery channel**, **S5M2 key confirmed**, ≈10.6 Gbps backend, runtime memory patching, DFD/PDAF arbitration, SD-card bug | `a2d67b1` |
-| 2026-12-02 | 202–229 (23) | emulator past first screen, lens handshake, **U-Boot SD-boot patch verified and fixed**, **EL3/SMC entry**, 32-bit DRAM alias, EEPROM backup (`policy=1`), 8-byte SD-driver fix, public-work survey | `1fe1b5c` |
-| 2026-12-03 | 235–250 (30) | **0x48 64-bit read**, **blind key sweep closed**, **recovery story corrected** (factory `.upd` rescues Linux/rootfs/program), 27-version feature archaeology (0 removals), 510 TCBs, de-Linux-ification study, 12-part system framework | `0caf738` |
-| 2026-12-03 | 230 / 231 / 234 / 251–253 (6) | **DDR training record `0x65F8`** (8 GiB physical / 6 GiB address space), **0x48 non-secure 2 GiB window** and redrawn map, three EL3 stub defects, flash-fault triage, batch-5 archive note (public edition) | `1f612e5` |
-| 2026-12-03 | 244 update + 254–261 (8) | **4 KiB / 4 sessions / ≈8 s key recovery**, **TrustZone boundary**, 1000-slot SMU ledger, 8 GiB usage audit, emulator `eeb9469`, recovery-channel QEMU (`0xC201`), blindkey hardware run, S1R2 audit; `tools/blindkey` 1.1.0 | `eceea4f` |
-| 2026-12-03 | 262 (follow-up) | **SD-card boot deep dive**: loader1 reads NAND only and has no SD header fields; the U-Boot layer can boot from an MBR+FAT32 card with the stock `kernel.gz`/DTB; the Boot ROM SD path is still unproven | `a7ef722` |
-| 2026-12-03 | 265 + af-research 000–004b (7) + 2 explainers | **450 MiB "unattributed" memory = address-space complement** (≈68 MiB real data, 308 hardware reads); **mode 18 vs 23** (horizontal merge kills PDAF); **13×5 is a geometric selector, not a downsample**; two patches = "build PD area when DFD is available"; **Nikon Z6 base `0x10000000` and module layout**; `pdaf-explained.html` 18 acts, new `memory-8g-explained.html` 15 acts | `15b11e5` |
-| 2026-12-03 | 268–286 (11) + 190 / 194 updates | **major AF correction** (`0x374450` is an aperture/F-number gate; PDAF first, DFD on gate failure); **all five h=1 patches verified in QEMU**; ten AF parameters matched 10/10 on hardware (default F8 branch); **no software recovery for a broken `compress_pr`**; three SD-boot paths and rescue matrix; CineD quote traced (never tested S5M2); S1M2/G9M2 colour pipeline; the 180-shot burst limit | `90b331a` |
-| 2026-12-04 | 372–379 (7; 374 stays local) | **HJ Shell 185 commands + file-based debug console on hardware** (212 B DRAM patch, `wr` dumps land, battery pull reverts); **left-half viewfinder** narrows to the display path (changing `VdOut[18]` does nothing; an EL3 read stub is needed) and the 13-segment VOU table; console-tee patch finalised; **library-style T-Kernel + three injection paths**; **bottom layer of colour / AF / metering / AI** (41×19 PD, F8/F18 gate, CC2's nine matrices, AI 13×5) | `3f85c74f65c1d11085d5d2af710acfa71db04ad5` |
-| 2026-12-06 | PDAF correction (no new reports) | **Archived the 11/18-act PDAF animation** and replaced `pdaf-explained.html` with a corrected single-page edition; added errata headers to 134/158 (the `DFD-first` claim was overturned by 284/285/286 — real structure is **PDAF first, DFD on aperture-gate/coverage failure**; `0x374450` is an aperture gate, not a DFD test). README/INDEX/zh-CN synced. | `b225ce6` |
+| 2026-11-30 | 初始发布 | 21 篇英文文档、工具链、两条写入原语 | `4ffaf38` |
+| 2026-12-01 | 127–158（30 份） | 固件白盒、追焦根因、色彩管线差分、隐藏功能 | `896b4cc` |
+| 2026-12-02 | 160–173（14 份） | 模拟器跑真固件、NBG/Acuity 工具链、关 DFD 补丁、使用手册 | `d835c41` |
+| 2026-12-02 | 174–201（27 份） | **画质"变差"结案**（V-Log CNR 148→1023）、**无恢复通道**、**S5M2 钥匙确认**、带宽 ≈10.6 Gbps、模拟器运行时补丁、协同对焦、SD 卡 BUG | `a2d67b1` |
+| 2026-12-02 | 202–229（23 份） | 模拟器过首屏、镜头握手、**U-Boot SD 补丁验证并修正**、**EL3/SMC 入口**、32 位 DRAM 别名、EEPROM 备份（`policy=1`）、8 字节 SD 驱动修复、公开项目侦察 | `1fe1b5c` |
+| 2026-12-03 | 235–250（30 份） | **0x48 64 位读**、**盲扫找钥匙闭环**、**恢复通道修正**（原厂 `.upd` 分区块可救）、27 版功能考古（0 砍）、510 TCB、去 Linux 化评估、整机 236 系列 | `0caf738` |
+| 2026-12-03 | 230 / 231 / 234 / 251–253（6 份） | **DDR 训练记录 `0x65F8` 定案**（8 GiB 物理 / 6 GiB 地址空间）、**0x48 非安全 2 GiB 窗口**（地图重绘）、EL3 stub 三版硬伤定案、闪光灯故障分流、第五批归档说明（公开版） | `1f612e5` |
+| 2026-12-03 | 244 更新 + 254–261（8 份） | **4 KiB / 4 会话 / ≈8 秒找钥匙**、**TrustZone 边界**、SMU 1000 槽账本、8 GiB 占用审计、模拟器 `eeb9469`、恢复通道 QEMU（`0xC201`）、blindkey 首跑、S1R2 审计；`tools/blindkey` 升到 1.1.0 | `eceea4f` |
+| 2026-12-03 | 262（补传 1 份） | **SD 卡启动系统深挖**：loader1 只走 NAND、无 SD 头字段；U-Boot 层可用 MBR+FAT32 + 官方 `kernel.gz`/DTB 从 SD 启动；Boot ROM 的 SD 路径仍未证 | `a7ef722` |
+| 2026-12-03 | 265 + af-research 000–004b（7 份）+ 2 个 HTML | **450 MiB“未归因内存”= 地址空间补集**（真实内容 ≈68 MiB，308 点真机扫描）；**mode 18 vs 23**（水平合并杀死 PDAF）；**13×5 是几何选择层、不是降采样**；两处补丁 = “DFD 可用时也建 PD 区”；**尼康 Z6 基址 `0x10000000` 与模块布局**；`pdaf-explained.html` 18 幕、新增 `memory-8g-explained.html` 15 幕 | `15b11e5` |
+| 2026-12-03 | 268–286（11 份）+ 190 / 194 更新 | **对焦机制重大更正**（`0x374450` 是光圈/F 值门，PDAF 先、光圈门不过才回退 DFD）；**h=1 五项补丁 QEMU 全验证**；真机十个 AF 参数 10/10（默认 F8 分支）；**compress_pr 写坏无软件恢复**；SD 启动三条路径与救砖矩阵；CineD 引文溯源（没测过 S5M2）；S1M2/G9M2 色彩管线；连拍 180 张限制真相 | `90b331a` |
+| 2026-12-04 | 372–379（7 份；374 留本地） | **HJ Shell 185 条命令 + 文件式调试台真机首跑**（212 B DRAM 补丁，`wr` 落盘成功，拔电池回滚）；**取景左半**收敛到显示路径（改 `VdOut[18]` 无效，需 EL3 读桩）与 VOU 13 段表；console tee 三补丁定案；**RTOS 库式 T-Kernel + 三条注入路**；**色彩/对焦/测光/AI 四套最底层参数**（41×19 PD、光圈门 F8/F18、CC2 9 矩阵、AI 13×5） | `3f85c74f65c1d11085d5d2af710acfa71db04ad5` |
+| 2026-12-06 | PDAF 勘误（无新报告） | **旧 11/18 幕动画存档**，`pdaf-explained.html` 换为更正版单页；134 / 158 加勘误头（"DFD 为主"被 284/285/286 推翻——真实结构是 **PDAF 先、光圈门/覆盖不过才回退 DFD**，`0x374450` 是光圈门非 DFD 判定）；三份 README/INDEX 同步。 | `b225ce6` |
 
 ---
 
-## 10. What is deliberately not here
+## 十、这里刻意不包含什么
 
-* **No firmware binaries.** No `.bin` update packages, no decrypted components, no `program`, no kernel `zImage`.
-* **No Sony / Nikon firmware content.** The af-research reports cite public download links, file offsets,
-  function names and in-firmware strings only; no firmware bytes, no XOR/AES keys, no decrypted images.
-  The derived files under the local `work/sonynikon/` directory are not published.
-* **No key material.** Both model keys appear only as the first 8 hex digits of `SHA-256(key)`
-  (`1948cf9f…` / `6a813558`).
-* **No data extracted from a camera.** No LDB contents, no serial numbers, no EEPROM dumps, no Wi-Fi
-  credentials, **no config-blob contents**. The samples in `data/` are synthetic and labelled as such.
-* **No third-party unpublished material.** Three reports (126 / 129 / 157) are withheld because they analyse
-  another researcher's private repository; passages in batch 3 that touch the same work are **paraphrased**,
-  with no repository name, internal path, filename or quoted line.
-* **No material on non-target bodies.** Sibling-model research stays out of the public tree; reports
-  213 / 216 / 208 are trimmed accordingly, and batch-3 report 186 has been withdrawn. Batch-6 reports
-  232 and 233 also stay local.
-* **No server credentials.** Public IPs, SSH accounts and passwords are replaced with
-  `<emulator-host>` / `<user>` / `[REDACTED]`; only RFC1918 lab addresses remain where needed.
-* **No turnkey exploitation.** The exFAT generator produces a *verification image* for a camera you own.
-* **No instructions for attacking a device you do not own.**
+* **没有任何固件二进制**：没有 `.bin` 更新包、没有解密组件、没有 `program`、没有内核 `zImage`。
+* **没有索尼/尼康固件内容**：`af-research/` 报告只引公开下载链接、文件偏移、函数名与固件内字符串，
+  不含固件字节、XOR/AES 密钥或解密镜像；本地 `work/sonynikon/` 下的派生文件不发布。
+* **没有任何密钥本体**：两把机型钥匙都只以 `SHA-256(key)` 前 8 位指纹出现（`1948cf9f…` / `6a813558`）。
+* **没有任何从相机提取的私有数据**：没有 LDB 内容、没有序列号、没有 EEPROM dump、没有 Wi-Fi 凭据，
+  也**没有配置 blob 的内容**。`data/` 里的样本都是元数据或合成数据，并已标注。
+* **没有第三方未公开材料**：三份报告（126 / 129 / 157）因涉及他人私有研究暂缓发布；第三批里涉及同一研究的
+  段落一律改为**转述**，不出现其仓库名、内部路径、文件名与原文引句。
+* **没有非目标机型的敏感研究**：整份不上传；213 / 216 / 208 已做整节或整句删节；第三批 186 号已从公开树撤下；第六批的 232（归档过程记录，含非目标机型字样）与 233（跨机型密钥路径）仍留在本地。
+* **没有服务器凭据**：公网 IP、SSH 账号、口令一律 `<emulator-host>` / `<user>` / `[REDACTED]`；219 的公网 IP、212 的账号、208 的构建机用户路径均已脱敏。
+* **没有开箱即用的漏洞利用**：exFAT 生成器产出的是给**你自己的**相机做验证的镜像，是 DoS 探针而非武器。
+* **没有针对他人设备的操作说明**。所有内容都以"自己的机身、自己的台面"为前提。
 
 ---
 
-## 11. Disclosure and ethics
+## 十一、披露与伦理
 
-* This project is **owner-performed research** on personally owned hardware. No device was accessed remotely,
-  no third-party data was involved.
-* Where a finding corresponds to a known upstream issue, we say so and link the upstream fix:
-  * **CVE-2023-4273** (exFAT filename length): fixed upstream in 6.6 by
-    [`d42334578eba`](https://github.com/torvalds/linux/commit/d42334578eba1390859012ebb91e1e556d51db49).
-    The S5M2X is affected because it vendors **staging 1.3.0**, which was deleted from mainline in 5.7.
-  * **CVE-2022-49560**, **CVE-2024-53147**, **CVE-2026-64296**, **CVE-2026-93828**: the same
-    "no backports because the driver is gone" argument; mapped in [docs/06 §4](docs/06-exfat-vulnerability.md).
-  * The `CONFIG_USB_MILBEAUT_DIRECT_IO` code is **vendor code** shipped in Panasonic's GPL drop.
-    The mitigation is to turn the Kconfig symbol off.
-* The **config import path** (`0x9422`) is an undocumented **persistent write path with a 1-byte additive
-  checksum and no signature**, carrying a write-policy bypass. Remediation: sign or MAC the config blob and
-  apply the same per-field write policy on import that `0x9403` applies on the command path.
-* If you are a vendor reading this and want a coordinated note, open an issue.
-
----
-
-## 12. Contributing
-
-Corrections with a source reference are very welcome — especially:
-
-* **a fast read primitive / bulk-dump path** — `0x48` gives 4 bytes per transaction; anything faster is worth more than a new finding;
-* **a recovery channel** — if you know any way to revive a corrupt `compress_pr`, that is worth more than any new finding;
-* the exact `ffsReadDir()` stack frame layout for the exFAT overflow,
-* whether the production DTS enables any `snrtos*` node,
-* the S5M2X `psm` / `cam.fcgi` / `ptpip` binaries,
-* the remaining offset map for fields `0x9403` refuses,
-* **negative results** — a direction you tested and closed, with the exact steps and data
-  ([docs/13](docs/13-negative-results.md) is the format).
-
-Please keep the evidence tags. An untagged claim will be treated as `[inferred]`.
+* 本项目是**机主自行实施**的研究，全程只接触自有硬件，不远程访问任何设备，不涉及第三方数据。
+* 凡是与已知上游问题对应的发现，我们都会明确说明并给出修复链接：
+  * **CVE-2023-4273**（exFAT 文件名长度）：上游 6.6 由
+    [`d42334578eba`](https://github.com/torvalds/linux/commit/d42334578eba1390859012ebb91e1e556d51db49)
+    修复。S5M2X 受影响，是因为它随附了 **staging 1.3.0**——该驱动在 5.7 被删除，永远不会有这个修复。
+  * **CVE-2022-49560**、**CVE-2024-53147**、**CVE-2026-64296**、**CVE-2026-93828**：同一条
+    "驱动被删 → 修复不会回移"逻辑，见 [docs/06 §4](docs/06-exfat-vulnerability.md)。
+  * `CONFIG_USB_MILBEAUT_DIRECT_IO` 是**厂商代码**，随松下的 GPL 源码发布，不是我们写的。
+    缓解办法就是关掉这个 Kconfig 符号。
+* **配置导入路径**（`0x9422`）是厂商功能，不是经典漏洞，但它是一条**未文档化的持久化写入路径：只有
+  1 字节加和校验、没有签名**，还带着一条写策略绕过。我们的建议是：对配置 blob 签名或做 MAC，
+  并在导入路径上施加与 `0x9403` 相同的逐字段写策略。
+* 如果你是厂商并希望协调披露，请开 issue。
 
 ---
 
-## 13. License
+## 十二、贡献
 
-Code: **MIT**. Documentation: **CC BY-NC 4.0** (non-commercial, attribution).
-See [LICENSE](LICENSE). Research use only; no warranty; you can brick your camera.
+带出处引用的纠错非常欢迎，尤其是：
+
+* **一个读原语**——这是整局游戏的胜负手；
+* **恢复通道**——如果你知道任何能救回 `compress_pr` 损坏的办法，这比任何新发现都有价值；
+* 产品构建下的 exFAT 精确栈帧布局（编译器 + defconfig + `objdump`）；
+* 产品 DTS 是否启用了任何 `snrtos*` 节点；
+* S5M2X 的 `psm` / `cam.fcgi` / `ptpip` 二进制；
+* `0x9403` 拒绝字段的剩余偏移映射；
+* **负结果**——你试过并排除的方向，附带具体步骤和数据（格式见 [docs/13](docs/13-negative-results.md)）。
+
+请保留证据等级；没有标注的结论会被当作 `[inferred]` 处理。
+
+---
+
+## 十三、许可
+
+代码：**MIT**。文档：**CC BY-NC 4.0**（署名、非商业）。
+详见 [LICENSE](LICENSE)。仅供研究，不提供任何担保；刷机有变砖风险，后果自负。
