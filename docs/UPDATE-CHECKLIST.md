@@ -5,6 +5,35 @@
 
 ---
 
+## 第 0 步：同步与脱敏三查（2026-12-10 起强制）
+
+上传前先在本地仓库根跑：
+
+```bash
+python3 work/publish/publish.py status
+```
+
+| 检查 | 通过标准 | 不通过怎么办 |
+|---|---|---|
+| **漂移** | `analysis/` 没有比 `docs/` 新的同题报告 | 跑 `publish.py sync --newer` 重新脱敏同步（自动备份到 `work/publish/backup/`），或在本批说明里写清"不更新及原因" |
+| **扫描** | CLEAN：密钥本体 / 公网 IPv4 / 构建机用户名 / 私有仓库名 / 本机盘符 = 0 | 按下面的替换表清理后重扫 |
+| **链接** | `.md` 断链 = 0 | 补文件或改成纯文本 |
+
+**脱敏替换表**（发布副本一律重新执行；`analysis/` 原件不动）：
+
+| 类型 | 替换为 |
+|---|---|
+| 本机盘符路径 `D:\lumix\...` | 去掉前缀 → 相对路径；裸目录名写 `<workdir>` |
+| 构建机用户名 `maeda` / `tange` / `nakayama` | `<build-user>` |
+| 私有仓库名 `lumix-s5iix-research(-main)` | `外部同机型研究` |
+| 公网 IPv4 / 口令 / token | `<emulator-host>` / 不出现 |
+| AES 密钥本体 | 不出现，只留 SHA-256 前 8 位指纹 |
+
+> 私网 IPv4（10/8、172.16/12、192.168/16）允许保留；32 位 hex 若为历史 SHA 指纹可保留，由人工抽查。
+> `docs/443` 例外：保持精简公开版 + 顶部指向 `delivery/443-S5M2X_V27-20261207/` 完整版。
+
+---
+
 ## 五步
 
 | 步 | 动作 | 改哪些文件 |
@@ -99,3 +128,4 @@
 - [ ] 提交信息写清批次与份数（例：`Add 2026-12-02 batch 3: 27 Chinese reports, 4 figures, README/INDEX update`）
 - [ ] 推送后用 `git ls-remote origin` 核对远端 `main` 与本地区块一致
 - [ ] 从 GitHub 拉 tarball 复扫一遍（防止"本地干净、远端被改"）
+- [ ] 推送后再跑一次 `publish.py scan`（远端树与本地一致才收工）
