@@ -604,7 +604,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 
 | Date | Added | Notes | Commit |
 |---|---|---|---|
-| 2026-11-30 | Initial release | 21 English documents, tooling, both write primitives | `4ffaf38` |
+| 2026-11-30 | Initial release | 21 English documents (withdrawn 2026-12-10), tooling, both write primitives | `4ffaf38` |
 | 2026-12-01 | 127–158 (30) | firmware white-box, AF root cause, colour-pipeline diff, hidden features | `896b4cc` |
 | 2026-12-02 | 160–173 (14) | emulator on real firmware, NBG/Acuity toolchain, DFD-off patch, user manual | `d835c41` |
 | 2026-12-02 | 174–201 (27) | **image-quality case closed** (V-Log CNR 148→1023), **no recovery channel**, **S5M2 key confirmed**, ≈10.6 Gbps backend, runtime memory patching, DFD/PDAF arbitration, SD-card bug | `a2d67b1` |
@@ -620,6 +620,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-07 | 442–453 (12) + ram-patch-tutorial (1) | **Byte-level/register-level full teardown** (443, 15k lines), V21–V27 diff, DISP/format deep dive (445), **full-library consistency audit with 280 corrections** (446/453), project-wide chain audit (449), MakerNote-197 vs CameraIFD-89 non-correspondence (450), read-only subsystem list (451), SD-first/NAND-fallback plan (452), H1 left-half display-layer exclusion (442). Report 453 renumbered to resolve a 452 collision. | `3605d4f` |
 | 2026-12-07 | 444 full report + 454 (2, follow-up) | Backfilled two omitted batch-12 reports: the 3263-line byte-level version-diff full report (444) and the loader1/USB rescue claim check (454, 741 ADRPs, zero USB hits in loader1); fixed Chinese/English README progress-table and tree count mismatches (163/176 -> 178) and added the batch-12 table to `docs/INDEX.md`. Published copies generalise the private-repo name and build-machine usernames per checklist. | `a42fdf8` |
 | 2026-12-10 | 443 delivery package (238 files / ~30 MB) | **Published the full 443 package** at `delivery/443-S5M2X_V27-20261207/`: 48k-line report (incl. the 2026-12-09 §117 runtime workflow), 8022-row master XLSX, 17-workflow interactive map, QA/audit CSVs, the 13-version eep diff table and 43 one-KiB register-page dumps; `docs/443` now points at the full version. Published copies generalise local paths, build-machine usernames and the external-source label; zero key material. | `99f7ad7` |
+| 2026-12-10 | Withdrew docs/01–21 (21) | Early English topic docs removed from the public tree; 46 inbound links remapped to the Chinese reports (132/128/183/137/131/130/136/145/210/204/453/161/156); withdrawal recorded in `docs/README`; `UPDATE-CHECKLIST` gains mandatory step 0 (drift / sanitisation / links). | `1ea5a33` |
 
 ---
 
