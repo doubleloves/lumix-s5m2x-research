@@ -1,0 +1,309 @@
+{
+ "makernote_bytes": 29268,
+ "makernote_entries": 197,
+ "type_hist": {
+  "3": 116,
+  "7": 30,
+  "1": 14,
+  "4": 14,
+  "2": 9,
+  "5": 6,
+  "10": 8
+ },
+ "cameraifd_fields": 89,
+ "cameraifd_named": 19,
+ "tag_id_overlap": [],
+ "makernote_top_arrays": [
+  {
+   "index": 10,
+   "tag": "0x0021",
+   "type": 7,
+   "count": 24584,
+   "size": 24584,
+   "value_offset": "0x180A",
+   "hex_prefix": "0000760800002008dc072208ef07ac08dc07ae08f1072408dc072608ef072808",
+   "ascii": ""
+  },
+  {
+   "index": 180,
+   "tag": "0x00F1",
+   "type": 2,
+   "count": 256,
+   "size": 256,
+   "value_offset": "0x15E2",
+   "hex_prefix": "3e07000084060000c206f9ff8a06000090060000a20600004807000052070000",
+   "ascii": ">\u0007\u0000\u0000�\u0006\u0000\u0000�\u0006���\u0006\u0000\u0000�\u0006\u0000\u0000�\u0006\u0000\u0000H\u0007\u0000\u0000R\u0007"
+  },
+  {
+   "index": 182,
+   "tag": "0x00F4",
+   "type": 2,
+   "count": 256,
+   "size": 256,
+   "value_offset": "0x16E2",
+   "hex_prefix": "7a06f205160700005c06643f640601006206000004070000b806000066060100",
+   "ascii": "z\u0006�\u0005\u0016\u0007\u0000\u0000\\\u0006d?d\u0006\u0001\u0000b\u0006\u0000\u0000\u0004\u0007\u0000\u0000�\u0006\u0000\u0000f\u0006\u0001"
+  },
+  {
+   "index": 59,
+   "tag": "0x0061",
+   "type": 7,
+   "count": 148,
+   "size": 148,
+   "value_offset": "0xFE0",
+   "hex_prefix": "0000000000006400000000000000640000000000000064000000000000006400",
+   "ascii": ""
+  },
+  {
+   "index": 71,
+   "tag": "0x006F",
+   "type": 7,
+   "count": 128,
+   "size": 128,
+   "value_offset": "0x120C",
+   "hex_prefix": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ascii": ""
+  },
+  {
+   "index": 73,
+   "tag": "0x0071",
+   "type": 7,
+   "count": 128,
+   "size": 128,
+   "value_offset": "0x128C",
+   "hex_prefix": "be0ffdfffa0f0000f80f0000e2100000dc0f2e00e20f0200e00f2a1c88102a1c",
+   "ascii": ""
+  },
+  {
+   "index": 91,
+   "tag": "0x0085",
+   "type": 7,
+   "count": 128,
+   "size": 128,
+   "value_offset": "0x1474",
+   "hex_prefix": "ba10221cbc10e502be100505d010000060100000621000006410000066100000",
+   "ascii": ""
+  },
+  {
+   "index": 65,
+   "tag": "0x0069",
+   "type": 7,
+   "count": 72,
+   "size": 72,
+   "value_offset": "0x1134",
+   "hex_prefix": "0000000000000000000000000000000000000000000000000000000000000000",
+   "ascii": ""
+  }
+ ],
+ "cameraifd_named_list": [
+  {
+   "index": 2,
+   "tag": "0x1001",
+   "type": "0x101",
+   "elem_size": "1",
+   "count": "1",
+   "exiftool_name": "MultishotOn",
+   "value_source": "x21+0x28",
+   "source_rid": "EXIF2-0008",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 4,
+   "tag": "0x1100",
+   "type": "0x003",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "FocusStepNear",
+   "value_source": "x21+0x1d4",
+   "source_rid": "EXIF2-0010",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 5,
+   "tag": "0x1101",
+   "type": "0x003",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "FocusStepCount",
+   "value_source": "x21+0x1d6",
+   "source_rid": "EXIF2-0011",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 6,
+   "tag": "0x1102",
+   "type": "0x101",
+   "elem_size": "1",
+   "count": "1",
+   "exiftool_name": "FlashFired",
+   "value_source": "x21+0x1d8",
+   "source_rid": "EXIF2-0012",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 8,
+   "tag": "0x1105",
+   "type": "0x004",
+   "elem_size": "4",
+   "count": "1",
+   "exiftool_name": "ZoomPosition",
+   "value_source": "x21+0x1dc",
+   "source_rid": "EXIF2-0014",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 10,
+   "tag": "0x1200",
+   "type": "0x101",
+   "elem_size": "1",
+   "count": "1",
+   "exiftool_name": "LensAttached",
+   "value_source": "x21+0x1e4",
+   "source_rid": "EXIF2-0016",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 11,
+   "tag": "0x1201",
+   "type": "0x102",
+   "elem_size": "4",
+   "count": "1",
+   "exiftool_name": "LensTypeMake",
+   "value_source": "x21+0x1e8",
+   "source_rid": "EXIF2-0017",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 12,
+   "tag": "0x1202",
+   "type": "0x003",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "LensTypeModel",
+   "value_source": "x21+0x1ec",
+   "source_rid": "EXIF2-0018",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 13,
+   "tag": "0x1203",
+   "type": "0x003",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "FocalLengthIn35mmFormat",
+   "value_source": "x21+0x1ee",
+   "source_rid": "EXIF2-0019",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 17,
+   "tag": "0x1301",
+   "type": "0x008",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "ApertureValue",
+   "value_source": "x21+0x1f6",
+   "source_rid": "EXIF2-0023",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 18,
+   "tag": "0x1302",
+   "type": "0x008",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "ShutterSpeedValue",
+   "value_source": "x21+0x1f8",
+   "source_rid": "EXIF2-0024",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 19,
+   "tag": "0x1303",
+   "type": "0x008",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "SensitivityValue",
+   "value_source": "x21+0x1fa",
+   "source_rid": "EXIF2-0025",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 21,
+   "tag": "0x1305",
+   "type": "0x003",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "HighISOMode",
+   "value_source": "x21+0x202",
+   "source_rid": "EXIF2-0027",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 30,
+   "tag": "0x1412",
+   "type": "0x001",
+   "elem_size": "1",
+   "count": "1",
+   "exiftool_name": "FacesDetected",
+   "value_source": "x21+0x24c",
+   "source_rid": "EXIF2-0036",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 60,
+   "tag": "0x3300",
+   "type": "0x001",
+   "elem_size": "1",
+   "count": "1",
+   "exiftool_name": "WhiteBalanceSet",
+   "value_source": "x21+0xb18",
+   "source_rid": "EXIF2-0066",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 65,
+   "tag": "0x3420",
+   "type": "0x003",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "WB_RedLevelAuto",
+   "value_source": "x21+0xb22",
+   "source_rid": "EXIF2-0071",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 66,
+   "tag": "0x3421",
+   "type": "0x003",
+   "elem_size": "2",
+   "count": "1",
+   "exiftool_name": "WB_BlueLevelAuto",
+   "value_source": "x21+0xb24",
+   "source_rid": "EXIF2-0072",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 68,
+   "tag": "0x3501",
+   "type": "0x001",
+   "elem_size": "1",
+   "count": "1",
+   "exiftool_name": "Orientation",
+   "value_source": "x21+0xb2c",
+   "source_rid": "EXIF2-0074",
+   "mapping": "外部映射"
+  },
+  {
+   "index": 74,
+   "tag": "0x3600",
+   "type": "0x001",
+   "elem_size": "1",
+   "count": "1",
+   "exiftool_name": "WhiteBalanceDetected",
+   "value_source": "x21+0xb38",
+   "source_rid": "EXIF2-0080",
+   "mapping": "外部映射"
+  }
+ ]
+}

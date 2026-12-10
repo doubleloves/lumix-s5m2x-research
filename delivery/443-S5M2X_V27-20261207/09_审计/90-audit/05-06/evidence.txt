@@ -1,0 +1,412 @@
+# AUD-05/06 只读复核输出
+app  = work\compress_pr_app.bin  36160000 B  sha256=75a4946f2b762f0b
+rtos = work\unpacked\rtos\rtos.bin  1726976 B  sha256=d5560d157761dd32
+eep  = work\upd_tools\out\v27_plain\18_eep_fix.bin  131072 B  sha256=43a58802a3a37536
+口径：app VA = file + 0x1_1CA36000；PA = VA + 0x3_00000000；RTOS VA = file + 0x1_0F926000
+
+== 1. SDM：24 项结构体 + 指针表 + 40B 描述符 ==
+指针表 file 0x20C4320（24×16 B，按 id 索引）
+  id= 0 entry_id= 0 pad=0 ptr_file=0x20C3120 slot=0 OK
+  id= 1 entry_id= 1 pad=0 ptr_file=0x20C31E0 slot=1 OK
+  id= 2 entry_id= 2 pad=0 ptr_file=0x20C32A0 slot=2 OK
+  id= 3 entry_id= 3 pad=0 ptr_file=0x20C3360 slot=3 OK
+  id= 4 entry_id= 4 pad=0 ptr_file=0x20C34E0 slot=5 OK
+  id= 5 entry_id= 5 pad=0 ptr_file=0x20C37E0 slot=9 OK
+  id= 6 entry_id= 6 pad=0 ptr_file=0x20C38A0 slot=10 OK
+  id= 7 entry_id= 7 pad=0 ptr_file=0x20C3A20 slot=12 OK
+  id= 8 entry_id= 8 pad=0 ptr_file=0x20C3DE0 slot=17 OK
+  id= 9 entry_id= 9 pad=0 ptr_file=0x20C3EA0 slot=18 OK
+  id=10 entry_id=10 pad=0 ptr_file=0x20C3F60 slot=19 OK
+  id=11 entry_id=11 pad=0 ptr_file=0x20C4020 slot=20 OK
+  id=12 entry_id=12 pad=0 ptr_file=0x20C40E0 slot=21 OK
+  id=13 entry_id=13 pad=0 ptr_file=0x20C41A0 slot=22 OK
+  id=14 entry_id=14 pad=0 ptr_file=0x20C4260 slot=23 OK
+  id=15 entry_id=15 pad=0 ptr_file=0x20C35A0 slot=6 OK
+  id=16 entry_id=16 pad=0 ptr_file=0x20C3660 slot=7 OK
+  id=17 entry_id=17 pad=0 ptr_file=0x20C3720 slot=8 OK
+  id=18 entry_id=18 pad=0 ptr_file=0x20C3960 slot=11 OK
+  id=19 entry_id=19 pad=0 ptr_file=0x20C3AE0 slot=13 OK
+  id=20 entry_id=20 pad=0 ptr_file=0x20C3BA0 slot=14 OK
+  id=21 entry_id=21 pad=0 ptr_file=0x20C3C60 slot=15 OK
+  id=22 entry_id=22 pad=0 ptr_file=0x20C3D20 slot=16 OK
+  id=23 entry_id=23 pad=0 ptr_file=0x20C3420 slot=4 OK
+  entry_id==下标 24/24：True；slot 是 0..23 的置换：True
+  24 项直读（id slot file H_win V_win h v Hact Vact class stride desc）
+   0   0 0x20C3120  6084  4070  1  1  6064  4040  14  3072 0x11EAFA4B0
+   1   1 0x20C31E0  6084  4070  1  1  6064  4040  12  3072 0x11EAFA4D8
+   2   2 0x20C32A0  4164  2190  1  1  4160  2160  12  2112 0x11EAFA500
+   3   3 0x20C3360  4164  2190  1  1  4160  2160  11  2112 0x11EAFA528
+   4   5 0x20C34E0  2028  1352  3  3  2020  1342  12  1024 0x11EAFA578
+   5   9 0x20C37E0  2028  1352  3  3  2020  1342  11  1024 0x11EAFA618
+   6  10 0x20C38A0  2028   676  3  6  2020   672  11  1024 0x11EAFA640
+   7  12 0x20C3A20  3042  2026  2  2  3032  2012  12  1536 0x11EAFA690
+   8  17 0x20C3DE0  3042  2026  2  2  3032  2012  11  1536 0x11EAFA758
+   9  18 0x20C3EA0  2028   336  3 12  2020   336  11  1024 0x11EAFA780
+  10  19 0x20C3F60  6084  4070  1  1  6064  4040  11  3072 0x11EAFA7A8
+  11  20 0x20C4020  6084  2388  1  1  6064  2360  11  3072 0x11EAFA7D0
+  12  21 0x20C40E0  4164  2800  1  1  4160  2772  12  2112 0x11EAFA7F8
+  13  22 0x20C41A0  4164  2348  1  1  4160  2320  12  2112 0x11EAFA820
+  14  23 0x20C4260  4164  2800  1  1  4160  2772  11  2112 0x11EAFA848
+  15   6 0x20C35A0  2028   960  3  3  2020   952  11  1024 0x11EAFA5A0
+  16   7 0x20C3660  2028  1164  3  3  2020  1156  11  1024 0x11EAFA5C8
+  17   8 0x20C3720  2028  1146  3  3  2020  1138  11  1024 0x11EAFA5F0
+  18  11 0x20C3960  3042  1718  2  2  3032  1708  12  1536 0x11EAFA668
+  19  13 0x20C3AE0  3042   962  2  2  3032   952  11  1536 0x11EAFA6B8
+  20  14 0x20C3BA0  3042  1162  2  2  3032  1152  11  1536 0x11EAFA6E0
+  21  15 0x20C3C60  3042  1122  2  2  3032  1112  11  1536 0x11EAFA708
+  22  16 0x20C3D20  3042  1186  2  2  3032  1176  11  1536 0x11EAFA730
+  23   4 0x20C3420  6084  1352  1  3  6064  1342  12  3072 0x11EAFA550
+  恒等式：H_win*h∈{4164,6084}=True；Hact*h∈{4160,6060,6064}=True；class∈{11,12,14}=True
+  尾部 tail[14] 非零项：[(1, [81, 4, 12, 0, 6055, 3997, 13, 81, 4, 12, 0, 6055, 3997, 0]), (12, [83, 4, 12, 0, 0, 0, 13, 83, 4, 12, 0, 0, 0, 0]), (13, [85, 4, 12, 0, 0, 0, 13, 85, 4, 12, 0, 0, 0, 0]), (23, [37, 4, 4, 0, 6055, 1333, 13, 37, 4, 4, 0, 6055, 1333, 1])]
+  SDM10：file 0x20C3F60 slot=19
+  单条 SDM 结构大小 0xC0，24 项占 0x1200 B；结构体数组 [0x20C3120,0x20C4320)
+
+40B 描述符 file 0x20C44B0（24×0x28，按 slot）
+  class_ptr 唯一值：['0x11eafbdd0', '0x11eafbe08']
+  gate 全 0：True
+  bigcfg 24 项唯一、相邻差 0x530：True
+  timing_ptr 全同：True；area_ptr 全同：True
+  area 模板 file 0x20BD120 32 B：0000000000000000000000000000000000000000000000001000100010001000
+  共享时序头 file 0x20BD140 前 0x38 B：00000000000000000000000000000000000000000000000000000000000000000000000000000000ffffffffffffffffffffffffffffffff
+  master SDM[x].field 行对照：OK 144 / BAD 0 / SKIP 0
+  master SDM 摘要行对照：OK 24 / BAD 0
+
+== 2. TG：索引 79 + 记录 78 + VFR 103 + 哨兵 ==
+  索引 79 条（idx0..78）file 0x20C4870..0x20C4D60；idx78 = mode=24 fps=0 ptr_file=0x20BD548（终止项）
+  索引 ptr 唯一记录数（含终止项）：78；不含 idx78：78
+  VFR 103 条 file 0x20C4D60..0x20C5708
+  VFR 哨兵 file 0x20C5708：mode=24 fps=0 p1=0x11EAF3548 p2=0x1172CA618
+  边界证明：0x20C4870 + 79×16 = 0x20C4D60 == VFR 首地址 0x20C4D60
+  VFR[0] 按 16B 索引格式解：mode=18 fps=3200 ptr_file=0x20BD778（=p1，故旧扫描多出第 80 条）
+  条目总数：79 索引 + 103 VFR = 182（其中 idx78 为 mode=24 终止项；可用 (mode,fps)=78+103=181）
+  fps 自洽：fps>0 共 179 条；<1% 共 178；越界 1
+    越界 idx37 mode=10 stored=3467 calc=3502.12 (1.01%)
+
+== 3. ims：map 24 + 22 描述符 + 14 张主表 ==
+  map[0..23] = 06 08 0B 0E 11 14 17 1A 1D 20 23 23 26 26 00 14 14 14 1A 1D 1D 1D 1D 03
+  map 不同 preset 数 = 14；preset 集合 = [0, 3, 6, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38]
+  preset 跳转表 file 0x1DB73C0（26×s16）：[139, 132, 125, 160, 153, 112, 105, 179, 172, 186, 119, 166, 99, 92, 86, 73, 67, 80, 61, 54, 47, 41, 35, 29, 23, 146]
+  ims 描述符 22 项：[(0, 181), (1, 181), (2, 181), (3, 181), (4, 181), (5, 181), (6, 181), (7, 181), (8, 181), (9, 181), (10, 130), (11, 181), (12, 181), (13, 181), (14, 1), (15, 3), (16, 1), (17, 9), (18, 4), (19, 9), (20, 3), (21, 3)]
+  主表 14 张：[(181, '0x1db7500'), (181, '0x1db77d8'), (181, '0x1db7ab0'), (181, '0x1db7d88'), (181, '0x1db8060'), (181, '0x1db8338'), (181, '0x1db8610'), (181, '0x1db88e8'), (181, '0x1db8bc0'), (181, '0x1db8e98'), (130, '0x1db9170'), (181, '0x1db9378'), (181, '0x1db9650'), (181, '0x1db9928')]；合计 2483 条
+  合计 {reg,val} = 2483；val max=240；val==0 共 617；val>=256 共 0
+
+== 4. CE 输入面积 14-bit ==
+  area 模板 file 0x20BD120：enable[4]=[0, 0, 0, 0] pos[4]=[0, 0, 0, 0] size[4]=[16, 16, 16, 16]
+  0x1087950 前 0x60 字节反汇编（找 bfxil/位宽）：
+    1087950  mov      w4, #0
+    1087954  mov      w3, #0
+    1087958  bfxil    w4, w1, #0, #0xe
+    108795C  bfxil    w3, w2, #0, #0xe
+    1087960  str      w4, [x0, #0x54]
+    1087964  str      w3, [x0, #0x58]
+    1087968  mov      w0, #0
+    108796C  ret      
+    1087970  mov      x12, #0
+    1087974  ldrh     w2, [x1]
+    1087978  bfxil    x4, x2, #0, #0x10
+    108797C  ldrh     w2, [x1, #2]
+    1087980  bfi      x4, x2, #0x10, #0x10
+    1087984  ldrh     w2, [x1, #4]
+    1087988  bfi      x4, x2, #0x20, #0x10
+    108798C  ldrh     w2, [x1, #6]
+    1087990  bfi      x4, x2, #0x30, #0x10
+    1087994  add      x3, x0, x12, lsl #3
+    1087998  lsr      x13, x4, #0x20
+    108799C  add      x2, x0, w12, sxtw #3
+    10879A0  add      x12, x12, #1
+    10879A4  cmp      x12, #4
+    10879A8  str      w4, [x3, #0x60]
+    10879AC  str      w13, [x2, #0x64]
+  0x1087970 前 0x40 字节反汇编（4 矩形写者）：
+    1087970  mov      x12, #0
+    1087974  ldrh     w2, [x1]
+    1087978  bfxil    x4, x2, #0, #0x10
+    108797C  ldrh     w2, [x1, #2]
+    1087980  bfi      x4, x2, #0x10, #0x10
+    1087984  ldrh     w2, [x1, #4]
+    1087988  bfi      x4, x2, #0x20, #0x10
+    108798C  ldrh     w2, [x1, #6]
+    1087990  bfi      x4, x2, #0x30, #0x10
+    1087994  add      x3, x0, x12, lsl #3
+    1087998  lsr      x13, x4, #0x20
+    108799C  add      x2, x0, w12, sxtw #3
+    10879A0  add      x12, x12, #1
+    10879A4  cmp      x12, #4
+    10879A8  str      w4, [x3, #0x60]
+    10879AC  str      w13, [x2, #0x64]
+  CE 面积寄存器：pos=0x16000C54+ch*0x200；size=0x16000C58+ch*0x200（MMIO，VA=PA）
+
+== 5. LTM/R2Y 表（program#0 rtos）+ 归属 ==
+  R2Y deknee   file 0x135230 VA 0x10FA5B230  257×2B  sha256=b3feab7eceb14102
+  LTM knee     file 0x135860 VA 0x10FA5B860  257×2B  sha256=054552bcf006c6a3
+  LTM YLOG     file 0x135A90 VA 0x10FA5BA90  512×4B  sha256=2cf78a5f8a2464f3
+  LTM YLOG 副本  file 0x1362A0 VA 0x10FA5C2A0  512×4B  sha256=2cf78a5f8a2464f3
+  MAP YLOG A   file 0x136AB0 VA 0x10FA5CAB0  257×2B  sha256=f49aa16d2ba9ea02
+  MAP YLOG B   file 0x136EC0 VA 0x10FA5CEC0  257×2B  sha256=efebdb1844269abc
+  YLOG 主表范围 0x135A90..0x136290；0x135AB0 是否落在表内：True（+0x20）
+  YLOG 副本范围 0x1362A0..0x136AA0；0x135EC0 是否落在主表内：True
+  0x135A90 与 0x1362A0 内容相同：True
+  0x135A90 → VA 0x10FA5BA90；0x1362A0 → VA 0x10FA5C2A0；0x136AB0 → VA 0x10FA5CAB0；0x136EC0 → VA 0x10FA5CEC0
+  deknee 前后值：[458752, 983047, 1441807] ... [1073692671]；knee 前后值：[9175040, 18088076, 26607892] ... [261885848]
+  YLOG 前 8 值：[0, 17984, 23200, 26368, 28640, 30416, 31872, 33120]
+  MAP A 前 8 值：[26935496, 34210203, 37224970, 38928952, 40174162, 41026149, 41681522, 42271356]；MAP B 前 8 值：[18415616, 23789849, 27001195, 29360540, 31130048, 32637403, 33948146, 34996742]
+
+== 6. 3D LUT 指针表 ==
+  file 0x827BD0 起 37×u64（36+1 越界）：
+    [00] 0x11E949880 (file 0x1F13880)
+    [01] 0x11E94E544 (file 0x1F18544)
+    [02] 0x11E953208 (file 0x1F1D208)
+    [03] 0x11E957ED0 (file 0x1F21ED0)
+    [04] 0x11E95CB94 (file 0x1F26B94)
+    [05] 0x11E961858 (file 0x1F2B858)
+    [06] 0x11E91E590 (file 0x1EE8590)
+    [07] 0x11E923254 (file 0x1EED254)
+    [08] 0x11E927F18 (file 0x1EF1F18)
+    [09] 0x11E93B230 (file 0x1F05230)
+    [10] 0x11E93FEF4 (file 0x1F09EF4)
+    [11] 0x11E944BB8 (file 0x1F0EBB8)
+    [12] 0x11E92CBE0 (file 0x1EF6BE0)
+    [13] 0x11E9318A4 (file 0x1EFB8A4)
+    [14] 0x11E936568 (file 0x1F00568)
+    [15] 0x11E8D6600 (file 0x1EA0600)
+    [16] 0x11E8DB2C4 (file 0x1EA52C4)
+    [17] 0x11E8DFF88 (file 0x1EA9F88)
+    [18] 0x11E8E4C50 (file 0x1EAEC50)
+    [19] 0x11E8E9914 (file 0x1EB3914)
+    [20] 0x11E8EE5D8 (file 0x1EB85D8)
+    [21] 0x11E966520 (file 0x1F30520)
+    [22] 0x11E96B1E4 (file 0x1F351E4)
+    [23] 0x11E96FEA8 (file 0x1F39EA8)
+    [24] 0x11E8C7FB0 (file 0x1E91FB0)
+    [25] 0x11E8CCC74 (file 0x1E96C74)
+    [26] 0x11E8D1938 (file 0x1E9B938)
+    [27] 0x11E9018F0 (file 0x1ECB8F0)
+    [28] 0x11E9065B4 (file 0x1ED05B4)
+    [29] 0x11E90B278 (file 0x1ED5278)
+    [30] 0x11E8F32A0 (file 0x1EBD2A0)
+    [31] 0x11E8F7F64 (file 0x1EC1F64)
+    [32] 0x11E8FCC28 (file 0x1EC6C28)
+    [33] 0x11E90FF40 (file 0x1ED9F40)
+    [34] 0x11E914C04 (file 0x1EDEC04)
+    [35] 0x11E9198C8 (file 0x1EE38C8)
+    [36] 0x116E41058 (file 0x-5BF4FA8)  <-- 第37项
+  旧起点 0x827C40 相对正确起点 = +0x70（表内第 14 个 u64）
+  旧口径 18 组×u64 从 0x827C40 起会漏掉前 14 个指针，并把 0x827CF0 当表尾
+  V-Log id7 三平面 = [['0x11e966520', '0x11e96b1e4', '0x11e96fea8']]
+
+== 7. eep_fix / CNR 关键值 ==
+  +0x144AC = 32；+0x17B20 = 1；+0x17B28 = 2
+  CNR 窗口 0xD800..0xE800 = 4096 B
+  CNR 主记录半字[0..9] = [683, 1023, 768, 512, 256, 1023, 768, 512, 256, 0]
+  CNR 主记录半字[32..39] = [1023, 480, 120, 60, 1023, 480, 120, 60]
+  +0xE71E k = 128
+  分区算术：994+2772+104+2+198+26 = 4096
+
+== 8. 类小表、TG 扩展块、LVDS 名表锚点 ==
+  类小表 file 0x20C5D50 16×u32 = [0, 0, 0, 0, 444, 507, 348, 507, 444, 509, 510, 509, 503, 412, 476, 380]
+  类小表值域 = 0x0..0x1FE
+  TG 扩展块 file 0x20BDDE0 首 0x40 B = 0000000000000000000000000000000000000000ff7f0000000000001000010000000000001000002a0000000000000000000000000000000000000000000000
+  24×0x378 = 0x5340 B
+  名表 file 0xF144F0：........`....... .......d.......H.......h.......p.......l.......
+  名表 file 0xF17330：........`...............d...............h.......8.......l.......
+  名表 file 0xF1A170：........`...............d...............h...............l.......
+  名表 file 0xF1CFB0：X.......`.......x.......d...............h...............l.......
+  类小表 0x11EAFBD50 在 app 内作为 u64 出现的 file 偏移：['0x20c5e00', '0x20c5e38']
+  扩展块0 0x11EAF3DE0 在 app 内作为 u64 出现的 file 偏移：['0x20bd240']
+
+== 9. 关键函数锚点 ==
+  == TG 查表 0x9823D0 ==
+    9823D0  and      w1, w1, #0xffff
+    9823D4  cmp      w2, #1
+    9823D8  mov      w2, #0
+    9823DC  b.eq     #0x11d3b8444
+    9823E0  mov      w4, #0
+    9823E4  mov      w5, #0
+    9823E8  adrp     x7, #0x11d3b8000
+    9823EC  b        #0x11d3b8418
+    9823F0  cmp      w4, #0x18
+    9823F4  b.eq     #0x11d3b84a8
+    9823F8  add      w2, w2, #1
+    9823FC  and      w2, w2, #0xffff
+    982400  mov      w5, w2
+    982404  ldr      x6, [x7, #0x4b8]
+    982408  ubfiz    x4, x2, #4, #0x10
+    98240C  ldr      w4, [x6, x4]
+    982410  cmp      w4, #0x18
+    982414  b.hi     #0x11d3b8438
+    982418  cmp      w0, w4
+    98241C  b.ne     #0x11d3b83f0
+    982420  ldr      x6, [x7, #0x4b8]
+    982424  ubfiz    x5, x5, #4, #0x10
+    982428  add      x5, x6, x5
+    98242C  ldrh     w5, [x5, #4]
+    982430  cmp      w5, w1
+    982434  b.ne     #0x11d3b83f0
+    982438  mov      w0, #0
+    98243C  strh     w2, [x3]
+    982440  ret      
+    982444  mov      w4, #0x12
+    982448  mov      x5, #0
+    98244C  adrp     x8, #0x11d3b8000
+    982450  mov      x7, #0x18
+    982454  b        #0x11d3b8484
+    982458  cmp      w4, #0x18
+    98245C  b.eq     #0x11d3b84a8
+  == TG 合成 0x9829A0 ==
+    9829A0  stp      x19, x20, [sp, #-0x40]!
+    9829A4  stp      x21, x22, [sp, #0x10]
+    9829A8  mov      w21, w0
+    9829AC  and      w22, w1, #0xffff
+    9829B0  mov      w20, w2
+    9829B4  mov      x19, x3
+    9829B8  strh     wzr, [sp, #0x36]
+    9829BC  add      x1, sp, #0x38
+    9829C0  str      x30, [sp, #0x20]
+    9829C4  bl       #0x11d3ae230
+    9829C8  mov      w9, w0
+    9829CC  add      x3, sp, #0x36
+    9829D0  mov      w2, w20
+    9829D4  mov      w1, w22
+    9829D8  mov      w0, w21
+    9829DC  bl       #0x11d3b83d0
+    9829E0  orr      w0, w9, w0
+    9829E4  ldrh     w1, [sp, #0x36]
+    9829E8  cmp      w20, #1
+    9829EC  b.eq     #0x11d3b8b18
+    9829F0  adrp     x2, #0x11d3b8000
+    9829F4  ldr      x2, [x2, #0xb68]
+    9829F8  add      x1, x2, x1, lsl #4
+    9829FC  ldr      x2, [x1, #8]
+  == 描述符消费者 0x97CF90 ==
+    97CF90  sub      sp, sp, #0x170
+    97CF94  stp      x19, x20, [sp, #0x10]
+    97CF98  str      x21, [sp, #0x20]
+    97CF9C  str      x30, [sp, #0x60]
+    97CFA0  adrp     x21, #0x11d3b3000
+    97CFA4  ldr      x0, [x21, #0x528]
+    97CFA8  add      x0, x0, #4, lsl #12
+    97CFAC  ldrh     w0, [x0, #0xa6a]
+    97CFB0  tbnz     w0, #2, #0x11d3b31ec
+    97CFB4  stp      x22, x23, [sp, #0x28]
+    97CFB8  stp      x24, x25, [sp, #0x38]
+    97CFBC  stp      x26, x27, [sp, #0x48]
+    97CFC0  mov      x20, x6
+    97CFC4  mov      w26, w2
+    97CFC8  mov      x19, x1
+    97CFCC  adrp     x25, #0x11d3b3000
+    97CFD0  ldr      x0, [x25, #0x530]
+    97CFD4  str      x28, [sp, #0x58]
+    97CFD8  ldrb     w24, [x1, #9]
+    97CFDC  ldrb     w23, [x1, #0xa]
+    97CFE0  ldrb     w0, [x0]
+    97CFE4  ldp      w22, w27, [x1]
+    97CFE8  cbz      w0, #0x11d3b3204
+    97CFEC  bl       #0x11d3b0af0
+    97CFF0  ldrh     w7, [x19, #0x3a]
+    97CFF4  ldrb     w6, [x19, #0x39]
+    97CFF8  ldrb     w5, [x19, #0xb]
+    97CFFC  mov      w4, w23
+    97D000  mov      w3, w24
+    97D004  mov      w2, w27
+    97D008  mov      w1, w22
+    97D00C  str      w26, [sp, #8]
+  == CE LVDS init 0x10100E0 ==
+    10100E0  cbnz     w0, #0x11da4614c
+    10100E4  ldr      w0, [x1, #8]
+    10100E8  cbnz     w0, #0x11da4614c
+    10100EC  stp      x19, x20, [sp, #-0x180]!
+    10100F0  add      x0, sp, #0x80
+    10100F4  add      x3, x0, #0x1e
+    10100F8  str      x23, [sp, #0x20]
+    10100FC  str      x30, [sp, #0x40]
+    1010100  ldr      x23, [x1, #0x10]
+    1010104  nop      
+    1010108  strb     wzr, [x0]
+    101010C  strb     wzr, [x0, #1]
+    1010110  strb     wzr, [x0, #2]
+    1010114  strb     wzr, [x0, #3]
+    1010118  add      x0, x0, #5
+    101011C  cmp      x0, x3
+    1010120  b.ne     #0x11da46108
+    1010124  mov      x20, x2
+    1010128  mov      x19, x1
+    101012C  add      x0, sp, #0x80
+    1010130  bl       #0x11d4fc470
+    1010134  bl       #0x11da40050
+    1010138  cbz      w0, #0x11da46154
+    101013C  ldr      x23, [sp, #0x20]
+    1010140  ldr      x30, [sp, #0x40]
+    1010144  ldp      x19, x20, [sp], #0x180
+    1010148  ret      
+    101014C  mov      w0, #0
+    1010150  ret      
+    1010154  add      x0, x23, #0x160
+    1010158  bl       #0x11d4fc470
+    101015C  bl       #0x11da40050
+  == CE packer 0x108BA90 ==
+    108BA90  sub      sp, sp, #0x40
+    108BA94  mov      w2, #0
+    108BA98  add      x4, sp, #4
+    108BA9C  ldr      w3, [x1, #4]
+    108BAA0  bfxil    w2, w3, #0, #0xd
+    108BAA4  str      w2, [x0, #4]
+    108BAA8  mov      w2, #0
+    108BAAC  ldr      w3, [x1]
+    108BAB0  bfxil    w2, w3, #0, #0xe
+    108BAB4  str      w2, [x0, #8]
+    108BAB8  mov      w2, #0
+    108BABC  ldr      w3, [x1, #0xc]
+    108BAC0  bfxil    w2, w3, #0, #0xd
+    108BAC4  str      w2, [x0, #0xc]
+    108BAC8  mov      w2, #0
+    108BACC  ldr      w3, [x1, #8]
+    108BAD0  bfxil    w2, w3, #0, #0xe
+    108BAD4  str      w2, [x0, #0x10]
+    108BAD8  ldrb     w2, [x1, #0x12]
+    108BADC  str      w2, [x0, #0x14]
+    108BAE0  ldrh     w2, [x1, #0x14]
+    108BAE4  strh     w2, [sp, #4]
+    108BAE8  ldrh     w2, [x1, #0x16]
+    108BAEC  strh     w2, [sp, #6]
+  == ims handler 0x97A49C ==
+    97A49C  mov      w0, #7
+    97A4A0  str      w0, [x1]
+    97A4A4  ret      
+    97A4A8  mov      w0, #0x19
+    97A4AC  str      w0, [x1]
+    97A4B0  ret      
+    97A4B4  str      wzr, [x1]
+    97A4B8  ret      
+    97A4BC  mov      w0, #1
+    97A4C0  str      w0, [x1]
+    97A4C4  ret      
+    97A4C8  mov      w0, #4
+    97A4CC  str      w0, [x1]
+    97A4D0  ret      
+    97A4D4  mov      w0, #6
+    97A4D8  str      w0, [x1]
+    97A4DC  ret      
+    97A4E0  mov      w0, #8
+    97A4E4  str      w0, [x1]
+    97A4E8  ret      
+    97A4EC  mov      w0, #9
+    97A4F0  str      w0, [x1]
+    97A4F4  ret      
+    97A4F8  mov      w0, #0xd
+    97A4FC  str      w0, [x1]
+    97A500  ret      
+    97A504  mov      w0, #0x13
+    97A508  str      w0, [x1]
+    97A50C  ret      
+    97A510  mov      w0, #0x14
+    97A514  str      w0, [x1]
+    97A518  ret      
+    97A51C  mov      w0, #0xf
+    97A520  str      w0, [x1]
+    97A524  ret      
+    97A528  mov      w0, #2
+    97A52C  str      w0, [x1]
+    97A530  ret      
+    97A534  mov      w0, #5
+    97A538  str      w0, [x1]
+    97A53C  ret      

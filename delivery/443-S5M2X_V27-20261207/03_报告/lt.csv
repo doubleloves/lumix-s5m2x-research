@@ -1,0 +1,410 @@
+﻿item,address_or_value,evidence,confidence,notes
+PIPE.CHAIN.order,"B2B(RAW,WNR/ELF)->B2R(RGB)->LTM(RGB)->TDNR(RGB,时域)->MEM(DDR)->R2Y(RGB->YUV)->CNR->IPU/RSZ->encode","63/69-chain-order: 路由串 B2R-LTM-XXX(0x20EF2B8) / LTM,B2R-TDNR-MEM(0x20EF310) / MEM-R2Y-MEM(0x20EF3C8); 无 R2Y->LTM",◆,LTM 与 TDNR 都在 R2Y 之前、RGB 域
+LTM.BASE,0x16240000,app 套② dump 单元地址算式: addr=base+pipe<<13+imm; base 字面量 260 处,◆,2 pipe; pipe1 = 0x16242000 (◇)
+LTM.STRIDE,0x2000/pipe,"dumpmap S=13 (ubfiz #0xd); 例 file 0xE76560 ubfiz x0,x21,#0xd",◆,
+LTM.REGCOUNT,217/pipe,dumpmap 去重 217 条 = RBK 43 + MAP 58 + LTM 116,◆,与 22-main-isp §2.3 计数一致
+LTM.SUB.RBK,0x16240000-0x16240170 (43 条),read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关,◆(地址/条数) ◇(语义),RDKN@0x168 / RLSFTMD@0x16C / RYUVOFS@0x14C / RRGBOFS@0x170
+LTM.SUB.MAP,0x16240400-0x162406E0 (58 条),局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限,◆(地址/条数) ◇(语义),直方图->曲线; MYLOG 端点; YSHADOW/YHIGHLIGHT
+LTM.SUB.LTM,0x16240800-0x16240BF4 (116 条),局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip,◆(地址/条数) ◇(语义),DKN@0x8F8 / RCGMD@0xA90 + RCGTBL[16]@0xAC0 / KNE@0xBE0 / CLP@0xBF4
+LTM.CURVE.7NODE,"eep+0x17D30: 0,64,192,306,592,788,910 (7×u16)","R152 §3.3; 代码侧 eep 基址+0x17D7A 读取(LTM calc 0x1D23BB14 附近, ◇)",◇,7 节点=6 区间; 与 LTM.BLDOF/BLDGA/BLDBD 各 6 条数量吻合(◇ 映射候选)
+LTM.CURVE.4NODE,"eep+0x17D22: 0,178,203,228 (4×u16)",R152 §3.3; 与 7 节点表相邻,◇,4 节点可能对应 CGOF/CGGA/CGBD 的 4 段(◇ 候选)
+LTM.KNEE.out,"RTOS file 0x135860 (VA 0x1_0FA5B860): 257×u16, 0..3996 单调, 14bit->12bit",CT-015: app 字面量 0x1D23B630 -> 装载点 0x1D23B4B0/4D4/4F4; 真机只读 ltm_knee.txt 复验,◆,LTM 输出 knee 表; LTM.KNE(0xBE0) 为其控制/系数寄存器(◇)
+LTM.DKNEE.in,"RTOS file 0x135230 (VA 0x1_0FA5B230): 257×u16, 0..16383 单调, 12bit->14bit",CT-014: app 字面量 0x1D25E6B8 -> 装载点 0x1D25DF30; 真机只读 ltm_deknee.txt,◆,LTM 输入 de-knee; RBK.RDKN(0x168)/LTM.DKN(0x8F8) 为控制候选(◇)
+LTM.RCG.table,"32×u16 @ app file 0x1E8F8A0 (0,966,...,59151)","CT-011/§3.5: 0x1D23BB3C mov x2,#0x40; memcpy -> LTM 参数块+0x17E",◆,RCGTBL[0..15] 16×u32=32×u16 正好容纳(◆ 数量吻合)
+LTM.YLOG.table,512×u32 ≈5678*log2(i+0.124)+17030 @ RTOS 0x135A90/0x1362A0,CT-018: literal 0x1D23C048->0x1D23B8D8,◆,LYLCTL + LYLOG*EP* 为其寄存器侧(◇)
+LTM.MAPYLOG.table,2×512×u16 @ RTOS 0x136AB0 / 0x136EC0,CT-019/CT-020,◆,MAP.MYLCTL + MYLOG*EP*(◇)
+LTM.WRITER.driver,app file 0x1078000-0x107F000 (VA 0x1_1DAAE000 区): LTM CE/驱动层,"file 0x10780A8 adrp+add -> 0x10781A0(槽=0x16240000); 0x10780C8 add x2,x2,x4,lsl#13; 0x10780CC ldr w6,[x2,#0xBE0]; 0x10780D0 ldr w2,[x2,#0xBE8]; 0x10780E8 bfi",◆(读/标志合成) ◇(写),直证: CE 层读 LTM.KNE bit0 与 LTM.CSSMD 低3位合成配置字; 未在该区找到直接 str MMIO
+LTM.WRITER.store_scan,"app 全镜像 adrp 站点 315006 个, 命中 LTM base 槽 260 个, 直接 str 0 条","work/ltm_tdnr/scan_writers.py (启发式局部数据流); 不排除经全局指针或 [base,index] 间接寻址",○,app 侧写入点未定位; 业务写者疑在 RTOS(◇)
+TDNR.BASE,0x162C0000,app 套② dump 单元地址算式; base 字面量 117 处,◆,154 名/unit; unit 步长 0x1000(dumpmap S=12)
+TDNR.STRIDE,0x1000/unit,dumpmap S=12 (ubfiz #0xc); 与 LTM 的 0x2000 不同,◆,TDNR1(若有) = 0x162C1000(◇)
+TDNR.REGCOUNT,154/unit,dumpmap 去重 154 条(988 条记录跨 77 个 dump 单元头去重),◆,"与 22-main-isp ""154 条/unit"" 一致"
+TDNR.SUB.CORE,0x162C0000-0x162C00A4 (17 条),TDNR 控制/帧管理：状态/触发/内部SRAM/中断/帧号/尺寸/移位/除法/AXI,◆(地址) ◇(语义),TDNRSR/TRG/SRAM/FRM/CTL/HVSIZE/SHIFT/HDIV*
+TDNR.SUB.FB,0x162C0100-0x162C0184 (15 条),帧缓存接口：读历史帧基址(R)+写当前帧基址(W)+各组几何=时域3DNR的核心(◆ 名字层面),◆(名字/地址) ◇(槽角色),"R_ADDR 6×64bit @0x100,0x108,0x110,0x118,0x120,0x128; R_GHSIZE 3 @0x140; W_ADDR 4×64bit @0x160..0x178; W_GHSIZE 2 @0x180"
+TDNR.SUB.PREMD,0x162C0280 (1 条),PREMD,◆,语义 ○
+TDNR.SUB.MIX,0x162C0400-0x162C0518 (48 条),帧间混合/权重：FMDEN使能、Y2R系数、FDWEIGHT帧差权重、MVDET运动、BLD混合、WGHT*权重曲线,◆(地址) ◇(语义),FMDEN@0x400; Y2RCOEF[5]@0x420; MVDET@0x468; WGHT* 30 条@0x494-0x518
+TDNR.SUB.MASK,0x162C0600-0x162C0664 (10 条),MSKCTL/PMSK/NORMGAIN/NORMOF/NORMBD/NORMLIMIT,◆,
+TDNR.SUB.SPATIAL,0x162C0680-0x162C0744 (26 条),空域降噪：SPNR0/SPNR1 两组 + SPE/SFTUP/SPNR*BLD,◆(地址) ◇(语义),SPNR0EN@0x680; SPNR1EN@0x700
+TDNR.SUB.ALPHA,0x162C0780-0x162C0784 (2 条),ALPHASEL/ALPHAVAL,◆,
+TDNR.SUB.POST,0x162C07C4-0x162C07DC (5 条),后处理：alpha混合、post-shift/round、normalization、mask,◆,
+TDNR.SUB.AKICK,0x162C0800-0x162C0AF8 (30 条),AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○),◆(地址) ○(语义),AKSR@0x800; KICK_ADRS_B[2]/[3] 各 8 dword
+TDNR.FB.ROLE,"R=历史帧读, W=当前帧写; 6R/4W 槽位",名字直证 TDNRR_ADDR=read addr / TDNRW_ADDR=write addr；GHSIZE 3R/2W 组; 链序 TDNR->MEM->R2Y,◇,6 读槽可能=3 组历史帧×2 plane; 4 写槽=2 组×2 plane(◇); 单槽=current/prev/history 待定(○)
+TDNR.MIX.WGHT,WGHTBASE + R2YCOEF[2] + R2YCLP + R/G/B 各 OF/SL/BD + RBD/GBD/BBD (30 条),WGHT* 名字直证(权重/偏移/斜率/边界/基准); 与 FDWEIGHT/MVDET/BLD*/ALPHA* 同簇,◇,= 帧间混合的每通道加权曲线；不是输入域判据(R2YCOEF 为内部 R<->Y 回构)
+TDNR.WRITER.builder1,VA 0x1_1D22D6A0 (file 0x7F76A0),"54-dnr-trigger §2.2: eep 三套 3DNR 表 -> dest 参数块; 0x1D22D9FC strb w0,[x19,#0xE] = FMDEN",◆,app 侧 TDNR 参数生产者; dest=每帧 PQ 参数块
+TDNR.WRITER.builder2,VA 0x1_1D230BA0,54-dnr-trigger §6 锚点(builder #2),◆,第二套/第三套参数构建
+TDNR.WRITER.interp,VA 0x1_1D2629B0,"54-dnr-trigger §4: 每段 mov w1,#7 + bl 0x1D2629B0 (7 增益节点插值)",◆,7 节点插值与 LTM 7 节点曲线不是同一张表(不同块)
+TDNR.WRITER.flag,VA 0x1_1D3C8888-0x1D3C88AC,"54-dnr-trigger §2.1: ctx[8]=style, ctx[9]=V-Log flag(style 10/11), ctx[0xA]=HLG 族 flag",◆,决定选哪套 eep 3DNR 表
+TDNR.WRITER.store_scan,"app 全镜像命中 TDNR base 槽 117 个, 直接 str 0 条",work/ltm_tdnr/scan_writers.py,○,TDNR MMIO 写入点未在 app 定位; 疑 RTOS/CE 通道
+TDNR.POWER,"PD3 = LTM1, TDNR1",443 §5 电源域表(PD3); 与链序 LTM->TDNR 同域一致,◆,LTM/TDNR 各 2 pipe; domain 名字带 1 可能是 index
+NAMETABLE.SOURCE,"registers_clean.csv 仅 0x16240000,IO_LTM[ / 0x162C0000,IO_TDNR[ 两个基址行, 无逐寄存器名",grep analysis/443-data/25-isp-registers/registers_clean.csv 第 6281/6282 行,◆,"逐寄存器名来自套② dumpmap(%TEMP%\isp_map\dumpmap.txt), 已固化为本目录 ltm_raw.csv/tdnr_raw.csv"
+CONF.legend,◆ 直证 | ◇ 强推断 | ○ 未定,—,—,本表 confidence 列同义
+IO_LTM[].RBK.RBKSR.word,0x16240000,"dumpmap 套②: site=15209832, base=0x16240000, S=13, imm=0x0",◆,read-back状态
+IO_LTM[].RBK.RSRAMEN.word,0x16240004,"dumpmap 套②: site=15210088, base=0x16240000, S=13, imm=0x4",◆,内部SRAM使能
+IO_LTM[].RBK.RTRG.word,0x16240008,"dumpmap 套②: site=15210344, base=0x16240000, S=13, imm=0x8",◆,read-back触发
+IO_LTM[].RBK.RFRSTP.word,0x1624000C,"dumpmap 套②: site=15210600, base=0x16240000, S=13, imm=0xC",◆,帧停止/复位
+IO_LTM[].RBK.RPARMSK.word,0x16240010,"dumpmap 套②: site=15210856, base=0x16240000, S=13, imm=0x10",◆,参数掩码
+IO_LTM[].RBK.RINT0.word,0x1624001C,"dumpmap 套②: site=15211112, base=0x16240000, S=13, imm=0x1C",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RINT1.word,0x16240020,"dumpmap 套②: site=15211368, base=0x16240000, S=13, imm=0x20",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RLINTLV.word,0x16240024,"dumpmap 套②: site=15211624, base=0x16240000, S=13, imm=0x24",◆,行中断级
+IO_LTM[].RBK.RAXICTLR1.word,0x16240028,"dumpmap 套②: site=15211880, base=0x16240000, S=13, imm=0x28",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RAXIRERR.word,0x1624002C,"dumpmap 套②: site=15212136, base=0x16240000, S=13, imm=0x2C",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RAXICTLW1.word,0x16240030,"dumpmap 套②: site=15212392, base=0x16240000, S=13, imm=0x30",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RAXIWERR.word,0x16240034,"dumpmap 套②: site=15212648, base=0x16240000, S=13, imm=0x34",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RAXIBSIZ.word,0x16240038,"dumpmap 套②: site=15212904, base=0x16240000, S=13, imm=0x38",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RSDROFS.word,0x1624005C,"dumpmap 套②: site=15213160, base=0x16240000, S=13, imm=0x5C",◆,读DMA偏移
+IO_LTM[].RBK.RSDRADY.dword,0x16240060,"dumpmap 套②: site=15213416, base=0x16240000, S=13, imm=0x60",◆,读DMA地址(Y)
+IO_LTM[].RBK.RSDRADC.dword,0x16240068,"dumpmap 套②: site=15213672, base=0x16240000, S=13, imm=0x68",◆,读DMA地址(C)
+IO_LTM[].RBK.RSDWAD.dword,0x16240070,"dumpmap 套②: site=15213928, base=0x16240000, S=13, imm=0x70",◆,写DMA地址
+IO_LTM[].RBK.RSDRHSZ.word,0x16240080,"dumpmap 套②: site=15214184, base=0x16240000, S=13, imm=0x80",◆,读水平尺寸
+IO_LTM[].RBK.RSDRDEF.word,0x16240084,"dumpmap 套②: site=15214440, base=0x16240000, S=13, imm=0x84",◆,读默认值
+IO_LTM[].RBK.RSDRVSZ.word,0x16240088,"dumpmap 套②: site=15214696, base=0x16240000, S=13, imm=0x88",◆,读垂直尺寸
+IO_LTM[].RBK.RSDWDEF.word,0x1624009C,"dumpmap 套②: site=15214952, base=0x16240000, S=13, imm=0x9C",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RIOCTL.word,0x162400A0,"dumpmap 套②: site=15215208, base=0x16240000, S=13, imm=0xA0",◆,IO控制
+IO_LTM[].RBK.RDCMD.word,0x162400DC,"dumpmap 套②: site=15215464, base=0x16240000, S=13, imm=0xDC",◆,读命令
+IO_LTM[].RBK.RTBEN.word,0x162400E0,"dumpmap 套②: site=15215720, base=0x16240000, S=13, imm=0xE0",◆,tile块使能
+IO_LTM[].RBK.RTBHSTA.word,0x162400E4,"dumpmap 套②: site=15215976, base=0x16240000, S=13, imm=0xE4",◆,tile块H起点
+IO_LTM[].RBK.RTBVSTA.word,0x162400E8,"dumpmap 套②: site=15216232, base=0x16240000, S=13, imm=0xE8",◆,tile块V起点
+IO_LTM[].RBK.RTBHSIZ.word,0x162400EC,"dumpmap 套②: site=15216488, base=0x16240000, S=13, imm=0xEC",◆,tile块H尺寸
+IO_LTM[].RBK.RTBVSIZ.word,0x162400F0,"dumpmap 套②: site=15216744, base=0x16240000, S=13, imm=0xF0",◆,tile块V尺寸
+IO_LTM[].RBK.RTAEN0.word,0x16240120,"dumpmap 套②: site=15217000, base=0x16240000, S=13, imm=0x120",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAHSTA0.word,0x16240124,"dumpmap 套②: site=15217256, base=0x16240000, S=13, imm=0x124",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAVSTA0.word,0x16240128,"dumpmap 套②: site=15217512, base=0x16240000, S=13, imm=0x128",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAHSIZ0.word,0x1624012C,"dumpmap 套②: site=15217768, base=0x16240000, S=13, imm=0x12C",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAVSIZ0.word,0x16240130,"dumpmap 套②: site=15218024, base=0x16240000, S=13, imm=0x130",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAEN1.word,0x16240134,"dumpmap 套②: site=15218280, base=0x16240000, S=13, imm=0x134",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAHSTA1.word,0x16240138,"dumpmap 套②: site=15218536, base=0x16240000, S=13, imm=0x138",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAVSTA1.word,0x1624013C,"dumpmap 套②: site=15218792, base=0x16240000, S=13, imm=0x13C",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAHSIZ1.word,0x16240140,"dumpmap 套②: site=15219048, base=0x16240000, S=13, imm=0x140",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RTAVSIZ1.word,0x16240144,"dumpmap 套②: site=15219304, base=0x16240000, S=13, imm=0x144",◆,read-back/统计前端：读回图像(YUV/RGB)+tile几何，给MAP产直方图；RDKN=输入de-knee(12→14)相关
+IO_LTM[].RBK.RCUSMD.word,0x16240148,"dumpmap 套②: site=15219560, base=0x16240000, S=13, imm=0x148",◆,自定义模式
+IO_LTM[].RBK.RYUVOFS.word,0x1624014C,"dumpmap 套②: site=15219816, base=0x16240000, S=13, imm=0x14C",◆,YUV 偏移
+IO_LTM[].RBK.RDKN.word,0x16240168,"dumpmap 套②: site=15220072, base=0x16240000, S=13, imm=0x168",◆,de-knee(12→14) 开关/模式候选(◇)
+IO_LTM[].RBK.RLSFTMD.word,0x1624016C,"dumpmap 套②: site=15220328, base=0x16240000, S=13, imm=0x16C",◆,线性移位模式
+IO_LTM[].RBK.RRGBOFS.word,0x16240170,"dumpmap 套②: site=15220584, base=0x16240000, S=13, imm=0x170",◆,RGB 偏移
+IO_LTM[].MAP.MAPSR.word,0x16240400,"dumpmap 套②: site=15193944, base=0x16240000, S=13, imm=0x400",◆,MAP状态
+IO_LTM[].MAP.MSRAMEN.word,0x16240404,"dumpmap 套②: site=15194200, base=0x16240000, S=13, imm=0x404",◆,内部SRAM使能
+IO_LTM[].MAP.MTRG.word,0x16240408,"dumpmap 套②: site=15194456, base=0x16240000, S=13, imm=0x408",◆,MAP触发
+IO_LTM[].MAP.MFRSTP.word,0x1624040C,"dumpmap 套②: site=15194712, base=0x16240000, S=13, imm=0x40C",◆,帧停止/复位
+IO_LTM[].MAP.MPARMSK.word,0x16240410,"dumpmap 套②: site=15194968, base=0x16240000, S=13, imm=0x410",◆,参数掩码
+IO_LTM[].MAP.MHSTINI.word,0x16240418,"dumpmap 套②: site=15195224, base=0x16240000, S=13, imm=0x418",◆,直方图初始化
+IO_LTM[].MAP.MHCPRD.word,0x1624041C,"dumpmap 套②: site=15195480, base=0x16240000, S=13, imm=0x41C",◆,直方图计算周期
+IO_LTM[].MAP.MINT0.word,0x16240424,"dumpmap 套②: site=15195736, base=0x16240000, S=13, imm=0x424",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MINT1.word,0x16240428,"dumpmap 套②: site=15195992, base=0x16240000, S=13, imm=0x428",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MLINTLV.word,0x1624042C,"dumpmap 套②: site=15196248, base=0x16240000, S=13, imm=0x42C",◆,行中断级
+IO_LTM[].MAP.AXICHSEL.word,0x16240430,"dumpmap 套②: site=15196504, base=0x16240000, S=13, imm=0x430",◆,AXI通道选择
+IO_LTM[].MAP.MAXICTLR.word,0x16240434,"dumpmap 套②: site=15196760, base=0x16240000, S=13, imm=0x434",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MAXIRERR.word,0x16240438,"dumpmap 套②: site=15197016, base=0x16240000, S=13, imm=0x438",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MAXICTLW.word,0x1624043C,"dumpmap 套②: site=15197272, base=0x16240000, S=13, imm=0x43C",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MAXIWERR.word,0x16240440,"dumpmap 套②: site=15197528, base=0x16240000, S=13, imm=0x440",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MAXIBSIZ.word,0x16240444,"dumpmap 套②: site=15197784, base=0x16240000, S=13, imm=0x444",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MSDRAD.dword,0x16240460,"dumpmap 套②: site=15198040, base=0x16240000, S=13, imm=0x460",◆,读DMA地址
+IO_LTM[].MAP.MSDWADW0.dword,0x16240470,"dumpmap 套②: site=15198296, base=0x16240000, S=13, imm=0x470",◆,写DMA地址W0
+IO_LTM[].MAP.MSDWADW1.dword,0x16240478,"dumpmap 套②: site=15198552, base=0x16240000, S=13, imm=0x478",◆,写DMA地址W1
+IO_LTM[].MAP.MSDRHSZ.word,0x16240480,"dumpmap 套②: site=15198808, base=0x16240000, S=13, imm=0x480",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MSDRDEF.word,0x16240484,"dumpmap 套②: site=15198968, base=0x16240000, S=13, imm=0x484",◆,局部色调映射曲线/直方图子块：hist周期→按通道offset/gain→YLOG→曲线；阴影/高光门限
+IO_LTM[].MAP.MSDROFS.word,0x16240490,"dumpmap 套②: site=15199512, base=0x16240000, S=13, imm=0x490",◆,DMA偏移
+IO_LTM[].MAP.MSDWDEFW0.word,0x16240498,"dumpmap 套②: site=15199768, base=0x16240000, S=13, imm=0x498",◆,写默认W0
+IO_LTM[].MAP.MSDWDEFW1.word,0x162404A0,"dumpmap 套②: site=15200024, base=0x16240000, S=13, imm=0x4A0",◆,写默认W1
+IO_LTM[].MAP.MIOCTL.word,0x162404AC,"dumpmap 套②: site=15200280, base=0x16240000, S=13, imm=0x4AC",◆,IO控制
+IO_LTM[].MAP.OFSR.word,0x162404B0,"dumpmap 套②: site=15200536, base=0x16240000, S=13, imm=0x4B0",◆,R偏移
+IO_LTM[].MAP.OFSG.word,0x162404B4,"dumpmap 套②: site=15200792, base=0x16240000, S=13, imm=0x4B4",◆,G偏移
+IO_LTM[].MAP.OFSB.word,0x162404B8,"dumpmap 套②: site=15201048, base=0x16240000, S=13, imm=0x4B8",◆,B偏移
+IO_LTM[].MAP.GAINR.word,0x162404BC,"dumpmap 套②: site=15201304, base=0x16240000, S=13, imm=0x4BC",◆,R增益
+IO_LTM[].MAP.GAING.word,0x162404C0,"dumpmap 套②: site=15201560, base=0x16240000, S=13, imm=0x4C0",◆,G增益
+IO_LTM[].MAP.GAINB.word,0x162404C4,"dumpmap 套②: site=15201816, base=0x16240000, S=13, imm=0x4C4",◆,B增益
+IO_LTM[].MAP.GAINCPR.word,0x162404C8,"dumpmap 套②: site=15202072, base=0x16240000, S=13, imm=0x4C8",◆,R增益裁剪
+IO_LTM[].MAP.GAINCPG.word,0x162404CC,"dumpmap 套②: site=15202328, base=0x16240000, S=13, imm=0x4CC",◆,G增益裁剪
+IO_LTM[].MAP.GAINCPB.word,0x162404D0,"dumpmap 套②: site=15202584, base=0x16240000, S=13, imm=0x4D0",◆,B增益裁剪
+IO_LTM[].MAP.PEPS0M.word,0x162405CC,"dumpmap 套②: site=15202840, base=0x16240000, S=13, imm=0x5CC",◆,正epsilon段0模式
+IO_LTM[].MAP.PEPS0OF.word,0x162405D4,"dumpmap 套②: site=15203096, base=0x16240000, S=13, imm=0x5D4",◆,正epsilon段0偏移
+IO_LTM[].MAP.PEPS1M.word,0x162405E8,"dumpmap 套②: site=15203352, base=0x16240000, S=13, imm=0x5E8",◆,正epsilon段1模式
+IO_LTM[].MAP.PEPS1OF.word,0x162405F4,"dumpmap 套②: site=15203608, base=0x16240000, S=13, imm=0x5F4",◆,正epsilon段1偏移
+IO_LTM[].MAP.PEPS2M.word,0x16240608,"dumpmap 套②: site=15203864, base=0x16240000, S=13, imm=0x608",◆,正epsilon段2模式
+IO_LTM[].MAP.PEPS2OF.word,0x16240614,"dumpmap 套②: site=15204120, base=0x16240000, S=13, imm=0x614",◆,正epsilon段2偏移
+IO_LTM[].MAP.NEPS0M.word,0x16240628,"dumpmap 套②: site=15204376, base=0x16240000, S=13, imm=0x628",◆,负epsilon段0模式
+IO_LTM[].MAP.NEPS0OF.word,0x16240634,"dumpmap 套②: site=15204632, base=0x16240000, S=13, imm=0x634",◆,负epsilon段0偏移
+IO_LTM[].MAP.NEPS1M.word,0x16240648,"dumpmap 套②: site=15204888, base=0x16240000, S=13, imm=0x648",◆,负epsilon段1模式
+IO_LTM[].MAP.NEPS1OF.word,0x16240654,"dumpmap 套②: site=15205144, base=0x16240000, S=13, imm=0x654",◆,负epsilon段1偏移
+IO_LTM[].MAP.NEPS2M.word,0x16240668,"dumpmap 套②: site=15205400, base=0x16240000, S=13, imm=0x668",◆,负epsilon段2模式
+IO_LTM[].MAP.NEPS2OF.word,0x16240674,"dumpmap 套②: site=15205656, base=0x16240000, S=13, imm=0x674",◆,负epsilon段2偏移
+IO_LTM[].MAP.YSHADOW.word,0x162406A8,"dumpmap 套②: site=15205912, base=0x16240000, S=13, imm=0x6A8",◆,阴影门限
+IO_LTM[].MAP.YHIGHLIGHT.word,0x162406AC,"dumpmap 套②: site=15206168, base=0x16240000, S=13, imm=0x6AC",◆,高光门限
+IO_LTM[].MAP.MYLCTL.word,0x162406B0,"dumpmap 套②: site=15206424, base=0x16240000, S=13, imm=0x6B0",◆,YLOG控制
+IO_LTM[].MAP.MYLOG0EP0.word,0x162406B4,"dumpmap 套②: site=15206680, base=0x16240000, S=13, imm=0x6B4",◆,YLOG0端点0
+IO_LTM[].MAP.MYLOG0EP1.word,0x162406B8,"dumpmap 套②: site=15206936, base=0x16240000, S=13, imm=0x6B8",◆,YLOG0端点1
+IO_LTM[].MAP.MYLOG1EP0.word,0x162406BC,"dumpmap 套②: site=15207192, base=0x16240000, S=13, imm=0x6BC",◆,YLOG1端点0
+IO_LTM[].MAP.MYLOG1EP1.word,0x162406C0,"dumpmap 套②: site=15207448, base=0x16240000, S=13, imm=0x6C0",◆,YLOG1端点1
+IO_LTM[].MAP.YTEN.word,0x162406D0,"dumpmap 套②: site=15207704, base=0x16240000, S=13, imm=0x6D0",◆,Y tile使能
+IO_LTM[].MAP.YTHSTA.word,0x162406D4,"dumpmap 套②: site=15207960, base=0x16240000, S=13, imm=0x6D4",◆,Y tile H起点
+IO_LTM[].MAP.YTVSTA.word,0x162406D8,"dumpmap 套②: site=15208216, base=0x16240000, S=13, imm=0x6D8",◆,Y tile V起点
+IO_LTM[].MAP.YTHSIZ.word,0x162406DC,"dumpmap 套②: site=15208472, base=0x16240000, S=13, imm=0x6DC",◆,Y tile H尺寸
+IO_LTM[].MAP.YTVSIZ.word,0x162406E0,"dumpmap 套②: site=15208728, base=0x16240000, S=13, imm=0x6E0",◆,Y tile V尺寸
+IO_LTM[].LTM.LTMSR.word,0x16240800,"dumpmap 套②: site=15172768, base=0x16240000, S=13, imm=0x800",◆,LTM状态
+IO_LTM[].LTM.LSRAMEN.word,0x16240804,"dumpmap 套②: site=15173040, base=0x16240000, S=13, imm=0x804",◆,内部SRAM使能
+IO_LTM[].LTM.LTRG.word,0x16240808,"dumpmap 套②: site=15173312, base=0x16240000, S=13, imm=0x808",◆,LTM触发
+IO_LTM[].LTM.LFRSTP.word,0x1624080C,"dumpmap 套②: site=15173584, base=0x16240000, S=13, imm=0x80C",◆,帧停止/复位
+IO_LTM[].LTM.LPARMSK.word,0x16240810,"dumpmap 套②: site=15173856, base=0x16240000, S=13, imm=0x810",◆,参数掩码
+IO_LTM[].LTM.LINT0.word,0x16240818,"dumpmap 套②: site=15174128, base=0x16240000, S=13, imm=0x818",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LINT1.word,0x1624081C,"dumpmap 套②: site=15174400, base=0x16240000, S=13, imm=0x81C",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LLINTLV.word,0x16240820,"dumpmap 套②: site=15174672, base=0x16240000, S=13, imm=0x820",◆,行中断级
+IO_LTM[].LTM.LAXICTLR1.word,0x16240824,"dumpmap 套②: site=15174944, base=0x16240000, S=13, imm=0x824",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LAXICTLR2.word,0x16240828,"dumpmap 套②: site=15175216, base=0x16240000, S=13, imm=0x828",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LAXIRERR.word,0x1624082C,"dumpmap 套②: site=15175488, base=0x16240000, S=13, imm=0x82C",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LAXICTLW.word,0x16240830,"dumpmap 套②: site=15175760, base=0x16240000, S=13, imm=0x830",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LAXIWERR.word,0x16240834,"dumpmap 套②: site=15176032, base=0x16240000, S=13, imm=0x834",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LAXIBSIZ.word,0x16240838,"dumpmap 套②: site=15176304, base=0x16240000, S=13, imm=0x838",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.AXIRSEL.word,0x1624083C,"dumpmap 套②: site=15176576, base=0x16240000, S=13, imm=0x83C",◆,AXI读选择
+IO_LTM[].LTM.LSDRADR2Y.dword,0x16240850,"dumpmap 套②: site=15176848, base=0x16240000, S=13, imm=0x850",◆,读DMA地址 R2Y
+IO_LTM[].LTM.LSDRADR2C.dword,0x16240858,"dumpmap 套②: site=15177120, base=0x16240000, S=13, imm=0x858",◆,读DMA地址 R2C
+IO_LTM[].LTM.LSDRADR3.dword,0x16240860,"dumpmap 套②: site=15177392, base=0x16240000, S=13, imm=0x860",◆,读DMA地址3
+IO_LTM[].LTM.LSDRADR4.dword,0x16240868,"dumpmap 套②: site=15177664, base=0x16240000, S=13, imm=0x868",◆,读DMA地址4
+IO_LTM[].LTM.LSDWADY.dword,0x16240870,"dumpmap 套②: site=15177936, base=0x16240000, S=13, imm=0x870",◆,写DMA地址 Y
+IO_LTM[].LTM.LSDWADC.dword,0x16240878,"dumpmap 套②: site=15178208, base=0x16240000, S=13, imm=0x878",◆,写DMA地址 C
+IO_LTM[].LTM.LSDRHSZR2.word,0x16240880,"dumpmap 套②: site=15178480, base=0x16240000, S=13, imm=0x880",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDRDEFR2.word,0x16240884,"dumpmap 套②: site=15178752, base=0x16240000, S=13, imm=0x884",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDRVSZR2.word,0x16240888,"dumpmap 套②: site=15179024, base=0x16240000, S=13, imm=0x888",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDRHSZR3.word,0x16240898,"dumpmap 套②: site=15179296, base=0x16240000, S=13, imm=0x898",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDRDEFR3.word,0x1624089C,"dumpmap 套②: site=15179568, base=0x16240000, S=13, imm=0x89C",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDRVSZR3.word,0x162408A0,"dumpmap 套②: site=15179840, base=0x16240000, S=13, imm=0x8A0",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDRDEFR4.word,0x162408AC,"dumpmap 套②: site=15184208, base=0x16240000, S=13, imm=0x8AC",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDROFS.word,0x162408B8,"dumpmap 套②: site=15184480, base=0x16240000, S=13, imm=0x8B8",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDWDEFY.word,0x162408C0,"dumpmap 套②: site=15184752, base=0x16240000, S=13, imm=0x8C0",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LSDWDEFC.word,0x162408C8,"dumpmap 套②: site=15185024, base=0x16240000, S=13, imm=0x8C8",◆,局部色调映射主核：de-knee→分段亮度(Y SBP/SBN)→局部方差门限→blend→RCG→YLOG→knee(14→12)→clip
+IO_LTM[].LTM.LIOCTL.word,0x162408D4,"dumpmap 套②: site=15185296, base=0x16240000, S=13, imm=0x8D4",◆,IO控制
+IO_LTM[].LTM.CUSMD.word,0x162408D8,"dumpmap 套②: site=15185568, base=0x16240000, S=13, imm=0x8D8",◆,自定义模式
+IO_LTM[].LTM.YUVOFSA.word,0x162408DC,"dumpmap 套②: site=15185840, base=0x16240000, S=13, imm=0x8DC",◆,YUV偏移A
+IO_LTM[].LTM.DKN.word,0x162408F8,"dumpmap 套②: site=15186112, base=0x16240000, S=13, imm=0x8F8",◆,输入de-knee(12→14) 开关/模式候选(◇，与RBK.RDKN配套)
+IO_LTM[].LTM.LSFAMD.word,0x162408FC,"dumpmap 套②: site=15186384, base=0x16240000, S=13, imm=0x8FC",◆,线性缩放/移位模式候选(○)
+IO_LTM[].LTM.YSBPOF.word[0],0x16240900,"dumpmap 套②: site=15164784, base=0x16240000, S=13, imm=0x900",◆,Y分段(亮部)偏移
+IO_LTM[].LTM.YSBPOF.word[1],0x16240904,"dumpmap 套②: site=15164872, base=0x16240000, S=13, imm=0x904",◆,Y分段(亮部)偏移
+IO_LTM[].LTM.YSBPGA.word[0],0x16240908,"dumpmap 套②: site=15165152, base=0x16240000, S=13, imm=0x908",◆,Y分段(亮部)增益
+IO_LTM[].LTM.YSBPGA.word[1],0x1624090C,"dumpmap 套②: site=15165240, base=0x16240000, S=13, imm=0x90C",◆,Y分段(亮部)增益
+IO_LTM[].LTM.YSBPBD.word[0],0x16240910,"dumpmap 套②: site=15165520, base=0x16240000, S=13, imm=0x910",◆,Y分段(亮部)边界
+IO_LTM[].LTM.YSBPBD.word[1],0x16240914,"dumpmap 套②: site=15165608, base=0x16240000, S=13, imm=0x914",◆,Y分段(亮部)边界
+IO_LTM[].LTM.YSBNOF.word[0],0x16240918,"dumpmap 套②: site=15165888, base=0x16240000, S=13, imm=0x918",◆,Y分段(暗部)偏移
+IO_LTM[].LTM.YSBNOF.word[1],0x1624091C,"dumpmap 套②: site=15165976, base=0x16240000, S=13, imm=0x91C",◆,Y分段(暗部)偏移
+IO_LTM[].LTM.YSBNGA.word[0],0x16240920,"dumpmap 套②: site=15166256, base=0x16240000, S=13, imm=0x920",◆,Y分段(暗部)增益
+IO_LTM[].LTM.YSBNGA.word[1],0x16240924,"dumpmap 套②: site=15166344, base=0x16240000, S=13, imm=0x924",◆,Y分段(暗部)增益
+IO_LTM[].LTM.YSBNBD.word[0],0x16240928,"dumpmap 套②: site=15166624, base=0x16240000, S=13, imm=0x928",◆,Y分段(暗部)边界
+IO_LTM[].LTM.YSBNBD.word[1],0x1624092C,"dumpmap 套②: site=15166712, base=0x16240000, S=13, imm=0x92C",◆,Y分段(暗部)边界
+IO_LTM[].LTM.LHSTA.word,0x162409D8,"dumpmap 套②: site=15186656, base=0x16240000, S=13, imm=0x9D8",◆,水平起点
+IO_LTM[].LTM.LHPIT.word,0x162409DC,"dumpmap 套②: site=15186928, base=0x16240000, S=13, imm=0x9DC",◆,水平步长
+IO_LTM[].LTM.LVSTA.word,0x162409E0,"dumpmap 套②: site=15187200, base=0x16240000, S=13, imm=0x9E0",◆,垂直起点
+IO_LTM[].LTM.LVPIT.word,0x162409E4,"dumpmap 套②: site=15187472, base=0x16240000, S=13, imm=0x9E4",◆,垂直步长
+IO_LTM[].LTM.NLVTHOF.word,0x162409FC,"dumpmap 套②: site=15187744, base=0x16240000, S=13, imm=0x9FC",◆,负局部方差阈值偏移
+IO_LTM[].LTM.PLVTHOF.word,0x16240A3C,"dumpmap 套②: site=15188016, base=0x16240000, S=13, imm=0xA3C",◆,正局部方差阈值偏移
+IO_LTM[].LTM.YSYHSEL.word,0x16240A84,"dumpmap 套②: site=15188288, base=0x16240000, S=13, imm=0xA84",◆,Y/阴影高光选择
+IO_LTM[].LTM.LYSHADOW.word,0x16240A88,"dumpmap 套②: site=15188560, base=0x16240000, S=13, imm=0xA88",◆,阴影门限
+IO_LTM[].LTM.LYHIGHLIGHT.word,0x16240A8C,"dumpmap 套②: site=15188832, base=0x16240000, S=13, imm=0xA8C",◆,高光门限
+IO_LTM[].LTM.RCGMD.word,0x16240A90,"dumpmap 套②: site=15189104, base=0x16240000, S=13, imm=0xA90",◆,RCG模式(与RCGTBL配套)
+IO_LTM[].LTM.RCGTBL.word[0],0x16240AC0,"dumpmap 套②: site=15167004, base=0x16240000, S=13, imm=0xAC0",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[1],0x16240AC4,"dumpmap 套②: site=15167092, base=0x16240000, S=13, imm=0xAC4",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[2],0x16240AC8,"dumpmap 套②: site=15167180, base=0x16240000, S=13, imm=0xAC8",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[3],0x16240ACC,"dumpmap 套②: site=15167268, base=0x16240000, S=13, imm=0xACC",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[4],0x16240AD0,"dumpmap 套②: site=15167356, base=0x16240000, S=13, imm=0xAD0",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[5],0x16240AD4,"dumpmap 套②: site=15167444, base=0x16240000, S=13, imm=0xAD4",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[6],0x16240AD8,"dumpmap 套②: site=15167532, base=0x16240000, S=13, imm=0xAD8",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[7],0x16240ADC,"dumpmap 套②: site=15167620, base=0x16240000, S=13, imm=0xADC",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[8],0x16240AE0,"dumpmap 套②: site=15167708, base=0x16240000, S=13, imm=0xAE0",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[9],0x16240AE4,"dumpmap 套②: site=15167796, base=0x16240000, S=13, imm=0xAE4",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[10],0x16240AE8,"dumpmap 套②: site=15167884, base=0x16240000, S=13, imm=0xAE8",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[11],0x16240AEC,"dumpmap 套②: site=15167972, base=0x16240000, S=13, imm=0xAEC",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[12],0x16240AF0,"dumpmap 套②: site=15168060, base=0x16240000, S=13, imm=0xAF0",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[13],0x16240AF4,"dumpmap 套②: site=15168148, base=0x16240000, S=13, imm=0xAF4",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[14],0x16240AF8,"dumpmap 套②: site=15168236, base=0x16240000, S=13, imm=0xAF8",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.RCGTBL.word[15],0x16240AFC,"dumpmap 套②: site=15168324, base=0x16240000, S=13, imm=0xAFC",◆,RCG曲线 32×u16 打包为16×u32(◆ 表在app 0x1E8F8A0)
+IO_LTM[].LTM.BLDOF.word[0],0x16240B00,"dumpmap 套②: site=15168748, base=0x16240000, S=13, imm=0xB00",◆,混合偏移(6段)
+IO_LTM[].LTM.BLDOF.word[1],0x16240B04,"dumpmap 套②: site=15168836, base=0x16240000, S=13, imm=0xB04",◆,混合偏移(6段)
+IO_LTM[].LTM.BLDOF.word[2],0x16240B08,"dumpmap 套②: site=15168924, base=0x16240000, S=13, imm=0xB08",◆,混合偏移(6段)
+IO_LTM[].LTM.BLDOF.word[3],0x16240B0C,"dumpmap 套②: site=15169012, base=0x16240000, S=13, imm=0xB0C",◆,混合偏移(6段)
+IO_LTM[].LTM.BLDOF.word[4],0x16240B10,"dumpmap 套②: site=15169100, base=0x16240000, S=13, imm=0xB10",◆,混合偏移(6段)
+IO_LTM[].LTM.BLDOF.word[5],0x16240B14,"dumpmap 套②: site=15169188, base=0x16240000, S=13, imm=0xB14",◆,混合偏移(6段)
+IO_LTM[].LTM.BLDGA.word[0],0x16240B18,"dumpmap 套②: site=15169516, base=0x16240000, S=13, imm=0xB18",◆,混合增益(6段)
+IO_LTM[].LTM.BLDGA.word[1],0x16240B1C,"dumpmap 套②: site=15169604, base=0x16240000, S=13, imm=0xB1C",◆,混合增益(6段)
+IO_LTM[].LTM.BLDGA.word[2],0x16240B20,"dumpmap 套②: site=15169692, base=0x16240000, S=13, imm=0xB20",◆,混合增益(6段)
+IO_LTM[].LTM.BLDGA.word[3],0x16240B24,"dumpmap 套②: site=15169780, base=0x16240000, S=13, imm=0xB24",◆,混合增益(6段)
+IO_LTM[].LTM.BLDGA.word[4],0x16240B28,"dumpmap 套②: site=15169868, base=0x16240000, S=13, imm=0xB28",◆,混合增益(6段)
+IO_LTM[].LTM.BLDGA.word[5],0x16240B2C,"dumpmap 套②: site=15169956, base=0x16240000, S=13, imm=0xB2C",◆,混合增益(6段)
+IO_LTM[].LTM.BLDBD.word[0],0x16240B30,"dumpmap 套②: site=15170284, base=0x16240000, S=13, imm=0xB30",◆,混合边界(6段)
+IO_LTM[].LTM.BLDBD.word[1],0x16240B34,"dumpmap 套②: site=15170372, base=0x16240000, S=13, imm=0xB34",◆,混合边界(6段)
+IO_LTM[].LTM.BLDBD.word[2],0x16240B38,"dumpmap 套②: site=15170460, base=0x16240000, S=13, imm=0xB38",◆,混合边界(6段)
+IO_LTM[].LTM.BLDBD.word[3],0x16240B3C,"dumpmap 套②: site=15170548, base=0x16240000, S=13, imm=0xB3C",◆,混合边界(6段)
+IO_LTM[].LTM.BLDBD.word[4],0x16240B40,"dumpmap 套②: site=15170636, base=0x16240000, S=13, imm=0xB40",◆,混合边界(6段)
+IO_LTM[].LTM.BLDBD.word[5],0x16240B44,"dumpmap 套②: site=15170724, base=0x16240000, S=13, imm=0xB44",◆,混合边界(6段)
+IO_LTM[].LTM.BLDYRT.word,0x16240B48,"dumpmap 套②: site=15189376, base=0x16240000, S=13, imm=0xB48",◆,混合Y比率候选(○)
+IO_LTM[].LTM.LTMMD.word,0x16240B50,"dumpmap 套②: site=15189648, base=0x16240000, S=13, imm=0xB50",◆,LTM模式
+IO_LTM[].LTM.CGOF.word[0],0x16240B60,"dumpmap 套②: site=15171052, base=0x16240000, S=13, imm=0xB60",◆,色增益偏移(4段)
+IO_LTM[].LTM.CGOF.word[1],0x16240B64,"dumpmap 套②: site=15171140, base=0x16240000, S=13, imm=0xB64",◆,色增益偏移(4段)
+IO_LTM[].LTM.CGOF.word[2],0x16240B68,"dumpmap 套②: site=15171228, base=0x16240000, S=13, imm=0xB68",◆,色增益偏移(4段)
+IO_LTM[].LTM.CGOF.word[3],0x16240B6C,"dumpmap 套②: site=15171316, base=0x16240000, S=13, imm=0xB6C",◆,色增益偏移(4段)
+IO_LTM[].LTM.CGGA.word[0],0x16240B70,"dumpmap 套②: site=15171628, base=0x16240000, S=13, imm=0xB70",◆,色增益(4段)
+IO_LTM[].LTM.CGGA.word[1],0x16240B74,"dumpmap 套②: site=15171716, base=0x16240000, S=13, imm=0xB74",◆,色增益(4段)
+IO_LTM[].LTM.CGGA.word[2],0x16240B78,"dumpmap 套②: site=15171804, base=0x16240000, S=13, imm=0xB78",◆,色增益(4段)
+IO_LTM[].LTM.CGGA.word[3],0x16240B7C,"dumpmap 套②: site=15171892, base=0x16240000, S=13, imm=0xB7C",◆,色增益(4段)
+IO_LTM[].LTM.CGBD.word[0],0x16240B80,"dumpmap 套②: site=15172204, base=0x16240000, S=13, imm=0xB80",◆,色增益边界(4段)
+IO_LTM[].LTM.CGBD.word[1],0x16240B84,"dumpmap 套②: site=15172292, base=0x16240000, S=13, imm=0xB84",◆,色增益边界(4段)
+IO_LTM[].LTM.CGBD.word[2],0x16240B88,"dumpmap 套②: site=15172380, base=0x16240000, S=13, imm=0xB88",◆,色增益边界(4段)
+IO_LTM[].LTM.CGBD.word[3],0x16240B8C,"dumpmap 套②: site=15172468, base=0x16240000, S=13, imm=0xB8C",◆,色增益边界(4段)
+IO_LTM[].LTM.LYLCTL.word,0x16240BC4,"dumpmap 套②: site=15189920, base=0x16240000, S=13, imm=0xBC4",◆,YLOG控制
+IO_LTM[].LTM.LYLOG0EP0.word,0x16240BC8,"dumpmap 套②: site=15190192, base=0x16240000, S=13, imm=0xBC8",◆,YLOG0端点0
+IO_LTM[].LTM.LYLOG0EP1.word,0x16240BCC,"dumpmap 套②: site=15190464, base=0x16240000, S=13, imm=0xBCC",◆,YLOG0端点1
+IO_LTM[].LTM.LYLOG1EP0.word,0x16240BD0,"dumpmap 套②: site=15190736, base=0x16240000, S=13, imm=0xBD0",◆,YLOG1端点0
+IO_LTM[].LTM.LYLOG1EP1.word,0x16240BD4,"dumpmap 套②: site=15191008, base=0x16240000, S=13, imm=0xBD4",◆,YLOG1端点1
+IO_LTM[].LTM.KNE.word,0x16240BE0,"dumpmap 套②: site=15191280, base=0x16240000, S=13, imm=0xBE0",◆,输出knee(14→12) 控制/系数（7节点曲线 落点候选◇）
+IO_LTM[].LTM.YUVOFSB.word,0x16240BE4,"dumpmap 套②: site=15191552, base=0x16240000, S=13, imm=0xBE4",◆,YUV偏移B
+IO_LTM[].LTM.CSSMD.word,0x16240BE8,"dumpmap 套②: site=15191824, base=0x16240000, S=13, imm=0xBE8",◆,色彩空间模式(被CE驱动读低3位)
+IO_LTM[].LTM.CLPEN.word,0x16240BF0,"dumpmap 套②: site=15192096, base=0x16240000, S=13, imm=0xBF0",◆,限幅使能
+IO_LTM[].LTM.CLP.word,0x16240BF4,"dumpmap 套②: site=15192368, base=0x16240000, S=13, imm=0xBF4",◆,限幅值
+IO_TDNR[].TDNRSR.word,0x162C0000,"dumpmap 套②: site=16743548, base=0x162C0000, S=12, imm=0x0",◆,TDNR状态
+IO_TDNR[].TDNRTRG.word,0x162C0004,"dumpmap 套②: site=16743824, base=0x162C0000, S=12, imm=0x4",◆,TDNR触发
+IO_TDNR[].TDNRSRAM.word,0x162C0008,"dumpmap 套②: site=16744096, base=0x162C0000, S=12, imm=0x8",◆,内部SRAM
+IO_TDNR[].INTEN.word,0x162C000C,"dumpmap 套②: site=16744368, base=0x162C0000, S=12, imm=0xC",◆,中断使能
+IO_TDNR[].INTFLG.word,0x162C0010,"dumpmap 套②: site=16744640, base=0x162C0000, S=12, imm=0x10",◆,中断标志
+IO_TDNR[].TDNRFRM.word,0x162C0040,"dumpmap 套②: site=16744912, base=0x162C0000, S=12, imm=0x40",◆,帧号/帧计数
+IO_TDNR[].TDNRCTL.word,0x162C0044,"dumpmap 套②: site=16745184, base=0x162C0000, S=12, imm=0x44",◆,TDNR控制
+IO_TDNR[].HVSIZE.word,0x162C0048,"dumpmap 套②: site=16745456, base=0x162C0000, S=12, imm=0x48",◆,图像H/V尺寸
+IO_TDNR[].SHIFT.word,0x162C004C,"dumpmap 套②: site=16745728, base=0x162C0000, S=12, imm=0x4C",◆,移位
+IO_TDNR[].HDIVSET.word,0x162C0060,"dumpmap 套②: site=16746000, base=0x162C0000, S=12, imm=0x60",◆,除法设置
+IO_TDNR[].HDIVSIZE.word,0x162C0064,"dumpmap 套②: site=16746272, base=0x162C0000, S=12, imm=0x64",◆,除法尺寸
+IO_TDNR[].AXMD.word,0x162C0080,"dumpmap 套②: site=16746544, base=0x162C0000, S=12, imm=0x80",◆,AXI模式
+IO_TDNR[].AXICTLR.word[0],0x162C0090,"dumpmap 套②: site=16722016, base=0x162C0000, S=12, imm=0x90",◆,TDNR 控制/帧管理：状态/触发/内部SRAM/中断/帧号/尺寸/移位/除法/AXI
+IO_TDNR[].AXICTLR.word[1],0x162C0094,"dumpmap 套②: site=16722104, base=0x162C0000, S=12, imm=0x94",◆,TDNR 控制/帧管理：状态/触发/内部SRAM/中断/帧号/尺寸/移位/除法/AXI
+IO_TDNR[].AXICTLR.word[2],0x162C0098,"dumpmap 套②: site=16722192, base=0x162C0000, S=12, imm=0x98",◆,TDNR 控制/帧管理：状态/触发/内部SRAM/中断/帧号/尺寸/移位/除法/AXI
+IO_TDNR[].AXICTLW.word[0],0x162C00A0,"dumpmap 套②: site=16722480, base=0x162C0000, S=12, imm=0xA0",◆,TDNR 控制/帧管理：状态/触发/内部SRAM/中断/帧号/尺寸/移位/除法/AXI
+IO_TDNR[].AXICTLW.word[1],0x162C00A4,"dumpmap 套②: site=16722568, base=0x162C0000, S=12, imm=0xA4",◆,TDNR 控制/帧管理：状态/触发/内部SRAM/中断/帧号/尺寸/移位/除法/AXI
+IO_TDNR[].TDNRR_ADDR.dword[0],0x162C0100,"dumpmap 套②: site=16722860, base=0x162C0000, S=12, imm=0x100",◆,读帧缓存基址(64-bit) 历史帧
+IO_TDNR[].TDNRR_ADDR.dword[1],0x162C0108,"dumpmap 套②: site=16722948, base=0x162C0000, S=12, imm=0x108",◆,读帧缓存基址(64-bit) 历史帧
+IO_TDNR[].TDNRR_ADDR.dword[2],0x162C0110,"dumpmap 套②: site=16723036, base=0x162C0000, S=12, imm=0x110",◆,读帧缓存基址(64-bit) 历史帧
+IO_TDNR[].TDNRR_ADDR.dword[3],0x162C0118,"dumpmap 套②: site=16723124, base=0x162C0000, S=12, imm=0x118",◆,读帧缓存基址(64-bit) 历史帧
+IO_TDNR[].TDNRR_ADDR.dword[4],0x162C0120,"dumpmap 套②: site=16723212, base=0x162C0000, S=12, imm=0x120",◆,读帧缓存基址(64-bit) 历史帧
+IO_TDNR[].TDNRR_ADDR.dword[5],0x162C0128,"dumpmap 套②: site=16723300, base=0x162C0000, S=12, imm=0x128",◆,读帧缓存基址(64-bit) 历史帧
+IO_TDNR[].TDNRR_GHSIZE.word[0],0x162C0140,"dumpmap 套②: site=16723616, base=0x162C0000, S=12, imm=0x140",◆,读帧几何组
+IO_TDNR[].TDNRR_GHSIZE.word[1],0x162C0144,"dumpmap 套②: site=16723704, base=0x162C0000, S=12, imm=0x144",◆,读帧几何组
+IO_TDNR[].TDNRR_GHSIZE.word[2],0x162C0148,"dumpmap 套②: site=16723792, base=0x162C0000, S=12, imm=0x148",◆,读帧几何组
+IO_TDNR[].TDNRW_ADDR.dword[0],0x162C0160,"dumpmap 套②: site=16724092, base=0x162C0000, S=12, imm=0x160",◆,写帧缓存基址(64-bit) 当前帧
+IO_TDNR[].TDNRW_ADDR.dword[1],0x162C0168,"dumpmap 套②: site=16724180, base=0x162C0000, S=12, imm=0x168",◆,写帧缓存基址(64-bit) 当前帧
+IO_TDNR[].TDNRW_ADDR.dword[2],0x162C0170,"dumpmap 套②: site=16724268, base=0x162C0000, S=12, imm=0x170",◆,写帧缓存基址(64-bit) 当前帧
+IO_TDNR[].TDNRW_ADDR.dword[3],0x162C0178,"dumpmap 套②: site=16724356, base=0x162C0000, S=12, imm=0x178",◆,写帧缓存基址(64-bit) 当前帧
+IO_TDNR[].TDNRW_GHSIZE.word[0],0x162C0180,"dumpmap 套②: site=16724656, base=0x162C0000, S=12, imm=0x180",◆,写帧几何组
+IO_TDNR[].TDNRW_GHSIZE.word[1],0x162C0184,"dumpmap 套②: site=16724744, base=0x162C0000, S=12, imm=0x184",◆,写帧几何组
+IO_TDNR[].PREMD.word,0x162C0280,"dumpmap 套②: site=16746816, base=0x162C0000, S=12, imm=0x280",◆,预滤波/中值模式候选(○)
+IO_TDNR[].FMDEN.word,0x162C0400,"dumpmap 套②: site=16747088, base=0x162C0000, S=12, imm=0x400",◆,3DNR单元使能(◆ 54报告:三套eep FMDEN→dest[0x0E])
+IO_TDNR[].Y2RCOEF.word[0],0x162C0420,"dumpmap 套②: site=16725036, base=0x162C0000, S=12, imm=0x420",◆,Y→R回构系数(5个)
+IO_TDNR[].Y2RCOEF.word[1],0x162C0424,"dumpmap 套②: site=16725124, base=0x162C0000, S=12, imm=0x424",◆,Y→R回构系数(5个)
+IO_TDNR[].Y2RCOEF.word[2],0x162C0428,"dumpmap 套②: site=16725212, base=0x162C0000, S=12, imm=0x428",◆,Y→R回构系数(5个)
+IO_TDNR[].Y2RCOEF.word[3],0x162C042C,"dumpmap 套②: site=16725300, base=0x162C0000, S=12, imm=0x42C",◆,Y→R回构系数(5个)
+IO_TDNR[].Y2RCOEF.word[4],0x162C0430,"dumpmap 套②: site=16725388, base=0x162C0000, S=12, imm=0x430",◆,Y→R回构系数(5个)
+IO_TDNR[].Y2RCLPU0.word,0x162C0440,"dumpmap 套②: site=16747360, base=0x162C0000, S=12, imm=0x440",◆,Y→R回构上限0
+IO_TDNR[].Y2RCLPL0.word,0x162C0444,"dumpmap 套②: site=16747632, base=0x162C0000, S=12, imm=0x444",◆,Y→R回构下限0
+IO_TDNR[].Y2RCLPU1.word,0x162C0448,"dumpmap 套②: site=16747904, base=0x162C0000, S=12, imm=0x448",◆,Y→R回构上限1
+IO_TDNR[].Y2RCLPL1.word,0x162C044C,"dumpmap 套②: site=16748176, base=0x162C0000, S=12, imm=0x44C",◆,Y→R回构下限1
+IO_TDNR[].EPBD.word,0x162C0450,"dumpmap 套②: site=16748448, base=0x162C0000, S=12, imm=0x450",◆,边缘保持边界
+IO_TDNR[].EPOF.word[0],0x162C0458,"dumpmap 套②: site=16725696, base=0x162C0000, S=12, imm=0x458",◆,边缘保持偏移
+IO_TDNR[].EPOF.word[1],0x162C045C,"dumpmap 套②: site=16725784, base=0x162C0000, S=12, imm=0x45C",◆,边缘保持偏移
+IO_TDNR[].EPBLD.word,0x162C0460,"dumpmap 套②: site=16748720, base=0x162C0000, S=12, imm=0x460",◆,边缘保持混合
+IO_TDNR[].FDWEIGHT.word,0x162C0464,"dumpmap 套②: site=16748992, base=0x162C0000, S=12, imm=0x464",◆,帧差权重
+IO_TDNR[].MVDET.dword,0x162C0468,"dumpmap 套②: site=16749264, base=0x162C0000, S=12, imm=0x468",◆,运动检测(64-bit)
+IO_TDNR[].BLDOF.word[0],0x162C0470,"dumpmap 套②: site=16726064, base=0x162C0000, S=12, imm=0x470",◆,混合偏移
+IO_TDNR[].BLDOF.word[1],0x162C0474,"dumpmap 套②: site=16726152, base=0x162C0000, S=12, imm=0x474",◆,混合偏移
+IO_TDNR[].BLDOF.word[2],0x162C0478,"dumpmap 套②: site=16726240, base=0x162C0000, S=12, imm=0x478",◆,混合偏移
+IO_TDNR[].BLDSL.word[0],0x162C0480,"dumpmap 套②: site=16726528, base=0x162C0000, S=12, imm=0x480",◆,混合斜率
+IO_TDNR[].BLDSL.word[1],0x162C0484,"dumpmap 套②: site=16726616, base=0x162C0000, S=12, imm=0x484",◆,混合斜率
+IO_TDNR[].BLDSL.word[2],0x162C0488,"dumpmap 套②: site=16726704, base=0x162C0000, S=12, imm=0x488",◆,混合斜率
+IO_TDNR[].BLDBD.word,0x162C0490,"dumpmap 套②: site=16749536, base=0x162C0000, S=12, imm=0x490",◆,混合边界
+IO_TDNR[].WGHTBASE.word,0x162C0494,"dumpmap 套②: site=16749808, base=0x162C0000, S=12, imm=0x494",◆,权重基准
+IO_TDNR[].WGHTR2YCOEF.word[0],0x162C0498,"dumpmap 套②: site=16726992, base=0x162C0000, S=12, imm=0x498",◆,权重 R→Y 系数(2)
+IO_TDNR[].WGHTR2YCOEF.word[1],0x162C049C,"dumpmap 套②: site=16727080, base=0x162C0000, S=12, imm=0x49C",◆,权重 R→Y 系数(2)
+IO_TDNR[].WGHTR2YCLP.word,0x162C04A0,"dumpmap 套②: site=16750080, base=0x162C0000, S=12, imm=0x4A0",◆,权重 R→Y 限幅
+IO_TDNR[].WGHTROF.word[0],0x162C04B0,"dumpmap 套②: site=16727360, base=0x162C0000, S=12, imm=0x4B0",◆,权重 R偏移
+IO_TDNR[].WGHTROF.word[1],0x162C04B4,"dumpmap 套②: site=16727448, base=0x162C0000, S=12, imm=0x4B4",◆,权重 R偏移
+IO_TDNR[].WGHTROF.word[2],0x162C04B8,"dumpmap 套②: site=16727536, base=0x162C0000, S=12, imm=0x4B8",◆,权重 R偏移
+IO_TDNR[].WGHTGOF.word[0],0x162C04C0,"dumpmap 套②: site=16727824, base=0x162C0000, S=12, imm=0x4C0",◆,权重 G偏移
+IO_TDNR[].WGHTGOF.word[1],0x162C04C4,"dumpmap 套②: site=16727912, base=0x162C0000, S=12, imm=0x4C4",◆,权重 G偏移
+IO_TDNR[].WGHTGOF.word[2],0x162C04C8,"dumpmap 套②: site=16728000, base=0x162C0000, S=12, imm=0x4C8",◆,权重 G偏移
+IO_TDNR[].WGHTBOF.word[0],0x162C04D0,"dumpmap 套②: site=16728288, base=0x162C0000, S=12, imm=0x4D0",◆,权重 B偏移
+IO_TDNR[].WGHTBOF.word[1],0x162C04D4,"dumpmap 套②: site=16728376, base=0x162C0000, S=12, imm=0x4D4",◆,权重 B偏移
+IO_TDNR[].WGHTBOF.word[2],0x162C04D8,"dumpmap 套②: site=16728464, base=0x162C0000, S=12, imm=0x4D8",◆,权重 B偏移
+IO_TDNR[].WGHTRSL.word[0],0x162C04E0,"dumpmap 套②: site=16728752, base=0x162C0000, S=12, imm=0x4E0",◆,权重 R斜率
+IO_TDNR[].WGHTRSL.word[1],0x162C04E4,"dumpmap 套②: site=16728840, base=0x162C0000, S=12, imm=0x4E4",◆,权重 R斜率
+IO_TDNR[].WGHTRSL.word[2],0x162C04E8,"dumpmap 套②: site=16728928, base=0x162C0000, S=12, imm=0x4E8",◆,权重 R斜率
+IO_TDNR[].WGHTGSL.word[0],0x162C04F0,"dumpmap 套②: site=16729216, base=0x162C0000, S=12, imm=0x4F0",◆,权重 G斜率
+IO_TDNR[].WGHTGSL.word[1],0x162C04F4,"dumpmap 套②: site=16729304, base=0x162C0000, S=12, imm=0x4F4",◆,权重 G斜率
+IO_TDNR[].WGHTGSL.word[2],0x162C04F8,"dumpmap 套②: site=16729392, base=0x162C0000, S=12, imm=0x4F8",◆,权重 G斜率
+IO_TDNR[].WGHTBSL.word[0],0x162C0500,"dumpmap 套②: site=16729680, base=0x162C0000, S=12, imm=0x500",◆,权重 B斜率
+IO_TDNR[].WGHTBSL.word[1],0x162C0504,"dumpmap 套②: site=16729768, base=0x162C0000, S=12, imm=0x504",◆,权重 B斜率
+IO_TDNR[].WGHTBSL.word[2],0x162C0508,"dumpmap 套②: site=16729856, base=0x162C0000, S=12, imm=0x508",◆,权重 B斜率
+IO_TDNR[].WGHTRBD.word,0x162C0510,"dumpmap 套②: site=16750352, base=0x162C0000, S=12, imm=0x510",◆,权重 R边界
+IO_TDNR[].WGHTGBD.word,0x162C0514,"dumpmap 套②: site=16750624, base=0x162C0000, S=12, imm=0x514",◆,权重 G边界
+IO_TDNR[].WGHTBBD.word,0x162C0518,"dumpmap 套②: site=16750896, base=0x162C0000, S=12, imm=0x518",◆,权重 B边界
+IO_TDNR[].MSKCTL.word,0x162C0600,"dumpmap 套②: site=16751168, base=0x162C0000, S=12, imm=0x600",◆,掩码控制
+IO_TDNR[].PMSK.word,0x162C0640,"dumpmap 套②: site=16751440, base=0x162C0000, S=12, imm=0x640",◆,区域掩码
+IO_TDNR[].NORMGAIN.word[0],0x162C0648,"dumpmap 套②: site=16730144, base=0x162C0000, S=12, imm=0x648",◆,归一化增益
+IO_TDNR[].NORMGAIN.word[1],0x162C064C,"dumpmap 套②: site=16730232, base=0x162C0000, S=12, imm=0x64C",◆,归一化增益
+IO_TDNR[].NORMOF.word[0],0x162C0650,"dumpmap 套②: site=16730512, base=0x162C0000, S=12, imm=0x650",◆,归一化偏移
+IO_TDNR[].NORMOF.word[1],0x162C0654,"dumpmap 套②: site=16730600, base=0x162C0000, S=12, imm=0x654",◆,归一化偏移
+IO_TDNR[].NORMBD.word[0],0x162C0658,"dumpmap 套②: site=16730880, base=0x162C0000, S=12, imm=0x658",◆,归一化边界
+IO_TDNR[].NORMBD.word[1],0x162C065C,"dumpmap 套②: site=16730968, base=0x162C0000, S=12, imm=0x65C",◆,归一化边界
+IO_TDNR[].NORMLIMIT.word[0],0x162C0660,"dumpmap 套②: site=16731248, base=0x162C0000, S=12, imm=0x660",◆,归一化限幅
+IO_TDNR[].NORMLIMIT.word[1],0x162C0664,"dumpmap 套②: site=16731336, base=0x162C0000, S=12, imm=0x664",◆,归一化限幅
+IO_TDNR[].SPNR0EN.word,0x162C0680,"dumpmap 套②: site=16751712, base=0x162C0000, S=12, imm=0x680",◆,空域降噪组0使能
+IO_TDNR[].SPE0BD.word[0],0x162C0688,"dumpmap 套②: site=16731616, base=0x162C0000, S=12, imm=0x688",◆,空域组0边界
+IO_TDNR[].SPE0BD.word[1],0x162C068C,"dumpmap 套②: site=16731704, base=0x162C0000, S=12, imm=0x68C",◆,空域组0边界
+IO_TDNR[].SPE0OF.word[0],0x162C0690,"dumpmap 套②: site=16731984, base=0x162C0000, S=12, imm=0x690",◆,空域组0偏移
+IO_TDNR[].SPE0OF.word[1],0x162C0694,"dumpmap 套②: site=16732072, base=0x162C0000, S=12, imm=0x694",◆,空域组0偏移
+IO_TDNR[].SPE0SL.word[0],0x162C0698,"dumpmap 套②: site=16732352, base=0x162C0000, S=12, imm=0x698",◆,空域组0斜率
+IO_TDNR[].SPE0SL.word[1],0x162C069C,"dumpmap 套②: site=16732440, base=0x162C0000, S=12, imm=0x69C",◆,空域组0斜率
+IO_TDNR[].SPEMD0.word,0x162C06A0,"dumpmap 套②: site=16751984, base=0x162C0000, S=12, imm=0x6A0",◆,空域组0模式
+IO_TDNR[].SFTUPMD0.word,0x162C06B0,"dumpmap 套②: site=16752256, base=0x162C0000, S=12, imm=0x6B0",◆,移位设置模式0
+IO_TDNR[].SPNR0BLDOF.word,0x162C06B8,"dumpmap 套②: site=16752528, base=0x162C0000, S=12, imm=0x6B8",◆,空域组0混合偏移
+IO_TDNR[].SPNR0BLDGA.word,0x162C06BC,"dumpmap 套②: site=16752800, base=0x162C0000, S=12, imm=0x6BC",◆,空域组0混合增益
+IO_TDNR[].SPNR0BLDBD.word,0x162C06C0,"dumpmap 套②: site=16753072, base=0x162C0000, S=12, imm=0x6C0",◆,空域组0混合边界
+IO_TDNR[].SPNR0BLDCLIP.word,0x162C06C4,"dumpmap 套②: site=16753344, base=0x162C0000, S=12, imm=0x6C4",◆,空域组0混合裁剪
+IO_TDNR[].SPNR1EN.word,0x162C0700,"dumpmap 套②: site=16753616, base=0x162C0000, S=12, imm=0x700",◆,空域降噪组1使能
+IO_TDNR[].SPE1BD.word[0],0x162C0708,"dumpmap 套②: site=16732720, base=0x162C0000, S=12, imm=0x708",◆,空域组1边界
+IO_TDNR[].SPE1BD.word[1],0x162C070C,"dumpmap 套②: site=16732808, base=0x162C0000, S=12, imm=0x70C",◆,空域组1边界
+IO_TDNR[].SPE1OF.word[0],0x162C0710,"dumpmap 套②: site=16733088, base=0x162C0000, S=12, imm=0x710",◆,空域组1偏移
+IO_TDNR[].SPE1OF.word[1],0x162C0714,"dumpmap 套②: site=16733176, base=0x162C0000, S=12, imm=0x714",◆,空域组1偏移
+IO_TDNR[].SPE1SL.word[0],0x162C0718,"dumpmap 套②: site=16733456, base=0x162C0000, S=12, imm=0x718",◆,空域组1斜率
+IO_TDNR[].SPE1SL.word[1],0x162C071C,"dumpmap 套②: site=16733544, base=0x162C0000, S=12, imm=0x71C",◆,空域组1斜率
+IO_TDNR[].SPEMD1.word,0x162C0720,"dumpmap 套②: site=16753888, base=0x162C0000, S=12, imm=0x720",◆,空域组1模式
+IO_TDNR[].SFTUPMD1.word,0x162C0730,"dumpmap 套②: site=16754160, base=0x162C0000, S=12, imm=0x730",◆,移位设置模式1
+IO_TDNR[].SPNR1BLDOF.word,0x162C0738,"dumpmap 套②: site=16754432, base=0x162C0000, S=12, imm=0x738",◆,空域组1混合偏移
+IO_TDNR[].SPNR1BLDGA.word,0x162C073C,"dumpmap 套②: site=16754704, base=0x162C0000, S=12, imm=0x73C",◆,空域组1混合增益
+IO_TDNR[].SPNR1BLDBD.word,0x162C0740,"dumpmap 套②: site=16754976, base=0x162C0000, S=12, imm=0x740",◆,空域组1混合边界
+IO_TDNR[].SPNR1BLDCLIP.word,0x162C0744,"dumpmap 套②: site=16755248, base=0x162C0000, S=12, imm=0x744",◆,空域组1混合裁剪
+IO_TDNR[].ALPHASEL.word,0x162C0780,"dumpmap 套②: site=16755520, base=0x162C0000, S=12, imm=0x780",◆,alpha选择
+IO_TDNR[].ALPHAVAL.word,0x162C0784,"dumpmap 套②: site=16755792, base=0x162C0000, S=12, imm=0x784",◆,alpha值
+IO_TDNR[].POSTSFTRND.word,0x162C07C4,"dumpmap 套②: site=16756064, base=0x162C0000, S=12, imm=0x7C4",◆,后移位/舍入
+IO_TDNR[].RNDSD.word[0],0x162C07D0,"dumpmap 套②: site=16733836, base=0x162C0000, S=12, imm=0x7D0",◆,舍入/抖动
+IO_TDNR[].RNDSD.word[1],0x162C07D4,"dumpmap 套②: site=16733924, base=0x162C0000, S=12, imm=0x7D4",◆,舍入/抖动
+IO_TDNR[].RNDSD.word[2],0x162C07D8,"dumpmap 套②: site=16734012, base=0x162C0000, S=12, imm=0x7D8",◆,舍入/抖动
+IO_TDNR[].RNDSD.word[3],0x162C07DC,"dumpmap 套②: site=16734100, base=0x162C0000, S=12, imm=0x7DC",◆,舍入/抖动
+IO_TDNR[].AKICK.AKSR.word,0x162C0800,"dumpmap 套②: site=16734412, base=0x162C0000, S=12, imm=0x800",◆,AKICK状态
+IO_TDNR[].AKICK.AKICKCNF.word,0x162C0804,"dumpmap 套②: site=16734500, base=0x162C0000, S=12, imm=0x804",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.BANKCNF.word,0x162C0808,"dumpmap 套②: site=16734588, base=0x162C0000, S=12, imm=0x808",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.AKICK_ICONF.word,0x162C080C,"dumpmap 套②: site=16734676, base=0x162C0000, S=12, imm=0x80C",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.AKICK_INTEN.word,0x162C0810,"dumpmap 套②: site=16734764, base=0x162C0000, S=12, imm=0x810",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.AKICK_INTF.word,0x162C0814,"dumpmap 套②: site=16734852, base=0x162C0000, S=12, imm=0x814",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.DBG_BANKMON.word,0x162C0818,"dumpmap 套②: site=16734940, base=0x162C0000, S=12, imm=0x818",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.SAMPLE_CURADDR.word,0x162C081C,"dumpmap 套②: site=16735028, base=0x162C0000, S=12, imm=0x81C",◆,采样当前地址
+IO_TDNR[].AKICK.DBG_BANKADR0.word[0],0x162C0820,"dumpmap 套②: site=16735116, base=0x162C0000, S=12, imm=0x820",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.DBG_BANKADR0.word[1],0x162C0824,"dumpmap 套②: site=16735204, base=0x162C0000, S=12, imm=0x824",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.DBG_BANKADR0.word[2],0x162C0828,"dumpmap 套②: site=16735292, base=0x162C0000, S=12, imm=0x828",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.DBG_BANKADR0.word[3],0x162C082C,"dumpmap 套②: site=16735380, base=0x162C0000, S=12, imm=0x82C",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.DBG_BANKADR0.word[4],0x162C0830,"dumpmap 套②: site=16735468, base=0x162C0000, S=12, imm=0x830",◆,AKICK 面积/拐点相关寄存器组(与其它块同名子块，语义○)
+IO_TDNR[].AKICK.KICK_ADRS_B[1].dword[7],0x162C0A78,"dumpmap 套②: site=16741100, base=0x162C0000, S=12, imm=0xA78",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[0],0x162C0A80,"dumpmap 套②: site=16741188, base=0x162C0000, S=12, imm=0xA80",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[1],0x162C0A88,"dumpmap 套②: site=16741276, base=0x162C0000, S=12, imm=0xA88",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[2],0x162C0A90,"dumpmap 套②: site=16741364, base=0x162C0000, S=12, imm=0xA90",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[3],0x162C0A98,"dumpmap 套②: site=16741452, base=0x162C0000, S=12, imm=0xA98",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[4],0x162C0AA0,"dumpmap 套②: site=16741540, base=0x162C0000, S=12, imm=0xAA0",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[5],0x162C0AA8,"dumpmap 套②: site=16741628, base=0x162C0000, S=12, imm=0xAA8",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[6],0x162C0AB0,"dumpmap 套②: site=16741716, base=0x162C0000, S=12, imm=0xAB0",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[2].dword[7],0x162C0AB8,"dumpmap 套②: site=16741804, base=0x162C0000, S=12, imm=0xAB8",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[0],0x162C0AC0,"dumpmap 套②: site=16741892, base=0x162C0000, S=12, imm=0xAC0",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[1],0x162C0AC8,"dumpmap 套②: site=16741980, base=0x162C0000, S=12, imm=0xAC8",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[2],0x162C0AD0,"dumpmap 套②: site=16742068, base=0x162C0000, S=12, imm=0xAD0",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[3],0x162C0AD8,"dumpmap 套②: site=16742156, base=0x162C0000, S=12, imm=0xAD8",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[4],0x162C0AE0,"dumpmap 套②: site=16742244, base=0x162C0000, S=12, imm=0xAE0",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[5],0x162C0AE8,"dumpmap 套②: site=16742332, base=0x162C0000, S=12, imm=0xAE8",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[6],0x162C0AF0,"dumpmap 套②: site=16742420, base=0x162C0000, S=12, imm=0xAF0",◆,AKICK 地址表B
+IO_TDNR[].AKICK.KICK_ADRS_B[3].dword[7],0x162C0AF8,"dumpmap 套②: site=16742508, base=0x162C0000, S=12, imm=0xAF8",◆,AKICK 地址表B

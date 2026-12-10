@@ -1,0 +1,321 @@
+﻿src,rid,workflow,component,file_offset,va,pa,register,length,confidence,verdict,hard,soft,bad,evidence
+00-base\rows.csv,BASE-0020,WF01,S5m2XV27.bin,0x2E0,,,,4,◆,MIXED,,evidence_path,,本表实测；work/upd_tools/upd_format.py 头注释；upd_tool.py info
+00-base\rows.csv,BASE-0014,WF01,S5m2XV27.bin,0x03C,,,,4,◆,MIXED,,evidence_path,,本表实测；work/upd_tools/upd_format.py 头注释；upd_tool.py info
+00-base\rows.csv,BASE-0090,WF01,program#5 rootfs_slram0,program+0x755400,,0x4_012A0000,,3497984,◆,MIXED,,evidence_path,,work/program_decomp/artifacts/tables/program_table.csv
+00-base\rows.csv,BASE-0019,WF01,S5m2XV27.bin,0x2A0,,,,64,◆,MIXED,,evidence_path,,本表实测；work/upd_tools/upd_format.py 头注释；upd_tool.py info
+00-base\rows.csv,BASE-0083,WF01,hm_d_nw_7th,0xA967C00,,,,1441792,◆,MIXED,,evidence_path,,upd_tool.py list；work/unpacked/others/INDEX.csv
+00-base\rows.csv,BASE-0043,WF01,eep_ow_b,0x61E1800,,,,131072,◆,MIXED,,evidence_path,,upd_tool.py list；work/unpacked/others/INDEX.csv
+00-base\rows.csv,BASE-0040,WF01,postboot3_r,0x52E1800,,,,13893632,◆,MIXED,,evidence_path,,upd_tool.py list；work/unpacked/others/INDEX.csv
+00-base\rows.csv,BASE-0039,WF01,postboot1_r,0x4D01800,,,,6160384,◆,MIXED,,evidence_path,,upd_tool.py list；work/unpacked/others/INDEX.csv
+01-container-boot\rows.csv,BOOT-0003,WF02,program#2 uboot,program+0x1A5C00,,0x4_00180000,,309248,◆,MIXED,,evidence_path,,work/program_decomp/artifacts/tables/program_table.csv
+01-container-boot\rows.csv,BOOT-0012,WF02,loader1,,,,,,◆,NA,,,,R126/R129；R236-d
+01-container-boot\rows.csv,BOOT2-0005,WF16,update engine,,,,,,◆,NA,,,,upd_format.py
+01-container-boot\rows.csv,BOOT2-0003,WF16,update engine,,,,,,◆,NA,,,,R335
+01-container-boot\rows.csv,BOOT-0062,WF02,uboot.bin,,,,env:scriptaddr,,◆,MIXED,,evidence_path,,work/unpacked/uboot/uboot_env.txt:16
+01-container-boot\rows.csv,BOOT-0043,WF16,SD 卡,,,,,,◆,NA,,,,R335/R338
+01-container-boot\rows.csv,BOOT-0019,WF02,rtos.bin,,,,,,◆,NA,,,,R236-a §5
+01-container-boot\rows.csv,BOOT-0037,WF02,rootfs1:/usr/pvc/bin/*,,,,,,◆,NA,,,,R236-c §3；R137
+02-hw\rows.csv,HW-0240,WF10,compress_pr_app.bin,0x10892CC,0x16002F10,0x16002F10,0x16002F10,4,◇,HIT,in_bounds,evidence_path,,421 §5.5（MONI 窗口）；397 §四；本表名表/反汇编；work/regtable/REGS.csv
+02-hw\rows.csv,HW2-0165,WF04,pwm0,,0xE002000,0xE002000,PWM0_BASE,,◆,NA,,,,DTB devicetree.dts 对应节点；GPL 驱动
+02-hw\rows.csv,HW-0760,WF03,p6_rootfs1_win,,0x1_016A0000,0x4_016A0000,,33947648,◆,MIXED,,evidence_path,,128 §3.5（DTB bootargs）；236-d §7.2；work/rtos/MEM_MAP.csv
+02-hw\rows.csv,HW2-0110,WF04,reset,,,,RESET_ID_6,,◆,NA,,,,"include/dt-bindings/reset/milbeaut,m20v-reset.h"
+02-hw\rows.csv,HW-0616,WF05,compress_pr_app.bin,0xF1D2A0,0x1600131C,0x1600131C,0x1600131C,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0034,WF10,compress_pr_app.bin,0x105D0C8,0x16480270,0x16480270,0x16480270,4,◆,HIT,in_bounds,evidence_path,,386 §A.4；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0992,WF04,timer64_0@e001000,,,,0xe001000,,◆,MIXED,,evidence_path,,work/unpacked/dtb/devicetree.dts
+02-hw\rows.csv,HW2-0131,WF04,pinctrl,,0xDFFB000,0xDFFB000,PMC_PINCTRL,,◆,NA,,,,DTB /soc/pinctrl@dffb000
+02-hw\rows.csv,HW2-0118,WF04,pinctrl,,0xD1510A0,0xD1510A0,GPIO_PDR_C+0xA0,,◆,NA,,,,GPL 源码 drivers/pinctrl/pinctrl-milbeaut.c #define；DTB /soc/pinctrl@d151000
+02-hw\rows.csv,HW-0275,WF05,compress_pr_app.bin,0xF14490,0x16000C44,0x16000C44,0x16000C44,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0559,WF05,compress_pr_app.bin,0xF1CF10,0x16001234,0x16001234,0x16001234,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0113,WF10,MMIO,,0x1648426C,0x1648426C,0x1648426C,4,○,MIXED,,evidence_path,,本表穷举（窗口界定：385/397）；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0139,WF10,MMIO,,0x164842D4,0x164842D4,0x164842D4,4,○,MIXED,,evidence_path,,本表穷举（窗口界定：385/397）；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0330,WF05,compress_pr_app.bin,0xF14800,0x16000D24,0x16000D24,0x16000D24,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0608,WF05,compress_pr_app.bin,0xF1D220,0x160012FC,0x160012FC,0x160012FC,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0995,WF04,snrtos0@0,,,,0xc851000,,◆,MIXED,,evidence_path,,work/unpacked/dtb/devicetree.dts
+02-hw\rows.csv,HW-0359,WF05,compress_pr_app.bin,0xF17210,0x16000E14,0x16000E14,0x16000E14,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0383,WF05,compress_pr_app.bin,0xF17390,0x16000E78,0x16000E78,0x16000E78,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0302,WF05,compress_pr_app.bin,0xF14640,0x16000CB4,0x16000CB4,0x16000CB4,4,◇,HIT,in_bounds,evidence_path,,397 §四（CE 窗口）；328；本表名表直读；work/regtable/REGS.csv
+02-hw\rows.csv,HW-0847,WF03,smu_slot_0035,,0x1_555D2080,0x4_555D2080,,18874496,◆,MIXED,,evidence_path,,255；smuparse/smu_slots.csv（真机 0x48，2026-12-03）；work/rtos/MEM_MAP.csv
+02-hw\rows.csv,HW-0929,WF03,smu_slot_0117,,0x1_7CB0E500,0x4_7CB0E500,,25231488,◆,MIXED,,evidence_path,,255；smuparse/smu_slots.csv（真机 0x48，2026-12-03）；work/rtos/MEM_MAP.csv
+02-hw\rows.csv,HW-0954,WF04,spi3@3,,,,0x3,,◆,MIXED,,evidence_path,,work/unpacked/dtb/devicetree.dts
+02-hw\rows.csv,HW-0700,WF10,compress_pr_app.bin,0x1149E78,0x1_1DB7FE78,0x4_1DB7FE78,0x16492400,157,◆,HIT,formula;in_bounds,evidence_path,,本表直读；385 §⑤附录；work/regtable/REGS.csv
+02-hw\rows.csv,HW2-0047,WF04,CCU,,0xD1520C8,0xD1520C8,CCU_CLKSTOP11+0xC8,,◆,NA,,,,GPL 源码 drivers/clk/clk-milbeaut.c m20v_gate_factor_data；DTB /soc/clk@d152000
+03-sensor-isp\rows.csv,SEN2-0042,WF05,compress_pr_app.bin,0x20c37e0,0x1_1EAF97E0,0x4_1EAF97E0,SDM[5].Vact,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/sdm_compare.csv
+03-sensor-isp\rows.csv,SEN2-0005,WF05,compress_pr_app.bin,0x20c3120,0x1_1EAF9120,0x4_1EAF9120,SDM[0].v,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/sdm_compare.csv
+03-sensor-isp\rows.csv,SEN2-0103,WF05,compress_pr_app.bin,0x20c4260,0x1_1EAFA260,0x4_1EAFA260,SDM[14].v,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/sdm_compare.csv
+03-sensor-isp\rows.csv,SEN2-0174,WF05,compress_pr_app.bin,0x20BD318,0x1_1EAF3318,0x4_1EAF3318,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/tg_compare.csv
+03-sensor-isp\rows.csv,SEN2-0053,WF05,compress_pr_app.bin,0x20c3a20,0x1_1EAF9A20,0x4_1EAF9A20,SDM[7].h,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/sdm_compare.csv
+03-sensor-isp\rows.csv,SEN-0016,WF05,CE,0x1010FF0,,0x1010FF0,,4,◆,MIXED,,evidence_path,,work/videopipe/02_CE_LVDS.md（R1 红牌）
+03-sensor-isp\rows.csv,SEN-0007,WF05,compress_pr_app.bin,0x20C4870,0x1_1EAFA870,0x4_1EAFA870,,79×16,◆,HIT,formula;in_bounds,evidence_path,,work/videopipe/01_SENSOR_SDM.md；R142
+03-sensor-isp\rows.csv,SEN2-0182,WF05,compress_pr_app.bin,0x20BD368,0x1_1EAF3368,0x4_1EAF3368,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/tg_compare.csv
+03-sensor-isp\rows.csv,SEN2-0189,WF05,compress_pr_app.bin,0x20BD6B0,0x1_1EAF36B0,0x4_1EAF36B0,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/tg_compare.csv
+03-sensor-isp\rows.csv,SEN2-0023,WF05,compress_pr_app.bin,0x20c3360,0x1_1EAF9360,0x4_1EAF9360,SDM[3].H_win,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/sdm_compare.csv
+03-sensor-isp\rows.csv,SEN2-0073,WF05,compress_pr_app.bin,0x20c3f60,0x1_1EAF9F60,0x4_1EAF9F60,SDM[10].V_win,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/sdm_compare.csv
+03-sensor-isp\rows.csv,SEN2-0033,WF05,compress_pr_app.bin,0x20c34e0,0x1_1EAF94E0,0x4_1EAF94E0,SDM[4].v,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/sdm_compare.csv
+04-af\rows.csv,AF3-0024,WF07,compress_pr_app.bin,0x37BF50,0x1_1CDB1F50,0x4_1CDB1F50,,0,◆,HIT,formula;in_bounds,,,R379 §AE/AWB/PDAF 数据流
+04-af\rows.csv,AF3-0017,WF07,compress_pr_app.bin,,,,,,◇,NA,,,,R379
+04-af\rows.csv,AF3-0023,WF07,compress_pr_app.bin,0x389390,0x1_1CDBF390,0x4_1CDBF390,,0,◆,HIT,formula;in_bounds,,,R379 §AE/AWB/PDAF 数据流
+04-af\rows.csv,AF3-0021,WF07,compress_pr_app.bin,0x38A620,0x1_1CDC0620,0x4_1CDC0620,,617344,◆,HIT,formula;in_bounds,,,R379 §AE/AWB/PDAF 数据流
+04-af\rows.csv,AF3-0001,WF07,compress_pr_app.bin,0x14F4DF0,0x1_1DF2ADF0,0x4_1DF2ADF0,,56,◆,HIT,formula;in_bounds,,,R379 §AE/AWB/PDAF 数据流
+04-af\rows.csv,AF3-0013,WF07,compress_pr_app.bin,0x2192FA0,0x1_1EBC8FA0,0x4_1EBC8FA0,,0,◆,HIT,formula;in_bounds,,,R379 §AE/AWB/PDAF 数据流
+04-af\rows.csv,AF3-0011,WF07,compress_pr_app.bin,0x216FF58,0x1_1EBA5F58,0x4_1EBA5F58,,0,◆,HIT,formula;in_bounds,,,R379 §AE/AWB/PDAF 数据流
+04-af\rows.csv,AF3-0019,WF07,compress_pr_app.bin,0xA13C94,0x1_1D449C94,0x4_1D449C94,,0,◆,HIT,formula;in_bounds,,,R379 §AE/AWB/PDAF 数据流
+05-media\rows.csv,MED2-0465,WF10,compress_pr_app.bin,,,,VdOut[8]+0c,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED-0026,WF11,compress_pr_app.bin,,0x1_1D3E1DD0,0x4_1D3E1DD0,,,◆,NA,,,,R236-b §4
+05-media\rows.csv,MED2-0618,WF10,compress_pr_app.bin,,,,VdOut[22]+08,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0620,WF10,compress_pr_app.bin,,,,VdOut[22]+10,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0153,WF09,compress_pr_app.bin,0x209D9E8,0x1_1EAD39E8,0x4_1EAD39E8,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED-0002,WF08,rtos.bin,,,0x4_0F926000,,,◆,NA,,,,R236-e；R236-b
+05-media\rows.csv,MED2-0297,WF09,compress_pr_app.bin,0x209D790,0x1_1EAD3790,0x4_1EAD3790,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0458,WF10,compress_pr_app.bin,,,,VdOut[7]+1c,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0299,WF09,compress_pr_app.bin,0x209D8A8,0x1_1EAD38A8,0x4_1EAD38A8,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0360,WF09,compress_pr_app.bin,0x209D8A8,0x1_1EAD38A8,0x4_1EAD38A8,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0594,WF10,compress_pr_app.bin,,,,VdOut[20]+00,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0121,WF09,compress_pr_app.bin,0x209DDD0,0x1_1EAD3DD0,0x4_1EAD3DD0,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0060,WF09,compress_pr_app.bin,0x209DAD8,0x1_1EAD3AD8,0x4_1EAD3AD8,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0027,WF09,compress_pr_app.bin,0x209D8D0,0x1_1EAD38D0,0x4_1EAD38D0,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0550,WF10,compress_pr_app.bin,,,,VdOut[16]+00,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0231,WF09,compress_pr_app.bin,0x209DEE8,0x1_1EAD3EE8,0x4_1EAD3EE8,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0553,WF10,compress_pr_app.bin,,,,VdOut[16]+0c,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0522,WF10,compress_pr_app.bin,,,,VdOut[13]+14,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0217,WF09,compress_pr_app.bin,0x209DA88,0x1_1EAD3A88,0x4_1EAD3A88,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0531,WF10,compress_pr_app.bin,,,,VdOut[14]+0c,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED2-0598,WF10,compress_pr_app.bin,,,,VdOut[20]+10,,◆,MIXED,,evidence_path,,work/machinemap/vdout_compare.csv
+05-media\rows.csv,MED5-0036,WF11,compress_pr_app.bin,0x1530BE0,0x1_1DF66BE0,0x4_1DF66BE0,AIF_I2S_FORMAT,,◆,HIT,formula;in_bounds,,,app 字符串 0x1530BE0
+05-media\rows.csv,MED2-0307,WF09,compress_pr_app.bin,0x209D790,0x1_1EAD3790,0x4_1EAD3790,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+05-media\rows.csv,MED2-0053,WF09,compress_pr_app.bin,0x209D9C0,0x1_1EAD39C0,0x4_1EAD39C0,,,◆,HIT,formula;in_bounds,evidence_path,,work/machinemap/movie_60p_rows.csv
+06-io\rows.csv,IO2-0004,WF12,sdd.ko,,,,,,◆,NA,,,,R179 §2
+06-io\rows.csv,IO3-0006,WF13,dwc3,,0x19880000,0x19880000,DWC3_BASE,,◆,NA,,,,DTB /soc/usb31@19880000/dwc3@19880000
+06-io\rows.csv,IO2-0015,WF12,NAND,0x6220000,,,,,◆,NA,,,,UPD TOC
+06-io\rows.csv,IO2-0023,WF13,usbd,,,,EP2 OUT,,◇,NA,,,,USB 规范
+06-io\rows.csv,IO3-0003,WF13,dwc3,,0x1BA60020,0x1BA60020,USB3_USB_MPLLA_CFG0+0x20,,◆,NA,,,,GPL 源码 drivers/usb/dwc3/dwc3-milbeaut.c；DTB /soc/usb31@19880000
+06-io\rows.csv,IO2-0001,WF12,sdd.ko,,,,,,◆,NA,,,,R179 §2
+06-io\rows.csv,IO2-0033,WF13,ptpip,,,,tcp/15740,,◇,NA,,,,PTP 规范
+06-io\rows.csv,IO2-0021,WF13,usbd,,,,EP0,,◇,NA,,,,USB 规范
+07-sw\rows.csv,SW-0244,WF14,compress_pr_app.bin,,0x1_1D283C90,,,,◆,NA,,,,R236-b §2 TSK census
+07-sw\rows.csv,SW2-0624,WF14,rtos.bin,0xAA4C4,0x1_0F9D04C4,0x4_0F9D04C4,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW-0083,WF14,compress_pr_app.bin,,0x1_1D4EC900,,,,◆,NA,,,,R236-b §4 198 命名任务全表
+07-sw\rows.csv,SW2-0597,WF14,rtos.bin,0xAA08C,0x1_0F9D008C,0x4_0F9D008C,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW2-0890,WF14,rtos.bin,0xACE54,0x1_0F9D2E54,0x4_0F9D2E54,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW3-0006,WF17,loader1,,,,,,◆,NA,,,,R427/R430
+07-sw\rows.csv,SW-0348,WF14,compress_pr_app.bin,,0x1_1D137610,,,,◆,NA,,,,R236-b §2 TSK census
+07-sw\rows.csv,SW2-0308,WF14,rtos.bin,0xA7364,0x1_0F9CD364,0x4_0F9CD364,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW2-0788,WF14,rtos.bin,0xABE64,0x1_0F9D1E64,0x4_0F9D1E64,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW2-0777,WF14,rtos.bin,0xABCAC,0x1_0F9D1CAC,0x4_0F9D1CAC,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW-0302,WF14,compress_pr_app.bin,,0x1_1D336140,,,,◆,NA,,,,R236-b §2 TSK census
+07-sw\rows.csv,SW-0064,WF14,compress_pr_app.bin,,0x1_1D48A390,,,,◆,NA,,,,R236-b §4 198 命名任务全表
+07-sw\rows.csv,SW2-0954,WF14,rtos.bin,0xAD854,0x1_0F9D3854,0x4_0F9D3854,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW2-0970,WF14,rtos.bin,0xADAD4,0x1_0F9D3AD4,0x4_0F9D3AD4,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW2-0005,WF14,rtos.bin,0xA440C,0x1_0F9CA40C,0x4_0F9CA40C,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW-0298,WF14,compress_pr_app.bin,,0x1_1D336140,,,,◆,NA,,,,R236-b §2 TSK census
+07-sw\rows.csv,SW3-0012,WF17,compress_pr_app.bin,,,,,,◆,NA,,,,R156
+07-sw\rows.csv,SW2-0738,WF14,rtos.bin,0xAB694,0x1_0F9D1694,0x4_0F9D1694,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW-0101,WF14,compress_pr_app.bin,,0x1_1D4EC7D0,,,,◆,NA,,,,R236-b §4 198 命名任务全表
+07-sw\rows.csv,SW2-0972,WF14,rtos.bin,0xADB24,0x1_0F9D3B24,0x4_0F9D3B24,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW2-0448,WF14,rtos.bin,0xA8944,0x1_0F9CE944,0x4_0F9CE944,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW-0254,WF14,compress_pr_app.bin,,0x1_1D3B3E20,,,,◆,NA,,,,R236-b §2 TSK census
+07-sw\rows.csv,SW2-0858,WF14,rtos.bin,0xAC954,0x1_0F9D2954,0x4_0F9D2954,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+07-sw\rows.csv,SW-0343,WF14,compress_pr_app.bin,,0x1_1CE249B0,,,,◆,NA,,,,R236-b §2 TSK census
+07-sw\rows.csv,SW2-0077,WF14,rtos.bin,0xA4F4C,0x1_0F9CAF4C,0x4_0F9CAF4C,,,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/descriptor_objects.csv
+08a-pmic\rows.csv,HW-2125,WF04,compress_pr_app.bin,0x1d2d400,0x1_1E763400,0x4_1E763400,PD_NAME_TABLE,5,◆,HIT,formula;in_bounds,evidence_path,,compress_pr_app.bin 0x1D2D400；evidence/app_pd_names.csv
+08a-pmic\rows.csv,HW-2023,WF04,compress_pr_app.bin,0xaf3798,0x1_1D529798,0x4_1D529798,ERR_TIMEOUT,4,◆,HIT,formula;in_bounds,evidence_path,,compress_pr_app.bin 0xAF3798-0xAF379C；0xAF3A1C-0xAF3A20；evidence/app_dd_pmu_region.dis
+08a-pmic\rows.csv,HW-2120,WF04,compress_pr_app.bin,0x1d2d3b0,0x1_1E7633B0,0x4_1E7633B0,PD_NAME_TABLE,9,◆,HIT,formula;in_bounds,evidence_path,,compress_pr_app.bin 0x1D2D3B0；evidence/app_pd_names.csv
+08a-pmic\rows.csv,HW-2030,WF04,compress_pr_app.bin,0x21a93c8,0x1_1EBDF3C8,0x4_1EBDF3C8,PD_LOG_SET,1984,◆,HIT,formula;in_bounds,,,compress_pr_app.bin 0x21A93C8..0x21A9B88；compress_pr_app.strings.txt:90139-90187
+08a-pmic\rows.csv,HW-2207,WF04,compress_pr_app.bin,0x2179da8,0x1_1EBAFDA8,0x4_1EBAFDA8,I3C_BASE_TABLE,16,◆,HIT,formula;in_bounds,evidence_path,,compress_pr_app.bin 0x2179DA8-0x2179DB8；evidence/app_i2c_bases.csv
+08a-pmic\rows.csv,HW-2126,WF04,compress_pr_app.bin,0x1d2d410,0x1_1E763410,0x4_1E763410,PD_NAME_TABLE,12,◆,HIT,formula;in_bounds,evidence_path,,compress_pr_app.bin 0x1D2D410；evidence/app_pd_names.csv
+08a-pmic\rows.csv,HW-2214,WF04,compress_pr_app.bin,0x0,0x1_1CA36000,0x4_1CA36000,STR_SCAN,0,◇,HIT,formula;in_bounds,evidence_path,,evidence/scan_strings.py、evidence/pmic_tokens_*.txt
+08a-pmic\rows.csv,HW-2033,WF04,rtos.bin,0x2e8c8,0x1_0F9548C8,0x4_0F9548C8,0x0DFFE144,64,◆,HIT,formula;in_bounds,evidence_path,,rtos.bin 0x2E8C8-0x2E900；evidence/rtos_3fc_2E8C4.dis
+08b-clock\rows.csv,CLK-0007,WF04,clk-milbeaut.c,,,,CRDMNn,,◆,NA,,,,"clk-milbeaut.c:31-32,669-684"
+08b-clock\rows.csv,CLK-0160,WF04,sdd.ko,,,,SDD_Open/SDD_Close,,◆,NA,,,,sdd.dis:29974-30050(call sites 0x1914-0x1b24)
+08b-clock\rows.csv,CLK-0072,WF04,01_loader1.bin,0xD8D8,0x820D0D8,0x820D0D8,CRDMN4 (0x0D154140),4,◆,HIT,formula;in_bounds,evidence_path;component_file,,本表 §3.4；evidence/parse_boot_tables.py 输出
+08b-clock\rows.csv,CLK-0095,WF04,01_loader1.bin,0xD9C8,0x820D1C8,0x820D1C8,PLLCNT11 (0x0D152068),4,◆,HIT,formula;in_bounds,evidence_path;component_file,,本表 §3.4；evidence/parse_boot_tables.py 输出
+08b-clock\rows.csv,CLK-0108,WF04,01_loader1.bin,0xDA30,0x820D230,0x820D230,CLKSEL9 (0x0D152020),4,◆,HIT,formula;in_bounds,evidence_path;component_file,,本表 §3.4；evidence/parse_boot_tables.py 输出
+08b-clock\rows.csv,CLK-0039,WF04,01_loader1.bin,0xDAB8,0x820D2B8,0x820D2B8,CLKSTOP2 (0xD1520A4),4,◆,HIT,formula;in_bounds,evidence_path;component_file,,本表 §3.2；evidence/loader1_clock_excerpts.txt；clk-milbeaut.c:711-775
+08b-clock\rows.csv,CLK-0099,WF04,01_loader1.bin,0xD9E8,0x820D1E8,0x820D1E8,PLLCNT15 (0x0D152078),4,◆,HIT,formula;in_bounds,evidence_path;component_file,,本表 §3.4；evidence/parse_boot_tables.py 输出
+08b-clock\rows.csv,CLK-0116,WF04,01_loader1.bin,0xDA70,0x820D270,0x820D270,CCU+0x100 (0x0D152100),4,◇,HIT,formula;in_bounds,evidence_path;component_file,,本表 §3.4；evidence/parse_boot_tables.py 输出
+08c-audio\rows.csv,MED-1012,WF11,compress_pr_app.bin,0x153ada0,0x1_1DF70DA0,0x4_1DF70DA0,AUDIO_IC PORT REGISTER,20,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/evidence/codec_groups.csv；xref_verified.csv（组标题被 0x1_1CE181FC 载入）；写入者=(仅读: 0x1_1CE181FC)
+08c-audio\rows.csv,MED-1010,WF11,compress_pr_app.bin,0x153a680,0x1_1DF70680,0x4_1DF70680,AUDIO_IC CLOCK REGISTER,21,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/evidence/codec_groups.csv；xref_verified.csv（组标题被 0x1_1CE181FC 载入）；写入者=0x1_1CE15F00
+08c-audio\rows.csv,MED-1074,WF11,compress_pr_app.bin,0x2179DA8,0x1_1EBAFDA8,0x4_1EBAFDA8,i3c_base[2],16,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/evidence/facts.json i3c_base；devicetree.dts:325-348
+08c-audio\rows.csv,MED-1038,WF11,compress_pr_app.bin,0x3e3d50,0x1_1CE19D50,0x4_1CE19D50,char* slot,8,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/evidence/xrefs_ptr.csv；codec_groups.csv
+08c-audio\rows.csv,MED-1123,WF11,compress_pr_app.bin,0x153CD88,0x1_1DF72D88,0x4_1DF72D88,AVIO_AUDIO_mon_out_start,58,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/evidence/xref_verified.csv；strings_audio.csv；section.md §7.1b
+08c-audio\rows.csv,MED-1031,WF11,compress_pr_app.bin,0x3e39c0,0x1_1CE199C0,0x4_1CE199C0,char* slot,8,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/evidence/xrefs_ptr.csv；codec_groups.csv
+08c-audio\rows.csv,MED-1057,WF11,compress_pr_app.bin,0x3DFE80,0x1_1CE15E80,0x4_1CE15E80,"CRUS_WriteReg(w0=reg,w1=val)",108,◆,HIT,formula;in_bounds,evidence_path_missing,,08c-audio/evidence/evidence 反汇编摘录；section.md §5；BL 目标 0x1_1D17E540
+08c-audio\rows.csv,MED-1075,WF11,compress_pr_app.bin,0xAF0780,0x1_1D526780,0x4_1D526780,i2c_ch_to_base(ch),64,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/evidence；反汇编 file 0xAF0780–0xAF07C0；adrp_ldr_map.csv 中 pool 0xAF0818
+08d-usb\rows.csv,IO6-0038,WF13,work/unpacked/rootfs1/tree/usr/pvc/bin/ptpip,0xa230,0x41a230,,,120,◆,NA,,,,"ptpip .data file 0xa230-0xa2a7（VA 0x41a230，映射 fo=va-0x410000）；分发循环 0x405f40（ldr w1,[x29,#0x9c]; cmp #0xe; 查表 blr）"
+08d-usb\rows.csv,IO6-0070,WF13,analysis/comps/11_postboot5_r.bin,0x108be8,,,,12,◆,HIT,in_bounds,,,postboot5_r 0x108770-0x108778（0x9404 → 0x108be8）、0x108be8 bl 0x102a00
+08d-usb\rows.csv,IO6-0099,WF13,work/unpacked/rootfs1/tree/usr/pvc/bin/ptpip,0x46b8,0x4046b8,,,4,◆,NA,,,,ptpip VA 0x4046b0-0x4046bc（file 0x46b0-0x46bc）；关键指令 VA 0x4046b8
+08d-usb\rows.csv,IO6-0068,WF13,analysis/comps/11_postboot5_r.bin,0x1089dc,,,,20,◆,HIT,in_bounds,,,"postboot5_r 0x1089d0-0x1089ec（mov w1,#0x9401; cmp; b.eq 0x1089dc; bl 0x102010）"
+08d-usb\rows.csv,IO6-0033,WF13,analysis/08-PTP实测与相机能力清单.md,,,,,,○,MIXED,,evidence_path,,本表 IO-0008~0012 vs analysis/08-PTP实测与相机能力清单.md §二；列入 section 未决 U1
+08d-usb\rows.csv,IO6-0061,WF13,dist/lumix_mac/analysis/out/usb_ptp_20261129_122830/object_list.json,,,,,,◆,NA,,,,object_list.json（fmt 字段 12289/14336/14337 = 0x3001/0x3800/0x3801）；IO-0051
+08d-usb\rows.csv,IO6-0052,WF13,work/ptp_config/device_info.bin,0x0079,,,,32,◆,MIXED,,evidence_path,,work/ptp_config/device_info.bin；四串均可用该规则解析到尾 0xEB；任务书 ptp_client.py 即按此实现
+08d-usb\rows.csv,IO6-0095,WF13,analysis/af-global/26-PTP与镜头协议.md,,,,,,◆,MIXED,,evidence_path,,analysis/af-global/26-PTP与镜头协议.md §2.1/2.1b（★148 实测）；本表 IO-0090/0091 的 schema 支撑
+08e-awb\rows.csv,AF-0740,WF07,compress_pr_app.bin,0x21C8D70,0x1_1EBFED70,0x4_1EBFED70,,,◆,HIT,formula;in_bounds,evidence_path,,本表实测；analysis/443-data/08e-awb/evidence/io_regmap.csv
+08e-awb\rows.csv,AF-0761,WF07,compress_pr_app.bin,0x1CBB930,0x1_1E6F1930,0x4_1E6F1930,,0x10,◆,HIT,formula;in_bounds,evidence_path,,analysis/443-data/08e-awb/evidence/scan_app_literals.py；work/compress_pr_app.bin （偏移 0x1CBB930）
+08e-awb\rows.csv,AF-0763,WF07,compress_pr_app.bin,0x1CB8298,0x1_1E6EE298,0x4_1E6EE298,,0x78,◇,HIT,formula;in_bounds,evidence_path,,analysis/443-data/08e-awb/evidence/scan_app_literals.py；0x433690/0x434CF0 引用
+08e-awb\rows.csv,AF-0734,WF07,compress_pr_app.bin,0xE89B18,0x1_1D8BFB18,0x4_1D8BFB18,0x163000a0,,◇,HIT,formula;in_bounds,evidence_path,,"work/compress_pr_app.bin 内 IO 寄存器名表（16 B/条 {u64 addr,u64 name*}）；analysis/443-data/08e-awb/evidence/io_regmap.csv"
+08e-awb\rows.csv,AF-0762,WF07,compress_pr_app.bin,0x1CB81E0,0x1_1E6EE1E0,0x4_1E6EE1E0,,0x20,◆,HIT,formula;in_bounds,evidence_path,,analysis/443-data/08e-awb/evidence/scan_app_literals.py；0x4333D8/0x434040 引用
+08e-awb\rows.csv,AF-0711,WF07,compress_pr_app.bin,0x4406a0,0x1_1CE766A0,0x4_1CE766A0,,,◇,HIT,formula;in_bounds,evidence_path,,analysis/443-data/08e-awb/evidence/map_slotrefs.py
+08e-awb\rows.csv,AF-0780,WF07,compress_pr_app.bin,,,,,,◆,NA,,,,CANON.md §3；R155 §4；R160 §2
+08e-awb\rows.csv,AF-0733,WF07,compress_pr_app.bin,0xE89B00,0x1_1D8BFB00,0x4_1D8BFB00,0x16300080,,◇,HIT,formula;in_bounds,evidence_path,,"work/compress_pr_app.bin 内 IO 寄存器名表（16 B/条 {u64 addr,u64 name*}）；analysis/443-data/08e-awb/evidence/io_regmap.csv"
+08f-video\rows.csv,VID-0007,WF09,compress_pr_app.bin,0x150A10,0x1_1CB86A10,0x4_1CB86A10,,8,◆,HIT,formula;in_bounds,evidence_path,,本表实测；evidence/rcp_callers.py 反汇编 0x1CB7FFD0–D8
+08f-video\rows.csv,VID-0061,WF09,postboot3_r,0x180580,0x1_1F596580,0x4_1F596580,,48,◆,NA,,,,本表实测：file 0x180580–0x1805A4 指令直读
+08f-video\rows.csv,VID-0031,WF09,compress_pr_app.bin,,,,,,○,MIXED,,evidence_path,,本表实测数值；evidence/rcp_detail.py；无消费点直证
+08f-video\rows.csv,VID-0003,WF09,compress_pr_app.bin,0x14E038,0x1_1CB84038,0x4_1CB84038,,10712,◆,HIT,formula;in_bounds,evidence_path,,本表实测；evidence/rcp_scan.py；array2[0]==array1[19] 已验证
+08f-video\rows.csv,VID-0011,WF09,compress_pr_app.bin,0x141050,0x1_1CB77050,0x4_1CB77050,,76,◆,HIT,formula;in_bounds,evidence_path,,本表实测；evidence/rcp_verify.py + rcp_callers.py 反汇编 file 0x141050
+08f-video\rows.csv,VID-0027,WF09,compress_pr_app.bin,,,,,,◆,MIXED,,evidence_path,,本表实测；evidence/rcp_detail.py；与名字/RecMode 表互证
+08f-video\rows.csv,VID-0018,WF09,compress_pr_app.bin,,,,,128,◆,MIXED,,evidence_path,,本表实测；evidence/rcp_verify.py 物化函数 + 消费者读取偏移交叉验证
+08f-video\rows.csv,VID-0002,WF09,compress_pr_app.bin,0x14DFA0,0x1_1CB83FA0,0x4_1CB83FA0,,10864,◆,HIT,formula;in_bounds,evidence_path,,本表实测；evidence/rcp_scan.py analyze；R144 §②（指针数组 1360 项）
+08g-exif\rows.csv,MED-0853,WF08,compress_pr_app.bin（RTOS app）,0x99B918,0x1_1D3D1918,0x4_1D3D1918,,32,◆,HIT,formula;in_bounds,,,本表实测；compress_pr_app.bin@0x99B918
+08g-exif\rows.csv,MED-0865,WF08,compress_pr_app.bin（RTOS app）,0x1191F4,0x1_1CB4F1F4,0x4_1CB4F1F4,,8,◇,HIT,formula;in_bounds,,,本表实测；compress_pr_app.bin@0x1191F4/0x1192D8
+08g-exif\rows.csv,MED-0847,WF08,compress_pr_app.bin（RTOS app）,0x758390,0x1_1D18E390,0x4_1D18E390,,432,◆,HIT,formula;in_bounds,,,本表实测；compress_pr_app.bin@0x758390；被 0x1_1EE4A410 调用
+08g-exif\rows.csv,MED-0832,WF08,07_postboot1_r.bin（RTOS）,0x315F4C,,,,12,◆,HIT,in_bounds,evidence_path;component_file,,本表实测；07_postboot1_r.bin@0x315F4C；evidence/tiff_template.csv
+08g-exif\rows.csv,MED-0845,WF08,compress_pr_app.bin（RTOS app）,0x758220,0x1_1D18E220,0x4_1D18E220,,112,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/compress_pr_app.bin@0x758220；evidence/dis_7582a0_758530.txt
+08g-exif\rows.csv,MED-0842,WF08,07_postboot1_r.bin（RTOS）,0x8A670,0x1_1EE40670,,,12,◆,FAIL,formula;in_bounds,component_file,postboot1_region,本表实测；07_postboot1_r.bin@0x8A670（VA 基址 0x1_1EDB6000）
+08g-exif\rows.csv,MED-0823,WF08,07_postboot1_r.bin（RTOS）,0x315ED0,,,,12,◆,HIT,in_bounds,evidence_path;component_file,,本表实测；07_postboot1_r.bin@0x315ED0；evidence/tiff_template.csv
+08g-exif\rows.csv,MED-0813,WF08,07_postboot1_r.bin（RTOS）,0x315E22,,,,12,◆,HIT,in_bounds,evidence_path;component_file,,本表实测；07_postboot1_r.bin@0x315E22；evidence/tiff_template.csv
+09a-storage\rows.csv,STOR-0172,WF12,sdd.ko,0x24090,,0x19824000,SD2 UHS-I,,◆,MIXED,,evidence_path,,work/unpacked/kernel/modules/sdd.dis:24028-24108；符号 io_sd_ch2_uhs1_virt .bss+0x6e0
+09a-storage\rows.csv,STOR-0023,WF12,S5m2XV27.bin,0x000,,,,4,◆,HIT,in_bounds,evidence_path,,本表实测；analysis/443-data/09a-storage/evidence/parse_upd.py；CANON §1
+09a-storage\rows.csv,STOR-0184,WF12,sdd.ko,0x15988,,,MD_SD1U2_Send_Enumeration 0x15920,,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko symtab
+09a-storage\rows.csv,STOR-0137,WF12,sdd.ko,0x5A08,,,CMD0,,◆,MIXED,,evidence_path_missing,,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko:0x59a0->file 0x5a08
+09a-storage\rows.csv,STOR-0129,WF12,sdd.ko,0x2408,,,,,◆,MIXED,,evidence_path_missing,,work/unpacked/kernel/modules/sdd.dis:21d8-21fc；0x23a0
+09a-storage\rows.csv,STOR-0163,WF12,sdd.ko,0x4180,,,MD_SD1_Get_Transfer_Clock 0x4118,,◆,MIXED,,evidence_path,,R180 §2.3；work/unpacked/kernel/modules/sdd.dis:4118-4374
+09a-storage\rows.csv,STOR-0176,WF12,sdd.ko,0x3D80,,,MD_SD1_Set_Clock_Divide 0x3d18,,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko symtab；R179 §3.7
+09a-storage\rows.csv,STOR-0136,WF12,sdd.ko,0x2E5D8,,,,13,◆,MIXED,,evidence_path_missing,,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko:2e5d8；sdd_debug_log_init 0x17f80
+09a-storage\rows.csv,STOR-0168,WF12,sdd.ko,0x18420,,0x0D152000,CLKSTOP,,◆,MIXED,,evidence_path_missing,,work/unpacked/kernel/modules/sdd.dis:183b8-183dc
+09a-storage\rows.csv,STOR-0040,WF12,S5m2XV27.bin,0x03C,,,,4,◆,HIT,in_bounds,evidence_path,,本表实测；analysis/443-data/09a-storage/evidence/parse_upd.py；CANON §1
+09a-storage\rows.csv,STOR-0160,WF12,sdd.ko,0x32B8C,,,gSD1_Max_Clk @.data+0x14,4,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko .data+0x14；0xD3D0
+09b-linux\rows.csv,LIN-0197,WF15,iefwcpuiccdrv.ko,,,,0x400100000;0x0d000000,,◆,NA,,,,R145 §2.4/附录A
+09b-linux\rows.csv,LIN-0031,WF15,rootfs0:/etc/init.d/S10-ifup,,,,,,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/config/etc/init.d/S10-ifup:9；R236-c §2.1
+09b-linux\rows.csv,LIN-0027,WF15,rootfs0:/etc/init.d/S02-mount,,,,,,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/config/etc/init.d/S02-mount:34
+09b-linux\rows.csv,LIN-0040,WF15,rootfs0:/usr/pvc/bin/nwa .rodata,0x3640,0x403640,,,24,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/tree/usr/pvc/bin/nwa；本表 strings_locate.txt
+09b-linux\rows.csv,LIN-0077,WF15,rootfs1:/usr/pvc/bin/psm,0x465c,0x40465c,,,692328,◆,MIXED,,evidence_path,,work/unpacked/rootfs1/tree/usr/pvc/bin/psm；本表 elf_scan.json
+09b-linux\rows.csv,LIN-0164,WF15,rootfs1:/usr/pvc/bin/ptpip,0x9910,0x409910,,,27,◆,MIXED,,evidence_path,,work/unpacked/rootfs1/tree/usr/pvc/bin/ptpip；本表 strings_locate.txt
+09b-linux\rows.csv,LIN-0052,WF15,rootfs0:/etc/init.d/usbhostinit,,,,,,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/config/etc/init.d/usbhostinit:13
+09b-linux\rows.csv,LIN-0227,WF15,vmlinux.elf,,0xffffff8008358788,,,1540,◆,NA,,,,R137 §8.2 表；R110 §3.3
+09b-linux\rows.csv,LIN-0054,WF15,rootfs0:/etc/init.d/usbdevicestart,,,,,,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/config/etc/init.d/usbdevicestart:21
+09b-linux\rows.csv,LIN-0210,WF15,rootfs1:/lib/modules/4.19.124/kernel/drivers/char/uha/uhadev.ko,,,,,,◆,NA,,,,R145 §4.3（源码 uhadev.c:324-454）
+09b-linux\rows.csv,LIN-0036,WF15,rootfs0:/usr/pvc/bin/nwa,0x2dc4,0x402dc4,,,,◆,MIXED,,evidence_path,,work/unpacked/rootfs0/tree/usr/pvc/bin/nwa:0x402dc4；本表 elf_scan.json
+09c-update\rows.csv,UPD-0100,WF16,compress_pr_app.bin,0x1100380,0x1_1DB36380,0x4_1DB36380,,0x400,◆,HIT,formula;in_bounds,evidence_path,,本表反汇编 evidence/dis2.py file 0x1100380-0x1100580
+09c-update\rows.csv,UPD-0148,WF16,loader1,,,,,,◆,NA,,,,R335 §5 第 1 类；R338 §3.10；R298
+09c-update\rows.csv,UPD-0105,WF16,compress_pr_app.bin,0x7E4DF0,0x1_1D21ADF0,0x4_1D21ADF0,,0x50,◆,HIT,formula;in_bounds,evidence_path,,本表反汇编 evidence/dis2.py file 0x7E4DF0-0x7E4E3C
+09c-update\rows.csv,UPD-0139,WF16,rtos.bin,0x320BC,0x1_0F9580BC,0x4_0F9580BC,,0x8,◆,HIT,formula;in_bounds,,,R290 §3.1-3.2；R335 §4.3
+09c-update\rows.csv,UPD-0087,WF16,compress_pr_app.bin,0x7CFFAC,0x1_1D205FAC,0x4_1D205FAC,eep_fix+0x19394,0x10,◇,HIT,formula;in_bounds,evidence_path,,本表反汇编 evidence/dis2.py file 0x7CFFA0-0x7CFFB4
+09c-update\rows.csv,UPD-0156,WF16,NAND 芯片,,,,,,◆,NA,,,,R290 §6-§8；R335 §5；R282
+09c-update\rows.csv,UPD-0120,WF16,eep_fix vs UPD,,,,,,◆,NA,,,,R183 §1；R211 §141；CANON §4
+09c-update\rows.csv,UPD-0077,WF16,S5m2XV27.bin,0x2A0,,,,0x40,◆,HIT,in_bounds,,,CANON §1；本表实测（hdr copy == True）
+09d-boot\rows.csv,BOOT3-0255,WF02,rootfs0:/etc/inittab,0x000,,,,172,◆,MIXED,,evidence_path,,rootfs0:/etc/inittab；work/program_decomp/artifacts/tables/rootfs_manifest_root0.csv；R236-c §2.1
+09d-boot\rows.csv,BOOT3-0056,WF01,S5m2XV27.bin rec29 wifi2_info,0x087A7C00,,,,262144,◆,HIT,in_bounds,evidence_path,,本表实测 fw/S5m2XV27.bin 记录#29 @0xD58；00-base/components.csv；明文 SHA=8a39d2abd3999ab7…
+09d-boot\rows.csv,BOOT3-0055,WF01,S5m2XV27.bin rec28 wifi_info,0x08787C00,,,,131072,◆,HIT,in_bounds,evidence_path,,本表实测 fw/S5m2XV27.bin 记录#28 @0xCFC；00-base/components.csv；明文 SHA=fa43239bcee7b97c…
+09d-boot\rows.csv,BOOT3-0057,WF01,S5m2XV27.bin rec30 menu_save,0x087E7C00,,,,262144,◆,HIT,in_bounds,evidence_path,,本表实测 fw/S5m2XV27.bin 记录#30 @0xDB4；00-base/components.csv；明文 SHA=3b874d3ba46c638f…
+09d-boot\rows.csv,BOOT3-0181,WF02,loader1 启动阶段,,,,,,◇,NA,,,,R236-a §4.8 时序预算表；R136 §2.2.3（DDR 训练量级）
+09d-boot\rows.csv,BOOT3-0135,WF02,loader1,0x0,,,,0,◆,HIT,in_bounds,,,R207 §3.1 更正；UPD logical 字段；CANON §2
+09d-boot\rows.csv,BOOT3-0037,WF01,S5m2XV27.bin rec10 postboot4_r,0x04B21800,,,,131072,◆,HIT,in_bounds,evidence_path,,本表实测 fw/S5m2XV27.bin 记录#10 @0x684；00-base/components.csv；明文 SHA=63c0983bc1fa692a…
+09d-boot\rows.csv,BOOT3-0185,WF02,loader1 启动阶段,,,,,,◇,NA,,,,R236-a §4.8 时序预算表；R136 §2.2.3（DDR 训练量级）
+09d-boot\rows.csv,BOOT3-0189,WF02,program#2 uboot,0x000,,0x4_00180000,,309248,◆,HIT,in_bounds,,,本表实测 uboot.bin；CANON §2/§3
+09d-boot\rows.csv,BOOT3-0084,WF01,S5m2XV27.bin rec57 mbr_dummy_d,0x0AAC7C00,,,,131072,◆,HIT,in_bounds,evidence_path,,本表实测 fw/S5m2XV27.bin 记录#57 @0x1768；00-base/components.csv；明文 SHA=b5a41c3758763bbe…
+09d-boot\rows.csv,BOOT3-0071,WF01,S5m2XV27.bin rec44 dsp_kizu_d,0x09E97C00,,,,65536,◆,HIT,in_bounds,evidence_path,,本表实测 fw/S5m2XV27.bin 记录#44 @0x12BC；00-base/components.csv；明文 SHA=d9ffe60b68d04269…
+09e-af\rows.csv,AF4-0123,WF07,compress_pr_app.bin,0x38def0,0x1_1CDC3EF0,0x4_1CDC3EF0,,13680,◆,HIT,formula;in_bounds,,,本表实测 capstone；R351 §8.2
+09e-af\rows.csv,AF4-0028,WF07,compress_pr_app.bin,0xa13774,0x1_1D449774,0x4_1D449774,,2320,◆,HIT,formula;in_bounds,,,本表实测 capstone 入口；R351 §4.1(2)
+09e-af\rows.csv,AF4-0224,WF07,compress_pr_app.bin,0x14f3f70,0x1_1DF29F70,0x4_1DF29F70,,8,◆,HIT,formula;in_bounds,evidence_path,,本表实测 work/compress_pr_app.bin 0x14F3F70；R379 §②
+09e-af\rows.csv,AF4-0330,WF07,18_eep_fix.bin,0x5d90,0x1_0F875D90,0x4_0F875D90,,16,◇,HIT,in_bounds,component_file,,本表实测 18_eep_fix.bin+0x5D90；R351 §11.2；R330 §8.2
+09e-af\rows.csv,AF4-0167,WF07,compress_pr_app.bin,0x32a2d0,0x1_1CD602D0,0x4_1CD602D0,,7304,◆,HIT,formula;in_bounds,,,本表实测 capstone 0x32A2D0 入口；R351 §10.2
+09e-af\rows.csv,AF4-0242,WF07,compress_pr_app.bin,0x1cb83b0,0x1_1E6EE3B0,0x4_1E6EE3B0,,24,◆,HIT,formula;in_bounds,evidence_path,,本表实测 work/compress_pr_app.bin 0x1CB83B0 与 18_eep_fix.bin 0x304；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+09e-af\rows.csv,AF4-0298,WF07,PTP 0x9401 AF Info,,,,tag 0x01000016,2,◆,NA,,,,R14 §2.3 实测；4936 B 总长核算见本目录对应行
+09e-af\rows.csv,AF4-0043,WF07,compress_pr_app.bin,0x37d310,0x1_1CDB3310,0x4_1CDB3310,,428,◆,HIT,formula;in_bounds,,,本表实测 capstone；R351 §4.2(4)；R330 §6.2
+09e-af\rows.csv,AF4-0245,WF07,compress_pr_app.bin,0x1cb83f8,0x1_1E6EE3F8,0x4_1E6EE3F8,,24,◆,HIT,formula;in_bounds,evidence_path,,本表实测 work/compress_pr_app.bin 0x1CB83F8 与 18_eep_fix.bin 0x310；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+09e-af\rows.csv,AF4-0103,WF07,compress_pr_app.bin,0x33f920,0x1_1CD75920,0x4_1CD75920,,0,◆,HIT,formula;in_bounds,,,本表实测 0x33F920-0x33F950；R351 §5.4
+09e-af\rows.csv,AF4-0202,WF07,compress_pr_app.bin,0x14f3ec0,0x1_1DF29EC0,0x4_1DF29EC0,,8,◆,HIT,formula;in_bounds,evidence_path,,本表实测 work/compress_pr_app.bin 0x14F3EC0；R379 §②
+09e-af\rows.csv,AF4-0020,WF07,eSM/RecMode 表,,,,,,◆,NA,,,,R288 §3.2；R351 §9.3
+09e-af\rows.csv,AF4-0280,WF07,compress_pr_app.bin,0xae8490,0x1_1D51E490,0x4_1D51E490,,0,◆,HIT,formula;in_bounds,,,本表实测 capstone 入口（VA 0x1_1D51E490/0x1_1D51EB20/0x1_1D51E5F0/0x1_1D51EC80）；R226 §2.3
+09e-af\rows.csv,AF4-0233,WF07,compress_pr_app.bin,0x14f3fb8,0x1_1DF29FB8,0x4_1DF29FB8,,8,◆,HIT,formula;in_bounds,evidence_path,,本表实测 work/compress_pr_app.bin 0x14F3FB8；R379 §②
+09f-io\rows.csv,IO7-0018,WF12,rootfs0:/usr/pvc/bin/dfs,,,,ST_PHYS_DATA,44,◆,MIXED,,evidence_path,,R128 §6.1（代码 0x417144-0x4171D4）；work/unpacked/rootfs0/strings/usr/pvc/bin/dfs.strings:1790-1793
+09f-io\rows.csv,IO7-0004,WF12,rootfs0:/lib/modules/4.19.124/extra/sdd.ko,,,,MAJOR 80,459896,◆,NA,,,,R137 §4.3；R179 头部；R236-j §6.1
+09f-io\rows.csv,IO7-0212,WF13,rootfs1:/usr/pvc/bin/rtp,,,,RTP/RTCP,138120,◆,NA,,,,rootfs1/strings/usr/pvc/bin/rtp.strings:…（RtpPfH264_*、RtpRtcp_*）；R128 §4
+09f-io\rows.csv,IO7-0137,WF13,research/oss/S5M2X/linux/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c,,,,struct usb_interface_descriptor,,◆,NA,,,,drivers/usb/gadget/legacy/pvc_mass_storage.c:201-211
+09f-io\rows.csv,IO7-0052,WF12,rootfs0:/lib/modules/4.19.124/extra/sdd.ko,0x1BA0,,,SDD_Read / SDD_Write,,◆,MIXED,,evidence_path,,work/unpacked/kernel/modules/sdd.dis（SDD_Read @0x1B38）；R179 §4.3/§H3
+09f-io\rows.csv,IO7-0057,WF12,rootfs0:/lib/modules/4.19.124/extra/sdd.ko,0x5B10,,,MD_SD1_Send_Command08,,◆,MIXED,,evidence_path,,work/unpacked/kernel/modules/sdd.dis（MD_SD1_Send_Command08 @0x5AA8）；R179 §3.4/§3.5
+09f-io\rows.csv,IO7-0031,WF12,research/oss/S5M2X/linux/linux-4.19.124/fs/ipcufs.h,,,,IPCUFS_MAX_PATH_LEN,,◆,NA,,,,"fs/ipcufs.h:10；fs/ipcufs.c 多处 strncpy(...,IPCUFS_MAX_PATH_LEN)"
+09f-io\rows.csv,IO7-0082,WF12,rootfs0:/lib/modules/4.19.124/extra/sdd.ko,0x578,,,Sdd_GetNextLowClockMode,,◆,MIXED,,evidence_path,,work/unpacked/kernel/modules/sdd.dis（Sdd_GetNextLowClockMode @0x510）；R179 §3.3
+09f-io\rows.csv,IO7-0063,WF12,rootfs0:/lib/modules/4.19.124/extra/sdd.ko,0xB4C8,,,MD_SD1_Send_ACommand51,,◆,MIXED,,evidence_path,,work/unpacked/kernel/modules/sdd.dis（MD_SD1_Send_ACommand51 @0xB460）；R179 §3.8
+09f-io\rows.csv,IO7-0084,WF12,rootfs0:/lib/modules/4.19.124/extra/sdd.ko,0x4090,,,MD_SD1_Start_Chg_Clock,,◆,MIXED,,evidence_path,,work/unpacked/kernel/modules/sdd.dis（MD_SD1_Start_Chg_Clock @0x4028）；R179 §3.4
+09g-video\rows.csv,VID2-0116,WF09,09_postboot3_r.bin,0x2711AC,0x1_1F6871AC,0x4_1F6871AC,,,◆,HIT,formula;in_bounds,evidence_path;component_file,,09g/evidence/stc_symref.py；dis_ring.out.txt（0x2711AC 起）
+09g-video\rows.csv,VID2-0005,WF09,compress_pr_app.bin,0x116D524,0x1_1DBA3524,0x4_1DBA3524,,24872,◆,HIT,formula;in_bounds,evidence_path,,09g/evidence/rcp_full.py；R08f §2.3
+09g-video\rows.csv,VID2-0117,WF09,09_postboot3_r.bin,0x5652B0,0x1_1F97B2B0,0x4_1F97B2B0,,,◇,HIT,formula;in_bounds,evidence_path;component_file,,09g/evidence/probe_strings.out.txt；R08f §6.5
+09g-video\rows.csv,VID2-0134,WF09,09_postboot3_r.bin,0x53DB80,0x1_1F953B80,0x4_1F953B80,,,◆,HIT,formula;in_bounds,evidence_path;component_file,,09g/evidence/symref_locate.py；mux_funcs.out.txt
+09g-video\rows.csv,VID2-0111,WF09,09_postboot3_r.bin,0x270DFC,0x1_1F686DFC,0x4_1F686DFC,,16,◆,HIT,formula;in_bounds,evidence_path;component_file,,09g/evidence/dis_ring.out.txt（0x270DFC–0x270E08）
+09g-video\rows.csv,VID2-0070,WF09,compress_pr_app.bin,0x151940,0x1_1CB87940,0x4_1CB87940,,,◆,HIT,formula;in_bounds,evidence_path,,09g/evidence/dis_ctx_api2.out.txt（0x151990–0x1519A0）
+09g-video\rows.csv,VID2-0094,WF09,rtos.bin,,,,,,○,MIXED,,evidence_path,,09g/evidence/regdump_table.py + mmio_bases.py + rcm_xref.py
+09g-video\rows.csv,VID2-0065,WF09,compress_pr_app.bin,,,,,128,◆,MIXED,,evidence_path,,09g/evidence/ctx_users.py（0x1512C8–0x1512D8）
+09h-audio\rows.csv,AUD2-0122,WF11,compress_pr_app.bin,0x3E049C,0x1_1CE1649C,0x4_1CE1649C,CRUS:0x881,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/crus_write_calls.csv（call_off=4064412, func_off=4063600）；本表 §4 复核"
+09h-audio\rows.csv,AUD2-0220,WF11,compress_pr_app.bin,0x748D74,0x1_1D17ED74,0x4_1D17ED74,CRUS:0x293,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/codec_write_calls.csv（call_off=7638388, func_off=7638256）"
+09h-audio\rows.csv,AUD2-0110,WF11,compress_pr_app.bin,0x3E03EC,0x1_1CE163EC,0x4_1CE163EC,CRUS:0x889,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/crus_write_calls.csv（call_off=4064236, func_off=4063600）；本表 §4 复核"
+09h-audio\rows.csv,AUD2-0132,WF11,compress_pr_app.bin,0x3E0524,0x1_1CE16524,0x4_1CE16524,CRUS:0x88C,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/crus_write_calls.csv（call_off=4064548, func_off=4063600）；本表 §4 复核"
+09h-audio\rows.csv,AUD2-0018,WF11,compress_pr_app.bin,0x748540,0x1_1D17E540,0x4_1D17E540,AudioICIf_SendData,304,◆,HIT,formula;in_bounds,evidence_path,,08c-audio/section_r3.md §5.1；evidence/dis_ios_transport.log（file 0x7F3D50 BL 链）
+09h-audio\rows.csv,AUD2-0247,WF11,13_postboot3_r_2.bin,0x14AD88,0x1_216C0D88,0x4_216C0D88,convAudioBitrate:96–128k,48,◆,HIT,formula;in_bounds,evidence_path;component_file,,evidence/dis_pb3_bitrate.log（0x14AD88-0x14ADA8）
+09h-audio\rows.csv,AUD2-0218,WF11,compress_pr_app.bin,0x3E1D0C,0x1_1CE17D0C,0x4_1CE17D0C,CRUS:0x400,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/crus_write_calls.csv（call_off=4070668, func_off=4070528）；本表 §4 复核"
+09h-audio\rows.csv,AUD2-0170,WF11,compress_pr_app.bin,0x3E11D4,0x1_1CE171D4,0x4_1CE171D4,CRUS:0x740,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/crus_write_calls.csv（call_off=4067796, func_off=4067616）；本表 §4 复核"
+09h-audio\rows.csv,AUD2-0211,WF11,compress_pr_app.bin,0x3E1AB4,0x1_1CE17AB4,0x4_1CE17AB4,CRUS:0x319,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/crus_write_calls.csv（call_off=4070068, func_off=4069856）；本表 §4 复核"
+09h-audio\rows.csv,AUD2-0177,WF11,compress_pr_app.bin,0x3E1228,0x1_1CE17228,0x4_1CE17228,CRUS:0x891,4,◆,HIT,formula;in_bounds,evidence_path,,"08c-audio/evidence/crus_write_calls.csv（call_off=4067880, func_off=4067616）；本表 §4 复核"
+09i-usb\rows.csv,USB2-0028,WF13,kernel/libcomposite,,,,,,◆,MIXED,,evidence_path,,work\oss\panasonic\linux-4.19.124/drivers/usb/gadget/composite.c:690-733；work\oss\panasonic\linux-4.19.124/include/uapi/linux/usb/ch9.h:1082
+09i-usb\rows.csv,USB2-0107,WF13,analysis/comps/11_postboot5_r.bin,0xfd1b8,,,,4,◆,HIT,in_bounds,evidence_path,,analysis/comps/11_postboot5_r.bin 0xfd1b8-0xfd1d8
+09i-usb\rows.csv,USB2-0011,WF13,kernel/libcomposite + usbd 身份结构,,,,,,◆,MIXED,,evidence_path,,work\oss\panasonic\linux-4.19.124/drivers/usb/gadget/configfs.c:1358-1374；work\oss\panasonic\linux-4.19.124/drivers/usb/gadget/composite.c:1
+09i-usb\rows.csv,USB2-0100,WF13,analysis/comps/11_postboot5_r.bin,0x108320,,,,0x100,◆,HIT,in_bounds,evidence_path,,analysis/comps/11_postboot5_r.bin 0x10882c-0x108834、0x108320-；work/ptpopcode/config_result.json（import_rc=0x2001）
+09i-usb\rows.csv,USB2-0021,WF13,usbgadget 脚本,,,,,,◆,MIXED,,evidence_path,,"work\oss\panasonic\linux-4.19.124/drivers/usb/gadget/composite.c:481；work/unpacked/rootfs0/tree/etc/init.d/usbgadget:49,137-140"
+09i-usb\rows.csv,USB2-0026,WF13,kernel/libcomposite,,,,,,◆,MIXED,,evidence_path,,work\oss\panasonic\linux-4.19.124/drivers/usb/gadget/composite.c:642-654（含日文注释）
+09i-usb\rows.csv,USB2-0059,WF13,work/unpacked/rootfs1/tree/usr/pvc/bin/ptpip,0x4730,0x404730,,,8,◆,MIXED,,evidence_path,,ptpip VA 0x404730-0x404774（file 0x4730）；analysis/443-data/09i-usb/evidence/ptpip_handlers.txt:783-803
+09i-usb\rows.csv,USB2-0043,WF13,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd,0x8980,0x408980,,,4,◆,MIXED,,evidence_path,,"work\oss\panasonic\linux-4.19.124/include/uapi/linux/usb/functionfs.h:33-43；analysis/443-data/09i-usb/evidence/ffs_descriptors.txt:7,52,97"
+09j-pmic\rows.csv,PMU2-0076,WF04,compress_pr_app.bin,0x0,0x1_1CA36000,0x4_1CA36000,PD_SEMANTICS_GROUPS,0,◇,HIT,formula;in_bounds,,,08a rows HW-2030/BOOT-2006；本表 PMU2-0030..0061/PMU2-0074..0080
+09j-pmic\rows.csv,PMU2-0152,WF04,vmlinux,0x0,,,KERNEL_PMIC,0,◆,HIT,in_bounds,evidence_path,,work/unpacked/kernel/kallsyms.csv；work/unpacked/kernel/DRIVER_INVENTORY.md
+09j-pmic\rows.csv,PMU2-0034,WF04,compress_pr_app.bin,0x1d2d2b0,0x1_1E7632B0,0x4_1E7632B0,PD_NAME_TABLE,10,◆,HIT,formula;in_bounds,evidence_path_missing,,08a-pmic/evidence/app_pd_names.csv:pd4；09j evidence/app_pd_name_ptrs.txt:slot4
+09j-pmic\rows.csv,PMU2-0021,WF04,compress_pr_app.bin,0xAF3798,0x1_1D529798,0x4_1D529798,PMU_ERR_TIMEOUT,8,◆,HIT,formula;in_bounds,evidence_path_missing,,08a evidence/app_dd_pmu_region.dis；08a rows HW-2023
+09j-pmic\rows.csv,PMU2-0057,WF04,compress_pr_app.bin,0x1d2d440,0x1_1E763440,0x4_1E763440,PD_NAME_TABLE,4,◆,HIT,formula;in_bounds,evidence_path_missing,,08a-pmic/evidence/app_pd_names.csv:pd27；09j evidence/app_pd_name_ptrs.txt:slot27
+09j-pmic\rows.csv,PMU2-0141,WF04,MMIO,0x0,0x0DFF7000,0x0DFF7000,I2C_3_BASE,4,◇,NA,,,,08a rows HW-2208；本表 PMU2-0140；CANON §3 MMIO 规则
+09j-pmic\rows.csv,PMU2-0017,WF04,01_loader1.bin,0x285C,0x820205C,0x820205C,PMU_ACK_WAIT,0xC,◆,HIT,formula;in_bounds,evidence_path;component_file,,work/loader1_a64_full.dis 08202058-08202068
+09j-pmic\rows.csv,PMU2-0106,WF02,01_loader1.bin,0x1484,0x8200C84,0x8200C84,0x0DFF4004_SRC,16,◆,HIT,formula;in_bounds,evidence_path;component_file,,work/loader1_a64_full.dis 08200C80-08200C94
+09k-awb\rows.csv,AWB2-0020,WF07,compress_pr_app.bin,0x430000,0x1_1CE66000,0x4_1CE66000,,,◆,HIT,formula;in_bounds,evidence_path,,analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+09k-awb\rows.csv,AWB2-0001,WF07,18_eep_fix.bin,0x300,0x1_0F870300,0x4_0F870300,,0x6C,◆,HIT,in_bounds,evidence_path;component_file,,R443 09k §1；本表实测 analysis/comps/18_eep_fix.bin@0x300；evidence/curve_analysis.csv
+09k-awb\rows.csv,AWB2-0042,WF07,compress_pr_app.bin,0xEC6EF0,0x1_1D8FCEF0,0x4_1D8FCEF0,,0x40,◆,HIT,formula;in_bounds,,,反汇编实测@0xEC6EF0-0xEC7360；R443 09k §3.2
+09k-awb\rows.csv,AWB2-0058,WF07,07_postboot1_r.bin,0x3E8B18,0x1_1F19EB18,,,0x10,◆,HIT,formula;in_bounds,component_file,,本表解析 30 个指针（image 0x1A9C80..0x1A9D68）+ P4+0x3E8BDC 的 30×u16
+09k-awb\rows.csv,AWB2-0050,WF02,07_postboot1_r.bin,0x0,0x1_20F96000,0x4_20F96000,,0x38,◆,HIT,formula;in_bounds,evidence_path;component_file,,本表实测 analysis/comps/07_postboot1_r.bin[0:0x38]；R178 §⑤
+09k-awb\rows.csv,AWB2-0056,WF07,07_postboot1_r.bin,0x35FA40,0x1_1F115A40,,,0x14,◆,HIT,formula;in_bounds,component_file,,"本表实测 postboot1@0x35FA40；目录项 0x362238={6,0x1_1F115A40,0}"
+09k-awb\rows.csv,AWB2-0055,WF07,07_postboot1_r.bin,0x3621D0,0x1_1F1181D0,,,0x138,◆,HIT,formula;in_bounds,component_file,,本表实测 postboot1@0x3621D0（36 个 u64 逐项）；R443 09k §4.2
+09k-awb\rows.csv,AWB2-0066,WF07,07_postboot1_r.bin,0x1040,0x1_20F97040,,,0x60,◆,HIT,formula;in_bounds,component_file,,本表反汇编@0x1040-0x10B0；R178 §⑤(c)
+09l-sw\rows.csv,SW4-0117,WF14,rtos.bin,0x3DFD4,0x1_0F963FD4,0x4_0F963FD4,ESR_EL1,4,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/unpacked/rtos/rtos.dis:44317；evidence/svc_sites.csv
+09l-sw\rows.csv,SW4-0071,WF14,rtos.bin,0x33A88,0x1_0F959A88,0x4_0F959A88,x16,4,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/unpacked/rtos/rtos.dis:33778；evidence/svc_sites.csv；work/tkernel_census/svc_modules.csv:43
+09l-sw\rows.csv,SW4-0233,WF14,iefwcpuiccdrv.ko,,,,,,◆,NA,,,,R145 §2.1/§2.3；R394 §④
+09l-sw\rows.csv,SW4-0297,WF17,external module VA 0x11FC/11CE/11CF/11D2,,0x1_1FC22020,0x4_1FC22020,handler 0x1_1FC22020,,◆,MIXED,,evidence_path,,work/hj_cmdtable_dump.txt idx 0；R372 §③/§④
+09l-sw\rows.csv,SW4-0058,WF14,rtos.bin,0x338E8,0x1_0F9598E8,0x4_0F9598E8,x16,4,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/unpacked/rtos/rtos.dis:33674；evidence/svc_sites.csv；work/tkernel_census/svc_modules.csv:110
+09l-sw\rows.csv,SW4-0064,WF14,rtos.bin,0x339A8,0x1_0F9599A8,0x4_0F9599A8,x16,4,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/unpacked/rtos/rtos.dis:33722；evidence/svc_sites.csv；work/tkernel_census/svc_modules.csv:127
+09l-sw\rows.csv,SW4-0119,WF14,rtos.bin,0x3E7C0,0x1_0F9647C0,0x4_0F9647C0,ESR_EL1,4,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/unpacked/rtos/rtos.dis:44824；evidence/svc_sites.csv
+09l-sw\rows.csv,SW4-0110,WF14,rtos.bin,0x3A064,0x1_0F960064,0x4_0F960064,ESR_EL1,4,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/unpacked/rtos/rtos.dis:40272；evidence/svc_sites.csv
+09l-sw\rows.csv,SW4-0011,WF14,rtos.bin,0x3475C,0x1_0F95A75C,0x4_0F95A75C,w17,16,◆,HIT,formula;in_bounds,evidence_path,,work/unpacked/rtos/rtos.dis @0x10F95A75C–0x10F95A764；字面量 0x34CB0
+09l-sw\rows.csv,SW4-0005,WF14,rtos.bin,0x34278,0x1_0F95A278,0x4_0F95A278,ICC_EOIR1_EL1,36,◆,HIT,formula;in_bounds,evidence_path,,R425 §2.4；work/unpacked/rtos/rtos.dis @0x10F95A278（file 0x34278）
+09l-sw\rows.csv,SW4-0226,WF17,11_postboot5_r.bin（A4 槽）,,,,reply[1029],,◆,MIXED,,evidence_path;component_file,,work/patch5c/magic5c.py:13–16/69–73；HANDOVER/H2-调试通道.md §二
+09l-sw\rows.csv,SW4-0022,WF14,rtos.bin,0x33468,0x1_0F959468,0x4_0F959468,x16,4,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/unpacked/rtos/rtos.dis:33386；evidence/svc_sites.csv；work/tkernel_census/svc_modules.csv:49
+09m-misc\rows.csv,MISC-0029,WF02,05_program.bin,0x100,,,,4,◆,HIT,in_bounds,component_file,,本表复核（strings 0 命中）；R151 §④；R173 §⑤-5
+09m-misc\rows.csv,MISC-0099,WF11,25_music.bin,,,,,,◇,MIXED,,component_file,,推断依据：本表四段长度 + 0x80 静音；无文件头，采样率/声道未由头确认
+09m-misc\rows.csv,MISC-0082,WF10,27_osddata.bin,,,,,,◆,MIXED,,evidence_path;component_file,,本表复核 evidence/explore2.py；27_osddata.bin
+09m-misc\rows.csv,MISC-0116,WF12,49_grid_data.bin,,,,,,◇,MIXED,,component_file,,"本表算术复核；R152 §""grid_data 2.6 新增"""
+09m-misc\rows.csv,MISC-0028,WF02,07_image7.bin,0x463F0,,,,7172,◆,HIT,in_bounds,evidence_path,,本表复核 evidence/image7_final.py
+09m-misc\rows.csv,MISC-0084,WF10,27_osddata.bin,0x0,,,,1048576,◆,HIT,in_bounds,evidence_path;component_file,,本表复核 evidence/osddata_deep.py
+09m-misc\rows.csv,MISC-0048,WF10,26_osdover.bin,0x5B,,,,138,◆,HIT,in_bounds,evidence_path;component_file,,本表复核 evidence/fdl_parse2.py；26_osdover.bin:0x5B
+09m-misc\rows.csv,MISC-0005,WF01,S5m2XV27.bin,0x9407C00,,,,2228224,◆,HIT,in_bounds,evidence_path,,本表复核 evidence/upd_fdl_builtin.py；fw/S5m2XV27.bin:0x2EC+41*92
+09n-exif\rows.csv,EXIF2-0148,WF08,compress_pr_app.bin（RTOS app）,0xD81174,0x1_1D7B7174,0x4_1D7B7174,,32,◆,HIT,formula;in_bounds,evidence_path,,R271 §3.2/§5.1；本表实测；work/compress_pr_app.bin@0xD81174
+09n-exif\rows.csv,EXIF2-0052,WF08,compress_pr_app.bin（RTOS app）,0x99B3B4,0x1_1D3D13B4,0x4_1D3D13B4,,12,◆,HIT,formula;in_bounds,evidence_path,,本表复跑 parse_meta_writer.py；work/compress_pr_app.bin@0x99B3B4；09n-exif/evidence/meta_writer_fields.csv:47
+09n-exif\rows.csv,EXIF2-0172,WF08,compress_pr_app.bin（RTOS app）,0x758570,0x1_1D18E570,0x4_1D18E570,,620,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/compress_pr_app.bin@0x758570；evidence/app_dis_758530.txt
+09n-exif\rows.csv,EXIF2-0102,WF08,compress_pr_app.bin（RTOS app）,0x8339B8,0x1_1D2699B8,0x4_1D2699B8,,2,◆,HIT,formula;in_bounds,evidence_path,,本表实测；work/compress_pr_app.bin@0x8339B8（写 +0x00A）；evidence/dis_833900_833d30.txt
+09n-exif\rows.csv,EXIF2-0162,WF08,07_postboot1_r.bin（RTOS）,0x315FA8,0x1_1F0CBFA8,0x4_1F0CBFA8,,4428,◆,HIT,formula;in_bounds,component_file,,本表实测；07_postboot1_r.bin@0x315FA8；parse_tiff_template.py
+09n-exif\rows.csv,EXIF2-0011,WF08,compress_pr_app.bin（RTOS app）,0x99AE94,0x1_1D3D0E94,0x4_1D3D0E94,,12,◆,HIT,formula;in_bounds,evidence_path,,本表复跑 parse_meta_writer.py；work/compress_pr_app.bin@0x99AE94；09n-exif/evidence/meta_writer_fields.csv:6
+09n-exif\rows.csv,EXIF2-0163,WF08,07_postboot1_r.bin（RTOS）,0x567940,0x1_1F31D940,0x4_1F31D940,,12,◆,HIT,formula;in_bounds,evidence_path;component_file,,本表实测；07_postboot1_r.bin@0x567940；evidence/jpeg_templates.csv
+09n-exif\rows.csv,EXIF2-0095,WF08,compress_pr_app.bin（RTOS app）,0x99B914,0x1_1D3D1914,0x4_1D3D1914,,12,◆,HIT,formula;in_bounds,evidence_path,,本表复跑 parse_meta_writer.py；work/compress_pr_app.bin@0x99B914；09n-exif/evidence/meta_writer_fields.csv:90
+09n-exif\rows.csv,EXIF2-0178,WF08,09_postboot3_r.bin（RTOS）,0x4B9BE0,0x1_1F8CFBE0,0x4_1F8CFBE0,,24,◆,HIT,formula;in_bounds,component_file,,本表实测；09_postboot3_r.bin@0x4B9BE0；B3 数据 @0x89B4E0
+09o-sensor\rows.csv,SEN4-0233,WF05,compress_pr_app.bin,0x209ECB8,0x1_1EAD4CB8,0x4_1EAD4CB8,MQ_GROUP[16],16,◆,HIT,formula;in_bounds,evidence_path,,本表复核；work/videopipe/05_TABLES_INVENTORY.md §7.1 L973-1004；work/compress_pr_app.bin:0x209ECB8、0x209EF18
+09o-sensor\rows.csv,SEN4-0093,WF05,compress_pr_app.bin,0x20C4F28,0x1_1EAFAF28,0x4_1EAFAF28,TG_VFR[19],24,◆,HIT,formula;in_bounds,evidence_path,,本表复核；09o-sensor/evidence/evidence.txt §4.2 VFR[19]；work/videopipe/01_SENSOR_SDM.md §E.3；work/compress_pr_app.bin:0x20C4F28
+09o-sensor\rows.csv,SEN4-0266,WF06,CNR（eep_fix 0xE71E）,0xE71E,,,CNR_H_COEF,2,◆,MIXED,,evidence_path,,analysis/190 §9.4；analysis/236-g-色彩管线.md §9.4 L532-547；18_eep_fix.bin:0xE71E（直读 128）
+09o-sensor\rows.csv,SEN4-0019,WF05,compress_pr_app.bin,0x20C35A0,0x1_1EAF95A0,0x4_1EAF95A0,SDM[id=15]（slot=6）,192,◆,HIT,formula;in_bounds,evidence_path,,本表复核；09o-sensor/evidence/evidence.txt §2；work/videopipe/01_SENSOR_SDM.md §5.2 L653-710、§5.3 L726-751；work/compress_pr_app.bin:0x20C35A0（指针表 
+09o-sensor\rows.csv,SEN4-0268,WF06,compress_pr_app.bin,0x801C10,0x1_1D237C10,0x4_1D237C10,CNR reader 0x1_1D237C10,956,◆,HIT,formula;in_bounds,evidence_path,,analysis/236-g-色彩管线.md §9.8 L576-581；work/compress_pr_app.bin:0x801C10
+09o-sensor\rows.csv,SEN4-0224,WF05,compress_pr_app.bin,0x209EC28,0x1_1EAD4C28,0x4_1EAD4C28,MQ_GROUP[7],16,◆,HIT,formula;in_bounds,evidence_path,,本表复核；work/videopipe/05_TABLES_INVENTORY.md §7.1 L973-1004；work/compress_pr_app.bin:0x209EC28、0x20A15B8
+09o-sensor\rows.csv,SEN4-0158,WF05,compress_pr_app.bin,0x20C5540,0x1_1EAFB540,0x4_1EAFB540,TG_VFR[84],24,◆,HIT,formula;in_bounds,evidence_path,,本表复核；09o-sensor/evidence/evidence.txt §4.2 VFR[84]；work/videopipe/01_SENSOR_SDM.md §E.3；work/compress_pr_app.bin:0x20C5540
+09o-sensor\rows.csv,SEN4-0040,WF05,compress_pr_app.bin,0x981EB0,0x1_1D3B7EB0,0x4_1D3B7EB0,H 换算回调组,8,◆,HIT,formula;in_bounds,evidence_path,,本表复核；09o-sensor/evidence/evidence.txt §8.1；work/videopipe/01_SENSOR_SDM.md §8.1 L1418-1424；work/compress_pr_app.bin:0x981EB0
+09o-sensor\rows.csv,SEN4-0137,WF05,compress_pr_app.bin,0x20C5348,0x1_1EAFB348,0x4_1EAFB348,TG_VFR[63],24,◆,HIT,formula;in_bounds,evidence_path,,本表复核；09o-sensor/evidence/evidence.txt §4.2 VFR[63]；work/videopipe/01_SENSOR_SDM.md §E.3；work/compress_pr_app.bin:0x20C5348
+09o-sensor\rows.csv,SEN4-0037,WF05,compress_pr_app.bin,0x8AE420,0x1_1D2E4420,0x4_1D2E4420,,40,◆,HIT,formula;in_bounds,evidence_path,,本表复核；09o-sensor/evidence/evidence.txt §2；work/videopipe/01_SENSOR_SDM.md §5.7 L949-960、§A.5 L1693-1708；work/compress_pr_app.bin:0x8AE420
+09o-sensor\rows.csv,SEN4-0098,WF05,compress_pr_app.bin,0x20C4FA0,0x1_1EAFAFA0,0x4_1EAFAFA0,TG_VFR[24],24,◆,HIT,formula;in_bounds,evidence_path,,本表复核；09o-sensor/evidence/evidence.txt §4.2 VFR[24]；work/videopipe/01_SENSOR_SDM.md §E.3；work/compress_pr_app.bin:0x20C4FA0

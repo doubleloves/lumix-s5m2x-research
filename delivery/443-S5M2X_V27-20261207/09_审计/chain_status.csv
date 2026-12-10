@@ -1,0 +1,18 @@
+chain_id,workflow,entry,terminal,status,missing_link,severity,closure,evidence
+C01,WF01,UPD 头/58 记录,loader1 装载 program#0-7,◐ 部分,loader1 的 T1/T2 在真机未逐项观测；emulator 直接装载，绕过 U-Boot booti,P1,真机 UART/loader1 只读日志或 QEMU T1/T2 trace,09d/10a
+C02,WF02,loader1/BootROM,kernel 入口 + init,◐ 部分,booti 重定位/入口 0x4_0368_0000 仅 GPL 源码+静态，无真机 boot log；emulator 不走 booti,P1,真机 UART boot log / emulator 走 U-Boot booti,09d;445
+C03,WF03,DDR 映射,Linux/RTOS 共享内存,◐ 部分,CMA/SMU/共享块运行期地址未全量读回；T2 描述块仅静态,P2,service snap 0x4_0D700000/0x4_AC000000,03/09a
+C04,WF04,PMU/BootROM,PD 上电/时钟门控,◐ 部分,PD 顺序运行期只读静态；CCU 50 个非零门控语义未映射,P1,service page 0xD152000 + PD runtime,448
+C05,WF05,IMX410/PDAF,SDM/TG/ISP 输入,◐ 部分,传感器 live 帧/曝光未读；SDM tail 4 项语义未定,P1,S5M2_SEN_RAW_FRAME 或真机 live,09o
+C06,WF06,ISP 输入,YUV/RGB 输出,◐ 部分,B2B/B2R/LTM/R2Y/RSZ 块图与色彩表（CC0/gamma/LUT/RCG）已静态；ISP per-mode live 与 IPU 仍未闭环,P1,service page 0x16000C00 + ISP 表,03/09o
+C07,WF07,PDAF/AF 统计,镜头 AF 执行,◐ 部分,AFFace 载荷/镜头能力表/0x5C22 未解；live AF 未采,P1,live AF hook + CSIO8 帧,09e/07-af
+C08,WF08,sensor/ISP,JPEG/RW2 文件,◐ 部分,已有真实 JPEG/RW2/MakerNote；缺 DNG 写出、动态 IFD0、89 字段完整映射,P2,拍 JPEG/RW2 + PTP/读卡器,09n
+C09,WF09,ISP YUV,编码码流/文件,◐ 部分,已有 3 种文件终端 + postboot3 VCL/RTOS R_RCM/NoC 静态链；RCM/MCE 窗口为 NoC 运行期映射（无编译期基址），下一步解析 rtos +0x33000 SVC 表取实参,P0,live RCP/环 + MCE/RCM 探测,09g
+C10,WF10,VIF/DISP 输入,LCD/HDMI 输出,◐ 部分,OVSIZE/OHSIZE 已解；VIF crop w/缓冲内容未 live；HDMI 未验,P0,live VIF D + DISP buffer + HDMI,445/448
+C11,WF11,AVIO,Codec/I2S 输出,◐ 部分,已有 AAC 48k/2ch 与 4ch 24-bit LPCM 终端；AVIO/Codec 寄存器 live 未采,P1,live AVIO/Codec + 播放测试,09h/11-audio
+C12,WF12,SD/NAND,DFS/rootfs 文件,◐ 部分,sdd.ko/DFS 静态完整；无 live mount/read/err 路径,P2,live SD + DFS 命令,09a
+C13,WF13,USB 设备,PTP/网络对象,◐ 部分,DeviceInfo/描述符已 live；GetStorageIDs/GetObject 未完成；PTP/IP 未验,P2,PTP GetObjectHandles/Object,13/09i
+C14,WF14,RTOS 任务,ICC/IPCU 服务,◐ 部分,任务表静态；SVC 4 码差异；无 live 任务/IPC trace,P2,RTOS trace/0x48 任务态,09l
+C15,WF15,Linux init,psm/daemon 服务,◐ 部分,rootfs 文件静态；无 live 进程/HTTP/DFS 状态,P2,normal mode PTP/网络或 UART shell,09b
+C16,WF16,UPD 更新器,NAND 写入/回滚,✗ 断链,无真实端到端更新/回滚；policy=1 盲刷未动态验证,P0,合法 UPD 升级 + 回滚一次,09c/335
+C17,WF17,HJ Shell/SVC,调试读原语,◐ 部分,0x5C/0x48 只读已用；0x48 高层语义/服务模式帧未全解,P2,service 0x48 多帧测试,09l

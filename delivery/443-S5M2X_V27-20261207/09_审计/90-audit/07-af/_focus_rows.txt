@@ -1,0 +1,1447 @@
+##### GROUP AMB #####
+AWB2-0013 | A/B 物理量纲结论 | compress_pr_app.bin | 0x4356B0 | 0x1F0 | 0x1_1CE6B6B0 | 0x4_1CE6B6B0 |  |  | A=temp[0], B=temp[1] | ◇
+   MEAN: 结论：A/B 不是色温、也不是增益，而是 AWB 内部 2 分量色度坐标 temp[2]；B 轴通过描述符 mired 映射成 CCT（0x435240→0x4353A0），A 轴是 locus 的正交/tint 轴（0x4356B0 残差）；实际 R/B 增益再由 temp 仿射得到（0x435AC0/0x4406A0）。原始比值公式（R/G、B/G 或 G/R…）仍未静态钉死，见 §5 ○
+   EVID: 本表 AWB2-0003~0012 的交叉验证；R443 09k §1.6
+   TAGS: awb;dimension;conclusion
+AF-0725 | 色温→增益曲线（eep_fix） | 18_eep_fix.bin | 0x32C | 0x4 | 0x1_0F87032C | 0x4_0F87032C |  |  | 2060/2054 | ◇
+   MEAN: 曲线第 12 项（5000K）那一对 u16；另有独立 getter 直接读该对并原样返回（file 0x439108 与 0x43B5A8），说明此对另有“固定参考对”用途（○ 语义）
+   EVID: analysis/443-data/08e-awb/evidence/scan_eep_offsets2.py；反汇编 0x439108/0x43B5A8
+   TAGS: awb;eep;pair
+AWB2-0022 | AWB BM 层（awb_bm.c / awb_bm_task.c） | compress_pr_app.bin | 0x437a90 |  | 0x1_1CE6DA90 | 0x4_1CE6DA90 |  |  | 0x437A90-0x439E00 | ◆
+   MEAN: AWB BM 层（awb_bm.c / awb_bm_task.c）：Awb_Bm_GetTemp 函数体 0x437A90；DivideColorZone/JudgeOutdoorish 名字槽 0x437A50/0x437A70；awb_bm_task.c 槽 0x438368/0x438558/0x438738。BM 统计→色温候选：0x437A90 起读 BM 结果结构并按 (Δ通道/Δ亮度) 做 Q16 斜率与截距，写回结果结构 +0x10/+0x14——这是 temp[2] 的上游来源之一；任务侧三处槽表明 BM 有独立 task
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;bm;temp
+AF-0733 | R2Y CC0 控制 | compress_pr_app.bin | 0xE89B00 |  | 0x1_1D8BFB00 | 0x4_1D8BFB00 | 0x16300080 | [31:0] |  | ◇
+   MEAN: CC0 （色矩阵0/WB 形成级）控制寄存器。本行 file_offset 为 app 寄存器映射表条目；写入者 ○
+   EVID: work/compress_pr_app.bin 内 IO 寄存器名表（16 B/条 {u64 addr,u64 name*}）；analysis/443-data/08e-awb/evidence/io_regmap.csv
+   TAGS: r2y;wb;register
+AF-0734 | R2Y CC0 系数 | compress_pr_app.bin | 0xE89B18 |  | 0x1_1D8BFB18 | 0x4_1D8BFB18 | 0x163000a0 | [31:0] |  | ◇
+   MEAN: CC0 系数 K[0..4] @0xA0/A4/A8/AC/B0；参数源为每条 Photo Style 记录 +0x00 （R152 §3.1）。映射表条目，写入者 ○
+   EVID: work/compress_pr_app.bin 内 IO 寄存器名表（16 B/条 {u64 addr,u64 name*}）；analysis/443-data/08e-awb/evidence/io_regmap.csv
+   TAGS: r2y;wb;register
+AF-0735 | R2Y CC0 偏移/增益 | compress_pr_app.bin | 0xE89B68 |  | 0x1_1D8BFB68 | 0x4_1D8BFB68 | 0x163000c0 | [31:0] |  | ◇
+   MEAN: CC0 Yb 偏移 0/1 @0xC0/C4；Yb 增益 0/1 @0xC8/CC；Yb 边界 0/1 @0xD0/D4。映射表条目，写入者 ○
+   EVID: work/compress_pr_app.bin 内 IO 寄存器名表（16 B/条 {u64 addr,u64 name*}）；analysis/443-data/08e-awb/evidence/io_regmap.csv
+   TAGS: r2y;wb;register
+AWB2-0041 | WBGA 32 位寄存器装两路 16 位增益 | compress_pr_app.bin | 0x587C98 | 0x1C | 0x1_1CFBDC98 | 0x4_1CFBDC98 | 0x16300048/0x4C | [15:0]+[31:16] | WBGA0=[0x48]=lo(d6)|hi(ee)<<16；WBGA1=[0x4C]=lo(f0)|hi(f2)<<16 | ◇
+   MEAN: R2Y 上下文填充函数 0x587B00 对 +0x48/+0x4A、+0x4C/+0x4E 分别写两个 u16（源 x19+0xd6/0xee/0xf0/0xf2）——与冲刷端把 +0x48/+0x4C 当 u32 读一致，说明 WBGA 寄存器是 32 位打包两路 16 位增益（◇ 打包语义待动态确认）
+   EVID: 反汇编实测@0x587C98-0x587CB4；冲刷端@0xE893D4/0xE89414
+   TAGS: r2y;wbga;packed;gain
+AWB2-0045 | R2Y 上下文全局指针 | compress_pr_app.bin | 0x587FC0 | 8 | 0x1_1CFBDFC0 | 0x4_1CFBDFC0 |  |  | 0x1_15D96BC0 | ◇
+   MEAN: 参数上下文固定全局指针 0x1_15D96BC0（字面量槽 0x587FC0；函数 0x587B00 用 adrp 0x1CFBD000 + ldr #0xFC0 取得）。该上下文在 +0x48..+0x74 的布局与 R2Y 冲刷端完全一致，故推定为 R2Y 参数上下文/镜像块（◇ 身份待动态确认）
+   EVID: 本表实测 work/compress_pr_app.bin +0x587FC0；反汇编@0x587B18-0x587B20
+   TAGS: r2y;context;global
+AF-0744 | WB 参数块来源 | compress_pr_app.bin |  |  |  |  |  |  |  | ○
+   MEAN: 参数块 +0x40..0x74 与 R2Y 寄存器 0x16300040..0x16300074 一一对应（OFST/WBGA/WBLV），说明上层只需填“寄存器镜像块”；填块函数未静态钉死（○）
+   EVID: 反汇编推断（参数块偏移=寄存器偏移）
+   TAGS: r2y;wb;param-block;flow
+AF2-0007 | AF 区域 | compress_pr_app.bin |  |  |  |  |  |  |  | ◇
+   MEAN: 区域/组/全屏；具体网格待定位
+   EVID: R351
+   TAGS: af;area;flow
+AF-0755 | AWB 统计合并 | compress_pr_app.bin | 0x1D067D0 |  | 0x1_1E73C7D0 | 0x4_1E73C7D0 |  |  |  | ◆
+   MEAN: 串 use CAM_Bm_CopyAeAwbBm() 与 CAM_BM_MergeAeAwb （0x1D06AD0）：AE/AWB 的 BM 统计块拷贝/合并接口名（实现地址 ○）
+   EVID: work/compress_pr_app.strings.txt
+   TAGS: ce;stat;merge
+AF-0013 | AE 测光 | compress_pr_app.bin |  |  |  |  |  |  |  | ◇
+   MEAN: 测光模式/权重表→曝光表（快门/ISO/光圈）；具体表地址待定位
+   EVID: R379
+   TAGS: ae;metering;flow
+AF-0014 | AWB 增益 | compress_pr_app.bin |  |  |  |  |  |  |  | ◇
+   MEAN: 色温/白平衡增益进入 R2Y WB/CC0；具体增益表待定位
+   EVID: R236-g；R378
+   TAGS: awb;gain;flow
+AF-0763 | AWB 参数指针表 | compress_pr_app.bin | 0x1CB8298 | 0x78 | 0x1_1E6EE298 | 0x4_1E6EE298 |  |  | u64[]→0x10F8502xx | ◇
+   MEAN: awb_adjust.c 引用的参数块指针数组（目标 0x10F850200-0x10F8507xx，步长 0x20）；该区在 eep 副本 0x10F870000 之下 0x20000，性质 ○（候选：RTOS 侧共享参数块）
+   EVID: analysis/443-data/08e-awb/evidence/scan_app_literals.py；0x433690/0x434CF0 引用
+   TAGS: awb;adjust;ptr-array
+AF-0764 | AWB 曲线读取点 | 18_eep_fix.bin | 0x384 | 0x6 | 0x1_0F870384 | 0x4_0F870384 |  |  | 1669/1677 | ◇
+   MEAN: eep_fix+0x384 起 6 个 u16 （1669,1677,2136,2095,2227,2142）被 AWB 代码按固定偏移读取（0x43aea0 等），与曲线表中段值重复 → 疑为 AWB 参考点/默认值（○）
+   EVID: analysis/443-data/08e-awb/evidence/scan_eep_offsets2.py；本表实测 eep 内容
+   TAGS: awb;eep;reference
+AF-0765 | AWB eep 参数面 | 18_eep_fix.bin | 0x3C0 | 0x24 | 0x1_0F8703C0 | 0x4_0F8703C0 |  |  | 16×u16 | ◆
+   MEAN: eep+0x3C0-0x3E2 共 16 个 u16 被 AWB （awb_*.c）按偏移成对读取（0x43947c/0x4394ac/…/0x4395e0），是 AWB 第二组曲线/权重表（语义 ○）
+   EVID: analysis/443-data/08e-awb/evidence/scan_eep_offsets2.py
+   TAGS: awb;eep;table2
+AF-0766 | AWB eep 参数面 | 18_eep_fix.bin | 0x44C | 0x10 | 0x1_0F87044C | 0x4_0F87044C |  |  | 8×u16 | ◆
+   MEAN: eep+0x44C-0x45A 8 个 u16 （awb_adjust 区 0x434090/0x434620 成对读取）——AWB 调整/收敛阈值候选
+   EVID: analysis/443-data/08e-awb/evidence/scan_eep_offsets2.py
+   TAGS: awb;eep;threshold
+AF-0767 | AWB eep 参数面 | 18_eep_fix.bin | 0xC00 | 0x20 | 0x1_0F870C00 | 0x4_0F870C00 |  |  | 16×u16 | ◆
+   MEAN: eep+0xC00-0xC1E 16 个 u16 被 0x4404b8-0x440580 连续成对读取（awb_gain/awb_limit 区）——AWB 增益/限制参数候选
+   EVID: analysis/443-data/08e-awb/evidence/scan_eep_offsets2.py
+   TAGS: awb;eep;gain
+AF-0768 | AWB eep 参数面 | 18_eep_fix.bin | 0x690 | 0x6 | 0x1_0F870690 | 0x4_0F870690 |  |  | u16×3 | ◇
+   MEAN: eep+0x690/0x692/0x694 被 0x442560-0x442744 多次读取（awb_merge_bm 区）——夜景/合并层阈值候选
+   EVID: analysis/443-data/08e-awb/evidence/scan_eep_offsets2.py
+   TAGS: awb;eep;merge
+AF-0769 | AWB eep 候选表 | 18_eep_fix.bin | 0x200 | 0x40 | 0x1_0F870200 | 0x4_0F870200 |  |  | 2×16×u16 | ◇
+   MEAN: eep+0x200/0x220 两条 16 项单调 u16 序列（1261→2966、996→2399），结构与 0x300 曲线同族；消费者未在本轮 AWB 代码区命中（○）
+   EVID: 本表实测；analysis/443-data/08e-awb/evidence/scan_temp_tables.py
+   TAGS: awb;eep;candidate
+AWB2-0063 | 50/60Hz 阈值缺失（反证） | 07_postboot1_r.bin | 0x0 |  |  |  |  |  | 0 处 50/60Hz 常量 | ◇
+   MEAN: 在 postboot1 全镜像（含资源）与 app/rtos 中均未找到 50Hz/60Hz 字串或成对的 50/60 判断常量；ucFlickerRd 只有 0/1 状态位，没有频率数值或阈值比较——⇒ 检测算法/阈值不在本组件，候选在传感器/镜头 MCU 或 DSP，阈值仍 ○
+   EVID: 本表全串扫 + 全镜像常量扫描；08e §6；R443 09k §4.4
+   TAGS: flicker;threshold;absence;open
+AWB2-0064 | 闪烁检测消费者 | compress_pr_app.bin | 0x4FDCD0 | 0x100 | 0x1_1CF33CD0 | 0x4_1CF33CD0 |  |  | sDriveInfo.eFlicker=%d | ◇
+   MEAN: app 侧唯一 flicker 痕迹：DriveInfo 打印函数 0x4FDCD0 打印 sDriveInfo.eFlicker（与 eSensorMode/eCcdMode/eSyncMode/ulSyncOutFps 同函数）；app 只用该字段，不做检测。postboot1 侧把 ucFlickerRd 当 0/1 状态导出/显示 ⇒ 消费者是 DriveInfo/诊断链，非曝光量化闭环（◇）
+   EVID: 反汇编实测@0x4FDCD0；08e §6；R443 09k §4.4
+   TAGS: flicker;consumer;eflicker;driveinfo
+AF-0776 | 闪烁检测消费者 | 18_eep_fix.bin |  |  |  |  |  |  |  | ○
+   MEAN: 50/60Hz 检测结果消费链未静态钉死（○）：候选为 DriveInfo.eFlicker → 录音模式/快门防闪烁选择；以及 postboot1 自检错误码上报（FLICKER FREQ OVER/UNDER）
+   EVID: 本轮静态分析未闭环
+   TAGS: flicker;consumer;open;flow
+AF2-0014 | AE 测光 | compress_pr_app.bin |  |  |  |  |  |  |  | ○
+   MEAN: 多模式测光权重；表地址未定
+   EVID: R379
+   TAGS: ae;meter;flow
+AF2-0017 | 闪烁检测 | compress_pr_app.bin |  |  |  |  |  |  |  | ○
+   MEAN: 50/60 Hz 闪烁检测；未定位
+   EVID: R379
+   TAGS: ae;flicker;flow
+AF3-0002 | AE/AWB 与 PDAF 表 | compress_pr_app.bin | 0x14F3E30 | 416 | 0x1_1DF29E30 | 0x4_1DF29E30 |  |  | AE ISO 增益表 | ◆
+   MEAN: AE ISO 增益表：ISO 50–204800；8 B/项；增益码 ~6/stop，重复 ISO 为双增益/扩展档切换点（◇）
+   EVID: R379 §AE/AWB/PDAF 数据流
+   TAGS: ae;table
+AF3-0017 | AE/AWB 与 PDAF 表 | compress_pr_app.bin |  |  |  |  |  |  | PTP 测光模式 | ◇
+   MEAN: PTP 测光模式：0x020000B1，4 值 [1,2,0,3] = 多重/中央加权/点/高光加权（值↔菜单 ○）
+   EVID: R379
+   TAGS: ae;table;flow
+AWB2-0029 | AWB merge_bm 层（awb_merge_bm.c） | compress_pr_app.bin | 0x444d98 |  | 0x1_1CE7AD98 | 0x4_1CE7AD98 |  |  | 0x444D98-0x4452E0 | ◆
+   MEAN: AWB merge_bm 层（awb_merge_bm.c）：CalcCzStdDarkY / GetTemp / CalcSunsetColor / DivideColorZone / JudgeNightDarkCoef / JudgeSunsetColor；数据块 0x1CBB930(10×09) 等。夜景/日落/暗部合并层 6 个具名函数；配合 0x1CBB930 的 10×0x09 分区表，把 BM 统计按九宫/暗部再合并，输出的 temp 候选供 calc 层使用
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;merge-bm;night
+AF4-0295 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 350 |  |  | tag 0x01000013 |  | 350 B | ◇
+   MEAN: AF Info 标签 0x01000013 = AFFace，载荷 350 B：人脸数据（头部 e8 03 e8 03 02 00 …，疑似坐标/尺寸/置信）
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;afface
+AF4-0335 | 未决/方法 | — |  |  |  |  |  |  |  | ○
+   MEAN: 未决：AFS/AFC/MF 菜单值写进哪个字节未定；AF 主状态机只读翻译后的 cam+0xD38/cam+0xB92/cam+0xAA0/ctx+0x6F0
+   EVID: R351 §3.4/§12（未确认 #1）
+   TAGS: open;af-mode;flow
+AF4-0336 | 未决/方法 | — |  |  |  |  |  |  |  | ○
+   MEAN: 未决：支持 AF 的镜头 ID/能力表未定位（0x2AB 只回 ID 不足以让 AF 任务创建）
+   EVID: R226 §7.2（需抓全命令表）
+   TAGS: open;lens-id;flow
+
+##### GROUP GATE #####
+SEN4-0128 | TG VFR 记录 | compress_pr_app.bin | 0x20C5270 | 24 | 0x1_1EAFB270 | 0x4_1EAFB270 | TG_VFR[54] |  | mode=13 fps=4600 HD=639 HD2=622 VD=3266 linebase=200 p1=0x20BDCC8 p2=0x20C5C40 | ◆
+   MEAN: VFR 记录 #54：mode13 在 46.00fps 使用覆盖记录 p2 把时序改为 HD/HD2=639/622、VD=3266、linebase=200；p1=基础记录 0x20BDCC8（原 HD=625 VD=3200）
+   EVID: 本表复核；09o-sensor/evidence/evidence.txt §4.2 VFR[54]；work/videopipe/01_SENSOR_SDM.md §E.3；work/compress_pr_app.bin 0x20C5270
+   TAGS: tg;vfr;fps
+AF4-0061 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x3744c8 | 0 | 0x1_1CDAA4C8 | 0x4_1CDAA4C8 |  |  |  | ◆
+   MEAN: 特殊镜头分支：cam+0x14F8 == 0x101 才进 eep+0x5C40/0x5C7E 分支
+   EVID: 本表实测 0x3744C8-0x3744CC；R351 §6.1
+   TAGS: af;gate;cam14f8
+AF4-0063 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x3745a8 | 0 | 0x1_1CDAA5A8 | 0x4_1CDAA5A8 |  |  |  | ◆
+   MEAN: 默认门限：ldrh w3,[eep+0x5C26]（=800=F8.0）；F100 > 门限 → 返回 2
+   EVID: 本表实测 0x3745A8；eep 实测 0x5C26=800；R284
+   TAGS: af;gate;threshold
+AF4-0064 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x374510 | 0 | 0x1_1CDAA510 | 0x4_1CDAA510 |  |  |  | ◆
+   MEAN: 特殊门限 1：ldrh w3,[eep+0x5C40]（=1800=F18.0）
+   EVID: 本表实测 0x374510；eep 实测 0x5C40=1800；R285
+   TAGS: af;gate;threshold
+AF4-0065 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x374654 | 0 | 0x1_1CDAA654 | 0x4_1CDAA654 |  |  |  | ◆
+   MEAN: 特殊门限 2：ldrh w3,[eep+0x5C7E]（=1800=F18.0）
+   EVID: 本表实测 0x374654；eep 实测 0x5C7E=1800；R284
+   TAGS: af;gate;threshold
+AF4-0066 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x3745c0 | 0 | 0x1_1CDAA5C0 | 0x4_1CDAA5C0 |  |  |  | ◆
+   MEAN: 曝光参数 2 上限：ldrsh w3,[eep+0x5C42]（=1835）vs lens+0x2C；lens+0x2C>1835 → 返回 2
+   EVID: 本表实测 0x3745B8-0x3745C8；eep 实测 0x5C42=1835
+   TAGS: af;gate;exposure
+AF4-0067 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x3745cc | 0 | 0x1_1CDAA5CC | 0x4_1CDAA5CC |  |  |  | ◆
+   MEAN: 曝光参数 1 下限：ldrsh w0,[eep+0x5C46]（=0）vs lens+0x2A；0>lens+0x2A → 返回 2
+   EVID: 本表实测 0x3745CC-0x3745D4；eep 实测 0x5C46=0
+   TAGS: af;gate;exposure
+AF3-0026 | AE/AWB 与 PDAF 表 | compress_pr_app.bin | 0x374450 | 0 | 0x1_1CDAA450 | 0x4_1CDAA450 |  |  | 光圈门 | ◆
+   MEAN: 光圈门：读镜头+0x28 光圈编码→F 值表；F100>eep+0x5C26(800) 或 lens+0x2C>1835 返回 2
+   EVID: R379 §AE/AWB/PDAF 数据流
+   TAGS: ae;table
+AF4-0315 | EEP AF 参数 | 18_eep_fix.bin | 0x5c22 | 2 | 0x1_0F875C22 | 0x4_0F875C22 |  |  | 800 | ◇
+   MEAN: EEP AF 参数 +0x5C22 = 800：备用光圈门限（与 0x5C26 同值）
+   EVID: 本表实测 18_eep_fix.bin+0x5C22；R351 §11.2
+   TAGS: eep;af;param
+AF4-0317 | EEP AF 参数 | 18_eep_fix.bin | 0x5c26 | 2 | 0x1_0F875C26 | 0x4_0F875C26 |  |  | 800 | ◆
+   MEAN: EEP AF 参数 +0x5C26 = 800：默认光圈门限 800 = F8.0；F100>800 关 PDAF
+   EVID: 本表实测 18_eep_fix.bin+0x5C26；R284；R351 §11.1
+   TAGS: eep;af;param
+AF4-0321 | EEP AF 参数 | 18_eep_fix.bin | 0x5c40 | 2 | 0x1_0F875C40 | 0x4_0F875C40 |  |  | 1800 | ◆
+   MEAN: EEP AF 参数 +0x5C40 = 1800：备用光圈门限 1800 = F18.0（特殊镜头分支）
+   EVID: 本表实测 18_eep_fix.bin+0x5C40；R285；R351 §11.1
+   TAGS: eep;af;param
+AF4-0322 | EEP AF 参数 | 18_eep_fix.bin | 0x5c42 | 2 | 0x1_0F875C42 | 0x4_0F875C42 |  |  | 1835 | ◆
+   MEAN: EEP AF 参数 +0x5C42 = 1835：曝光参数 2 上限 1835 = F18.35（vs lens+0x2C）
+   EVID: 本表实测 18_eep_fix.bin+0x5C42；R284；R351 §11.1
+   TAGS: eep;af;param
+AF4-0323 | EEP AF 参数 | 18_eep_fix.bin | 0x5c46 | 2 | 0x1_0F875C46 | 0x4_0F875C46 |  |  | 0 | ◆
+   MEAN: EEP AF 参数 +0x5C46 = 0：曝光参数 1 下限 0（vs lens+0x2A）
+   EVID: 本表实测 18_eep_fix.bin+0x5C46；R284；R351 §11.1
+   TAGS: eep;af;param
+AF4-0324 | EEP AF 参数 | 18_eep_fix.bin | 0x5c7e | 2 | 0x1_0F875C7E | 0x4_0F875C7E |  |  | 1800 | ◆
+   MEAN: EEP AF 参数 +0x5C7E = 1800：特殊路径光圈门限 1800 = F18.0
+   EVID: 本表实测 18_eep_fix.bin+0x5C7E；R284；R351 §11.1
+   TAGS: eep;af;param
+
+##### GROUP ISO #####
+AF-0013 | AE 测光 | compress_pr_app.bin |  |  |  |  |  |  |  | ◇
+   MEAN: 测光模式/权重表→曝光表（快门/ISO/光圈）；具体表地址待定位
+   EVID: R379
+   TAGS: ae;metering;flow
+AF2-0015 | 曝光表 | compress_pr_app.bin |  |  |  |  |  |  |  | ○
+   MEAN: 快门/ISO/光圈组合
+   EVID: R379
+   TAGS: ae;exposure;flow
+AF3-0002 | AE/AWB 与 PDAF 表 | compress_pr_app.bin | 0x14F3E30 | 416 | 0x1_1DF29E30 | 0x4_1DF29E30 |  |  | AE ISO 增益表 | ◆
+   MEAN: AE ISO 增益表：ISO 50–204800；8 B/项；增益码 ~6/stop，重复 ISO 为双增益/扩展档切换点（◇）
+   EVID: R379 §AE/AWB/PDAF 数据流
+   TAGS: ae;table
+AF4-0182 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e30 | 416 | 0x1_1DF29E30 | 0x4_1DF29E30 |  |  |  | ◆
+   MEAN: AE ISO→增益编码表：52 项 × 8 B = 416 B（0x14F3E30–0x14F3FD0），紧跟 ae_main/ae_mon/ae_rec 源文件名串
+   EVID: 本表实测 0x14F3E30 dump 416 B；R379 §②
+   TAGS: ae;iso;table
+AF4-0183 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e30 | 8 | 0x1_1DF29E30 | 0x4_1DF29E30 |  |  |  | ◆
+   MEAN: ISO 表项结构（逐项实测）：+0 u16 整数增益码、+2 s16 分数码、+4 u32 ISO 值
+   EVID: 本表实测 52 项字段单调性；R379 §②（8 B/项）
+   TAGS: ae;iso;layout
+AF4-0184 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e30 | 8 | 0x1_1DF29E30 | 0x4_1DF29E30 |  |  | ISO=50;code=2;frac=-256 | ◆
+   MEAN: AE ISO 表第 0 项：ISO 50，整数增益码 2，分数码 -256（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E30；R379 §②
+   TAGS: ae;iso;entry
+AF4-0185 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e38 | 8 | 0x1_1DF29E38 | 0x4_1DF29E38 |  |  | ISO=64;code=4;frac=-171 | ◆
+   MEAN: AE ISO 表第 1 项：ISO 64，整数增益码 4，分数码 -171（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E38；R379 §②
+   TAGS: ae;iso;entry
+AF4-0186 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e40 | 8 | 0x1_1DF29E40 | 0x4_1DF29E40 |  |  | ISO=70;code=5;frac=-128 | ◆
+   MEAN: AE ISO 表第 2 项：ISO 70，整数增益码 5，分数码 -128（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E40；R379 §②
+   TAGS: ae;iso;entry
+AF4-0187 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e48 | 8 | 0x1_1DF29E48 | 0x4_1DF29E48 |  |  | ISO=80;code=6;frac=-85 | ◆
+   MEAN: AE ISO 表第 3 项：ISO 80，整数增益码 6，分数码 -85（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E48；R379 §②
+   TAGS: ae;iso;entry
+AF4-0188 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e50 | 8 | 0x1_1DF29E50 | 0x4_1DF29E50 |  |  | ISO=100;code=8;frac=0 | ◆
+   MEAN: AE ISO 表第 4 项：ISO 100，整数增益码 8，分数码 0（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E50；R379 §②
+   TAGS: ae;iso;entry
+AF4-0189 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e58 | 8 | 0x1_1DF29E58 | 0x4_1DF29E58 |  |  | ISO=125;code=10;frac=85 | ◆
+   MEAN: AE ISO 表第 5 项：ISO 125，整数增益码 10，分数码 85（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E58；R379 §②
+   TAGS: ae;iso;entry
+AF4-0190 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e60 | 8 | 0x1_1DF29E60 | 0x4_1DF29E60 |  |  | ISO=140;code=11;frac=128 | ◆
+   MEAN: AE ISO 表第 6 项：ISO 140，整数增益码 11，分数码 128（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E60；R379 §②
+   TAGS: ae;iso;entry
+AF4-0191 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e68 | 8 | 0x1_1DF29E68 | 0x4_1DF29E68 |  |  | ISO=160;code=12;frac=171 | ◆
+   MEAN: AE ISO 表第 7 项：ISO 160，整数增益码 12，分数码 171（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E68；R379 §②
+   TAGS: ae;iso;entry
+AF4-0192 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e70 | 8 | 0x1_1DF29E70 | 0x4_1DF29E70 |  |  | ISO=200;code=14;frac=256 | ◆
+   MEAN: AE ISO 表第 8 项：ISO 200，整数增益码 14，分数码 256（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E70；R379 §②
+   TAGS: ae;iso;entry
+AF4-0193 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e78 | 8 | 0x1_1DF29E78 | 0x4_1DF29E78 |  |  | ISO=250;code=16;frac=341 | ◆
+   MEAN: AE ISO 表第 9 项：ISO 250，整数增益码 16，分数码 341（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E78；R379 §②
+   TAGS: ae;iso;entry
+AF4-0194 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e80 | 8 | 0x1_1DF29E80 | 0x4_1DF29E80 |  |  | ISO=280;code=17;frac=384 | ◆
+   MEAN: AE ISO 表第 10 项：ISO 280，整数增益码 17，分数码 384（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E80；R379 §②
+   TAGS: ae;iso;entry
+AF4-0195 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e88 | 8 | 0x1_1DF29E88 | 0x4_1DF29E88 |  |  | ISO=320;code=18;frac=427 | ◆
+   MEAN: AE ISO 表第 11 项：ISO 320，整数增益码 18，分数码 427（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E88；R379 §②
+   TAGS: ae;iso;entry
+AF4-0196 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e90 | 8 | 0x1_1DF29E90 | 0x4_1DF29E90 |  |  | ISO=400;code=20;frac=512 | ◆
+   MEAN: AE ISO 表第 12 项：ISO 400，整数增益码 20，分数码 512（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E90；R379 §②
+   TAGS: ae;iso;entry
+AF4-0197 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3e98 | 8 | 0x1_1DF29E98 | 0x4_1DF29E98 |  |  | ISO=500;code=22;frac=597 | ◆
+   MEAN: AE ISO 表第 13 项：ISO 500，整数增益码 22，分数码 597（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3E98；R379 §②
+   TAGS: ae;iso;entry
+AF4-0198 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ea0 | 8 | 0x1_1DF29EA0 | 0x4_1DF29EA0 |  |  | ISO=560;code=23;frac=640 | ◆
+   MEAN: AE ISO 表第 14 项：ISO 560，整数增益码 23，分数码 640（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EA0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0199 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ea8 | 8 | 0x1_1DF29EA8 | 0x4_1DF29EA8 |  |  | ISO=640;code=24;frac=683 | ◆
+   MEAN: AE ISO 表第 15 项：ISO 640，整数增益码 24，分数码 683（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EA8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0200 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3eb0 | 8 | 0x1_1DF29EB0 | 0x4_1DF29EB0 |  |  | ISO=800;code=26;frac=768 | ◆
+   MEAN: AE ISO 表第 16 项：ISO 800，整数增益码 26，分数码 768（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EB0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0201 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3eb8 | 8 | 0x1_1DF29EB8 | 0x4_1DF29EB8 |  |  | ISO=1000;code=28;frac=853 | ◆
+   MEAN: AE ISO 表第 17 项：ISO 1000，整数增益码 28，分数码 853（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EB8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0202 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ec0 | 8 | 0x1_1DF29EC0 | 0x4_1DF29EC0 |  |  | ISO=1100;code=29;frac=896 | ◆
+   MEAN: AE ISO 表第 18 项：ISO 1100，整数增益码 29，分数码 896（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EC0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0203 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ec8 | 8 | 0x1_1DF29EC8 | 0x4_1DF29EC8 |  |  | ISO=1250;code=30;frac=939 | ◆
+   MEAN: AE ISO 表第 19 项：ISO 1250，整数增益码 30，分数码 939（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EC8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0204 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ed0 | 8 | 0x1_1DF29ED0 | 0x4_1DF29ED0 |  |  | ISO=1600;code=32;frac=1024 | ◆
+   MEAN: AE ISO 表第 20 项：ISO 1600，整数增益码 32，分数码 1024（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3ED0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0205 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ed8 | 8 | 0x1_1DF29ED8 | 0x4_1DF29ED8 |  |  | ISO=2000;code=34;frac=1109 | ◆
+   MEAN: AE ISO 表第 21 项：ISO 2000，整数增益码 34，分数码 1109（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3ED8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0206 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ee0 | 8 | 0x1_1DF29EE0 | 0x4_1DF29EE0 |  |  | ISO=2200;code=35;frac=1152 | ◆
+   MEAN: AE ISO 表第 22 项：ISO 2200，整数增益码 35，分数码 1152（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EE0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0207 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ee8 | 8 | 0x1_1DF29EE8 | 0x4_1DF29EE8 |  |  | ISO=2500;code=36;frac=1195 | ◆
+   MEAN: AE ISO 表第 23 项：ISO 2500，整数增益码 36，分数码 1195（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EE8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0208 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ef0 | 8 | 0x1_1DF29EF0 | 0x4_1DF29EF0 |  |  | ISO=3200;code=38;frac=1280 | ◆
+   MEAN: AE ISO 表第 24 项：ISO 3200，整数增益码 38，分数码 1280（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EF0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0209 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ef8 | 8 | 0x1_1DF29EF8 | 0x4_1DF29EF8 |  |  | ISO=4000;code=40;frac=1365 | ◆
+   MEAN: AE ISO 表第 25 项：ISO 4000，整数增益码 40，分数码 1365（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EF8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0210 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f00 | 8 | 0x1_1DF29F00 | 0x4_1DF29F00 |  |  | ISO=4500;code=41;frac=1408 | ◆
+   MEAN: AE ISO 表第 26 项：ISO 4500，整数增益码 41，分数码 1408（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F00；R379 §②
+   TAGS: ae;iso;entry
+AF4-0211 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f08 | 8 | 0x1_1DF29F08 | 0x4_1DF29F08 |  |  | ISO=5000;code=42;frac=1451 | ◆
+   MEAN: AE ISO 表第 27 项：ISO 5000，整数增益码 42，分数码 1451（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F08；R379 §②
+   TAGS: ae;iso;entry
+AF4-0212 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f10 | 8 | 0x1_1DF29F10 | 0x4_1DF29F10 |  |  | ISO=6400;code=44;frac=1536 | ◆
+   MEAN: AE ISO 表第 28 项：ISO 6400，整数增益码 44，分数码 1536（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F10；R379 §②
+   TAGS: ae;iso;entry
+AF4-0213 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f18 | 8 | 0x1_1DF29F18 | 0x4_1DF29F18 |  |  | ISO=8000;code=46;frac=1621 | ◆
+   MEAN: AE ISO 表第 29 项：ISO 8000，整数增益码 46，分数码 1621（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F18；R379 §②
+   TAGS: ae;iso;entry
+AF4-0214 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f20 | 8 | 0x1_1DF29F20 | 0x4_1DF29F20 |  |  | ISO=9000;code=48;frac=1664 | ◆
+   MEAN: AE ISO 表第 30 项：ISO 9000，整数增益码 48，分数码 1664（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F20；R379 §②
+   TAGS: ae;iso;entry
+AF4-0215 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f28 | 8 | 0x1_1DF29F28 | 0x4_1DF29F28 |  |  | ISO=10000;code=49;frac=1707 | ◆
+   MEAN: AE ISO 表第 31 项：ISO 10000，整数增益码 49，分数码 1707（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F28；R379 §②
+   TAGS: ae;iso;entry
+AF4-0216 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f30 | 8 | 0x1_1DF29F30 | 0x4_1DF29F30 |  |  | ISO=12800;code=51;frac=1792 | ◆
+   MEAN: AE ISO 表第 32 项：ISO 12800，整数增益码 51，分数码 1792（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F30；R379 §②
+   TAGS: ae;iso;entry
+AF4-0217 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f38 | 8 | 0x1_1DF29F38 | 0x4_1DF29F38 |  |  | ISO=12800;code=52;frac=1792 | ◆
+   MEAN: AE ISO 表第 33 项：ISO 12800，整数增益码 52，分数码 1792（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F38；R379 §②
+   TAGS: ae;iso;entry
+AF4-0218 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f40 | 8 | 0x1_1DF29F40 | 0x4_1DF29F40 |  |  | ISO=16000;code=54;frac=1877 | ◆
+   MEAN: AE ISO 表第 34 项：ISO 16000，整数增益码 54，分数码 1877（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F40；R379 §②
+   TAGS: ae;iso;entry
+AF4-0219 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f48 | 8 | 0x1_1DF29F48 | 0x4_1DF29F48 |  |  | ISO=18000;code=55;frac=1920 | ◆
+   MEAN: AE ISO 表第 35 项：ISO 18000，整数增益码 55，分数码 1920（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F48；R379 §②
+   TAGS: ae;iso;entry
+AF4-0220 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f50 | 8 | 0x1_1DF29F50 | 0x4_1DF29F50 |  |  | ISO=20000;code=56;frac=1963 | ◆
+   MEAN: AE ISO 表第 36 项：ISO 20000，整数增益码 56，分数码 1963（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F50；R379 §②
+   TAGS: ae;iso;entry
+AF4-0221 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f58 | 8 | 0x1_1DF29F58 | 0x4_1DF29F58 |  |  | ISO=25600;code=58;frac=2048 | ◆
+   MEAN: AE ISO 表第 37 项：ISO 25600，整数增益码 58，分数码 2048（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F58；R379 §②
+   TAGS: ae;iso;entry
+AF4-0222 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f60 | 8 | 0x1_1DF29F60 | 0x4_1DF29F60 |  |  | ISO=25600;code=59;frac=2048 | ◆
+   MEAN: AE ISO 表第 38 项：ISO 25600，整数增益码 59，分数码 2048（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F60；R379 §②
+   TAGS: ae;iso;entry
+AF4-0223 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f68 | 8 | 0x1_1DF29F68 | 0x4_1DF29F68 |  |  | ISO=32000;code=61;frac=2133 | ◆
+   MEAN: AE ISO 表第 39 项：ISO 32000，整数增益码 61，分数码 2133（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F68；R379 §②
+   TAGS: ae;iso;entry
+AF4-0224 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f70 | 8 | 0x1_1DF29F70 | 0x4_1DF29F70 |  |  | ISO=36000;code=62;frac=2176 | ◆
+   MEAN: AE ISO 表第 40 项：ISO 36000，整数增益码 62，分数码 2176（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F70；R379 §②
+   TAGS: ae;iso;entry
+AF4-0225 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f78 | 8 | 0x1_1DF29F78 | 0x4_1DF29F78 |  |  | ISO=40000;code=63;frac=2219 | ◆
+   MEAN: AE ISO 表第 41 项：ISO 40000，整数增益码 63，分数码 2219（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F78；R379 §②
+   TAGS: ae;iso;entry
+AF4-0226 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f80 | 8 | 0x1_1DF29F80 | 0x4_1DF29F80 |  |  | ISO=51200;code=65;frac=2304 | ◆
+   MEAN: AE ISO 表第 42 项：ISO 51200，整数增益码 65，分数码 2304（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F80；R379 §②
+   TAGS: ae;iso;entry
+AF4-0227 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f88 | 8 | 0x1_1DF29F88 | 0x4_1DF29F88 |  |  | ISO=51200;code=66;frac=2304 | ◆
+   MEAN: AE ISO 表第 43 项：ISO 51200，整数增益码 66，分数码 2304（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F88；R379 §②
+   TAGS: ae;iso;entry
+AF4-0228 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f90 | 8 | 0x1_1DF29F90 | 0x4_1DF29F90 |  |  | ISO=64000;code=70;frac=2389 | ◆
+   MEAN: AE ISO 表第 44 项：ISO 64000，整数增益码 70，分数码 2389（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F90；R379 §②
+   TAGS: ae;iso;entry
+AF4-0229 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f98 | 8 | 0x1_1DF29F98 | 0x4_1DF29F98 |  |  | ISO=80000;code=71;frac=2475 | ◆
+   MEAN: AE ISO 表第 45 项：ISO 80000，整数增益码 71，分数码 2475（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F98；R379 §②
+   TAGS: ae;iso;entry
+AF4-0230 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fa0 | 8 | 0x1_1DF29FA0 | 0x4_1DF29FA0 |  |  | ISO=102400;code=72;frac=2560 | ◆
+   MEAN: AE ISO 表第 46 项：ISO 102400，整数增益码 72，分数码 2560（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FA0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0231 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fa8 | 8 | 0x1_1DF29FA8 | 0x4_1DF29FA8 |  |  | ISO=102400;code=73;frac=2560 | ◆
+   MEAN: AE ISO 表第 47 项：ISO 102400，整数增益码 73，分数码 2560（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FA8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0232 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fb0 | 8 | 0x1_1DF29FB0 | 0x4_1DF29FB0 |  |  | ISO=128000;code=75;frac=2645 | ◆
+   MEAN: AE ISO 表第 48 项：ISO 128000，整数增益码 75，分数码 2645（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FB0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0233 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fb8 | 8 | 0x1_1DF29FB8 | 0x4_1DF29FB8 |  |  | ISO=160000;code=77;frac=2731 | ◆
+   MEAN: AE ISO 表第 49 项：ISO 160000，整数增益码 77，分数码 2731（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FB8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0234 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fc0 | 8 | 0x1_1DF29FC0 | 0x4_1DF29FC0 |  |  | ISO=204800;code=79;frac=2816 | ◆
+   MEAN: AE ISO 表第 50 项：ISO 204800，整数增益码 79，分数码 2816（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FC0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0235 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fc8 | 8 | 0x1_1DF29FC8 | 0x4_1DF29FC8 |  |  | ISO=204800;code=80;frac=2816 | ◆
+   MEAN: AE ISO 表第 51 项：ISO 204800，整数增益码 80，分数码 2816（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FC8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0236 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f30 | 16 | 0x1_1DF29F30 | 0x4_1DF29F30 |  |  |  | ◇
+   MEAN: ISO 表双增益/扩展档点：12800 出现 2 次（项 32/33，码 51/52）；25600/51200/102400/204800 同样成对出现
+   EVID: 本表实测 52 项；R379 §②（重复 ISO 项 ◇ 双增益判断）
+   TAGS: ae;iso;dual-gain
+
+##### GROUP AFINFO #####
+AF-0008 | AF Info 结构 | ptpip |  | 4936 |  |  |  |  |  | ◆
+   MEAN: USB PTP 0x9401 返回 4,936 B AF Info；PDAF=0、779 点全 0、AFType=0 时读到 0 不代表无 PD 数据
+   EVID: R148/R182
+   TAGS: af;ptp;flow
+AF4-0200 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3eb0 | 8 | 0x1_1DF29EB0 | 0x4_1DF29EB0 |  |  | ISO=800;code=26;frac=768 | ◆
+   MEAN: AE ISO 表第 16 项：ISO 800，整数增益码 26，分数码 768（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EB0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0201 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3eb8 | 8 | 0x1_1DF29EB8 | 0x4_1DF29EB8 |  |  | ISO=1000;code=28;frac=853 | ◆
+   MEAN: AE ISO 表第 17 项：ISO 1000，整数增益码 28，分数码 853（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EB8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0202 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ec0 | 8 | 0x1_1DF29EC0 | 0x4_1DF29EC0 |  |  | ISO=1100;code=29;frac=896 | ◆
+   MEAN: AE ISO 表第 18 项：ISO 1100，整数增益码 29，分数码 896（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EC0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0203 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ec8 | 8 | 0x1_1DF29EC8 | 0x4_1DF29EC8 |  |  | ISO=1250;code=30;frac=939 | ◆
+   MEAN: AE ISO 表第 19 项：ISO 1250，整数增益码 30，分数码 939（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EC8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0204 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ed0 | 8 | 0x1_1DF29ED0 | 0x4_1DF29ED0 |  |  | ISO=1600;code=32;frac=1024 | ◆
+   MEAN: AE ISO 表第 20 项：ISO 1600，整数增益码 32，分数码 1024（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3ED0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0205 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ed8 | 8 | 0x1_1DF29ED8 | 0x4_1DF29ED8 |  |  | ISO=2000;code=34;frac=1109 | ◆
+   MEAN: AE ISO 表第 21 项：ISO 2000，整数增益码 34，分数码 1109（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3ED8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0206 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ee0 | 8 | 0x1_1DF29EE0 | 0x4_1DF29EE0 |  |  | ISO=2200;code=35;frac=1152 | ◆
+   MEAN: AE ISO 表第 22 项：ISO 2200，整数增益码 35，分数码 1152（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EE0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0207 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ee8 | 8 | 0x1_1DF29EE8 | 0x4_1DF29EE8 |  |  | ISO=2500;code=36;frac=1195 | ◆
+   MEAN: AE ISO 表第 23 项：ISO 2500，整数增益码 36，分数码 1195（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EE8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0208 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ef0 | 8 | 0x1_1DF29EF0 | 0x4_1DF29EF0 |  |  | ISO=3200;code=38;frac=1280 | ◆
+   MEAN: AE ISO 表第 24 项：ISO 3200，整数增益码 38，分数码 1280（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EF0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0209 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3ef8 | 8 | 0x1_1DF29EF8 | 0x4_1DF29EF8 |  |  | ISO=4000;code=40;frac=1365 | ◆
+   MEAN: AE ISO 表第 25 项：ISO 4000，整数增益码 40，分数码 1365（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3EF8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0210 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f00 | 8 | 0x1_1DF29F00 | 0x4_1DF29F00 |  |  | ISO=4500;code=41;frac=1408 | ◆
+   MEAN: AE ISO 表第 26 项：ISO 4500，整数增益码 41，分数码 1408（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F00；R379 §②
+   TAGS: ae;iso;entry
+AF4-0211 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f08 | 8 | 0x1_1DF29F08 | 0x4_1DF29F08 |  |  | ISO=5000;code=42;frac=1451 | ◆
+   MEAN: AE ISO 表第 27 项：ISO 5000，整数增益码 42，分数码 1451（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F08；R379 §②
+   TAGS: ae;iso;entry
+AF4-0212 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f10 | 8 | 0x1_1DF29F10 | 0x4_1DF29F10 |  |  | ISO=6400;code=44;frac=1536 | ◆
+   MEAN: AE ISO 表第 28 项：ISO 6400，整数增益码 44，分数码 1536（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F10；R379 §②
+   TAGS: ae;iso;entry
+AF4-0213 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f18 | 8 | 0x1_1DF29F18 | 0x4_1DF29F18 |  |  | ISO=8000;code=46;frac=1621 | ◆
+   MEAN: AE ISO 表第 29 项：ISO 8000，整数增益码 46，分数码 1621（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F18；R379 §②
+   TAGS: ae;iso;entry
+AF4-0214 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f20 | 8 | 0x1_1DF29F20 | 0x4_1DF29F20 |  |  | ISO=9000;code=48;frac=1664 | ◆
+   MEAN: AE ISO 表第 30 项：ISO 9000，整数增益码 48，分数码 1664（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F20；R379 §②
+   TAGS: ae;iso;entry
+AF4-0215 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f28 | 8 | 0x1_1DF29F28 | 0x4_1DF29F28 |  |  | ISO=10000;code=49;frac=1707 | ◆
+   MEAN: AE ISO 表第 31 项：ISO 10000，整数增益码 49，分数码 1707（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F28；R379 §②
+   TAGS: ae;iso;entry
+AF4-0216 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f30 | 8 | 0x1_1DF29F30 | 0x4_1DF29F30 |  |  | ISO=12800;code=51;frac=1792 | ◆
+   MEAN: AE ISO 表第 32 项：ISO 12800，整数增益码 51，分数码 1792（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F30；R379 §②
+   TAGS: ae;iso;entry
+AF4-0217 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f38 | 8 | 0x1_1DF29F38 | 0x4_1DF29F38 |  |  | ISO=12800;code=52;frac=1792 | ◆
+   MEAN: AE ISO 表第 33 项：ISO 12800，整数增益码 52，分数码 1792（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F38；R379 §②
+   TAGS: ae;iso;entry
+AF4-0218 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f40 | 8 | 0x1_1DF29F40 | 0x4_1DF29F40 |  |  | ISO=16000;code=54;frac=1877 | ◆
+   MEAN: AE ISO 表第 34 项：ISO 16000，整数增益码 54，分数码 1877（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F40；R379 §②
+   TAGS: ae;iso;entry
+AF4-0219 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f48 | 8 | 0x1_1DF29F48 | 0x4_1DF29F48 |  |  | ISO=18000;code=55;frac=1920 | ◆
+   MEAN: AE ISO 表第 35 项：ISO 18000，整数增益码 55，分数码 1920（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F48；R379 §②
+   TAGS: ae;iso;entry
+AF4-0220 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f50 | 8 | 0x1_1DF29F50 | 0x4_1DF29F50 |  |  | ISO=20000;code=56;frac=1963 | ◆
+   MEAN: AE ISO 表第 36 项：ISO 20000，整数增益码 56，分数码 1963（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F50；R379 §②
+   TAGS: ae;iso;entry
+AF4-0221 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f58 | 8 | 0x1_1DF29F58 | 0x4_1DF29F58 |  |  | ISO=25600;code=58;frac=2048 | ◆
+   MEAN: AE ISO 表第 37 项：ISO 25600，整数增益码 58，分数码 2048（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F58；R379 §②
+   TAGS: ae;iso;entry
+AF4-0222 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f60 | 8 | 0x1_1DF29F60 | 0x4_1DF29F60 |  |  | ISO=25600;code=59;frac=2048 | ◆
+   MEAN: AE ISO 表第 38 项：ISO 25600，整数增益码 59，分数码 2048（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F60；R379 §②
+   TAGS: ae;iso;entry
+AF4-0223 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f68 | 8 | 0x1_1DF29F68 | 0x4_1DF29F68 |  |  | ISO=32000;code=61;frac=2133 | ◆
+   MEAN: AE ISO 表第 39 项：ISO 32000，整数增益码 61，分数码 2133（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F68；R379 §②
+   TAGS: ae;iso;entry
+AF4-0224 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f70 | 8 | 0x1_1DF29F70 | 0x4_1DF29F70 |  |  | ISO=36000;code=62;frac=2176 | ◆
+   MEAN: AE ISO 表第 40 项：ISO 36000，整数增益码 62，分数码 2176（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F70；R379 §②
+   TAGS: ae;iso;entry
+AF4-0225 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f78 | 8 | 0x1_1DF29F78 | 0x4_1DF29F78 |  |  | ISO=40000;code=63;frac=2219 | ◆
+   MEAN: AE ISO 表第 41 项：ISO 40000，整数增益码 63，分数码 2219（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F78；R379 §②
+   TAGS: ae;iso;entry
+AF4-0226 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f80 | 8 | 0x1_1DF29F80 | 0x4_1DF29F80 |  |  | ISO=51200;code=65;frac=2304 | ◆
+   MEAN: AE ISO 表第 42 项：ISO 51200，整数增益码 65，分数码 2304（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F80；R379 §②
+   TAGS: ae;iso;entry
+AF4-0227 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f88 | 8 | 0x1_1DF29F88 | 0x4_1DF29F88 |  |  | ISO=51200;code=66;frac=2304 | ◆
+   MEAN: AE ISO 表第 43 项：ISO 51200，整数增益码 66，分数码 2304（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F88；R379 §②
+   TAGS: ae;iso;entry
+AF4-0228 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f90 | 8 | 0x1_1DF29F90 | 0x4_1DF29F90 |  |  | ISO=64000;code=70;frac=2389 | ◆
+   MEAN: AE ISO 表第 44 项：ISO 64000，整数增益码 70，分数码 2389（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F90；R379 §②
+   TAGS: ae;iso;entry
+AF4-0229 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f98 | 8 | 0x1_1DF29F98 | 0x4_1DF29F98 |  |  | ISO=80000;code=71;frac=2475 | ◆
+   MEAN: AE ISO 表第 45 项：ISO 80000，整数增益码 71，分数码 2475（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3F98；R379 §②
+   TAGS: ae;iso;entry
+AF4-0230 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fa0 | 8 | 0x1_1DF29FA0 | 0x4_1DF29FA0 |  |  | ISO=102400;code=72;frac=2560 | ◆
+   MEAN: AE ISO 表第 46 项：ISO 102400，整数增益码 72，分数码 2560（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FA0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0231 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fa8 | 8 | 0x1_1DF29FA8 | 0x4_1DF29FA8 |  |  | ISO=102400;code=73;frac=2560 | ◆
+   MEAN: AE ISO 表第 47 项：ISO 102400，整数增益码 73，分数码 2560（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FA8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0232 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fb0 | 8 | 0x1_1DF29FB0 | 0x4_1DF29FB0 |  |  | ISO=128000;code=75;frac=2645 | ◆
+   MEAN: AE ISO 表第 48 项：ISO 128000，整数增益码 75，分数码 2645（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FB0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0233 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fb8 | 8 | 0x1_1DF29FB8 | 0x4_1DF29FB8 |  |  | ISO=160000;code=77;frac=2731 | ◆
+   MEAN: AE ISO 表第 49 项：ISO 160000，整数增益码 77，分数码 2731（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FB8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0234 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fc0 | 8 | 0x1_1DF29FC0 | 0x4_1DF29FC0 |  |  | ISO=204800;code=79;frac=2816 | ◆
+   MEAN: AE ISO 表第 50 项：ISO 204800，整数增益码 79，分数码 2816（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FC0；R379 §②
+   TAGS: ae;iso;entry
+AF4-0235 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3fc8 | 8 | 0x1_1DF29FC8 | 0x4_1DF29FC8 |  |  | ISO=204800;code=80;frac=2816 | ◆
+   MEAN: AE ISO 表第 51 项：ISO 204800，整数增益码 80，分数码 2816（分数码 s16，256≈1 档）
+   EVID: 本表实测 work/compress_pr_app.bin 0x14F3FC8；R379 §②
+   TAGS: ae;iso;entry
+AF4-0236 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f3f30 | 16 | 0x1_1DF29F30 | 0x4_1DF29F30 |  |  |  | ◇
+   MEAN: ISO 表双增益/扩展档点：12800 出现 2 次（项 32/33，码 51/52）；25600/51200/102400/204800 同样成对出现
+   EVID: 本表实测 52 项；R379 §②（重复 ISO 项 ◇ 双增益判断）
+   TAGS: ae;iso;dual-gain
+AF4-0237 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f4050 | 160 | 0x1_1DF2A050 | 0x4_1DF2A050 |  |  |  | ◆
+   MEAN: AE 分数步表：160 B 的 s16 分数序列（-85/+85/-171/+171/-256/+256/0 …，即 1/3、1/2 档的分数步进）
+   EVID: 本表实测 0x14F4050 dump 160 B；R379 §②
+   TAGS: ae;fraction-step
+AF4-0238 | AE 曝光/ISO 表 | compress_pr_app.bin | 0x14f4df0 | 56 | 0x1_1DF2ADF0 | 0x4_1DF2ADF0 |  |  | 100..2200 | ◆
+   MEAN: F 值表：28×u16 = 100,110,120,140,160,180,200,220,250,280,320,350,400,450,500,560,630,710,800,900,1000,1100,1300,1400,1600,1800,2000,2200（F1.0–F22 的 1/3 档×100）
+   EVID: 本表实测 0x14F4DF0 dump 56 B；R285 §2.4；R379 ①
+   TAGS: ae;f-table
+AF4-0239 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8398 | 648 | 0x1_1E6EE398 | 0x4_1E6EE398 |  |  |  | ◆
+   MEAN: AWB 色温描述符表：27×0x18 B；+0 u32 Kelvin、+4 u32 mired(16.16)、+8 u64 eep_A 指针、+0x10 u64 eep_B 指针
+   EVID: 本表实测 0x1CB8398 dump 27 项；analysis/443-data/08e-awb/rows.csv AF-0720
+   TAGS: awb;temp;table
+AF4-0240 | AWB 色温表/增益 | 18_eep_fix.bin | 0x300 | 108 | 0x1_0F870300 | 0x4_0F870300 |  |  |  | ◆
+   MEAN: AWB eep 曲线表：27 项 ×4 B（u16 A、u16 B）；A 1158→2602，B 799→2294 随 Kelvin 单调升
+   EVID: 本表实测 18_eep_fix.bin 0x300–0x36B；analysis/443-data/08e-awb/rows.csv AF-0723
+   TAGS: awb;eep;curve
+AF4-0241 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8398 | 24 | 0x1_1E6EE398 | 0x4_1E6EE398 |  |  | K=1800;mired=555.56;A=1158;B=799 | ◆
+   MEAN: AWB 色温表第 0 项：K=1800，mired=555.56（16.16=0x22B8E39），eep+0x300 曲线对 A=1158、B=799
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8398 与 18_eep_fix.bin 0x300；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0242 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83b0 | 24 | 0x1_1E6EE3B0 | 0x4_1E6EE3B0 |  |  | K=2000;mired=500.00;A=1258;B=987 | ◆
+   MEAN: AWB 色温表第 1 项：K=2000，mired=500.00（16.16=0x1F40000），eep+0x304 曲线对 A=1258、B=987
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83B0 与 18_eep_fix.bin 0x304；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0243 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83c8 | 24 | 0x1_1E6EE3C8 | 0x4_1E6EE3C8 |  |  | K=2500;mired=400.00;A=1442;B=1351 | ◆
+   MEAN: AWB 色温表第 2 项：K=2500，mired=400.00（16.16=0x1900000），eep+0x308 曲线对 A=1442、B=1351
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83C8 与 18_eep_fix.bin 0x308；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0244 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83e0 | 24 | 0x1_1E6EE3E0 | 0x4_1E6EE3E0 |  |  | K=2800;mired=357.14;A=1538;B=1500 | ◆
+   MEAN: AWB 色温表第 3 项：K=2800，mired=357.14（16.16=0x1652492），eep+0x30C 曲线对 A=1538、B=1500
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83E0 与 18_eep_fix.bin 0x30C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0245 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83f8 | 24 | 0x1_1E6EE3F8 | 0x4_1E6EE3F8 |  |  | K=3000;mired=333.33;A=1594;B=1584 | ◆
+   MEAN: AWB 色温表第 4 项：K=3000，mired=333.33（16.16=0x14D5555），eep+0x310 曲线对 A=1594、B=1584
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83F8 与 18_eep_fix.bin 0x310；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0246 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8410 | 24 | 0x1_1E6EE410 | 0x4_1E6EE410 |  |  | K=3200;mired=312.50;A=1651;B=1684 | ◆
+   MEAN: AWB 色温表第 5 项：K=3200，mired=312.50（16.16=0x1388000），eep+0x314 曲线对 A=1651、B=1684
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8410 与 18_eep_fix.bin 0x314；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0247 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8428 | 24 | 0x1_1E6EE428 | 0x4_1E6EE428 |  |  | K=3400;mired=294.12;A=1704;B=1776 | ◆
+   MEAN: AWB 色温表第 6 项：K=3400，mired=294.12（16.16=0x1261E1E），eep+0x318 曲线对 A=1704、B=1776
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8428 与 18_eep_fix.bin 0x318；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0248 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8440 | 24 | 0x1_1E6EE440 | 0x4_1E6EE440 |  |  | K=3500;mired=285.71;A=1728;B=1798 | ◆
+   MEAN: AWB 色温表第 7 项：K=3500，mired=285.71（16.16=0x11DB6DB），eep+0x31C 曲线对 A=1728、B=1798
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8440 与 18_eep_fix.bin 0x31C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0249 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8458 | 24 | 0x1_1E6EE458 | 0x4_1E6EE458 |  |  | K=3600;mired=277.78;A=1752;B=1820 | ◆
+   MEAN: AWB 色温表第 8 项：K=3600，mired=277.78（16.16=0x115C71C），eep+0x320 曲线对 A=1752、B=1820
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8458 与 18_eep_fix.bin 0x320；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0250 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8470 | 24 | 0x1_1E6EE470 | 0x4_1E6EE470 |  |  | K=4000;mired=250.00;A=1866;B=1907 | ◆
+   MEAN: AWB 色温表第 9 项：K=4000，mired=250.00（16.16=0xFA0000），eep+0x324 曲线对 A=1866、B=1907
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8470 与 18_eep_fix.bin 0x324；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0251 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8488 | 24 | 0x1_1E6EE488 | 0x4_1E6EE488 |  |  | K=4500;mired=222.22;A=1978;B=1992 | ◆
+   MEAN: AWB 色温表第 10 项：K=4500，mired=222.22（16.16=0xDE38E4），eep+0x328 曲线对 A=1978、B=1992
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8488 与 18_eep_fix.bin 0x328；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0252 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84a0 | 24 | 0x1_1E6EE4A0 | 0x4_1E6EE4A0 |  |  | K=5000;mired=200.00;A=2060;B=2054 | ◆
+   MEAN: AWB 色温表第 11 项：K=5000，mired=200.00（16.16=0xC80000），eep+0x32C 曲线对 A=2060、B=2054
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84A0 与 18_eep_fix.bin 0x32C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0253 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84b8 | 24 | 0x1_1E6EE4B8 | 0x4_1E6EE4B8 |  |  | K=5500;mired=181.82;A=2136;B=2095 | ◆
+   MEAN: AWB 色温表第 12 项：K=5500，mired=181.82（16.16=0xB5D174），eep+0x330 曲线对 A=2136、B=2095
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84B8 与 18_eep_fix.bin 0x330；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0254 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84d0 | 24 | 0x1_1E6EE4D0 | 0x4_1E6EE4D0 |  |  | K=6000;mired=166.67;A=2194;B=2126 | ◆
+   MEAN: AWB 色温表第 13 项：K=6000，mired=166.67（16.16=0xA6AAAB），eep+0x334 曲线对 A=2194、B=2126
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84D0 与 18_eep_fix.bin 0x334；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0255 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84e8 | 24 | 0x1_1E6EE4E8 | 0x4_1E6EE4E8 |  |  | K=6300;mired=158.73;A=2227;B=2142 | ◆
+   MEAN: AWB 色温表第 14 项：K=6300，mired=158.73（16.16=0x9EBAEC），eep+0x338 曲线对 A=2227、B=2142
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84E8 与 18_eep_fix.bin 0x338；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0256 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8500 | 24 | 0x1_1E6EE500 | 0x4_1E6EE500 |  |  | K=6500;mired=153.85;A=2246;B=2149 | ◆
+   MEAN: AWB 色温表第 15 项：K=6500，mired=153.85（16.16=0x99D89E），eep+0x33C 曲线对 A=2246、B=2149
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8500 与 18_eep_fix.bin 0x33C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0257 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8518 | 24 | 0x1_1E6EE518 | 0x4_1E6EE518 |  |  | K=7000;mired=142.86;A=2290;B=2164 | ◆
+   MEAN: AWB 色温表第 16 项：K=7000，mired=142.86（16.16=0x8EDB6E），eep+0x340 曲线对 A=2290、B=2164
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8518 与 18_eep_fix.bin 0x340；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0258 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8530 | 24 | 0x1_1E6EE530 | 0x4_1E6EE530 |  |  | K=7300;mired=136.99;A=2314;B=2176 | ◆
+   MEAN: AWB 色温表第 17 项：K=7300，mired=136.99（16.16=0x88FC7E），eep+0x344 曲线对 A=2314、B=2176
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8530 与 18_eep_fix.bin 0x344；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0259 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8548 | 24 | 0x1_1E6EE548 | 0x4_1E6EE548 |  |  | K=7500;mired=133.33;A=2333;B=2183 | ◆
+   MEAN: AWB 色温表第 18 项：K=7500，mired=133.33（16.16=0x855555），eep+0x348 曲线对 A=2333、B=2183
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8548 与 18_eep_fix.bin 0x348；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0260 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8560 | 24 | 0x1_1E6EE560 | 0x4_1E6EE560 |  |  | K=8000;mired=125.00;A=2376;B=2200 | ◆
+   MEAN: AWB 色温表第 19 项：K=8000，mired=125.00（16.16=0x7D0000），eep+0x34C 曲线对 A=2376、B=2200
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8560 与 18_eep_fix.bin 0x34C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0261 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8578 | 24 | 0x1_1E6EE578 | 0x4_1E6EE578 |  |  | K=8500;mired=117.65;A=2418;B=2216 | ◆
+   MEAN: AWB 色温表第 20 项：K=8500，mired=117.65（16.16=0x75A5A6），eep+0x350 曲线对 A=2418、B=2216
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8578 与 18_eep_fix.bin 0x350；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0262 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8590 | 24 | 0x1_1E6EE590 | 0x4_1E6EE590 |  |  | K=9000;mired=111.11;A=2456;B=2232 | ◆
+   MEAN: AWB 色温表第 21 项：K=9000，mired=111.11（16.16=0x6F1C72），eep+0x354 曲线对 A=2456、B=2232
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8590 与 18_eep_fix.bin 0x354；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0263 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85a8 | 24 | 0x1_1E6EE5A8 | 0x4_1E6EE5A8 |  |  | K=9500;mired=105.26;A=2492;B=2246 | ◆
+   MEAN: AWB 色温表第 22 项：K=9500，mired=105.26（16.16=0x69435E），eep+0x358 曲线对 A=2492、B=2246
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85A8 与 18_eep_fix.bin 0x358；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0264 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85c0 | 24 | 0x1_1E6EE5C0 | 0x4_1E6EE5C0 |  |  | K=10000;mired=100.00;A=2522;B=2259 | ◆
+   MEAN: AWB 色温表第 23 项：K=10000，mired=100.00（16.16=0x640000），eep+0x35C 曲线对 A=2522、B=2259
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85C0 与 18_eep_fix.bin 0x35C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0265 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85d8 | 24 | 0x1_1E6EE5D8 | 0x4_1E6EE5D8 |  |  | K=10500;mired=95.24;A=2552;B=2271 | ◆
+   MEAN: AWB 色温表第 24 项：K=10500，mired=95.24（16.16=0x5F3CF4），eep+0x360 曲线对 A=2552、B=2271
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85D8 与 18_eep_fix.bin 0x360；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0266 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85f0 | 24 | 0x1_1E6EE5F0 | 0x4_1E6EE5F0 |  |  | K=11000;mired=90.91;A=2578;B=2284 | ◆
+   MEAN: AWB 色温表第 25 项：K=11000，mired=90.91（16.16=0x5AE8BA），eep+0x364 曲线对 A=2578、B=2284
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85F0 与 18_eep_fix.bin 0x364；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0267 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8608 | 24 | 0x1_1E6EE608 | 0x4_1E6EE608 |  |  | K=11500;mired=86.96;A=2602;B=2294 | ◆
+   MEAN: AWB 色温表第 26 项：K=11500，mired=86.96（16.16=0x56F4DF），eep+0x368 曲线对 A=2602、B=2294
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8608 与 18_eep_fix.bin 0x368；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0268 | AWB 色温表/增益 | compress_pr_app.bin | 0x434f20 | 0 | 0x1_1CE6AF20 | 0x4_1CE6AF20 |  |  |  | ◆
+   MEAN: 色温表二分查找：mov w3,#0x1A（26=项数-1），stride 0x18，键取 entry+0x10（eep_B），返回区间下标
+   EVID: 本表实测 0x434F20-0x434F84；analysis/443-data/08e-awb/rows.csv AF-0726
+   TAGS: awb;temp;bsearch
+AF4-0269 | AWB 色温表/增益 | compress_pr_app.bin | 0x434fe0 | 0 | 0x1_1CE6AFE0 | 0x4_1CE6AFE0 |  |  |  | ◆
+   MEAN: 色温插值：eep+0x302 首键、eep+0x36A 末键夹取；中段取 entry[idx]/[idx+1] 的 +8(A)/+0x10(B) 调 0x4CE910
+   EVID: 本表实测 0x434FE0-0x435024；analysis/443-data/08e-awb/rows.csv AF-0727/0728
+   TAGS: awb;temp;interp
+AF4-0270 | 镜头协议帧 | CSIO8 通道表 |  |  | 0x1_1EC7ECE0 | 0x4_1EC7ECE0 | [0x11EC7ECE0+0x30] |  | 12→8 | ◆
+   MEAN: 镜头命令逻辑通道 12 → 物理端口 8 → CSIO8（通道表 [0x11EC7ECE0+12*4]=8）
+   EVID: R226 §3.1；本表实测 0x1D4F0190 入参 x0=8
+   TAGS: lens;channel;csio8
+AF4-0271 | 镜头协议帧 | CSIO8 字节流 |  |  |  |  |  |  |  | ◆
+   MEAN: 线上帧格式：8 字节命令帧 + 2 字节 00 00 固定尾；模型识别不能依赖绝对位置（流有相位漂移）
+   EVID: R226 §2.4/§5.1（CSIO8 DR 写流实测）
+   TAGS: lens;frame;tail;flow
+AF4-0272 | 镜头协议帧 | CSIO8 字节流 |  |  |  |  |  |  | 80 00 CMD16 00 00 00 00 | ◆
+   MEAN: 读命令帧：80 00 CMD_HI CMD_LO 00 00 00 00 + 00 00 尾（方向位 0x80=读）
+   EVID: R226 §5.1；本表实测 0x7486C4 起组帧逻辑
+   TAGS: lens;frame;read;flow
+AF4-0273 | 镜头协议帧 | CSIO8 字节流 |  |  |  |  |  |  | 00 00 CMD16 00 00 DATA16 | ◆
+   MEAN: 写命令帧：00 00 CMD_HI CMD_LO 00 00 DATA_HI DATA_LO + 00 00 尾（方向位 0x00=写）
+   EVID: R226 §5.1
+   TAGS: lens;frame;write;flow
+AF4-0274 | 镜头协议帧 | CSIO8 字节流 |  |  |  |  |  | [6:8] |  | ◆
+   MEAN: 应答帧：8 字节，有效数据取回复帧 [6:8]（大端 16 位）；帧头不被软件校验
+   EVID: R226 §2.3/§5.1
+   TAGS: lens;reply;flow
+AF4-0275 | 镜头协议帧 | compress_pr_app.bin | 0x7486b0 | 0 | 0x1_1D17E6B0 | 0x4_1D17E6B0 |  |  |  | ◆
+   MEAN: 镜头读命令 API：20 条入口；cmp w0,#0x2FFF 选择 2/4 字节载荷长度
+   EVID: 本表实测 capstone 0x7486B0（VA 0x1_1D17E6B0）；R226 §3.2
+   TAGS: lens;api;read
+AF4-0276 | 镜头协议帧 | compress_pr_app.bin | 0x748540 | 0 | 0x1_1D17E540 | 0x4_1D17E540 |  |  |  | ◆
+   MEAN: 镜头写命令 API（单写）：组 6 字节头 + 2/4 字节载荷；多写版本在 0x748870
+   EVID: 本表实测 capstone 0x748540/0x748870（VA 0x1_1D17E540/0x1_1D17E870）；R226 §3.2
+   TAGS: lens;api;write
+AF4-0277 | 镜头协议帧 | compress_pr_app.bin | 0x7f3d50 | 0 | 0x1_1D229D50 | 0x4_1D229D50 |  |  |  | ◆
+   MEAN: 镜头命令传输包装：w0=12（逻辑通道）、x1=tx、x2=rx、w3=len
+   EVID: 本表实测 capstone 0x7F3D50（VA 0x1_1D229D50）；R226 §2.1
+   TAGS: lens;transport
+AF4-0278 | 镜头协议帧 | compress_pr_app.bin | 0x1005370 | 0 | 0x1_1DA3B370 | 0x4_1DA3B370 |  |  |  | ◆
+   MEAN: 镜头通信分发器：cmp w0,#0xC；通道表索引 12 → port 8
+   EVID: 本表实测 capstone 0x1005370（VA 0x1_1DA3B370）；R226 §3.1
+   TAGS: lens;dispatcher
+AF4-0279 | 镜头协议帧 | compress_pr_app.bin | 0xaba190 | 0 | 0x1_1D4F0190 | 0x4_1D4F0190 |  |  |  | ◆
+   MEAN: app 侧 transport ops：描述符 {+0 dir、+8 buf、+0x10 len}，x0=8 为物理端口
+   EVID: 本表实测 capstone 0xABA190（VA 0x1_1D4F0190）；R226 §2.3
+   TAGS: lens;transport;ops
+AF4-0280 | 镜头协议帧 | compress_pr_app.bin | 0xae8490 | 0 | 0x1_1D51E490 | 0x4_1D51E490 |  |  |  | ◆
+   MEAN: CSIO8 发/收原语：0xAE8490 发、0xAE8B20 收；等完成 0xAE85F0/0xAE8C80
+   EVID: 本表实测 capstone 入口（VA 0x1_1D51E490/0x1_1D51EB20/0x1_1D51E5F0/0x1_1D51EC80）；R226 §2.3
+   TAGS: lens;csio8;send
+AF4-0281 | 镜头协议帧 | compress_pr_app.bin | 0x748350 | 0 | 0x1_1D17E350 | 0x4_1D17E350 |  |  |  | ◆
+   MEAN: 镜头通道初始化：先查 [0x116D02AD4]!=0 直接返回 4；再开通道 12、12.5 Mbaud（0x00BEBC20），成功后置 1
+   EVID: 本表实测 capstone 0x748350；R226 §2.5
+   TAGS: lens;init;baud
+AF4-0282 | 镜头协议帧 | 镜头状态结构 |  |  | 0x1_16D02AD0 | 0x4_16D02AD0 |  | +0/+1/+2/+4 |  | ◆
+   MEAN: 镜头通信状态结构 0x116D02AD0：+0 attached、+1 !(0x1886&4)、+2 0x1886&1、+4 通道就绪
+   EVID: R226 §2.5/附录 A
+   TAGS: lens;state
+AF4-0283 | 镜头协议帧 | 镜头命令 |  |  |  |  |  |  | 0x2AB→0x002A 即 attached | ◆
+   MEAN: 镜头 ID 读取序列：0x2A3 写 0x1102 选 bank → 0x2AB 读 ID → 0x2A3 写 0x1103 复位；0x02A5 的 bit1=1 才进 0x2AB 分支
+   EVID: R226 §2.2/§5.2
+   TAGS: lens;id;probe;flow
+AF4-0284 | 镜头协议帧 | 镜头命令 |  |  |  |  |  |  |  | ◆
+   MEAN: 镜头存在性判据：0x2AB 返回值在合法镜头 ID 区间才 attached=1；0x1886 只映射 state+1/+2
+   EVID: R226 §5.2/§7.2
+   TAGS: lens;attached;flow
+AF4-0285 | 镜头协议帧 | 镜头命令 API |  |  |  |  |  |  | 0x00200001 | ◆
+   MEAN: 命令 API 成功码 = 0x00200001（mov w0,#1; movk w0,#0x20,lsl#16）
+   EVID: R226 §2.3
+   TAGS: lens;status;ok;flow
+AF4-0286 | 镜头协议帧 | GPIO 0x0DFFB000 |  |  |  |  | 0x0DFFB000 | bit2 |  | ◆
+   MEAN: 镜头释放开关极性：0x0DFFB000 bit2 = 1 表示释放钮未按；=0 时相机弹“镜头未装”对话框（比命令握手更早）
+   EVID: R226 §1/§7.1；模拟器实测
+   TAGS: lens;gpio;release
+AF4-0287 | 镜头协议帧 | MICON ADC[1] |  |  |  |  |  |  | 0x2E2/0x800/0x96A | ◇
+   MEAN: 机身焦点三档开关（推断）：MICON ADC[1] 三值 0x2E2/0x800/0x96A；0x800 时 OSD 显示 MF
+   EVID: R226 §6.3（模拟器实测）
+   TAGS: lens;focus-switch;flow
+AF4-0288 | 镜头协议帧 | CSIO8 |  |  |  |  | 0x0DE00004 | [31:0] |  | ◆
+   MEAN: CSIO8 寄存器基址 0x0DE00000，数据寄存器 DR 在 +0x04；驱动在收前反复写 FCR（20 s 内 4 万次 flush）
+   EVID: R226 §3.3/§5.3（模拟器实测）
+   TAGS: lens;csio8;register
+AF4-0289 | 镜头协议帧 | compress_pr_app.bin | 0x1e23f88 | 0 | 0x1_1E859F88 | 0x4_1E859F88 |  |  |  | ◆
+   MEAN: 镜头数据命令名表：vReadDefocusData（每步散焦量）/vReadFkDefocusPerStepData/vReadFocusLimitPulseData/vReadFocusTruckingData/vReadExFocusSpdData
+   EVID: work/compress_pr_app.bin 0x1E23F88–0x1E24118（字符串直读）；R351 §4.5
+   TAGS: lens;data;commands
+AF4-0290 | AF Info 4936B TLV | 字符串表 | 0x1d35784 |  | 0x1_1E76B784 | 0x4_1E76B784 |  |  |  | ◆
+   MEAN: 键名表锚点（AF 入口上下文）：快门半按/全按/AF-AE 锁定等键名字符串
+   EVID: R351 §2.4；work/compress_pr_app.bin 0x1D35784 字符串直读
+   TAGS: af;key;entry
+AF4-0291 | AF Info 4936B TLV | PTP 0x9401 AF Info |  |  |  |  |  |  |  | ◆
+   MEAN: AF Info 总长 4936 B = 13 条 TLV × 8 B 头 + 载荷 4832 B；逐条长度 4+1264+350+16+2+2+64+2+2+2+3120+2+2 = 4832
+   EVID: R14 §2.3（实测 13 标签）；R134 §2.1.3（4+315×4=1264、4+779×4=3120）
+   TAGS: af-info;tlv;total;flow
+AF4-0292 | AF Info 4936B TLV | PTP 0x9401 AF Info |  |  |  |  | TLV:tag/len | [31:0]+[31:0] |  | ◆
+   MEAN: AF Info TLV 头：u32 tag（小端）+ u32 length；示例 11 00 00 01 04 00 00 00 ff ff 00 00 = tag 0x01000011/len 4/值 0xFFFF
+   EVID: R14 §2.3（原始十六进制）；本表按 tag 表核对
+   TAGS: af-info;tlv;header
+AF4-0293 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 4 |  |  | tag 0x01000011 |  | 4 B | ◆
+   MEAN: AF Info 标签 0x01000011 = AFStatus，载荷 4 B：AF 状态；待机/无有效状态实测 0xFFFF
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;afstatus
+AF4-0294 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 1264 |  |  | tag 0x01000012 |  | 1264 B | ◆
+   MEAN: AF Info 标签 0x01000012 = AFFrameDisplay，载荷 1264 B：AF 框显示数据；4+315×4=1264 → 315 个反差 AF 区，每区 4 B；全 0=未显示/无目标
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;afframedisplay
+AF4-0295 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 350 |  |  | tag 0x01000013 |  | 350 B | ◇
+   MEAN: AF Info 标签 0x01000013 = AFFace，载荷 350 B：人脸数据（头部 e8 03 e8 03 02 00 …，疑似坐标/尺寸/置信）
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;afface
+AF4-0296 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 16 |  |  | tag 0x01000014 |  | 16 B | ◆
+   MEAN: AF Info 标签 0x01000014 = AFTracking，载荷 16 B：追踪数据（空闲态全 0）
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;aftracking
+AF4-0297 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 2 |  |  | tag 0x01000015 |  | 2 B | ◆
+   MEAN: AF Info 标签 0x01000015 = AFType，载荷 2 B：AF 类型；实测 0
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;aftype
+AF4-0298 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 2 |  |  | tag 0x01000016 |  | 2 B | ◆
+   MEAN: AF Info 标签 0x01000016 = AFEyes，载荷 2 B：眼部 AF 数据；实测 0x00FF
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;afeyes
+AF4-0299 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 64 |  |  | tag 0x01000017 |  | 64 B | ◆
+   MEAN: AF Info 标签 0x01000017 = AFHumanDetection，载荷 64 B：人体检测结果
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;afhumandetection
+AF4-0300 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 2 |  |  | tag 0x01000018 |  | 2 B | ◆
+   MEAN: AF Info 标签 0x01000018 = AFHumanDetectionFirst，载荷 2 B：首个人体检测标记；实测 1
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;afhumandetectionfirst
+AF4-0301 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 2 |  |  | tag 0x01000019 |  | 2 B | ◇
+   MEAN: AF Info 标签 0x01000019 = ObjectSelectionMode，载荷 2 B：对象选择模式；实测 0（只对焦框选目标的关键字段）
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;objectselectionmode
+AF4-0302 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 2 |  |  | tag 0x0100001A |  | 2 B | ◆
+   MEAN: AF Info 标签 0x0100001A = PDAF，载荷 2 B：PDAF 标志；空闲态 0
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;pdaf
+AF4-0303 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 3120 |  |  | tag 0x0100001B |  | 3120 B | ◆
+   MEAN: AF Info 标签 0x0100001B = PDAFFrame，载荷 3120 B：PDAF 帧数据；4+779×4=3120 → 779 个 PD 点，每点 4 B；空闲态全 0
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;pdafframe
+AF4-0304 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 2 |  |  | tag 0x0100001C |  | 2 B | ◆
+   MEAN: AF Info 标签 0x0100001C = ContrastAFFrameNum，载荷 2 B：反差 AF 帧计数；实测 0x150F（待解析）
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;contrastafframenum
+AF4-0305 | AF Info 4936B TLV | PTP 0x9401 AF Info |  | 2 |  |  | tag 0x0100001D |  | 2 B | ◆
+   MEAN: AF Info 标签 0x0100001D = PDAFFrameNum，载荷 2 B：PDAF 帧计数；实测 0x0531=1329（待解析）
+   EVID: R14 §2.3 实测；4936 B 总长核算见本目录对应行
+   TAGS: af-info;pdafframenum
+AF4-0306 | AF/PTP 控制接口 | PTP 0x9401 |  |  |  |  | 0x9401 |  | 0x01000010 | ◆
+   MEAN: PTP 0x9401 [0x01000010] = LuxGetAFInfo(GetAll)：返回 4936 B AF TLV 块
+   EVID: R14/R131 §2.3 实测
+   TAGS: ptp;af-info
+AF4-0307 | AF/PTP 控制接口 | PTP 0x9401 |  |  |  |  |  |  | 0x2002 | ◆
+   MEAN: PTP 0x9401 分项选择器（0x01000011 等）单发返回 0x2002；必须走 GetAll 再解析
+   EVID: R14 §2.3 实测
+   TAGS: ptp;af-info;selector;flow
+AF4-0308 | AF/PTP 控制接口 | PTP 0x9401 |  |  |  |  |  |  | 2.97 ms | ◆
+   MEAN: AF Info 读取耗时：4936 B 约 2.97 ms（6 s 2020 次平均）；高频轮询会压低整机帧率
+   EVID: R134 §6.4 实测
+   TAGS: ptp;af-info;timing;flow
+AF4-0309 | AF/PTP 控制接口 | PTP 0x9402/0x9403 |  |  |  |  |  |  |  | ◆
+   MEAN: PTP 0x9402 LuxGetRecInfo 读 AF 属性；0x9403 LuxSetRecInfo 写属性（值域受相机校验）
+   EVID: R14 §2.3；R131 §2.3 实测
+   TAGS: ptp;af-prop;flow
+AF4-0310 | AF/PTP 控制接口 | PTP 0x9405 |  |  |  |  | 0x9405 |  | 0x03000024 | ◆
+   MEAN: PTP 0x9405 [0x03000024] = AF OneShot 触发；实测 443/443 成功、合焦 200–350 ms
+   EVID: R14/R16 实测；R133 §8
+   TAGS: ptp;oneshot
+AF4-0311 | AF/PTP 控制接口 | PTP 0x9416 |  |  |  |  | 0x9416 |  | 0x030000A1/A2/A4/A5 | ◆
+   MEAN: PTP 0x9416 AF 点控制：[0x030000A1] Start/[0x030000A2] Move/[0x030000A4]/[0x030000A5]，数据 `{u32 CtrlID,u32 size=4,u16 x,u16 y}`
+   EVID: R14/R16 实测；analysis/harmony_flow_ptp_port.md §AF 点
+   TAGS: ptp;af-point
+AF4-0312 | AF/PTP 控制接口 | PTP 0x9402/0x9403 |  |  |  |  |  |  | 0x02000071/72/73 | ◆
+   MEAN: AF 属性码：0x02000071=AF 模式（读 0x5）、0x02000072=AF 区域参数（读 0x15）、0x02000073=QuickAF（读 0）
+   EVID: R14 §2.3 实测；R134 §6.5
+   TAGS: ptp;af-prop;codes;flow
+AF4-0313 | AF/PTP 控制接口 | PTP 0x9402 |  |  |  |  | 0x9402 |  | 0x020001D0/1D1 | ◆
+   MEAN: PTP 0x9402 [0x020001D0]/[0x020001D1] 读 AF 框坐标（实测 500/500/112/169，随 AF 点变化）
+   EVID: R14/R78 实测；R131 §2.3
+   TAGS: ptp;af-frame
+AF4-0314 | EEP AF 参数 | 18_eep_fix.bin | 0x5c20 | 2 | 0x1_0F875C20 | 0x4_0F875C20 |  |  | 48 | ◇
+   MEAN: EEP AF 参数 +0x5C20 = 48：PD 峰值/相关值缩放增益（0x37C400 读）
+   EVID: 本表实测 18_eep_fix.bin+0x5C20；R351 §4.4(1)⑤/§11.2
+   TAGS: eep;af;param
+AF4-0315 | EEP AF 参数 | 18_eep_fix.bin | 0x5c22 | 2 | 0x1_0F875C22 | 0x4_0F875C22 |  |  | 800 | ◇
+   MEAN: EEP AF 参数 +0x5C22 = 800：备用光圈门限（与 0x5C26 同值）
+   EVID: 本表实测 18_eep_fix.bin+0x5C22；R351 §11.2
+   TAGS: eep;af;param
+AF4-0316 | EEP AF 参数 | 18_eep_fix.bin | 0x5c24 | 2 | 0x1_0F875C24 | 0x4_0F875C24 |  |  | 20 | ◇
+   MEAN: EEP AF 参数 +0x5C24 = 20：PD 最小/步长参数（值 20）
+   EVID: 本表实测 18_eep_fix.bin+0x5C24；R351 §11.2
+   TAGS: eep;af;param
+AF4-0317 | EEP AF 参数 | 18_eep_fix.bin | 0x5c26 | 2 | 0x1_0F875C26 | 0x4_0F875C26 |  |  | 800 | ◆
+   MEAN: EEP AF 参数 +0x5C26 = 800：默认光圈门限 800 = F8.0；F100>800 关 PDAF
+   EVID: 本表实测 18_eep_fix.bin+0x5C26；R284；R351 §11.1
+   TAGS: eep;af;param
+AF4-0318 | EEP AF 参数 | 18_eep_fix.bin | 0x5c2a | 2 | 0x1_0F875C2A | 0x4_0F875C2A |  |  | 2000 | ◇
+   MEAN: EEP AF 参数 +0x5C2A = 2000：DFD 相关窗口/上限（值 2000）
+   EVID: 本表实测 18_eep_fix.bin+0x5C2A；R351 §11.2
+   TAGS: eep;af;param
+AF4-0319 | EEP AF 参数 | 18_eep_fix.bin | 0x5c2e | 2 | 0x1_0F875C2E | 0x4_0F875C2E |  |  | 80 | ◇
+   MEAN: EEP AF 参数 +0x5C2E = 80：中心保留/权重（值 80）
+   EVID: 本表实测 18_eep_fix.bin+0x5C2E；R351 §11.2
+   TAGS: eep;af;param
+AF4-0320 | EEP AF 参数 | 18_eep_fix.bin | 0x5c30 | 2 | 0x1_0F875C30 | 0x4_0F875C30 |  |  | 65476 | ◇
+   MEAN: EEP AF 参数 +0x5C30 = 65476：有符号偏移 -60（EPD 相关）
+   EVID: 本表实测 18_eep_fix.bin+0x5C30；R351 §11.2
+   TAGS: eep;af;param
+AF4-0321 | EEP AF 参数 | 18_eep_fix.bin | 0x5c40 | 2 | 0x1_0F875C40 | 0x4_0F875C40 |  |  | 1800 | ◆
+   MEAN: EEP AF 参数 +0x5C40 = 1800：备用光圈门限 1800 = F18.0（特殊镜头分支）
+   EVID: 本表实测 18_eep_fix.bin+0x5C40；R285；R351 §11.1
+   TAGS: eep;af;param
+AF4-0322 | EEP AF 参数 | 18_eep_fix.bin | 0x5c42 | 2 | 0x1_0F875C42 | 0x4_0F875C42 |  |  | 1835 | ◆
+   MEAN: EEP AF 参数 +0x5C42 = 1835：曝光参数 2 上限 1835 = F18.35（vs lens+0x2C）
+   EVID: 本表实测 18_eep_fix.bin+0x5C42；R284；R351 §11.1
+   TAGS: eep;af;param
+AF4-0323 | EEP AF 参数 | 18_eep_fix.bin | 0x5c46 | 2 | 0x1_0F875C46 | 0x4_0F875C46 |  |  | 0 | ◆
+   MEAN: EEP AF 参数 +0x5C46 = 0：曝光参数 1 下限 0（vs lens+0x2A）
+   EVID: 本表实测 18_eep_fix.bin+0x5C46；R284；R351 §11.1
+   TAGS: eep;af;param
+AF4-0324 | EEP AF 参数 | 18_eep_fix.bin | 0x5c7e | 2 | 0x1_0F875C7E | 0x4_0F875C7E |  |  | 1800 | ◆
+   MEAN: EEP AF 参数 +0x5C7E = 1800：特殊路径光圈门限 1800 = F18.0
+   EVID: 本表实测 18_eep_fix.bin+0x5C7E；R284；R351 §11.1
+   TAGS: eep;af;param
+AF4-0325 | EEP AF 参数 | 18_eep_fix.bin | 0x5c60 | 2 | 0x1_0F875C60 | 0x4_0F875C60 |  |  | 500 | ◇
+   MEAN: EEP AF 参数 +0x5C60 = 500：三级距离/速度门 1：500
+   EVID: 本表实测 18_eep_fix.bin+0x5C60；R351 §11.2
+   TAGS: eep;af;param
+AF4-0326 | EEP AF 参数 | 18_eep_fix.bin | 0x5c62 | 2 | 0x1_0F875C62 | 0x4_0F875C62 |  |  | 1500 | ◇
+   MEAN: EEP AF 参数 +0x5C62 = 1500：三级距离/速度门 2：1500
+   EVID: 本表实测 18_eep_fix.bin+0x5C62；R351 §11.2
+   TAGS: eep;af;param
+AF4-0327 | EEP AF 参数 | 18_eep_fix.bin | 0x5c64 | 2 | 0x1_0F875C64 | 0x4_0F875C64 |  |  | 2500 | ◇
+   MEAN: EEP AF 参数 +0x5C64 = 2500：三级距离/速度门 3：2500
+   EVID: 本表实测 18_eep_fix.bin+0x5C64；R351 §11.2
+   TAGS: eep;af;param
+AF4-0328 | EEP AF 参数 | 18_eep_fix.bin | 0x5c66 | 2 | 0x1_0F875C66 | 0x4_0F875C66 |  |  | 32 | ◇
+   MEAN: EEP AF 参数 +0x5C66 = 32：AF-C 速度门 1：32（0x5C68/0x5C6A 同为 32）
+   EVID: 本表实测 18_eep_fix.bin+0x5C66；R351 §11.2
+   TAGS: eep;af;param
+AF4-0329 | EEP AF 参数 | 18_eep_fix.bin | 0x5ce4 | 2 | 0x1_0F875CE4 | 0x4_0F875CE4 |  |  | 320 | ◇
+   MEAN: EEP AF 参数 +0x5CE4 = 320：三级步长 1：320（0x5CE6=480、0x5CE8=640）
+   EVID: 本表实测 18_eep_fix.bin+0x5CE4；R351 §11.2
+   TAGS: eep;af;param
+AF4-0330 | EEP AF 参数 | 18_eep_fix.bin | 0x5d90 | 16 | 0x1_0F875D90 | 0x4_0F875D90 |  |  | 18 | ◇
+   MEAN: EEP AF 参数 +0x5D90 = 18：8 项缩放/步长表首项 18：18,24,48,72,96,192,384,384
+   EVID: 本表实测 18_eep_fix.bin+0x5D90；R351 §11.2；R330 §8.2
+   TAGS: eep;af;param
+AF4-0331 | EEP AF 参数 | 18_eep_fix.bin | 0x5dae | 2 | 0x1_0F875DAE | 0x4_0F875DAE |  |  | 20 | ◇
+   MEAN: EEP AF 参数 +0x5DAE = 20：AF-C 速度门 1：20（0x5DB0/0x5DB2 同为 20）
+   EVID: 本表实测 18_eep_fix.bin+0x5DAE；R351 §11.2；R330 §8.2
+   TAGS: eep;af;param
+AF4-0332 | EEP AF 参数 | 18_eep_fix.bin | 0x5db8 | 2 | 0x1_0F875DB8 | 0x4_0F875DB8 |  |  | 100 | ◇
+   MEAN: EEP AF 参数 +0x5DB8 = 100：保持/超时参数：100
+   EVID: 本表实测 18_eep_fix.bin+0x5DB8；R351 §11.2
+   TAGS: eep;af;param
+AF4-0333 | EEP AF 参数 | 18_eep_fix.bin | 0x56a0 | 2 | 0x1_0F8756A0 | 0x4_0F8756A0 |  |  | 80 | ◆
+   MEAN: EEP AF 参数 +0x56A0 = 80：AF 统计 ROI 中心保留百分比 80（每边 margin=span*(100-v)/200，面积 64%）
+   EVID: 本表实测 18_eep_fix.bin+0x56A0；R287；R330 §5.6；R351 §11.3
+   TAGS: eep;af;param
+AF4-0334 | 未决/方法 | — |  |  |  |  |  |  |  | ○
+   MEAN: 未决：PD 模式号 1..6 与菜单 AF 区模式（单点/区域/全屏/追踪）的逐项对应未静态钉死
+   EVID: R351 §12（未确认 #2）
+   TAGS: open;af-mode;flow
+AF4-0335 | 未决/方法 | — |  |  |  |  |  |  |  | ○
+   MEAN: 未决：AFS/AFC/MF 菜单值写进哪个字节未定；AF 主状态机只读翻译后的 cam+0xD38/cam+0xB92/cam+0xAA0/ctx+0x6F0
+   EVID: R351 §3.4/§12（未确认 #1）
+   TAGS: open;af-mode;flow
+AF4-0336 | 未决/方法 | — |  |  |  |  |  |  |  | ○
+   MEAN: 未决：支持 AF 的镜头 ID/能力表未定位（0x2AB 只回 ID 不足以让 AF 任务创建）
+   EVID: R226 §7.2（需抓全命令表）
+   TAGS: open;lens-id;flow
+AF4-0337 | 未决/方法 | — |  |  |  |  |  |  |  | ○
+   MEAN: 未决：h=1 改造后 PAS 配置（begin_in+0xB64/pas.output_enable）是否跟随打开，静态只能证“按模式配置”，未证换 SDM 后会自动开
+   EVID: R351 §9.4；R330 §10.2 风险 1
+   TAGS: open;pdaf;pas;flow
+IO-0015 | PTP 0x9401 | ptpip |  |  |  |  |  |  | 0x9401 | ◆
+   MEAN: AF Info 读取，返回 4,936 B 结构
+   EVID: R148/R182
+   TAGS: ptp;afinfo;flow
+IO2-0028 | PTP AFInfo | ptpip |  |  |  |  |  |  |  | ◆
+   MEAN: 0x9401 返回 4,936 B AF Info
+   EVID: R148
+   TAGS: ptp;dataset;flow
+USB2-0142 | AF Info | analysis/comps/11_postboot5_r.bin | 0xb4228 | 368 |  |  |  |  | 组头 tag=0x01000010 count=13 + 13×24 B 成员 | ◆
+   MEAN: AF Info schema：postboot5 组描述表 file 0xB4228（组头 24 B），0xB4240 起 13×24 B 成员，布局 [tag u32][type_id u32][size:16|kind:16][count u32][ptr u32][flag u32]；13 个 tag 与 4936 B 的 13 TLV 同序
+   EVID: analysis/comps/11_postboot5_r.bin 0xB4228-0xB437F；analysis/443-data/08d-usb/rows.csv:IO6-0090/0091；analysis/af-global/26-PTP与镜头协议.md §2.2
+   TAGS: ptp;afinfo;schema
+USB2-0143 | AF Info | work/rmread/census/afinfo_0.bin |  |  |  |  |  |  | SHA-256 e9a8deaa11537f27… | ◆
+   MEAN: 同一批 4936 B AF Info 在 idle 下连续读取 SHA-256 相同；FF 与 APS-C 的对应 dump（0f2123b9…）也相同，证明 AF Info 不含实时相位数据
+   EVID: analysis/443-data/09i-usb/evidence/afinfo_tlv.txt 各 dump 的 sha256 前缀；analysis/148 §3；analysis/182 §6.1
+   TAGS: ptp;afinfo;measured;flow
+IO6-0068 | PTP 应答器 | analysis/comps/11_postboot5_r.bin | 0x1089dc | 20 |  |  |  |  | 0x9401 → 0x102010 | ◆
+   MEAN: 0x9401 LumixGetAFInfo handler：先 bl 0x102010 取 AF Info 数据，成功则走 0x108800 统一回包
+   EVID: postboot5_r 0x1089d0-0x1089ec（mov w1,#0x9401; cmp; b.eq 0x1089dc; bl 0x102010）
+   TAGS: ptp;afinfo;handler
+IO6-0090 | PTP 应答器 | analysis/comps/11_postboot5_r.bin | 0xb4228 | 336 |  |  |  |  | group tag=0x01000010 count=13 | ◆
+   MEAN: AF Info 组描述表：file 0xB4228 组头（tag=0x01000010, count=13），随后 13×24 B 成员（0xB4240 起，tag 0x01000011..0x0100001D）
+   EVID: analysis/comps/11_postboot5_r.bin file 0xB4228-0xB437F；analysis/af-global/26-PTP与镜头协议.md §2.2
+   TAGS: ptp;afinfo;schema
+IO6-0091 | PTP 应答器 | analysis/comps/11_postboot5_r.bin | 0xb4240 | 24 |  |  |  |  | [tag u32][type_id u32][size:16|kind:16][count u32][ptr u32][flag u32] | ◆
+   MEAN: AF Info 成员描述布局（24 B/条）：type_id 序列 1,2,4,7,8,9,6,5,10,12,3,11,14；size/kind 为 0x0004_0006（4 B）或 0x0002_0006（2 B）；flag 恒 1
+   EVID: analysis/comps/11_postboot5_r.bin file 0xB4240-0xB437F；R26 §2.2（三机型 schema 相同）
+   TAGS: ptp;afinfo;layout
+IO6-0092 | PTP 应答器 | analysis/comps/11_postboot5_r.bin | 0xb4318 | 24 |  |  |  |  | tag 0x0100001A PDAF size=2 count=1 | ◆
+   MEAN: AF Info 成员 #9（0x0100001A PDAF）：2 B 标量、count=1；真机实测该字段恒 0（非实时 PDAF 标志）
+   EVID: postboot5_r file 0xB4318-0xB432F；R26 §2.1/2.5；analysis/148-FF与APSC的PDAF实测对比.md
+   TAGS: ptp;afinfo;pdaf
+IO6-0093 | PTP 应答器 | analysis/comps/11_postboot5_r.bin | 0xb4258 | 24 |  |  |  |  | tag 0x01000012 ptr=0x22368090 | ◆
+   MEAN: AF Info 成员 AFFrameDisplay（0x01000012）：size 4 B、count=2、运行期缓冲指针 0x22368090（315×u32 AF 区包所在 postboot5 数据区）
+   EVID: postboot5_r file 0xB4258-0xB426F；R26 §2.2/2.4
+   TAGS: ptp;afinfo;buffer
+IO6-0094 | PTP 应答器 | analysis/comps/11_postboot5_r.bin | 0xb4330 | 24 |  |  |  |  | tag 0x0100001B ptr=0x223680A8 | ◆
+   MEAN: AF Info 成员 PDAFFrame（0x0100001B）：size 2 B、count=2、运行期缓冲指针 0x223680A8（779×u32 PD 点表）
+   EVID: postboot5_r file 0xB4330-0xB4347；R26 §2.2
+   TAGS: ptp;afinfo;buffer
+
+##### GROUP LENS #####
+HW-0784 | 内存段 D/share | share_lens_info |  |  | 0x1_172BF620 | 0x4_172BF620 |  |  | 未知 | ◆
+   MEAN: 镜头类型/适配器标志：+0x10A/+0x111/+0x1E2/+0x2A4；结构体边界未定（≥0x2A8）
+   EVID: 194 §…；351；285；work/rtos/MEM_MAP.csv
+   TAGS: memory;data
+AF-0001 | AF 执行器 | compress_pr_app.bin | 0x38DEF0 |  | 0x1_1CDC3EF0 | 0x4_1CDC3EF0 |  |  |  | ◆
+   MEAN: AF 执行器入口；模拟器 0 命中（依赖真实镜头）
+   EVID: R236-e §5；R351
+   TAGS: af;executor
+AF-0002 | 光圈门函数 | compress_pr_app.bin | 0x374450 |  | 0x1_1CDAA450 | 0x4_1CDAA450 |  |  |  | ◆
+   MEAN: 镜头位置→F 值表（28 项 F1.0–F22 1/3 档×100，÷85 索引）
+   EVID: R284/R285
+   TAGS: af;aperture
+AF4-0003 | AF 模块/上下文对象 | DRAM 对象 |  |  | 0x1_172BF620 | 0x4_172BF620 |  |  |  | ◆
+   MEAN: 镜头/AF 信息 lens_info 基址：镜头能力、焦距、光圈编码
+   EVID: R351 §2.1
+   TAGS: af;lens;object
+AF4-0053 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x374468 | 0 | 0x1_1CDAA468 | 0x4_1CDAA468 |  |  |  | ◆
+   MEAN: 曝光/镜头异常分支：ldrb w3,[cam+0xDE4]；tbnz bit0 → 0x374524
+   EVID: 本表实测；R351 §6.1
+   TAGS: af;gate;cam-de4
+AF4-0054 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x374524 | 0 | 0x1_1CDAA524 | 0x4_1CDAA524 |  |  |  | ◆
+   MEAN: 异常门：cam+0xCD5 与 cam+0xCDB 均非 0 → 返回 1（特殊镜头/相机状态）
+   EVID: 本表实测 0x374524-0x374538；R351 §6.1
+   TAGS: af;gate;return1
+AF4-0055 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x374474 | 0 | 0x1_1CDAA474 | 0x4_1CDAA474 |  |  |  | ◆
+   MEAN: 镜头对象取用：ldr x3,[cam+0x3070]，后续读 lens+0x28/+0x2A/+0x2C
+   EVID: 本表实测；R351 §6.1
+   TAGS: af;gate;lens
+AF4-0061 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x3744c8 | 0 | 0x1_1CDAA4C8 | 0x4_1CDAA4C8 |  |  |  | ◆
+   MEAN: 特殊镜头分支：cam+0x14F8 == 0x101 才进 eep+0x5C40/0x5C7E 分支
+   EVID: 本表实测 0x3744C8-0x3744CC；R351 §6.1
+   TAGS: af;gate;cam14f8
+AF4-0069 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x374450 | 0 | 0x1_1CDAA450 | 0x4_1CDAA450 |  |  |  | ◆
+   MEAN: 门返回值语义：0=PD 可用；1=特殊镜头/相机状态；2=F 超门限或曝光越界
+   EVID: R284/R285；R194 勘误；本表实测返回路径
+   TAGS: af;gate;return
+AF4-0142 | 光圈门 F 值→门限 | compress_pr_app.bin | 0x374450 | 548 | 0x1_1CDAA450 | 0x4_1CDAA450 |  |  | 137 条指令 / 0x224 B | ◆
+   MEAN: AF 函数 光圈/曝光门：镜头位置→F 值→门限：入口 0x374450，137 条指令 / 0x224 B，模块 af_main；调用者 ←0x3746A0/0x374A98/0x388114
+   EVID: 本表实测 capstone 0x374450 入口；R351 §10.2
+   TAGS: af;aperture;gate
+AF-0012 | 镜头协议 | L-Lens |  |  |  |  |  |  |  | ◇
+   MEAN: L-Lens mount 串行帧：镜头 ID/焦距/光圈/防抖；EEPROM lens_hist 组件 24_lens_hist
+   EVID: R226/R222；work/lens/
+   TAGS: lens;protocol;flow
+AF2-0008 | 镜头 ID | L-Lens |  |  |  |  |  |  |  | ◇
+   MEAN: 镜头型号/ID 串行读取
+   EVID: R226
+   TAGS: lens;id;flow
+AF2-0009 | 焦距 | L-Lens |  |  |  |  |  |  |  | ◇
+   MEAN: 变焦/焦距读数
+   EVID: R226
+   TAGS: lens;zoom;flow
+AF2-0010 | 光圈 | L-Lens |  |  |  |  |  |  |  | ◆
+   MEAN: 光圈位置→F 值；光圈门输入
+   EVID: R284
+   TAGS: lens;aperture;flow
+AF2-0011 | 防抖 | L-Lens |  |  |  |  |  |  |  | ◇
+   MEAN: OIS/机身防抖命令
+   EVID: R226
+   TAGS: lens;ois;flow
+AF4-0096 | 相位/散焦/镜头驱动 | compress_pr_app.bin | 0x382cf0 | 732 | 0x1_1CDB8CF0 | 0x4_1CDB8CF0 |  |  |  | ◆
+   MEAN: 镜头驱动：读 [x19+0xD0] 当前镜头位置；0x798C70/0x798CC0 取方向/限位标志
+   EVID: 本表实测 capstone；R351 §4.5
+   TAGS: pd;lens;drive
+AF4-0097 | 相位/散焦/镜头驱动 | compress_pr_app.bin | 0x382cf0 | 0 | 0x1_1CDB8CF0 | 0x4_1CDB8CF0 |  |  |  | ◇
+   MEAN: 镜头驱动死区：位置差 ≤9 判回差/死区，±3 判稳定（方向标志写 +0xD9/+0xDA/+0xDB）
+   EVID: R379 ①；R330 §3#15；R351 §4.5
+   TAGS: pd;lens;deadband
+AF4-0099 | 相位/散焦/镜头驱动 | compress_pr_app.bin | 0x1e23f88 | 0 | 0x1_1E859F88 | 0x4_1E859F88 |  |  |  | ◆
+   MEAN: 镜头数据命令串 vReadDefocusData（每步散焦量）
+   EVID: work/compress_pr_app.bin 0x1E23F88（字符串直读）；R351 §4.5
+   TAGS: lens;command;defocus
+AF4-0100 | 相位/散焦/镜头驱动 | compress_pr_app.bin | 0x1e24060 | 0 | 0x1_1E85A060 | 0x4_1E85A060 |  |  |  | ◆
+   MEAN: 镜头数据命令串 vReadFkDefocusPerStepData / vReadFocusLimitPulseData / vReadFocusTruckingData / vReadExFocusSpdData
+   EVID: work/compress_pr_app.bin 0x1E24060/0x1E240B0/0x1E240F8/0x1E24018（字符串直读）；R351 §4.5
+   TAGS: lens;command;focus
+AF4-0101 | 相位/散焦/镜头驱动 | compress_pr_app.bin | 0x7989e0 | 0 | 0x1_1D1CE9E0 | 0x4_1D1CE9E0 |  |  |  | ◆
+   MEAN: 镜头参数 getter：0x798A10 ldrh w20,[table + i*2]，8 项 u16（0..7）供 DFD 使用
+   EVID: 本表实测 capstone；R351 §5.4
+   TAGS: lens;param;table
+AF4-0161 | 相位/散焦/镜头驱动 | compress_pr_app.bin | 0x382cf0 | 732 | 0x1_1CDB8CF0 | 0x4_1CDB8CF0 |  |  | 183 条指令 / 0x2DC B | ◆
+   MEAN: AF 函数 镜头驱动：方向/限位/回差：入口 0x382CF0，183 条指令 / 0x2DC B，模块 af_pd_lens_drive；调用者 ←0x3894E8
+   EVID: 本表实测 capstone 0x382CF0 入口；R351 §10.2
+   TAGS: pd;lens-drive
+AF2-0013 | 对焦马达 | L-Lens |  |  |  |  |  |  |  | ◇
+   MEAN: 步进/线性马达驱动；命令/位置反馈
+   EVID: R226
+   TAGS: af;motor;flow
+AWB2-0063 | 50/60Hz 阈值缺失（反证） | 07_postboot1_r.bin | 0x0 |  |  |  |  |  | 0 处 50/60Hz 常量 | ◇
+   MEAN: 在 postboot1 全镜像（含资源）与 app/rtos 中均未找到 50Hz/60Hz 字串或成对的 50/60 判断常量；ucFlickerRd 只有 0/1 状态位，没有频率数值或阈值比较——⇒ 检测算法/阈值不在本组件，候选在传感器/镜头 MCU 或 DSP，阈值仍 ○
+   EVID: 本表全串扫 + 全镜像常量扫描；08e §6；R443 09k §4.4
+   TAGS: flicker;threshold;absence;open
+AWB2-0065 | 错误目录上下文（OIS/自检族） | 07_postboot1_r.bin | 0x35F900 | 0x100 | 0x1_1F115900 |  |  |  | COM/EXP/LDP/LENS MOUNT/MGAIN/HGAIN… | ◇
+   MEAN: FLICKER FREQ 两条消息的前后邻居是 OIS/镜头/自检族错误：2ND/3RD PITCH/ROLL ANGLE、COM、EXP、LDP、LENS MOUNT、MGAIN、HGAIN，以及 HDMI/RECORDING/CEC/MOVIE；这提示 FLICKER FREQ 是**自检结果上屏消息**，不是 AE 防闪烁算法本身的代码
+   EVID: 本表实测 postboot1@0x35F8F0-0x35FB10；目录 0x3621D0
+   TAGS: flicker;error;osd;self-test
+AF3-0025 | AE/AWB 与 PDAF 表 | compress_pr_app.bin | 0x382CF0 | 0 | 0x1_1CDB8CF0 | 0x4_1CDB8CF0 |  |  | 镜头驱动 | ◆
+   MEAN: 镜头驱动：defocus→镜头脉冲/限位；±3 稳定、>9 运动中
+   EVID: R379 §AE/AWB/PDAF 数据流
+   TAGS: ae;table
+AF3-0026 | AE/AWB 与 PDAF 表 | compress_pr_app.bin | 0x374450 | 0 | 0x1_1CDAA450 | 0x4_1CDAA450 |  |  | 光圈门 | ◆
+   MEAN: 光圈门：读镜头+0x28 光圈编码→F 值表；F100>eep+0x5C26(800) 或 lens+0x2C>1835 返回 2
+   EVID: R379 §AE/AWB/PDAF 数据流
+   TAGS: ae;table
+AF4-0270 | 镜头协议帧 | CSIO8 通道表 |  |  | 0x1_1EC7ECE0 | 0x4_1EC7ECE0 | [0x11EC7ECE0+0x30] |  | 12→8 | ◆
+   MEAN: 镜头命令逻辑通道 12 → 物理端口 8 → CSIO8（通道表 [0x11EC7ECE0+12*4]=8）
+   EVID: R226 §3.1；本表实测 0x1D4F0190 入参 x0=8
+   TAGS: lens;channel;csio8
+AF4-0275 | 镜头协议帧 | compress_pr_app.bin | 0x7486b0 | 0 | 0x1_1D17E6B0 | 0x4_1D17E6B0 |  |  |  | ◆
+   MEAN: 镜头读命令 API：20 条入口；cmp w0,#0x2FFF 选择 2/4 字节载荷长度
+   EVID: 本表实测 capstone 0x7486B0（VA 0x1_1D17E6B0）；R226 §3.2
+   TAGS: lens;api;read
+AF4-0276 | 镜头协议帧 | compress_pr_app.bin | 0x748540 | 0 | 0x1_1D17E540 | 0x4_1D17E540 |  |  |  | ◆
+   MEAN: 镜头写命令 API（单写）：组 6 字节头 + 2/4 字节载荷；多写版本在 0x748870
+   EVID: 本表实测 capstone 0x748540/0x748870（VA 0x1_1D17E540/0x1_1D17E870）；R226 §3.2
+   TAGS: lens;api;write
+AF4-0277 | 镜头协议帧 | compress_pr_app.bin | 0x7f3d50 | 0 | 0x1_1D229D50 | 0x4_1D229D50 |  |  |  | ◆
+   MEAN: 镜头命令传输包装：w0=12（逻辑通道）、x1=tx、x2=rx、w3=len
+   EVID: 本表实测 capstone 0x7F3D50（VA 0x1_1D229D50）；R226 §2.1
+   TAGS: lens;transport
+AF4-0278 | 镜头协议帧 | compress_pr_app.bin | 0x1005370 | 0 | 0x1_1DA3B370 | 0x4_1DA3B370 |  |  |  | ◆
+   MEAN: 镜头通信分发器：cmp w0,#0xC；通道表索引 12 → port 8
+   EVID: 本表实测 capstone 0x1005370（VA 0x1_1DA3B370）；R226 §3.1
+   TAGS: lens;dispatcher
+AF4-0281 | 镜头协议帧 | compress_pr_app.bin | 0x748350 | 0 | 0x1_1D17E350 | 0x4_1D17E350 |  |  |  | ◆
+   MEAN: 镜头通道初始化：先查 [0x116D02AD4]!=0 直接返回 4；再开通道 12、12.5 Mbaud（0x00BEBC20），成功后置 1
+   EVID: 本表实测 capstone 0x748350；R226 §2.5
+   TAGS: lens;init;baud
+AF4-0282 | 镜头协议帧 | 镜头状态结构 |  |  | 0x1_16D02AD0 | 0x4_16D02AD0 |  | +0/+1/+2/+4 |  | ◆
+   MEAN: 镜头通信状态结构 0x116D02AD0：+0 attached、+1 !(0x1886&4)、+2 0x1886&1、+4 通道就绪
+   EVID: R226 §2.5/附录 A
+   TAGS: lens;state
+AF4-0283 | 镜头协议帧 | 镜头命令 |  |  |  |  |  |  | 0x2AB→0x002A 即 attached | ◆
+   MEAN: 镜头 ID 读取序列：0x2A3 写 0x1102 选 bank → 0x2AB 读 ID → 0x2A3 写 0x1103 复位；0x02A5 的 bit1=1 才进 0x2AB 分支
+   EVID: R226 §2.2/§5.2
+   TAGS: lens;id;probe;flow
+AF4-0284 | 镜头协议帧 | 镜头命令 |  |  |  |  |  |  |  | ◆
+   MEAN: 镜头存在性判据：0x2AB 返回值在合法镜头 ID 区间才 attached=1；0x1886 只映射 state+1/+2
+   EVID: R226 §5.2/§7.2
+   TAGS: lens;attached;flow
+AF4-0286 | 镜头协议帧 | GPIO 0x0DFFB000 |  |  |  |  | 0x0DFFB000 | bit2 |  | ◆
+   MEAN: 镜头释放开关极性：0x0DFFB000 bit2 = 1 表示释放钮未按；=0 时相机弹“镜头未装”对话框（比命令握手更早）
+   EVID: R226 §1/§7.1；模拟器实测
+   TAGS: lens;gpio;release
+AF4-0289 | 镜头协议帧 | compress_pr_app.bin | 0x1e23f88 | 0 | 0x1_1E859F88 | 0x4_1E859F88 |  |  |  | ◆
+   MEAN: 镜头数据命令名表：vReadDefocusData（每步散焦量）/vReadFkDefocusPerStepData/vReadFocusLimitPulseData/vReadFocusTruckingData/vReadExFocusSpdData
+   EVID: work/compress_pr_app.bin 0x1E23F88–0x1E24118（字符串直读）；R351 §4.5
+   TAGS: lens;data;commands
+AF4-0321 | EEP AF 参数 | 18_eep_fix.bin | 0x5c40 | 2 | 0x1_0F875C40 | 0x4_0F875C40 |  |  | 1800 | ◆
+   MEAN: EEP AF 参数 +0x5C40 = 1800：备用光圈门限 1800 = F18.0（特殊镜头分支）
+   EVID: 本表实测 18_eep_fix.bin+0x5C40；R285；R351 §11.1
+   TAGS: eep;af;param
+AF4-0336 | 未决/方法 | — |  |  |  |  |  |  |  | ○
+   MEAN: 未决：支持 AF 的镜头 ID/能力表未定位（0x2AB 只回 ID 不足以让 AF 任务创建）
+   EVID: R226 §7.2（需抓全命令表）
+   TAGS: open;lens-id;flow
+MED3-0004 | 光圈驱动 | L-Lens |  |  |  |  |  |  |  | ◇
+   MEAN: 镜头光圈收到目标 F 值；光圈门同时影响 PDAF 可用性
+   EVID: R284
+   TAGS: photo;aperture;flow
+MED-0007 | 文件组装 | compress_pr_app.bin |  |  |  |  |  |  |  | ◆
+   MEAN: EXIF/镜头/温度元数据→compress_pr 组文件→IPCU→Linux dfs
+   EVID: R236-e §6
+   TAGS: photo;file;flow
+MED3-0016 | EXIF/元数据 | compress_pr_app.bin |  |  |  |  |  |  |  | ◇
+   MEAN: EXIF/镜头/温度写入；字段偏移待逐项展开
+   EVID: R236-e §6
+   TAGS: photo;exif;flow
+MISC-0119 | grid_data | 49_grid_data.bin |  |  |  |  |  |  | purpose unresolved | ○
+   MEAN: 未决：grid_data 属镜头阴影/畸变网格还是 AF 13×5 区域网格；全 0 使离线无法二选一
+   EVID: 待验证点：找 grid_data 的 NAND/槽消费者，或在 eep_fix 中找网格生成参数
+   TAGS: grid;purpose;gap;flow
+
+##### GROUP TEMP #####
+SEN4-0244 | CE 输入面积 | compress_pr_app.bin | 0x20BD120 | 32 | 0x1_1EAF3120 | 0x4_1EAF3120 | CE_AREA_TEMPLATE | 0x20 B | enable[4]=0 @+0x00；pos[4]=0 @+0x10；size[4]={16,16,16,16} @+0x18 | ◆
+   MEAN: CE area 模板（24 个描述符 +0x20 全指它）：0x20 B，+0x00 4×u32 enable=0、+0x10 4×u16 pos=0、+0x18 4×u16 size=16；模板本身不含每模式窗口，窗口由 SDM→CE 0xC4 packer 现场打包
+   EVID: 本表复核；09o-sensor/evidence/evidence.txt §4.8 L607-623；work/videopipe/05_TABLES_INVENTORY.md §6.7 L1235-1256；work/compress_pr_app.bin 0x20BD120
+   TAGS: ce;area;template
+AF-0704 | AWB 代码区定位 | compress_pr_app.bin | 0x4321d8 |  | 0x1_1CE681D8 | 0x4_1CE681D8 |  |  |  | ◆
+   MEAN: awb_adjust.c 字面量槽（该函数 assert/日志用）；同类槽：0x434f18=awb_aid.c、0x437a30=Awb_Bm_GetTemp、0x440e78=AWB_Gain_GetWbGain
+   EVID: analysis/443-data/08e-awb/evidence/map_slotrefs.py；analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt
+   TAGS: awb;code;literal-pool
+AWB2-0001 | AWB 曲线表（eep_fix） | 18_eep_fix.bin | 0x300 | 0x6C | 0x1_0F870300 | 0x4_0F870300 |  |  | 27×{u16 A,u16 B} | ◆
+   MEAN: eep_fix+0x300 的 AWB 27 点曲线：每条 4 B（A 在 +0，B 在 +2）；A 1158→2602、B 799→2294，两列都随色温单调升；0x36C 起为 0，故长度恰为 0x6C
+   EVID: R443 09k §1；本表实测 analysis/comps/18_eep_fix.bin +0x300；evidence/curve_analysis.csv
+   TAGS: awb;eep;curve;table
+AWB2-0002 | AWB 曲线表（描述符 mired 校验） | compress_pr_app.bin | 0x1CB8398 | 0x288 | 0x1_1E6EE398 | 0x4_1E6EE398 |  |  | 27×0x18 | ◆
+   MEAN: 27 条色温描述符（+0x00 Kelvin、+0x04 mired 16.16、+0x08 eep A 指针、+0x10 eep B 指针）；本轮逐条复算 mired == round(1e6/K×65536)，27/27 成立——证明 A/B 两列本身不是色温，色温是另存的描述符字段
+   EVID: 本表实测 work/compress_pr_app.bin +0x1CB8398；evidence/curve_analysis.csv
+   TAGS: awb;descriptor;mired;cct
+AWB2-0004 | AWB 曲线消费者 mired=g(B) | compress_pr_app.bin | 0x435240 | 0xA8 | 0x1_1CE6B240 | 0x4_1CE6B240 |  |  | 低端 mired 0x022B8E39 (1800K)，高端 0x056F4DF (11500K) | ◆
+   MEAN: 第二个同构消费者：同样以 eep B 键做分段线性插值，但 y 值取 **描述符 +0x04 的 mired(16.16)**，返回 B→色温（mired）；两端钳位用 1800K/11500K 的 mired 常量。⇒ B 是承载色温的坐标轴
+   EVID: 反汇编实测@0x435240-0x4352E8；本表实测描述符 mired；R443 09k §1.2
+   TAGS: awb;curve;mired;cct
+AWB2-0006 | Kelvin 量化到 100K | compress_pr_app.bin | 0x435440 | 0x34 | 0x1_1CE6B440 | 0x4_1CE6B440 |  |  | (K+50)/100×100 | ◆
+   MEAN: 先调 0x435240 得 mired、0x4353A0 转 K，再用 0x51EB851F 魔数做除以 100 的四舍五入，最后 ×100——把色温量化到 100K 档（菜单/EXIF 口径）
+   EVID: 反汇编实测@0x435440-0x435470；R443 09k §1.3
+   TAGS: awb;kelvin;quantize
+AF-0706 | AWB 光源色温估计 | compress_pr_app.bin | 0x437440 |  | 0x1_1CE6D440 | 0x4_1CE6D440 |  |  |  | ◆
+   MEAN: awb_bm.c 的 Awb_Bm_GetTemp/DivideColorZone 调用点（槽 0x437a30/0x437a50 被 0x437440、0x4377a4 加载）；BM=亮度/颜色分区统计→色温
+   EVID: analysis/443-data/08e-awb/evidence/map_slotrefs.py
+   TAGS: awb;bm;color-zone
+AF-0712 | AWB 合并/夜景 | compress_pr_app.bin | 0x444058 |  | 0x1_1CE7A058 | 0x4_1CE7A058 |  |  |  | ◆
+   MEAN: awb_merge_bm.c 的 Awb_Mbm_GetTemp / Awb_Mbm_CalcSunsetColor 等调用点（另有 0x444240，槽 0x444de0）——日落/夜景/暗部色温合并层
+   EVID: analysis/443-data/08e-awb/evidence/map_slotrefs.py
+   TAGS: awb;merge-bm
+AWB2-0007 | temp[2] 白点定位与 tint 估计 | compress_pr_app.bin | 0x4356B0 | 0x1F0 | 0x1_1CE6B6B0 | 0x4_1CE6B6B0 |  |  | 入: {u16 A_meas,u16 B_meas}, params, out_mired, out_tint | ◆
+   MEAN: 核心白点估计：输入是一对 u16 (A,B)（AWB 状态里的 temp[2]），先用 0x434FE0 由 B 求 A_curve，再以残差 (A - k·B) 对 27 点做二分定位，插值出 mired，并输出 tint=(A_meas-A_curve) 按第二个参数缩放；tint 钳位 ±0x20000
+   EVID: 反汇编实测@0x4356B0-0x4358A0；evidence/dis_locus_tint.txt；R443 09k §1.2
+   TAGS: awb;white-point;tint;locus
+AWB2-0008 | temp 对 → 双增益仿射映射 | compress_pr_app.bin | 0x435AC0 | 0xB4 | 0x1_1CE6BAC0 | 0x4_1CE6BAC0 |  |  | x_lo=0x6B0(1712), x_hi=0x840(2112) | ◆
+   MEAN: 把 temp[0]、temp[1] 分别经 0x4CEA10 线性映射成两个增益：gain_i = y_lo + (y_hi-y_lo)·(t_i-1712)/(2112-1712)，端点 y 取自参数块；⇒ temp 两列不是增益本身，而是先于增益的色度坐标（增益由它们仿射导出）
+   EVID: 反汇编实测@0x435AC0-0x435B74；插值器@0x4CEA10；R443 09k §1.4
+   TAGS: awb;temp;gain;affine
+AWB2-0009 | AWB 增益输出 | compress_pr_app.bin | 0x4406A0 | 0x270 | 0x1_1CE766A0 | 0x4_1CE766A0 |  |  | 3×u16 clamp 0x1FFF, >>6 | ◆
+   MEAN: AWB_Gain_GetWbGain：接收 temp 对与 (ctx+0x1C) 参数，输出 3 个 u16 增益（先 (v+0x20)>>6，再钳 0x1FFF）；同时填 [out+0x18..0x1C]。⇒ A/B→增益是两段映射，证明 A/B 既不是 Kelvin 也不是最终 gain
+   EVID: 反汇编实测@0x4406A0-0x440908；调用点 0x43C838；R443 09k §1.4
+   TAGS: awb;gain;output
+AWB2-0010 | AWB 控制主函数 | compress_pr_app.bin | 0x43C7D0 | 0x120 | 0x1_1CE727D0 | 0x4_1CE727D0 |  |  | ctx+0x460 参数；out+0xA=K，out+0xC=tint | ◆
+   MEAN: 白平衡控制：取输入 temp 对 x19，调 0x435960(temp→K/tint) 得 Kelvin（写 out+0xA）与 tint（写 out+0xC）；同时把 temp 对复制到 out+6/+8，再调 0x4406A0 得三增益——一条完整的 temp→(CCT,tint,gain) 流水线
+   EVID: 反汇编实测@0x43C7D0-0x43C900；R443 09k §1.5
+   TAGS: awb;ctrl;pipeline
+AWB2-0011 | AWB 日志字段语义 | compress_pr_app.bin | 0x1CBB778 | 0x40 | 0x1_1E6F1778 | 0x4_1E6F1778 |  |  | gain [%d %d %d] | ◆
+   MEAN: AWB 调试格式串把三种量分开打印：temp [%d %d]（0x1CB96B0/0x1CB9E80）、mired [%d %d]（0x1CB9E80）、gain [%d %d %d]（0x1CBB778）、col_temp/kelvin/tint（0x1CBB7B8/0x1CBB790）——证实 temp 是 2 分量、gain 是 3 分量，二者不同层
+   EVID: work/compress_pr_app.strings.txt；analysis/443-data/08e-awb/evidence/awb_strings.txt
+   TAGS: awb;log;fields
+AWB2-0013 | A/B 物理量纲结论 | compress_pr_app.bin | 0x4356B0 | 0x1F0 | 0x1_1CE6B6B0 | 0x4_1CE6B6B0 |  |  | A=temp[0], B=temp[1] | ◇
+   MEAN: 结论：A/B 不是色温、也不是增益，而是 AWB 内部 2 分量色度坐标 temp[2]；B 轴通过描述符 mired 映射成 CCT（0x435240→0x4353A0），A 轴是 locus 的正交/tint 轴（0x4356B0 残差）；实际 R/B 增益再由 temp 仿射得到（0x435AC0/0x4406A0）。原始比值公式（R/G、B/G 或 G/R…）仍未静态钉死，见 §5 ○
+   EVID: 本表 AWB2-0003~0012 的交叉验证；R443 09k §1.6
+   TAGS: awb;dimension;conclusion
+AWB2-0021 | AWB aid 层（awb_aid.c） | compress_pr_app.bin | 0x434e40 |  | 0x1_1CE6AE40 | 0x4_1CE6AE40 |  |  | 0x434E40-0x437000 | ◆
+   MEAN: AWB aid 层（awb_aid.c）：awb_aid.c 代码起点 0x434E40；AWB_Adjust_GetInitialValueRec 名字槽 0x434188；0x435AC0(tem p→gain)、0x435B80、0x435C18 同区。awb_aid.c 编译单元起点 0x434E40；本区含 temp→2 增益仿射（0x435AC0）与另一个 temp→增益变体（0x435B80）；名字槽 0x434F18/0x435198/0x435390… 指向同一源码单元
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;aid
+AF-0720 | 色温表（app 描述符） | compress_pr_app.bin | 0x1CB8398 | 0x288 | 0x1_1E6EE398 | 0x4_1E6EE398 |  |  | 27 条×0x18 B | ◆
+   MEAN: AWB 色温描述符表：27 项，条目 24 B={u32 Kelvin, u32 mired(16.16), u64 eep_ptr_A, u64 eep_ptr_B}；Kelvin 1800-11500，mired=1e6/K （1800→0x022B8E39=555.55）
+   EVID: 本表实测；analysis/443-data/08e-awb/evidence/awb_temp_desc.csv
+   TAGS: awb;table;color-temp
+AF-0722 | 色温表（app 描述符） | compress_pr_app.bin | 0x1CB8620 |  | 0x1_1E6EE620 | 0x4_1E6EE620 |  |  |  | ◆
+   MEAN: 描述符表结束（27×0x18=0x288）；0x1CB8620 起为另一结构（0x000a0007/0x16001300…），与 AWB 色温表无关
+   EVID: 本表实测
+   TAGS: awb;table;end
+AWB2-0022 | AWB BM 层（awb_bm.c / awb_bm_task.c） | compress_pr_app.bin | 0x437a90 |  | 0x1_1CE6DA90 | 0x4_1CE6DA90 |  |  | 0x437A90-0x439E00 | ◆
+   MEAN: AWB BM 层（awb_bm.c / awb_bm_task.c）：Awb_Bm_GetTemp 函数体 0x437A90；DivideColorZone/JudgeOutdoorish 名字槽 0x437A50/0x437A70；awb_bm_task.c 槽 0x438368/0x438558/0x438738。BM 统计→色温候选：0x437A90 起读 BM 结果结构并按 (Δ通道/Δ亮度) 做 Q16 斜率与截距，写回结果结构 +0x10/+0x14——这是 temp[2] 的上游来源之一；任务侧三处槽表明 BM 有独立 task
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;bm;temp
+AWB2-0032 | AWB_Conv_SetTemp 与 temp 写回 | compress_pr_app.bin | 0x43C1C8 | 0x20 | 0x1_1CE721C8 | 0x4_1CE721C8 |  |  | 名字槽 0x1CBB118 | ◆
+   MEAN: AWB_Conv_SetTemp 的名字槽及其参数/写回逻辑位于 awb_conv.c 区（0x43B58C-0x43C457）；该函数把 temp 对写回 AWB 状态，是 preset/手动色温与自动结果统一入口
+   EVID: awb_ptr_hits.txt 行 65；本表反汇编 0x43B58C-0x43C457
+   TAGS: awb;function;conv;temp
+AWB2-0023 | AWB calc 层（awb_calc.c） | compress_pr_app.bin | 0x439000 |  | 0x1_1CE6F000 | 0x4_1CE6F000 |  |  | 0x439000-0x43AFB0 | ◆
+   MEAN: AWB calc 层（awb_calc.c）：GetWeightedMeanWhiteBalance / CorrectFluorescentColorFailure / CorrectMercuryColorFailure / CorrectDaylightFluorescentColorFailure / CorrectTungstenColorFailure / CorrectLowEVBlueColorFailure / CorrectFlashTemp / GetFlashWhiteBalance / ImplementFlashWhiteBalance / ImplementWhiteBalance / GreenProxy / ChromaticFluorescentProxy / SkinProxy / SkyProxy / TatamiProxy / PermutatePointOutdoor / CheckReliabilityFlash / CheckReliabilityNoFlash。awb_calc.c 是本域函数最密的一层（18 个具名函数）：先算多种“代理白平衡”（绿、皮肤、天空、榻榻米、荧光、水银），再做闪灯/无闪灯可靠性检查与最终 ImplementWhiteBalance；名字槽集中在 0x439210-0x43AFB0，代码区 0x438Fxx-0x43AFxx
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;calc;proxy
+AWB2-0024 | AWB conv 层（awb_conv.c） | compress_pr_app.bin | 0x43b58c |  | 0x1_1CE7158C | 0x4_1CE7158C |  |  | 0x43B58C-0x43C457 | ◆
+   MEAN: AWB conv 层（awb_conv.c）：AWB_Conv_SetTemp 名字槽 0x43C1C8；awb_conv.c 代码起 0x43B58C；0x43B6C0 为 WB 相关 setter（写相机上下文 0x1_15D04AA8）。awb_conv.c 负责坐标/温度换算与写回；0x43B6C0 把 WB 模式与增益写入相机上下文（P=0x1_15D04AA8）的 +0x2C..+0x48 区域，是 AWB 输出到共享上下文的落点之一
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;conv;setter
+AWB2-0025 | AWB ctrl 层（awb_ctrl.c） | compress_pr_app.bin | 0x43c458 |  | 0x1_1CE72458 | 0x4_1CE72458 |  |  | 0x43C458-0x43FF00 | ◆
+   MEAN: AWB ctrl 层（awb_ctrl.c）：Awb_Ctrl_CalcAutoWhiteBalance 0x43CC20 / AWB_Ctrl_CalcWhiteBalance 槽 0x43CD68 / GetWhiteBalanceOutput 0x43CA10 / MonExec 槽 0x43E3E0 / RecExec 槽 0x43FE58 / UpdateMovState / GetParam*ConvergenceMode。awb_ctrl.c 是策略层：MonExec/RecExec 双路（取景/录制）各 11 处调用点；GetParam*ConvergenceMode 决定收敛模式；0x43C7D0 是 temp→(CCT,tint,gain) 的实际计算段
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;ctrl
+AF-0014 | AWB 增益 | compress_pr_app.bin |  |  |  |  |  |  |  | ◇
+   MEAN: 色温/白平衡增益进入 R2Y WB/CC0；具体增益表待定位
+   EVID: R236-g；R378
+   TAGS: awb;gain;flow
+AWB2-0026 | AWB gain 层（awb_gain.c） | compress_pr_app.bin | 0x440450 |  | 0x1_1CE76450 | 0x4_1CE76450 |  |  | 0x440450-0x440EB7 | ◆
+   MEAN: AWB gain 层（awb_gain.c）：AWB_Gain_GetWbGain 0x4406A0；Awb_Gain_SetFilterEffectGain 槽 0x440EB8；awb_gain.c 槽 0x440450/0x4405C8/0x440E88。增益层：0x4406A0 把 temp 对转换成 3×u16 增益并按 wb 模式选增益表；SetFilterEffectGain 是滤镜效果增益分支
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;gain
+AF2-0016 | AWB | compress_pr_app.bin |  |  |  |  |  |  |  | ◇
+   MEAN: 色温/增益进入 R2Y WB
+   EVID: R378
+   TAGS: awb;flow
+AWB2-0027 | AWB limit 层（awb_limit.c） | compress_pr_app.bin | 0x442778 |  | 0x1_1CE78778 | 0x4_1CE78778 |  |  | 0x442778-0x442BC0 | ◆
+   MEAN: AWB limit 层（awb_limit.c）：GetCandidateMinLimitWbTempBaseColorCoefCooking / CandidateMinLimitWbTempEv / MinLimitBaseMired / MinLimitContrastMired / MinLimitAreaMired / MinLimitOutdoorMiredColorCoef / SetWbTempLimitScope / ClipWhiteArea。限制层 8 个具名 getter/setter：把 mired/EV/对比度/面积/户外系数等限制值取出，供 calc/ctrl 钳位；名字槽 0x442798-0x442828 连续排列，代码区 0x442778-0x442BC0
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;limit;mired
+AWB2-0028 | AWB main 层（awb_main.c） | compress_pr_app.bin | 0x442bc0 |  | 0x1_1CE78BC0 | 0x4_1CE78BC0 |  |  | 0x442BC0-0x4452E0 | ◆
+   MEAN: AWB main 层（awb_main.c）：vAWB_ASYNC_MON 槽 0x4431E0 / vAWB_ASYNC_REC 槽 0x443440 / vAWB_RawConvSet 槽 0x443510 / unAWB_GetColCoeColTemp 槽 0x4436F0（代码 0x4435C0）。main 层为异步入口与 RAW 转换设置：vAWB_ASYNC_MON/REC 两个任务入口变量、vAWB_RawConvSet、unAWB_GetColCoeColTemp（0x4435C0 起为函数体，内部读取色温/色系数）
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;main;async
+AWB2-0029 | AWB merge_bm 层（awb_merge_bm.c） | compress_pr_app.bin | 0x444d98 |  | 0x1_1CE7AD98 | 0x4_1CE7AD98 |  |  | 0x444D98-0x4452E0 | ◆
+   MEAN: AWB merge_bm 层（awb_merge_bm.c）：CalcCzStdDarkY / GetTemp / CalcSunsetColor / DivideColorZone / JudgeNightDarkCoef / JudgeSunsetColor；数据块 0x1CBB930(10×09) 等。夜景/日落/暗部合并层 6 个具名函数；配合 0x1CBB930 的 10×0x09 分区表，把 BM 统计按九宫/暗部再合并，输出的 temp 候选供 calc 层使用
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;merge-bm;night
+AF4-0239 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8398 | 648 | 0x1_1E6EE398 | 0x4_1E6EE398 |  |  |  | ◆
+   MEAN: AWB 色温描述符表：27×0x18 B；+0 u32 Kelvin、+4 u32 mired(16.16)、+8 u64 eep_A 指针、+0x10 u64 eep_B 指针
+   EVID: 本表实测 0x1CB8398 dump 27 项；analysis/443-data/08e-awb/rows.csv AF-0720
+   TAGS: awb;temp;table
+AF4-0241 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8398 | 24 | 0x1_1E6EE398 | 0x4_1E6EE398 |  |  | K=1800;mired=555.56;A=1158;B=799 | ◆
+   MEAN: AWB 色温表第 0 项：K=1800，mired=555.56（16.16=0x22B8E39），eep+0x300 曲线对 A=1158、B=799
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8398 与 18_eep_fix.bin 0x300；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0242 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83b0 | 24 | 0x1_1E6EE3B0 | 0x4_1E6EE3B0 |  |  | K=2000;mired=500.00;A=1258;B=987 | ◆
+   MEAN: AWB 色温表第 1 项：K=2000，mired=500.00（16.16=0x1F40000），eep+0x304 曲线对 A=1258、B=987
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83B0 与 18_eep_fix.bin 0x304；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0243 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83c8 | 24 | 0x1_1E6EE3C8 | 0x4_1E6EE3C8 |  |  | K=2500;mired=400.00;A=1442;B=1351 | ◆
+   MEAN: AWB 色温表第 2 项：K=2500，mired=400.00（16.16=0x1900000），eep+0x308 曲线对 A=1442、B=1351
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83C8 与 18_eep_fix.bin 0x308；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0244 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83e0 | 24 | 0x1_1E6EE3E0 | 0x4_1E6EE3E0 |  |  | K=2800;mired=357.14;A=1538;B=1500 | ◆
+   MEAN: AWB 色温表第 3 项：K=2800，mired=357.14（16.16=0x1652492），eep+0x30C 曲线对 A=1538、B=1500
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83E0 与 18_eep_fix.bin 0x30C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0245 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb83f8 | 24 | 0x1_1E6EE3F8 | 0x4_1E6EE3F8 |  |  | K=3000;mired=333.33;A=1594;B=1584 | ◆
+   MEAN: AWB 色温表第 4 项：K=3000，mired=333.33（16.16=0x14D5555），eep+0x310 曲线对 A=1594、B=1584
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB83F8 与 18_eep_fix.bin 0x310；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0246 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8410 | 24 | 0x1_1E6EE410 | 0x4_1E6EE410 |  |  | K=3200;mired=312.50;A=1651;B=1684 | ◆
+   MEAN: AWB 色温表第 5 项：K=3200，mired=312.50（16.16=0x1388000），eep+0x314 曲线对 A=1651、B=1684
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8410 与 18_eep_fix.bin 0x314；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0247 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8428 | 24 | 0x1_1E6EE428 | 0x4_1E6EE428 |  |  | K=3400;mired=294.12;A=1704;B=1776 | ◆
+   MEAN: AWB 色温表第 6 项：K=3400，mired=294.12（16.16=0x1261E1E），eep+0x318 曲线对 A=1704、B=1776
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8428 与 18_eep_fix.bin 0x318；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0248 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8440 | 24 | 0x1_1E6EE440 | 0x4_1E6EE440 |  |  | K=3500;mired=285.71;A=1728;B=1798 | ◆
+   MEAN: AWB 色温表第 7 项：K=3500，mired=285.71（16.16=0x11DB6DB），eep+0x31C 曲线对 A=1728、B=1798
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8440 与 18_eep_fix.bin 0x31C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0249 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8458 | 24 | 0x1_1E6EE458 | 0x4_1E6EE458 |  |  | K=3600;mired=277.78;A=1752;B=1820 | ◆
+   MEAN: AWB 色温表第 8 项：K=3600，mired=277.78（16.16=0x115C71C），eep+0x320 曲线对 A=1752、B=1820
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8458 与 18_eep_fix.bin 0x320；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0250 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8470 | 24 | 0x1_1E6EE470 | 0x4_1E6EE470 |  |  | K=4000;mired=250.00;A=1866;B=1907 | ◆
+   MEAN: AWB 色温表第 9 项：K=4000，mired=250.00（16.16=0xFA0000），eep+0x324 曲线对 A=1866、B=1907
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8470 与 18_eep_fix.bin 0x324；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0251 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8488 | 24 | 0x1_1E6EE488 | 0x4_1E6EE488 |  |  | K=4500;mired=222.22;A=1978;B=1992 | ◆
+   MEAN: AWB 色温表第 10 项：K=4500，mired=222.22（16.16=0xDE38E4），eep+0x328 曲线对 A=1978、B=1992
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8488 与 18_eep_fix.bin 0x328；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0252 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84a0 | 24 | 0x1_1E6EE4A0 | 0x4_1E6EE4A0 |  |  | K=5000;mired=200.00;A=2060;B=2054 | ◆
+   MEAN: AWB 色温表第 11 项：K=5000，mired=200.00（16.16=0xC80000），eep+0x32C 曲线对 A=2060、B=2054
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84A0 与 18_eep_fix.bin 0x32C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0253 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84b8 | 24 | 0x1_1E6EE4B8 | 0x4_1E6EE4B8 |  |  | K=5500;mired=181.82;A=2136;B=2095 | ◆
+   MEAN: AWB 色温表第 12 项：K=5500，mired=181.82（16.16=0xB5D174），eep+0x330 曲线对 A=2136、B=2095
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84B8 与 18_eep_fix.bin 0x330；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0254 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84d0 | 24 | 0x1_1E6EE4D0 | 0x4_1E6EE4D0 |  |  | K=6000;mired=166.67;A=2194;B=2126 | ◆
+   MEAN: AWB 色温表第 13 项：K=6000，mired=166.67（16.16=0xA6AAAB），eep+0x334 曲线对 A=2194、B=2126
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84D0 与 18_eep_fix.bin 0x334；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0255 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb84e8 | 24 | 0x1_1E6EE4E8 | 0x4_1E6EE4E8 |  |  | K=6300;mired=158.73;A=2227;B=2142 | ◆
+   MEAN: AWB 色温表第 14 项：K=6300，mired=158.73（16.16=0x9EBAEC），eep+0x338 曲线对 A=2227、B=2142
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB84E8 与 18_eep_fix.bin 0x338；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0256 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8500 | 24 | 0x1_1E6EE500 | 0x4_1E6EE500 |  |  | K=6500;mired=153.85;A=2246;B=2149 | ◆
+   MEAN: AWB 色温表第 15 项：K=6500，mired=153.85（16.16=0x99D89E），eep+0x33C 曲线对 A=2246、B=2149
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8500 与 18_eep_fix.bin 0x33C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0257 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8518 | 24 | 0x1_1E6EE518 | 0x4_1E6EE518 |  |  | K=7000;mired=142.86;A=2290;B=2164 | ◆
+   MEAN: AWB 色温表第 16 项：K=7000，mired=142.86（16.16=0x8EDB6E），eep+0x340 曲线对 A=2290、B=2164
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8518 与 18_eep_fix.bin 0x340；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0258 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8530 | 24 | 0x1_1E6EE530 | 0x4_1E6EE530 |  |  | K=7300;mired=136.99;A=2314;B=2176 | ◆
+   MEAN: AWB 色温表第 17 项：K=7300，mired=136.99（16.16=0x88FC7E），eep+0x344 曲线对 A=2314、B=2176
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8530 与 18_eep_fix.bin 0x344；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0259 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8548 | 24 | 0x1_1E6EE548 | 0x4_1E6EE548 |  |  | K=7500;mired=133.33;A=2333;B=2183 | ◆
+   MEAN: AWB 色温表第 18 项：K=7500，mired=133.33（16.16=0x855555），eep+0x348 曲线对 A=2333、B=2183
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8548 与 18_eep_fix.bin 0x348；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0260 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8560 | 24 | 0x1_1E6EE560 | 0x4_1E6EE560 |  |  | K=8000;mired=125.00;A=2376;B=2200 | ◆
+   MEAN: AWB 色温表第 19 项：K=8000，mired=125.00（16.16=0x7D0000），eep+0x34C 曲线对 A=2376、B=2200
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8560 与 18_eep_fix.bin 0x34C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0261 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8578 | 24 | 0x1_1E6EE578 | 0x4_1E6EE578 |  |  | K=8500;mired=117.65;A=2418;B=2216 | ◆
+   MEAN: AWB 色温表第 20 项：K=8500，mired=117.65（16.16=0x75A5A6），eep+0x350 曲线对 A=2418、B=2216
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8578 与 18_eep_fix.bin 0x350；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0262 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8590 | 24 | 0x1_1E6EE590 | 0x4_1E6EE590 |  |  | K=9000;mired=111.11;A=2456;B=2232 | ◆
+   MEAN: AWB 色温表第 21 项：K=9000，mired=111.11（16.16=0x6F1C72），eep+0x354 曲线对 A=2456、B=2232
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8590 与 18_eep_fix.bin 0x354；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0263 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85a8 | 24 | 0x1_1E6EE5A8 | 0x4_1E6EE5A8 |  |  | K=9500;mired=105.26;A=2492;B=2246 | ◆
+   MEAN: AWB 色温表第 22 项：K=9500，mired=105.26（16.16=0x69435E），eep+0x358 曲线对 A=2492、B=2246
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85A8 与 18_eep_fix.bin 0x358；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0264 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85c0 | 24 | 0x1_1E6EE5C0 | 0x4_1E6EE5C0 |  |  | K=10000;mired=100.00;A=2522;B=2259 | ◆
+   MEAN: AWB 色温表第 23 项：K=10000，mired=100.00（16.16=0x640000），eep+0x35C 曲线对 A=2522、B=2259
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85C0 与 18_eep_fix.bin 0x35C；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0265 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85d8 | 24 | 0x1_1E6EE5D8 | 0x4_1E6EE5D8 |  |  | K=10500;mired=95.24;A=2552;B=2271 | ◆
+   MEAN: AWB 色温表第 24 项：K=10500，mired=95.24（16.16=0x5F3CF4），eep+0x360 曲线对 A=2552、B=2271
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85D8 与 18_eep_fix.bin 0x360；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0266 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb85f0 | 24 | 0x1_1E6EE5F0 | 0x4_1E6EE5F0 |  |  | K=11000;mired=90.91;A=2578;B=2284 | ◆
+   MEAN: AWB 色温表第 25 项：K=11000，mired=90.91（16.16=0x5AE8BA），eep+0x364 曲线对 A=2578、B=2284
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB85F0 与 18_eep_fix.bin 0x364；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0267 | AWB 色温表/增益 | compress_pr_app.bin | 0x1cb8608 | 24 | 0x1_1E6EE608 | 0x4_1E6EE608 |  |  | K=11500;mired=86.96;A=2602;B=2294 | ◆
+   MEAN: AWB 色温表第 26 项：K=11500，mired=86.96（16.16=0x56F4DF），eep+0x368 曲线对 A=2602、B=2294
+   EVID: 本表实测 work/compress_pr_app.bin 0x1CB8608 与 18_eep_fix.bin 0x368；analysis/443-data/08e-awb/rows.csv AF-0720/0721
+   TAGS: awb;temp;entry
+AF4-0268 | AWB 色温表/增益 | compress_pr_app.bin | 0x434f20 | 0 | 0x1_1CE6AF20 | 0x4_1CE6AF20 |  |  |  | ◆
+   MEAN: 色温表二分查找：mov w3,#0x1A（26=项数-1），stride 0x18，键取 entry+0x10（eep_B），返回区间下标
+   EVID: 本表实测 0x434F20-0x434F84；analysis/443-data/08e-awb/rows.csv AF-0726
+   TAGS: awb;temp;bsearch
+AF4-0269 | AWB 色温表/增益 | compress_pr_app.bin | 0x434fe0 | 0 | 0x1_1CE6AFE0 | 0x4_1CE6AFE0 |  |  |  | ◆
+   MEAN: 色温插值：eep+0x302 首键、eep+0x36A 末键夹取；中段取 entry[idx]/[idx+1] 的 +8(A)/+0x10(B) 调 0x4CE910
+   EVID: 本表实测 0x434FE0-0x435024；analysis/443-data/08e-awb/rows.csv AF-0727/0728
+   TAGS: awb;temp;interp
+AWB2-0030 | AWB preset/whiteset/smoothing 层 | compress_pr_app.bin | 0x4452e0 |  | 0x1_1CE7B2E0 | 0x4_1CE7B2E0 |  |  | 0x4452E0-0x4468xx | ◆
+   MEAN: AWB preset/whiteset/smoothing 层：AWB_Preset_SetTemp / AWB_Smoothing_MonIirGetResultTemp / MonTargetGetResultTemp / MonBaseGetResultTemp / RecLimitGetResultTemp / Awb_Whiteset_CalcAverage / CheckYLevel / AWB_Whiteset_MonExec / RecExec。三组尾部策略：preset（预设色温写回）、smoothing（IIR/目标/基准/录制限制四路平滑）、whiteset（白纸/平均与 Y 电平检查，取景/录制双路）
+   EVID: analysis/443-data/08e-awb/evidence/awb_ptr_hits.txt；awb_strings.txt；本表反汇编复核 0x434E40/0x435AC0/0x437A90/0x4406A0/0x4435C0
+   TAGS: awb;functions;preset;smoothing;whiteset
+AUD2-0253 | AAC 参数与封装 | 13_postboot3_r_2.bin | 0x563760 | 4 | 0x1_21AD9760 | 0x4_21AD9760 | StcMp4Lib::convAudioBitrate | func | MP4_AUDIOBITRATE_TYPE | ◆
+   MEAN: MP4 封装侧另有 StcMp4Lib::convAudioBitrate(MP4_AUDIOBITRATE_TYPE) 与 convAudioQuantizationBits：AAC 码率在“菜单档位→MP4 枚举→bps”三级映射中，MP4 层使用 MP4_AUDIOBITRATE_TYPE
+   EVID: 09_postboot3_r/strings.txt:19276-19291
+   TAGS: audio;AAC;MP4;bitrate
+STOR-0081 | DFS 设备与文件系统识别 | work/unpacked/rootfs0/tree/usr/pvc/bin/dfs | 0x6EAD0 |  |  |  |  |  | /sys/class/scsi_disk/0:0:0:0/cache_type | ◆
+   MEAN: DFS 把 USB SSD 缓存策略写成 "temporary none"（0:0:0:0 与 1:0:0:0 两路）
+   EVID: work/program_decomp/dfs_xref.txt:417968/417a9c
+   TAGS: dfs;usbssd;cache
+SW4-0271 | HJ Shell | compress_pr_app.bin | 0x1D61940 | 360 | 0x1_1E797940 | 0x4_1E797940 |  |  | 15+170=185 | ◆
+   MEAN: 内置命令 15 条：表 file 0x1D61940 / VA 0x11E797940（{name,handler,usage} 15×0x18）；模块自己再注册 8 条 write_ow/write_fix/write_adj/write_temp/sxseqlog/dumpseqlog/dbgon/dbgprint；合计 185 条
+   EVID: R372 §①；R140 §2.5
+   TAGS: hj;builtin
+SW4-0295 | HJ Shell 命令 | external module VA 0x11FC/11CE/11CF/11D2 |  |  | 0x1_1FC225D0 | 0x4_1FC225D0 | handler 0x1_1FC225D0 |  |  | ◆
+   MEAN: HJ 命令 write_temp：write eeprom temporary；handler VA 0x1_1FC225D0
+   EVID: work/hj_cmdtable_dump.txt idx 10；R372 §③/§④
+   TAGS: hj;cmd;write_temp
+SW4-0304 | HJ Shell | compress_pr_app.bin |  |  |  |  |  |  |  | ◆
+   MEAN: 风险分级：write_ow/write_fix/write_adj/write_exp/write_temp/write_rom（EEPROM 写）=最高，真机绝对禁碰；eb/ew/ed/eq（任意内存写）=高；wr/rd=中；dump/print=低
+   EVID: R372 §③ 风险分级
+   TAGS: hj;risk;flow

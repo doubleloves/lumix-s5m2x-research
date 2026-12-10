@@ -1,0 +1,12 @@
+﻿entities 609
+dropped [('no_identity', 4746), ('nonfield', 436), ('analysis_label', 339), ('block_window_row', 181), ('addr_not_in_window', 167)]
+CCU child fields 125
+MISSING canonical: 0 []
+wrote canonical_fields.csv rows 563
+by space [('MMIO', 369), ('CODEC_REG', 98), ('FIELD', 60), ('STRUCT', 19), ('EEPROM', 7), ('TABLE', 6), ('SYSREG', 3), ('PHY_REG', 1)]
+by status [('canonical', 521), ('unnamed', 39), ('conflict-resolved', 3)]
+by direction [('未定', 295), ('W', 240), ('R', 21), ('R/W', 7)]
+with writers 247 with readers 28
+UNKNOWN block 0
+unnamed 39
+wrote review_names.txt

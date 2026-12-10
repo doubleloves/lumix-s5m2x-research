@@ -59,7 +59,7 @@
 **方法**：`01_loader1.bin`（131,072 B）取 payload 129,024 B，基址 `0x08200000`，
 用 capstone 5.0.7 **带 skipdata 全量反汇编**（越过中间 10,568 B 字面量池），
 收集 741 条 `ADRP` 及其后续 `ADD` 立即数，得到代码真正构造过的完整地址；
-另做 8 字节字面量池扫描和全串扫描。产物 `D:\lumix\work\usbreview\`。
+另做 8 字节字面量池扫描和全串扫描。产物 `work\usbreview\`。
 
 **结果（◆）：**
 
@@ -271,7 +271,7 @@ USB 下载模式"，那不存在。**
 ## 附录 · 本轮产物
 
 ```
-D:\lumix\work\usbreview\
+work\usbreview\
   scan_loader1_usb.py    第一版（线性反汇编，672 B 即中断——记录该坑）
   scan2.py               skipdata 全量版：741 ADRP / 162 页 / 目标命中表 / 字面量池 / 字符串
 ```
@@ -279,7 +279,7 @@ D:\lumix\work\usbreview\
 复现：
 
 ```powershell
-& D:\lumix\.venv\Scripts\python.exe -X utf8 D:\lumix\work\usbreview\scan2.py
+& .venv\Scripts\python.exe -X utf8 work\usbreview\scan2.py
 ```
 
 ---

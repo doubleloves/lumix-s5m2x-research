@@ -1,0 +1,11 @@
+rid,workflow,stage_seq,stage,lane,layer,component,file_offset,length,va,pa,register,bits,value,meaning,evidence,confidence,tags
+ISP2-0001,WF06,1,主 ISP 块图,host,static,B2B,,,,,0x16200000,,0x8000/unit; 559 regs,B2B 块：base 0x16200000、unit stride 0x8000；2 管 B2B0/B2B1；每 unit 559 个命名寄存器,work/main_isp/REPORT.md; 22-main-isp/section.md,◆,static;isp
+ISP2-0002,WF06,1,主 ISP 块图,host,static,B2R,,,,,0x16220000,,0x1000/pipe; 176 regs,B2R 块：base 0x16220000、pipe stride 0x1000；2 管；176 寄存器/unit,work/main_isp/REPORT.md,◆,static;isp
+ISP2-0003,WF06,1,主 ISP 块图,host,static,LTM,,,,,0x16240000,,0x2000/pipe; 217 regs,LTM 块：base 0x16240000、stride 0x2000；RBK43+MAP58+LTM116=217 寄存器,work/main_isp/REPORT.md,◆,static;isp
+ISP2-0004,WF06,1,主 ISP 块图,host,static,R2Y,,,,,0x16300000,,0x80000/pipe; 1439 regs,"R2Y 块：base 0x16300000、pipe stride 0x80000（ubfiz x0,#0x13 直证）；1439 寄存器",work/main_isp/REPORT.md,◆,static;isp
+ISP2-0005,WF06,1,主 ISP 块图,host,static,R2Y1,,,,,0x16380000,,0x80000; 1439 regs,R2Y[1]：base 0x16380000，与 R2Y[0] 同构 1439 寄存器,work/main_isp/REPORT.md,◆,static;isp
+ISP2-0006,WF06,1,主 ISP 块图,host,static,RSZ,,,,,0x16420000,,2035 regs,RSZ：base 0x16420000；INCH/OUTCH/CORE/CUBIC/CONV/BLEND/AKICK 子块共 2035 寄存器,work/main_isp/REPORT.md,◆,static;isp
+ISP2-0007,WF06,1,主 ISP 块图,host,static,3D LUT,,,,,0x16B00000,,0x80000/pipe,3D LUT：base 0x16B00000、pipe stride 0x80000；LUT RAM，无寄存器名表；17^3 平面偏移仍 ◇,work/main_isp/REPORT.md,◇,static;isp
+ISP2-0008,WF06,1,主 ISP 块图,host,static,TDNR,,,,,0x162C0000,,154 regs/unit,TDNR：0x162C0000（不是 B2B），154 寄存器/unit,work/main_isp/REPORT.md,◆,static;isp
+ISP2-0009,WF06,1,主 ISP 负结果,host,static,IPU,,,,,未找到,,0,app 内无 IO_IPU/IM_IPU/dump_IPU_*，无 IPU MMIO 候选基址；只有 ce_imgpipe_ipu_* 日志,work/main_isp/REPORT.md,○,static;isp
+ISP2-0010,WF06,1,主 ISP 负结果,host,static,MCEIS,,,,,未找到,,0,app 内 MCEIS/MCEI 0 命中；443 的 MCEIS0-23 是 RTOS 组件描述符，不是 app MMIO 基址,work/main_isp/REPORT.md,○,static;isp

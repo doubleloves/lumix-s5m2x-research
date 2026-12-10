@@ -1,0 +1,281 @@
+domain,rid,field,action,new,reason
+05-06,HW-0281,confidence,annotate,○,维持 ○：名表把 LHSIZE 列在 +0x60，但驱动 Set_Area 只写 +0x54/+0x58，本路不写 +0x60；名表↔驱动存在 4–8 B 偏移歧义，不能升级
+05-06,HW-0377,confidence,annotate,○,维持 ○：名表把 LHSIZE 列在 +0x60，但驱动 Set_Area 只写 +0x54/+0x58，本路不写 +0x60；名表↔驱动存在 4–8 B 偏移歧义，不能升级
+05-06,HW-0473,confidence,annotate,○,维持 ○：名表把 LHSIZE 列在 +0x60，但驱动 Set_Area 只写 +0x54/+0x58，本路不写 +0x60；名表↔驱动存在 4–8 B 偏移歧义，不能升级
+05-06,HW-0569,confidence,annotate,○,维持 ○：名表把 LHSIZE 列在 +0x60，但驱动 Set_Area 只写 +0x54/+0x58，本路不写 +0x60；名表↔驱动存在 4–8 B 偏移歧义，不能升级
+05-06,SEN4-0036,confidence,downgrade,○,表地址/16×u32 值直读（◆），但语义行内自述 ○，且无代码 xref（只有两个类块 +0x30 自指）；行级 confidence 不能给 ◆，按一row一事实应拆锚点◆/语义○
+05-06,SEN4-0043,meaning,fix,"SDM 尾部 28 B（14×u16）：SDM1/12/13/23 非 0（SDM1={81,4,12,0,6055,3997,13,81,4,12,0,605",更正“只有 SDM23 非 0”：24 项直读见 4 项非零；值本身◆，语义仍○
+05-06,SEN4-0043,confidence,downgrade,○,值直读但读者未定位、语义行内自述 ○；行级不能给 ◆
+05-06,SEN4-0052,confidence,downgrade,○,值域直读（0/FFFC/FFFE），但读者未定位；TG 合成 0x9829A0 只读记录 +0x00/+0x08/+0x0A/+0x0C/+0x0E/+0x14，不读 +0x04，语义 ○
+05-06,SEN4-0057,confidence,downgrade,◇,ext_ptr 非 0 指向 0x1EAF3DE0+k×0x378（24 块共 0x5340 B，正好接 SDM 数组 0x20C3120）——结构◆；但扩展块字段语义 ○，整行降 ◇
+05-06,SEN4-0058,confidence,downgrade,○,flag_b 值域直读，但读者未定位；0x9829A0 不读 +0x20；语义 ○
+05-06,SEN4-0059,confidence,downgrade,◇,24 块×0x378 B 锚点◆（0x20BDDE0..0x20C3120），但块内字段语义 ○；整行降 ◇
+05-06,SEN4-0241,confidence,annotate,◇,维持 ◇：CE LVDS init 0x10100E0 读取的 bigcfg 偏移清单可复核，但完整字段表仍 ○；行内已明确标 ○，不虚高
+05-06,MISC-0114,confidence,annotate,○,维持 ○：lut_data/lut2_data → LUT 硬件的函数级 xref 未完成，是真实 gap 行
+05-06,SEN-0008,meaning,fix,78 条 TG 记录×40 B；+0x14 linebase；79 索引+103 VFR=182 行（idx78 为 mode=24 终止项，可用 181）；f,更正“184 条全部自洽”：真实 79 索引+103 VFR=182 行，且 1 条 1.01% 越界
+05-06,SEN-0009,meaning,fix,"IMX410 ims：14 个 preset 实现（13×181+1×130=2483 条 {reg,val}）+ 12 个空桩；24 个 SDM 只用 14 ",更正“24 个 preset 已实现，2 空槽”：实际 14 实现 + 12 空桩
+05-06,SEN-0011,value,fix,0x0B,mode 号错：0x12=18 是 h2v2（SDM18），与 meaning 的 h=1 不符；h=1 全宽 60p 是 mode 11（0x0B，H_win 6084/V_win 2388）
+05-06,SEN-0011,meaning,fix,SDM11（0x0B）：全宽 6084×2388、h1v1 的 60p；PDAF 是否保留取决于 PD 行/间隔等 ISP 侧参数（○，不能仅凭 h=1 断言）,按 SDM11 直读值重写 value/meaning 对应关系；同时按 03 §10 #9 收窄“保留 PDAF”
+05-06,SEN-0011,confidence,downgrade,◇,“保留 PDAF”未被 ISP 侧参数证实；h=1 只保证相位对未被片内相加
+05-06,SEN-0013,meaning,fix,PDAF 为水平 L/R 半像素对；h-mix=1 时相位对未被片内相加（保留资格），h-mix=2/3 在片内相加后丢失；最终是否启用还需 PD 行/间隔等 ,收窄“h-mix=1 保留”为“保留资格”；PDAF 启用条件未闭环
+05-06,SEN-0013,confidence,downgrade,◇,h=1 只证明相位对未被片内相加，不能证明 PDAF 被启用
+05-06,SEN-0015,meaning,fix,14-bit pos/size（pos≤0x3000、size≤0x3FFF，0..16383）；ch*0x200；worker 0x1087950 用 bfx,更正“24-bit”：bfxil 位宽 #0xe=14；area 模板 size[4]=16 也远小于 24-bit
+05-06,SEN-0015,file_offset→register,move,file_offset=''; register=0x16000C54; va=0x16000C54; pa=0x16000C54,file_offset 填的是 MMIO 地址，不是 component 内偏移；MMIO 行应 register+va=pa
+05-06,SEN-0016,file_offset→register,move,file_offset=''; register=0x1010FF0; va=0x1010FF0; pa=0x1010FF0,同上：0x1010FF0 是 SLVS-EC 门 MMIO，不是 app 偏移
+05-06,SEN-0017,file_offset→register,move,file_offset=''; register=0x16002C00; va=0x16002C00; pa=0x16002C00,同上：0x16002C00 是 MONI MMIO，不是 app 偏移
+05-06,SEN-0028,component,fix,program#0 rtos,0x135860 是 program#0(rtos.bin) 偏移（>128 KiB），不是 eep_fix/app；component 应写 program#0 rtos
+05-06,SEN-0028,meaning,fix,LTM 输出 knee 257×u16 @rtos+0x135860（VA 0x1_0FA5B860）；R2Y deknee @+0x135230（VA 0x1,补齐三表偏移/VA，并纠正 236-g §4.2 的 YLOG 主 VA 与 MAP 偏移（+0x135AB0 落在 YLOG 表内）
+05-06,SEN-0031,file_offset,fix,0x827BD0,3D LUT 指针表起点错 0x70：正确 0x827BD0（36×u64）；0x827C40 是表内第 14 个指针
+05-06,SEN-0031,va+pa,fix,va=0x1_1D25DBD0; pa=0x4_1D25DBD0,随 file_offset 同步 −0x70（VA=file+0x1_1CA36000）
+05-06,SEN-0031,length,fix,36×u64（12 组×3 平面）,更正 18×u64：实际 36 个 u64 = 12 组内置 LUT × 3 平面
+05-06,SEN-0031,meaning,fix,内置 12 组（id0..11）×3 平面 = 36×u64；用户 RAM 槽不在静态表；V-Log id7 三平面 0x1_1E966520/0x1_1E96,更正“内置 12 组 + 用户槽”的歧义：静态表只有 12 组×3 平面；用户槽是运行时 RAM
+05-06,SEN-0033,meaning,fix,eep_fix 0xC200–0x13200 是 R155 口径的 ISP 降噪大块（CNR 色度/3DNR/WNR/CNR 亮度/R2Y Ynr）；其中 CN,分注两个口径：0xC200–0x13200 是大块总数；CNR 读者窗口是 0xD800–0xE800
+05-06,SEN2-0248,row,delete,(删除；同一 VFR[0] 已由 SEN4-0074 承载，边界伪项说明见 SEN4-0073),idx79 不是索引：0x20C4870+79×16=0x20C4D60 正是 VFR 表首项；本行与 SEN4-0074 重复且标成“TG 记录 #79”
+05-06,SEN4-0182,meaning,fix,"14 张主表合计 2483 条 {reg,val}（13×181+1×130=9932 B）：val 最大 240（desc8/9 的 reg 0x72A），无",更正“val 最大 238”：全 14 表最大 240（desc8/9 reg 0x72A）；238 只是 ims25 单表值
+05-06,SEN4-0183,confidence,keep,◆,复核通过：ims25 181 条 val max=238、28 条为 0、无 ≥256
+05-06,SEN4-0242,confidence,keep,◆,"复核通过：pos 14-bit，写者 0x1087950 的 bfxil #0,#0xe + str [x0,#0x54]；ch1..3 +0x200"
+05-06,SEN4-0243,confidence,keep,◆,"复核通过：size 14-bit，写者 0x1087950 的 bfxil #0,#0xe + str [x0,#0x58]"
+05-06,SEN-0001,confidence,keep,◆,复核通过：24 项结构体（24×0xC0）+指针表 24×16 全部直读一致；144/144 字段行、24/24 摘要行无差异
+05-06,SEN-0004,confidence,keep,◆,复核通过：SDM10 = slot19（file 0x20C3F60），+0x68 回调与 0x70 钩子与行义一致
+05-06,SEN4-0274,confidence,keep,◆,复核通过：ISP 分级顺序 B2B→B2R→R2Y→CNR→TDNR→IPU→LTM→JPEGC 与 236-g §13 一致
+07-af,AF4-0061,meaning,reword,特殊镜头分支双条件：cam+0x14F8==0x101 且 cam+0xBA4>0x401F 才进 eep+0x5C40/0x5C7E 门限分支；否则走默认 e,capstone 复核 0x3744C8 cmp #0x101 + 0x3744D0 ldrh [cam+0xBA4] / cmp #0x401F / b.ls 回默认路径；原行漏了第二条件
+07-af,AF4-0064,file_offset,fix,0x37451C,"读点应为 ldrh w3,[x0,#0x1C40] 指令本身（file 0x37451C）；0x374510 只是该分支的 adrp 起点，不是 eep 读指令"
+07-af,AF4-0064,meaning,reword,特殊分支兜底门限：cam+0x14F8==0x101 且 cam+0xBA4>0x401F、且不满足 0x5C7E 的三个条件时取 eep+0x5C40=180,0x5C40 是特殊分支的兜底读点（0x37451C），0x5C7E 才是优先的特殊镜头上路门限；两值同为 1800 但触发条件不同
+07-af,AF4-0065,meaning,reword,特殊镜头上路门限：cam+0xCA8==5、或 lens_info+0x10A==1 且 (cam+0xD19==0 或 lens_info+0x1E2!=0),"capstone 0x374634/0x374648/0x37465C 三个条件汇合到 0x374654 ldrh [x0,#0x1C7E]；原行未写触发条件"
+07-af,AF3-0026,meaning,reword,光圈门 0x374450：读 lens+0x28（或 ctx+0x720 路径）光圈编码→÷85 索引 28 项 F 表；默认门限 eep+0x5C26=800,原行只写了默认门限与一条曝光界，漏了特殊门限选择、0x5C46 界与 cam+0x818 bit4 旁路位（bit4=1 时强制返回 0）
+07-af,AF4-0063,register,annotate,eep+0x5C26（file 0x3745A8）,"默认门限读点复核：0x3745A8 ldrh w3,[x0,#0x1C26]；0x5C26=800 已用 V2.6/V2.7 双版本复读一致"
+07-af,AF4-0066,register,annotate,eep+0x5C42（file 0x3745C0）,"复核：0x3745C0 ldrsh w3,[x2,#0x1C42]=1835；cmp w3,w5(lens+0x2C)；b.lt 返回 2 即 lens+0x2C>1835 才越界（符号比较已确认）"
+07-af,AF4-0067,register,annotate,eep+0x5C46（file 0x3745CC）,"复核：0x3745CC ldrsh w0,[x2,#0x1C46]=0；cmp 0,lens+0x2A；cset gt/lsl#1 → lens+0x2A<0 时返回 2"
+07-af,AF4-0315,confidence,downgrade,○,0x5C22 确被读取，但读点是 PD/焦点范围校验区（0x38AABC/0x38AAFC，ctx+0x6F0==2 时与 buf+0x278 / ctx+0x726 比较），不在 0x374450 光圈门内；'备用光圈门限' 无代码支撑
+07-af,AF4-0315,meaning,reword,EEP AF 参数 +0x5C22 = 800：被 PD/焦点范围校验区 0x38AABC 读取（ctx+0x6F0==2 时与 buf+0x278 或 ctx,同上；值 800 与 0x5C26 相同只是巧合，二者读点/用途不同
+07-af,AF3-0002,meaning,reword,AE ISO 增益表：0x14F3E30 起 52 项×8 B（u16 整数码 + s16 分数码 + u32 ISO），ISO 50–204800；整数码 I,原行 '~6/stop' 只在 ISO≤6400 成立；上段每档 +7；重复项不是随机重复而是固定 5 对、码差恒 1；表长 52 项、416 B 已实测
+07-af,AF4-0236,meaning,annotate,ISO 表双增益/扩展档点：12800/25600/51200/102400/204800 各出现 2 次，成对项分数码相同、整数码 +1（51/52、58/5,五对重复项逐项复核；码差恒 1、frac 恒同，比原行更精确；未找到消费者代码把两套码分开使用
+07-af,AWB2-0013,confidence,upgrade,◆,量纲结论已由四条独立代码链闭合：B→mired(0x435240)→K(0x4353A0)；A−k·B 残差→tint(0x4356B0)；temp 对→2 增益仿射(0x435AC0)；3 增益输出(0x4406A0)。仅原始像素比值公式
+07-af,AWB2-0013,meaning,reword,结论：A/B 是 AWB 内部 2 分量色度坐标 temp[2]（非 Kelvin、非 gain）◆：B 轴经 27 点描述符 mired 映射成 CCT（0x,把原行同一句里的 ◆ 级结论与 ○ 级未决项分开表述；避免读者把 '原始比值公式未钉死' 当成整个量纲结论未定
+07-af,AF-0725,meaning,annotate,eep+0x32C 是 AWB 27 点曲线第 12 项（K=5000，A/B=2060/2054）；0x439108 与 0x43B5A8 两个 getter,两个读点逐指令复核成立（read pair + store pair）；'固定参考对'语义无新增证据，保持 ○
+07-af,AWB2-0041,confidence,upgrade,◆,填块函数 0x587B00 在 0x587C98/0x587CA0/0x587CA8/0x587CB0 写 +0x48/+0x4A/+0x4C/+0x4E 四个 u16（源 x19+0xd6/0xee/0xf0/0xf2）；冲刷端 0xE8
+07-af,AWB2-0045,meaning,annotate,"参数上下文固定全局指针 0x1_15D96BC0（字面量槽 0x587FC0 直读=0x115D96BC0；0x587B20 ldr x20,[x23,#0xF",字面量值与取用指令已复核；身份推断未变
+07-af,AF-0733,register,annotate,0x16300080,"映射表条目复核：file 0xE89B00 = {u64 addr=0x16300080, u64 name*=0x11EBFED70} → 'IO_R2Y[0].F_R2Y.CC0CTL'；写入者仍未定位 ○"
+07-af,AF-0734,register,annotate,0x163000a0,"映射表条目复核：0xE89B18 = {0x163000A0, 'IO_R2Y[0].F_R2Y.CC0K[0]'}，K[0..4] 连续；写入者仍未定位 ○"
+07-af,AF-0735,register,annotate,0x163000c0,"映射表条目复核：0xE89B68 = {0x163000C0,'CC0YBOF[0]'}/0xC4 'CC0YBOF[1]'/0xC8 'CC0YBGA[0]'/0xCC 'CC0YBGA[1]'；0xD0/D4 为 CC0YBBD[0/1"
+07-af,AF-0744,meaning,annotate,参数块 +0x40..0x74 与 R2Y 寄存器 0x16300040..0x16300074 一一对应（OFST/WBGA/WBLV）；填块函数部分可见（0,本轮只闭合了 +0x48..+0x4E（AWB2-0041），其余偏移未定位，故保持 ○
+07-af,AF-0763,meaning,annotate,awb_adjust.c 引用的参数块指针数组：file 0x1CB8298 起 15×u64，目标 0x10F850200-0x10F850520（步长 0x,数组内容直读复核（15 个目标全部落在 0x10F8502xx-0x10F8505xx）；用途无新增证据
+07-af,AF-0764,confidence,upgrade,◆,"读点复核：0x43AEA0 起 ldrh [x0,#0x384]/[x0,#0x386]（x0 为 eep 基指针）→ 值 2136/2095 与曲线第 13 项一致；'参考点'语义仍 ○"
+07-af,AF-0765,register,annotate,eep+0x3C0-0x3E2（0x43947C 等）,成对读点复核：0x43947C 读 eep+0x3E0/0x3E2；0x4394B4 读 0x3C4/0x3C6；范围 0x3C0-0x3E2 成立，语义 ○
+07-af,AF-0766,register,annotate,eep+0x44C-0x45A（0x434090 + 0x434620 两段）,两段合起来正好 8×u16：0x434620 读 0x44C/0x44E/0x450/0x452，0x434090 读 0x454/0x456/0x458/0x45A（均 lsl#6 后存出）
+07-af,AF-0767,register,annotate,eep+0xC00-0xC1E（0x4404B8 区）,读点复核：0x4404B8-0x4404E0 读 eep+0xC0C/0xC0E/0xC1C/0xC1E（另 0xC0A/0xC1A 等），范围 0xC00-0xC1E 成立
+07-af,AF-0768,confidence,upgrade,◆,读点复核：0x442560/0x442588/0x4425A0 读 eep+0x690/0x692 并调用 0x434B30 比较；'夜景/合并阈值'语义仍 ○
+07-af,AF-0769,meaning,annotate,eep+0x200/0x220 两条 16 项严格单调 u16 序列（1261→2966、996→2399，本轮逐项复核仍单调）；结构与 0x300 曲线同族但,数值与单调性复核成立；消费者未定位，保持 ○
+07-af,AWB2-0063,meaning,annotate,08e/09k 全串扫 + 本区反证复核：postboot1/app/rtos 均无 50Hz/60Hz 字串或成对 50/60 判断常量；ucFlickerR,本轮未发现反例；负结果保持，'阈值 ○' 明示
+07-af,AWB2-0064,meaning,annotate,app 侧唯一 flicker 痕迹：DriveInfo 打印函数 0x4FDCD0 打印 sDriveInfo.eFlicker（与 eSensorMode ,字符串与同函数字段簇复核成立；消费者链仍为 ◇
+07-af,AF-0755,meaning,annotate,串 'CAM_Bm_CopyAeAwbBm'（app 0x1D067D4）与 'CAM_BM_MergeAeAwb'（0x1D06AD0）确认：AE/AWB 的,两串在 app 直读命中；实现函数未定位
+07-af,AF-0013,confidence,downgrade,○,AE 测光模式/权重表→曝光表的具体表地址本轮仍未定位（R379 只到 CE 统计/ae_*.c 源名，AE 评估函数本体不在 36 MB 可重定位段）；保持 ○
+07-af,AF-0014,meaning,reword,白平衡增益不是查表得到，而是由 temp[2] 经仿射计算（0x435AC0 temp→2 增益；0x4406A0 输出 3×u16 clamp 0x1FFF>,反汇编确证 gain 由 temp 计算而非查表；原行 '具体增益表待定位' 是错误前提
+07-af,AF2-0007,confidence,downgrade,○,AF 区域（区域/组/全屏）的网格仍待定位；本轮未新增网格地址，去掉 ◇ 的'强推断'外观，明确 ○
+07-af,AF2-0014,meaning,annotate,多模式测光权重：CE 统计窗口/权重经 Set_Draw_Window 等落到 CE_STAT_AEAWB，但'多模式权重表'地址本轮仍未定位（AE 评估本体不,R379 ②已给窗口落点；权重表仍无地址，保持 ○
+07-af,AF2-0017,meaning,annotate,50/60 Hz 闪烁检测：检测算法/阈值不在已解组件（postboot1/app/rtos 无 50/60 常量），候选传感器/镜头 MCU/DSP；消费链候,与 AWB2-0063/0064 合并结论；检测本体仍 ○
+07-af,AF3-0017,meaning,annotate,"PTP 测光模式：0x020000B1 取 4 值 [1,2,0,3]（实测，R379/97）；映射为多重/中央加权/点/高光加权仍为候选，值↔菜单顺序 ○",4 值本身有实测；菜单↔值映射无新增证据
+07-af,AF-0776,meaning,annotate,50/60Hz 检测结果消费链仍未静态钉死 ○：候选 DriveInfo.eFlicker（打印/显示）→ 录音模式/快门防闪烁选择；postboot1 自检错,本轮确认 eFlicker 仅进 DriveInfo 打印链（AWB2-0064），未找到快门/录音消费点
+07-af,AWB2-0022,meaning,annotate,AWB BM 层（awb_bm.c/awb_bm_task.c）：Awb_Bm_GetTemp 0x437A90；DivideColorZone/JudgeOu,地址/槽位与既有反汇编一致；本轮未新增反证
+07-af,AWB2-0029,meaning,annotate,AWB merge_bm 层（awb_merge_bm.c）：6 个具名函数（CalcCzStdDarkY/GetTemp/CalcSunsetColor/Di,与既有证据一致；无新增错误
+07-af,AF4-0291,meaning,annotate,AF Info 总长 4936 B = 13 条 TLV × 8 B 头 + 载荷 4832 B；逐条 4+1264+350+16+2+2+64+2+2+2+3,用 5 份真机 dump 重算合计与逐条消费，13×8+4832=4936 完全闭合
+07-af,AF4-0295,meaning,annotate,AF Info 标签 0x01000013 = AFFace，载荷 350 B；实测 dump 头部 e8 03 e8 03 00 00…（u16=1000/1,长度 350 与 tag 名由 5 份 dump + postboot5 schema 双证；载荷解析无新增证据，'疑似坐标/尺寸/置信' 保持 ○
+07-af,AF4-0305,value,fix,0x2911（10513）,当前 5 份 4936 B dump 的 0x133E 载荷均为 bytes 11 29（LE u16=0x2911=10513）；R148/R182 亦记 10513；R14 的 0x0531=1329 是旧样本/早期读数，已不可复现，应
+07-af,AF4-0335,meaning,annotate,未决 ○：AFS/AFC/MF 菜单值写进哪个字节仍未定；AF 主状态机只读翻译后的 cam+0xD38/cam+0xB92/cam+0xAA0/ctx+0x6,未决项保持 ○
+07-af,AF4-0336,meaning,annotate,未决 ○：支持 AF 的镜头 ID/能力表未定位（0x2AB 只回 ID，合法 ID 区间判定 attached；不足以解释 AF 任务创建条件）；本轮静态搜索,0x2AB/attached 链见 R226 §5.2/§7.2；能力表仍无地址
+07-af,AF4-0295,evidence,annotate,5 份真机 dump（work/rmread/census/afinfo_0..2.bin、work/pdaf_verify/state/afinfo_0.bi,补齐可复现证据路径
+08-photo,EXIF2-0008,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 MultishotOn，已对 2024-07-11 版表逐 tag 核实）,19 个 CameraIFD 同名 tag 全部在 ExifTool PanasonicRaw 表命中；代码侧 tag/type/count/src 与 meta_writer_fields.csv 89/89 逐行一致
+08-photo,EXIF2-0010,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 FocusStepNear，已对 2024-07-11 版表逐 tag 核实）,19 个 CameraIFD 同名 tag 全部在 ExifTool PanasonicRaw 表命中；代码侧 tag/type/count/src 与 meta_writer_fields.csv 89/89 逐行一致
+08-photo,EXIF2-0011,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 FocusStepCount，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0012,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 FlashFired，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0014,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 ZoomPosition，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0016,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 LensAttached，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0017,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 LensTypeMake，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0018,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 LensTypeModel，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0019,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 FocalLengthIn35mmFormat，已对 2024-07-11 版表逐 ta,同上
+08-photo,EXIF2-0023,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 ApertureValue，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0024,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 ShutterSpeedValue，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0025,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 SensitivityValue，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0027,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 HighISOMode，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0036,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 FacesDetected，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0066,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 WhiteBalanceSet，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0071,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 WB_RedLevelAuto，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0072,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 WB_BlueLevelAuto，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0074,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 Orientation，已对 2024-07-11 版表逐 tag 核实）,同上
+08-photo,EXIF2-0080,meaning,核实确认,（ExifTool PanasonicRaw CameraIFD 表名 WhiteBalanceDetected，已对 2024-07-11 版表逐 tag 核,同上
+08-photo,EXIF2-0142,meaning,核实确认,四个 CFA 排列串实测 @file 0x1D19C80/88/90/98 = RGGB/GRBG/BGGR/GBRG（地址序）；为头 +0x00E/+0x03,字节回读与 pool 指针 0x833D40/48/50/58 逐项对上
+08-photo,EXIF2-0151,meaning,补充,app 内无 RW2/TIFF 文件头静态字面量（IIU\\0=0、II*\\0=0、MM0*=0、Exif00=1）；但 0x99AD90 用立即数拼装私有 ,区分“静态字面量”与“代码拼装”，避免被误读为 app 不写 TIFF
+08-photo,EXIF2-0194,meaning,降级,app 内无 TIFF/EXIF 静态模板（II*\\0=0/MM0*=0/Exif00=1，唯一 Exif 字面量属 jpeg_header.c 提取器）；且,负结果本身成立，但“不可能/不是写者”越出静态扫描范围；与 EXIF2-0201/0202 的 ○ 口径统一
+08-photo,EXIF2-0201,meaning,更正,结论（◇）：postboot1 有 2 张完整标准 IFD0+ExifIFD+IFD1 缩略图模板——160×120 @0x315DA0（2013:02:26）,jpeg_template_entries.csv 显示 #11@0x567940 亦为完整 IFD0/ExifIFD/IFD1；12_postboot1_r_2 另有标准 TIFF IFD0
+08-photo,EXIF2-0202,meaning,核实确认,结论（◇）：APP1/APP2/JFIF/MPF 头确由 postboot3 片段访问器+发射器拼装——accessor 0x4B9BE0/C00/C20/C4,片段访问器/发射器/常量池逐项对上；补齐 JFIF 调用点
+08-photo,MED-0842,meaning,补值,取模板首地址的 getter（3 指令 adrp/ldr/ret @0x8A670，literal @0x8A680=0x1_1F0CBDA0）；VA 基址已定,原“VA 基址未定”与同文件 EXIF2-0164 及本行 evidence 内已载基址矛盾；代码 adrp 页可直接反推
+08-photo,EXIF2-0207,meaning,核实确认,对照：0x0111=StripOffsets、0x0117=StripByteCounts（ExifTool 已核实），不是内嵌预览；本函数 0x119150 ,表名+代码配置双重核对；但需注意 0x0117 在该配置器内未出现
+08-photo,EXIF2-0208,meaning,核实确认,RW2 内嵌预览 tag 组=IFD0 0x002E JpgFromRaw / 0x0127 JpgFromRaw2（已对 ExifTool 表核实）；本机代码,表名已核实，保留“实际写入未证”的 ○
+08-photo,EXIF2-0209,meaning,核实确认,0x400 B 头块（+0x000=0xB400、+0x018=0x400）与 'IIU\\0' TIFF 包装头不重合；独立复扫 59 个 V2.7 文件（含,独立复扫结果与 magic_scan 一致，且补齐扫描范围
+08-photo,MED-0871,meaning,补值,CFA 排列字符串写入头 +0x0E；四串 @0x1_1E74FC80/88/90/98（file 0x1D19C80..9F）；实测 type0→BGGR(F,0x8339E0 起按 global[+0x240]+8 选择，四个分支与 pool/字符串一一对应
+08-photo,MED-0888,meaning,降级,仅 RTTI/方法签名字符串：09_postboot3_r.bin@0x57FF58 起为 'virtual uint32_t* StcWrapperStand,原行把 RTTI 签名字符串当函数/候选实现；xref_makeJpegHeader.txt total hits 0
+08-photo,MED-0894,meaning,更正,RAW 模板与 jpeg_header.c 解析器已定位；标准 still JPEG 的 IFD0 动态填充函数未单点确认。原候选 postboot3 make,候选无代码/指针证据；负结果范围已由 EXIF2-0195 钉死
+08-photo,MED-0895,meaning,更正,89 字段属 PanasonicRaw CameraIFD 私有 tag 族（不是标准 Exif/GPS/MakerNote）；19/89 已对 ExifToo,表名映射已核实 19 个；行文把私有 CameraIFD 误作标准 Exif/GPS/MakerNote
+08-photo,MED-0896,meaning,更正,tag 组已定（ExifTool PanasonicRaw）：RW2 内嵌预览=IFD0 0x002E JpgFromRaw / 0x0127 JpgFromR,原行仍把已排除的 0x0111/0x0117 当 preview 候选，与 EXIF2-0207/0208 矛盾
+08-photo,MED-0897,meaning,更正,app 无 LJPEG/Huffman 表、无 DNG 容器 tag/OpcodeList（12 token 0 命中）；但存在 raw_compress=4→,原“S5M2X 无 DNG 写出路径”过强，与 prefab 0x18 分叉/能力名矛盾；应限定为无容器写出
+08-photo,MED-0865,meaning,更正,StripOffsets(0x0111) 类型配置（raw 数据条带偏移，不是内嵌预览；另一分支 0x1192D8）,与同址 EXIF2-0207 冲突；ExifTool 0x0111=StripOffsets 为 raw 条带
+08-photo,EXIF2-0150,meaning,更正,全 app 36.16 MB（36160000 B）扫描：上述 12 个 DNG/LJPEG 关键 token 全部 0 命中——不存在 DNG 容器写出、Op,work/compress_pr_app.bin 实测 36160000 B；“2440 万”口径错误
+08-photo,EXIF2-0156,value,更正,（对照）app 内 Adobe=0；05_program.bin=1（rootfs1 squashfs）；postboot1_r.bin=88（XMP/Adob,magic_scan.csv 自身显示 pb1 Adobe=88，原“全固件唯一”不成立
+08-photo,EXIF2-0156,meaning,更正,Adobe 字符串不能作为 DNG 判据：app=0，05_program=1（rootfs1），postboot1=88（XMP 模板）；DNG 负结果改由 ,同上；负结果成立但理由应换为 token 扫描
+08-photo,EXIF2-0157,meaning,更正,V2.7 明文组件内嵌 JPEG+EXIF 模板总数 32（postboot1 23、postboot5 9），均含 APP1 Exif；但仅 postboot,jpeg_template_entries.csv：30/32 张 IFD0 count=0，无 0x0201/0x0202
+08-photo,EXIF2-0196,meaning,更正,12_postboot1_r_2 @0x1E2740 有 1 处 TIFF 头：IFD0 count=13，含 ImageWidth/Length、BitsPe,原“无标准 IFD0 tag 表”与事实不符；实测 13 条标准 TIFF IFD0 条目（ifd_struct_scan 漏记第 13 条 0x0152）
+08-photo,EXIF2-0119,value,更正,CFA 名（strcpy，+0x038 分支 @0x833C78/0x833CEC/0x833D18/0x833A44；0x833CD4 属 +0x00E 第一,第二串 selector 分支实测为 C78/EC/D18/A44；CD4 写的是 +0x00E
+08-photo,MED-0873,meaning,更正,传感器/CCD 格式名：VENUS 12bit CCD IMAGE（21 字符+NUL，strcpy 22 B；26 B 是 +0xA8 相机名 memcpy ,字符串实测 21 字符；26 B 属另一字段
+08-photo,EXIF2-0001,stage,注解,私有元数据 IFD（与 ExifTool PanasonicRaw CameraIFD 19/89 tag 同名；作为 IFD0 tag 0x0120 挂接未静,89 字段中 19 个 tag 名对上 CameraIFD 表，但 0x0120 挂接链未在代码中定位
+09-04,VID-0031,meaning,annotate,A 段 4×u32 实测：A0 非零 1024/1024 档、其中 1004 档为 1 MiB 整数倍（5/6/7/12/41 MiB…）；A2/A3 非零各 ,A 段数值分布可复核；语义仍无消费点直证，保留 ○
+09-04,VID2-0017,meaning,annotate,1358 个“有参数块”的 id 中 1357 条名称+参数块齐全；仅 D 段末项 0x3094 只有参数块无名称（即“1 条未解析”）。A/B 段 id 区间,原句把“占用 id 区间分母”误读成解析失败；实际 1357+1=1358 与 1358 条名字池一致
+09-04,VID-0035,value,fix,"t=C[15]×96,000,000(0x5B8D800)；t=umull(t,[ctx+0x125C])>>2；t=umulh(t,0x28F5C28F5C2","反汇编直证：0x5B8D800=96,000,000（不是 1e8），链为 >>2、umulh、>>2=÷400（不是÷100）；块内偏移 C10=0x48/C11=0x4c/C15=0x5c/B2=0x18"
+09-04,VID2-0021,meaning,annotate,A1 仅 4 种取值，实测计数 0:353、1024:327、65536:516、15360:161（15360=15×1024）；疑为对齐粒度/条带计数类小常,四值集合与计数已复核；语义仍为推断，补计数与未决点
+09-04,VID-0044,evidence,annotate,本表实测指令：file 0xFD68FC mov #0x44E8 / 0xFD6900 movk #0x1728；低 32 位 VA 0x1728xxxx 属 ,结论不变（DRAM 快照、非 MMIO），补上 0x1728xxx 窗口归属与 RTOS BSS 区间两项可核证据
+09-04,VID-0049,meaning,annotate,RCM 寄存器块 MMIO 基址与写者函数未定位：app 的 RCM dump 读的是 RTOS BSS 快照 0x4_172844xx（非 MMIO），不能给,穷尽性负结果复核通过；把“下一步观测”写成可执行判据
+09-04,VID-0053,meaning,annotate,MCE（HEVC/AVC）寄存器写者与基址未定位：postboot3 VCL 只是编码器控制栈（VclAVInputManager/VclDirector 等）,负结果复核通过；补“缺的观测”
+09-04,VID2-0050,value,fix,"C20/C21 各仅 62 档非 0（58 HEVC + 4 AVC 4K60/50 150M MP4/MOV）；C20 值 {45,63,90,36,35,7",09g 原文“76 档 HEVC”与全表统计不符：非零 62 档，其中 4 档是 AVC 4K60/50 150M，不是 HEVC
+09-04,VID2-0051,meaning,annotate,C[22]/C[23] 仅 4 档非 0，恰为 AVC 4K60/50 150M 的 MP4/MOV 四档（id 0x1E/0x1F/0x8F/0x90）：C2,补上 4 档的确切身份（此前只写“特殊档”）；语义仍未定，保留 ○
+09-04,VID-0064,meaning,fix,postboot3 另一套环形缓冲类 StcRingbuffer 的 8 个方法名（文件 0x5795F0–0x579700）：getInPtr/getOutP,字段布局与方法体区域已定位（指令级），撤销“未定位 ○”
+09-04,VID-0065,meaning,fix,StcRingPointer 类方法名（0x5794D8–0x5795B8）已落到函数体：ctor 0x1_1F686E50（+0x00 vtable 0x1F,字段偏移与方法体已到指令级，撤销“字段偏移 ○”
+09-04,VID-0066,meaning,annotate,"StcRingBufferManager 构造签名（符号串 file 0x5652B0 → VA 0x1_1F97B2B0）：(MML_MEMORY_TYPE,",签名原文逐字复核；实现体仍缺，保留 ◇/○ 并存现状并标重复
+09-04,VID-0067,meaning,fix,码流逐帧头（StcUstreamHeader）解析族：analyzeUstreamHeader（VA 0x1_1F5F7270）先 memcpy 12 B，再经,12 B 头三段与类型集合已由反汇编直证，撤销“字段偏移未定位 ○”
+09-04,VID-0070,meaning,annotate,video 环 base/size 已定：EL3 描述块 PA 0x4_AC000000 的 +0x28/+0x30 写入 0x4_C27E0000/0xB40,base/size 与 VclRingBuffer 布局已从 EL3 指令与 VCL 构造函数确证；槽表仍为运行期结构，保留 ○ 并写缺的观测
+09-04,VID2-0094,meaning,annotate,MCE/RCM 的 MMIO 基址仍未定位：app 的 RCM dump 读 RTOS BSS 快照 0x4_172844xx（非 MMIO，不能反推基址）；a,负结果五项复核通过；补“app dump 是 DRAM 快照”这一关键排除项
+09-04,VID2-0117,meaning,annotate,"StcRingBufferManager 构造签名（符号串 file 0x5652B0）：(MML_MEMORY_TYPE, uint32_t, uint32_",与 VID-0066 重复；签名复核通过，实现体仍缺
+09-04,VID2-0135,meaning,keep,复核通过（无需改）：0x1_1F5FC970 载入 ctx+0x28/+0x30 对象→RTTI/vtable 校验→虚调用槽 +0x28 取字节数累加进 ct,逐指令复核与行文一致，保留 ◆
+09-04,VID-0055,va+pa,fix,va=0x08200CCC pa=0x08200CCC,loader1_a64_full.dis 的地址比真实地址大 0x800；file 0xCCC 的真实 VA=PA=file+0x081FF800=0x08200CCC（不是 0x082004CC）
+09-04,VID-0056,va+pa,fix,va=0x08200CD8 pa=0x08200CD8,同上：真实 VA=PA=0x08200CD8（file 0xCD8）；原值误用 .dis 地址
+09-04,VID2-0096,va+pa,fix,va=0x08200CCC pa=0x08200CCC,真实 VA=PA=0x08200CCC；原值为 .dis 地址（+0x800）
+09-04,VID2-0097,va+pa,fix,va=0x08200CD8 pa=0x08200CD8,真实 VA=PA=0x08200CD8；原值为 .dis 地址（+0x800）
+09-04,VID2-0022,meaning,fix,B 段 16 B = 4×u32：B0=段索引（A/B/C/D 段=0/1/2/3，各段内 100%），不是编码族；B1 内部档位、B2 最大码率、B3 次级码,全表 1357 档统计：B0 与段完全一致（A 545/545→0、B 479/479→1、C 186/186→2、D 147/147→3）；AVC 同时出现在 B0=0 与 B0=2，故 B0 不是编码族
+09-04,VID2-0023,value,fix,B0 按段 100% 对应：A 段 545/545→0、B 段 479/479→1、C 段 186/186→2、D 段 147/147→3；按名字族并非 100,统计分母与族计数均不符：B0 是段索引，不是“名字族 100% 对应”
+09-04,PMU2-0012,meaning,fix,通路使能（bits[5:4]）：loader1 写 0x30 同时开 ON/OFF 两通路（真实 VA/PA 0x08201844），ack 后再写一次 0x3,loader1 地址是 .dis 地址，真实值应减 0x800；bit[5:4] 语义由两条独立代码路径（loader1 写 0x30、DD_PMU 分别 |0x10/|0x20）+ ACK bit4/bit5 对应确证，删“语义 ◇”
+09-04,PMU2-0019,meaning,fix,DD_PMU 上电/断电轮询超时：循环 0x64 次、每次把 0x2710 传给 0x1_1CA377EC 后重试（ON：app file 0xAF39DC；O,循环次数/立即数与调用点直证；但 0x1CA377EC 的单位没有证据，原文把 ◇ 推断放在括号里容易误读为已证，改为明确 ○
+09-04,PMU2-0025,meaning,annotate,同一命令寄存器两种写法（写法差异 ◆）：loader1 直接存 0xAA00|flags（file 0x2054 → VA 0x08201854，=）；DD_P,两条写法的指令/地址复核通过；硬件语义仍为 ◇，但 loader1 地址修正为真实 VA
+09-04,PMU2-0076,meaning,annotate,PD 表语义分组（◇，按固件自带 32 项名字）：PD0/1=SDRAM0/1、2/3-PHY；PD9=STAT_SRD（三者=loader1 ON 掩码 0x,32 项名字逐项复核通过；分组为按名字的语义归纳，保留 ◇ 并写全 Reserved 集合
+09-04,PMU2-0122,meaning,annotate,"sub-Micon UART 任务内的命令/长度校验分支（已定位到指令）：file 0x93503C（VA 0x1_1D36B03C）cmp w20,#0xC、",两条 cmp 立即数与地址已逐条复核；字段名仍缺
+09-04,PMU2-0124,value,fix,9 项字节表 file 0x2249000（VA 0x1_1EC7F000）= 00 01 02 03 04 05 06 07 08（逻辑 ch=物理 ch，0,映射表内容已直接读出：9 项恒等映射（不是待展开的未知表）；DD_UART 共 9 通道 0..8
+09-04,PMU2-0127,meaning,annotate,"sub-Micon 除电源外还承载 RTC：编译单元 sys_ctrl_clock.c 内含 ""Sub Micon RTC Error"" 串（file 0x20",字符串与指针逐字节复核通过；把“读写也走 Micon 协议”收窄为可证的“错误路径/RTC 交互在 Micon 侧”
+09-04,PMU2-0141,meaning,fix,I2C_3 寄存器页 0x0DFF7000 与 I3C_1(0x0DFF7400)、PMU(0x0DFFF000) 同处 0x0DFF0000 64 KiB 系,MMIO 页归属由地址表+CANON MMIO 规则直证；设备身份保留 ○
+09-04,PMU2-0143,meaning,annotate,DD_I2C 驱动只提供通用 4 通道总线 API（Open/Ctrl_Master/Start_Master/Transfer，通道 0..3），没有 PMI,API 面与“无 PMIC 地址”负结果复核通过；设备身份仍缺观测
+09-04,PMU2-0154,"file_offset,va,meaning",fix,file 0x1EAC；va=0x082016AC；段=file 0x1EAC-0x20A8（VA 0x082016AC–0x082018A8）,原值取自 loader1_a64_full.dis（+0x800）；真实映射 file 0x800→PA 0x08200000 ⇒ VA=file+0x081FF800。实测 file 0x1EAC 起为 19 项 PD 清单/0x0DFF
+09-04,PMU2-0156,meaning,annotate,负结果定稿（复核通过，○）：“固件中不存在 SoC→外置 PMIC 的 I2C 配置路径”；五项证据=字符串全表 0 pmic、DTB 0 pmic/regul,五项负结果复核通过（DTB/kallsyms/loader1 本机复算 0 命中）；型号仍 ○
+09-04,CLK-0143,meaning,fix,"RTOS file 0x2E95C：bfi w1,w2,#0xe,#2（w2=2）⇒ CLKSTOP2 bits[15:14]=0b10，清 bit14 停位、",bfi 指令逐条复核；但“存储/卡初始化”无证据，08b 也只记到“未建模门控”；删未证断言
+09-04,CLK-0163,meaning,fix,loader1 交付时 20 RUN/36 STOP（08b §3.2 逐门控统计复核=20/36）；此后 Linux 对 8 个 CLK_IS_CRITICA,20/36 与 8 个 critical 的静态清单可复核；原句“重开 8 个”会误导为 8 个都从 STOP 变 RUN
+09-04,HW-2221,confidence,keep,◇（复核通过，无需改）,"rtos 0xA83E8 记录逐字节复核一致：id=0xB8、+0x08=0、flags=0x1_0000_0041、cnt=1、name=""PMUCRSC""；+0x08=0 不能推出 MMIO 基址，绑定来自 DD_PMU 代码，故 ◇ "
+09-04,HW2-0170,evidence,annotate,"本机复算：DTB 111 节点 0 处 pmic/regulator；kallsyms 72,707 行 0 个 pmic 符号（regulator_* 只有通",负结果逐项复核通过；补可复算数字与证据粒度
+09-04,HW2-0171,meaning,fix,"M20V I2C 控制器基址 0xE005000/0xE005400/0xE005800（DTB i2c@ 节点、compatible=socionext,m2",基址与 DTB 节点可直证；但“PMIC 候选”无任何证据，与 PMU2-0156 负结果冲突，改为中性描述
+09-04,PMU2-0094,register,fix,0x0DFF0800,09j 原文与 09j 行自相矛盾：dup_reg 中 BOOT-2005 写 0x0DFF0800；loader1 实测 file 0x1F8C 构造 0x0DFF0800（mov #0xf080 + movk #0xdff），不是 0x
+09-04,PMU2-0026,register,fix,0x0DFF0800,同上：PD 顺序表在 0x0DFF0800（24 B/8×u32），0x0DFFF080 不存在于两条代码路径
+09-04,PMU2-0090,meaning,fix,loader1 的 PMU 初始化代码块（EL3 无 MMU，VA=PA，真实 file 0x1EAC/VA 0x082016AC）：建 19 项 PD 清单→,顺序表地址 0x0DFFF080 为笔误（实为 0x0DFF0800）；行内 file/VA 已是真实地址 0x1EAC/0x082016AC，与 08a/09j 正文的 0x26AC 矛盾，以行内为准
+09-04,MED-0016,va+pa,keep,va=0x1_C27E0000 pa=0x4_C27E0000（复核通过，无需改）,VA=PA−0x3_00000000 的 36 位写法自洽；PA 0x4_C27E0000、size 0xB400000 与 loader1 描述块一致，已复核
+09-04,VID-0054,va+pa,keep,va=0x1_C27E0000 pa=0x4_C27E0000（复核通过，无需改）,PA 0x4_C27E0000–0x4_CDBE0000、size 0xB400000 与 EL3 描述块一致；va 为 36 位 VA 口径自洽
+10-disp,HW-0002,meaning,fix,DISP0-DCORE1：DISP0 DCORE1 窗口 0x16481100..0x164815DC（vout 表 A #1）；+0x1440..+0x147,窗口描述把 CLB 块写成 +0x147F；实际为 16×u32 = +0x1440..+0x147C
+10-disp,HW-0070,meaning,keep,Color Bar CLBDT[0]（第 0 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真,已按基线改为 CLBDT[n]；复核 writer(0x105ECDC)+string(IM_DISP_Set_Color_Bar)+live(probe8 +0x1440=色值/+0x1470=0) 自洽，不再是 timing/OVSIZ
+10-disp,HW-0081,meaning,keep,Color Bar CLBDT[11]（第 11 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C,已按基线改为 CLBDT[n]；复核 writer(0x105ECDC)+string(IM_DISP_Set_Color_Bar)+live(probe8 +0x1440=色值/+0x1470=0) 自洽，不再是 timing/OVSIZ
+10-disp,HW-0082,meaning,keep,Color Bar CLBDT[12]（第 12 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C,已按基线改为 CLBDT[n]；复核 writer(0x105ECDC)+string(IM_DISP_Set_Color_Bar)+live(probe8 +0x1440=色值/+0x1470=0) 自洽，不再是 timing/OVSIZ
+10-disp,HW-0161,meaning,keep,Color Bar CLBDT[11]（第 11 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C,已按基线改为 CLBDT[n]；复核 writer(0x105ECDC)+string(IM_DISP_Set_Color_Bar)+live(probe8 +0x1440=色值/+0x1470=0) 自洽，不再是 timing/OVSIZ
+10-disp,HW-0162,meaning,keep,Color Bar CLBDT[12]（第 12 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C,已按基线改为 CLBDT[n]；复核 writer(0x105ECDC)+string(IM_DISP_Set_Color_Bar)+live(probe8 +0x1440=色值/+0x1470=0) 自洽，不再是 timing/OVSIZ
+10-disp,HW-0741,meaning,fix,IM_DISP_Set_Color_Bar（0x105ECA0）：校验 count≤0x10（w2==0 直接成功），把 w2 个 u32 从 x1 写到 DI,旧行只写“16-word copy helper”，未给出函数身份；错误串与调用者证明它就是 IM_DISP_Set_Color_Bar，块=CLB 数据
+10-disp,HW-0740,meaning,fix,DISP IM_DISP_Ctrl_Output（0x1060970）：43 条输出寄存器写；+0x1328/+0x132C=OVSIZE/OHSIZE（源 t,旧行把 Ctrl_Output 简化为“16 字拷到 CLB 块”；实际 43 条写中 CLB 只是其中一步，OVSIZE/OHSIZE 也在此函数
+10-disp,FMT-0010,meaning,keep,0x105ECA0 是 IM_DISP_Set_Color_Bar；把 16 个 u32 写到 +0x1440..+0x147C；不是输出 timing,已正确：+0x1440..+0x147C=CLBDT 16 字，+0x1470/1474=CLBDT[12]/[13]；stale.csv 的命中来自句中“不是 OVSIZE/OHSIZE”否定句，非错误
+10-disp,FMT-0011,meaning,keep,+0x1470 = CLBDT[12]（Color Bar 第 12 字），来源 CE 控制块 +0x34..+0x73；不是 OVSIZE,已正确：+0x1440..+0x147C=CLBDT 16 字，+0x1470/1474=CLBDT[12]/[13]；stale.csv 的命中来自句中“不是 OVSIZE/OHSIZE”否定句，非错误
+10-disp,FMT-0012,meaning,keep,+0x1474 = CLBDT[13]；与 +0x1470 同为 Color Bar 数据，不是 OHSIZE,已正确：+0x1440..+0x147C=CLBDT 16 字，+0x1470/1474=CLBDT[12]/[13]；stale.csv 的命中来自句中“不是 OVSIZE/OHSIZE”否定句，非错误
+10-disp,FMT-0013,meaning,keep,+0x1328 = OVSIZE（垂直尺寸）；0x1060BA0 把 out+0x30 的 u16 写入；不是 +0x1470,已正确：+0x1328=OVSIZE、+0x132C=OHSIZE，两个独立 u16；writer 0x1060BA0/BA8，live ch1 640/960 复核一致
+10-disp,FMT-0014,meaning,keep,+0x132C = OHSIZE（水平尺寸）；0x1060BA8 把 out+0x32 的 u16 写入；判 480/3042 的关键寄存器,已正确：+0x1328=OVSIZE、+0x132C=OHSIZE，两个独立 u16；writer 0x1060BA0/BA8，live ch1 640/960 复核一致
+10-disp,FMT-0019,value,fix,0x3C0=960（live 已读）,判据行仍写“960 or 480”；probe8 已读 live ch1 0x1648532C=0x3C0=960
+10-disp,FMT-0021,meaning,annotate,模拟器 camera-ui 首屏读 ch1 +0x800/+0x250/+0x1328/+0x132C 均为 0；完整 DISP 未配置；双 UART 已拿到 ,首屏 0 与后续 live 640/960 是两个时点；补注避免把“首屏未配置”误读为“DISP 不可配置”
+10-disp,FMT-0026,meaning,annotate,模拟器 camera-ui live 读 ch1 +0x1328=0x280(640)、+0x132C=0x3C0(960)：OVSIZE=640、OHSIZE,live 值正确；但“H3′ 排除”只对输出窗口成立，VIF 裁剪 w 仍未采，避免过度外推
+10-disp,FMT-0025,meaning,keep,模拟器 live 读 0x4_17CE42F0 表：前 4 条记录 +0x3C=0x280(640)、+0x40=0x3C0(960)，不是 480/3042；,模式表 +0x3C/+0x40=640/960 与 live OVSIZE/OHSIZE 口径一致；仍只是模拟器表，真机复核待做（保留◇）
+10-disp,HW-0026,meaning,fix,L0YHGA（驱动字段 input_size->y_global_size）：Y 平面行字节 pitch，不是像素宽度；0x105D0E8 把 cfg+0xC ,旧行“全局/行尺寸、单位未钉死”；442/445 已把单位钉为字节行 pitch：1536 B = 1024 px × 12 bit
+10-disp,HW-0106,meaning,fix,L0YHGA（驱动字段 input_size->y_global_size）：Y 平面行字节 pitch，不是像素宽度；0x105D0E8 把 cfg+0xC ,同上（ch1）
+10-disp,HW-0027,meaning,fix,L0CHGA（input_size->c_global_size）：C 平面行字节 pitch；0x105D0F0 把 cfg+0x10 原样写入 +0x254,旧行只写“C 全局/行尺寸”；补“字节行 pitch”，并注明 ch1 同值未单独实测
+10-disp,HW-0107,meaning,fix,L0CHGA（input_size->c_global_size）：C 平面行字节 pitch；0x105D0F0 把 cfg+0x10 原样写入 +0x254,同上（ch1）
+10-disp,HW-0034,meaning,fix,FHSIZE0：full_h_size，输入层整行像素宽（32 像素对齐）；0x105D0C8 把 cfg+0x000&0xFFFF 写入 +0x270；liv,旧行只写“32 对齐”未给单位/活值；补 1024 px 与 1536 B/行 的换算关系
+10-disp,HW-0114,meaning,fix,FHSIZE0：full_h_size，输入层整行像素宽（32 像素对齐）；0x105D0C8 把 cfg+0x000&0xFFFF 写入 +0x270；liv,同上（ch1）
+10-disp,FMT-0017,meaning,keep,0x600=1536 B/行；FHSIZE0=1024（32 像素对齐），1024×12/8=1536 ⇒ 最合理是 12-bit/px packed，1024,0x600=1536 B/行 = 1024×12-bit packed（960+64 pad）；10-bit/P010 已排除，保留◇强（缺一次 live 格式码交叉）
+10-disp,FMT-0018,confidence,downgrade,○,3042/2 向上 32 对齐=1536 仅为数值巧合；442 §10 已把 3042×2024 归到 VIF 填充描述符、0x600 两态相同，不能解释 DISP stride；无独立证据
+10-disp,FMT-0004,meaning,keep,+0x270 = FHSIZE0；live 1024（32 像素对齐），是 960 有效宽 +64 pad 的行宽,FHSIZE0 live 1024（32 像素对齐）与 L0YHGA 0x600=1024×12/8 互证，无需改
+10-disp,FMT-0008,meaning,keep,0x105E0B0 是 IM_DISP_Set_Display_Position（字符串指针 file 0x105E1B0 -> 0x2250728）；不是格式,已正确：0x105E0B0=IM_DISP_Set_Display_Position（字符串 0x2250728），只写 +0x800 的 X/Y（D[0]=X|Y<<16），不是格式 setter
+10-disp,FMT-0009,meaning,keep,把 D[0]（X|Y<<16）写到 DISP +0x800 + ch*0x4000；ch1=0x16484800；P 不参与,已正确：0x105E0B0=IM_DISP_Set_Display_Position（字符串 0x2250728），只写 +0x800 的 X/Y（D[0]=X|Y<<16），不是格式 setter
+10-disp,FMT-0016,value,fix,"crop(x,y,w,h)",列错位：旧 value='crop(x' 是未转义逗号截断；恢复原文并补全字段
+10-disp,FMT-0016,meaning,fix,"D+0x58..+0x67 是裁剪矩形 (x,y,w,h)，与限幅矩形求交；不是格式字；+0x68=resize 使能，值送 0x105D2F0 写 +0x40",列错位；按 442 §11 恢复裁剪矩形语义
+10-disp,FMT-0016,evidence,fix,analysis/442-H1左半_app显示层与MONI面积排除.md:272；work/dispfunc/DISP_FUNCS.md §1/§6,列错位；补正确证据路径
+10-disp,FMT-0016,confidence,fix,◇,列错位；crop 矩形身份=◆（代码/442），但 w=480/960 未 live 采 → 整行取◇
+10-disp,FMT-0016,tags,fix,DISP;crop;resize,列错位；恢复 tags
+10-disp,FMT-0001,"va,pa",fix,0x1_1DA930E4 / 0x4_1DA930E4,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0002,"va,pa",fix,0x1_1DA930EC / 0x4_1DA930EC,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0003,"va,pa",fix,0x1_1DA930CC / 0x4_1DA930CC,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0004,"va,pa",fix,0x1_1DA930C4 / 0x4_1DA930C4,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0005,"va,pa",fix,0x1_1DA930FC / 0x4_1DA930FC,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0006,"va,pa",fix,0x1_1DA93108 / 0x4_1DA93108,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0007,"va,pa",fix,0x1_1DA93120 / 0x4_1DA93120,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0008,"va,pa",fix,0x1_1DA940B0 / 0x4_1DA940B0,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0009,"va,pa",fix,0x1_1DA940E4 / 0x4_1DA940E4,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0010,"va,pa",fix,0x1_1DA94CA0 / 0x4_1DA94CA0,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0011,"va,pa",fix,0x1_1DA96C78 / 0x4_1DA96C78,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0012,"va,pa",fix,0x1_1DA96C78 / 0x4_1DA96C78,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0013,"va,pa",fix,0x1_1DA96B9C / 0x4_1DA96B9C,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0014,"va,pa",fix,0x1_1DA96BA4 / 0x4_1DA96BA4,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0015,"va,pa",fix,0x1_1DA535E0 / 0x4_1DA535E0,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0016,"va,pa",fix,0x1_1DA932F0 / 0x4_1DA932F0,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+10-disp,FMT-0019,"va,pa",fix,0x1_1DA96BA8 / 0x4_1DA96BA8,源 rows 用 base 0x1_1C000000（少加 0xA36000）；按 schema §5 规则1 VA=file+0x1_1CA36000、PA=VA+0x3_00000000；master_rows 同 rid 已是新值（n
+11-audio,AUD2-0001,meaning,verify,AVIO Audio 硬件块 MMIO 基址＝0x0E200000：audio_get_adu_reg 用 movz/movk 组装 0x0E200000 并立,已核：反汇编与地址扫描一致，无需改动
+11-audio,MED4-0002,meaning,annotate,ADC 位于 Cirrus Codec 内部（模拟前端 ANALOG_VOL 组：Mic_Charge_Pump_1/Input_Enables/HPF_Con,原行『采样率/位深待定』可细化为『运行时由设置决定』；ADC 无独立可配寄存器名
+11-audio,MED-0029,meaning,fix,AAC 编码链已定位：VclAudioEncodeManager 0x5246C8（SetEndPts/SetAudioMemoryInfo/CreateCom,原行『具体时钟/表地址待定位』已解决（AAC 表/函数地址）；仅同步时钟源仍 gap
+11-audio,MED4-0003,meaning,annotate,I2S 串行总线由 Codec AIF1/AIF2 提供：Format 0x504/0x544=2（标准 I2S，1-bit 延迟）、BCLK_Ctrl 0x5,原行『时钟主机待定』：可确认 Codec 侧 AIF 寄存器已配置，但主从位/分频比无法静态解码
+11-audio,MED5-0001,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 CLOCK：组标题串 file 0x153A680；组内 11 个 CRUS,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0002,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 INTERFACE：组标题串 file 0x153A8D0；组内 25 个 ,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0003,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 PORT：组标题串 file 0x153ADA0；组内 14 个 CRUS_,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0004,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 ROUTE1：组标题串 file 0x153B058；组内 25 个 CRU,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0005,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 ROUTE2：组标题串 file 0x153B528；组内 20 个 CRU,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0006,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 ANALOG_VOL：组标题串 file 0x153B908；组内 11 个,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0007,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 LHPF：组标题串 file 0x153BB38；组内 8 个 CRUS_A,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0008,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 HP_GAIN：组标题串 file 0x153BCD0；组内 4 个 CRU,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0009,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 SP_GAIN：组标题串 file 0x153BDB0；组内 1 个 CRU,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED5-0010,meaning,fix,外部 Audio IC（Cirrus SmartCodec，◇ 具体料号）寄存器组 DRC1_EQ3：组标题串 file 0x153BE00；组内 26 个 C,原行『具体 I2C 地址/寄存器号未定』错误：控制总线非 I2C，组内寄存器数与名字/地址区间已定；补 name/addr/writer
+11-audio,MED-1051,meaning,fix,0x3E0170 不是 ANALOG_VOL/LHPF 写者，而是 ROUTE2（EQ1/EQ2）组写者：67 次写覆盖 0xE10=0x6319、0xE11=,原行把 0x880–0x88E 与 0xE10/E11/E26/E27 归入 ANALOG&VOL/LHPF，与名字↔地址表冲突；writes 次数 67 已验证
+11-audio,MED5-0011,meaning,fix,音频 API 字符串 vAUDIO_init；已验证 xref → 函数入口 0x1_1CE02B60（file 0x3CCB60）。函数只做策略/参数编排，真,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0012,meaning,fix,音频 API 字符串 AUDIO_HeadPhoneChange(use_h_phone)；已验证 xref → 函数入口 0x1_1CE070F8（file ,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0013,meaning,fix,音频 API 字符串 AUDIO_HeadPhoneSetVolume(volume)；已验证 xref → 函数入口 0x1_1CE071CC（file 0x,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0014,meaning,fix,音频 API 字符串 AUDIO_MicSocket_Set(type)；已验证 xref → 函数入口 0x1_1CE06E10（file 0x3D0E10）,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0016,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetAutoGainControl(enable)；已验证 xref → 函数入口 0x1_1CE06D50（fi,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0017,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetExtMicType(type)；已验证 xref → 函数入口 0x1_1CE06E10（file 0x3D,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0018,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetHFRMovieControl(enable)；已验证 xref → 函数入口 0x1_1CE06650（fi,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0019,meaning,fix,"音频 API 字符串 AVIO_AUDIO_SetHdmiAudioOut(fs,bit,ch)；已验证 xref → 函数入口 0x1_1CE067E0（fi",原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0020,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetHdmiSoundOutput(on)；已验证 xref → 函数入口 0x1_1CE06850（file 0,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0021,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetInputfromDMS(enable)；已验证 xref → 函数入口 0x1_1CE06650（file ,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0022,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetInputfromXLR(enable)；已验证 xref → 函数入口 0x1_1CE06600（file ,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0023,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetLensNoiseCancelEnable(enable)；已验证 xref → 函数入口 0x1_1CE06,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0024,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetMicButtonLED；已验证 xref → 函数入口 0x1_1CE0754C（file 0x3D154C,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0025,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetNoSoundHdmi(on)；已验证 xref → 函数入口 0x1_1CE06960（file 0x3D0,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0026,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetSdiAudioGain(gain)；已验证 xref → 函数入口 0x1_1CE06970（file 0x,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0027,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetSdiSoundOutput(on)；已验证 xref → 函数入口 0x1_1CE06970（file 0x,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0028,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetSoundOnRecEnable(enable)；已验证 xref → 函数入口 0x1_1CE069D0（f,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0029,meaning,fix,"音频 API 字符串 AVIO_AUDIO_SetWindCutMode(use_ext_mic,windcut)；已验证 xref → 函数入口 0x1_1C",原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0030,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetRec4ch；已验证 xref → 函数入口 0x1_1CE06C80（file 0x3D0C80）。函数只做,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0031,meaning,fix,音频 API 字符串 AVIO_AUDIO_SetHeadphone_out；已验证 xref → 函数入口 0x1_1CE06A90（file 0x3D0A9,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0032,meaning,fix,音频 API 字符串 AVIO_AUDIO_SuspendRecMuteOff；已验证 xref → 函数入口 0x1_1CE071CC（file 0x3D11,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0033,meaning,fix,"音频 API 字符串 AVIO_AUDIO_SetMicLevel(type,level)；已验证 xref → 函数入口 0x1_1CE1AE70（file ",原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0034,meaning,fix,音频 API 字符串 AVIO_AUDIO_MicLevel_Set_MonType(mon_type)；已验证 xref → 函数入口 0x1_1CE1BBB,原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0035,meaning,fix,"音频 API 字符串 AVIO_AUDIO_mon_out_start(SampleFreq,BitDepth,out_ch_num,base_adr,buf_",原行『函数入口地址待反汇编 xref；○』已可由 xref_verified.csv 的 ADRP→LDR→池 qword 链确定
+11-audio,MED5-0015,meaning,annotate,音频 API 字符串 AUD_MusicControl(Event:%d)（file 0x1530E20）；458 条已验证 xref 中 0 命中，函数入口未,不是所有 API 都能定位：此条 xref 为空，保留 ○ 并给出消费者侧线索
+11-audio,MISC-0103,meaning,annotate,music 消费者已定位到 app 音频模块：AUD_MusicControl 字符串 0x1_1DF66E24、audio_slideshow.c 0x1_1,原行『候选是 app AVIO 音频子系统或 RTOS 资源加载』可收敛到具体 app 模块；NAND 读取函数仍是 gap
+11-audio,MED-1078,meaning,fix,Codec 控制帧 = 4 B 大端地址（bit31=R/W）+2/4 B 数据（总 6/8 B），是 Cirrus 32-bit SPI 地址帧；app 内无,原行仍按『I2C 从地址未定』表述；09h 已把 7-bit 地址判为 N/A（帧形态 ◆）
+11-audio,MED-1079,meaning,fix,Codec 控制帧已确认为 32-bit 地址+数据的 SPI 形态（◆）；IOS 传输函数 0x1_1D229D50 所在页含 peri_spi_api.c ,原行是『可能为 SPI』的候选；帧形态已升级为 ◆，物理层仍 ◇
+11-audio,MED4-0007,meaning,fix,AAC 编码参数已定位：码率表 convAudioBitrate(file 0x14AD10) 覆盖 0x20–0x3000 共 22 个枚举 + 默认，返回值,原行『码率/声道待定』已由码率表/采样率表/设置 XML 解决；声道数只到设置层，未在编码器入口钉死
+11-audio,MED4-0009,meaning,annotate,A/V 同步：AAC 编码间隔 getAudioEncodeInterval 0x5253C0，封装由 StcCodecIfEncMovVclAAC 0x553,原行只有一个『时钟源待定』；补编码间隔与同步控制名字锚点，仍保留 gap
+11-audio,AUD2-0252,meaning,annotate,VclAvfwLib::convAudioFrameInputSize/OutputSize 为 AAC 帧输入/输出尺寸函数；符号串位于 postboot3 ,原行已注明内联未定位，补同区已定位函数与 file 偏移，保留 gap
+11-audio,AUD2-0241,meaning,downgrade,AVIO Audio 名字表确有 49 项（含 AudioDataIn/OutFormat(Bit/Format/Fs)、AudioClockControl、A,原行『说明 AVIO 侧同时有输入/输出格式与主从时钟控制位』超出证据（名字≠已映射寄存器），降 ○
+11-audio,MED-1100,meaning,fix,【旧结论作废】AVIO Audio MMIO 基址已定位 = 0x0E200000（AUD2-0001/AUD2-0011）：app audio_get_adu,原行『AVIO 基址未定』已被 09h 推翻；标为作废并指向新证据
+11-audio,MED4-0012,meaning,fix,音量/静音输出路径已定位到 file 0x748CF0（直调 AudioICIf_SendData，不经 CRUS_WriteReg）：0x2D3=3、0x29,原行『寄存器待定』已可给出具体地址/值；语义只到输出路径，标 ◇
+11-audio,MED4-0013,meaning,annotate,常见/默认视频音频参数：48 kHz（convAudioSamplingRate 枚举 0）、16-bit（2 B 容器；24-bit 用 4 B，24-in-,原行『◇ 待实测确认』可拆成已证的三项默认值与仍待实测的码率默认档
+11-audio,MED-1050,meaning,downgrade,时钟组+接口组初始化函数 CRUS_Initialize(file 0x3DFF00)：11 次 CLOCK 写 + 38 次 INTERFACE 写（AIF1,审计发现（非原 50 条清单）：『含采样率 48/96/192 重配』是单位未钉死的推断，应降 ◇
+11-audio,MED-1052,meaning,fix,0x3E1060/0x3E10C4/0x3E1120 等写者按 dump 名字表属 ROUTE1（混音路由）：0x900/0x980/0x9A0=HPLP/DS,审计发现（非原 50 条清单）：行内组语义与 145 名字↔地址表冲突
+11-audio,MED-1053,meaning,downgrade,0x400/0x409/0x411/0x415/0x429 按名字表分别是 HP_GAIN（Output_Enables_1/Output_Volume_Ram,审计发现（非原 50 条清单）：『0x400 为 HPLP1MIX_INPUT_1_SOURCE 类路由』与名字表冲突，降 ◇
+11-audio,MED-1054,meaning,fix,0x748CF0 直写 0x2D3/0x293/0x2A3/0x2C6/0x200/0x213/0x218/0x219/0x1A06/0x1AC0（不经 wra,审计发现（非原 50 条清单）：『0x200=Output_Enables_1』错误（0x400 才是），0x2xx 归组无名字依据
+11-audio,MED-1055,meaning,downgrade,0x300/0x30C/0x310–0x31D 按名字表属 ANALOG_VOL（Input_Enables/HPF_Control/IN1-2/ADC_Dig,审计发现（非原 50 条清单）：组语义与名字↔地址表冲突，降 ◇
+11-audio,AUD2-0002,meaning,downgrade,0x0E200100 是 AVIO 复位/使能总开关：写 0→延时 0x69B3→写 1（◆）；但它与 AudioClockControl 的对应未证——名字表,审计发现（非原 50 条清单）：把 0x0E200100 等同于带主从后缀的 AudioClockControl，属名字混用
+11-audio,AUD2-0232,meaning,fix,ROUTE2 组写序列已捕获：file 0x3E0170 写 67 次，覆盖 0xE10/E11/E26/E27（EQ1_1/1_2/2_1/2_2）与 0x8,审计发现（非原 50 条清单）：与 group_writers.csv 的 ROUTE2=0x3E0170/67 写直接冲突
+11-audio,AUD2-0233,meaning,downgrade,CRUS_Initialize(file 0x3DFF00) 对 AIF1/AIF2 各写两套配置：Sample_rate_1(0x102)=3 再 4、BCL,审计发现（非原 50 条清单）：『完成 48k↔96k 两档重配』是单位/枚举未钉死的推断，降 ◇

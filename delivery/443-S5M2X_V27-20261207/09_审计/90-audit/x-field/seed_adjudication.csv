@@ -1,0 +1,262 @@
+﻿seed_type,seed_id,subject,member_rids,verdict,category,conflict_id,reason
+dup_reg,G001,PMU_INIT_ROUTINE,BOOT-2001;BOOT-2013;PMU2-0090,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G002,PD_BOOT_LIST,BOOT-2002;PMU2-0091,伪冲突-同寄存器多字段/多实例,multi-field,,同寄存器多位段或同表多实例
+dup_reg,G003,0x0DFFF018,BOOT-2003;HW-2013,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G004,PD_MASK_BUILD,BOOT-2004;PMU2-0093,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G005,0x0DFF0800,BOOT-2005;PMU2-0094,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G006,0x0DFFF020,BOOT-2006;PMU2-0095;HW-2017,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G007,0x0DFFF040,BOOT-2007;PMU2-0096;HW-2018,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G008,0x0DFFF010,BOOT-2008;HW-2016,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G009,0x0DFFF000,BOOT-2009;HW-2014;FMT-0020,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G010,0x0DFFF00C,BOOT-2010;HW-2015,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G011,0x0DFF4004,BOOT-2011;PMU2-0105,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G012,0x0DFF4000,BOOT-2012;PMU2-0107,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G013,SCR_EL3,BOOT3-0153;SW4-0201,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G014,MPIDR_EL1,BOOT3-0154;SW4-0004,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G015,PMUCRSC,HW-2001;HW-2221;HW2-0169,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G016,PMUCRSC_ENTRY,HW-2002;PMU2-0001,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G017,RTOS_RES_TABLE,HW-2003;HW-2004;PMU2-0005;HW-2222,伪冲突-同寄存器多字段/多实例,multi-field,,同寄存器多位段或同表多实例
+dup_reg,G018,CLKSTOP1 (0xD1520A0),CLK-0013;CLK-0014;CLK-0015;CLK-0016;CLK-0017;CLK-0018;CLK-0019;CLK-0020,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G019,CLKSTOP2 (0xD1520A4),CLK-0026;CLK-0027;CLK-0028;CLK-0029;CLK-0030;CLK-0031;CLK-0032;CLK-0033,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G020,CLKSTOP4 (0xD1520AC),CLK-0041;CLK-0042;CLK-0043;CLK-0044;CLK-0045;CLK-0046;CLK-0047;CLK-0048,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G021,CLKSTOP8 (0xD1520BC),CLK-0052;CLK-0053;CLK-0054,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G022,CLKSTOP11 (0xD1520C8),CLK-0055;CLK-0056;CLK-0057;CLK-0058;CLK-0059;CLK-0060;CLK-0061;CLK-0062,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G023,CLKSTOP13 (0xD1520D0),CLK-0063;CLK-0064;CLK-0065;CLK-0066,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G024,CLKSTOP14 (0xD1520D4),CLK-0067;CLK-0068,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G025,0x1,HW-0932;HW-0952;HW-0956;HW-0960;HW-0982,伪冲突-DTB reg 单元,non-field,,DTB reg 单元被当地址
+dup_reg,G026,0x2,HW-0933;HW-0953;HW-0957;HW-0961,伪冲突-DTB reg 单元,non-field,,DTB reg 单元被当地址
+dup_reg,G027,0x3,HW-0934;HW-0954;HW-0958;HW-0962,伪冲突-DTB reg 单元,non-field,,DTB reg 单元被当地址
+dup_reg,G028,0x1d000000,HW-0998;HW-0999,伪冲突-DTB reg 单元,non-field,,DTB reg 单元被当地址
+dup_reg,G029,0x4,HW-1030;HW-1033,伪冲突-DTB reg 单元,non-field,,DTB reg 单元被当地址
+dup_reg,G030,PMU_BASE_LITERAL,HW-2011;PMU2-0007,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G031,0x0DFFE100/110/140/150,PMU2-0027;HW-2032,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G032,PD_NAME_TABLE,PMU2-0030;PMU2-0031;PMU2-0032;PMU2-0033;PMU2-0034;PMU2-0035;PMU2-0036;PMU2-0037,伪冲突-同寄存器多字段/多实例,multi-field,,同寄存器多位段或同表多实例
+dup_reg,G033,CLKSTOP2,CLK-0136;CLK-0137,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G034,CCU_CLKSTOP1+0xA0,HW2-0001;HW2-0002;HW2-0003;HW2-0004;HW2-0005;HW2-0006;HW2-0007;HW2-0008,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G035,CCU_CLKSTOP2+0xA4,HW2-0014;HW2-0015;HW2-0016;HW2-0017;HW2-0018;HW2-0019;HW2-0020;HW2-0021,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G036,CCU_CLKSTOP4+0xAC,HW2-0030;HW2-0031;HW2-0032;HW2-0033;HW2-0034;HW2-0035;HW2-0036;HW2-0037,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G037,CCU_CLKSTOP8+0xBC,HW2-0041;HW2-0042;HW2-0043,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G038,CCU_CLKSTOP11+0xC8,HW2-0044;HW2-0045;HW2-0046;HW2-0047;HW2-0048;HW2-0049;HW2-0050;HW2-0051,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G039,CCU_CLKSTOP13+0xD0,HW2-0052;HW2-0053;HW2-0054;HW2-0055,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G040,CCU_CLKSTOP14+0xD4,HW2-0056;HW2-0057,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G041,CCU_CLKSEL1+0x0,HW2-0058;HW2-0059;HW2-0060;HW2-0061;HW2-0062;HW2-0063;HW2-0064;HW2-0065,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G042,CCU_CLKSEL2+0x4,HW2-0066;HW2-0073,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G043,CCU_CLKSEL4+0xC,HW2-0067;HW2-0074;HW2-0075;HW2-0076;HW2-0077;HW2-0078,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G044,CCU_CLKSEL10+0x24,HW2-0068;HW2-0069;HW2-0070;HW2-0071;HW2-0072,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G045,CCU_CLKSEL9+0x20,HW2-0079;HW2-0080;HW2-0081,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G046,CCU_PLLCNT,HW2-0082;HW2-0083,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G047,I2C_BASE_TABLE,HW-2206;PMU2-0140,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G048,I2C_3_BASE,HW-2208;PMU2-0141,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G049,DD_I2C_API,HW-2209;PMU2-0143,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G050,I2C_BASE,HW2-0145;HW2-0146;HW2-0147;HW2-0148;HW2-0171,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G051,POWER_ARCH,HW-2220;PMU2-0155,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G052,0x16000C00,HW-0258;HW-0259,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G053,0x16000E00,HW-0354;HW-0355,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G054,0x16001000,HW-0450;HW-0451,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G055,0x16001200,HW-0546;HW-0547,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G056,TG_VFR[0],SEN4-0062;SEN4-0074,伪冲突-同寄存器多字段/多实例,multi-field,,同寄存器多位段或同表多实例
+dup_reg,G057,SDM:+0x14/+0x1A/+0x3E/+0x40,AF4-0015;AF4-0016,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G058,0x16300048,AF-0730;AF-0741,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G059,0x16300060,AF-0732;AF-0742,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G060,0x16480000,HW-0001;HW-0643,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G061,0x16481100,HW-0002;HW-0644,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G062,0x16484000,HW-0003;HW-0691,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G063,0x16485100,HW-0004;HW-0692,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G064,0x16488000,HW-0005;HW-0711,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G065,0x16002C00,HW-0166;HW-0167,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G066,0x16002D00,HW-0189;HW-0190,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G067,0x16002E00,HW-0212;HW-0213,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G068,0x16002F00,HW-0235;HW-0236,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G069,0x16680000,HW-0646;HW-0658,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G070,0x16681000,HW-0647;HW-0661,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G071,0x16681400,HW-0648;HW-0662,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G072,0x16682000,HW-0649;HW-0663,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G073,0x16683000,HW-0650;HW-0666,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G074,0x16683400,HW-0651;HW-0667,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G075,0xD152000,HW-0656;HW-0689;HW-0709,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G076,0x16684020,HW-0670;HW-0694,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G077,0x16686020,HW-0675;HW-0695,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G078,0x16692020,HW-0680;HW-0714,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G079,0x16694020,HW-0685;HW-0715,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G080,0xD156000,HW-0690;HW-0710,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G081,0xD150100,HW-0701;HW-0721,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G082,0xD150804,HW-0702;HW-0722,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G083,0xD151010,HW-0703;HW-0723,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G084,0xD151110,HW-0704;HW-0724,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G085,0xD151210,HW-0705;HW-0725,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G086,0xD151310,HW-0706;HW-0726,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G087,0xD151410,HW-0707;HW-0727,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G088,+0x132C,FMT-0014;FMT-0019,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G089,D+0x58..+0x67,FMT-0016;FMT-0023,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G090,char* slot,MED-1030;MED-1031;MED-1032;MED-1033;MED-1034;MED-1035;MED-1036;MED-1037,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G091,AIF_I2S_FORMAT,MED5-0036;MED5-0037;MED5-0038,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G092,AudioICIf_SendData,AUD2-0018;MED-1060,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G093,CRUS_Initialize,MED-1050;AUD2-0233;AUD2-0234;AUD2-0235,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G094,AUDIO_API,MED5-0011;MED5-0012;MED5-0013;MED5-0014;MED5-0015;MED5-0016;MED5-0017;MED5-0018,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G095,CRUS:0x102,AUD2-0039;AUD2-0063,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G096,CRUS:0x500,AUD2-0040;AUD2-0064,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G097,CRUS:0x502,AUD2-0041;AUD2-0065,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G098,CRUS:0x503,AUD2-0042;AUD2-0066,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G099,CRUS:0x504,AUD2-0043;AUD2-0067,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G100,CRUS:0x507,AUD2-0044;AUD2-0068,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G101,CRUS:0x508,AUD2-0045;AUD2-0069,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G102,CRUS:0x509,AUD2-0046;AUD2-0070,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G103,CRUS:0x50A,AUD2-0047;AUD2-0071,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G104,CRUS:0x511,AUD2-0048;AUD2-0072,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G105,CRUS:0x512,AUD2-0049;AUD2-0073,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G106,CRUS:0x540,AUD2-0052;AUD2-0074,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G107,CRUS:0x880,AUD2-0079;AUD2-0091;AUD2-0112;AUD2-0121;AUD2-0124;AUD2-0135;AUD2-0137,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G108,CRUS:0x881,AUD2-0080;AUD2-0092;AUD2-0122,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G109,CRUS:0x882,AUD2-0081;AUD2-0093;AUD2-0113;AUD2-0123;AUD2-0125;AUD2-0136;AUD2-0138,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G110,CRUS:0x884,AUD2-0083;AUD2-0094;AUD2-0114;AUD2-0126;AUD2-0139,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G111,CRUS:0x885,AUD2-0084;AUD2-0115;AUD2-0127,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G112,CRUS:0x886,AUD2-0085;AUD2-0095;AUD2-0116;AUD2-0128;AUD2-0140,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G113,CRUS:0x887,AUD2-0086;AUD2-0129;AUD2-0141,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G114,CRUS:0x888,AUD2-0087;AUD2-0096;AUD2-0098;AUD2-0105;AUD2-0109;AUD2-0117;AUD2-0130,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G115,CRUS:0x88A,AUD2-0088;AUD2-0100;AUD2-0106;AUD2-0111;AUD2-0118;AUD2-0131,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G116,CRUS:0x88C,AUD2-0089;AUD2-0102;AUD2-0108;AUD2-0119;AUD2-0132,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G117,CRUS:0x88E,AUD2-0090;AUD2-0104;AUD2-0134,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G118,CRUS:0x889,AUD2-0097;AUD2-0099;AUD2-0110,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G119,CRUS:0x88B,AUD2-0101;AUD2-0107,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G120,CRUS:0x88D,AUD2-0103;AUD2-0120;AUD2-0133,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G121,CRUS:0x400,AUD2-0142;AUD2-0144;AUD2-0146;AUD2-0147;AUD2-0148;AUD2-0150;AUD2-0218,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G122,CRUS:0x409,AUD2-0143;AUD2-0149;AUD2-0151,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G123,CRUS:0x429,AUD2-0145;AUD2-0217,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G124,CRUS:0x980,AUD2-0152;AUD2-0156;AUD2-0164,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G125,CRUS:0x988,AUD2-0153;AUD2-0157;AUD2-0165,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G126,CRUS:0x990,AUD2-0154;AUD2-0158;AUD2-0166,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G127,CRUS:0x998,AUD2-0155;AUD2-0159;AUD2-0167,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G128,CRUS:0x700,AUD2-0168;AUD2-0185,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G129,CRUS:0x708,AUD2-0169;AUD2-0186,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G130,CRUS:0x740,AUD2-0170;AUD2-0187;AUD2-0203;AUD2-0205;AUD2-0213;AUD2-0215,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G131,CRUS:0x748,AUD2-0171;AUD2-0188;AUD2-0204;AUD2-0206;AUD2-0214;AUD2-0216,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G132,CRUS:0x311,AUD2-0189;AUD2-0192;AUD2-0199;AUD2-0209,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G133,CRUS:0x315,AUD2-0190;AUD2-0193;AUD2-0200;AUD2-0210,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G134,CRUS:0x319,AUD2-0191;AUD2-0194;AUD2-0196;AUD2-0201;AUD2-0211,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G135,CRUS:0x31D,AUD2-0195;AUD2-0202;AUD2-0212,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G136,CRUS:0x300,AUD2-0197;AUD2-0207,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G137,CRUS:0x30C,AUD2-0198;AUD2-0208,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G138,CRUS:0x2A3,AUD2-0221;AUD2-0229;AUD2-0230,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G139,AIF_I2S_FORMAT_*,AUD2-0240;MED-1098,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G140,AVIO_AUDIO_SetHeadphone_out,MED-1113;MED-1120,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G141,nand-controller@19800000,IO7-0001;STOR-0018,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G142,emmc@19810000,IO7-0003;STOR-0019,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G143,AF_UNIX,IO7-0009;IO7-0010;IO7-0011;IO7-0211;IO7-0218,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G144,SDM_NVM_Read_Write,IO7-0017;IO7-0019,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G145,/dev/exmem,IO7-0026;SW4-0261,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G146,struct ipcufs_info_table,IO7-0037;STOR-0224,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G147,snipcufs_rtos@0,IO7-0042;STOR-0217,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G148,CLKSEL1,STOR-0166;STOR-0167,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G149,日志字符串,STOR-0204;STOR-0208,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G150,union @+0x20,STOR-0226;STOR-0227;STOR-0228,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G151,init script,STOR-0240;STOR-0241;STOR-0264,候选-同名不同义（待人工）,candidate,,同名多行语义差异大，需逐个地址核对
+dup_reg,G152,ESR_EL1,SW4-0002;SW4-0003;SW4-0103;SW4-0104;SW4-0105;SW4-0106;SW4-0107;SW4-0108,伪冲突-同寄存器多字段/多实例,multi-field,,同寄存器多位段或同表多实例
+dup_reg,G153,SPSR_EL1/ELR_EL1,SW4-0006;SW4-0007;SW4-0008,伪冲突-同义复述,not-a-conflict,,同名 register 的多行只是描述粒度/数值不同
+dup_reg,G154,x16,SW4-0009;SW4-0012;SW4-0013;SW4-0018;SW4-0019;SW4-0020;SW4-0021;SW4-0022,伪冲突-非字段标签,non-field,,register 值是函数/API/字符串/ABI 寄存器，不是硬件字段
+dup_reg,G155,reply[1029],SW4-0225;SW4-0226;SW4-0227,伪冲突-同寄存器多字段/多实例,multi-field,,同寄存器多位段或同表多实例
+same_addr,S001,S5m2XV27.bin 0x2EC,BASE-0023;BOOT3-0017;PMU2-0153;STOR-0027;STOR-0028;UPD-0081,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S002,01_loader1.bin 0x2830,BOOT-2008;PMU2-0097,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S003,01_loader1.bin 0xA3C,BOOT3-0155;CLK-0134,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S004,01_loader1.bin 0x1F8C,PMU2-0094;PMU2-0026,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S005,01_loader1.bin 0x285C,PMU2-0098;PMU2-0017,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S006,01_loader1.bin 0x0,PMU2-0099;PMU2-0112,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S007,MMIO 0x0,PMU2-0113;PMU2-0010;PMU2-0011;PMU2-0012;PMU2-0013;PMU2-0014;PMU2-0015;PMU2-0025,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S008,rtos.bin 0xa8408,HW-2001;HW-2223,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S009,rtos.bin 0xa83e8,HW-2002;HW-2221,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S010,rtos.bin 0xA8408,PMU2-0002;HW2-0169,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S011,rtos.bin 0x0,PMU2-0006;AUD2-0017,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S012,01_loader1.bin 0xD970,CLK-0084;CLK-0138,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S013,compress_pr_app.bin 0x0,PMU2-0076;HW-2214;PMU2-0129;PMU2-0144;AWB2-0071;AUD2-0024;AUD2-0025;AUD2-0026,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S014,compress_pr_app.bin 0x1149D70,CLK-0148;HW-0688;HW-0689,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S015,compress_pr_app.bin 0x2179CC8,PMU2-0140;MED-1070,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S016,program#4 devicetree 0x0,PMU2-0142;PMU2-0151,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S017,compress_pr_app.bin 0x20C3120,SEN-0001;SEN4-0001;SEN4-0003;SEN4-0004,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S018,compress_pr_app.bin 0x20C4320,SEN-0002;SEN4-0002;MED-0010,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S019,compress_pr_app.bin 0x20C44B0,SEN-0003;SEN4-0028;SEN4-0029,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S020,compress_pr_app.bin 0x20C3F60,SEN-0004;SEN4-0014,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S021,compress_pr_app.bin 0x209E810,SEN-0006;SEN4-0046;MED-0009,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S022,compress_pr_app.bin 0x20C4870,SEN-0007;SEN4-0048;SEN4-0049,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S023,compress_pr_app.bin 0x20BD1B0,SEN-0008;SEN2-0170;SEN4-0050;SEN4-0051,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S024,compress_pr_app.bin 0x20BADC8,SEN-0009;SEN4-0177,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S025,compress_pr_app.bin 0x20c3120,SEN2-0001;SEN2-0002;SEN2-0003;SEN2-0004;SEN2-0005;SEN2-0006;SEN2-0007,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S026,compress_pr_app.bin 0x20c31e0,SEN2-0008;SEN2-0009;SEN2-0010;SEN2-0011;SEN2-0012;SEN2-0013;SEN2-0014,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S027,compress_pr_app.bin 0x20c32a0,SEN2-0015;SEN2-0016;SEN2-0017;SEN2-0018;SEN2-0019;SEN2-0020;SEN2-0021,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S028,compress_pr_app.bin 0x20c3360,SEN2-0022;SEN2-0023;SEN2-0024;SEN2-0025;SEN2-0026;SEN2-0027;SEN2-0028,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S029,compress_pr_app.bin 0x20c34e0,SEN2-0029;SEN2-0030;SEN2-0031;SEN2-0032;SEN2-0033;SEN2-0034;SEN2-0035,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S030,compress_pr_app.bin 0x20c37e0,SEN2-0036;SEN2-0037;SEN2-0038;SEN2-0039;SEN2-0040;SEN2-0041;SEN2-0042,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S031,compress_pr_app.bin 0x20c38a0,SEN2-0043;SEN2-0044;SEN2-0045;SEN2-0046;SEN2-0047;SEN2-0048;SEN2-0049,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S032,compress_pr_app.bin 0x20c3a20,SEN2-0050;SEN2-0051;SEN2-0052;SEN2-0053;SEN2-0054;SEN2-0055;SEN2-0056,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S033,compress_pr_app.bin 0x20c3de0,SEN2-0057;SEN2-0058;SEN2-0059;SEN2-0060;SEN2-0061;SEN2-0062;SEN2-0063,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S034,compress_pr_app.bin 0x20c3ea0,SEN2-0064;SEN2-0065;SEN2-0066;SEN2-0067;SEN2-0068;SEN2-0069;SEN2-0070,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S035,compress_pr_app.bin 0x20c3f60,SEN2-0071;SEN2-0072;SEN2-0073;SEN2-0074;SEN2-0075;SEN2-0076;SEN2-0077,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S036,compress_pr_app.bin 0x20c4020,SEN2-0078;SEN2-0079;SEN2-0080;SEN2-0081;SEN2-0082;SEN2-0083;SEN2-0084,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S037,compress_pr_app.bin 0x20c40e0,SEN2-0085;SEN2-0086;SEN2-0087;SEN2-0088;SEN2-0089;SEN2-0090;SEN2-0091,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S038,compress_pr_app.bin 0x20c41a0,SEN2-0092;SEN2-0093;SEN2-0094;SEN2-0095;SEN2-0096;SEN2-0097;SEN2-0098,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S039,compress_pr_app.bin 0x20c4260,SEN2-0099;SEN2-0100;SEN2-0101;SEN2-0102;SEN2-0103;SEN2-0104;SEN2-0105,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S040,compress_pr_app.bin 0x20c35a0,SEN2-0106;SEN2-0107;SEN2-0108;SEN2-0109;SEN2-0110;SEN2-0111;SEN2-0112,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S041,compress_pr_app.bin 0x20c3660,SEN2-0113;SEN2-0114;SEN2-0115;SEN2-0116;SEN2-0117;SEN2-0118;SEN2-0119,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S042,compress_pr_app.bin 0x20c3720,SEN2-0120;SEN2-0121;SEN2-0122;SEN2-0123;SEN2-0124;SEN2-0125;SEN2-0126,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S043,compress_pr_app.bin 0x20c3960,SEN2-0127;SEN2-0128;SEN2-0129;SEN2-0130;SEN2-0131;SEN2-0132;SEN2-0133,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S044,compress_pr_app.bin 0x20c3ae0,SEN2-0134;SEN2-0135;SEN2-0136;SEN2-0137;SEN2-0138;SEN2-0139;SEN2-0140,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S045,compress_pr_app.bin 0x20c3ba0,SEN2-0141;SEN2-0142;SEN2-0143;SEN2-0144;SEN2-0145;SEN2-0146;SEN2-0147,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S046,compress_pr_app.bin 0x20c3c60,SEN2-0148;SEN2-0149;SEN2-0150;SEN2-0151;SEN2-0152;SEN2-0153;SEN2-0154,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S047,compress_pr_app.bin 0x20c3d20,SEN2-0155;SEN2-0156;SEN2-0157;SEN2-0158;SEN2-0159;SEN2-0160;SEN2-0161,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S048,compress_pr_app.bin 0x20c3420,SEN2-0162;SEN2-0163;SEN2-0164;SEN2-0165;SEN2-0166;SEN2-0167;SEN2-0168,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S049,compress_pr_app.bin 0x20BDB38,SEN2-0205;SEN4-0068,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S050,compress_pr_app.bin 0x20C3420,SEN4-0027;SEN4-0044,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S051,compress_pr_app.bin 0x20C4D60,SEN4-0061;SEN4-0062;SEN4-0073;SEN4-0074,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S052,compress_pr_app.bin 0x1DB8060,SEN4-0183;SEN4-0187,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S053,compress_pr_app.bin 0x209EBB8,SEN4-0216;SEN4-0217,伪冲突-结构体多字段,struct,,结构体内不同字段共用 base file_offset
+same_addr,S054,compress_pr_app.bin 0x1D12A30,SEN-0029;SEN4-0272,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S055,compress_pr_app.bin 0x1D13800,SEN-0030;SEN4-0273,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S056,CNR（eep_fix 0xD800） 0xD800,SEN4-0265;SEN4-0267,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S057,compress_pr_app.bin 0xE892D0,AWB2-0040;AF-0743,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S058,compress_pr_app.bin 0x748540,AF4-0276;AUD2-0018;MED-1060,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S059,compress_pr_app.bin 0x1005370,AF4-0278;AUD2-0022,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S060,compress_pr_app.bin 0x116D524,VID-0005;VID2-0005,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S061,compress_pr_app.bin 0x105CB30,HW-0006;HW-0086,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S062,compress_pr_app.bin 0x105CB38,HW-0007;HW-0087,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S063,compress_pr_app.bin 0x105D0E0,HW-0008;HW-0088,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S064,compress_pr_app.bin 0x105D270,HW-0010;HW-0011;HW-0012;HW-0013;HW-0090;HW-0091;HW-0092;HW-0093,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S065,compress_pr_app.bin 0x105D278,HW-0018;HW-0019;HW-0020;HW-0021;HW-0098;HW-0099;HW-0100;HW-0101,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S066,compress_pr_app.bin 0x105D0E8,HW-0026;HW-0106,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S067,compress_pr_app.bin 0x105D0F0,HW-0027;HW-0107,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S068,compress_pr_app.bin 0x105D0C8,HW-0034;HW-0114,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S069,compress_pr_app.bin 0x105D100,HW-0035;HW-0115,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S070,compress_pr_app.bin 0x105D118,HW-0054;HW-0134,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S071,compress_pr_app.bin 0x105D130,HW-0055;HW-0135,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S072,compress_pr_app.bin 0x105ECDC,HW-0070;HW-0071;HW-0072;HW-0073;HW-0074;HW-0075;HW-0076;HW-0077,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S073,compress_pr_app.bin 0x1089164,HW-0167;HW-0190;HW-0213;HW-0236,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S074,compress_pr_app.bin 0x1089194,HW-0168;HW-0191;HW-0214;HW-0237,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S075,compress_pr_app.bin 0x10892AC,HW-0169;HW-0192;HW-0215;HW-0238,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S076,compress_pr_app.bin 0x10892BC,HW-0170;HW-0193;HW-0216;HW-0239,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S077,compress_pr_app.bin 0x10892CC,HW-0171;HW-0194;HW-0217;HW-0240,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S078,compress_pr_app.bin 0x1089260,HW-0175;HW-0177;HW-0180;HW-0198;HW-0200;HW-0203;HW-0221;HW-0223,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S079,compress_pr_app.bin 0x108919C,HW-0181;HW-0204;HW-0227;HW-0250,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S080,compress_pr_app.bin 0x10891A4,HW-0182;HW-0205;HW-0228;HW-0251,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S081,compress_pr_app.bin 0x10891AC,HW-0183;HW-0206;HW-0229;HW-0252,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S082,compress_pr_app.bin 0x10891B4,HW-0184;HW-0207;HW-0230;HW-0253,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S083,compress_pr_app.bin 0x10891BC,HW-0185;HW-0208;HW-0231;HW-0254,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S084,compress_pr_app.bin 0x10891C4,HW-0187;HW-0210;HW-0233;HW-0256,伪冲突-一指令写多址,multi-instance,,同名指令对 ch0/ch1 或多寄存器通用
+same_addr,S085,compress_pr_app.bin 0x114A130,HW-0642;HW-0643,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S086,compress_pr_app.bin 0x114A298,HW-0657;HW-0658,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S087,compress_pr_app.bin 0x1149F50,HW-0708;HW-0709,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S088,compress_pr_app.bin 0x105ECA0,HW-0741;FMT-0010,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S089,compress_pr_app.bin 0x1060C78,FMT-0011;FMT-0012,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S090,compress_pr_app.bin 0x3DBEA0,AUD2-0001;AUD2-0011,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S091,compress_pr_app.bin 0x1530BE0,MED5-0036;AUD2-0240;MED-1098,伪冲突-同义名写法,synonym,,仅大小写/地址写法不同
+same_addr,S092,compress_pr_app.bin 0x7F3D50,AUD2-0021;MED-1062,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S093,compress_pr_app.bin 0x3DFE80,AUD2-0027;MED-1057,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S094,compress_pr_app.bin 0x152EC18,MED5-0011;MED-1112,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S095,compress_pr_app.bin 0x1530DB0,MED5-0012;MED-1121,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S096,compress_pr_app.bin 0x1530E80,MED5-0016;MED-1122,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S097,compress_pr_app.bin 0x1531220,MED5-0031;MED-1113;MED-1120,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S098,compress_pr_app.bin 0x153C740,MED5-0033;MED-1124,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S099,compress_pr_app.bin 0x153CD88,MED5-0035;MED-1123,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S100,13_postboot3_r_2.bin 0x14AD88,AUD2-0247;AUD2-0249,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S101,rootfs1:/usr/pvc/lib/libDFSLib.so 0x1258,IO7-0012;LIN-0179,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S102,rootfs1:/usr/pvc/lib/libDFSLib.so 0x1588,IO7-0016;LIN-0182,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S103,sdd.ko 0x170F0,STOR-0170;STOR-0171,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S104,sdd.ko 0x24090,STOR-0172;STOR-0173,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S105,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd 0x8980,USB2-0043;IO6-0005,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段
+same_addr,S106,compress_pr_app.bin 0x7CEB00,UPD-0071;UPD-0118,伪冲突-同址多结构/多点写,multi-instance,,同 component+file_offset 汇聚了多条指令/多个结构字段

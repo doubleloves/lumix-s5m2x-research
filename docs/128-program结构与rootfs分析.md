@@ -183,7 +183,7 @@ struct program_image_entry {
 | 解压后 | 13,834,248 B，SHA-256 `671b7dcf63fb1f462ad7be6c618c83978ad1541b6ba09be7be550dd51c7d7f52` |
 | 格式 | gzip，原文件名 `Image`；arm64 Image magic `ARMd` |
 | Image header | `text_offset=0x80000`，`image_size=0xDD5000`，`flags=0xA`，`res5=0` |
-| Linux 版本 | `Linux version 4.19.124 (v10.tange.yuki@v10linux005) (gcc version 7.5.0 (Linaro GCC 7.5-2019.12)) #1 SMP Thu Jan 22 11:40:11 JST 2026` |
+| Linux 版本 | `Linux version 4.19.124 (<build-user>@v10linux005) (gcc version 7.5.0 (Linaro GCC 7.5-2019.12)) #1 SMP Thu Jan 22 11:40:11 JST 2026` |
 | 内核配置 | `IKCFG_ST` 在 Image 偏移 `0x6FA008`；解出 111,532 B 的 `.config`（`sub\kernel.config`） |
 
 产物：`sub\03_kernel.bin`（gzip）、`sub\03_kernel.uncompressed.bin`（Image）、`sub\kernel.config`。

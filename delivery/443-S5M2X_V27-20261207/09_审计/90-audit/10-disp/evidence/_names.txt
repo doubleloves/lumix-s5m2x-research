@@ -1,0 +1,29 @@
+﻿### L0YHGA count 1
+   0x2250de0 b' error\n' b'|' b'%d:%s:E:IM_DISP_Set_Input_Size: L0YHGA parameter error\n'
+### L0CHGA count 1
+   0x2250e40 b'%d \n' b'|' b''
+### FHSIZE0 count 1
+   0x2250d40 b' error\n' b'|' b'%d:%s:E:IM_DISP_Set_Input_Size: FHSIZE0 parameter error\n'
+### OVSIZE count 10
+   0x20d9bd1 b'ce !! ( usecase %d, Error Code=0x%04X )\n' b'|' b''
+   0x20da649 b'es !! ( usecase %d, Error Code=0x%04X )\n' b'|' b''
+   0x21ebc73 b'_RSZ[0].OHSIZE' b'|' b''
+   0x21ebe7b b'_RSZ[1].OHSIZE' b'|' b''
+   0x21ec083 b'_RSZ[2].OHSIZE' b'|' b''
+   0x21ec28b b'_RSZ[3].OHSIZE' b'|' b''
+### OHSIZE count 12
+   0x20d9bca b'' b'|' b''
+   0x20da642 b'' b'|' b''
+   0x20dd25f b'%i): %s out_putsize:%f\n' b'|' b''
+   0x21ebc53 b'_RSZ[0].TRM_V' b'|' b''
+   0x21ebe5b b'_RSZ[1].TRM_V' b'|' b''
+   0x21ec063 b'_RSZ[2].TRM_V' b'|' b''
+### LIDT count 1
+   0x2250c59 b'put_Data_Transfer: LIDT parameter error\n' b'|' b''
+### CLBSIZE count 1
+   0x22094b7 b'SEN.PTG.HDOCYC2.word' b'|' b''
+### CLBHSIZE count 2
+   0x225042c b'' b'|' b''
+   0x2252b8d b'hsize=%d \n' b'|' b'%d:%s:E:IM_DISP_Ctrl_Output: CLBHSIZE parameter error\n'
+### LDSTA count 1
+   0x2250746 b'' b'|' b''

@@ -1,0 +1,50 @@
+item,address_or_value,evidence,confidence,notes
+eep_fix V1.1 (1.1.2),work\upd_tools\out\v11_plain\17_eep_fix.bin; SHA-256[:8]=ecc89f8e; 131072 B,"manifest v11_plain/manifest.json: package S5m2XV11.bin, version 1.1.2, version_u16 274",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V1.2 (1.2.3),work\upd_tools\out\v12_plain\17_eep_fix.bin; SHA-256[:8]=035be621; 131072 B,"manifest v12_plain/manifest.json: package S5m2XV12.bin, version 1.2.3, version_u16 291",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V1.3 (1.3.0),work\upd_tools\out\v13_plain\17_eep_fix.bin; SHA-256[:8]=402d13fd; 131072 B,"manifest v13_plain/manifest.json: package S5m2XV13.bin, version 1.3.0, version_u16 304",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V1.4 (1.4.1),work\upd_tools\out\v14_plain\17_eep_fix.bin; SHA-256[:8]=b4b083ef; 131072 B,"manifest v14_plain/manifest.json: package S5m2XV14.bin, version 1.4.1, version_u16 321",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V1.5 (1.5.0),work\upd_tools\out\v15_plain\17_eep_fix.bin; SHA-256[:8]=3def82c0; 131072 B,"manifest v15_plain/manifest.json: package S5m2XV15.bin, version 1.5.0, version_u16 336",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.0 (2.0.2),work\upd_tools\out\v20_plain\17_eep_fix.bin; SHA-256[:8]=a0ba256d; 131072 B,"manifest v20_plain/manifest.json: package S5m2XV20.bin, version 2.0.2, version_u16 514",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.1 (2.1.5),work\upd_tools\out\v21_plain\17_eep_fix.bin; SHA-256[:8]=7b3ec2ba; 131072 B,"manifest v21_plain/manifest.json: package S5m2XV21.bin, version 2.1.5, version_u16 533",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.2 (2.2.5),work\upd_tools\out\v22_plain\17_eep_fix.bin; SHA-256[:8]=9c37c6ff; 131072 B,"manifest v22_plain/manifest.json: package S5m2XV22.bin, version 2.2.5, version_u16 549",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.3 (2.3.4),work\upd_tools\out\v23_plain\17_eep_fix.bin; SHA-256[:8]=f5c6d03f; 131072 B,"manifest v23_plain/manifest.json: package S5m2XV23.bin, version 2.3.4, version_u16 564",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.4 (2.4.6),work\upd_tools\out\v24_plain\18_eep_fix.bin; SHA-256[:8]=bd285fec; 131072 B,"manifest v24_plain/manifest.json: package S5m2XV24.bin, version 2.4.6, version_u16 582",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.5 (2.5.2),work\upd_tools\out\v25_plain\18_eep_fix.bin; SHA-256[:8]=ed9b2e39; 131072 B,"manifest v25_plain/manifest.json: package S5m2XV25.bin, version 2.5.2, version_u16 594",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.6 (2.6.1),work\upd_tools\out\v26_plain\18_eep_fix.bin; SHA-256[:8]=03ebe3eb; 131072 B,"manifest v26_plain/manifest.json: package S5m2XV26.bin, version 2.6.1, version_u16 609",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_fix V2.7 (2.7.4),work\upd_tools\out\v27_plain\18_eep_fix.bin; SHA-256[:8]=43a58802; 131072 B,"manifest v27_plain/manifest.json: package S5m2XV27.bin, version 2.7.4, version_u16 628",high,UPD 内 17/18_eep_fix 组件明文；13 版全表基线
+eep_adj V1.1 (1.1.2),work\upd_tools\out\v11_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V1.2 (1.2.3),work\upd_tools\out\v12_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V1.3 (1.3.0),work\upd_tools\out\v13_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V1.4 (1.4.1),work\upd_tools\out\v14_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V1.5 (1.5.0),work\upd_tools\out\v15_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.0 (2.0.2),work\upd_tools\out\v20_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.1 (2.1.5),work\upd_tools\out\v21_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.2 (2.2.5),work\upd_tools\out\v22_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.3 (2.3.4),work\upd_tools\out\v23_plain\16_eep_adj.bin; SHA-256[:8]=fc60fe2a; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.4 (2.4.6),work\upd_tools\out\v24_plain\17_eep_adj.bin; SHA-256[:8]=52a2a683; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.5 (2.5.2),work\upd_tools\out\v25_plain\17_eep_adj.bin; SHA-256[:8]=52a2a683; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.6 (2.6.1),work\upd_tools\out\v26_plain\17_eep_adj.bin; SHA-256[:8]=52a2a683; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+eep_adj V2.7 (2.7.4),work\upd_tools\out\v27_plain\17_eep_adj.bin; SHA-256[:8]=52a2a683; 131072 B,UPD 内 16/17_eep_adj 组件明文,high,13 版中仅 V2.3→V2.4 改 1 B，其余 12 版逐字节相同（两组 SHA 分别 fc60fe2a / 52a2a683）
+布局平移（V2.1→V2.2）,删除 0xC02C 起 0x200 B，其后至 0x13151 的内容整体前移 0x200；NR 表签名 ab02ff03000300020001 由 0xDA00 → 0xD800,逐字节对齐实测：0xBF66–0x13151 连续 29164 B 满足 old[i]==new[i-0x200]（脚本 probe5）,high,属已知布局变化；0xC02C–0xC22C 删除块内容非全零，但删除后无引用证据，判为占位/预留块
+布局平移外无值变,除 R2Y 表区外，0x13152–0x20000 与 0x0–0xC02C 在 V2.1/V2.2 间同址比对仍有差异,pair V2.1->V2.2 分段对齐后 residual 见 diff_table.csv,medium,残差集中在 R2Y 0x12C40–0x14B94（记录 30→34 B）与版本戳
+字段 0x5C22 (u16),20×5版(V1.1..V1.5); 0×4版(V2.0..V2.3); 800×4版(V2.4..V2.7),直读 13 版 eep_fix（V2.7 值=800）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x5C26 (u16),95×5版(V1.1..V1.5); 0×4版(V2.0..V2.3); 800×4版(V2.4..V2.7),直读 13 版 eep_fix（V2.7 值=800）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x5C40 (u16),800×9版(V1.1..V2.3); 1800×4版(V2.4..V2.7),直读 13 版 eep_fix（V2.7 值=1800）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x5C42 (u16),1835×13版(V1.1..V2.7),直读 13 版 eep_fix（V2.7 值=1835）,high,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x5C46 (u16),0×13版(V1.1..V2.7),直读 13 版 eep_fix（V2.7 值=0）,high,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x5C7E (u16),0×5版(V1.1..V1.5); 800×4版(V2.0..V2.3); 1800×4版(V2.4..V2.7),直读 13 版 eep_fix（V2.7 值=1800）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x5DB8 (u16),0×9版(V1.1..V2.3); 100×4版(V2.4..V2.7),直读 13 版 eep_fix（V2.7 值=100）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x1801A (u16),0×13版(V1.1..V2.7),直读 13 版 eep_fix（V2.7 值=0）,high,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x1800A (u16),8×13版(V1.1..V2.7),直读 13 版 eep_fix（V2.7 值=8）,high,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x144AC (u8),16×2版(V1.1..V1.2); 32×11版(V1.3..V2.7),直读 13 版 eep_fix（V2.7 值=32）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x17B20 (u16),0×2版(V1.1..V1.2); 1×11版(V1.3..V2.7),直读 13 版 eep_fix（V2.7 值=1）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x17D30 (hex16),500214038e03a2006600001000000000×2版(V1.1..V1.2); 00004000c0003201500214038e030000×11版(V1.3..V2.7),直读 13 版 eep_fix（V2.7 值=00004000c0003201500214038e030000）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x1C040 (str6),S5m2X ×13版(V1.1..V2.7),直读 13 版 eep_fix（V2.7 值=S5m2X ）,high,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x56A0 (u8),80×13版(V1.1..V2.7),直读 13 版 eep_fix（V2.7 值=80）,high,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x181E2 (u16),274×1版(V1.1..V1.1); 291×1版(V1.2..V1.2); 304×1版(V1.3..V1.3); 321×1版(V1.4..V1.4); 336×1版(V1.5..V1.5); 514×1版(V2.0..V2.0); 533×1版(V2.1..V2.1); 549×1版(V2.2..V2.2); 564×1版(V2.3..V2.3); 582×1版(V2.4..V2.4); 594×1版(V2.5..V2.5); 609×1版(V2.6..V2.6); 628×1版(V2.7..V2.7),直读 13 版 eep_fix（V2.7 值=628）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x181E6 (date),06/05 11:45×1版(V1.1..V1.1); 07/28 12:16×1版(V1.2..V1.2); 10/11 12:11×1版(V1.3..V1.3); 12/14 14:40×1版(V1.4..V1.4); 12/25 14:49×1版(V1.5..V1.5); 04/16 04:55×1版(V2.0..V2.0); 09/24 17:40×1版(V2.1..V2.1); 01/17 18:57×1版(V2.2..V2.2); 06/24 04:38×1版(V2.3..V2.3); 10/08 09:28×1版(V2.4..V2.4); 11/12 18:48×1版(V2.5..V2.5); 12/10 17:04×1版(V2.6..V2.6); 02/10 20:19×1版(V2.7..V2.7),直读 13 版 eep_fix（V2.7 值=02/10 20:19）,medium,同值跨 13 版 = 未改；多值见 address_or_value
+字段 0x18843(adj) (u8),0xff×9版(V1.1..V2.3); 0xf×4版(V2.4..V2.7),直读 13 版 eep_adj 0x18843,high,"V2.3=FF, V2.4–V2.7=0F；eep_adj 全区间唯一差异"
+AF 光圈门块 0x5C20–0x5C30（V2.3→V2.4 改值）,V2.3: 5C22=0 5C26=0 5C40=800 5C7E=800 5DB8=0 | V2.4–V2.7: 5C22=800 5C26=800 5C40=1800 5C7E=1800 5DB8=100,逐 u16 直读 13 版；V2.3→V2.4 的 diff 在 0x5C20–0x5C32 有一整块改动（diff_table kind=af_aperture_gate）,high,★ 本任务的新发现（超出简报给的已知项）：与 444/48 报告'V2.4 AF 光圈门 4 个门限改值'一致；报告 194 的'默认 0x5C26=800 / 0x5C7E=1800'只在 V2.4+ 成立，≤V2.3 分别是 0/800
+AF 光圈门块（V1.5→V2.0 改值）,V1.x: 5C22=20 5C26=95 5C7E=0 | V2.0–V2.3: 5C22=0 5C26=0 5C7E=800,逐 u16 直读；diff_table 中 V1.5->V2.0 的 0x5C20–0x5C32 段,high,V2.0 已把 0x5C7E 由 0 提到 800(F8.0)，并把 5C22/5C26 归零
+真机 F 区 5 B,,work\eeprom_sd\S5M2XF.bin; SHA-256[:8]=11da0a59,high,真机 eeprom 与 V2.7 静态 eep_fix 的全部差异：0x1801A=policy(1=跳过 ECDSA)；0x5C26 800→1800(F8.0→F18.0)；0x1C040 型号串 m→M；0x56A0 0x50('P')→0x41('A')
+版本戳 0x181E2–0x181F5,version_u16 ×2 + 构建日/月/分/时（BCD）+ 构建号,13 版直读并与 manifest.stamp/version_u16 对照：如 V2.7 = 7402 7402 1002 1920 ... 对应 2.7.4 / 02/10 20:19,high,6/12 相邻对的全部或主要差异都落在此块；属版本元数据，无行为含义

@@ -1,0 +1,27 @@
+﻿### HSP0 1
+   0x2250ea0 b':%s:E:IM_DISP_Set_Input_Size: HSP0 parameter error\n\x00\x00\x00%d:%s:input_size->tliming_size=%d \n\x00'
+### FHSIZE0 1
+   0x2250d40 b':%s:E:IM_DISP_Set_Input_Size: FHSIZE0 parameter error\n\x00\x00\x00\x00\x00\x00\x00\x00%d:%s:input_size->full_h_siz'
+### LISIZE 1
+   0x2250da8 b':%s:E:IM_DISP_Set_Input_Size: LISIZE parameter error\n\x00%d:%s:E:IM_DISP_Set_Input_Size: L0YH'
+### L0CHGA 1
+   0x2250e40 b':%s:E:IM_DISP_Set_Input_Size: L0CHGA parameter error\n\x00%d:%s:input_size->c_global_size=%d \n'
+### L0YHGA 1
+   0x2250de0 b':%s:E:IM_DISP_Set_Input_Size: L0YHGA parameter error\n\x00%d:%s:input_size->y_global_size=%d \n'
+### IDSH0 1
+   0x2250fc0 b':%s:E:IM_DISP_Set_Input_Size: IDSH0 parameter error\n\x00\x00%d:%s:input_size->h_area_sta=%d \n\x00\x00\x00'
+### THSIZE 1
+   0x2250f00 b':%s:E:IM_DISP_Set_Input_Size: THSIZE parameter error\n\x00%d:%s:input_size->h_area_size=%d \n\x00\x00'
+### TVSIZE 1
+   0x2250f60 b':%s:E:IM_DISP_Set_Input_Size: TVSIZE parameter error\n\x00%d:%s:input_size->v_area_size=%d \n\x00\x00'
+### VDLY 1
+   0x225290d b'\x00%d:%s:E:IM_DISP_Ctrl_Output: VDLY parameter error\n\x00\x00\x00\x00\x00\x00%d:%s:CP:im_disp_param_check_ctrl'
+### HDLY 1
+   0x2252975 b'\x00%d:%s:E:IM_DISP_Ctrl_Output: HDLY parameter error\n\x00\x00\x00\x00\x00\x00%d:%s:CP:im_disp_param_check_ctrl'
+### HBLK 1
+   0x225285d b'\x00%d:%s:E:IM_DISP_Ctrl_Output: HBLK parameter error\n\x00\x00\x00\x00\x00\x00%d:%s:CP:im_disp_param_check_ctrl'
+### HCYC 13
+   0x21ae056 b'.PTRMXVCYC.word\x00].P2M[0].PTRMXHCYC.word\x00].P2M[0].PTRMXVEN.dword\x00iefw:%s%d%s\t%09llX\t%016llX'
+   0x21ae216 b'.PTRMXVCYC.word\x00].P2M[1].PTRMXHCYC.word\x00].P2M[1].PTRMXVEN.dword\x00].P2M[1].PTRMXHEN.dword\x00].'
+   0x21ae3ae b'.PTRMXVCYC.word\x00].P2M[2].PTRMXHCYC.word\x00].P2M[2].PTRMXVEN.dword\x00].P2M[2].PTRMXHEN.dword\x00].'
+   0x21ae546 b'.PTRMXVCYC.word\x00].P2M[3].PTRMXHCYC.word\x00].P2M[3].PTRMXVEN.dword\x00].P2M[3].PTRMXHEN.dword\x00].'

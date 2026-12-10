@@ -1,0 +1,45 @@
+﻿### HW-0006 | register= 0x16480200 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: LIDT[0]：输入数据传送 LIDT 低字；IM_DISP_Set_Input_Data_Transfer 原样写 arg[0]。语义 ◇：386 说调用方传位域描述符，412 模拟器读 0/0 并称“输入格式，不是描述符”；“不是裸 64 位地址”是共识，精确语义未定；base=0x16480000；ch*0x4000 由 0x105CB1C ubfiz #0xe 计算；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480200
+   evidence: 386 §A.2/A.4；397 §四；385；work/regtable/REGS.csv
+### HW-0007 | register= 0x16480204 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: LIDT[1]：LIDT 高字；同一函数原样写 arg[1]；语义同上（◇）；与 +0x200 成对；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480204
+   evidence: 386 §A.2/A.4；397 §四；work/regtable/REGS.csv
+### HW-0026 | register= 0x16480250 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: L0YHGA：Y 全局/行尺寸（y_global_size）；ch1 实测 0x600=1536，与 960 宽同量级（◇ 单位未钉死）；ch1 读数见 385/386；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480250
+   evidence: 386 §A.4；385 §②B3；work/regtable/REGS.csv
+### HW-0027 | register= 0x16480254 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: L0CHGA：C 全局/行尺寸（c_global_size）；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480254
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0034 | register= 0x16480270 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: FHSIZE0：full_h_size；32 对齐；bfxil #0,#0x10；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480270
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0055 | register= 0x164802C4 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: IDSH0 | v_area_sta：h_area_sta / v_area_sta；第二个字段名 ◇；拼装 0x105D12C bfi #0x10,#0xe；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x164802C4
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0086 | register= 0x16484200 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: LIDT[0]：输入数据传送 LIDT 低字；IM_DISP_Set_Input_Data_Transfer 原样写 arg[0]。语义 ◇：386 说调用方传位域描述符，412 模拟器读 0/0 并称“输入格式，不是描述符”；“不是裸 64 位地址”是共识，精确语义未定；base=0x16480000；ch*0x4000 由 0x105CB1C ubfiz #0xe 计算；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484200
+   evidence: 386 §A.2/A.4；397 §四；385；work/regtable/REGS.csv
+### HW-0087 | register= 0x16484204 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: LIDT[1]：LIDT 高字；同一函数原样写 arg[1]；语义同上（◇）；与 +0x200 成对；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484204
+   evidence: 386 §A.2/A.4；397 §四；work/regtable/REGS.csv
+### HW-0106 | register= 0x16484250 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: L0YHGA：Y 全局/行尺寸（y_global_size）；ch1 实测 0x600=1536，与 960 宽同量级（◇ 单位未钉死）；ch1 读数见 385/386；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484250
+   evidence: 386 §A.4；385 §②B3；work/regtable/REGS.csv
+### HW-0107 | register= 0x16484254 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: L0CHGA：C 全局/行尺寸（c_global_size）；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484254
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0114 | register= 0x16484270 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: FHSIZE0：full_h_size；32 对齐；bfxil #0,#0x10；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484270
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0135 | register= 0x164842C4 | value=  | conf= ◆ | tags= reg;DISP;MMIO
+   meaning: IDSH0 | v_area_sta：h_area_sta / v_area_sta；第二个字段名 ◇；拼装 0x105D12C bfi #0x10,#0xe；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x164842C4
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0740 | register=  | value=  | conf= ◆ | tags= reg;DISP;CODE
+   meaning: DISP IM_DISP_Ctrl_Output：16 字拷到 +0x1440..+0x147C（helper 0x105ECA0）；入口 file 0x1060970
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0741 | register=  | value=  | conf= ◆ | tags= reg;DISP;CODE
+   meaning: DISP 16-word copy helper：str w5,[x6,x3,lsl#2]，x3=ch*0x1000+0x510+i；入口 file 0x105ECA0
+   evidence: 386 §A.4；work/regtable/REGS.csv
+### HW-0002 | register= 0x16481100 | value=  | conf= ◆ | tags= reg;DISP;BLOCK
+   meaning: DISP0-DCORE1：DISP0 DCORE1 窗口 0x16481100..0x164815DC（vout 表 A #1）；+0x1440..+0x147F 落在此窗口
+   evidence: 385 §⑤；397 §四；work/regtable/REGS.csv

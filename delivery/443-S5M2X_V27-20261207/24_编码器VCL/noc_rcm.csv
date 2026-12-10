@@ -1,0 +1,24 @@
+item,address_or_value,evidence,confidence,notes
+DTB_NOC_NODE,"noc@14c0a000 compatible=socionext,noc-m20v","work/unpacked/dtb/devicetree.dts lines 669-675: reg = <0 0x14c0a000 0 0x80 0 0x14c0d000 0 0x80 0 0x14c0e000 0 0x80>; reg-names=bar02,bar11,bar12; status=disabled",◆,"three NoC register bars, 0x80 bytes each; Linux disables it => RTOS owns it"
+DTB_IPCU_NODES,snrtos0..2 @0xc851000/0xc852000/0xc853000; dsp_ipcu/xm6_ipcu children,devicetree.dts lines 702-790,◆,"IPCU mailboxes 0xc851000+; dsp_ipcu_0/1, xm6_ipcu_2/3"
+RTOS_NOC_ADDR_TABLE,file 0xAE918..0xAEA80 (u32 array),"dump: 0x14C0A000,0x14C0A004,0x14C0A014,0x14C0A018,0x14C0A01C,0x14C0A020,0x14C0A024,0x14C0C004..0x14C0C03C,0x14C0D000..0x14C0D014,0x14C0E000,0x14C0E004",◆,static NoC register-address table in RTOS image
+NOC_BANK_REG_ARRAY,"0x14C0C004,0x14C0C008,...,0x14C0C03C (16 entries, 4-byte stride)",table file 0xAE950..0xAE9C4,◆,get_noc_bank_reg(bridge_id) likely = 0x14C0C000 + 4*(id+1); 16 bank registers
+NOC_BAR02_REGS,0x14C0A000 base; 0x14C0A004/0x14C0A014/0x14C0A018/0x14C0A01C/0x14C0A020/0x14C0A024,DTB bar02 size 0x80 + RTOS table,◆,NoC global control/status registers
+NOC_BAR11_REGS,"0x14C0D000,0x14C0D004,0x14C0D008,0x14C0D00C,0x14C0D010,0x14C0D014",DTB bar11 size 0x80 + RTOS table,◆,second NoC bar
+NOC_BAR12_REGS,"0x14C0E000,0x14C0E004",DTB bar12 size 0x80 + RTOS table,◆,third NoC bar
+NOC_RANGE_REG_CANDIDATES,"0x14023080,0x14027080,0x1402B080,0x1402F080,0x14033080,0x14037080,0x1403B080,0x14043080 ... 0x14073080",RTOS table u32 values at file 0xAE9C8..0xAEA7C; stride 0x4000,◇,per-bridge address-range registers; base/size values written at runtime
+NOC_OTHER_REGS,"0x14007080,0x1400F080,0x14013080",RTOS table file 0xAE918..0xAE938,◇,additional NoC range/control registers
+API_IM_NoC_Open,x0 = none (void),name at file 0xAE650; error strings 'IM_NoC_Open() Error : Semaphore Get Time Out' (0xAE648) / 'Semaphore Get Error' (0xAE690),◇,"opens NoC driver, takes a semaphore; no address args"
+API_IM_NoC_Set_Bank,"x0 = bridge_id, x1 = bank","name file 0xAE860; error 'bridge_id=%d, can not get BANK reg address' (0xAE708); bank reg array 0x14C0C004+",◇,writes bank register for a bridge; bridge_id range checked
+API_IM_NoC_Set_Addr_Range,"x0 = bridge_id, x1 = addr/base, x2 = size",name file 0xAE870; error 'not found address range register' (0xAE6D0); range regs 0x1402x080,◇,writes addr range regs for a bridge; x1/x2 order inferred from Set_Addr_Range naming + range register pairs
+API_IM_NoC_Get_Addr_Range,"x0 = bridge_id, x1 = out addr, x2 = out size",name file 0xAE888,○,symmetric to Set; signature not verified in code
+API_get_noc_bank_reg,x0 = bridge_id -> returns bank register address,name file 0xAE818; bank array 0x14C0C004..0x14C0C03C,◇,helper used by Set_Bank
+API_IM_NoC_Set_Rate_Limiting,"x0 = bridge_id, x1 = rate/limit",name file 0xAE8A0; error strings 0xAE788/0xAE7D8 'can not get BTRL reg address',◇,BTRL = bandwidth throttle register
+API_IM_NoC_Change_LUTR,x0 = ? (lutr pointer),name file 0xAE8C0; error 'lutr is NULL' 0xAE5C0,◇,LUT remap change
+API_IM_NoC_Change_P,x0 = ? (ovrd pointer),name file 0xAE8D8; error 'ovrd is NULL' 0xAE5E0,○,unknown
+API_FUNC_ENTRIES,not located,"all IM_NoC_* name/error strings have 0 ADRP+ADD xrefs; names are in a symbol/message catalog, code uses IDs",○,function bodies cannot be reached from strings; needs SVC/service-ID analysis
+RCM_WINDOW_DIRECT,none found,no 0x16xxxxxx/0x1Fxxxxxx constants in postboot3 or rtos.bin; RCM names have no xref,○,RCM slave base is not a compile-time constant
+RCM_WINDOW_VIA_NOC,"configured at runtime through 0x1402x/3x/4x/5x/6x/7x_3080 range regs, bank regs 0x14C0C004+",NoC range/bank register table + IM_NoC_Set_Addr_Range/Set_Bank API,◇,"RCM base must be recovered from the (bridge_id,addr,size) passed at runtime, or by reading NoC bank regs"
+MCE_ISR,not located,MCEIS0..23 IDs 30..53; no handler pointer in records; scan for movz #0x1E..#0x35 within 10 insns of svc = 0 hits,○,"T-Kernel uses ldr x16,=code; svc #N calling convention, ID not adjacent"
+MCE_ISR_HINT,IDs 30..53 (0x1E..0x35),stage-2 record field +0x18,◆,use as tk_def_int/registration ID when dynamic analysis is allowed
+CONCLUSION,RCM/MCE sit behind the M20V NoC; RTOS owns the NoC driver; Linux DTS marks noc disabled,DTB noc node status=disabled; RTOS has full NoC register table + API names; IPCU nodes for inter-core,◇,"encoder register writes happen in RTOS through a runtime-mapped window, not via a static 0x16/0x1F base"

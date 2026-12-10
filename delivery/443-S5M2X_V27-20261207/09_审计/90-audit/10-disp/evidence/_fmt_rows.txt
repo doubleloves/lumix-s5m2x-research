@@ -1,0 +1,494 @@
+﻿---
+rid = FMT-0001
+workflow = WF10
+stage_seq = 1
+stage = DISP 层配置
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D0E4
+length = 4
+va = 0x1_1D05D0E4
+pa = 0x4_1D05D0E4
+register = L0YHGA [31:0]
+bits = 32
+value = cfg+0xC
+meaning = 层写入路径把配置结构 +0xC 写入 DISP +0x250（L0YHGA/Y 字节行 pitch）；ch1=0x600=1536
+evidence = work/format_disp/L0YHGA_writer_105D000.txt;analysis/386-取景左半_端到端链路.md:528
+confidence = ◆
+tags = DISP;stride;L0YHGA
+---
+rid = FMT-0002
+workflow = WF10
+stage_seq = 1
+stage = DISP 层配置
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D0EC
+length = 4
+va = 0x1_1D05D0EC
+pa = 0x4_1D05D0EC
+register = L0CHGA [31:0]
+bits = 32
+value = cfg+0x10
+meaning = 配置结构 +0x10 写入 DISP +0x254（L0CHGA/色度行 pitch），与 L0YHGA 同源同值候选
+evidence = work/format_disp/L0YHGA_writer_105D000.txt
+confidence = ◆
+tags = DISP;stride;L0CHGA
+---
+rid = FMT-0003
+workflow = WF10
+stage_seq = 2
+stage = DISP 层配置
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D0CC
+length = 4
+va = 0x1_1D05D0CC
+pa = 0x4_1D05D0CC
+register = LISIZE [29:0]
+bits = 30
+value = cfg+0x4 low16 | (cfg+0x8&0x3FFF)<<16
+meaning = +0x208 = H[15:0] | V[29:16]；960×540 即 0x021C03C0
+evidence = work/format_disp/L0YHGA_writer_105D000.txt;analysis/386-取景左半_端到端链路.md:548
+confidence = ◆
+tags = DISP;LISIZE
+---
+rid = FMT-0004
+workflow = WF10
+stage_seq = 2
+stage = DISP 层配置
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D0C4
+length = 4
+va = 0x1_1D05D0C4
+pa = 0x4_1D05D0C4
+register = FHSIZE0 [15:0]
+bits = 16
+value = cfg+0x0 low16
+meaning = +0x270 = FHSIZE0；live 1024（32 像素对齐），是 960 有效宽 +64 pad 的行宽
+evidence = work/format_disp/L0YHGA_writer_105D000.txt;analysis/442-H1左半_app显示层与MONI面积排除.md:274
+confidence = ◆
+tags = DISP;FHSIZE0
+---
+rid = FMT-0005
+workflow = WF10
+stage_seq = 2
+stage = DISP 层配置
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D0FC
+length = 4
+va = 0x1_1D05D0FC
+pa = 0x4_1D05D0FC
+register = HSP0 [15:0]
+bits = 16
+value = cfg+0x14 low16
+meaning = +0x274 = HSP0（水平起始/相位）
+evidence = work/format_disp/L0YHGA_writer_105D000.txt
+confidence = ◆
+tags = DISP;HSP0
+---
+rid = FMT-0006
+workflow = WF10
+stage_seq = 2
+stage = DISP 层配置
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D108
+length = 4
+va = 0x1_1D05D108
+pa = 0x4_1D05D108
+register = THSIZE/TVSIZE
+bits = 30
+value = cfg+0x18 low16 | (cfg+0x1C&0x3FFF)<<16
+meaning = +0x2C0 = 960/640（面板 THSIZE/TVSIZE）
+evidence = work/format_disp/L0YHGA_writer_105D000.txt;analysis/386-取景左半_端到端链路.md:602
+confidence = ◆
+tags = DISP;THSIZE;TVSIZE
+---
+rid = FMT-0007
+workflow = WF10
+stage_seq = 2
+stage = DISP 层配置
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D120
+length = 4
+va = 0x1_1D05D120
+pa = 0x4_1D05D120
+register = IDSH0/v_area
+bits = 30
+value = cfg+0x20 low16 | (cfg+0x24&0x3FFF)<<16
+meaning = +0x2C4 = IDSH0/v_area
+evidence = work/format_disp/L0YHGA_writer_105D000.txt
+confidence = ◆
+tags = DISP;IDSH0
+---
+rid = FMT-0008
+workflow = WF10
+stage_seq = 3
+stage = 显示位置函数
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105E0B0
+length = 4
+va = 0x1_1D05E0B0
+pa = 0x4_1D05E0B0
+register = IM_DISP_Set_Display_Position
+bits = 32
+value = -
+meaning = 0x105E0B0 是 IM_DISP_Set_Display_Position（字符串指针 file 0x105E1B0 -> 0x2250728）；不是格式 setter；只读 D[0]（X|Y<<16）并查 X/Y 偶数
+evidence = work/format_disp/fmt_105E0B0.txt;work/compress_pr_app.bin:0x2250728
+confidence = ◆
+tags = DISP;position
+---
+rid = FMT-0009
+workflow = WF10
+stage_seq = 3
+stage = 显示位置写入
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105E0E4
+length = 4
+va = 0x1_1D05E0E4
+pa = 0x4_1D05E0E4
+register = +0x800
+bits = 32
+value = D[0]
+meaning = 把 D[0]（X|Y<<16）写到 DISP +0x800 + ch*0x4000；ch1=0x16484800；P 不参与
+evidence = work/format_disp/fmt_105E0B0.txt
+confidence = ◆
+tags = DISP;position
+---
+rid = FMT-0010
+workflow = WF10
+stage_seq = 4
+stage = Color Bar 函数
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105ECA0
+length = 4
+va = 0x1_1D05ECA0
+pa = 0x4_1D05ECA0
+register = IM_DISP_Set_Color_Bar
+bits = 32
+value = -
+meaning = 0x105ECA0 是 IM_DISP_Set_Color_Bar；把 16 个 u32 写到 +0x1440..+0x147C；不是输出 timing
+evidence = work/format_disp/timing_105ECA0.txt;work/compress_pr_app.bin:0x22503d0
+confidence = ◆
+tags = DISP;ColorBar
+---
+rid = FMT-0011
+workflow = WF10
+stage_seq = 4
+stage = +0x1470 字段
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x1060C78
+length = 4
+va = 0x1_1D060C78
+pa = 0x4_1D060C78
+register = +0x1470
+bits = 32
+value = CLBDT[12]
+meaning = +0x1470 = CLBDT[12]（Color Bar 第 12 字），来源 CE 控制块 +0x34..+0x73；不是 OVSIZE
+evidence = work/format_disp/dis_1060C20.txt;analysis/442-H1左半_app显示层与MONI面积排除.md:279
+confidence = ◆
+tags = DISP;OVSIZE;correction
+---
+rid = FMT-0012
+workflow = WF10
+stage_seq = 4
+stage = +0x1474 字段
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x1060C78
+length = 4
+va = 0x1_1D060C78
+pa = 0x4_1D060C78
+register = +0x1474
+bits = 32
+value = CLBDT[13]
+meaning = +0x1474 = CLBDT[13]；与 +0x1470 同为 Color Bar 数据，不是 OHSIZE
+evidence = work/format_disp/dis_1060C20.txt
+confidence = ◆
+tags = DISP;OHSIZE;correction
+---
+rid = FMT-0013
+workflow = WF10
+stage_seq = 5
+stage = OVSIZE
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x1060B9C
+length = 4
+va = 0x1_1D060B9C
+pa = 0x4_1D060B9C
+register = +0x1328
+bits = 32
+value = out+0x30
+meaning = +0x1328 = OVSIZE（垂直尺寸）；0x1060BA0 把 out+0x30 的 u16 写入；不是 +0x1470
+evidence = work/format_disp/disp_out_1060970.txt;analysis/442-H1左半_app显示层与MONI面积排除.md:280
+confidence = ◆
+tags = DISP;OVSIZE
+---
+rid = FMT-0014
+workflow = WF10
+stage_seq = 5
+stage = OHSIZE
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x1060BA4
+length = 4
+va = 0x1_1D060BA4
+pa = 0x4_1D060BA4
+register = +0x132C
+bits = 32
+value = out+0x32
+meaning = +0x132C = OHSIZE（水平尺寸）；0x1060BA8 把 out+0x32 的 u16 写入；判 480/3042 的关键寄存器
+evidence = work/format_disp/disp_out_1060970.txt;analysis/442-H1左半_app显示层与MONI面积排除.md:280
+confidence = ◆
+tags = DISP;OHSIZE
+---
+rid = FMT-0015
+workflow = WF10
+stage_seq = 6
+stage = 格式字来源
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x101D5E0
+length = 4
+va = 0x1_1D01D5E0
+pa = 0x4_1D01D5E0
+register = LIDT [4:0]
+bits = 5
+value = 0x203 -> code3
+meaning = 格式在 D+0x00/+0x04：LIDT 低 5 位 = format code；live LIDT=0x203 → code3 → D0=1、D4≠0；P010/P012 需 1920 已排除
+evidence = analysis/442-H1左半_app显示层与MONI面积排除.md:273
+confidence = ◆
+tags = DISP;format;LIDT
+---
+rid = FMT-0016
+workflow = WF10
+stage_seq = 6
+stage = 裁剪矩形
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x105D2F0
+length = 4
+va = 0x1_1D05D2F0
+pa = 0x4_1D05D2F0
+register = D+0x58..+0x67
+bits = 128
+value = crop(x
+meaning = y
+evidence = w
+confidence = h)
+tags = D+0x58..+0x67 是裁剪矩形 (x
+---
+rid = FMT-0017
+workflow = WF10
+stage_seq = 7
+stage = 0x600 布局
+lane = layer
+layer = app
+component = compress_pr_app.bin
+file_offset = 
+length = 0
+va = 
+pa = 
+register = L0YHGA/FHSIZE0
+bits = 32
+value = 1024×12/8=1536
+meaning = 0x600=1536 B/行；FHSIZE0=1024（32 像素对齐），1024×12/8=1536 ⇒ 最合理是 12-bit/px packed，1024 像素行（960 有效 +64 pad）；10-bit 仅 1280，P010 1920，均已排除
+evidence = analysis/442-H1左半_app显示层与MONI面积排除.md:274
+confidence = ◇
+tags = stride;format;12bit
+---
+rid = FMT-0018
+workflow = WF10
+stage_seq = 7
+stage = 0x600 对齐
+lane = host
+layer = app
+component = compress_pr_app.bin
+file_offset = 
+length = 0
+va = 
+pa = 
+register = L0YHGA
+bits = 32
+value = ceil32(3042/2)=1536
+meaning = 3042/2=1521 按 32 对齐也是 1536；该数值巧合仍保留，但 1024×12-bit 解释更贴合 FHSIZE0=1024，优先度高于半宽假设
+evidence = analysis/442-H1左半_app显示层与MONI面积排除.md:274
+confidence = ◇
+tags = stride;hypothesis
+---
+rid = FMT-0019
+workflow = WF10
+stage_seq = 8
+stage = H3/H3′ 判据
+lane = host
+layer = app
+component = compress_pr_app.bin
+file_offset = 0x1060BA8
+length = 4
+va = 0x1_1D060BA8
+pa = 0x4_1D060BA8
+register = +0x132C
+bits = 16
+value = 960 or 480
+meaning = 读 DISP ch1 +0x132C：0x3C0=960 → 输出窗口满宽；0x1E0=480 → H3′ 输出窗口半幅；同时采 D+0x58..+0x67 的 w
+evidence = analysis/442-H1左半_app显示层与MONI面积排除.md:288
+confidence = ◆
+tags = live;H3prime;verdict
+---
+rid = FMT-0020
+workflow = WF10
+stage_seq = 9
+stage = 模拟器 PMU
+lane = host
+layer = emu
+component = emulator
+file_offset = 
+length = 0
+va = 
+pa = 
+register = 0x0DFFF000
+bits = 32
+value = 0x0000AA01
+meaning = 模拟器 S5M2X V2.7 启动后读 PMU 命令寄存器=0xAA01（AA00|flags=1），与 09j 模型一致
+evidence = work/emu_probe.py
+confidence = ◆
+tags = emulator;PMU
+---
+rid = FMT-0021
+workflow = WF10
+stage_seq = 9
+stage = 模拟器 DISP 读
+lane = host
+layer = emu
+component = emulator
+file_offset = 
+length = 0
+va = 
+pa = 
+register = 0x16484800
+bits = 32
+value = 0
+meaning = 模拟器 camera-ui 首屏读 ch1 +0x800/+0x250/+0x1328/+0x132C 均为 0；完整 DISP 未配置；双 UART 已拿到 ttyUSI1 uid=0 shell
+evidence = work/probe4_disp_ch1.txt;work/emu_uart2.py
+confidence = ◆
+tags = emulator;DISP;limit
+---
+rid = FMT-0022
+workflow = WF10
+stage_seq = 10
+stage = VIF D 满宽
+lane = host
+layer = rtos
+component = VIF
+file_offset = 
+length = 0
+va = 
+pa = 
+register = D+0x50/+0x54
+bits = 32
+value = 960×540
+meaning = 真机 VIF 过滤环 8 条：ch0 bank1、W=960 H=540、stride=0x600、Y/C 非零 ⇒ H3“描述符半宽”排除；缓冲右半非全 0
+evidence = analysis/442-H1左半_app显示层与MONI面积排除.md:246;analysis/442-H1左半_app显示层与MONI面积排除.md:260
+confidence = ◆
+tags = VIF;H3;excluded
+---
+rid = FMT-0023
+workflow = WF10
+stage_seq = 10
+stage = VIF D 字段
+lane = host
+layer = rtos
+component = VIF
+file_offset = 
+length = 0
+va = 
+pa = 
+register = D+0x58..+0x67
+bits = 128
+value = crop
+meaning = 真正的裁剪矩形在 VIF/显示描述符 D+0x58..+0x67；需要 live 采 w=480 还是 960 才能定 H3′
+evidence = analysis/442-H1左半_app显示层与MONI面积排除.md:289
+confidence = ◇
+tags = VIF;crop;H3prime
+---
+rid = FMT-0024
+workflow = WF10
+stage_seq = 11
+stage = 左半根因
+lane = host
+layer = app
+component = compress_pr_app.bin
+file_offset = 
+length = 0
+va = 
+pa = 
+register = -
+bits = 32
+value = 未定
+meaning = 静态已排除格式=P010/描述符半宽/缓冲右半全 0；0x600 指向 1024×12-bit packed；剩余只差一次 live 的 OHSIZE/crop 宽度
+evidence = analysis/442-H1左半_app显示层与MONI面积排除.md:297
+confidence = ○
+tags = rootcause;gap
+---
+rid = FMT-0025
+workflow = WF10
+stage_seq = 12
+stage = 模拟器 OVSIZE 表
+lane = host
+layer = emu
+component = emulator
+file_offset = 
+length = 0xBC
+va = 0x1_17CE42F0
+pa = 0x4_17CE42F0
+register = table+0x3C/+0x40
+bits = 32
+value = 0x280/0x3C0
+meaning = 模拟器 live 读 0x4_17CE42F0 表：前 4 条记录 +0x3C=0x280(640)、+0x40=0x3C0(960)，不是 480/3042；该表是 app 外 DRAM 模式表，需真机服务模式同址确认
+evidence = work/probe9_tables.txt;analysis/442-H1左半_app显示层与MONI面积排除.md:282
+confidence = ◇
+tags = emulator;OVSIZE;table
+---
+rid = FMT-0026
+workflow = WF10
+stage_seq = 13
+stage = live OVSIZE/OHSIZE
+lane = host
+layer = emu
+component = emulator
+file_offset = 
+length = 8
+va = 
+pa = 0x16485328
+register = +0x1328/+0x132C
+bits = 16
+value = 0x280/0x3C0
+meaning = 模拟器 camera-ui live 读 ch1 +0x1328=0x280(640)、+0x132C=0x3C0(960)：OVSIZE=640、OHSIZE=960；输出窗口 960×640，不是 480/3042，H3′ 输出窗口半幅排除
+evidence = work/probe8_disp_ch1.txt:16485320;work/dispfunc/DISP_FUNCS.md;analysis/442-H1左半_app显示层与MONI面积排除.md:280
+confidence = ◆
+tags = emulator;OVSIZE;OHSIZE;H3prime

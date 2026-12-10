@@ -1,0 +1,2688 @@
+{
+ "snapshot": {
+  "master_path": "analysis\\443-data\\00-base\\master_rows.csv",
+  "master_rows": 7834,
+  "master_size": 2383743,
+  "master_sha256": "6227f1ca3d8615ee6785fd2e82258ce6cae55d1f3cabedae9dbb41a0d25c9f20",
+  "master_mtime": "2026-12-07T08:07:57",
+  "src_rows_total": 7834,
+  "src_dirs": [
+   "00-base\\rows.csv",
+   "01-container-boot\\rows.csv",
+   "02-hw\\rows.csv",
+   "03-sensor-isp\\rows.csv",
+   "04-af\\rows.csv",
+   "05-media\\rows.csv",
+   "06-io\\rows.csv",
+   "07-sw\\rows.csv",
+   "08a-pmic\\rows.csv",
+   "08b-clock\\rows.csv",
+   "08c-audio\\rows.csv",
+   "08d-usb\\rows.csv",
+   "08e-awb\\rows.csv",
+   "08f-video\\rows.csv",
+   "08g-exif\\rows.csv",
+   "09a-storage\\rows.csv",
+   "09b-linux\\rows.csv",
+   "09c-update\\rows.csv",
+   "09d-boot\\rows.csv",
+   "09e-af\\rows.csv",
+   "09f-io\\rows.csv",
+   "09g-video\\rows.csv",
+   "09h-audio\\rows.csv",
+   "09i-usb\\rows.csv",
+   "09j-pmic\\rows.csv",
+   "09k-awb\\rows.csv",
+   "09l-sw\\rows.csv",
+   "09m-misc\\rows.csv",
+   "09n-exif\\rows.csv",
+   "09o-sensor\\rows.csv"
+  ],
+  "src_rows_by_dir": {
+   "00-base\\rows.csv": 98,
+   "01-container-boot\\rows.csv": 93,
+   "02-hw\\rows.csv": 1212,
+   "03-sensor-isp\\rows.csv": 296,
+   "04-af\\rows.csv": 58,
+   "05-media\\rows.csv": 743,
+   "06-io\\rows.csv": 74,
+   "07-sw\\rows.csv": 1435,
+   "08a-pmic\\rows.csv": 102,
+   "08b-clock\\rows.csv": 163,
+   "08c-audio\\rows.csv": 70,
+   "08d-usb\\rows.csv": 100,
+   "08e-awb\\rows.csv": 62,
+   "08f-video\\rows.csv": 70,
+   "08g-exif\\rows.csv": 97,
+   "09a-storage\\rows.csv": 265,
+   "09b-linux\\rows.csv": 268,
+   "09c-update\\rows.csv": 158,
+   "09d-boot\\rows.csv": 281,
+   "09e-af\\rows.csv": 337,
+   "09f-io\\rows.csv": 236,
+   "09g-video\\rows.csv": 135,
+   "09h-audio\\rows.csv": 256,
+   "09i-usb\\rows.csv": 149,
+   "09j-pmic\\rows.csv": 105,
+   "09k-awb\\rows.csv": 55,
+   "09l-sw\\rows.csv": 305,
+   "09m-misc\\rows.csv": 127,
+   "09n-exif\\rows.csv": 209,
+   "09o-sensor\\rows.csv": 275
+  }
+ },
+ "structure": {
+  "header_ok": true,
+  "row_count": 7834,
+  "rid_dup": [],
+  "rid_bad_format": [],
+  "rid_prefixes": {
+   "AF": 77,
+   "AF2": 17,
+   "AF3": 26,
+   "AF4": 337,
+   "AUD2": 256,
+   "AWB2": 55,
+   "BASE": 98,
+   "BOOT": 91,
+   "BOOT2": 15,
+   "BOOT3": 281,
+   "CLK": 163,
+   "EXIF2": 209,
+   "HW": 1130,
+   "HW2": 171,
+   "IO": 29,
+   "IO2": 38,
+   "IO3": 7,
+   "IO6": 100,
+   "IO7": 236,
+   "LIN": 268,
+   "MED": 196,
+   "MED2": 637,
+   "MED3": 21,
+   "MED4": 13,
+   "MED5": 43,
+   "MISC": 127,
+   "PMU2": 105,
+   "SEN": 35,
+   "SEN2": 248,
+   "SEN3": 13,
+   "SEN4": 275,
+   "STOR": 265,
+   "SW": 425,
+   "SW2": 998,
+   "SW3": 12,
+   "SW4": 305,
+   "UPD": 158,
+   "USB2": 149,
+   "VID": 70,
+   "VID2": 135
+  },
+  "wf_counts": {
+   "WF01": 208,
+   "WF02": 316,
+   "WF03": 194,
+   "WF04": 615,
+   "WF05": 905,
+   "WF06": 66,
+   "WF07": 507,
+   "WF08": 335,
+   "WF09": 589,
+   "WF10": 672,
+   "WF11": 401,
+   "WF12": 436,
+   "WF13": 393,
+   "WF14": 1550,
+   "WF15": 328,
+   "WF16": 189,
+   "WF17": 130
+  },
+  "wf_bad": [],
+  "wf_missing": [],
+  "lane_bad": {},
+  "layer_bad": {
+   "user": 100,
+   "fs": 5,
+   "hw": 15
+  },
+  "layer_bad_rids": [
+   "BOOT-0032",
+   "BOOT-0033",
+   "BOOT-0034",
+   "BOOT-0035",
+   "BOOT-0036",
+   "BOOT-0037",
+   "BOOT3-0255",
+   "BOOT3-0256",
+   "BOOT3-0257",
+   "BOOT3-0258",
+   "BOOT3-0259",
+   "BOOT3-0260",
+   "BOOT3-0261",
+   "BOOT3-0262",
+   "BOOT3-0263",
+   "BOOT3-0264",
+   "BOOT3-0265",
+   "BOOT3-0266",
+   "BOOT3-0267",
+   "BOOT3-0268",
+   "BOOT3-0269",
+   "BOOT3-0270",
+   "MED-0008",
+   "MED3-0019",
+   "MED3-0021",
+   "MED-0019",
+   "AUD2-0001",
+   "AUD2-0002",
+   "AUD2-0003",
+   "AUD2-0004",
+   "AUD2-0005",
+   "AUD2-0006",
+   "AUD2-0007",
+   "AUD2-0010",
+   "AUD2-0011",
+   "MED-1071",
+   "MED-1072",
+   "MED-1073",
+   "MED-1074",
+   "MED-1077",
+   "MED-1100",
+   "IO2-0017",
+   "IO2-0018",
+   "IO2-0019",
+   "IO2-0020",
+   "IO-0014",
+   "IO-0023",
+   "IO-0024",
+   "IO-0025",
+   "IO-0026",
+   "IO-0027",
+   "IO-0028",
+   "IO-0029",
+   "IO2-0031",
+   "IO2-0032",
+   "IO2-0033",
+   "IO2-0034",
+   "IO2-0035",
+   "IO2-0036",
+   "IO2-0037",
+   "IO2-0038",
+   "SW-0360",
+   "SW-0361",
+   "SW-0362",
+   "SW-0363",
+   "SW-0364",
+   "SW-0365",
+   "SW-0366",
+   "SW-0367",
+   "SW-0370",
+   "SW-0377",
+   "SW-0378",
+   "SW-0379",
+   "SW-0380",
+   "SW-0381",
+   "SW-0382",
+   "SW-0383",
+   "SW-0384",
+   "SW-0385",
+   "SW-0386",
+   "SW-0387",
+   "SW-0388",
+   "SW-0389",
+   "SW-0390",
+   "SW-0391",
+   "SW-0392",
+   "SW-0393",
+   "SW-0394",
+   "SW-0395",
+   "SW-0396",
+   "SW-0397",
+   "SW-0398",
+   "SW-0399",
+   "SW-0400",
+   "SW-0401",
+   "SW-0402",
+   "SW-0403",
+   "SW-0404",
+   "SW-0405",
+   "SW-0406",
+   "SW-0407",
+   "SW-0408",
+   "SW-0409",
+   "SW-0410",
+   "SW-0411",
+   "SW-0412",
+   "SW-0413",
+   "SW-0414",
+   "SW-0415",
+   "SW-0416",
+   "SW-0417",
+   "SW-0418",
+   "SW-0419",
+   "SW-0420",
+   "SW-0421",
+   "SW-0422",
+   "SW-0423",
+   "SW-0424",
+   "SW-0425",
+   "SW3-0011"
+  ],
+  "empty_meaning": [],
+  "empty_evidence": [],
+  "empty_confidence": [],
+  "conf_counts": {
+   "◆": 6883,
+   "◇": 736,
+   "○": 215
+  },
+  "conf_bad": [],
+  "stage_seq_bad": [],
+  "length_nonint_count": 29,
+  "length_nonint_sample": [
+   "0x100/ch",
+   "168×0x28",
+   "1730×8",
+   "181×{reg,val}",
+   "18×u64",
+   "20×0x424",
+   "24×0x530",
+   "24×0xC0",
+   "24×16",
+   "24×40",
+   "256 MiB",
+   "257×u16",
+   "28×u16",
+   "3×u32",
+   "6×7",
+   "78×40",
+   "79×16",
+   "7×3",
+   "96×u32",
+   "9×3"
+  ],
+  "addr_fmt": {
+   "minus_underscore": {
+    "count": 0,
+    "sample": []
+   },
+   "ten_digit": {
+    "count": 0,
+    "sample": []
+   },
+   "underscore32": {
+    "count": 1,
+    "sample": [
+     [
+      "STOR-0022",
+      "va",
+      "0x1_2E2D0C8"
+     ]
+    ]
+   },
+   "bad_tail": {
+    "count": 2,
+    "sample": [
+     [
+      "IO7-0042",
+      "pa",
+      "0x4_0AC000008"
+     ],
+     [
+      "LIN-0222",
+      "pa",
+      "0x4_0AC000008"
+     ]
+    ]
+   },
+   "arith": {
+    "count": 46,
+    "sample": [
+     [
+      "BASE-0024",
+      "file_offset",
+      "0x2EC+0x00"
+     ],
+     [
+      "BASE-0025",
+      "file_offset",
+      "0x2EC+0x0C"
+     ],
+     [
+      "BASE-0026",
+      "file_offset",
+      "0x2EC+0x10"
+     ],
+     [
+      "BASE-0027",
+      "file_offset",
+      "0x2EC+0x14"
+     ],
+     [
+      "BASE-0028",
+      "file_offset",
+      "0x2EC+0x18"
+     ],
+     [
+      "BASE-0029",
+      "file_offset",
+      "0x2EC+0x1C"
+     ],
+     [
+      "BASE-0030",
+      "file_offset",
+      "0x2EC+0x3C"
+     ],
+     [
+      "BOOT3-0019",
+      "file_offset",
+      "+0x00"
+     ],
+     [
+      "BOOT3-0020",
+      "file_offset",
+      "+0x0C"
+     ],
+     [
+      "BOOT3-0021",
+      "file_offset",
+      "+0x10"
+     ],
+     [
+      "BOOT3-0022",
+      "file_offset",
+      "+0x14"
+     ],
+     [
+      "BOOT3-0023",
+      "file_offset",
+      "+0x18"
+     ],
+     [
+      "BOOT3-0024",
+      "file_offset",
+      "+0x1C"
+     ],
+     [
+      "BOOT3-0025",
+      "file_offset",
+      "+0x3C"
+     ],
+     [
+      "BASE-0085",
+      "file_offset",
+      "program+0x200"
+     ],
+     [
+      "BASE-0086",
+      "file_offset",
+      "program+0x1A5C00"
+     ],
+     [
+      "BASE-0087",
+      "file_offset",
+      "program+0x1A5C00"
+     ],
+     [
+      "BASE-0088",
+      "file_offset",
+      "program+0x1F1400"
+     ],
+     [
+      "BASE-0089",
+      "file_offset",
+      "program+0x74EC00"
+     ],
+     [
+      "BASE-0090",
+      "file_offset",
+      "program+0x755400"
+     ]
+    ]
+   }
+  },
+  "kernel_va_rows": 45,
+  "kernel_va_in_pa": [],
+  "build_atlas_guard_line": [
+   "if va is not None and 0x400000000 <= va <= 0xFFFFFFFFF and not r[\"pa\"]:"
+  ],
+  "build_atlas_guard_ok": true
+ },
+ "drift": {
+  "missing_in_master": [],
+  "missing_in_src": [],
+  "drift": {
+   "pa": 119,
+   "va": 65
+  },
+  "drift_examples": {
+   "pa": [
+    {
+     "rid": "AWB2-0007",
+     "src": "09k-awb\\rows.csv",
+     "master": "0x4_1CE6B6B0",
+     "source": ""
+    },
+    {
+     "rid": "AWB2-0003",
+     "src": "09k-awb\\rows.csv",
+     "master": "0x4_1CE6AFE0",
+     "source": ""
+    },
+    {
+     "rid": "PMU2-0052",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x4_1E7633E0",
+     "source": "0x41e7633e0"
+    },
+    {
+     "rid": "AWB2-0044",
+     "src": "09k-awb\\rows.csv",
+     "master": "0x4_1D8FD580",
+     "source": ""
+    },
+    {
+     "rid": "AUD2-0024",
+     "src": "09h-audio\\rows.csv",
+     "master": "0x4_1CA36000",
+     "source": ""
+    },
+    {
+     "rid": "PMU2-0037",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x4_1E7632E8",
+     "source": "0x41e7632e8"
+    },
+    {
+     "rid": "AUD2-0026",
+     "src": "09h-audio\\rows.csv",
+     "master": "0x4_1CA36000",
+     "source": ""
+    },
+    {
+     "rid": "AWB2-0033",
+     "src": "09k-awb\\rows.csv",
+     "master": "0x4_1E6EE070",
+     "source": ""
+    },
+    {
+     "rid": "AWB2-0042",
+     "src": "09k-awb\\rows.csv",
+     "master": "0x4_1D8FCEF0",
+     "source": ""
+    },
+    {
+     "rid": "BOOT3-0107",
+     "src": "09d-boot\\rows.csv",
+     "master": "0x4_03700000",
+     "source": "0x4_0370_0000"
+    },
+    {
+     "rid": "PMU2-0059",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x4_1E763468",
+     "source": "0x41e763468"
+    },
+    {
+     "rid": "PMU2-0048",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x4_1E7633A0",
+     "source": "0x41e7633a0"
+    }
+   ],
+   "va": [
+    {
+     "rid": "PMU2-0052",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x1_1E7633E0",
+     "source": "0x11e7633e0"
+    },
+    {
+     "rid": "AUD2-0024",
+     "src": "09h-audio\\rows.csv",
+     "master": "0x1_1CA36000",
+     "source": ""
+    },
+    {
+     "rid": "PMU2-0037",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x1_1E7632E8",
+     "source": "0x11e7632e8"
+    },
+    {
+     "rid": "AUD2-0026",
+     "src": "09h-audio\\rows.csv",
+     "master": "0x1_1CA36000",
+     "source": ""
+    },
+    {
+     "rid": "PMU2-0059",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x1_1E763468",
+     "source": "0x11e763468"
+    },
+    {
+     "rid": "PMU2-0048",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x1_1E7633A0",
+     "source": "0x11e7633a0"
+    },
+    {
+     "rid": "UPD-0150",
+     "src": "09c-update\\rows.csv",
+     "master": "0x1_1CA36000",
+     "source": ""
+    },
+    {
+     "rid": "PMU2-0045",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x1_1E763368",
+     "source": "0x11e763368"
+    },
+    {
+     "rid": "AUD2-0017",
+     "src": "09h-audio\\rows.csv",
+     "master": "0x1_0F926000",
+     "source": ""
+    },
+    {
+     "rid": "BOOT3-0191",
+     "src": "09d-boot\\rows.csv",
+     "master": "0x4_00180004",
+     "source": "0x4_0018_0004"
+    },
+    {
+     "rid": "PMU2-0057",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x1_1E763440",
+     "source": "0x11e763440"
+    },
+    {
+     "rid": "PMU2-0039",
+     "src": "09j-pmic\\rows.csv",
+     "master": "0x1_1E763308",
+     "source": "0x11e763308"
+    }
+   ]
+  },
+  "drift_va_recomputed_ok": [
+   "PMU2-0052",
+   "AUD2-0024",
+   "PMU2-0037",
+   "AUD2-0026",
+   "PMU2-0059",
+   "PMU2-0048",
+   "PMU2-0045",
+   "AUD2-0017",
+   "PMU2-0057",
+   "PMU2-0039"
+  ],
+  "drift_va_recomputed_bad": []
+ },
+ "formula": {
+  "rows_checked": 4266,
+  "mismatch": [
+   {
+    "rid": "BOOT3-0161",
+    "component": "01_loader1.bin",
+    "fo": "0x408",
+    "va": "0x08200408",
+    "pa": "0x08200408",
+    "expected_va": "0x81ffc08",
+    "delta": "0x800"
+   },
+   {
+    "rid": "BOOT3-0163",
+    "component": "01_loader1.bin",
+    "fo": "0xC480",
+    "va": "0x0820C480",
+    "pa": "0x0820C480",
+    "expected_va": "0x820bc80",
+    "delta": "0x800"
+   },
+   {
+    "rid": "PMU2-0109",
+    "component": "01_loader1.bin",
+    "fo": "0x6FB8",
+    "va": "0x08206FB8",
+    "pa": "0x08206FB8",
+    "expected_va": "0x82067b8",
+    "delta": "0x800"
+   },
+   {
+    "rid": "CLK-0136",
+    "component": "01_loader1.bin",
+    "fo": "0xB1F4",
+    "va": "0x0820B1F4",
+    "pa": "0x0820B1F4",
+    "expected_va": "0x820a9f4",
+    "delta": "0x800"
+   },
+   {
+    "rid": "CLK-0137",
+    "component": "01_loader1.bin",
+    "fo": "0xB20C",
+    "va": "0x0820B20C",
+    "pa": "0x0820B20C",
+    "expected_va": "0x820aa0c",
+    "delta": "0x800"
+   }
+  ],
+  "pa_mismatch": [],
+  "by_group": {
+   "01_loader1": {
+    "rows": 194,
+    "base_hist": {
+     "0x81ff800": 179,
+     "0x8200000": 5
+    },
+    "pa_minus_va_hist": {
+     "0x0": 184
+    },
+    "n_va": 184,
+    "n_pa": 184
+   },
+   "07_postboot1_r": {
+    "rows": 89,
+    "base_hist": {
+     "0x11edb6000": 38,
+     "0x120f96000": 9
+    },
+    "pa_minus_va_hist": {
+     "0x300000000": 21
+    },
+    "n_va": 47,
+    "n_pa": 21
+   },
+   "09_postboot3_r": {
+    "rows": 54,
+    "base_hist": {
+     "0x11f416000": 49
+    },
+    "pa_minus_va_hist": {
+     "0x300000000": 49
+    },
+    "n_va": 49,
+    "n_pa": 49
+   },
+   "11_postboot5_r": {
+    "rows": 9,
+    "base_hist": {
+     "0x11fc16000": 6
+    },
+    "pa_minus_va_hist": {
+     "0x300000000": 6
+    },
+    "n_va": 6,
+    "n_pa": 6
+   },
+   "13_postboot3_r_2": {
+    "rows": 15,
+    "base_hist": {
+     "0x121576000": 14
+    },
+    "pa_minus_va_hist": {
+     "0x300000000": 14
+    },
+    "n_va": 14,
+    "n_pa": 14
+   },
+   "compress_pr_app": {
+    "rows": 2678,
+    "base_hist": {
+     "0x11ca36000": 2179,
+     "0x154231a8": 2,
+     "0x154271a8": 2,
+     "0x14f79a9c": 2,
+     "0x14f79a8c": 2,
+     "0x14f79b9c": 2
+    },
+    "pa_minus_va_hist": {
+     "0x300000000": 2179,
+     "0x0": 497
+    },
+    "n_va": 2678,
+    "n_pa": 2676
+   },
+   "program#0 rtos": {
+    "rows": 8,
+    "base_hist": {
+     "0x10f926000": 3
+    },
+    "pa_minus_va_hist": {
+     "0x300000000": 3
+    },
+    "n_va": 3,
+    "n_pa": 5
+   },
+   "rtos.bin": {
+    "rows": 1219,
+    "base_hist": {
+     "0x10f926000": 1219
+    },
+    "pa_minus_va_hist": {
+     "0x300000000": 1219
+    },
+    "n_va": 1219,
+    "n_pa": 1219
+   }
+  },
+  "postboot1_base": {
+   "0x120f96000": 9,
+   "0x11edb6000": 38
+  },
+  "postboot1_region_bad": [
+   {
+    "rid": "EXIF2-0164",
+    "fo": "0x8A670",
+    "va": "0x1_1EE40670",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "EXIF2-0165",
+    "fo": "0x8A690",
+    "va": "0x1_1EE40690",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "EXIF2-0166",
+    "fo": "0x94410",
+    "va": "0x1_1EE4A410",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "EXIF2-0167",
+    "fo": "0x8B804",
+    "va": "0x1_1EE41804",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "EXIF2-0168",
+    "fo": "0x8B78C",
+    "va": "0x1_1EE4178C",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "MED-0842",
+    "fo": "0x8A670",
+    "va": "0x1_1EE40670",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "MED-0843",
+    "fo": "0x8A690",
+    "va": "0x1_1EE40690",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "MED-0844",
+    "fo": "0x94410",
+    "va": "0x1_1EE4A410",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "MISC-0064",
+    "fo": "0x1C590",
+    "va": "0x1_1EDD2590",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "MISC-0065",
+    "fo": "0x1C638",
+    "va": "0x1_1EDD2638",
+    "why": "res base but fo<split"
+   },
+   {
+    "rid": "MISC-0066",
+    "fo": "0x1C660",
+    "va": "0x1_1EDD2660",
+    "why": "res base but fo<split"
+   }
+  ],
+  "mmio_pair_bad": [
+   {
+    "rid": "SW4-0181",
+    "va": "0x08405000",
+    "pa": "0x08405400",
+    "register": "NEW=0x08405000 / EXPECT=0x08405400"
+   }
+  ],
+  "mmio_pairs": 1027
+ },
+ "bounds": {
+  "checked": 4698,
+  "oob": [],
+  "unchecked": {
+   "MMIO": 163,
+   "sdd.ko": 120,
+   "CCU": 87,
+   "reset": 29,
+   "NAND": 19,
+   "i2c": 17,
+   "ISP R2Y": 17,
+   "pinctrl": 16,
+   "exfat": 16,
+   "ptpip": 15,
+   "PTP 0x9401 AF Info": 15,
+   "loader SRAM": 15,
+   "loader1": 14,
+   "DRAM": 14,
+   "postboot3_r": 13,
+   "PA 0x4_AC00_0000": 10,
+   "DRAM 对象": 10,
+   "iefwcpuiccdrv.ko": 10,
+   "program": 9,
+   "bootmon_27_full.bin": 9,
+   "external module VA 0x11FC00000": 9,
+   "update engine": 8,
+   "program (05_program.bin)": 7,
+   "clk-milbeaut.c": 7,
+   "watchdog": 7
+  },
+  "program_rows": 40
+ },
+ "evidence": {
+  "rows_with_path": 5973,
+  "rows_unresolved": 169,
+  "unresolved": [
+   {
+    "rid": "PMU2-0019",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_dd_pmu_region.dis"
+    ],
+    "evidence": "08a evidence/app_dd_pmu_region.dis 0x11D5299DC/0x11D5299F4；08a rows HW-2023"
+   },
+   {
+    "rid": "PMU2-0020",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_dd_pmu_region.dis"
+    ],
+    "evidence": "08a evidence/app_dd_pmu_region.dis；08a rows HW-2022"
+   },
+   {
+    "rid": "PMU2-0021",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_dd_pmu_region.dis"
+    ],
+    "evidence": "08a evidence/app_dd_pmu_region.dis；08a rows HW-2023"
+   },
+   {
+    "rid": "PMU2-0022",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_dd_pmu_region.dis"
+    ],
+    "evidence": "08a evidence/app_dd_pmu_region.dis；08a rows HW-2024"
+   },
+   {
+    "rid": "PMU2-0023",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_dd_pmu_region.dis"
+    ],
+    "evidence": "08a evidence/app_dd_pmu_region.dis 0x11D52993C/0x11D52969C"
+   },
+   {
+    "rid": "PMU2-0024",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_dd_pmu_region.dis"
+    ],
+    "evidence": "08a evidence/app_dd_pmu_region.dis 0x11D529950-0x11D529A90"
+   },
+   {
+    "rid": "PMU2-0030",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd0",
+     "evidence/app_pd_name_ptrs.txt:slot0",
+     "08a-pmic/evidence/app_pd_names.csv:pd0"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd0；09j evidence/app_pd_name_ptrs.txt:slot0"
+   },
+   {
+    "rid": "PMU2-0031",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd1",
+     "evidence/app_pd_name_ptrs.txt:slot1",
+     "08a-pmic/evidence/app_pd_names.csv:pd1"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd1；09j evidence/app_pd_name_ptrs.txt:slot1"
+   },
+   {
+    "rid": "PMU2-0032",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd2",
+     "evidence/app_pd_name_ptrs.txt:slot2",
+     "08a-pmic/evidence/app_pd_names.csv:pd2"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd2；09j evidence/app_pd_name_ptrs.txt:slot2"
+   },
+   {
+    "rid": "PMU2-0033",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd3",
+     "evidence/app_pd_name_ptrs.txt:slot3",
+     "08a-pmic/evidence/app_pd_names.csv:pd3"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd3；09j evidence/app_pd_name_ptrs.txt:slot3"
+   },
+   {
+    "rid": "PMU2-0034",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd4",
+     "evidence/app_pd_name_ptrs.txt:slot4",
+     "08a-pmic/evidence/app_pd_names.csv:pd4"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd4；09j evidence/app_pd_name_ptrs.txt:slot4"
+   },
+   {
+    "rid": "PMU2-0035",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd5",
+     "evidence/app_pd_name_ptrs.txt:slot5",
+     "08a-pmic/evidence/app_pd_names.csv:pd5"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd5；09j evidence/app_pd_name_ptrs.txt:slot5"
+   },
+   {
+    "rid": "PMU2-0036",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd6",
+     "evidence/app_pd_name_ptrs.txt:slot6",
+     "08a-pmic/evidence/app_pd_names.csv:pd6"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd6；09j evidence/app_pd_name_ptrs.txt:slot6"
+   },
+   {
+    "rid": "PMU2-0037",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd7",
+     "evidence/app_pd_name_ptrs.txt:slot7",
+     "08a-pmic/evidence/app_pd_names.csv:pd7"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd7；09j evidence/app_pd_name_ptrs.txt:slot7"
+   },
+   {
+    "rid": "PMU2-0038",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd8",
+     "evidence/app_pd_name_ptrs.txt:slot8",
+     "08a-pmic/evidence/app_pd_names.csv:pd8"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd8；09j evidence/app_pd_name_ptrs.txt:slot8"
+   },
+   {
+    "rid": "PMU2-0039",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd9",
+     "evidence/app_pd_name_ptrs.txt:slot9",
+     "08a-pmic/evidence/app_pd_names.csv:pd9"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd9；09j evidence/app_pd_name_ptrs.txt:slot9"
+   },
+   {
+    "rid": "PMU2-0040",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd10",
+     "evidence/app_pd_name_ptrs.txt:slot10",
+     "08a-pmic/evidence/app_pd_names.csv:pd10"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd10；09j evidence/app_pd_name_ptrs.txt:slot10"
+   },
+   {
+    "rid": "PMU2-0041",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd11",
+     "evidence/app_pd_name_ptrs.txt:slot11",
+     "08a-pmic/evidence/app_pd_names.csv:pd11"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd11；09j evidence/app_pd_name_ptrs.txt:slot11"
+   },
+   {
+    "rid": "PMU2-0042",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd12",
+     "evidence/app_pd_name_ptrs.txt:slot12",
+     "08a-pmic/evidence/app_pd_names.csv:pd12"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd12；09j evidence/app_pd_name_ptrs.txt:slot12"
+   },
+   {
+    "rid": "PMU2-0043",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd13",
+     "evidence/app_pd_name_ptrs.txt:slot13",
+     "08a-pmic/evidence/app_pd_names.csv:pd13"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd13；09j evidence/app_pd_name_ptrs.txt:slot13"
+   },
+   {
+    "rid": "PMU2-0044",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd14",
+     "evidence/app_pd_name_ptrs.txt:slot14",
+     "08a-pmic/evidence/app_pd_names.csv:pd14"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd14；09j evidence/app_pd_name_ptrs.txt:slot14"
+   },
+   {
+    "rid": "PMU2-0045",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd15",
+     "evidence/app_pd_name_ptrs.txt:slot15",
+     "08a-pmic/evidence/app_pd_names.csv:pd15"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd15；09j evidence/app_pd_name_ptrs.txt:slot15"
+   },
+   {
+    "rid": "PMU2-0046",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd16",
+     "evidence/app_pd_name_ptrs.txt:slot16",
+     "08a-pmic/evidence/app_pd_names.csv:pd16"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd16；09j evidence/app_pd_name_ptrs.txt:slot16"
+   },
+   {
+    "rid": "PMU2-0047",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd17",
+     "evidence/app_pd_name_ptrs.txt:slot17",
+     "08a-pmic/evidence/app_pd_names.csv:pd17"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd17；09j evidence/app_pd_name_ptrs.txt:slot17"
+   },
+   {
+    "rid": "PMU2-0048",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd18",
+     "evidence/app_pd_name_ptrs.txt:slot18",
+     "08a-pmic/evidence/app_pd_names.csv:pd18"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd18；09j evidence/app_pd_name_ptrs.txt:slot18"
+   },
+   {
+    "rid": "PMU2-0049",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd19",
+     "evidence/app_pd_name_ptrs.txt:slot19",
+     "08a-pmic/evidence/app_pd_names.csv:pd19"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd19；09j evidence/app_pd_name_ptrs.txt:slot19"
+   },
+   {
+    "rid": "PMU2-0050",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd20",
+     "evidence/app_pd_name_ptrs.txt:slot20",
+     "08a-pmic/evidence/app_pd_names.csv:pd20"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd20；09j evidence/app_pd_name_ptrs.txt:slot20"
+   },
+   {
+    "rid": "PMU2-0051",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd21",
+     "evidence/app_pd_name_ptrs.txt:slot21",
+     "08a-pmic/evidence/app_pd_names.csv:pd21"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd21；09j evidence/app_pd_name_ptrs.txt:slot21"
+   },
+   {
+    "rid": "PMU2-0052",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd22",
+     "evidence/app_pd_name_ptrs.txt:slot22",
+     "08a-pmic/evidence/app_pd_names.csv:pd22"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd22；09j evidence/app_pd_name_ptrs.txt:slot22"
+   },
+   {
+    "rid": "PMU2-0053",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd23",
+     "evidence/app_pd_name_ptrs.txt:slot23",
+     "08a-pmic/evidence/app_pd_names.csv:pd23"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd23；09j evidence/app_pd_name_ptrs.txt:slot23"
+   },
+   {
+    "rid": "PMU2-0054",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd24",
+     "evidence/app_pd_name_ptrs.txt:slot24",
+     "08a-pmic/evidence/app_pd_names.csv:pd24"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd24；09j evidence/app_pd_name_ptrs.txt:slot24"
+   },
+   {
+    "rid": "PMU2-0055",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd25",
+     "evidence/app_pd_name_ptrs.txt:slot25",
+     "08a-pmic/evidence/app_pd_names.csv:pd25"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd25；09j evidence/app_pd_name_ptrs.txt:slot25"
+   },
+   {
+    "rid": "PMU2-0056",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd26",
+     "evidence/app_pd_name_ptrs.txt:slot26",
+     "08a-pmic/evidence/app_pd_names.csv:pd26"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd26；09j evidence/app_pd_name_ptrs.txt:slot26"
+   },
+   {
+    "rid": "PMU2-0057",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd27",
+     "evidence/app_pd_name_ptrs.txt:slot27",
+     "08a-pmic/evidence/app_pd_names.csv:pd27"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd27；09j evidence/app_pd_name_ptrs.txt:slot27"
+   },
+   {
+    "rid": "PMU2-0058",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd28",
+     "evidence/app_pd_name_ptrs.txt:slot28",
+     "08a-pmic/evidence/app_pd_names.csv:pd28"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd28；09j evidence/app_pd_name_ptrs.txt:slot28"
+   },
+   {
+    "rid": "PMU2-0059",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd29",
+     "evidence/app_pd_name_ptrs.txt:slot29",
+     "08a-pmic/evidence/app_pd_names.csv:pd29"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd29；09j evidence/app_pd_name_ptrs.txt:slot29"
+   },
+   {
+    "rid": "PMU2-0060",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd30",
+     "evidence/app_pd_name_ptrs.txt:slot30",
+     "08a-pmic/evidence/app_pd_names.csv:pd30"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd30；09j evidence/app_pd_name_ptrs.txt:slot30"
+   },
+   {
+    "rid": "PMU2-0061",
+    "src": "09j-pmic\\rows.csv",
+    "paths": [
+     "evidence/app_pd_names.csv:pd31",
+     "evidence/app_pd_name_ptrs.txt:slot31",
+     "08a-pmic/evidence/app_pd_names.csv:pd31"
+    ],
+    "evidence": "08a-pmic/evidence/app_pd_names.csv:pd31；09j evidence/app_pd_name_ptrs.txt:slot31"
+   },
+   {
+    "rid": "MISC-0110",
+    "src": "09m-misc\\rows.csv",
+    "paths": [
+     "work/compress_pr_app.bin:0x1E8F978-0x1E8FA60"
+    ],
+    "evidence": "本表复核 strings；work/compress_pr_app.bin:0x1E8F978-0x1E8FA60"
+   },
+   {
+    "rid": "SEN4-0275",
+    "src": "09o-sensor\\rows.csv",
+    "paths": [
+     "analysis/202/353",
+     "analysis/155"
+    ],
+    "evidence": "AGENTS.md §6；analysis/202/353 §版本；analysis/155"
+   },
+   {
+    "rid": "EXIF2-0138",
+    "src": "09n-exif\\rows.csv",
+    "paths": [
+     "work/compress_pr_app.bin@0x833918/0x833BF8/0x833C3C/0x833C8C"
+    ],
+    "evidence": "本表实测；work/compress_pr_app.bin@0x833918/0x833BF8/0x833C3C/0x833C8C；literal pool @0x833DA0"
+   },
+   {
+    "rid": "EXIF2-0142",
+    "src": "09n-exif\\rows.csv",
+    "paths": [
+     "work/compress_pr_app.bin@0x1D19C80..0x1D19C9F"
+    ],
+    "evidence": "本表实测；work/compress_pr_app.bin@0x1D19C80..0x1D19C9F"
+   },
+   {
+    "rid": "EXIF2-0143",
+    "src": "09n-exif\\rows.csv",
+    "paths": [
+     "work/compress_pr_app.bin@0x833D30..0x833DDF"
+    ],
+    "evidence": "本表实测；work/compress_pr_app.bin@0x833D30..0x833DDF"
+   },
+   {
+    "rid": "VID-0017",
+    "src": "08f-video\\rows.csv",
+    "paths": [
+     "evidence/rcp_verify.py/rcp_callers.py"
+    ],
+    "evidence": "本表实测；evidence/rcp_verify.py/rcp_callers.py 反汇编（三条 bl memcpy 0x11CA370A4，长度 0x10/0x10/0x60）"
+   },
+   {
+    "rid": "VID-0026",
+    "src": "08f-video\\rows.csv",
+    "paths": [
+     "evidence/rcp_detail.py：0x1024/0x1136"
+    ],
+    "evidence": "本表实测；evidence/rcp_detail.py：0x1024/0x1136 的 C[15]=2，0x1001/0x3003 的 C[15]=1"
+   },
+   {
+    "rid": "VID-0052",
+    "src": "08f-video\\rows.csv",
+    "paths": [
+     "work/unpacked/rtos/rtos_descriptor_tables.csv:678064–678984"
+    ],
+    "evidence": "work/unpacked/rtos/rtos_descriptor_tables.csv:678064–678984(dec)=file 0xA58B0–0xA5C48；R425 §3.2（MCEIS 24）"
+   },
+   {
+    "rid": "VID-0058",
+    "src": "08f-video\\rows.csv",
+    "paths": [
+     "work/unpacked/dtb/devicetree.dts:1057–1067"
+    ],
+    "evidence": "work/unpacked/dtb/devicetree.dts:1057–1067（本表逐行核对）"
+   },
+   {
+    "rid": "VID-0064",
+    "src": "08f-video\\rows.csv",
+    "paths": [
+     "work/unpacked/others/09_postboot3_r/strings.txt:0x5795F0–0x579700"
+    ],
+    "evidence": "work/unpacked/others/09_postboot3_r/strings.txt:0x5795F0–0x579700；本表实测"
+   },
+   {
+    "rid": "VID-0065",
+    "src": "08f-video\\rows.csv",
+    "paths": [
+     "work/unpacked/others/09_postboot3_r/strings.txt:0x5794D8–0x5795B8"
+    ],
+    "evidence": "work/unpacked/others/09_postboot3_r/strings.txt:0x5794D8–0x5795B8"
+   },
+   {
+    "rid": "VID-0067",
+    "src": "08f-video\\rows.csv",
+    "paths": [
+     "work/unpacked/others/09_postboot3_r/strings.txt:0x5555F0–0x5557C0"
+    ],
+    "evidence": "work/unpacked/others/09_postboot3_r/strings.txt:0x5555F0–0x5557C0；R236-f §7"
+   },
+   {
+    "rid": "VID2-0039",
+    "src": "09g-video\\rows.csv",
+    "paths": [
+     "evidence/final_disasm.py"
+    ],
+    "evidence": "09g/evidence/final_disasm.py（0x151300）；rcp_stats3.out.txt"
+   },
+   {
+    "rid": "VID2-0099",
+    "src": "09g-video\\rows.csv",
+    "paths": [
+     "work/unpacked/dtb/devicetree.dts:1057–1067"
+    ],
+    "evidence": "work/unpacked/dtb/devicetree.dts:1057–1067；R08f §6.2"
+   },
+   {
+    "rid": "MED-0020",
+    "src": "05-media\\rows.csv",
+    "paths": [
+     "work/videopipe/02/03"
+    ],
+    "evidence": "work/videopipe/02/03"
+   },
+   {
+    "rid": "MED-0025",
+    "src": "05-media\\rows.csv",
+    "paths": [
+     "work/unpacked/others/26/27"
+    ],
+    "evidence": "work/unpacked/others/26/27"
+   },
+   {
+    "rid": "AUD2-0004",
+    "src": "09h-audio\\rows.csv",
+    "paths": [
+     "evidence/dis_avio_main2.log"
+    ],
+    "evidence": "evidence/dis_avio_main2.log（ins 0x11CE0D860-0x11CE0D88C 循环）"
+   },
+   {
+    "rid": "MED-1001",
+    "src": "08c-audio\\rows.csv",
+    "paths": [
+     "evidence/key",
+     "08c-audio/evidence/key"
+    ],
+    "evidence": "08c-audio/evidence/key string dump；xref 函数入口 0x1_1CE166E0（ADRP@0x3E07B8+LDR@0x3E07BC 载入该串）"
+   },
+   {
+    "rid": "MED-1002",
+    "src": "08c-audio\\rows.csv",
+    "paths": [
+     "evidence/strings_audio.csv:IC_DET",
+     "08c-audio/evidence/strings_audio.csv:IC_DET",
+     "08c-audio/section.md"
+    ],
+    "evidence": "08c-audio/evidence/strings_audio.csv:IC_DET；08c-audio/section.md §3"
+   },
+   {
+    "rid": "MED-1057",
+    "src": "08c-audio\\rows.csv",
+    "paths": [
+     "evidence/evidence",
+     "08c-audio/evidence/evidence"
+    ],
+    "evidence": "08c-audio/evidence/evidence 反汇编摘录；section.md §5；BL 目标 0x1_1D17E540"
+   },
+   {
+    "rid": "MISC-0102",
+    "src": "09m-misc\\rows.csv",
+    "paths": [
+     "work/compress_pr_app.bin:0x1E2CF58-0x1E2D09C"
+    ],
+    "evidence": "本表复核 strings；work/compress_pr_app.bin:0x1E2CF58-0x1E2D09C"
+   },
+   {
+    "rid": "MED5-0041",
+    "src": "05-media\\rows.csv",
+    "paths": [
+     "analysis/379"
+    ],
+    "evidence": "analysis/379 同源字符串；app strings"
+   },
+   {
+    "rid": "MED-1111",
+    "src": "08c-audio\\rows.csv",
+    "paths": [
+     "analysis/236-b"
+    ],
+    "evidence": "analysis/236-b §4 表（TCB 地址）；236-a §上电任务序；236-f §9.1"
+   },
+   {
+    "rid": "STOR-0010",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/loader1_a64_full.dis:0820a978"
+    ],
+    "evidence": "R210 §4.2；work/loader1_a64_full.dis:0820a978"
+   },
+   {
+    "rid": "STOR-0011",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/loader1_a64_full.dis:082080cc"
+    ],
+    "evidence": "R210 §4.2；work/loader1_a64_full.dis:082080cc"
+   },
+   {
+    "rid": "STOR-0012",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/loader1_a64_full.dis:0820a998-0820a9ac"
+    ],
+    "evidence": "R210 §4.2；work/loader1_a64_full.dis:0820a998-0820a9ac"
+   },
+   {
+    "rid": "IO7-0086",
+    "src": "09f-io\\rows.csv",
+    "paths": [
+     "work/sdbug/clock_decode.py"
+    ],
+    "evidence": "R180 §2.5/§2.7 表；CSD[3] 值来自卡；work/sdbug/clock_decode.py"
+   },
+   {
+    "rid": "IO7-0112",
+    "src": "09f-io\\rows.csv",
+    "paths": [
+     "work/pico/sdcard_head.img:0x054/0x06E"
+    ],
+    "evidence": "work/pico/sdcard_head.img:0x054/0x06E；R125 §2.2/§2.5"
+   },
+   {
+    "rid": "IO7-0116",
+    "src": "09f-io\\rows.csv",
+    "paths": [
+     "work/pico/sdcard_head.img:0x064/0x068"
+    ],
+    "evidence": "work/pico/sdcard_head.img:0x064/0x068；R125 §2.2"
+   },
+   {
+    "rid": "IO7-0117",
+    "src": "09f-io\\rows.csv",
+    "paths": [
+     "work/pico/sdcard_head.img:0x06A/0x070"
+    ],
+    "evidence": "work/pico/sdcard_head.img:0x06A/0x070；R125 §2.2/§2.3"
+   },
+   {
+    "rid": "IO7-0118",
+    "src": "09f-io\\rows.csv",
+    "paths": [
+     "work/pico/sdcard_head.img:0x06C-0x06F"
+    ],
+    "evidence": "work/pico/sdcard_head.img:0x06C-0x06F；R125 §2.2/§4.7"
+   },
+   {
+    "rid": "STOR-0047",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:4170f0-417220"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:4170f0-417220；R137 §5.5"
+   },
+   {
+    "rid": "STOR-0049",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:4171d8-4171ec"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:4171d8-4171ec"
+   },
+   {
+    "rid": "STOR-0051",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/vmlinux.elf:0x820f0d0-0x820f10c"
+    ],
+    "evidence": "R137 §5.3；work/unpacked/kernel/vmlinux.elf:0x820f0d0-0x820f10c"
+   },
+   {
+    "rid": "STOR-0063",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:43f350"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:43f350 -> 474690"
+   },
+   {
+    "rid": "STOR-0064",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:40fe74"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:40fe74 -> 46e4f8"
+   },
+   {
+    "rid": "STOR-0066",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:40fc24"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:40fc24 -> 46e4c0"
+   },
+   {
+    "rid": "STOR-0067",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:40fcac/40fd98"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:40fcac/40fd98；sdd 侧 handler 0x2418"
+   },
+   {
+    "rid": "STOR-0068",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:40fd9c"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:40fd9c"
+   },
+   {
+    "rid": "STOR-0069",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:41638c"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:41638c"
+   },
+   {
+    "rid": "STOR-0070",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:41647c"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:41647c"
+   },
+   {
+    "rid": "STOR-0071",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:40fdec"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:40fdec；sdd handler 0x2480"
+   },
+   {
+    "rid": "STOR-0072",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:40fedc"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:40fedc；sdd handler 0x2548"
+   },
+   {
+    "rid": "STOR-0073",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:40fe84-40fea8"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:40fe84-40fea8"
+   },
+   {
+    "rid": "STOR-0074",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:40fec0-40fed4"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:40fec0-40fed4"
+   },
+   {
+    "rid": "STOR-0075",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:40fe50-40feb0"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:40fe50-40feb0"
+   },
+   {
+    "rid": "STOR-0077",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:412a10"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:412a10 -> 46e778"
+   },
+   {
+    "rid": "STOR-0078",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs.dis:4143a4-4143bc"
+    ],
+    "evidence": "work/program_decomp/dfs.dis:4143a4-4143bc"
+   },
+   {
+    "rid": "STOR-0079",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:416fe8/417630/41788c"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:416fe8/417630/41788c"
+   },
+   {
+    "rid": "STOR-0081",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:417968/417a9c"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:417968/417a9c"
+   },
+   {
+    "rid": "STOR-0083",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:4170d4/4170e4"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:4170d4/4170e4"
+   },
+   {
+    "rid": "STOR-0118",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:1e18-1e24"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:1e18-1e24"
+   },
+   {
+    "rid": "STOR-0119",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:1e20-1e2c"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:1e20-1e2c"
+   },
+   {
+    "rid": "STOR-0120",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:1e60-1e94"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:1e60-1e94"
+   },
+   {
+    "rid": "STOR-0121",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:1d28-1dfc"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:1d28-1dfc"
+   },
+   {
+    "rid": "STOR-0124",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:20dc-213c"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:20dc-213c"
+   },
+   {
+    "rid": "STOR-0125",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:2338-239c"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:2338-239c；handler 0x1548"
+   },
+   {
+    "rid": "STOR-0126",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:1ee8-1f58"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:1ee8-1f58"
+   },
+   {
+    "rid": "STOR-0127",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:25b8-25d8"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:25b8-25d8；handler 0x830"
+   },
+   {
+    "rid": "STOR-0129",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:21d8-21fc"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:21d8-21fc；0x23a0"
+   },
+   {
+    "rid": "STOR-0130",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:1b38-1c10"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:1b38-1c10"
+   },
+   {
+    "rid": "STOR-0131",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:1c30-1d08"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:1c30-1d08"
+   },
+   {
+    "rid": "STOR-0132",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:2db80"
+    ],
+    "evidence": "R179 §4.2；work/unpacked/kernel/modules/sdd.dis:2db80"
+   },
+   {
+    "rid": "STOR-0133",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:2dc64"
+    ],
+    "evidence": "R179 §4.2；work/unpacked/kernel/modules/sdd.dis:2dc64"
+   },
+   {
+    "rid": "STOR-0136",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko:2e5d8"
+    ],
+    "evidence": "work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko:2e5d8；sdd_debug_log_init 0x17f80"
+   },
+   {
+    "rid": "STOR-0137",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko:0x59a0->file"
+    ],
+    "evidence": "work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko:0x59a0->file 0x5a08"
+   },
+   {
+    "rid": "STOR-0164",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:42bc/4300/4340"
+    ],
+    "evidence": "R179 §3.1；work/unpacked/kernel/modules/sdd.dis:42bc/4300/4340"
+   },
+   {
+    "rid": "STOR-0166",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:18438-1844c"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:18438-1844c"
+   },
+   {
+    "rid": "STOR-0168",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:183b8-183dc"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:183b8-183dc"
+   },
+   {
+    "rid": "STOR-0169",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:18520-187e8"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:18520-187e8"
+   },
+   {
+    "rid": "STOR-0171",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:170e0-17104"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:170e0-17104；符号 io_sd_ch1_uhs2_virt .bss+0x538"
+   },
+   {
+    "rid": "STOR-0173",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:24084-240a8"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:24084-240a8；符号 io_sd_ch2_uhs2_virt .bss+0x6e8"
+   },
+   {
+    "rid": "STOR-0175",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:31d0-31d4"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:31d0-31d4；R179 §3.4"
+   },
+   {
+    "rid": "STOR-0181",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:d3a0-d3a4"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:d3a0-d3a4；R179 §3.1"
+   },
+   {
+    "rid": "STOR-0193",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:2d958-2d9f4"
+    ],
+    "evidence": "R429 §2.1；work/unpacked/kernel/modules/sdd.dis:2d958-2d9f4"
+   },
+   {
+    "rid": "STOR-0200",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:85d0-8738"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:85d0-8738"
+   },
+   {
+    "rid": "STOR-0202",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:8698-86ac"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:8698-86ac"
+   },
+   {
+    "rid": "STOR-0203",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:8748-87f0"
+    ],
+    "evidence": "R179 §3.9；work/unpacked/kernel/modules/sdd.dis:8748-87f0"
+   },
+   {
+    "rid": "STOR-0205",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:baf4-bd00"
+    ],
+    "evidence": "R429 §2.3；work/unpacked/kernel/modules/sdd.dis:baf4-bd00"
+   },
+   {
+    "rid": "STOR-0206",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:d3e4"
+    ],
+    "evidence": "R179 §3.4；R429 §2.2；work/unpacked/kernel/modules/sdd.dis:d3e4"
+   },
+   {
+    "rid": "STOR-0207",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:d3ec-d40c"
+    ],
+    "evidence": "work/unpacked/kernel/modules/sdd.dis:d3ec-d40c"
+   },
+   {
+    "rid": "STOR-0209",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:68b0-69d0"
+    ],
+    "evidence": "R179 §3.6；work/unpacked/kernel/modules/sdd.dis:68b0-69d0"
+   },
+   {
+    "rid": "STOR-0210",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:69d0-6c38"
+    ],
+    "evidence": "R179 §3.6；work/unpacked/kernel/modules/sdd.dis:69d0-6c38"
+   },
+   {
+    "rid": "STOR-0214",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/kernel/modules/sdd.dis:2df38"
+    ],
+    "evidence": "R179 §4.2；work/unpacked/kernel/modules/sdd.dis:2df38"
+   },
+   {
+    "rid": "STOR-0244",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/rootfs1/.../usb/dwc3/dwc3-milbeaut.ko"
+    ],
+    "evidence": "work/unpacked/rootfs1/.../usb/dwc3/dwc3-milbeaut.ko；R137 §4.2(b)"
+   },
+   {
+    "rid": "STOR-0249",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:416fe8/417630/41788c",
+     "work/program_decomp/dfs.dis:417974/417aac"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:416fe8/417630/41788c；work/program_decomp/dfs.dis:417974/417aac"
+   },
+   {
+    "rid": "STOR-0251",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:417968/417a9c"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:417968/417a9c"
+   },
+   {
+    "rid": "STOR-0255",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/unpacked/rootfs1/.../g_pvc_mass_storage.ko"
+    ],
+    "evidence": "work/unpacked/rootfs1/.../g_pvc_mass_storage.ko .data 字节搜索；R137 §4.2(b)"
+   },
+   {
+    "rid": "STOR-0257",
+    "src": "09a-storage\\rows.csv",
+    "paths": [
+     "work/program_decomp/dfs_xref.txt:4170d4/4170e4"
+    ],
+    "evidence": "work/program_decomp/dfs_xref.txt:4170d4/4170e4"
+   },
+   {
+    "rid": "USB2-0127",
+    "src": "09i-usb\\rows.csv",
+    "paths": [
+     "analysis/out/usb_ptp_20261129_122830/object_list.json",
+     "analysis/443-data/08d-usb/rows.csv:IO6-0060",
+     "443-data/08d-usb/rows.csv:IO6-0060"
+    ],
+    "evidence": "dist/lumix_mac/analysis/out/usb_ptp_20261129_122830/object_list.json；analysis/443-data/08d-usb/rows.csv:IO6-0060"
+   },
+   {
+    "rid": "IO6-0013",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/107-UPD格式与服务模式公开资料.md:140/380"
+    ],
+    "evidence": "usbd file 0x9578-0x960f；analysis/107-UPD格式与服务模式公开资料.md:140/380（GM1 描述符 09022700010100c0010904000003ffa0b0…）"
+   },
+   {
+    "rid": "IO6-0031",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/107-UPD格式与服务模式公开资料.md:140/169/380"
+    ],
+    "evidence": "analysis/107-UPD格式与服务模式公开资料.md:140/169/380（GM1/GX9/G97 同形；本机 85 已证 3 端点 + companion）；与本表 IO-0013/0014 的 MNT 块同形"
+   },
+   {
+    "rid": "IO6-0036",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/exploit"
+    ],
+    "evidence": "ptpip file 0x9850-0x98f7（串 @0x9858 与 @0x98d0）；SSL_accept 路径见 analysis/exploit 笔记"
+   },
+   {
+    "rid": "IO6-0039",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/work/exploit"
+    ],
+    "evidence": "ptpip 0x404730 起（ldr w1,[x20]; str w1,[x19,#8]）；全局 0x41a620；analysis/work/exploit ptpip 笔记 §3"
+   },
+   {
+    "rid": "IO6-0040",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/work/exploit/ptpip_overflow_notes.md"
+    ],
+    "evidence": "ptpip VA 0x404a20-0x404ac0（file 0x4a20-0x4ac0）；analysis/work/exploit/ptpip_overflow_notes.md §3（逐指令）"
+   },
+   {
+    "rid": "IO6-0041",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/work/exploit"
+    ],
+    "evidence": "ptpip BSS（VA 0x41a8a8，无文件字节；file_offset 留空）；0x408e90 的 umaddl base+idx*0x1b0；analysis/work/exploit 笔记 §2"
+   },
+   {
+    "rid": "IO6-0046",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x02-0x07"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x02-0x07"
+   },
+   {
+    "rid": "IO6-0047",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x08-0x0a"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x08-0x0a；松下对 PTP STRING 的私有编码见 IO-0057"
+   },
+   {
+    "rid": "IO6-0048",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x0B-0x34"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x0B-0x34；计数 19×2=38 B，0x0F+38=0x35 与下一字段吻合（算术自洽）"
+   },
+   {
+    "rid": "IO6-0049",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x35-0x60"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x35-0x60；0x39+40=0x61 与下一字段对齐"
+   },
+   {
+    "rid": "IO6-0050",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x61-0x66"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x61-0x66"
+   },
+   {
+    "rid": "IO6-0051",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x67-0x78"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x67-0x78；0x6F+10=0x79 与厂商串前缀对齐"
+   },
+   {
+    "rid": "IO6-0053",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x79-0x8D"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x79-0x8D"
+   },
+   {
+    "rid": "IO6-0054",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x8E-0xA1"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x8E-0xA1"
+   },
+   {
+    "rid": "IO6-0055",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0xA1-0xAA"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0xA1-0xAA；固件版本 0x0274 见 00-base；CANON §0"
+   },
+   {
+    "rid": "IO6-0056",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0xAA-0xEA"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0xAA-0xEA（值不抄录）"
+   },
+   {
+    "rid": "IO6-0060",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/out/usb_ptp_20261129_122830/object_list.json"
+    ],
+    "evidence": "dist/lumix_mac/analysis/out/usb_ptp_20261129_122830/object_list.json 首条；0x9110 handler 见 IO-0098"
+   },
+   {
+    "rid": "IO6-0062",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptpopcode/config_export_A/B/C.bin"
+    ],
+    "evidence": "work/ptpopcode/config_export_A/B/C.bin；config_result.json（lenA=lenC=8969677, ndiff=0）"
+   },
+   {
+    "rid": "IO6-0063",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptpopcode/config_export_A.bin:0x00-0x0B"
+    ],
+    "evidence": "work/ptpopcode/config_export_A.bin:0x00-0x0B；config_export_info_A.json（self_len_u32=134217890 即 0x080000A2）"
+   },
+   {
+    "rid": "IO6-0064",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptpopcode/config_export_A.bin:0x0C-0x2C"
+    ],
+    "evidence": "work/ptpopcode/config_export_A.bin:0x0C-0x2C；ptp_config_diff.py 的 parse_tlv 说明（记录按 8 B 长头遍历）"
+   },
+   {
+    "rid": "IO6-0066",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "analysis/comps/11_postboot5_r.bin:0x00-0x37"
+    ],
+    "evidence": "analysis/comps/11_postboot5_r.bin:0x00-0x37；CANON §7（postboot1-5=RTOS 后续加载块）"
+   },
+   {
+    "rid": "IO6-0096",
+    "src": "08d-usb\\rows.csv",
+    "paths": [
+     "work/ptp_config/device_info.bin:0x2F-0x34"
+    ],
+    "evidence": "work/ptp_config/device_info.bin:0x2F-0x34；本表 IO-0048 vs IO-0067 的分发树；R13 §四（0x9110-0x9118 未充分采集）"
+   }
+  ],
+  "report_missing": {},
+  "report_missing_rows": []
+ },
+ "specific": {
+  "CLK-0134": {
+   "present": true,
+   "checks": {
+    "file_offset": {
+     "actual": "0xA3C",
+     "expect": "0xA3C",
+     "ok": true
+    },
+    "va": {
+     "actual": "0x0820023C",
+     "expect": "0x0820023C",
+     "ok": true
+    },
+    "pa": {
+     "actual": "0x0820023C",
+     "expect": "0x0820023C",
+     "ok": true
+    }
+   }
+  },
+  "SW4-0002": {
+   "present": true,
+   "checks": {
+    "file_offset": {
+     "actual": "0x10A00",
+     "expect": "0x10A00",
+     "ok": true
+    },
+    "va": {
+     "actual": "0x1_0F936A00",
+     "expect": "0x1_0F936A00",
+     "ok": true
+    },
+    "pa": {
+     "actual": "0x4_0F936A00",
+     "expect": "0x4_0F936A00",
+     "ok": true
+    }
+   }
+  },
+  "VID2-0134": {
+   "present": true,
+   "checks": {
+    "va": {
+     "actual": "0x1_1F953B80",
+     "expect": "0x1_1F953B80",
+     "ok": true
+    },
+    "pa": {
+     "actual": "0x4_1F953B80",
+     "expect": "0x4_1F953B80",
+     "ok": true
+    }
+   }
+  },
+  "SEN-0028": {
+   "present": true,
+   "checks": {
+    "component": {
+     "actual": "rtos.bin",
+     "expect": "rtos.bin",
+     "ok": true
+    },
+    "file_offset": {
+     "actual": "0x135860",
+     "expect": "0x135860",
+     "ok": true
+    },
+    "va": {
+     "actual": "0x1_0FA5B860",
+     "expect": "0x1_0FA5B860",
+     "ok": true
+    },
+    "pa": {
+     "actual": "0x4_0FA5B860",
+     "expect": "0x4_0FA5B860",
+     "ok": true
+    }
+   }
+  },
+  "new_0x800": {
+   "CLK-0136": {
+    "present": true,
+    "cur_fo": "0xB1F4",
+    "exp_fo": "0xB9F4",
+    "va": "0x0820B1F4",
+    "exp_va": "0x0820B1F4",
+    "note": "excerpt: real VA/PA 0x0820B1F4 file 0xB9F4"
+   },
+   "CLK-0137": {
+    "present": true,
+    "cur_fo": "0xB20C",
+    "exp_fo": "0xBA0C",
+    "va": "0x0820B20C",
+    "exp_va": "0x0820B20C",
+    "note": "excerpt: real VA/PA 0x0820B20C file 0xBA0C"
+   },
+   "BOOT3-0161": {
+    "present": true,
+    "cur_fo": "0x408",
+    "exp_fo": "0xC08",
+    "va": "0x08200408",
+    "exp_va": "0x08200408",
+    "note": "evidence words d2808002 @0x08200408"
+   },
+   "BOOT3-0163": {
+    "present": true,
+    "cur_fo": "0xC480",
+    "exp_fo": "0xCC80",
+    "va": "0x0820C480",
+    "exp_va": "0x0820C480",
+    "note": "zero region 0x0820C480-0x0820C800"
+   }
+  },
+  "bytes": {
+   "CLK-0134": {
+    "path": "01_loader1.bin",
+    "off": "0xa3c",
+    "bytes": "9b070094",
+    "expect": "9b070094",
+    "ok": true,
+    "note": "A64 BL imm26=0x79B -> 0x0820023C+0x1E6C=0x082020A8",
+    "bl_target": "0x82020a8"
+   },
+   "SW4-0002": {
+    "path": "rtos.bin",
+    "off": "0x10a00",
+    "bytes": "f17fbfa9",
+    "expect": "f17fbfa9",
+    "ok": true,
+    "note": "stp x17,xzr,[sp,#-16]! = SVC vector entry"
+   },
+   "CLK-0136_wrong": {
+    "path": "01_loader1.bin",
+    "off": "0xb1f4",
+    "bytes": "06020094",
+    "expect": "06020094",
+    "ok": true,
+    "note": "current fo 0xB1F4 holds BL not adrp"
+   },
+   "CLK-0136_right": {
+    "path": "01_loader1.bin",
+    "off": "0xb9f4",
+    "bytes": "207a02b0",
+    "expect": "207a02b0",
+    "ok": true,
+    "note": "correct fo 0xB9F4 = adrp x0,#0xd150000"
+   },
+   "CLK-0137_wrong": {
+    "path": "01_loader1.bin",
+    "off": "0xb20c",
+    "bytes": "fbffff17",
+    "expect": "fbffff17",
+    "ok": true,
+    "note": "current fo 0xB20C holds b .-0x14"
+   },
+   "CLK-0137_right": {
+    "path": "01_loader1.bin",
+    "off": "0xba0c",
+    "bytes": "207a02b0",
+    "expect": "207a02b0",
+    "ok": true,
+    "note": "correct fo 0xBA0C = adrp x0,#0xd150000"
+   },
+   "BOOT3-0161_wrong": {
+    "path": "01_loader1.bin",
+    "off": "0x408",
+    "bytes": "00000000",
+    "expect": "00000000",
+    "ok": true,
+    "note": "current fo 0x408 all zero"
+   },
+   "BOOT3-0161_right": {
+    "path": "01_loader1.bin",
+    "off": "0xc08",
+    "bytes": "028080d2",
+    "expect": "028080d2",
+    "ok": true,
+    "note": "correct fo 0xC08 = mov x2,#0x400 (d2808002)"
+   },
+   "BOOT3-0163_wrong": {
+    "path": "01_loader1.bin",
+    "off": "0xc480",
+    "bytes": "c0035fd6",
+    "expect": "c0035fd6",
+    "ok": true,
+    "note": "current fo 0xC480 = ret"
+   },
+   "BOOT3-0163_right": {
+    "path": "01_loader1.bin",
+    "off": "0xcc80",
+    "bytes": "00000000",
+    "expect": "00000000",
+    "ok": true,
+    "note": "correct fo 0xCC80 zero region"
+   },
+   "VID2-0134": {
+    "path": "09_postboot3_r.bin",
+    "off": "0x53DB80",
+    "ascii": "VCL_ER VclSystemMuxManager::SetInitParam",
+    "ok": true,
+    "SetInitParamTSMux_at": null
+   },
+   "SEN-0028": {
+    "path": "rtos.bin",
+    "off": "0x135860",
+    "nbytes": 514,
+    "ok": true,
+    "first8": [
+     0,
+     140,
+     276,
+     406,
+     534,
+     654,
+     772,
+     878
+    ],
+    "min": 0,
+    "max": 3996
+   }
+  }
+ },
+ "batches": {
+  "09h_target": {
+   "n": 12,
+   "all_component": true,
+   "all_formula": true
+  },
+  "09m": {
+   "MISC-0061": {
+    "va": "0x1_1F06E5D0",
+    "pa": "0x4_1F06E5D0",
+    "ok": true
+   },
+   "MISC-0064": {
+    "va": "0x1_1EDD2590",
+    "pa": "0x4_1EDD2590",
+    "ok": true
+   },
+   "MISC-0065": {
+    "va": "0x1_1EDD2638",
+    "pa": "0x4_1EDD2638",
+    "ok": true
+   },
+   "MISC-0066": {
+    "va": "0x1_1EDD2660",
+    "pa": "0x4_1EDD2660",
+    "ok": true
+   },
+   "MISC-0111": {
+    "va": "0x1_1DF1DED8",
+    "pa": "0x4_1DF1DED8",
+    "ok": true
+   },
+   "MISC-0120": {
+    "va": "0x1_1EBBA5F0",
+    "pa": "0x4_1EBBA5F0",
+    "ok": true
+   },
+   "MISC-0122": {
+    "va": "0x1_1F06E5D0",
+    "pa": "0x4_1F06E5D0",
+    "ok": true
+   },
+   "MISC-0069": {
+    "va": "0x1_1E862F58",
+    "pa": "0x4_1E862F58",
+    "ok": true
+   }
+  },
+  "09o_rows": 275,
+  "09o_comp_app": 252,
+  "09o_reg11_nonempty": [],
+  "09o_reg_hex": [],
+  "09o_app_oob": [],
+  "09k": {
+   "rows": 55,
+   "ten_digit": [],
+   "va_pa_ok": 54
+  }
+ },
+ "delta_09j": {
+  "rows": 105,
+  "header_ok": true,
+  "rid_dup": [],
+  "wf": {
+   "WF04": 86,
+   "WF02": 19
+  },
+  "layer": {
+   "data": 50,
+   "driver": 17,
+   "chip": 10,
+   "boot": 23,
+   "board": 3,
+   "kernel": 1,
+   "container": 1
+  },
+  "empty_evidence": [],
+  "empty_meaning": [],
+  "empty_component": [
+   "PMU2-0150",
+   "PMU2-0155",
+   "PMU2-0156"
+  ],
+  "conf": {
+   "◆": 93,
+   "◇": 11,
+   "○": 1
+  },
+  "in_master": 105,
+  "mtime": "2026-12-07T08:07:53",
+  "with_va": 92,
+  "with_fo": 105,
+  "with_reg": 105,
+  "formula_bad": [
+   [
+    "PMU2-0143",
+    "0xAF0000",
+    "0x1_1D527000",
+    "0x11d526000"
+   ]
+  ],
+  "formula_bad_n": 1
+ },
+ "sample": {
+  "n": 320,
+  "seed": 20261207,
+  "alloc": {
+   "00-base\\rows.csv": 8,
+   "09d-boot\\rows.csv": 11,
+   "09m-misc\\rows.csv": 8,
+   "01-container-boot\\rows.csv": 8,
+   "08a-pmic\\rows.csv": 8,
+   "09k-awb\\rows.csv": 8,
+   "09j-pmic\\rows.csv": 8,
+   "02-hw\\rows.csv": 24,
+   "08b-clock\\rows.csv": 8,
+   "03-sensor-isp\\rows.csv": 12,
+   "09o-sensor\\rows.csv": 11,
+   "04-af\\rows.csv": 8,
+   "08e-awb\\rows.csv": 8,
+   "09e-af\\rows.csv": 14,
+   "09n-exif\\rows.csv": 9,
+   "05-media\\rows.csv": 24,
+   "08g-exif\\rows.csv": 8,
+   "08f-video\\rows.csv": 8,
+   "09g-video\\rows.csv": 8,
+   "09h-audio\\rows.csv": 10,
+   "08c-audio\\rows.csv": 8,
+   "06-io\\rows.csv": 8,
+   "09f-io\\rows.csv": 10,
+   "09a-storage\\rows.csv": 11,
+   "08d-usb\\rows.csv": 8,
+   "09i-usb\\rows.csv": 8,
+   "07-sw\\rows.csv": 25,
+   "09l-sw\\rows.csv": 12,
+   "09b-linux\\rows.csv": 11,
+   "09c-update\\rows.csv": 8
+  },
+  "verdict_counts": {
+   "MIXED": 73,
+   "NA": 56,
+   "HIT": 190,
+   "FAIL": 1
+  },
+  "by_dir": {
+   "00-base|MIXED": 8,
+   "01-container-boot|MIXED": 2,
+   "01-container-boot|NA": 6,
+   "02-hw|HIT": 11,
+   "02-hw|NA": 5,
+   "02-hw|MIXED": 8,
+   "03-sensor-isp|HIT": 11,
+   "03-sensor-isp|MIXED": 1,
+   "04-af|HIT": 7,
+   "04-af|NA": 1,
+   "05-media|MIXED": 10,
+   "05-media|NA": 2,
+   "05-media|HIT": 12,
+   "06-io|NA": 8,
+   "07-sw|NA": 11,
+   "07-sw|HIT": 14,
+   "08a-pmic|HIT": 8,
+   "08b-clock|NA": 2,
+   "08b-clock|HIT": 6,
+   "08c-audio|HIT": 8,
+   "08d-usb|NA": 3,
+   "08d-usb|HIT": 2,
+   "08d-usb|MIXED": 3,
+   "08e-awb|HIT": 7,
+   "08e-awb|NA": 1,
+   "08f-video|HIT": 4,
+   "08f-video|NA": 1,
+   "08f-video|MIXED": 3,
+   "08g-exif|HIT": 7,
+   "08g-exif|FAIL": 1,
+   "09a-storage|MIXED": 9,
+   "09a-storage|HIT": 2,
+   "09b-linux|NA": 3,
+   "09b-linux|MIXED": 8,
+   "09c-update|HIT": 5,
+   "09c-update|NA": 3,
+   "09d-boot|MIXED": 1,
+   "09d-boot|HIT": 8,
+   "09d-boot|NA": 2,
+   "09e-af|HIT": 12,
+   "09e-af|NA": 2,
+   "09f-io|MIXED": 6,
+   "09f-io|NA": 4,
+   "09g-video|HIT": 6,
+   "09g-video|MIXED": 2,
+   "09h-audio|HIT": 10,
+   "09i-usb|MIXED": 6,
+   "09i-usb|HIT": 2,
+   "09j-pmic|HIT": 7,
+   "09j-pmic|NA": 1,
+   "09k-awb|HIT": 8,
+   "09l-sw|HIT": 9,
+   "09l-sw|NA": 1,
+   "09l-sw|MIXED": 2,
+   "09m-misc|HIT": 5,
+   "09m-misc|MIXED": 3,
+   "09n-exif|HIT": 9,
+   "09o-sensor|HIT": 10,
+   "09o-sensor|MIXED": 1
+  }
+ },
+ "coverage": {
+  "WF01": {
+   "rows": 208,
+   "coord": 200,
+   "diamond": 207
+  },
+  "WF02": {
+   "rows": 316,
+   "coord": 239,
+   "diamond": 300
+  },
+  "WF03": {
+   "rows": 194,
+   "coord": 191,
+   "diamond": 182
+  },
+  "WF04": {
+   "rows": 615,
+   "coord": 578,
+   "diamond": 563
+  },
+  "WF05": {
+   "rows": 905,
+   "coord": 901,
+   "diamond": 528
+  },
+  "WF06": {
+   "rows": 66,
+   "coord": 51,
+   "diamond": 56
+  },
+  "WF07": {
+   "rows": 507,
+   "coord": 450,
+   "diamond": 426
+  },
+  "WF08": {
+   "rows": 335,
+   "coord": 307,
+   "diamond": 304
+  },
+  "WF09": {
+   "rows": 589,
+   "coord": 504,
+   "diamond": 563
+  },
+  "WF10": {
+   "rows": 672,
+   "coord": 667,
+   "diamond": 464
+  },
+  "WF11": {
+   "rows": 401,
+   "coord": 383,
+   "diamond": 369
+  },
+  "WF12": {
+   "rows": 436,
+   "coord": 374,
+   "diamond": 420
+  },
+  "WF13": {
+   "rows": 393,
+   "coord": 314,
+   "diamond": 352
+  },
+  "WF14": {
+   "rows": 1550,
+   "coord": 1534,
+   "diamond": 1548
+  },
+  "WF15": {
+   "rows": 328,
+   "coord": 171,
+   "diamond": 319
+  },
+  "WF16": {
+   "rows": 189,
+   "coord": 149,
+   "diamond": 158
+  },
+  "WF17": {
+   "rows": 130,
+   "coord": 92,
+   "diamond": 124
+  }
+ },
+ "compliance": {
+  "fingerprints_present": 0,
+  "modelcode_hits": 0,
+  "family_token_hits": 0,
+  "keytoken_hits": 0,
+  "32hex": 0,
+  "serial_like": 0
+ }
+}

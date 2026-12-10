@@ -54,3 +54,6 @@ credentials*
 .idea/
 *.swp
 .DS_Store
+
+# 443 交付包：真机寄存器页 dump（每个 1 KiB，合计约 45 KB）属于交付内容本身
+!delivery/443-S5M2X_V27-20261207/**/*.bin

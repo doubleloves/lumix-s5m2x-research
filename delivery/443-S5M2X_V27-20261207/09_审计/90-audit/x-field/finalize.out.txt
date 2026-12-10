@@ -1,0 +1,3 @@
+﻿conflicts 48 [(('synonym_diff_name', 'P3'), 22), (('non_field_identity', 'P3'), 5), (('level_confusion', 'P3'), 4), (('synonym_diff_name', 'P2'), 3), (('same_addr_diff_name', 'P1'), 2), (('semantic_conflict', 'P1'), 2), (('address_discrepancy', 'P1'), 2), (('homonym_diff_meaning', 'P2'), 2), (('level_confusion', 'P2'), 2), (('semantic_conflict', 'P2'), 1), (('unit_conflict', 'P2'), 1), (('duplicate_write', 'P3'), 1), (('unit_conflict', 'P3'), 1)]
+seed rows 261 [('伪冲突-同义复述', 116), ('伪冲突-同址多结构/多点写', 47), ('伪冲突-结构体多字段', 34), ('伪冲突-一指令写多址', 24), ('候选-同名不同义（待人工）', 19), ('伪冲突-非字段标签', 9), ('伪冲突-同寄存器多字段/多实例', 6), ('伪冲突-DTB reg 单元', 5), ('伪冲突-同义名写法', 1)]
+wrote section.md 57 lines-ish

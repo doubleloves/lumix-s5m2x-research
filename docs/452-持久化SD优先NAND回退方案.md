@@ -311,17 +311,17 @@ policy=1 是持久状态，不是一次性开关。
 
 ### 5.5 离线打一个自签 `.upd`（不碰相机）
 
-工具：`D:\lumix\work\upd_tools\`（`upd_tool.py` / `lumix_aes5.py` / `gzip_img.py` / `lz4_pr.py`）。
+工具：`work\upd_tools\`（`upd_tool.py` / `lumix_aes5.py` / `gzip_img.py` / `lz4_pr.py`）。
 
 ```powershell
-$py  = "D:\lumix\.venv\Scripts\python.exe"
-$T   = "D:\lumix\work\upd_tools\upd_tool.py"
-$KEY = "D:\lumix\analysis\keys\KEY_DC-S5M2X.txt"   # 只在本地运行时读，不打印、不写进输出
-$V27 = "D:\lumix\S5m2XV27\S5m2XV27.bin"
+$py  = ".venv\Scripts\python.exe"
+$T   = "work\upd_tools\upd_tool.py"
+$KEY = "analysis\keys\KEY_DC-S5M2X.txt"   # 只在本地运行时读，不打印、不写进输出
+$V27 = "S5m2XV27\S5m2XV27.bin"
 
 # 1) 看包 / 全量校验 / 拆成明文
 & $py $T check   $V27 --key-file $KEY
-& $py $T unpack  $V27 "D:\lumix\work\upd_tools\out\v27_plain"
+& $py $T unpack  $V27 "work\upd_tools\out\v27_plain"
 
 # 2) 只替换 program #2 的 U-Boot（子范围包的记录已由 work/sdbootreview 构建好）
 #    logical = 0x225C00, size = 0x4B800 (309,248 B), flags = 3

@@ -1,0 +1,43 @@
+item,address_or_value,evidence,confidence,notes
+RTOS_FILE,rtos.bin 1726976 B (0x1A5A00),work/unpacked/rtos/rtos.bin,◆,SMP T-Kernel 1.00.01
+PROGRAM0_SLICE,05_program.bin offset 0x200 len 0x1A5A00,byte-exact full match: 05_program.bin[0x200:0x1A5A00+0x200] == rtos.bin,◆,rtos.bin is program#0 without container header
+RTOS_LOAD_PA,0x40F926000,work/unpacked/rtos/README.md; entry mrs mpidr_el1,◆,DRAM base 0x4_00000000 + 0xF926000
+RTOS_VA_BASE,0x10F926000,descriptor_objects.csv: va - off = 0x10F926000 for every row (e.g. JPEG off 0xa463c va 0x10f9ca63c),◆,VA = 0x10F926000 + file_off; PA = VA + 0x3_00000000
+VBAR_EL1,0x10F936800,README: vbar = 0x000000010F936800 = base + 0x10800,◆,vector table at file 0x10800
+VECTOR_ENTRY,file 0x10800,first insn b +0x200 (0x14000080),◆,only first vector slot used
+R_RCM_NAME_TABLE,file 0x18D008..0x18DD1E; 67 entries x 0x32,fixed-stride packed names; first R_RCM_RCM_ON; last R_RCM_RCM_SRAM_CE,◆,"name-only table; NO function pointers, NO IDs between entries"
+R_RCM_XREF,0,ADRP+ADD xref to VA 0x10FAB3008 = 0; no ADRP page target 0x10FAB3000,◆,"debug/trace name table, not a dispatch table"
+R_RCM_REG_CTRL,RCM_ON / RCM_MODE / RCM_SOFTRESET / RCM_ABORT / RCM_STATUS / RCM_IN_SFT,name table entries 0-7,◆,enable/mode/reset/status
+R_RCM_REG_CODEC,RCM_DEC_START / RCM_DEC_FMT8BIT / RCM_ENC_TOTAL_SIZE / RCM_DEC_TOTAL_SIZE,name table,◆,"decode start, 8-bit format, bitstream total size"
+R_RCM_REG_ADDR,RCM_START_WADDR_L/_H / RCM_START_RADDR_L/_H / RCM_LINE_OFFSET_L/_H / RCM_OFFSET,name table,◆,32-bit address written as low/high pair
+R_RCM_REG_WINDOW,RCM_HSTART / RCM_HSIZE / RCM_VSTART / RCM_VSIZE,name table,◆,picture window
+R_RCM_REG_HUFF,RCM_HUFF_0..16 / RCM_HUFF_CLIP,file 0x18D4B8..0x18D80A,◆,17 Huffman entries + clip
+R_RCM_REG_GM,RCM_GM_1..5 / RCM_GM_SLOPE_0..5 / RCM_GM_CLIP,file 0x18D198..0x18D3BE,◆,gamma/quant table registers
+R_RCM_REG_INIT,RCM_INIT_VAL_0..3,file 0x18D3F0..0x18D486,◆,initial values
+R_RCM_REG_IRQ,RCM_IRQ_STATUS / RCM_IRQ_RAW / RCM_IRQ_CLR / RCM_IRQ_EN,entries 57-60 (file 0x18DB2A..0x18DBF2),◆,interrupt status/raw/clear/enable
+R_RCM_REG_CLK,RCM_CLKCFG_AXI / RCM_CLKCFG_RCM / RCM_CLKCFG_RCM_ENC / RCM_CLKCFG_RCM_DEC,entries 61-64 (file 0x18DBF2..0x18DCBA),◆,separate encoder/decoder clock gates
+R_RCM_REG_SRAM,RCM_SRAM_SLP / RCM_SRAM_CE,entries 65-66 (file 0x18DCBA..0x18DD1E),◆,SRAM sleep/clock-enable
+R_RCM_REG_AXI_ERR,RCM_AXIW_ERR / RCM_AXIR_ERR,entries 55-56 (file 0x18DAC6..0x18DB2A),◆,AXI write/read error status
+RCM_DRIVER_ENTRY,not resolved,name table has no pointers; service dispatch is ID-based; no static entry found in 20-min box,○,next step: find ID table consumer / tk_def_int
+MCEIS_TABLE,file 0xA58B0..0xA5C48; 24 x 0x28,MCEIS0..MCEIS23 records,◆,24 objects
+MCEIS_RECORD_LAYOUT,+0x00 class=0x41; +0x04 0x1000; +0x08 0x80; +0x0C 0; +0x10 name[8]; +0x18 id,逐字段 u32/u64 dump,◆,MCEIS0 id=0x1E(30); MCEIS1 id=0x1F(31); ... MCEIS23 id=0x35(53)
+MCEIS_HANDLER_PTR,none in record,all 0x28 bytes accounted: class/constants/name/id/zeros,◆,handler registered separately by ID
+MCEIS_XREF,0,ADRP+ADD xref to VA 0x10F9CB8B0 = 0; no page target 0x10F9CB000,◆,table consumed by generic kernel object/index code
+MCEIS_ID_RANGE,30..53 (0x1E..0x35),computed from record +0x18 fields,◆,interrupt source IDs
+ADRP_TOTAL_RTOS,5804 instr / 544 pages,linear ADRP scan over 1726976 B,◆,"5065 in-image (87.3%), 428 out-of-image pages"
+MMIO_0x16000000_ADRP,0,no ADRP page in 0x16000000..0x17FFFFFF,◆,same negative as postboot3
+MMIO_0x1F000000_ADRP,0,no ADRP page in 0x1F000000..0x1FFFFFFF,◇,
+MMIO_MOVZ_SCAN,0 in 0x16/0x1F windows,movz/movk reconstruction: only 0x2940000/0x3950000/0x6940000/0x7950000 (code offsets),◆,no 0x16xxxxxx immediate built
+MMIO_LITERAL_0x16640000,9 hits = FALSE POSITIVE,all 9 are BL instruction encodings; verified in rtos.dis e.g. 0x40f93d660 (16640000  b 0x40923d660),◆,do not cite as address
+ADRP_OUT_0x117D29000,81,out-of-image ADRP top page; file ex 0x1D9BC,◇,"other module/DSP address, not 0x16 peripheral"
+ADRP_OUT_0x111F96000,31,file ex 0x1721C,◇,other module/DSP address
+ADRP_OUT_0x111F94000,27,file ex 0x17298,◇,other module/DSP address
+ADRP_OUT_0x117D28000,27,file ex 0x1730C,◇,other module/DSP address
+ADRP_OUT_0x1150C4000,14,file ex 0x655CC,◇,other module/DSP address
+NOC_STR_IM_NoC_Open,file 0xAE650,string in rtos.bin,◆,NoC runtime mapping API present
+NOC_STR_IM_NoC_Set_Addr_Range,file 0xAE870,string,◆,address range set at runtime -> no compile-time MMIO base
+NOC_STR_IM_NoC_Set_Bank,file 0xAE860,string,◆,bank switch
+NOC_STR_get_noc_bank_reg,file 0xAE818,string,◆,bank register readback
+IPCU_COUNT,IPCU substring 148,regex count over rtos.bin,◆,IPCU inter-processor unit used heavily
+RCM_ACCESS_MODE,"RTOS owns RCM/MCE names + interrupt objects; MMIO window is runtime NoC-mapped, not a static constant",(a) 67 R_RCM register names in rtos.bin; (b) 24 MCEIS IDs 30..53; (c) zero 0x16/0x1F constants in both rtos and postboot3; (d) IM_NoC_Set_Addr_Range / Set_Bank / get_noc_bank_reg strings,◇,RTOS is the register-writing side; base must come from NoC bank config or runtime trace
+JPEGC_OFFSET_UNRESOLVED,0x674740,rtos_descriptor_tables.csv row offset=0x674740 > rtos.bin size 0x1A5A00,○,CSV offset does not map into rtos.bin; needs container-base clarification - not used
