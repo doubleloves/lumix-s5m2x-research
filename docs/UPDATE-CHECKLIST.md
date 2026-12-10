@@ -23,9 +23,9 @@ python3 work/publish/publish.py status
 
 | 类型 | 替换为 |
 |---|---|
-| 本机盘符路径 `D:\lumix\...` | 去掉前缀 → 相对路径；裸目录名写 `<workdir>` |
-| 构建机用户名 `maeda` / `tange` / `nakayama` | `<build-user>` |
-| 私有仓库名 `lumix-s5iix-research(-main)` | `外部同机型研究` |
+| 本机盘符路径（`X:\...\` 形式） | 去掉前缀 → 相对路径；裸目录名写 `<workdir>` |
+| 构建机用户名（内核 `Linux version` 串里的 `<user>@<host>`） | `<build-user>` |
+| 外部私有仓库名（任何 `<private-repo>` 形式标识） | `外部同机型研究` |
 | 公网 IPv4 / 口令 / token | `<emulator-host>` / 不出现 |
 | AES 密钥本体 | 不出现，只留 SHA-256 前 8 位指纹 |
 
