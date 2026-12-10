@@ -552,7 +552,7 @@ Linux / rootfs / `program` 砖有一条 RTOS 早期的原厂 `.upd` 全分区通
 | 2026-12-10 | 443 交付包（238 文件 / 约 30 MB） | **443 全量资料入库** `delivery/443-S5M2X_V27-20261207/`：4.8 万行完整版（含 2026-12-09 §117 运行期业务流程）、8022 行总表 xlsx、17 工作流交互图谱 HTML、QA/审计 CSV、13 版 eep 差分表与真机寄存器页 dump（43 个 1 KiB）；`docs/443` 加完整版指针。发布版脱敏本机路径、构建机用户名与外部来源标识，密钥本体 0 命中。 | `99f7ad7` |
 | 2026-12-10 | 撤下 docs/01–21（21 份） | 早期英文专题从公开树移除，46 处引用改指中文报告（132/128/183/137/131/130/136/145/210/204/453/161/156）；`docs/README` 未收录说明记录撤下；`UPDATE-CHECKLIST` 增“第 0 步：同步与脱敏三查”。 | `1ea5a33` |
 | 2026-12-10 | 53 份漂移报告回填 | `analysis/` 比 `docs/` 新的 53 份全部重新脱敏同步（盘符/构建账号/外部材料名/密钥路径/代理出口 IP 已泛化）；`docs/INDEX` 报告大小与总数重算；扫描 CLEAN、`.md` 断链 0。 | `2796d7f` |
-| 2026-12-10 | af-research 全集 + AI 识别全景 | `af-research/af-global/` 51 份框架文档、`af-research/docs/` 对焦系列（含 14/16/18–27、534/536）、`af-research/visual/`、`research/` 调研笔记；`ai-recognition/` 470–490（含合订本 589 KB、5 张 xlsx、4 张图谱、sections/data/tools）；`517-外置AI识别-总方案.md`。已脱敏并 0 断链。 | `PENDING` |
+| 2026-12-10 | af-research 全集 + AI 识别全景 | `af-research/af-global/` 51 份框架文档、`af-research/docs/` 对焦系列（含 14/16/18–27、534/536）、`af-research/visual/`、`research/` 调研笔记；`ai-recognition/` 470–490（含合订本 589 KB、5 张 xlsx、4 张图谱、sections/data/tools）；`517-外置AI识别-总方案.md`。已脱敏并 0 断链。 | `a62fb45` |
 
 ---
 
