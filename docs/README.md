@@ -419,7 +419,7 @@ squashfs 解树、Capstone 反汇编、逐字节差分），辅以有限的**只
 
 | 目录 | 内容 |
 |---|---|
-| [`af-research/`](af-research/) | 对焦项目全集：000–004b 主报告 + [`af-global/`](af-research/af-global/)（51 份：框架、照片/视频链路、松下/索尼/尼康对比、优化方案、复核台账）+ [`docs/`](af-research/docs/)（对焦系列 14/16/18–27、221/222/226/227、534/536、research 调研笔记）+ [`visual/`](af-research/visual/) 2 张图 + `tools/` 只读脚本 + `evidence/` |
+| [`af-research/`](af-research/) | 对焦项目全集：000–004b 主报告 + [`af-global/`](af-research/af-global/)（51 份：框架、照片/视频链路、松下/索尼/尼康对比、优化方案、复核台账）+ [`docs/`](af-research/docs/)（对焦系列 14/16/18–27、221/222/226/227、534/536、research 调研笔记）+ [`visual/`](af-research/visual/) 2 张图 + `tools/` 只读脚本 + `evidence/` + `work/` 纯文本证据（127 份 md/txt/csv，1.6 MB；不含固件与第三方代码） |
 | [`ai-recognition/`](ai-recognition/) | AI 识别全景 470–490：端到端流水线、模型本体、算力延迟、准确度、训练配方、自研路线、交接链路、失败闭环、人脸/认人、优化路线；含 **589 KB 合订本**、5 张 XLSX 数据表、4 张图谱 HTML、`sections/`、`data/`、`tools/` |
 | [`517-外置AI识别-总方案.md`](517-外置AI识别-总方案.md) | 外挂 AI 对焦总方案：合并 R14–R27 与 af-global 12/32/33，结论「外部 AI 决定对谁、相机原生 AF 决定对准」 |
 

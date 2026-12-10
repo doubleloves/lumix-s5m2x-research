@@ -1,0 +1,14 @@
+vendor,model,firmware_version,download_url,tool,result,bytes,notes
+Sony,ILCE-7M3,4.04,https://support.d-imaging.sony.co.jp/download/NEX/NX91cbfdec/Update_ILCE7M3V404.exe?fm=cn,fwtool.py,FAILED,339275208,Unknown exe file: new installer wrapper; encrypted overlay after PE end 0x71200 (entropy 8.0 at 0x72000); no recognizable FirmwareData/FDAT/LZH/WinZip header
+Sony,ILCE-7M3,3.00,https://support.d-imaging.sony.co.jp/download/NEX/xCs3Leaf5c/Update_ILCE7M3V300.exe?fm=cn,fwtool.py,OK,306089168,Unpacked firmware.tar + updater.img; av-cam.bin 18276180 B
+Sony,ILCE-7C,2.03,https://support.d-imaging.sony.co.jp/download/NEX/dnd0aa5880/Update_ILCE7CV203.exe?fm=cn,fwtool.py,NOT_TESTED,,Public A7C research: CXD90045 key; model id 0x91030019; av-cam.bin 17 MB; same load address / IMX410 driver
+Sony,ILCE-7M4,6.02,https://www.sony.com.my/electronics/support/e-mount-body-ilce-7-series/ilce-7m4m/software/00280504,fwtool.py PR 52,NOT_TESTED,,CXD90057 support in PR 52; A7 IV is 33MP NOT IMX410
+Sony,ILCE-7RM5,4.00,public report,fwtool.py PR 52,OK_PUBLIC,~755MB,736841 encrypted blocks; 1098 files; CXD90057 + 4x Cortex-A35
+Sony,ILCE-7SM3,5.01,public report,fwtool.py PR 52,OK_PUBLIC,,Static audit; FDAT/CRC/SSH key; not device compromise
+Nikon,Z6,3.80,https://download.nikonimglib.com/archive7/QNX5D00WpAEr07O7lHz19XvAAS75/Z_6_0380.bin,nikon-fw-key-tool,OK,34923366,Decrypted + CRC verified; eg1620_038000.bi 33502842 B
+Nikon,Z6II,1.70,https://download.nikonimglib.com/archive7/TA5Az00xnwoL07w7EnS20bcKMh85/Z6_2_0170.bin,nikon-fw-key-tool,OK_KEY_INPUT,49002888,Key recovery input; 5 module entries / 4 chained
+Nikon,Z7II,1.70,https://download.nikonimglib.com/archive7/G3fi900RGy4W07tdaO920cp0BB90/Z7_2_0170.bin,nikon-fw-key-tool,OK_KEY_INPUT,48494024,Key recovery input
+Nikon,Z50,2.60,https://download.nikonimglib.com/archive7/k7ynp00nJpV907gC0Ze18sjuN270/Z_50_0260.bin,nikon-fw-key-tool,OK_KEY_INPUT,31972272,Key recovery input
+Nikon,Z8,3.12,https://download.nikonimglib.com/archive8/WphVA00IXlZ207yYdC469xBXwm46/Z_8_0312.bin,nikon-fw-key-tool,OK_KEY_INPUT,99051117,Key recovery input; hash not in whitelist but used; 256/256 T3
+Nikon,Zf,3.01,https://download.nikonimglib.com/archive8/Z64aC00HCxRP07O03Ud60YfpHh56/Z_f_0301.bin,nikon-fw-key-tool,UNSUPPORTED,,New scheme unsupported
+Nikon,D780,1.21,https://download.nikonimglib.com/archive8/btJvH00aOPQ207vu5pr65DVrOU45/D780_0121.bin,nikon-fw-key-tool,UNSUPPORTED,~35.98MB,Tool does not list D780

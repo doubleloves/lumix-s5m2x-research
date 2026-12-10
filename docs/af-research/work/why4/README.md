@@ -1,6 +1,6 @@
 # why4 · 「四个为什么」产物说明
 
-对应报告：`../../003-四个为什么.md`
+对应报告：`af-research\docs\003-四个为什么.md`
 
 | 文件 | 内容 |
 |---|---|
@@ -25,11 +25,11 @@
 
 ```powershell
 # 1) eSM42 的 SDM = 18（0x12）；mode18 = 3042x1718 h=2 v=2；mode23 = 6084x1352 h=1 v=3
-python -c "import struct;d=open(r'local-work/compress_pr_app.bin','rb').read();print(hex(struct.unpack_from('<I',d,0x209E8B8)[0]));print([struct.unpack_from('<H',d,0x20C3960+o)[0] for o in (0x14,0x1a,0x24,0x26)]);print([struct.unpack_from('<H',d,0x20C3420+o)[0] for o in (0x14,0x1a,0x24,0x26)])"
+python -c "import struct;d=open(r'work/compress_pr_app.bin','rb').read();print(hex(struct.unpack_from('<I',d,0x209E8B8)[0]));print([struct.unpack_from('<H',d,0x20C3960+o)[0] for o in (0x14,0x1a,0x24,0x26)]);print([struct.unpack_from('<H',d,0x20C3420+o)[0] for o in (0x14,0x1a,0x24,0x26)])"
 
 # 2) 两处补丁字节
-python -c "import struct;d=open(r'local-work/compress_pr_app.bin','rb').read();print(hex(struct.unpack_from('<I',d,0x38A078)[0]),hex(struct.unpack_from('<I',d,0x38811C)[0]))"
+python -c "import struct;d=open(r'work/compress_pr_app.bin','rb').read();print(hex(struct.unpack_from('<I',d,0x38A078)[0]),hex(struct.unpack_from('<I',d,0x38811C)[0]))"
 
 # 3) S1R2 也有 13×5（找到 sub w0,w0,#6 的位置）
-python -c "import struct;d=open(r'local-work/afcompare\s1r2_pr_V16.bin','rb').read();i=d.find(struct.pack('<I',0x51001800));print(hex(i),hex(i+0x11D3D6000))"
+python -c "import struct;d=open(r'work/afcompare/s1r2_pr_V16.bin','rb').read();i=d.find(struct.pack('<I',0x51001800));print(hex(i),hex(i+0x11D3D6000))"
 ```

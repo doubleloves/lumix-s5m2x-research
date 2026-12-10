@@ -1,4 +1,4 @@
-00389c48: ldr     w1, [x1, #0x6ec]                            
+﻿00389c48: ldr     w1, [x1, #0x6ec]                            
 00389c4c: str     w1, [x0, #0xd4]                             
 00389c50: ldr     x0, [x19, #0xef8]                           
 00389c54: ldrb    w1, [x0, #0x6d]                             

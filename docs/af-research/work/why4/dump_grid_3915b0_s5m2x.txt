@@ -1,4 +1,4 @@
-003915b0: and     w0, w0, #0xff                               
+﻿003915b0: and     w0, w0, #0xff                               
 003915b4: and     w1, w1, #0xff                               
 003915b8: and     w4, w4, #0xffff                             
 003915bc: and     w5, w5, #0xffff                             

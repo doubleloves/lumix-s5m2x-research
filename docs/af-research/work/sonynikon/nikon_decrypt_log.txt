@@ -1,0 +1,31 @@
+Nikon Z6 3.80 decryption log (summary; no keys stored)
+======================================================
+
+Input images used for XOR table recovery:
+  Z_6_0380.bin    34,923,366 B
+  Z6_2_0170.bin   49,002,888 B
+  Z7_2_0170.bin   48,494,024 B
+  Z_50_0260.bin   31,972,272 B
+  Z_8_0312.bin    99,051,117 B
+
+Coverage:
+  2 images: 224 / 256 T3 blocks
+  4 images: 249 / 256 T3 blocks
+  5 images: 256 / 256 T3 blocks
+  T2 256/256, T3 256/256
+
+Z6 3.80 module table (decrypted):
+  ex1620_037000.bi   off=0x000000B0 len=0x00080002
+  _tpj01_v140.bin    off=0x000800B2 len=0x0000E002
+  eg1620_038000.bi   off=0x0008E0B4 len=0x01FF367A   (33,502,842 B)
+  vr1620_010200.bi   off=0x0208172E len=0x000CCC08
+
+Validation:
+  4 module CRCs + package CRC verified.
+
+Notes:
+  - The XOR key material was deleted after analysis.
+  - The decrypted image and eg module were deleted after extracting the
+    AF tag table/PDAF dump offsets recorded in ../af_addresses.md.
+  - Official firmware packages remain in this directory for reproducibility;
+    they are publicly downloadable from the URLs in evidence.csv.

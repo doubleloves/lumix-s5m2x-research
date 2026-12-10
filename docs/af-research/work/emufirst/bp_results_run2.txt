@@ -1,0 +1,8 @@
+# run2 (2026-12-02 ~21:5x) -- after passing first-boot setup, page 0x1001
+# gdbstub 12403, bpstep.py z0->s->Z0, 3 s per address
+0x11CD75920  0x33F920 DFD per-frame service   hits=14-15  ~4.6/s
+0x11CDAA450  0x374450 DFD availability        hits=0      0/s
+0x11CDC3EF0  0x38DEF0 AF executor             hits=0      0/s
+0x11D36FF40  0x939F40 frame loop              hits=14     ~4.6/s
+0x11DA79620  IAFPTSK entry                   hits=0      0/s
+0x11D5E659C  idle loop (control)             hits=111    ~36.8/s

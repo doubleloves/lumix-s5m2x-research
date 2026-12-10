@@ -1,4 +1,4 @@
-00346c40: udiv    w24, w1, w2                                 
+﻿00346c40: udiv    w24, w1, w2                                 
 00346c44: asr     w20, w20, w3                                
 00346c48: and     w20, w20, #0xffff                           
 00346c4c: udiv    w20, w20, w2                                
