@@ -18,7 +18,7 @@ card).
 ## Common conventions
 
 * **No tool writes flash.** The write primitive is described in
-  [`docs/03`](../docs/03-arbitrary-flash-write.md) at the format level; the packaging tool
+  [183](../docs/183-我们的跳过验签方法.md) at the format level; the packaging tool
   deliberately stops at repacking.
 * **No firmware is bundled.** Bring your own official package (for `updfmt`) or your own
   card image (for `exfat`/`pico`).

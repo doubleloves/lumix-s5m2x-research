@@ -71,7 +71,7 @@ The `.bin` update package (`UPD\0`) wraps a 0x200-byte header, a 58-entry direct
 components. 43 of them are wrapped in a **5-round AES-128-CBC** variant; the rest are plaintext. What
 matters is that the updater **decrypts before writing**: the flash itself holds plaintext. That is why an
 unencrypted component (`flags = 2`) can be written to any address without ever knowing the AES key.
-→ [docs/01](docs/01-firmware-container.md), [docs/02](docs/02-flash-layout.md), [docs/127](docs/127-AES密钥收编与组件重建.md)
+→ [132](docs/132-全固件解包索引.md), [128](docs/128-program结构与rootfs分析.md), [docs/127](docs/127-AES密钥收编与组件重建.md)
 
 ### 3.2 A one-byte policy flag gates the signature check — and a service menu writes it
 
@@ -89,7 +89,7 @@ Each 92-byte directory entry has a `logical` field at `+0x14`, which the updater
 flash address**. Change it, keep `flags = 2`, recompute the entry's SHA-256 over the new payload, fix the
 version words and the container CRC32, and the camera will write your bytes to that address. Verified both
 ways: a 64 KiB region turned 100 % `0xFF`, and restoring the original dump produced a **0-byte diff**.
-→ [docs/03](docs/03-arbitrary-flash-write.md)
+→ [183](docs/183-我们的跳过验签方法.md)
 
 ### 3.4 The complete answer to "why did image quality get worse"
 
@@ -266,7 +266,7 @@ gated on lens type/capability.
 `ipcufs` is the only live Linux↔RTOS channel; all 24 `/dev/snrtos*` nodes are `status = "disabled"` in the
 product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the service-mode personality
 (`0x2370`). The `0x9108` capability surface is exactly 151 objects, no more.
-→ [docs/07](docs/07-ptp-capabilities.md), [docs/10](docs/10-ipc-surface.md), [docs/11](docs/11-service-mode.md)
+→ [131](docs/131-当前能力全面盘点.md), [145](docs/145-icc与usb_mem设备审计.md), [210](docs/210-服务模式与易失RAM补丁操作手册.md)
 
 ### 3.12 Batch 4: EL3, SMC, and where the memory actually is
 
@@ -458,7 +458,7 @@ product DTS; the `pvc_mass_storage` gadget (PID `0x2834`) never matches the serv
 | API restrictions | n/a — it does not go through the API | **bypassed** — `0x9403` returns `0x201D`, the import returns `0x2001` |
 | Coverage | n/a | **the blob's fields only** — AF mode and drive mode diff 0 bytes |
 | Risk | **brick** if the target is on the boot path | settings corruption only |
-| Detail | [03](docs/03-arbitrary-flash-write.md), [183](docs/183-我们的跳过验签方法.md) | [17](docs/17-config-export-import.md), [21](docs/21-config-write-bypass.md) |
+| Detail | [183](docs/183-我们的跳过验签方法.md), [183](docs/183-我们的跳过验签方法.md) | [130](docs/130-松下固件猎奇发现录.md), [156](docs/156-隐藏色彩与服务菜单.md) |
 
 A is a general-purpose writer behind a high barrier. B is a low-barrier writer confined to one partition —
 it cannot name an address, cannot touch `eep_fix`/`program`, and cannot read flash. Neither primitive reads
@@ -479,7 +479,7 @@ command handler, not in the settings store.**
 
 Two more are **not in the blob at all**: AF mode (`0x02000071`) and drive mode (`0x02000081`) produce a
 0-byte diff when changed in the menu. The config partition is a *subset* of the camera's settings.
-→ [docs/21](docs/21-config-write-bypass.md)
+→ [156](docs/156-隐藏色彩与服务菜单.md)
 
 ### 4.1 Remaining directions
 
@@ -487,11 +487,11 @@ One piece is missing, and every live path ends at it — **a read primitive**.
 
 | # | Direction | Why it is still open | Detail |
 |---|---|---|---|
-| 1 | **Direct I/O trigger** | the only known route to arbitrary physical read; blocked by the camera's format-first USB admission | [05](docs/05-direct-io-backdoor.md) |
-| 2 | **`ptpip` 15740 pre-auth overflow** | single packet, `packet_length − 0x1C` into a 220-byte BSS buffer | [19 §4](docs/19-s5-userspace-reverse.md) |
-| 3 | **Finish the settings map** | the bypass works and five fields are proven; exposure range is unmapped | [21 §8](docs/21-config-write-bypass.md) |
+| 1 | **Direct I/O trigger** | the only known route to arbitrary physical read; blocked by the camera's format-first USB admission | [135](docs/135-松下固件猎奇发现录II.md) |
+| 2 | **`ptpip` 15740 pre-auth overflow** | single packet, `packet_length − 0x1C` into a 220-byte BSS buffer | [137](docs/137-内核与模块深度分析.md) |
+| 3 | **Finish the settings map** | the bypass works and five fields are proven; exposure range is unmapped | [156](docs/156-隐藏色彩与服务菜单.md) |
 | 4 | **Blind `program` tail write** | needs a verified dump first — and there is **no recovery channel** (§3.5) | [175](docs/175-真机改动变砖风险评估.md) |
-| 5 | **The 78 untested opcodes** | `0x9423`, `0x9607`, `0x9902`–`0x9904`, `0x9922`–`0x9924` | [15 §7](docs/15-ptp-opcode-map.md) |
+| 5 | **The 78 untested opcodes** | `0x9423`, `0x9607`, `0x9902`–`0x9904`, `0x9922`–`0x9924` | [131](docs/131-当前能力全面盘点.md) |
 
 ---
 
@@ -514,7 +514,7 @@ One piece is missing, and every live path ends at it — **a read primitive**.
 Every direction had a genuine bug or a genuine code path; every one failed on **reachability**. The distance
 between "a vulnerability exists" and "a vulnerability is reachable" was measured in operating systems,
 admission policies, transports and device-tree `status` strings — not in exploit mitigations.
-→ [docs/13](docs/13-negative-results.md)
+→ [453](docs/453-全库勘误与未闭环总表.md)
 
 ---
 
@@ -532,7 +532,6 @@ admission policies, transports and device-tree `status` strings — not in explo
 │   ├── README.md             Chinese series index (twelve batches, 178 reports)
 │   ├── INDEX.md              classified index: one-liners, key findings, sizes, evidence, status
 │   ├── UPDATE-CHECKLIST.md   the five steps every new report must go through
-│   ├── 01..21-*.md           21 English technical documents (container, layout, kernel, PTP, IPC, …)
 │   ├── 127..173-*.md         batches 1–2 (44 Chinese reports)
 │   ├── 174..201-*.md         batch 3 (27 Chinese reports)
 │   ├── 202..229-*.md         batch 4 (23 Chinese reports)
@@ -656,7 +655,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
     [`d42334578eba`](https://github.com/torvalds/linux/commit/d42334578eba1390859012ebb91e1e556d51db49).
     The S5M2X is affected because it vendors **staging 1.3.0**, which was deleted from mainline in 5.7.
   * **CVE-2022-49560**, **CVE-2024-53147**, **CVE-2026-64296**, **CVE-2026-93828**: the same
-    "no backports because the driver is gone" argument; mapped in [docs/06 §4](docs/06-exfat-vulnerability.md).
+    "no backports because the driver is gone" argument; mapped in [137](docs/137-内核与模块深度分析.md).
   * The `CONFIG_USB_MILBEAUT_DIRECT_IO` code is **vendor code** shipped in Panasonic's GPL drop.
     The mitigation is to turn the Kconfig symbol off.
 * The **config import path** (`0x9422`) is an undocumented **persistent write path with a 1-byte additive
@@ -677,7 +676,7 @@ Corrections with a source reference are very welcome — especially:
 * the S5M2X `psm` / `cam.fcgi` / `ptpip` binaries,
 * the remaining offset map for fields `0x9403` refuses,
 * **negative results** — a direction you tested and closed, with the exact steps and data
-  ([docs/13](docs/13-negative-results.md) is the format).
+  ([453](docs/453-全库勘误与未闭环总表.md) is the format).
 
 Please keep the evidence tags. An untagged claim will be treated as `[inferred]`.
 

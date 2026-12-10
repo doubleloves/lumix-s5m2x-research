@@ -1,7 +1,7 @@
 # `ptp` — minimal LUMIX PTP client
 
 A read-only PTP client that opens the vendor session and decodes the capability tree described in
-[`docs/07-ptp-capabilities.md`](../../docs/07-ptp-capabilities.md).
+[131](../../docs/131-当前能力全面盘点.md).
 
 ## Setup
 

@@ -2,7 +2,7 @@
 
 A USB device that pretends to be a disk, so you can observe what the camera writes when it mounts,
 formats and records to a USB SSD. This is the tool behind the reachability work in
-[`docs/05-direct-io-backdoor.md`](../../docs/05-direct-io-backdoor.md): the Direct I/O backdoor reads the
+[135](../../docs/135-松下固件猎奇发现录II.md): the Direct I/O backdoor reads the
 first 44 bytes of the first scatter-gather page, and for OUT transfers that page holds what the camera is
 about to write — so knowing *which sectors it writes* is the prerequisite for any trigger experiment.
 
@@ -94,15 +94,15 @@ matches — but the camera itself refuses it and asks to **format the device**. 
 variant) and are lost on power-off. A later revision of the *emulator* firmware carried the camera through
 format → mount → record with a 213 KB sparse image (`img_a` 33 sectors, `img_b` 1 sector, `heap_ff` bitmap,
 `heap_off` offsets, `heap_data` 138 KB). That build is described in
-[docs/14 §5](../../docs/14-what-worked.md) and is not included here; the negative result is in
-[docs/13 §2](../../docs/13-negative-results.md).
+[131](../../docs/131-当前能力全面盘点.md) and is not included here; the negative result is in
+[453](../../docs/453-全库勘误与未闭环总表.md).
 
 ## Turning this into a Direct I/O trigger (research outline, not automated)
 
 1. Identify a metadata sector the camera rewrites **after** mount.
 2. Get the 44-byte descriptor into that sector. Note that authoring it into the disk image is not enough:
    the camera formats a pre-authored filesystem first, so the page is camera-generated at mount
-   ([docs/13 §2](../../docs/13-negative-results.md)). It must be introduced after mount, or the format-first
+   ([453](../../docs/453-全库勘误与未闭环总表.md)). It must be introduced after mount, or the format-first
    policy must be bypassed.
 3. Let the camera write that metadata back and watch for the signature of a redirected DMA: your device
    receives data from an unexpected offset, or the camera resets.
