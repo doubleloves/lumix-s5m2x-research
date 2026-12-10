@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0e14">
+<title>AI 辅助反差对焦 · 数据流转图 · LUMIX S5M2X</title>
+<script>document.documentElement.className += " js";</script>
+<style>
+/* ============================================================
+   00 / 设计令牌（与 pdaf-explained.html 同一套深色相机 UI）
+   ============================================================ */
+:root{
+  --bg:#0a0e14;
+  --bg-deep:#070a0f;
+  --panel:#0d141d;
+  --panel-2:#111a25;
+  --panel-3:#0a1017;
+  --line:rgba(148,163,184,.14);
+  --line-soft:rgba(148,163,184,.08);
+  --line-strong:rgba(148,163,184,.28);
+  --text:#e2e8f0;
+  --muted:#93a2b5;
+  --dim:#5f7084;
+  --amber:#f59e0b;
+  --amber-hi:#ffd166;
+  --green:#22c55e;
+  --green-hi:#86efac;
+  --red:#ef4444;
+  --red-hi:#ff8b8b;
+  --blue:#3b82f6;
+  --blue-hi:#93c5fd;
+  --cyan:#67e8f9;
+  --purple:#a855f7;
+  --purple-hi:#d8b4fe;
+  --font:"SF Mono","Cascadia Code","Cascadia Mono",Consolas,"Roboto Mono","Noto Sans Mono CJK SC","Microsoft YaHei",monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --radius:16px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font);
+  font-size:14px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--amber-hi);text-decoration:none}
+a:hover{text-decoration:underline}
+code{
+  font-family:var(--font);font-size:.9em;
+  background:rgba(148,163,184,.10);
+  border:1px solid var(--line-soft);
+  border-radius:4px;padding:0 4px;color:#cbd5e1;
+  white-space:nowrap;
+}
+::selection{background:rgba(245,158,11,.26);color:#fff}
+
+/* ============================================================
+   01 / 背景层
+   ============================================================ */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.bg::before{
+  content:"";position:absolute;inset:-20%;
+  background:
+    radial-gradient(ellipse 46% 38% at 72% 4%,rgba(59,130,246,.13),transparent 64%),
+    radial-gradient(ellipse 52% 42% at 12% 98%,rgba(168,85,247,.075),transparent 66%),
+    radial-gradient(ellipse 38% 36% at 96% 88%,rgba(245,158,11,.05),transparent 62%);
+}
+.bg-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(ellipse 82% 76% at 50% 38%,#000 22%,transparent 80%);
+  mask-image:radial-gradient(ellipse 82% 76% at 50% 38%,#000 22%,transparent 80%);
+  opacity:.7;
+}
+.bg-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 42%,rgba(3,6,10,.6) 100%)}
+
+/* ============================================================
+   02 / 布局
+   ============================================================ */
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.nav{
+  position:sticky;top:0;z-index:40;
+  background:rgba(9,13,19,.80);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);
+  backdrop-filter:blur(16px) saturate(120%);
+  border-bottom:1px solid var(--line);
+}
+.nav::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(245,158,11,.28) 22%,rgba(148,163,184,.10) 70%,transparent);
+}
+.nav-in{max-width:1180px;margin:0 auto;padding:9px clamp(16px,3vw,32px);display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-brand{font-size:11px;letter-spacing:.14em;color:var(--amber);white-space:nowrap;margin-right:12px;text-transform:uppercase}
+.nav a{
+  font-size:12px;color:var(--muted);white-space:nowrap;
+  padding:4px 10px;border-radius:999px;border:1px solid transparent;
+  transition:color .2s,border-color .2s,background .2s;
+}
+.nav a:hover{color:var(--text);background:rgba(148,163,184,.08);border-color:var(--line);text-decoration:none}
+.hero{padding:clamp(40px,6vw,72px) 0 30px;border-bottom:1px solid var(--line-soft)}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);
+}
+.kicker::before{content:"";width:22px;height:1px;background:var(--amber);opacity:.7}
+h1{
+  font-size:clamp(30px,4.6vw,50px);
+  line-height:1.12;margin:16px 0 14px;letter-spacing:-.02em;
+}
+h1 em{font-style:normal;color:var(--amber);position:relative;white-space:nowrap}
+h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;
+  background:linear-gradient(90deg,var(--amber),transparent);opacity:.55;
+}
+.lede{max-width:74ch;color:var(--muted);font-size:15px;line-height:1.75}
+.lede b{color:var(--text);font-weight:600}
+.hero-meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+.tag{
+  font-size:10.5px;letter-spacing:.04em;color:var(--dim);
+  border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+  background:rgba(148,163,184,.03);
+}
+.tag b{color:var(--muted);font-weight:500}
+
+.sec{padding:clamp(38px,5vw,62px) 0 6px;scroll-margin-top:56px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.sec-num{font-size:11px;letter-spacing:.18em;color:var(--amber);opacity:.9}
+.sec h2{font-size:clamp(21px,2.7vw,29px);line-height:1.25}
+.sec-sub{margin:10px 0 24px;color:var(--muted);max-width:80ch;font-size:13.5px}
+.sec-sub b{color:var(--text);font-weight:600}
+
+/* ============================================================
+   03 / 证据徽章
+   ============================================================ */
+.ev{
+  display:inline-block;font-style:normal;font-size:9.5px;line-height:1.5;
+  padding:1px 5px;border-radius:4px;border:1px solid;letter-spacing:.05em;
+  white-space:nowrap;vertical-align:middle;font-weight:500;
+}
+.ev-m{color:var(--green-hi);border-color:rgba(34,197,94,.38);background:rgba(34,197,94,.10)}
+.ev-c{color:var(--blue-hi);border-color:rgba(59,130,246,.38);background:rgba(59,130,246,.10)}
+.ev-i{color:var(--purple-hi);border-color:rgba(168,85,247,.38);background:rgba(168,85,247,.10)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:11px;color:var(--dim)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+
+/* ============================================================
+   04 / KPI
+   ============================================================ */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.kpi{
+  position:relative;padding:16px 16px 14px;border:1px solid var(--line);
+  border-radius:14px;background:linear-gradient(180deg,var(--panel),var(--panel-3));
+  overflow:hidden;
+}
+.kpi::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:2px;
+  background:var(--kc,var(--amber));opacity:.85;
+}
+.kpi-lab{font-size:10.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.kpi-val{margin:8px 0 4px;font-size:clamp(20px,2.4vw,27px);font-weight:600;letter-spacing:-.03em;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi-val .old{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(239,68,68,.45);text-decoration-thickness:1px}
+.kpi-val .arr{font-size:14px;color:var(--dim);margin:0 4px;text-decoration:none}
+.kpi-val .new{color:var(--kc,var(--amber))}
+.kpi-sub{font-size:10.5px;color:var(--dim);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+.verdict{
+  margin-top:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+}
+.verdict div{
+  padding:13px 15px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(148,163,184,.03);font-size:12px;color:var(--muted);
+}
+.verdict b{display:block;color:var(--text);font-size:12.5px;margin-bottom:3px;font-weight:600}
+
+/* ============================================================
+   05 / 资料说明
+   ============================================================ */
+.note{
+  margin-top:18px;padding:14px 16px;border:1px solid rgba(168,85,247,.24);
+  border-left:2px solid rgba(168,85,247,.6);border-radius:10px;
+  background:rgba(168,85,247,.05);font-size:12px;color:var(--muted);line-height:1.7;
+}
+.note b{color:var(--purple-hi);font-weight:600}
+.note code{background:rgba(168,85,247,.09);border-color:rgba(168,85,247,.2);color:var(--purple-hi)}
+
+/* ============================================================
+   06 / 数据流：分区条
+   ============================================================ */
+.zones{
+  display:flex;align-items:stretch;gap:0;margin:0 0 20px;
+  border:1px dashed var(--line-strong);border-radius:12px;overflow:hidden;
+  font-size:11.5px;
+}
+.zone{flex:1;display:flex;align-items:center;gap:9px;padding:9px 14px;color:var(--muted);background:rgba(148,163,184,.025)}
+.zone+.zone{border-left:1px dashed var(--line-strong)}
+.zone b{color:var(--text);font-weight:600;font-size:12px}
+.zone .zd{width:7px;height:7px;border-radius:50%;background:var(--zc);box-shadow:0 0 8px var(--zc)}
+.zone small{color:var(--dim);font-size:10.5px}
+
+/* ============================================================
+   07 / 数据流：环节卡片
+   ============================================================ */
+.flow{position:relative}
+.stage{
+  position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) 250px;
+  padding:20px 20px 20px 22px;
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,var(--panel),var(--panel-3));
+  overflow:hidden;
+  transition:border-color .3s,transform .3s var(--ease);
+}
+.stage:hover{border-color:rgba(148,163,184,.26)}
+.stage::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent);opacity:.9;
+}
+.stage::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(520px 150px at 0% 0%,var(--accent-soft),transparent 72%);
+  opacity:.75;
+}
+.stage.crit{box-shadow:inset 0 0 0 1px rgba(245,158,11,.16)}
+.stage-side{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;padding-right:16px}
+.idx{
+  font-size:30px;line-height:1;font-weight:700;color:var(--accent);
+  letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+}
+.side-label{font-size:10px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
+.side-tag{margin-top:4px;font-size:10px;color:var(--dim);opacity:.9;line-height:1.4}
+.stage-main{position:relative;z-index:1;padding:0 20px;border-left:1px solid var(--line)}
+.stage-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage-top h3{font-size:16px;letter-spacing:-.01em}
+.stage-top .en{font-size:9.5px;letter-spacing:.16em;color:var(--dim);font-weight:400}
+.chip{
+  margin-left:auto;font-size:10px;padding:2px 8px;border-radius:999px;
+  border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+}
+.chip-blue{color:var(--blue-hi);border-color:rgba(59,130,246,.35);background:rgba(59,130,246,.08)}
+.chip-cyan{color:#a5f3fc;border-color:rgba(103,232,249,.32);background:rgba(103,232,249,.07)}
+.chip-amber{color:var(--amber-hi);border-color:rgba(245,158,11,.36);background:rgba(245,158,11,.09)}
+.chip-red{color:var(--red-hi);border-color:rgba(239,68,68,.36);background:rgba(239,68,68,.09)}
+.chip-green{color:var(--green-hi);border-color:rgba(34,197,94,.34);background:rgba(34,197,94,.08)}
+.chip-purple{color:var(--purple-hi);border-color:rgba(168,85,247,.34);background:rgba(168,85,247,.08)}
+.stage-main p{margin:9px 0 0;color:var(--muted);font-size:12.6px;line-height:1.7;max-width:64ch}
+.stage-main p b{color:var(--text);font-weight:600}
+.io{margin-top:10px;display:grid;gap:3px;font-size:11.5px;color:var(--muted)}
+.io .k{
+  display:inline-block;min-width:18px;margin-right:7px;color:var(--dim);
+  font-size:9.5px;letter-spacing:.1em;
+}
+.iface{margin-top:9px;font-size:10.5px;color:rgba(103,232,249,.82);letter-spacing:.01em}
+.iface em{font-style:normal;color:var(--dim);margin-right:6px;letter-spacing:.1em}
+.stage-metrics{
+  position:relative;z-index:1;padding-left:18px;border-left:1px solid var(--line);
+  display:flex;flex-direction:column;gap:7px;justify-content:center;
+}
+.metric{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}
+.metric b{
+  font-size:17px;font-weight:600;color:#fff;letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;line-height:1.2;
+}
+.metric b.sm{font-size:14.5px}
+.metric span{font-size:10px;color:var(--dim);letter-spacing:.02em}
+.metric .ev{margin-left:auto}
+.src{margin-top:5px;font-size:9.5px;color:var(--dim);opacity:.85;line-height:1.5;letter-spacing:.01em}
+
+/* 连线 */
+.conn{position:relative;height:58px;display:flex;align-items:center;justify-content:center}
+.conn::before{
+  content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
+  background:linear-gradient(180deg,rgba(148,163,184,.36),rgba(148,163,184,.16));
+  transform:translateX(-.5px);
+}
+.conn::after{
+  content:"";position:absolute;left:50%;bottom:0;transform:translateX(-5px);
+  width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;
+  border-top:6px solid rgba(148,163,184,.42);
+}
+.conn-label{
+  position:relative;z-index:2;background:var(--bg);border:1px solid var(--line);
+  border-radius:999px;padding:2px 11px;font-size:10.5px;color:var(--muted);
+  max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.conn-label b{color:var(--text);font-weight:600}
+.dot{
+  position:absolute;left:50%;top:1px;width:5px;height:5px;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 9px rgba(245,158,11,.85);
+  animation:flow 2.6s linear infinite;z-index:1;
+}
+.dot.d2{animation-delay:1.3s}
+@keyframes flow{
+  0%{transform:translate(-50%,0);opacity:0}
+  14%{opacity:1}
+  82%{opacity:1}
+  100%{transform:translate(-50%,46px);opacity:0}
+}
+.loopback{
+  margin-top:2px;display:flex;align-items:center;justify-content:center;gap:10px;
+  font-size:10.5px;color:var(--dim);
+}
+.loopback::before,.loopback::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+.loopback b{color:var(--muted);font-weight:500}
+
+/* ============================================================
+   08 / 时序图
+   ============================================================ */
+.tl{
+  border:1px solid var(--line);border-radius:var(--radius);
+  background:linear-gradient(180deg,var(--panel),var(--panel-3));
+  padding:16px 16px 13px;
+}
+.tl-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tl-bar h4{font-size:13px;color:var(--text)}
+.tl-bar .hint{font-size:10.5px;color:var(--dim)}
+.tl-btn{
+  margin-left:auto;border:1px solid var(--line);background:rgba(148,163,184,.06);
+  color:var(--text);font-family:var(--font);font-size:11px;padding:4px 12px;
+  border-radius:999px;cursor:pointer;transition:border-color .2s,background .2s;
+}
+.tl-btn:hover{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.08)}
+.tl-scroll{overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.tl-track{
+  position:relative;display:flex;min-width:720px;height:52px;
+  border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#070a0f;
+}
+.tl-seg{
+  position:relative;flex:var(--w) 1 0;min-width:8px;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 7px;border-right:1px solid rgba(7,10,15,.9);
+  background:var(--seg-base,rgba(148,163,184,.06));transition:background .18s,box-shadow .18s;
+  overflow:hidden;
+}
+.tl-seg b{font-size:10.5px;font-weight:600;color:#cbd5e1;white-space:nowrap;line-height:1.3}
+.tl-seg i{font-style:normal;font-size:9.5px;color:var(--dim);white-space:nowrap;line-height:1.3}
+.tl-seg.on{background:var(--seg-soft);box-shadow:inset 0 0 0 1px var(--seg-c)}
+.tl-seg.on b{color:#fff}
+.tl-seg.on i{color:var(--seg-c)}
+.seg-0{--seg-c:#3b82f6;--seg-soft:rgba(59,130,246,.30);--seg-base:rgba(59,130,246,.20)}
+.seg-1{--seg-c:#22d3ee;--seg-soft:rgba(34,211,238,.26);--seg-base:rgba(34,211,238,.17)}
+.seg-2{--seg-c:#f59e0b;--seg-soft:rgba(245,158,11,.30);--seg-base:rgba(245,158,11,.20)}
+.seg-3{--seg-c:#ffd166;--seg-soft:rgba(255,209,102,.28);--seg-base:rgba(255,209,102,.18)}
+.seg-4{--seg-c:#ef4444;--seg-soft:rgba(239,68,68,.30);--seg-base:rgba(239,68,68,.22)}
+.seg-5{--seg-c:#22c55e;--seg-soft:rgba(34,197,94,.28);--seg-base:rgba(34,197,94,.18)}
+.tl-head{
+  position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--amber);
+  box-shadow:0 0 12px rgba(245,158,11,.8);z-index:3;will-change:transform;
+}
+.tl-chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px;min-width:720px}
+.tl-chip{
+  border:1px solid var(--line);border-radius:8px;padding:5px 8px;
+  background:rgba(148,163,184,.02);transition:border-color .18s,background .18s;
+  min-width:0;
+}
+.tl-chip b{display:block;font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-chip i{font-style:normal;font-size:10px;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-chip.on{border-color:var(--seg-c);background:var(--seg-soft)}
+.tl-chip.on b{color:#fff}
+.tl-chip.on i{color:var(--seg-c)}
+.tl-foot{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-top:10px}
+.tl-t{font-size:13px;color:var(--amber-hi);font-variant-numeric:tabular-nums;min-width:96px}
+.tl-stage{font-size:11.5px;color:var(--text)}
+.tl-note{margin-left:auto;font-size:10px;color:var(--dim)}
+.tl-axis{display:flex;justify-content:space-between;font-size:9.5px;color:var(--dim);margin-top:6px;min-width:720px}
+
+.laws{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.law{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(148,163,184,.03)}
+.law h4{font-size:12.5px;margin-bottom:5px;display:flex;align-items:center;gap:8px}
+.law h4 .ev{margin-left:auto}
+.law p{font-size:11.5px;color:var(--muted);line-height:1.65}
+.law .kv{color:var(--amber-hi);font-variant-numeric:tabular-nums}
+
+/* ============================================================
+   09 / 三种模式
+   ============================================================ */
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mode{
+  position:relative;padding:16px;border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(180deg,var(--panel),var(--panel-3));overflow:hidden;
+}
+.mode::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--mc)}
+.mode-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mode-top h3{font-size:13px}
+.mode-badge{font-size:9.5px;padding:2px 7px;border-radius:999px;border:1px solid;margin-left:auto;white-space:nowrap}
+.bad{color:var(--red-hi);border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.1)}
+.good{color:var(--green-hi);border-color:rgba(34,197,94,.4);background:rgba(34,197,94,.1)}
+.mode-big{margin:10px 0 2px;font-size:23px;font-weight:600;letter-spacing:-.03em;color:#fff;font-variant-numeric:tabular-nums}
+.mode-big small{font-size:10.5px;color:var(--dim);font-weight:400;letter-spacing:0;margin-left:5px}
+.mode-sub{font-size:10px;color:var(--dim);margin-bottom:10px}
+.mode dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:11px}
+.mode dt{color:var(--dim);white-space:nowrap}
+.mode dd{margin:0;color:var(--muted)}
+.mode .judge{
+  margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);
+  font-size:11px;color:var(--muted);line-height:1.6;
+}
+.mode .judge b{color:var(--text);font-weight:600}
+
+/* ============================================================
+   10 / 瓶颈
+   ============================================================ */
+.bars{display:grid;gap:9px;margin-top:2px}
+.bar-row{display:grid;grid-template-columns:132px minmax(0,1fr) 176px;gap:12px;align-items:center}
+.bar-lab{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.bar-lab b{color:var(--text);font-weight:600}
+.bar-t{height:9px;border-radius:6px;background:#080d14;border:1px solid var(--line);overflow:hidden}
+.bar-t i{
+  display:block;height:100%;width:0;border-radius:6px;
+  background:linear-gradient(90deg,var(--c1),var(--c2));
+  transition:width 1.1s var(--ease);
+}
+[data-reveal].in .bar-t i{width:var(--w)}
+.bar-val{font-size:10.5px;color:var(--dim);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-val b{color:var(--text);font-weight:600}
+.bar-note{margin-top:10px;font-size:10.5px;color:var(--dim);line-height:1.6}
+
+.judge3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.judge3 div{
+  padding:15px 16px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(148,163,184,.03);
+}
+.judge3 h4{font-size:11px;letter-spacing:.08em;color:var(--jc);text-transform:uppercase;margin-bottom:6px}
+.judge3 p{font-size:11.5px;color:var(--muted);line-height:1.65}
+.judge3 p b{color:var(--text);font-weight:600}
+
+.attrib{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(148,163,184,.02)}
+.attrib-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
+.attrib-head h4{font-size:12px}
+.attrib-head .ev{margin-left:auto}
+.attrib-rows{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 20px}
+.attrib-row{display:flex;align-items:center;gap:9px;font-size:11px;color:var(--muted)}
+.attrib-row .nm{min-width:96px}
+.attrib-row .mini{flex:1;height:5px;border-radius:4px;background:#080d14;overflow:hidden;border:1px solid var(--line-soft)}
+.attrib-row .mini i{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,rgba(168,85,247,.5),var(--purple))}
+.attrib-row .pc{width:46px;text-align:right;color:var(--purple-hi);font-variant-numeric:tabular-nums;font-size:10.5px}
+
+/* ============================================================
+   11 / 限制
+   ============================================================ */
+.limits{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.limit{
+  position:relative;padding:14px 16px 13px;border:1px solid var(--line);
+  border-radius:12px;background:linear-gradient(180deg,var(--panel),var(--panel-3));
+  overflow:hidden;
+}
+.limit::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--lv);opacity:.8}
+.limit h3{font-size:12.5px;display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.sev{width:7px;height:7px;border-radius:50%;background:var(--lv);box-shadow:0 0 8px var(--lv);flex:none}
+.limit p{font-size:11.5px;color:var(--muted);line-height:1.65}
+.limit p b{color:var(--text);font-weight:600}
+.limit .ev{margin-left:auto}
+.lv-red{--lv:#ef4444}
+.lv-amber{--lv:#f59e0b}
+.lv-purple{--lv:#a855f7}
+
+/* ============================================================
+   12 / 改进
+   ============================================================ */
+.steps{display:grid;gap:9px}
+.step{
+  display:grid;grid-template-columns:34px minmax(0,1fr) 168px;gap:14px;
+  padding:14px 16px;border:1px solid var(--line);border-radius:12px;
+  background:linear-gradient(180deg,var(--panel),var(--panel-3));
+  transition:border-color .25s;
+}
+.step:hover{border-color:rgba(245,158,11,.28)}
+.step-n{font-size:11px;color:var(--amber);letter-spacing:.08em;padding-top:2px;font-variant-numeric:tabular-nums}
+.step h4{font-size:13px;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step p{font-size:11.5px;color:var(--muted);line-height:1.65}
+.step p b{color:var(--text);font-weight:600}
+.step-meta{font-size:10.5px;color:var(--dim);display:flex;flex-direction:column;gap:4px;justify-content:center;border-left:1px solid var(--line-soft);padding-left:14px}
+.step-meta b{color:var(--muted);font-weight:500}
+.step-meta .ev{align-self:flex-start}
+
+/* ============================================================
+   13 / 证据表
+   ============================================================ */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel-3)}
+table{width:100%;border-collapse:collapse;font-size:11.5px;min-width:780px}
+th{
+  text-align:left;padding:10px 14px;color:var(--dim);font-weight:500;
+  border-bottom:1px solid var(--line);background:rgba(148,163,184,.05);
+  font-size:10.5px;letter-spacing:.06em;white-space:nowrap;
+}
+td{padding:9px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--muted)}
+td.num{color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.src{color:var(--dim);font-size:10.5px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(148,163,184,.025)}
+
+/* ============================================================
+   14 / 页脚
+   ============================================================ */
+footer{
+  margin-top:56px;padding:28px 0 44px;border-top:1px solid var(--line-soft);
+  font-size:11px;color:var(--dim);line-height:1.8;
+}
+footer b{color:var(--muted);font-weight:500}
+footer .srcs{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 22px;margin:10px 0 16px}
+footer .srcs span{white-space:normal}
+
+/* ============================================================
+   15 / 入场（渐进增强：没有 JS 时内容照常可见）
+   ============================================================ */
+.js [data-reveal]{opacity:0;transform:translateY(12px);transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* ============================================================
+   16 / 响应式
+   ============================================================ */
+@media (max-width:1060px){
+  .stage{grid-template-columns:70px minmax(0,1fr) 220px}
+  .attrib-rows{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:920px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .verdict{grid-template-columns:1fr}
+  .laws{grid-template-columns:1fr}
+  .modes{grid-template-columns:1fr}
+  .judge3{grid-template-columns:1fr}
+  .stage{grid-template-columns:64px minmax(0,1fr);padding:18px}
+  .stage-metrics{
+    grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);
+    margin-top:14px;padding:12px 0 0 64px;
+    flex-direction:row;flex-wrap:wrap;gap:10px 22px;justify-content:flex-start;
+  }
+  .stage-metrics .src{width:100%;margin-top:0}
+  .stage-main{padding-right:0}
+  .step{grid-template-columns:28px minmax(0,1fr)}
+  .step-meta{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line-soft);padding:8px 0 0 42px;flex-direction:row;flex-wrap:wrap;gap:8px 16px}
+}
+@media (max-width:720px){
+  body{font-size:13px}
+  .kpis{grid-template-columns:1fr}
+  .limits{grid-template-columns:1fr}
+  .bar-row{grid-template-columns:100px minmax(0,1fr);row-gap:2px}
+  .bar-val{grid-column:2;text-align:left}
+  .attrib-rows{grid-template-columns:1fr}
+  .zone{flex-direction:column;align-items:flex-start;gap:2px}
+  .zone+.zone{border-left:0;border-top:1px dashed var(--line-strong)}
+  .stage{grid-template-columns:1fr;gap:0}
+  .stage-side{flex-direction:row;align-items:baseline;gap:9px;padding-right:0;padding-bottom:10px}
+  .idx{font-size:22px}
+  .side-tag{margin-top:0}
+  .stage-main{border-left:0;padding:0;border-top:1px solid var(--line);padding-top:12px}
+  .stage-metrics{padding-left:0;margin-top:12px}
+  .metric .ev{margin-left:0}
+  .tl-note{margin-left:0;width:100%}
+  .tl-track{min-width:0}
+  .tl-axis{min-width:0}
+  .tl-chips{min-width:0;grid-template-columns:repeat(3,1fr)}
+  .tl-seg{padding:0 5px}
+  .tl-seg b{font-size:9.5px}
+  .tl-seg i{display:none}
+  footer .srcs{grid-template-columns:1fr}
+  .conn{height:52px}
+  @keyframes flow{
+    0%{transform:translate(-50%,0);opacity:0}
+    14%{opacity:1}
+    82%{opacity:1}
+    100%{transform:translate(-50%,40px);opacity:0}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+  .dot{animation:none;opacity:.5;top:22px;transform:translateX(-50%)}
+  .bar-t i{transition:none}
+  .tl-head{display:none}
+}
+@media print{
+  .js [data-reveal]{opacity:1!important;transform:none!important}
+  .nav,.tl-btn,.dot{display:none!important}
+  .stage,.mode,.limit,.step,.law{break-inside:avoid}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<nav class="nav" aria-label="页面导航">
+  <div class="nav-in">
+    <span class="nav-brand">S5M2X · AI AF</span>
+    <a href="#tldr">结论</a>
+    <a href="#flow">数据流</a>
+    <a href="#timeline">时序</a>
+    <a href="#modes">三种模式</a>
+    <a href="#bottleneck">瓶颈</a>
+    <a href="#limits">限制</a>
+    <a href="#next">改进</a>
+    <a href="#evidence">证据</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">LUMIX S5M2X · 外部 AI × 原生 AF</span>
+    <h1>AI 辅助反差对焦：<em>数据怎么流</em></h1>
+    <p class="lede">
+      外部 AI 不改相机算法，也不接管镜头。它只做一件事——<b>决定「对谁」</b>，把 AF 点放到目标上；
+      合焦仍由相机自己的 DFD / 相位闭环完成。下面把这条路拆成 <b>6 环</b>，
+      每一环标注延迟、数据量、成功率与证据等级。
+    </p>
+    <div class="hero-meta">
+      <span class="tag"><b>对象</b> DC-S5M2X · 固件 2.7 · USB PTP</span>
+      <span class="tag"><b>镜头</b> 20-60 套头（步进马达）</span>
+      <span class="tag"><b>口径</b> 实测 / 代码确认 / 推断</span>
+      <span class="tag"><b>日期</b> 2026-12-01</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===================== 结论 ===================== -->
+  <section class="sec" id="tldr">
+    <div class="sec-head">
+      <span class="sec-num">00 / SUMMARY</span>
+      <h2>一句话：它买得到「准」，买不到「快」</h2>
+    </div>
+    <p class="sec-sub">
+      原生 AF 合焦并不慢（200–350 ms），真正的短板是目标偏离默认 AF 点后<b>「合焦了，但对的是背景」</b>。
+      外部 AI 把 AF 点误差从 19.6% 画面压到 0.44%，代价是整条外环仍有 200–400 ms 的延迟。
+    </p>
+
+    <div class="kpis">
+      <div class="kpi" style="--kc:#22c55e">
+        <div class="kpi-lab">AF 点误差 / 1000</div>
+        <div class="kpi-val"><span class="old">196.2</span><span class="arr">→</span><span class="new">4.4</span></div>
+        <div class="kpi-sub">≈45× · n=20/组 <span class="ev ev-m">实测·历史</span></div>
+      </div>
+      <div class="kpi" style="--kc:#f59e0b">
+        <div class="kpi-lab">OneShot 合焦时间</div>
+        <div class="kpi-val"><span class="old">311</span><span class="arr">→</span><span class="new">268</span><span style="font-size:12px;color:var(--dim)">ms</span></div>
+        <div class="kpi-sub">−14% · n=20/组 <span class="ev ev-m">实测·历史</span></div>
+      </div>
+      <div class="kpi" style="--kc:#3b82f6">
+        <div class="kpi-lab">AF 点命令往返</div>
+        <div class="kpi-val"><span class="new">36.2</span><span style="font-size:12px;color:var(--dim)">ms</span></div>
+        <div class="kpi-sub">平均 / 最大 42.0 · 40/40 成功 <span class="ev ev-m">实测</span></div>
+      </div>
+      <div class="kpi" style="--kc:#a855f7">
+        <div class="kpi-lab">可持续点流</div>
+        <div class="kpi-val"><span class="new">10–15</span><span style="font-size:12px;color:var(--dim)">Hz</span></div>
+        <div class="kpi-sub">PTP 串行 + 相机仲裁 <span class="ev ev-m">实测推导</span></div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <div><b>准，是买得到的</b>外部 AI 决定 AF 点在画面里的位置，实测误差压到 0.44% 画面。</div>
+      <div><b>快，是买不到的</b>合焦仍是相机内环：多帧 DFD + 镜头行程，外部只能等。</div>
+      <div><b>别把「合焦」当「对准」</b>AFStatus=0 只说明对焦机构停了，不说明对的是你要的东西。</div>
+    </div>
+
+    <div class="note">
+      <b>资料与口径</b>　已找到成文方案，不是凭空重建：<code>R23</code>《如何辅助反差对焦》是方案本体，
+      <code>R16</code> 给出控制律与状态机，<code>R14</code> 是实测与原型代码，<code>R131</code> 盘点能力边界，
+      <code>R133</code> 做失败根因，<code>R134</code> 做延迟分解，<code>R148</code> 是 PDAF 实测。
+      本页把它们合并成一条数据流，<b>没有新增实验</b>；每个数字都可回溯到报告章节（见页尾证据表）。
+    </div>
+  </section>
+
+  <!-- ===================== 数据流 ===================== -->
+  <section class="sec" id="flow">
+    <div class="sec-head">
+      <span class="sec-num">01 / DATAFLOW</span>
+      <h2>主数据流：6 环，从一帧画面到一个 AF 点</h2>
+    </div>
+    <p class="sec-sub">
+      上半段在电脑里（能看、能算、能改），下半段在相机里（只能指哪，不能替它对）。
+      连线上的标签是<b>这一跳实际搬运的东西</b>；卡片右侧是<b>这一环的代价</b>。
+    </p>
+
+    <div class="zones">
+      <div class="zone"><span class="zd" style="--zc:#3b82f6"></span><span><b>电脑侧</b>　<small>取帧 · 推理 · 换算 · 下发</small></span></div>
+      <div class="zone"><span class="zd" style="--zc:#ef4444"></span><span><b>相机侧</b>　<small>仲裁 · DFD/相位 · 镜头 · 状态回报</small></span></div>
+    </div>
+
+    <div class="flow">
+
+      <!-- ① 采集 -->
+      <article class="stage st-1" style="--accent:#3b82f6;--accent-soft:rgba(59,130,246,.10)" data-reveal>
+        <div class="stage-side">
+          <div class="idx">01</div>
+          <div class="side-label">CAPTURE</div>
+          <div class="side-tag">电脑 ← 相机</div>
+        </div>
+        <div class="stage-main">
+          <div class="stage-top">
+            <h3>采集 <span class="en">GET FRAME</span></h3>
+            <span class="chip chip-blue">只能看</span>
+          </div>
+          <p>
+            用 Flow USB 的标准 PTP 会话开流，循环取 JPEG 帧。这一环决定 AI 能看到多少细节，
+            也定义了整条链路的时间戳起点 <code>t₀</code>。
+          </p>
+          <div class="io">
+            <div><span class="k">入</span>相机录制画面（全画幅 / APS-C 裁切）</div>
+            <div><span class="k">出</span>JPEG 帧 + 到达时间</div>
+          </div>
+          <div class="iface"><em>PTP</em>0x9412 [0x0D000010] 开流 · 0x9706 取帧</div>
+        </div>
+        <div class="stage-metrics">
+          <div class="metric"><b>28</b><span>KB / 帧（1280×720）</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b>30.0</b><span>ms / 帧 ≈ 33 fps</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">41</b><span>ms 采集 + 解码 ≈ 24 fps</span><i class="ev ev-m">实测</i></div>
+          <div class="src">R14 §30.5/§30.8 · R148 §4.4<br>默认 640×432 ≈ 23.5 KB / 52–59 ms 一帧</div>
+        </div>
+      </article>
+
+      <div class="conn" aria-hidden="true">
+        <span class="conn-label"><b>JPEG ≈ 28 KB</b> · 30 ms</span>
+        <span class="dot"></span><span class="dot d2"></span>
+      </div>
+
+      <!-- ② 推理 -->
+      <article class="stage st-2" style="--accent:#22d3ee;--accent-soft:rgba(34,211,238,.08)" data-reveal>
+        <div class="stage-side">
+          <div class="idx">02</div>
+          <div class="side-label">INFER</div>
+          <div class="side-tag">电脑侧</div>
+        </div>
+        <div class="stage-main">
+          <div class="stage-top">
+            <h3>AI 推理 <span class="en">DETECT / TRACK</span></h3>
+            <span class="chip chip-cyan">决定对谁</span>
+          </div>
+          <p>
+            检测器每帧找目标，跟踪器给出跨帧 ID 与速度。相机完全不知道目标是什么——
+            <b>「选谁」的全部智能都在这一环</b>，也是全链路最不确定的地方。
+          </p>
+          <div class="io">
+            <div><span class="k">入</span>JPEG 帧</div>
+            <div><span class="k">出</span>目标框 (x, y, w, h) · 置信度 · 跟踪 ID · 速度 v</div>
+          </div>
+          <div class="iface"><em>算法</em>检测 / NanoTrack · CSRT · MixFormerV2-S（可切换）</div>
+        </div>
+        <div class="stage-metrics">
+          <div class="metric"><b>5.1</b><span>ms 检测（1280×720）</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b>2.9–10.8</b><span>ms/帧 跟踪（NanoTrack / CSRT）</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">11.1</b><span>ms/帧 推理循环 ≈ 90 fps 上限</span><i class="ev ev-m">实测</i></div>
+          <div class="src">R14 §30.8 · R19 · R21<br>丢失重锁 124.8 ms（两级 ReID，非每帧成本）</div>
+        </div>
+      </article>
+
+      <div class="conn" aria-hidden="true">
+        <span class="conn-label"><b>框 + 置信度 + ID</b> · 像素坐标</span>
+        <span class="dot"></span><span class="dot d2"></span>
+      </div>
+
+      <!-- ③ 坐标转换 -->
+      <article class="stage st-3 crit" style="--accent:#f59e0b;--accent-soft:rgba(245,158,11,.10)" data-reveal>
+        <div class="stage-side">
+          <div class="idx">03</div>
+          <div class="side-label">MAP</div>
+          <div class="side-tag">电脑侧</div>
+        </div>
+        <div class="stage-main">
+          <div class="stage-top">
+            <h3>坐标转换 <span class="en">PIXEL → 0–1000</span></h3>
+            <span class="chip chip-purple">最容易算错</span>
+          </div>
+          <p>
+            像素坐标换成相机归一化坐标。看起来只是除法，两个坑：AF 框有半宽，
+            <b>边界点会被夹</b>；画幅对应关系要标定（640×432 是 3:2，1280×720 是 16:9）——
+            <b>换分辨率后视野不一定相同</b>（推断，未实测）。
+          </p>
+          <div class="io">
+            <div><span class="k">式</span>x_af = (x + w/2) / W × 1000　y_af = (y + h/2) / H × 1000</div>
+            <div><span class="k">出</span>AF 点参数 (x, y)，范围 0–1000</div>
+          </div>
+          <div class="iface"><em>注意</em>13×5 网格是相机内部的事，外部点不走它（见 ⑤）</div>
+        </div>
+        <div class="stage-metrics">
+          <div class="metric"><b class="sm">0–1000</b><span>归一化坐标</span><i class="ev ev-c">代码确认</i></div>
+          <div class="metric"><b class="sm">1.45 / 2.03</b><span>读回误差 x̄ / ȳ（≈0.15–0.20%）</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">x 56–943</b><span>有效范围（AF 框半宽所限）</span><i class="ev ev-m">实测</i></div>
+          <div class="src">R14 §13.5/§13.6 · <code>mac_ai_focus_tracker.py</code><br>换算 &lt;1 ms（推断）；误差主要来自半宽夹取与画幅标定</div>
+        </div>
+      </article>
+
+      <div class="conn" aria-hidden="true">
+        <span class="conn-label"><b>AF 点 (x, y)</b> · 归一化 0–1000</span>
+        <span class="dot"></span><span class="dot d2"></span>
+      </div>
+
+      <!-- ④ 下发 -->
+      <article class="stage st-4 crit" style="--accent:#ffd166;--accent-soft:rgba(255,209,102,.09)" data-reveal>
+        <div class="stage-side">
+          <div class="idx">04</div>
+          <div class="side-label">COMMIT</div>
+          <div class="side-tag">电脑 → 相机</div>
+        </div>
+        <div class="stage-main">
+          <div class="stage-top">
+            <h3>下发 <span class="en">PTP 0x9416</span></h3>
+            <span class="chip chip-amber">关键 · 可控</span>
+          </div>
+          <p>
+            Start →（Move）→ End 三帧命令组成一次指点；OneShot 是另一条「半按对焦」通道。
+            PTP 是<b>串行请求</b>，这一跳的往返直接决定点流上限。
+          </p>
+          <div class="io">
+            <div><span class="k">帧</span>[u32 CtrlID][u32 size=4][u16 x][u16 y]</div>
+            <div><span class="k">ID</span>Start 0x030000A1 · Move A2 · End A4 · Clear A5</div>
+          </div>
+          <div class="iface"><em>OneShot</em>0x9405 [0x03000024] · 合焦判定另走 0x9401</div>
+        </div>
+        <div class="stage-metrics">
+          <div class="metric"><b>36.2</b><span>ms 平均 / 42.0 最大</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">40 / 40</b><span>指点成功（D1 精确跟随）</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">443 / 443</b><span>OneShot 成功（20 分钟）</span><i class="ev ev-m">实测</i></div>
+          <div class="src">R14 §13.5–13.6 · R148 附录 A<br>1280×720 下 40.4 ms → 10–15 Hz；连发偶发 0x2002</div>
+        </div>
+      </article>
+
+      <div class="conn" aria-hidden="true">
+        <span class="conn-label"><b>36.2 ms</b> · 10–15 Hz 点流</span>
+        <span class="dot"></span><span class="dot d2"></span>
+      </div>
+
+      <!-- ⑤ 相机内部 -->
+      <article class="stage st-5" style="--accent:#ef4444;--accent-soft:rgba(239,68,68,.09)" data-reveal>
+        <div class="stage-side">
+          <div class="idx">05</div>
+          <div class="side-label">IN CAMERA</div>
+          <div class="side-tag">黑盒 · 不可控</div>
+        </div>
+        <div class="stage-main">
+          <div class="stage-top">
+            <h3>相机内部 <span class="en">ARBITRATE → FOCUS</span></h3>
+            <span class="chip chip-red">瓶颈</span>
+          </div>
+          <p>
+            相机拿到点，先按自己的规则仲裁（人脸/中心优先），再选对焦通道：
+            <b>有 PDAF 走相位</b>（一步算离焦），<b>无 PDAF 走 DFD/反差</b>（多帧搜索 + 推镜头）。
+            外部只能「指哪」，不能「替它对」。
+          </p>
+          <div class="io">
+            <div><span class="k">有 PD</span>APS-C 1080p60 / 4K30：相位 → defocus → 镜头一步走</div>
+            <div><span class="k">无 PD</span>FF 1080p60（eSM 18，2×2 合并 h=2）：DFD/反差多帧搜索</div>
+          </div>
+          <div class="iface"><em>仲裁</em>afmode=0x15（Tracking）在人脸附近 y≈540–600 会把点抢回中心</div>
+        </div>
+        <div class="stage-metrics">
+          <div class="metric"><b class="sm">15–21</b><span>ms 进入 BUSY</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">204–348</b><span>ms BUSY → 合焦</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">≈90%</b><span>耗时在镜头行程 + 多帧 DFD</span><i class="ev ev-i">推断</i></div>
+          <div class="src">R134 §2.6/§6.1 · R148 · R138<br>中心 208.2 ms，最慢左上角 348.2 ms；FOCUSED→IDLE 1.1 s 只是状态保持</div>
+        </div>
+      </article>
+
+      <div class="conn" aria-hidden="true">
+        <span class="conn-label"><b>AFStatus</b> · 合焦 / 对焦中 / 空闲</span>
+        <span class="dot"></span><span class="dot d2"></span>
+      </div>
+
+      <!-- ⑥ 反馈 -->
+      <article class="stage st-6" style="--accent:#22c55e;--accent-soft:rgba(34,197,94,.09)" data-reveal>
+        <div class="stage-side">
+          <div class="idx">06</div>
+          <div class="side-label">FEEDBACK</div>
+          <div class="side-tag">相机 → 电脑</div>
+        </div>
+        <div class="stage-main">
+          <div class="stage-top">
+            <h3>反馈 <span class="en">READ STATUS</span></h3>
+            <span class="chip chip-green">慢反馈</span>
+          </div>
+          <p>
+            读 4,936 B AF Info 判断「合焦了没」。但它是<b>状态快照</b>而不是逐帧遥测：
+            只有 AFStatus 和前 8 字节在动，PD 字段全 0，也没有置信度。
+          </p>
+          <div class="io">
+            <div><span class="k">入</span>0x9401 [0x01000010] → 13 个 TLV 标签</div>
+            <div><span class="k">出</span>AFStatus · AF 框 · 人脸/跟踪框（多为 0）</div>
+          </div>
+          <div class="iface"><em>状态</em>0xFFFF 空闲 · 0xFFFE 对焦中 · 0x0000 合焦</div>
+        </div>
+        <div class="stage-metrics">
+          <div class="metric"><b class="sm">4,936</b><span>B / 次（13 tags）</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b>2.97</b><span>ms 单次读取</span><i class="ev ev-m">实测</i></div>
+          <div class="metric"><b class="sm">200–400</b><span>ms 外环闭合</span><i class="ev ev-m">实测推导</i></div>
+          <div class="src">R148 §3.1/§3.3 · R134 §6.4<br>每帧都读会把 24–26 fps 拉到 19.7 fps</div>
+        </div>
+      </article>
+
+      <div class="loopback"><b>↺ 闭环：AFStatus → 下一帧的决策</b>　·　外环 200–400 ms，内环由相机自己转</div>
+    </div>
+  </section>
+
+  <!-- ===================== 时序 ===================== -->
+  <section class="sec" id="timeline">
+    <div class="sec-head">
+      <span class="sec-num">02 / LOOP TIMING</span>
+      <h2>闭环时序：36 ms 的命令，208–348 ms 的等待</h2>
+    </div>
+    <p class="sec-sub">
+      一次指点的真实时间轴。外环能压缩的只有前面那一小段；<b>相机段是硬等待</b>，
+      它由镜头行程和多帧 DFD 决定，跟电脑多快没关系。
+    </p>
+
+    <div class="tl" data-reveal>
+      <div class="tl-bar">
+        <h4>一次 OneShot 的串行时间轴</h4>
+        <span class="hint">按实测中值作图 · 慢放约 12×</span>
+        <button class="tl-btn" id="tlToggle" type="button">暂停</button>
+      </div>
+      <div class="tl-scroll">
+        <div class="tl-track" id="tlTrack">
+          <div class="tl-seg seg-0" style="--w:30" title="① 采集 · 30 ms"></div>
+          <div class="tl-seg seg-1" style="--w:11" title="② AI 推理 · 11 ms"></div>
+          <div class="tl-seg seg-2" style="--w:2" title="③ 坐标转换 · &lt;1 ms"></div>
+          <div class="tl-seg seg-3" style="--w:36" title="④ 下发 · 36 ms"></div>
+          <div class="tl-seg seg-4" style="--w:280"><b>⑤ 相机内部</b><i>204–348 ms（图中 280）</i></div>
+          <div class="tl-seg seg-5" style="--w:3" title="⑥ 反馈 · 3 ms"></div>
+          <div class="tl-head" id="tlHead"></div>
+        </div>
+        <div class="tl-chips">
+          <div class="tl-chip seg-0" data-i="0"><b>① 采集</b><i>30 ms</i></div>
+          <div class="tl-chip seg-1" data-i="1"><b>② AI 推理</b><i>11 ms</i></div>
+          <div class="tl-chip seg-2" data-i="2"><b>③ 坐标转换</b><i>&lt;1 ms</i></div>
+          <div class="tl-chip seg-3" data-i="3"><b>④ 下发</b><i>36 ms</i></div>
+          <div class="tl-chip seg-4" data-i="4"><b>⑤ 相机内部</b><i>204–348 ms</i></div>
+          <div class="tl-chip seg-5" data-i="5"><b>⑥ 反馈</b><i>3 ms</i></div>
+        </div>
+        <div class="tl-axis"><span>t = 0（按下）</span><span>≈ 361 ms（串行相加）</span></div>
+      </div>
+      <div class="tl-foot">
+        <span class="tl-t" id="tlT">t = 0 ms</span>
+        <span class="tl-stage" id="tlStage">① 采集 · 取 JPEG 帧</span>
+        <span class="tl-note">相机段取 280 ms 中值；最慢点串行相加约 429 ms</span>
+      </div>
+    </div>
+
+    <div class="laws">
+      <div class="law">
+        <h4>死区 + 迟滞 <span class="ev ev-c">代码确认</span></h4>
+        <p>
+          偏差 <span class="kv">&lt; 8/1000</span> 不发；<span class="kv">&gt; 26</span> 才动；
+          回差 <span class="kv">14</span>。避免 AI 的帧间抖动被放大成相机抽动。
+        </p>
+      </div>
+      <div class="law">
+        <h4>预测前馈 <span class="ev ev-m">实测·离线</span></h4>
+        <p>
+          用目标速度把点送到「相机执行时刻」：<span class="kv">τ ≈ 240 ms</span>。
+          真实轨迹回放里，未来 240 ms 的误差降低 <span class="kv">40%</span>。
+        </p>
+      </div>
+      <div class="law">
+        <h4>限频 <span class="ev ev-m">实测 + 代码</span></h4>
+        <p>
+          上限 <span class="kv">16.7 Hz</span>，实战 <span class="kv">10–15 Hz</span>。
+          绝不每帧发点：外环噪声会打断相机内环，越追越抽。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 三种模式 ===================== -->
+  <section class="sec" id="modes">
+    <div class="sec-head">
+      <span class="sec-num">03 / CAMERA STATES</span>
+      <h2>三种相机状态：同一套 AI，不同的物理上限</h2>
+    </div>
+    <p class="sec-sub">
+      外部 AI 再强，也改不了「这个模式有没有相位」。<b>选错模式，等于把优化做在一条不存在的路上。</b>
+    </p>
+
+    <div class="modes">
+      <div class="mode" style="--mc:#ef4444" data-reveal>
+        <div class="mode-top">
+          <h3>全画幅 1080p60</h3>
+          <span class="mode-badge bad">无 PDAF</span>
+        </div>
+        <div class="mode-big">314<small>ms · 3D 前后移动</small></div>
+        <div class="mode-sub">静态已合焦场景 203–205 ms</div>
+        <dl>
+          <dt>读出</dt><dd>eSM 18 · 2×2 合并 · h=2</dd>
+          <dt>通道</dt><dd>仅 DFD / 反差</dd>
+          <dt>点流</dt><dd>可用，10–15 Hz</dd>
+        </dl>
+        <div class="judge"><b>最不利。</b>外部 AI 只能靠「指对点 + 减少搜索范围」帮忙，无法引入相位。</div>
+      </div>
+
+      <div class="mode" style="--mc:#22c55e" data-reveal>
+        <div class="mode-top">
+          <h3>APS-C 1080p60</h3>
+          <span class="mode-badge good">有 PDAF</span>
+        </div>
+        <div class="mode-big">200–205<small>ms · 静态已合焦</small></div>
+        <div class="mode-sub">3D 前后移动未单独测</div>
+        <dl>
+          <dt>读出</dt><dd>eSM 13 · h=1 无合并</dd>
+          <dt>通道</dt><dd>相位（可用）</dd>
+          <dt>点流</dt><dd>可用，注意画幅切换</dd>
+        </dl>
+        <div class="judge"><b>相位可用。</b>代价是裁切；且 PTP 读不到 PD 数据，只能用行为判断。</div>
+      </div>
+
+      <div class="mode" style="--mc:#f59e0b" data-reveal>
+        <div class="mode-top">
+          <h3>全画幅 4K30</h3>
+          <span class="mode-badge good">有 PDAF</span>
+        </div>
+        <div class="mode-big">318<small>ms · 3D 前后移动</small></div>
+        <div class="mode-sub">与 1080p60 的 314 ms 几乎相同</div>
+        <dl>
+          <dt>读出</dt><dd>全画幅 · 相位可用</dd>
+          <dt>通道</dt><dd>相位（可用）</dd>
+          <dt>点流</dt><dd>可用，10–15 Hz</dd>
+        </dl>
+        <div class="judge"><b>推荐工作模式。</b>但这次的 3D 场景没把 DFD 逼到极限，别把 4 ms 差当成量化结论。</div>
+      </div>
+    </div>
+
+    <div class="note" style="border-left-color:rgba(239,68,68,.6);background:rgba(239,68,68,.05);border-color:rgba(239,68,68,.22)">
+      <b>一个必须知道的反直觉事实</b>　R148 实测：全画幅与 APS-C 的 4,936 B AF Info <b>逐字节相同</b>
+      （PDAF=0、779 个 PD 点全 0、帧号锁存）。所以「有没有 PDAF」<b>不能靠 PTP 读</b>，
+      要靠模式表 + 实拍行为。别把「读到 0」讲成「没有 PDAF」——那只是这个接口看不到。
+    </div>
+  </section>
+
+  <!-- ===================== 瓶颈 ===================== -->
+  <section class="sec" id="bottleneck">
+    <div class="sec-head">
+      <span class="sec-num">04 / BOTTLENECK</span>
+      <h2>瓶颈：时间在相机里，风险在「选谁」</h2>
+    </div>
+    <p class="sec-sub">
+      按最慢点（348 ms）串行相加约 <b>429 ms</b>，各段占比见下。这是保守口径：
+      真实流水线里采集与推理可以和上一轮重叠，但相机段没法重叠。
+    </p>
+
+    <div class="bars" data-reveal>
+      <div class="bar-row">
+        <span class="bar-lab"><b>⑤ 相机内部</b></span>
+        <span class="bar-t"><i style="--w:81.2%;--c1:#ef4444;--c2:#f59e0b"></i></span>
+        <span class="bar-val"><b>204–348 ms</b> · 81%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lab">④ 下发 0x9416</span>
+        <span class="bar-t"><i style="--w:8.4%;--c1:#f59e0b;--c2:#ffd166"></i></span>
+        <span class="bar-val">36.2 ms · 8%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lab">① 采集</span>
+        <span class="bar-t"><i style="--w:7.0%;--c1:#3b82f6;--c2:#67e8f9"></i></span>
+        <span class="bar-val">30.0 ms · 7%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lab">② AI 推理</span>
+        <span class="bar-t"><i style="--w:2.6%;--c1:#22d3ee;--c2:#67e8f9"></i></span>
+        <span class="bar-val">11.1 ms · 3%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lab">⑥ 反馈读取</span>
+        <span class="bar-t"><i style="--w:0.7%;--c1:#22c55e;--c2:#86efac"></i></span>
+        <span class="bar-val">2.97 ms · 0.7%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-lab">③ 坐标转换</span>
+        <span class="bar-t"><i style="--w:0.1%;--c1:#a855f7;--c2:#d8b4fe"></i></span>
+        <span class="bar-val">&lt;1 ms · 0.1%</span>
+      </div>
+      <div class="bar-note">
+        占比为「各段 / 429 ms」的计算值 <span class="ev ev-i">推断·计算</span>；
+        时间值为实测。<b>结论：电脑侧全部加起来也不到 20%，剩下的在镜头和模式上。</b>
+      </div>
+    </div>
+
+    <div class="judge3">
+      <div style="--jc:#ef4444">
+        <h4>最慢的一环</h4>
+        <p><b>相机内部。</b>镜头行程 + 多帧 DFD + 确认，约 90% 的对焦时间花在这里，外部完全插不上手。</p>
+      </div>
+      <div style="--jc:#f59e0b">
+        <h4>最不确定的一环</h4>
+        <p><b>「选谁」。</b>检测/跟踪会漂、会丢、会被遮挡；AF Info 又不给置信度，外部无法自证「我选对了」。</p>
+      </div>
+      <div style="--jc:#a855f7">
+        <h4>最容易被误读的一环</h4>
+        <p><b>合焦 ≠ 对准。</b>196.2/1000 的误差就发生在 20/20「成功」的那组测试里，AFStatus 全程是绿的。</p>
+      </div>
+    </div>
+
+    <div class="attrib">
+      <div class="attrib-head">
+        <h4>「慢」的量化归因</h4>
+        <span class="ev ev-i">推断 · 作者估计，仅用于排序</span>
+      </div>
+      <div class="attrib-rows">
+        <div class="attrib-row"><span class="nm">镜头马达 / 行程</span><span class="mini"><i style="--w:40%"></i></span><span class="pc">30–40%</span></div>
+        <div class="attrib-row"><span class="nm">DFD 多帧</span><span class="mini"><i style="--w:35%"></i></span><span class="pc">25–35%</span></div>
+        <div class="attrib-row"><span class="nm">目标选择 / 13×5</span><span class="mini"><i style="--w:30%"></i></span><span class="pc">20–30%</span></div>
+        <div class="attrib-row"><span class="nm">模式限制</span><span class="mini"><i style="--w:20%"></i></span><span class="pc">10–20%</span></div>
+        <div class="attrib-row"><span class="nm">处理器 / 模型</span><span class="mini"><i style="--w:15%"></i></span><span class="pc">10–15%</span></div>
+        <div class="attrib-row"><span class="nm">产品调校</span><span class="mini"><i style="--w:10%"></i></span><span class="pc">5–10%</span></div>
+      </div>
+      <div class="bar-note" style="margin-top:8px">
+        各项有重叠，不相加等于 100%（R134 §5.5）。它只说明「慢」不是单一原因，以及大致排序。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 限制 ===================== -->
+  <section class="sec" id="limits">
+    <div class="sec-head">
+      <span class="sec-num">05 / LIMITS</span>
+      <h2>已知限制：这些不是 bug，是方案的边界</h2>
+    </div>
+    <p class="sec-sub">
+      把限制画出来，比把收益画大更有用。<b>红 = 会直接毁掉一次拍摄；琥珀 = 工程上要绕；紫 = 结构性事实。</b>
+    </p>
+
+    <div class="limits">
+      <div class="limit lv-red" data-reveal>
+        <h3><span class="sev"></span>外环 200–400 ms <span class="ev ev-m">实测</span></h3>
+        <p>AI 看到的是 30–41 ms 前的画面，命令再走 36 ms，相机再花 204–348 ms。快速迎面目标<b>不适合</b>，外环只做纠偏，主跟仍靠相机原生 Tracking。</p>
+      </div>
+      <div class="limit lv-red" data-reveal>
+        <h3><span class="sev"></span>人脸附近会被原生 Face AF 抢回 <span class="ev ev-m">实测</span></h3>
+        <p>人眼高度 <b>y≈540–600</b> 时，手动 AF 点会被抢回中心（D1 回到 500,500）。拍人就直接用原生人脸 AF，别硬抢。</p>
+      </div>
+      <div class="limit lv-red" data-reveal>
+        <h3><span class="sev"></span>镜头是步进马达 <span class="ev ev-i">外部资料</span></h3>
+        <p>20-60 套头是步进马达 + 微步控制，设计目标是安静平滑，不是快。DFD 还依赖镜头散焦标定，副厂/转接缺数据会退化。</p>
+      </div>
+      <div class="limit lv-amber" data-reveal>
+        <h3><span class="sev"></span>需要一台电脑 + 一根线 <span class="ev ev-i">通用规范</span></h3>
+        <p>这不是机内功能：要一台主机跑推理并常驻 USB。USB 2.0 无源线一般 ≤5 m（通用规范，本方案未实测线长）。</p>
+      </div>
+      <div class="limit lv-amber" data-reveal>
+        <h3><span class="sev"></span>AF Info 不是遥测 <span class="ev ev-m">实测</span></h3>
+        <p>4,936 B 里只有 AFStatus 和前 8 字节会变；PDAF=0、779 点全 0、帧号锁存。<b>没有置信度</b>，外部无法区分「没检测到」和「分数不够」。</p>
+      </div>
+      <div class="limit lv-amber" data-reveal>
+        <h3><span class="sev"></span>点流封顶 10–15 Hz <span class="ev ev-m">实测</span></h3>
+        <p>PTP 串行 + 36 ms 往返 + 相机仲裁。只发命令不带 DATA OUT 会挂 2.51 s；连发 OneShot 偶发 <code>0x2002</code> 忙。</p>
+      </div>
+      <div class="limit lv-amber" data-reveal>
+        <h3><span class="sev"></span>默认 640×432 太小 <span class="ev ev-m">实测</span></h3>
+        <p>默认流约 23.5 KB、17–19 fps，小目标只有十几像素。1280×720 可开（ORB 特征 5→131），但 ReID 搜索慢约 4×，需两级方案压到 125 ms。</p>
+      </div>
+      <div class="limit lv-purple" data-reveal>
+        <h3><span class="sev"></span>相机内部仍是 13×5 <span class="ev ev-c">代码确认</span></h3>
+        <p>外部点走连续 0–1000（不走网格），但相机原生「检测框 → AF 区」会压到 <b>13×5 = 65 格</b>，且人脸/中心优先。这是选错目标的另一半原因。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 改进 ===================== -->
+  <section class="sec" id="next">
+    <div class="sec-head">
+      <span class="sec-num">06 / NEXT</span>
+      <h2>要改，往哪改：先改模式，再改协同，最后才改固件</h2>
+    </div>
+    <p class="sec-sub">按「收益 ÷ 成本」排序。前三条基本零硬件成本，后三条才需要钱或风险。</p>
+
+    <div class="steps">
+      <div class="step" data-reveal>
+        <div class="step-n">01</div>
+        <div>
+          <h4>先选对拍摄模式 <span class="chip chip-green">零成本</span></h4>
+          <p>避开全画幅 1080p60；用 <b>4K30</b> 或 <b>APS-C 1080p60</b>，直接拿到相位。这一步把「物理无解」从路径里删掉。</p>
+        </div>
+        <div class="step-meta"><span><b>收益</b> 高</span><span><b>成本</b> 0</span><span class="ev ev-i">推断·基于读出机制</span></div>
+      </div>
+
+      <div class="step" data-reveal>
+        <div class="step-n">02</div>
+        <div>
+          <h4>让原生 Tracking 主导，AI 只在偏差大时重种 <span class="chip chip-amber">已落地</span></h4>
+          <p>NATIVE / ASSIST / LOST 三态：偏差 &gt;120 且连续 2 帧、冷却 ≥0.35 s 才 RESEED。别用外环去跟内环打架。</p>
+        </div>
+        <div class="step-meta"><span><b>收益</b> 抽动明显减少</span><span><b>成本</b> 代码已写</span><span class="ev ev-c">代码确认</span></div>
+      </div>
+
+      <div class="step" data-reveal>
+        <div class="step-n">03</div>
+        <div>
+          <h4>事件触发 + 预测 + 死区 <span class="chip chip-amber">离线已验证</span></h4>
+          <p>死区 8、进入 26、回差 14、lead 240 ms。真实轨迹回放里未来 240 ms 误差 <b>−40%</b>，比提高频率更有效。</p>
+        </div>
+        <div class="step-meta"><span><b>收益</b> 中高</span><span><b>成本</b> 低</span><span class="ev ev-m">实测·离线</span></div>
+      </div>
+
+      <div class="step" data-reveal>
+        <div class="step-n">04</div>
+        <div>
+          <h4>上 1280×720 + 两级 ReID <span class="chip chip-blue">已实测</span></h4>
+          <p>高分辨率救小目标与纹理（ORB 5→131），重锁用 640 搜索 + 1280 验证，从 399.7 ms 压到 <b>124.8 ms</b>。代价是帧率与带宽。</p>
+        </div>
+        <div class="step-meta"><span><b>收益</b> 中</span><span><b>成本</b> 中</span><span class="ev ev-m">实测</span></div>
+      </div>
+
+      <div class="step" data-reveal>
+        <div class="step-n">05</div>
+        <div>
+          <h4>换线性马达镜头 / 加深度预对焦 <span class="chip chip-purple">要钱</span></h4>
+          <p>镜头是物理上限（官方资料：S PRO 双马达 480 fps 传感器驱动）。或 LiDAR/双目测距先粗对，再交给 DFD 精调，缩小搜索范围。</p>
+        </div>
+        <div class="step-meta"><span><b>收益</b> 高</span><span><b>成本</b> 高</span><span class="ev ev-i">推断/外部资料</span></div>
+      </div>
+
+      <div class="step" data-reveal>
+        <div class="step-n">06</div>
+        <div>
+          <h4>改固件里的 DFD / 13×5 / 阈值 <span class="chip chip-red">不推荐</span></h4>
+          <p>技术上可 patch（代码在 compress_pr 应用层），但要服务模式在线改 RAM、无恢复路径，且收益不确定。风险远大于收益。</p>
+        </div>
+        <div class="step-meta"><span><b>收益</b> 未知</span><span><b>成本</b> 极高</span><span class="ev ev-i">推断</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 证据 ===================== -->
+  <section class="sec" id="evidence">
+    <div class="sec-head">
+      <span class="sec-num">07 / EVIDENCE</span>
+      <h2>每个数字的来源</h2>
+    </div>
+    <p class="sec-sub">
+      实测 = 本机/真机跑出来的；代码确认 = 反汇编、固件字符串或原型源码；推断 = 由证据推理、未直接验证。
+      「实测·历史」表示引用 R14 的旧数据，本轮未重跑。
+    </p>
+
+    <div class="tablewrap" data-reveal>
+      <table>
+        <thead>
+          <tr><th>数字 / 事实</th><th>值</th><th>等级</th><th>来源</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>liveview 帧（1280×720）</td><td class="num">28,179–28,340 B</td><td><span class="ev ev-m">实测</span></td><td class="src">R148 §4.4/§5.4</td></tr>
+          <tr><td>liveview 帧（640×432 默认）</td><td class="num">23.3–23.8 KB，52–59 ms</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §13</td></tr>
+          <tr><td>采集耗时</td><td class="num">30.0 ms/帧（≈33 fps）</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §30.8</td></tr>
+          <tr><td>采集 + 解码端到端</td><td class="num">≈41 ms（≈24 fps）</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §30.8</td></tr>
+          <tr><td>目标检测</td><td class="num">5.1 ms</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §30.8</td></tr>
+          <tr><td>CSRT 跟踪</td><td class="num">10.75 ms/帧</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §30.8</td></tr>
+          <tr><td>推理循环</td><td class="num">11.1 ms/帧（90 fps）</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §30.8</td></tr>
+          <tr><td>丢失重锁（两级 ReID）</td><td class="num">124.8 ms</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §30.7</td></tr>
+          <tr><td>归一化公式</td><td class="num">0–1000，中心点取框心</td><td><span class="ev ev-c">代码确认</span></td><td class="src">mac_ai_focus_tracker.py</td></tr>
+          <tr><td>AF 点有效范围</td><td class="num">x 56–943 / y 84–900</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §13.5</td></tr>
+          <tr><td>D1 读回跟随误差</td><td class="num">x̄ 1.45 / ȳ 2.03（/1000）</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §13.6</td></tr>
+          <tr><td>0x9416 命令延迟</td><td class="num">36.2 ms 平均 / 42.0 最大</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §13.6</td></tr>
+          <tr><td>0x9416 成功率</td><td class="num">40/40</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §13.6</td></tr>
+          <tr><td>OneShot 成功率</td><td class="num">443/443（20 分钟 0 超时）</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §13.6</td></tr>
+          <tr><td>AF 点误差（原生 → AI）</td><td class="num">196.2 → 4.4 /1000</td><td><span class="ev ev-m">实测·历史</span></td><td class="src">R14 §26.13</td></tr>
+          <tr><td>OneShot 合焦（原生 → AI）</td><td class="num">311.1 → 267.9 ms</td><td><span class="ev ev-m">实测·历史</span></td><td class="src">R14 §26.13</td></tr>
+          <tr><td>进入 BUSY</td><td class="num">15–21 ms</td><td><span class="ev ev-m">实测</span></td><td class="src">R134 §2.6</td></tr>
+          <tr><td>BUSY → FOCUSED</td><td class="num">204–348 ms（中心 208.2 / 最慢 348.2）</td><td><span class="ev ev-m">实测</span></td><td class="src">R134 §6.1</td></tr>
+          <tr><td>FOCUSED → IDLE</td><td class="num">≈1.1 s（状态保持，不是对焦时间）</td><td><span class="ev ev-m">实测</span></td><td class="src">R134 §2.6</td></tr>
+          <tr><td>AF Info 大小 / 结构</td><td class="num">4,936 B = 13×8 B 头 + 4,832 B 值</td><td><span class="ev ev-m">实测</span></td><td class="src">R148 §3.1</td></tr>
+          <tr><td>AF Info 单次读取</td><td class="num">2.97 ms（6 s / 2,020 次）</td><td><span class="ev ev-m">实测</span></td><td class="src">R134 §6.4</td></tr>
+          <tr><td>PD 字段是否有效</td><td class="num">PDAF=0 · 779 点全 0 · 帧号锁存</td><td><span class="ev ev-m">实测</span></td><td class="src">R148 §3.3</td></tr>
+          <tr><td>每帧读 AF Info 的代价</td><td class="num">24–26 fps → 19.7 fps</td><td><span class="ev ev-m">实测</span></td><td class="src">R14 §13.3</td></tr>
+          <tr><td>原生主体检测输入</td><td class="num">320×256 NV12，7 个 NanoDet 模型</td><td><span class="ev ev-c">代码确认</span></td><td class="src">R134 §2.3</td></tr>
+          <tr><td>内部 AF 区网格</td><td class="num">13×5 = 65 格</td><td><span class="ev ev-c">代码确认</span></td><td class="src">R133 §2.2</td></tr>
+          <tr><td>读出模式差异</td><td class="num">FF 1080p60 = eSM 18（h=2）/ APS-C = eSM 13（h=1）</td><td><span class="ev ev-c">代码确认</span></td><td class="src">R138 / R148</td></tr>
+          <tr><td>控制律参数</td><td class="num">死区 8 / 进入 26 / 回差 14 / 16.7 Hz</td><td><span class="ev ev-c">代码确认</span></td><td class="src">R16 §24.1 · af_coordinator.py</td></tr>
+          <tr><td>预测前馈</td><td class="num">lead 240 ms → 未来误差 −40%</td><td><span class="ev ev-m">实测·离线</span></td><td class="src">R14 §25.1</td></tr>
+          <tr><td>镜头马达</td><td class="num">20-60 套头 = 步进马达 + 微步</td><td><span class="ev ev-i">外部资料</span></td><td class="src">R134 §2.5.3</td></tr>
+          <tr><td>量化归因</td><td class="num">镜头 30–40% / DFD 25–35% / 选点 20–30%…</td><td><span class="ev ev-i">作者估计</span></td><td class="src">R134 §5.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>数据来源（均为本工作区已有报告，未新增实验）</b>
+    <div class="srcs">
+      <span>R14 · AI 增强原生对焦：技术调研与方案（实测与原型）</span>
+      <span>R16 · AI 增强原生对焦：理论研究与下一步方案（控制律/状态机）</span>
+      <span>R23 · 如何辅助反差对焦（方案本体）</span>
+      <span>R131 · 当前能力全面盘点 §2 追焦专题</span>
+      <span>R133 · 追焦失败根因分析（13×5 / 检测 / 选点）</span>
+      <span>R134 · 松下与索尼对焦技术对比（延迟分解 / 归因）</span>
+      <span>R138 · PDAF 模式门控分析（读出模式）</span>
+      <span>R148 · FF 与 APS-C 的 PDAF 实测对比</span>
+    </div>
+    <div>
+      口径说明：<b>实测</b> 指真机/离线跑出的数字；<b>实测·历史</b> 指 R14 旧数据、本轮未重跑；
+      <b>代码确认</b> 指反汇编、固件字符串或原型源码；<b>推断</b> 指由证据推理、未直接验证；
+      「外部资料」「通用规范」「作者估计」用同一紫色标签，表示非本机实测、也无源码可查。
+      本页是方案重建与数据汇总，不是新的实验报告。
+    </div>
+    <div style="margin-top:10px;opacity:.7">LUMIX S5M2X · AI 辅助反差对焦数据流转图 · 2026-12-01 · 单文件离线可用</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  var reduce = false;
+  try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+
+  /* ---------- 入场 ---------- */
+  var revs = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    revs.forEach(function(el){ io.observe(el); });
+  } else {
+    revs.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- 时序播放器 ---------- */
+  var track = document.getElementById('tlTrack');
+  if (!track) return;
+  var head  = document.getElementById('tlHead');
+  var segs  = Array.prototype.slice.call(track.querySelectorAll('.tl-seg'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.tl-chip'));
+  var tOut  = document.getElementById('tlT');
+  var sOut  = document.getElementById('tlStage');
+  var btn   = document.getElementById('tlToggle');
+
+  var MS = [30, 11, 2, 36, 280, 3];
+  var NAMES = [
+    '① 采集 · 取 JPEG 帧',
+    '② AI 推理 · 框 + ID',
+    '③ 坐标转换 · 归一化',
+    '④ 下发 · 0x9416',
+    '⑤ 相机内部 · DFD / 相位 + 镜头',
+    '⑥ 反馈 · 读 AFStatus'
+  ];
+  var TOTAL = 0, i;
+  for (i = 0; i < MS.length; i++) { TOTAL += MS[i]; }
+
+  var LOOP = 4200;
+  var tw = 700;
+  var playing = false, userPaused = false;
+  var raf = 0, t0 = 0, lastIdx = -1, lastT = -1;
+
+  function measure(){ tw = track.clientWidth || 700; }
+  measure();
+  if ('ResizeObserver' in window) { new ResizeObserver(measure).observe(track); }
+  else { window.addEventListener('resize', measure); }
+
+  function segAt(t){
+    var acc = 0;
+    for (var k = 0; k < MS.length; k++) {
+      if (t < acc + MS[k]) return k;
+      acc += MS[k];
+    }
+    return MS.length - 1;
+  }
+
+  function setIdx(idx){
+    if (idx === lastIdx) return;
+    lastIdx = idx;
+    for (var k = 0; k < segs.length; k++) {
+      segs[k].classList.toggle('on', k === idx);
+    }
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].classList.toggle('on', c === idx);
+    }
+    if (sOut) sOut.textContent = NAMES[idx];
+  }
+
+  function setT(t){
+    var ms = Math.round(t);
+    if (ms === lastT) return;
+    lastT = ms;
+    if (tOut) tOut.textContent = 't = ' + ms + ' ms';
+  }
+
+  function frame(now){
+    if (!playing) return;
+    var p = ((now - t0) % LOOP) / LOOP;
+    if (p < 0) p = 0;
+    var t = p * TOTAL;
+    if (head) head.style.transform = 'translate3d(' + (p * tw).toFixed(2) + 'px,0,0)';
+    setIdx(segAt(t));
+    setT(t);
+    raf = window.requestAnimationFrame(frame);
+  }
+
+  function play(){
+    if (playing) return;
+    playing = true;
+    t0 = window.performance.now();
+    window.cancelAnimationFrame(raf);
+    raf = window.requestAnimationFrame(frame);
+    if (btn) btn.textContent = '暂停';
+  }
+
+  function pause(){
+    playing = false;
+    window.cancelAnimationFrame(raf);
+    if (btn) btn.textContent = '播放';
+  }
+
+  if (btn) {
+    btn.addEventListener('click', function(){
+      if (playing) { userPaused = true; pause(); }
+      else { userPaused = false; play(); }
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    var tio = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) {
+          if (!reduce && !userPaused) play();
+        } else {
+          pause();
+        }
+      });
+    }, { threshold: 0.25 });
+    tio.observe(track.parentNode || track);
+  }
+
+  if (reduce) {
+    segs.forEach(function(s){ s.classList.add('on'); });
+    if (head) head.style.display = 'none';
+    if (btn) btn.textContent = '播放';
+    if (tOut) tOut.textContent = '串行 ≈ 361 ms';
+    if (sOut) sOut.textContent = '最慢点串行相加 ≈ 429 ms';
+  } else {
+    play();
+  }
+})();
+</script>
+</body>
+</html>
+

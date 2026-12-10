@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S5M2X · 一帧时间预算</title>
+<style>
+:root{--bg:#070a0f;--panel:#0d141d;--line:rgba(148,163,184,.16);
+--text:#e2e8f0;--muted:#93a2b5;--dim:#5f7084;--amber:#f59e0b;--cyan:#67e8f9;
+--mono:"Cascadia Code",Consolas,"Noto Sans Mono CJK SC",monospace;
+--sans:"Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#122033 0%,var(--bg) 60%);
+color:var(--text);font:15px/1.6 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:42px 22px 70px}
+h1{font-size:30px;margin:0 0 6px} h1 span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 8px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font:600 22px var(--mono);color:var(--amber)}
+.kpi span{font-size:11px;color:var(--dim)}
+h2{font-size:13px;letter-spacing:3px;color:var(--cyan);margin:34px 0 12px}
+h2 i{font-style:normal;color:var(--dim);letter-spacing:0;margin-left:8px}
+.bar{display:flex;height:64px;border-radius:10px;overflow:hidden;border:1px solid var(--line);position:relative;background:#0a1017}
+.seg{position:relative;min-width:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.seg span{font-size:9.5px;color:#04121a;white-space:nowrap;text-align:center;line-height:1.15;opacity:.92}
+.seg span b{display:block;font:600 9.5px var(--mono)}
+.seg.tiny span b{font-size:8.5px}
+.seg.rest{background:repeating-linear-gradient(45deg,#111a25,#111a25 6px,#0d141d 6px,#0d141d 12px);border-left:1px dashed rgba(148,163,184,.3)}
+.seg.rest span{color:var(--dim)}
+.budgetline{position:absolute;top:-8px;bottom:-8px;border-left:2px dashed #f59e0b}
+.budgetline em{position:absolute;top:-22px;left:4px;font:600 11px var(--mono);color:var(--amber);font-style:normal}
+.ruler{display:flex;justify-content:space-between;font:10px var(--mono);color:var(--dim);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--dim);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#0a1017;color:var(--dim);font-weight:500;font-size:11px;padding:8px;text-align:left;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid rgba(148,163,184,.07)}
+tr:last-child td{border-bottom:0}
+tr.sumrow td{background:rgba(103,232,249,.05);color:#c7d2df;font-weight:600}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:12.5px;color:#c7d2df}
+.note b{color:var(--amber)}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.seg span{display:none}}
+</style></head><body><div class="wrap">
+
+<h1>S5M2X · 一帧 <span>33.3 ms</span> 里，时间花在哪</h1>
+<div class="sub">30 fps 帧预算 33.3 ms · 中位值 · 只读静态建模（◇/○）· 2026-12-08</div>
+
+<div class="kpis">
+  <div class="kpi"><b>6.0 ms</b><span>AI 软件链（中位）</span></div>
+  <div class="kpi"><b>14.8 ms</b><span>PD 路端到端（中位）</span></div>
+  <div class="kpi"><b>41.5 ms</b><span>DFD 路端到端（中位，跨帧）</span></div>
+  <div class="kpi"><b>14%</b><span>NPU 占空（30 fps）</span></div>
+</div>
+
+<h2>01 / 一帧的组成 <i>中位值，按 33.3 ms 预算铺开</i></h2>
+<div class="bar"><div class="seg" style="width:3.6036%;background:#3b82f6" title="CE 缩放 1.2 ms（0.5–2.0）"><span>CE 缩放<b>1.2 ms</b></span></div><div class="seg tiny" style="width:0.1952%;background:#7dd3fc" title="发布/回调 0.065 ms（0.023–0.22）"><span><b>0.065</b></span></div><div class="seg" style="width:14.1141%;background:#67e8f9" title="VIP 推理 4.7 ms（1.5–15.2）"><span>VIP 推理<b>4.7 ms</b></span></div><div class="seg" style="width:24.9249%;background:#64748b" title="轮询等待 8.3 ms（0.0–33.3）"><span>轮询等待<b>8.3 ms</b></span></div><div class="seg tiny" style="width:1.7117%;background:#22c55e" title="AF 处理 0.57 ms（0.13–1.55）"><span><b>0.57</b></span></div><div class="seg" style="width:15.0150%;background:#c084fc" title="镜头行程 5.0 ms（1.0–20.0）"><span>镜头行程<b>5 ms</b></span></div><div class="seg rest" style="width:40.4354%" title="剩余预算 13.46 ms（曝光/ISP/其他未测）"><span>剩余预算<b>13.46 ms</b></span></div><div class="budgetline" style="left:100.0000%"><em>33.3 ms</em></div></div>
+<div class="ruler"><span>0</span><span>8.3</span><span>16.7</span><span>25.0</span><span>33.3 ms</span></div>
+<div class="legend">
+  <span><i style="background:#3b82f6"></i>CE 缩放</span>
+  <span><i style="background:#67e8f9"></i>VIP 推理</span>
+  <span><i style="background:#64748b"></i>轮询等待</span>
+  
+  <span><i style="background:#22c55e"></i>AF 处理（cam_kao/选格/资格/PD/镜头命令）</span>
+  <span><i style="background:#a855f7"></i>镜头</span>
+  <span><i style="background:#111a25;border:1px dashed #475569"></i>剩余预算（曝光/ISP/其他，○未测）</span>
+</div>
+
+<h2>02 / 如果走 DFD 兜底 <i>N+1 帧，必然越过 33.3 ms</i></h2>
+<div class="bar"><div class="seg tiny" style="width:2.2684%;background:#3b82f6" title="CE 缩放 1.2 ms（0.5–2.0）"><span><b>1.2</b></span></div><div class="seg tiny" style="width:0.1229%;background:#7dd3fc" title="发布/回调 0.065 ms（0.023–0.22）"><span><b>0.065</b></span></div><div class="seg" style="width:8.8847%;background:#67e8f9" title="VIP 推理 4.7 ms（1.5–15.2）"><span>VIP 推理<b>4.7 ms</b></span></div><div class="seg" style="width:15.6900%;background:#64748b" title="轮询等待 8.3 ms（0.0–33.3）"><span>轮询等待<b>8.3 ms</b></span></div><div class="seg" style="width:63.6484%;background:#22c55e" title="AF+DFD 兜底 33.67 ms（17.0–67.9）"><span>AF+DFD 兜底<b>33.67 ms</b></span></div><div class="seg" style="width:9.4518%;background:#c084fc" title="镜头行程 5.0 ms（1.0–20.0）"><span>镜头行程<b>5 ms</b></span></div><div class="budgetline" style="left:62.9490%"><em>33.3 ms</em></div></div>
+<div class="ruler"><span>0</span><span>13.2</span><span>26.5</span><span>39.7</span><span>52.9 ms</span></div>
+<div class="legend"><span><i style="background:#22c55e"></i>AF+DFD 兜底（33.3 ms，N+1）</span><span>橙色虚线 = 33.3 ms 帧预算</span></div>
+
+<h2>03 / 逐段数字 <i>min / median / max（ms）</i></h2>
+<table><thead><tr><th>阶段</th><th>最短</th><th>中位</th><th>最长</th><th>证据</th></tr></thead>
+<tbody><tr class=''><td>CE 缩放</td><td>0.5</td><td>1.2</td><td>2.0</td><td>◇</td></tr><tr class=''><td>请求提交</td><td>0.002</td><td>0.01</td><td>0.05</td><td>◇</td></tr><tr class=''><td>VIP 推理</td><td>1.5</td><td>4.7</td><td>15.2</td><td>◇</td></tr><tr class=''><td>后处理/发布</td><td>0.02</td><td>0.05</td><td>0.15</td><td>◇</td></tr><tr class=''><td>完成回调</td><td>0.001</td><td>0.005</td><td>0.02</td><td>◇</td></tr><tr class=''><td>轮询等待</td><td>0</td><td>8.3</td><td>33.3</td><td>○</td></tr><tr class=''><td>cam_kao</td><td>0.02</td><td>0.1</td><td>0.3</td><td>○</td></tr><tr class=''><td>AF 选格</td><td>0.05</td><td>0.2</td><td>0.5</td><td>○</td></tr><tr class=''><td>资格</td><td>0.005</td><td>0.02</td><td>0.05</td><td>◇</td></tr><tr class=''><td>PD 主计算</td><td>0.05</td><td>0.2</td><td>0.5</td><td>○</td></tr><tr class=''><td>DFD（N+1）</td><td>16.7</td><td>33.3</td><td>66.7</td><td>◇</td></tr><tr class=''><td>镜头命令</td><td>0.01</td><td>0.05</td><td>0.2</td><td>○</td></tr><tr class=''><td>镜头行程</td><td>1.0</td><td>5.0</td><td>20.0</td><td>○</td></tr><tr class='sumrow'><td>AI 软件链</td><td>2.0</td><td>6.0</td><td>17.4</td><td>◇</td></tr><tr class='sumrow'><td>PD 路端到端</td><td>2.2</td><td>14.8</td><td>52.2</td><td>◇</td></tr><tr class='sumrow'><td>DFD 路端到端</td><td>17.0</td><td>41.5</td><td>101.2</td><td>◇</td></tr></tbody></table>
+
+<h2>04 / 怎么读 <i>三个必须知道的坑</i></h2>
+<div class="note">
+  <b>1. 这不是"同一帧的墙钟"</b>：AI 检测、AF 点、PD 统计分属不同帧（AI 图最多早 0–5 帧；PD 严格用当前帧 ctx+0x6C）。条形是"一次完整链路的逻辑组成"，不是同一帧的串行耗时。<br>
+  <b>2. 曝光/ISP 没测</b>：传感器读出与 ISP 成像不在本镜像，条形里用"剩余预算"表示；30 fps 下这段 + 其他任务占 13.4 ms。<br>
+  <b>3. 轮询等待不是"算"</b>：8.3 ms 是发布→cam_kao 取走的等待（0–33.3），不是 NPU 在忙；真正 NPU 只占 14%。
+</div>
+
+<div class="legend" style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px">
+  <span>数据：09a 时序 / 481 全链路 / data/chain_latency.csv</span>
+  <span>报告：481 §3、486 §0</span>
+</div>
+
+</div></body></html>

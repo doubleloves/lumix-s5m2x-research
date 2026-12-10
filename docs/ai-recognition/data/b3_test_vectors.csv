@@ -1,0 +1,9 @@
+﻿test_set,group,case,base_x,base_y,cell_w,cell_h,prev_x,prev_y,n_boxes,boxes_cxywh,selected_cx,selected_cy,pd_col,pd_row,desc_rect_xywh,exp_center_col,exp_center_row,exp_idx,slot_rect_lrtb_AF,map_probe,note
+A-11e,G1-center,C1,160,120,24,48,160,120,1,"160,120,30,40",160,120,20,9,"(20,9,1,1)",20,9,389,"145,175,100,140",required: P+0x3188+idx != 0 else fallback,
+A-11e,G2-edge,E1,160,120,24,48,16,24,1,"16,24,20,30",16,24,1,1,"(1,1,1,1)",1,1,42,"6,26,9,39",required: P+0x3188+idx != 0 else fallback,
+A-11e,G2-edge,E2,160,120,24,48,304,216,1,"304,216,20,30",304,216,39,17,"(39,17,1,1)",39,17,736,"294,314,201,231",required: P+0x3188+idx != 0 else fallback,
+A-11e,G3-multi,M1,160,120,24,48,160,120,2,"100,80,40,50|240,160,30,40",100,80,12,6,"(12,6,1,1)",12,6,258,"80,120,55,105",required: P+0x3188+idx != 0 else fallback,primary=nearest to prev
+B-1000,G1-center,C1,500,500,77,200,500,500,1,"500,500,96,160",500,500,20,9,"(20,9,1,1)",20,9,389,"452,548,420,580",required: P+0x3188+idx != 0 else fallback,
+B-1000,G2-edge,E1,500,500,77,200,0,0,1,"0,0,64,120",0,0,0,0,"(0,0,1,1)",0,0,0,"-32,32,-60,60",required: P+0x3188+idx != 0 else fallback,
+B-1000,G2-edge,E2,500,500,77,200,1000,1000,1,"1000,1000,64,120",1000,1000,40,18,"(40,18,1,1)",40,18,778,"968,1032,940,1060",required: P+0x3188+idx != 0 else fallback,
+B-1000,G3-multi,M1,500,500,77,200,500,500,2,"350,400,160,200|650,600,120,160",350,400,14,7,"(14,7,1,1)",14,7,301,"270,430,300,500",required: P+0x3188+idx != 0 else fallback,primary=nearest to prev

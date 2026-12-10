@@ -1,0 +1,10 @@
+scenario,stock,B2_v2.1,B3_v2_core,combined_core,combined_full,primary_metric,notes
+static_subject,待测,待测,待测,待测,待测,点抖动/PD rect0,"服务模式录像；记录 desc+0x45..48"
+slow_move,待测,待测,待测,待测,待测,点滞后/rect0 跟随,"主体慢移"
+fast_move,待测,待测,待测,待测,待测,点滞后/错格,"主体快移"
+occlusion,待测,待测,待测,待测,待测,保持/复锁帧,"遮挡 1-2 s"
+multi_subject,待测,待测,待测,待测,待测,是否跳主体,"两主体交叉"
+lowlight,待测,待测,待测,待测,待测,保持/抖动,"低照度"
+video,待测,待测,待测,待测,待测,视频分支/抖动,"30p/60p"
+edge,待测,待测,待测,待测,待测,边缘格/rect0,"主体靠边"
+main_pd_branch,待测,待测,待测,待测,待测,P+0x92=0 帧比例/98=6,"第 3 seam 决策"

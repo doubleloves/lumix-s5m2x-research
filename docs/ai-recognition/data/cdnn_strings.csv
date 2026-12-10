@@ -1,0 +1,26 @@
+﻿component,offset,string,category,inference,evidence_level
+35_hm_d_ddr.bin,0x0,proposal0,网络层名,CDNN 图里存在 Proposal 层；文件开头即网络/层名表，随后是运行时库,◇
+35_hm_d_ddr.bin,0xc,C:/Users/4034139/Desktop/MC891_100/trunk/hudet/src/detect.c,源码路径,CEVA 侧应用名 hudet（human detection?），工程 MC891_100（S1R 同名工程）,◆
+35_hm_d_ddr.bin,0x338,11CDNNManager,C++ RTTI,CDNN 运行时类体系,◆
+35_hm_d_ddr.bin,0x1db4,11CDNNNetwork,C++ RTTI,网络对象,◆
+35_hm_d_ddr.bin,0x2ee4,14CDNNSubNetwork,C++ RTTI,子网（多模型串联/分支）,◆
+35_hm_d_ddr.bin,0x3590,14CNNHAConvLayer,层类型,CNN-HA 卷积层（CEVA XM4 硬件卷积）,◆
+35_hm_d_ddr.bin,0x36fc,9NormLayer,层类型,归一化层,◆
+35_hm_d_ddr.bin,0x3cb0,11ConcatLayer,层类型,拼接层,◆
+35_hm_d_ddr.bin,0x45ac,12EltwiseLayer,层类型,逐元素相加/乘,◆
+35_hm_d_ddr.bin,0x4748,13ProposalLayer,层类型,候选框生成 —— 两阶段检测器特征,◆
+35_hm_d_ddr.bin,0x489c,13PriorBoxLayer,层类型,anchor/prior 生成,◆
+35_hm_d_ddr.bin,0x496c,20DetectionOutputLayer,层类型,检测输出（阈值/NMS 所在）,◆
+35_hm_d_ddr.bin,0x4a80,15ROIPoolingLayer,层类型,ROI 池化 —— 两阶段检测/人脸检测常见,◆
+35_hm_d_ddr.bin,0x251,out of memory,错误串,运行时,◇
+35_hm_d_ddr.bin,0x27f1,DDR actual layer Weights Number in elements,调试串,CDNN 会统计每层权重元素数（若运行时可打印，可反推 34 号件层数）,◇
+35_hm_d_ddr.bin,0x2a6d,Tile In size [NCHW],调试串,输出张量 NCHW 形状,◇
+35_hm_d_ddr.bin,0x2bfd,Layer Name:,调试串,可打印层名/输入输出尺寸/通道/卷积核/stride/groups,◇
+35_hm_d_ddr.bin,0x2e7c,Sigmoid,激活枚举,检测头用 sigmoid,◇
+35_hm_d_ddr.bin,0x51e3,?23CDNNDeviceLayerDatabase,C++ RTTI,设备层数据库,◆
+35_hm_d_ddr.bin,0x5c00,14XM4InputKernel,kernel 类,XM4 输入 kernel,◆
+35_hm_d_ddr.bin,0x5943,@24XM4DetectionOutputKernel,kernel 类,检测输出 kernel（阈值/NMS）,◆
+37_hr_d_prog.bin,0x1d63,FC:\CEVA-XM6_SW/CEVA-CSL/core/libs/csl/src/mss.c,源码路径,确认 CEVA-XM6 DSP 程序镜像（CSL 库）,◆
+34_hm_c_ddr.bin,0x0,(无可打印 ASCII),原始数据,3 MB、熵 6.40、878 条伪串；无 CDNN 类名/层名 → 权重或压缩网络数据，非代码,◇
+36_hr_c_prog.bin,0x0,(无可打印 ASCII),原始数据,64 KiB、熵 6.14 → CEVA 程序/常量,◇
+38_hr_c_ddr.bin,0x0,(无可打印 ASCII),原始数据,512 KiB、熵 5.12 → CEVA 数据,◇

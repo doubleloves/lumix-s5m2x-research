@@ -1,0 +1,11 @@
+seq,action,new_item_id,parent_container_xml,parent_anchor_line,title_id,title_en,title_zh_cn,title_ja,func_type,cmd_mode,cmd_type,cmd_value,icon,default_value,enable_condition,storage,postboot5_template_needed,code_change_needed,min_change_surface,risk,evidence,level
+1,新增容器,menu_item_id_face_regist,record_menu > menu_item_id_afsettings > <menu>,afsettings 行1526 / af_auto_targets 行1550 之后,title_face_regist,Face Registration,人脸注册,顔登録,submenu,（无：容器不产生设置事件）,,,,未选中,none（建议：仅当 face_db 模块可用时 enable=yes）,不落值,否（容器不进状态层）,否（若仅机内 UI）,XML +1 个 <item func_type=submenu> + <menu> 包装,低：纯新增容器，不动现有节点,§1.1 结构 + §4.2 落点分析,◇
+2,新增叶子：注册,menu_item_id_face_regist_add,menu_item_id_face_regist > <menu>,同上,title_face_regist_add,Register Face,注册人脸,顔を登録,,setsetting,face_regist,add,,,face_db 槽位 < N,face_db 独立文件（建议）或 menu_save（布局未知）,否,是（GUI 侧识别新 cmd_type + RTOS 侧注册键）,XML +1 项 + 标题 + 1 条新设置键,中：face_regist 可能被下游当未知键丢弃,§3.1 cmd 三元组 + §9 U3,◇
+3,新增叶子：删除,menu_item_id_face_regist_delete,menu_item_id_face_regist > <menu>,同上,title_face_regist_delete,Delete Face,删除人脸,顔を削除,,setsetting,face_regist,delete,,,face_db 槽位 > 0,同上,否,是,同上,中：同上 + 需要二次确认 UI,同上,◇
+4,新增叶子：列表,menu_item_id_face_regist_list,menu_item_id_face_regist > <menu>,同上,title_face_regist_list,Face List,人脸列表,顔一覧,,setsetting,face_regist,list,,,face_db 槽位 > 0,同上,否,是,同上,低：纯展示,同上,◇
+5,新增标题（en）,—,titlelist > <language code=en>,titlelist 字符偏移 212566,—,—,—,—,,,,,,,,,,,+4 条 <title id=…>；en 1089 条为全量，新增无冲突,低：en 是 default 全量,§5 语言计数,◆
+6,新增标题（zh-CN/ja，建议）,—,titlelist > <language code=zh-CN> / <language code=ja>,同上,—,—,—,—,,,,,,,,,,,+4 条 ×2 语言（可省：缺串回落 en）,低：非 en 语言本就只覆盖 252-311 条,§5,◆
+7,图标（可选）,—,<item>@img / @img_type,—,—,—,—,—,,,,,引用现有 svg symbol（可省略）,,,,,,0；若加：1 个已存在 symbol 名,低：288/1140 项无图标仍可显示,行464 vs 595,◆
+8,遥控菜单同步（仅当机内 UI 也走 menuinfo）,menu_item_id_face_regist（+3 叶子）,postboot5 模板数组 0x78f60 + index,—,—,—,—,—,,,,,,,,,是：+4 条 <item …> 模板 + 属性数组 [0x78f50] 新序号=2 + 发射器 0x6cc00 新分支,是,3 个平行数组按 index 对齐，新增须插尾部或平移全部索引,高：索引平移 = 全表回归；等长替换则安全,§1.2 + §2.2,◇
+9,存储,face_0..face_N,（建议）独立 face_db 组件 或 30_menu_save.bin 内新键,—,—,—,—,—,,,,,,,,,face_db 独立文件（推荐，避开 menu_save 未知布局）,否,是（读写路径）；新组件＝新文件+新读写代码，menu_save＝改布局,高：menu_save 262144 B 全 0xFF，布局未知，加键可能整体失效,§6,○
+10,业务入口,GUI 侧设置分派,linux rootfs usr/bin（未解出）,—,—,—,—,—,,,,,,,,,需在 GUI 进程把 cmd_type=face_regist 翻成内部命令,是,GUI 进程 + RTOS 设置键表,○ 未定位（setsetting 只在 XML 出现过）,§1.3 + §3.2,○

@@ -1,0 +1,44 @@
+﻿结构,字段,偏移,宽度,含义,证据,置信
+view_mp_af_window::param_t,af_area_type[i],0x2FC + i*0x28,u32,视图层 AF 区类型（24 值）,"send_to_mp_distributor 0x18B732C/0x18B7444: ldr w0,[x0,#0x2FC]",◆
+view_mp_af_window::param_t,zone_position[i],0x300 + i*0x28,u32,视图层 9 宫格格位（9 值）,"0x18B7348: ldr w0,[x0,#0x300]",◆
+view_mp_af_window::param_t,af_window_index,0x2C8,s32,AF 窗口数组下标（0..2 合法）,"0x18B71A0/0x18B732C: ldr w0,[x20,#0x2C8]",◆
+view_mp_af_window::param_t,registration_group,0x2F0,u32,0..4 → 登记槽基号 3/6/9/12/0,get_current_registration_recall_index 0x18B7170/0x18B7184,◆
+view_mp_af_window::param_t,view_mode_a,0x2A8,u8,分组/模式标志,0x18B7240,◆
+view_mp_af_window::param_t,view_mode_b,0x2A9,u8,标志,0x18B726C,◆
+view_mp_af_window::param_t,flag_2AD,0x2AD,u8,非 0 优先于 0x2B6,0x18B7274/0x18B7280,◆
+view_mp_af_window::param_t,flag_2AE,0x2AE,u8,标志,0x18B729C,◆
+view_mp_af_window::param_t,flag_2B6,0x2B6,u8,0x2AD 为 0 时的替代,0x18B7280,◆
+view_mp_af_window::param_t,enum_2BC,0x2BC,u32,==1 布尔,0x18B7244,◆
+view_mp_af_window::param_t,enum_2C0,0x2C0,u32,1..2 → 布尔,0x18B7288,◆
+view_mp_af_window::param_t,enum_2C4,0x2C4,u32,0/1/2（>2 日志）,0x18B72A4,◆
+view_mp_af_window::param_t,enum_2CC,0x2CC,u32,==1 分支,0x18B7388,◆
+view_mp_af_window::param_t,flag_2D0,0x2D0,u32,!=0 布尔,0x18B7374,◆
+view_mp_af_window::param_t,enum_2D8,0x2D8,u32,==1 布尔,0x18B73F4,◆
+view_mp_af_window::param_t,enum_2E4,0x2E4,u32,==1 布尔,0x18B7404,◆
+view_mp_af_window::param_t,enum_2E8,0x2E8,u32,0/1/2 → 0/1/2,0x18B7414,◆
+view_mp_af_window::param_t,enum_2EC,0x2EC,u32,标志,0x18B7434,◆
+view_mp_af_window::param_t,enum_5CC,0x5CC,u32,==2 布尔,0x18B73E0,◆
+view_mp_af_window::param_t,enum_5DC,0x5DC,u32,>0x25 布尔,0x18B7150,◆
+view_mp_af_window::param_t,flag_638,0x638,u8,覆盖 0x2A8,0x18B7260,◆
+Camera::CamUserIf::set_param_af_area_msg,cp_area_type,0x08,u8,CP 区类型（实测值 0/1/3/0xB/0xC/0xD）,set_af_area_i 0x35E63C4/0x35E6460/0x35E65D0 等 strb,◆
+Camera::CamUserIf::set_param_af_area_msg,spot_x,0x0A,u16,点 X（模型 YUV 值直拷）,0x35E65E0/0x35E6680/0x35E66C4 strh,◆
+Camera::CamUserIf::set_param_af_area_msg,spot_y,0x0C,u16,点 Y（直拷）,0x35E65E8/0x35E6688/0x35E66C8 strh,◆
+Camera::CamUserIf::set_param_af_area_msg,zone,0x12,u16,zone 1..9（来自 w24 经 0x4C0E4A4 表）,0x35E65BC strh,◆
+Camera::CamUserIf::set_param_af_area_msg,flag_16,0x16,u8,分支标志 0/1,0x35E6380/0x35E647C/0x35E65D8 strb,◆
+Camera::CamUserIf::set_param_af_area_msg,tracking_flag,0x17,u8,tracking 分支置 1,0x35E637C/0x35E6434 strb,◆
+Camera::CamUserIf::set_param_af_area_msg,val_18,0x18,u8,来自 w21（第 5 参）,0x35E64E0/0x35E6504 strb,◆
+Camera::CamUserIf::set_param_af_area_msg,val_19,0x19,u8,来自 w23（第 4 参，==1→0）,0x35E6384-0x35E6390,◆
+Camera::CamUserIf::set_param_af_area_msg,custom_index,0x1A,u8,0..3,0x35E650C/0x35E6518/0x35E6528/0x35E6560,◆
+Camera::CamUserIf::set_param_af_area_msg,val_1B,0x1B,u8,0/1,0x35E6510/0x35E6590,◆
+Camera::CamUserIf::set_param_af_area_msg,custom_w,0x1C,u16,自定义框宽,0x35E6690/0x35E65EC strh,◆
+Camera::CamUserIf::set_param_af_area_msg,custom_h,0x1E,u16,自定义框高,0x35E6698/0x35E65F0 strh,◆
+ds_event,value,0x10,u32,远端事件值（1..5）,"11 个 handler 的 `ldr w0,[x1,#0x10]`",◆
+PID 描述项,name_ptr,0x00,u64,PRM/PID 名字串指针,0x57A6260 起 16B/项,◆
+PID 描述项,info,0x08,u64,低 32 位 = PID 号（如 0x4023/0x408D）,同表；0x57A6B20 项 = 0x1B0000408D,◆
+PRM 名字数组,name_ptr[i],0x574DFE0 + i*8,u64,下标 i 即 PRM 号,2957..2967 = tracking_subj/sensitivity,◆
+zone 几何表项,x,0x00,s32,矩形左上 X（OSD 坐标）,0x4AF1B48,◆
+zone 几何表项,y,0x04,s32,矩形左上 Y,0x4AF1B48,◆
+zone 几何表项,w,0x08,s32,宽,0x4AF1B48,◆
+zone 几何表项,h,0x0C,s32,高,0x4AF1B48,◆
+24 值转换跳表项,delta,0x37FB118 + i,s8,相对 case base 的偏移（×4）,convert_focus_area 0x18B5A88-0x18B5A94,◆
+9 值 zone 跳表项,delta,0x37FB130 + i,s8,相对 case base 的偏移（×4）,convert_zone 0x18B5B04-0x18B5B10,◆

@@ -1,0 +1,22 @@
+﻿scenario,subject,distance_m,focal_mm,face_px_model,eye_px_model,expected_recall,expected_precision,basis,evidence,note
+portrait close,human face,1.0,50,66.7,13.3,0.95-0.99,0.95-0.99,far above 32 px stable line,◇,"clean frontal face, good light"
+portrait mid,human face,2.0,50,33.3,6.7,0.85-0.95,0.85-0.95,"face at stable line, eye below engineering line",◇,
+half body,human face,3.0,50,22.2,4.4,0.65-0.85,0.75-0.90,"face 2-4 stride-8 cells, eye <1 cell",◇,
+full body / group,human face,5.0,50,13.3,2.7,0.35-0.65,0.55-0.80,face near engineering lower bound,◇,
+distant person,human face,10.0,50,6.7,1.3,0.00-0.20,n/a,below physical stride-8 sampling limit,◇,
+far person,human face,20.0,50,3.3,0.67,0.00-0.20,n/a,far below sampling limit,◇,
+portrait 85mm,human face,2.0,85,56.7,11.3,0.95-0.99,0.95-0.99,face far above stable line,◇,
+full body 85mm,human face,5.0,85,22.7,4.5,0.65-0.85,0.75-0.90,face ~2.8 cells; eye <1 cell,◇,
+distant 85mm,human face,10.0,85,11.3,2.3,0.35-0.65,0.55-0.80,face just above engineering lower bound,◇,
+wide 24mm 2m,human face,2.0,24,16.0,3.2,0.65-0.85,0.75-0.90,face at engineering lower bound,◇,
+wide group 24mm,human face,5.0,24,6.4,1.3,0.00-0.20,n/a,below sampling limit,◇,
+eye AF close,eye,1.0,50,66.7,13.3,0.50-0.80,0.60-0.90,eye ~1.7 stride-8 cells; ABeye same 320x212 frame,◇,PFID ROI crop may improve (○)
+eye AF mid,eye,2.0,50,33.3,6.7,0.10-0.40,0.30-0.60,eye <1 stride-8 cell,◇,
+eye AF far,eye,3.0,50,22.2,4.4,0.00-0.15,n/a,physically unreliable,◇,
+eye AF 85mm 2m,eye,2.0,85,56.7,11.3,0.20-0.50,0.40-0.70,85 mm brings eye to ~1.4 cells,◇,
+animal,animal (4-class model),5.0,50,n/a,n/a,0.50-0.80,0.60-0.85,animal4class VPMN; training domain unknown,◇,species/size dependent
+vehicle/train/plane,train/plane (2-3 class models),20.0,50,n/a,n/a,0.40-0.75,0.50-0.80,nanodettrain VPMN; large object,◇,V2.2 added airplane/train recognition
+low light,human face,2.0,50,33.3,6.7,0.30-0.70,0.40-0.80,confidence degrades; DFD fallback does not help detection,○,no camera low-light data
+partial occlusion,human face,2.0,50,33.3,6.7,0.30-0.70,0.40-0.70,re-ID/ATR hold; runtime unknown,○,hm_d_reid exists; hold time unmeasured
+multi-subject,2-5 humans,3.0,50,22.2,4.4,0.70-0.90,0.50-0.80,40-box cap + selection policy; identity error unmeasured,○,center/face priority may pick the wrong subject
+fast motion,human/animal,5.0,50,13.3,2.7,0.50-0.80,0.50-0.80,detection frequency + ATR; no 4D prediction,○,speed-dependent

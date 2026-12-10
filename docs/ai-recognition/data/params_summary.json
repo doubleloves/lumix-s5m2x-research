@@ -1,0 +1,16 @@
+{
+ "1st": {
+  "params": 1264208,
+  "macs": 380682880,
+  "backbone": 922592,
+  "neck": 341616,
+  "coef_bytes": 1041728
+ },
+ "GH7": {
+  "layers": 165,
+  "ops": 477,
+  "coef_blocks": 122,
+  "coef_bytes": 1036416,
+  "convs": 123
+ }
+}

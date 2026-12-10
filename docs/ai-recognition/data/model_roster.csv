@@ -1,0 +1,9 @@
+﻿model,file,component,bytes,network_name,layers,ops,inputs,output_shape,N_total,classes,class_semantics,mode_value,net_index,lcd_offset,lcd_size,coef_blocks,coef_bytes,pool_size,vip_sram,out_scale,out_zerop,out_fixed,sha256_16,evidence
+1st,comps/50_hm_d_nw_1st.bin,50,1441792,nanodetanimal4class_uint8_NCHW,169,510,2,9x1680,9,4,Animal (动物) 4 类,1,0,0x39f00,1103488,123,1041728,677376,131072,0.01830424,80,-58,6f8c3c074542db94,◆ 头部直读 + 0x7004E8 switch 反汇
+2nd,comps/51_hm_d_nw_2nd.bin,51,1441792,nanodethuman2classprecision_uint8_NCHW,169,501,2,7x1680,7,2,Human (人) 2 类,2,1,0x38d00,1102400,122,1041216,677376,131072,0.0227089524,125,32,7bcaadb2117535a8,◆ 头部直读 + 0x7004E8 switch 反汇
+3rd,comps/52_hm_d_nw_3rd.bin,52,1441792,nanodetABeye_uint8_NCHW,169,501,2,7x1680,7,2,Eye/Face 眼/脸 2 类 (ABeye),3,2,0x38d00,1103936,122,1042560,677376,131072,0.0252472032,63,57,de5df9b9af213870,◆ 头部直读 + 0x7004E8 switch 反汇
+4th,comps/53_hm_d_nw_4th.bin,53,1441792,nanodettrain_uint8_NCHW,168,489,2,8x1680,8,3,Car 车 3 类 (旧名 carglass),4,3,0x37800,1102656,122,1042048,815488,131072,0.0219384599,73,73,c999927b02641d75,◆ 头部直读 + 0x7004E8 switch 反汇
+5th,comps/54_hm_d_nw_5th.bin,54,1441792,nanodettrain_uint8_NCHW,169,501,2,7x1680,7,2,Motorcycle 摩托 2 类 (旧名 bikenega1000),5,4,0x38d00,1102400,122,1041216,677376,131072,0.0180178247,79,30,0b65f1777fdcce85,◆ 头部直读 + 0x7004E8 switch 反汇
+6th,comps/55_hm_d_nw_6th.bin,55,1441792,nanodettrain_uint8_NCHW,169,501,2,7x1680,7,2,Train 火车 2 类,6,5,0x38d00,1102912,122,1041728,677376,131072,0.018289974,88,-37,307dceee9b047ab5,◆ 头部直读 + 0x7004E8 switch 反汇
+7th,comps/56_hm_d_nw_7th.bin,56,1441792,nanodettrain_uint8_NCHW,169,501,2,7x1680,7,2,Airplane 飞机 2 类,7,6,0x38d00,1102144,123,1040960,677376,131072,0.0213684123,74,-49,8ee84bc7b9e35db6,◆ 头部直读 + 0x7004E8 switch 反汇
+GH7,evidence/GH7_AI.NB,-,1441792,gh7_tracks_v2,165,477,2,7x1680,7,2,对照样本 (GH7),-,-,0x37800,1096256,122,1036416,680960,131072,0.0227089524,125,32,eb83fe3e7b489134,◆ 头部直读

@@ -541,7 +541,9 @@ admission policies, transports and device-tree `status` strings — not in explo
 │   ├── 265-*.md              batch 9 (low-memory ledger; real data ≈68 MiB of 450 MiB)
 │   ├── 268..286-*.md         batch 10 (11 Chinese reports)
 │   ├── 372..379-*.md         batch 11 (7 Chinese reports; 374 stays local)
-│   └── af-research/          batch 9 focus sub-series (000–004b) + text evidence + read-only tools
+│   ├── af-research/          full AF project: 000–004b + af-global/ (51 docs) + docs/ series + visual/tools/evidence
+│   ├── ai-recognition/       AI scene recognition 470–490 + bound volume + XLSX tables + HTML maps + sections/data/tools
+│   └── 517-外置AI识别-总方案.md  external-AI AF master plan (merges R14–R27 and af-global 12/32/33)
 ├── images/
 │   ├── 166-s5m2-emulator-lcd.png     emulator first boot (960×640)
 │   ├── 181-SD卡为什么会卡.svg/.png    the SD-card "faster is slower" one-pager
@@ -622,6 +624,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-10 | 443 delivery package (238 files / ~30 MB) | **Published the full 443 package** at `delivery/443-S5M2X_V27-20261207/`: 48k-line report (incl. the 2026-12-09 §117 runtime workflow), 8022-row master XLSX, 17-workflow interactive map, QA/audit CSVs, the 13-version eep diff table and 43 one-KiB register-page dumps; `docs/443` now points at the full version. Published copies generalise local paths, build-machine usernames and the external-source label; zero key material. | `99f7ad7` |
 | 2026-12-10 | Withdrew docs/01–21 (21) | Early English topic docs removed from the public tree; 46 inbound links remapped to the Chinese reports (132/128/183/137/131/130/136/145/210/204/453/161/156); withdrawal recorded in `docs/README`; `UPDATE-CHECKLIST` gains mandatory step 0 (drift / sanitisation / links). | `1ea5a33` |
 | 2026-12-10 | 53 drifted reports backfilled | All 53 analysis reports newer than their docs copies re-synced and re-sanitised (drive paths, build accounts, external-study filenames, key paths, proxy exit IP); `docs/INDEX` sizes and totals recomputed; scan CLEAN, zero broken .md links. | `2796d7f` |
+| 2026-12-10 | af-research complete set + AI recognition | Published `af-research/af-global/` (51 framework docs), the AF doc series (14/16/18–27, 534/536), `af-research/visual/`, research notes, `ai-recognition/` 470–490 (incl. 589 KB bound volume, 5 XLSX, 4 HTML maps, sections/data/tools) and `517-外置AI识别-总方案.md`; sanitised, zero broken links. | `PENDING` |
 
 ---
 

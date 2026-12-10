@@ -1,0 +1,30 @@
+subject,param,values,default,effect,evidence,confidence
+HUMAN,tracking_subject_shift_range,1_NARROW / 2 / 3_STANDARD / 4 / 5_WIDE,3_STANDARD,目标相对 AF 框允许位移范围；NARROW 更粘、WIDE 更容让,"appFw VAL_setting_tracking_subj_shift_range_human_TRACKING_SUBJ_SHIFT_RANGE_HUMAN_1_NARROW..5_WIDE @0x4E87000; PRM_setting_tracking_subj_shift_range_human @0x4C583BB",◆ 档位/◇ 作用
+ANIMAL,tracking_subject_shift_range,1_NARROW / 2 / 3_STANDARD / 4 / 5_WIDE,3_STANDARD,同上,"appFw @0x4E871CF..; PRM @0x4C583E7",◆ 档位/◇ 作用
+BIRD,tracking_subject_shift_range,1_NARROW / 2 / 3_STANDARD / 4 / 5_WIDE,3_STANDARD,同上,"appFw @0x4E873A9..; PRM @0x4C58414",◆ 档位/◇ 作用
+INSECT,tracking_subject_shift_range,1_NARROW / 2 / 3_STANDARD / 4 / 5_WIDE,3_STANDARD,同上,"appFw @0x4E8756D..; PRM @0x4C5843F",◆ 档位/◇ 作用
+CAR_TRAIN,tracking_subject_shift_range,1_NARROW / 2 / 3_STANDARD / 4 / 5_WIDE,3_STANDARD,同上,"appFw @0x4E87747..; PRM @0x4C5846C",◆ 档位/◇ 作用
+PLANE,tracking_subject_shift_range,1_NARROW / 2 / 3_STANDARD / 4 / 5_WIDE,3_STANDARD,同上,"appFw @0x4E87942..; PRM @0x4C5849C",◆ 档位/◇ 作用
+MOVIE (all subjects),movie_af_subj_shift_sens,1_LOCKED_ON / 2 / 3 / 4 / 5_RESPONSICE,unknown,视频 AF 目标位移灵敏度；1 锁定优先、5 响应优先,"appFw VAL_setting_movie_af_subj_shift_sens_MOVIE_AF_SUBJ_SHIFT_SENS_1_LOCKED_ON..5_RESPONSICE @0x4E8D0A5; PRM_setting_movie_af_subj_shift_sens @0x4C58A1D",◆ 档位/○ 默认
+ANIMAL,tracking_sensitivity,1_RESPONSIVE / 2 / ... ,unknown,跟踪器响应灵敏度（与 shift range 分开的第二旋钮）,"appFw VAL_setting_tracking_sensitivity_animal_TRACKING_SENSITIVITY_ANIMAL_1_RESPONSIVE @0x4E...; PRM_setting_tracking_sensitivity_animal",◆ 存在/○ 完整档数
+BIRD,tracking_sensitivity,enum exists (values not fully captured),unknown,同上,"appFw PRM_setting_tracking_sensitivity_bird; subject_recognition_bird_tracking_sensitivity",◆ 存在/○ 数值
+INSECT,tracking_sensitivity,enum exists (values not fully captured),unknown,同上,"appFw PRM_setting_tracking_sensitivity_insect; subject_recognition_insect_tracking_sensitivity",◆ 存在/○ 数值
+CAR_TRAIN,tracking_sensitivity,enum exists (values not fully captured),unknown,同上,"appFw PRM_setting_tracking_sensitivity_car_train; subject_recognition_car_train_tracking_sensitivity",◆ 存在/○ 数值
+PLANE,tracking_sensitivity,enum exists (values not fully captured),unknown,同上,"appFw PRM_setting_tracking_sensitivity_plane; subject_recognition_plane_tracking_sensitivity",◆ 存在/○ 数值
+ANIMAL_STILL,tracking_sensitivity,field exists,unknown,静态动物单独一组,"appFw subject_recognition_animal_still_tracking_sensitivity",◆ 存在/○ 数值
+ANIMAL_STILL,detection_sensitivity,field exists,unknown,检测阈值/灵敏度,"appFw subject_recognition_animal_still_detection_sensitivity",◆ 存在/○ 数值
+BIRD,detection_sensitivity,field exists,unknown,同上,"appFw subject_recognition_bird_detection_sensitivity",◆ 存在/○ 数值
+INSECT,detection_sensitivity,field exists,unknown,同上,"appFw subject_recognition_insect_detection_sensitivity",◆ 存在/○ 数值
+CAR_TRAIN,detection_sensitivity,field exists,unknown,同上,"appFw subject_recognition_car_train_detection_sensitivity",◆ 存在/○ 数值
+PLANE,detection_sensitivity,field exists,unknown,同上,"appFw subject_recognition_plane_detection_sensitivity",◆ 存在/○ 数值
+PERSON,detection_parts,animal_bird_detection_parts / valid_detection_parts_switch_*0..3,unknown,检测部位开关（4 位）,"appFw VAL_HAITA_..._DETECTION_PARTS_ANIMAL_BIRD...; setting_detection_parts_animal_bird; valid_detection_parts_switch_animal_bird0..3",◆ 存在/○ 作用
+ANIMAL_BIRD,animal_bird_priority,to_remote_event_subject_recognition_animal_bird_priority,unknown,动物/鸟优先选择,"appFw to_remote_event_subject_recognition_animal_bird_priority @0x4B9D788",◆ 存在/○ 数值
+ALL (still registration),af_tracking_sensitivity_for_speed_change,STABLE / STANDARD / RESPONSIVE,unknown,注册恢复（Recall）按速度变化切灵敏度,"appFw VAL_shoot_set_registration_af_tracking_sensitivity_for_speed_change0..3_STABLE/STANDARD/RESPONSIVE",◆ 3 档/◇ 作用
+HUMAN,EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_HUMAN,event id,unknown,远程/手机端设置同一参数,"appFw @0x4F3982F; process_..._HUMAN @0x3EA6A00",◆
+ANIMAL,EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_ANIMAL,event id,unknown,同上,"appFw @0x4F398A8",◆
+BIRD,EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_BIRD,event id,unknown,同上,"appFw @0x4F39958",◆
+INSECT,EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_INSECT,event id,unknown,同上,"appFw @0x4F39A00",◆
+CAR_TRAIN,EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_CAR_TRAIN,event id,unknown,同上,"appFw @0x4F39A81",◆
+PLANE,EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_PLANE,event id,unknown,同上,"appFw @0x4F39B0B",◆
+ANIMAL/BIRD/INSECT/CAR_TRAIN/PLANE,EVENT_REMOTE_TRACKING_SENSITIVITY_*,event id,unknown,远程设置跟踪灵敏度,"appFw @0x4F398D6/0x4F39984/0x4F39A2E/0x4F39AB2/0x4F39B38",◆
+ALL,tracking_sensitivity_vs_shift_range,两套独立参数,unknown,不能合并：一个管关联门/位移范围，一个管响应速度,"appFw 两组 PRM/VAL 并存；UI No65_gauge_af_subject_shift_sensitivity / No66_gauge_af_tracking_sensitivity",◆ 独立/◇ 作用

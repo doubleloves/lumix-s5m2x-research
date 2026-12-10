@@ -1,0 +1,241 @@
+{
+ "bin": "0110_backup__SYSIPSX-DSLR__LS__CH89101_AF1.bin",
+ "size": 2369436,
+ "sha256": "c9b8ba6af44491ef15df52d744af9766f79e5173d16f5188dab1e7008ecb4d67",
+ "entropy": 2.563,
+ "blocks": [
+  {
+   "base": 0,
+   "f10": 819,
+   "f14": 36894,
+   "f18": 226560,
+   "f1c": 768228,
+   "f20": 26652230,
+   "f24": 48,
+   "year": 2026,
+   "month": 4,
+   "day": 18,
+   "hour": 2,
+   "minute": 28,
+   "second": 38,
+   "pad": 0,
+   "version": "30181_18.2026041801",
+   "container": "CH89101_AF1",
+   "span": 995328,
+   "span_hex": "0xf3000",
+   "sha256": "14ed13d1d1c3ed26bd3d2ffed786b72b5f52c2dec8d182c3a17ab2f7cd6ab94a",
+   "entropy": 2.275,
+   "f18_plus_f1c": 994788,
+   "sections_match": true
+  },
+  {
+   "base": 995328,
+   "f10": 819,
+   "f14": 31161,
+   "f18": 192160,
+   "f1c": 1181948,
+   "f20": 155665897,
+   "f24": 48,
+   "year": 2026,
+   "month": 4,
+   "day": 18,
+   "hour": 3,
+   "minute": 3,
+   "second": 4,
+   "pad": 0,
+   "version": "30181_18.2026041801",
+   "container": "CH89101_AF1",
+   "span": 1374108,
+   "span_hex": "0x14f79c",
+   "sha256": "ce0ec9abe164c113fded139d462b449e62a61adc11f68231a48a8f42ba064cac",
+   "entropy": 2.513,
+   "f18_plus_f1c": 1374108,
+   "sections_match": true
+  }
+ ],
+ "name_table": {
+  "start": "0x65cec",
+  "end": "0x66aec",
+  "count": 112,
+  "stride": 32,
+  "sha256": "c56d2d92535306ad7308c9d360446acfed649746734f58fc80d75eb0575793e1"
+ },
+ "name_block_size_field": {
+  "off": "0x65cea",
+  "u16": 4800,
+  "span": "0x12c0"
+ },
+ "path_table": {
+  "start": "0x66fb0",
+  "count": 8,
+  "stride": 64,
+  "sha256": "5dc46f11726fea0abadfb5579a132cc2a322ca7586678f85db7d52604361d1b3",
+  "entries": [
+   {
+    "idx": 0,
+    "entry_off": 421808,
+    "path": "/usr/sabin/",
+    "tail_zero": true
+   },
+   {
+    "idx": 1,
+    "entry_off": 421872,
+    "path": "/system/sabin/",
+    "tail_zero": true
+   },
+   {
+    "idx": 2,
+    "entry_off": 421936,
+    "path": "/system/lensbin_lensproperty/",
+    "tail_zero": true
+   },
+   {
+    "idx": 3,
+    "entry_off": 422000,
+    "path": "/usr/",
+    "tail_zero": true
+   },
+   {
+    "idx": 4,
+    "entry_off": 422064,
+    "path": "/usr/share/startbinary/",
+    "tail_zero": true
+   },
+   {
+    "idx": 5,
+    "entry_off": 422128,
+    "path": "/usr/share/dspbin-mag/",
+    "tail_zero": true
+   },
+   {
+    "idx": 6,
+    "entry_off": 422192,
+    "path": "/setting/",
+    "tail_zero": true
+   },
+   {
+    "idx": 7,
+    "entry_off": 422256,
+    "path": "/usr/sabin/",
+    "tail_zero": true
+   }
+  ],
+  "size_field": {
+   "off": "0x66fae",
+   "u16": 512
+  }
+ },
+ "prop_records": {
+  "start": "0x671b0",
+  "parsed": 151,
+  "classes": [
+   [
+    "0x93",
+    83
+   ],
+   [
+    "0xffff",
+    38
+   ],
+   [
+    "0xb6",
+    17
+   ],
+   [
+    "0x69",
+    3
+   ],
+   [
+    "0xbf",
+    3
+   ],
+   [
+    "0x3",
+    2
+   ],
+   [
+    "0x13b",
+    2
+   ],
+   [
+    "0x2a3",
+    1
+   ],
+   [
+    "0xd1",
+    1
+   ],
+   [
+    "0x0",
+    1
+   ]
+  ]
+ },
+ "code_fingerprints": {
+  "arm_bx_lr": 0,
+  "arm_mov_r0_r0": 0,
+  "thumb_bx_lr": 0,
+  "arm64_ret": 0,
+  "arm64_stp_fp_lr": 0,
+  "arm64_nop": 0,
+  "arm_push_lr_e92d": 0,
+  "arm64_stp_scan": 0
+ },
+ "ascending_offset_table_candidates": 0,
+ "diff": {
+  "ref": "0110_backup__SYSIPSX-DSLR__LS_GLEE__CX89101_AF1.bin",
+  "diff_bytes": 9228,
+  "runs": null,
+  "top_pages": [
+   [
+    "0x15b000",
+    2452
+   ],
+   [
+    "0x15c000",
+    2439
+   ],
+   [
+    "0x15d000",
+    2400
+   ],
+   [
+    "0x15a000",
+    959
+   ],
+   [
+    "0x152000",
+    438
+   ],
+   [
+    "0x133000",
+    137
+   ],
+   [
+    "0x15e000",
+    118
+   ],
+   [
+    "0x153000",
+    79
+   ],
+   [
+    "0x14c000",
+    74
+   ],
+   [
+    "0x3a000",
+    64
+   ],
+   [
+    "0x154000",
+    32
+   ],
+   [
+    "0x97000",
+    13
+   ]
+  ],
+  "ref_sha256": "6b0fab24f5e5e3f74561baf99911d3ad5b9620302799f90d313667a21b2e97d2"
+ }
+}

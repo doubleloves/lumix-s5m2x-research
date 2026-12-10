@@ -335,6 +335,14 @@ visual/      pdaf-explained.html、memory-8g-explained.html、
 
 ---
 
+## 14. 专题全集（2026-12-10）：af-research 与 AI 识别
+
+| 目录 | 内容 |
+|---|---|
+| [`af-research/`](af-research/) | 对焦全集：000–004b + `af-global/` 51 份框架/对比/方案 + `docs/` 对焦系列（14/16/18–27、221/222/226/227、534/536）+ `visual/` + `tools/` + `evidence/` + `research/` 调研笔记 |
+| [`ai-recognition/`](ai-recognition/) | AI 识别全景 470–490（合订本 589 KB、5 XLSX、4 HTML 图谱、`sections/`/`data/`/`tools/`） |
+| [`517-外置AI识别-总方案.md`](517-外置AI识别-总方案.md) | 外挂 AI 对焦总方案（R14–R27 + af-global 12/32/33） |
+
 ## 4. 证据等级与数字口径
 
 本索引里的每条结论都尽量标了来源。四个等级的含义：

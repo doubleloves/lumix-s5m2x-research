@@ -1,0 +1,31 @@
+block,offset,size,type,field,semantics,evidence,note
+RAW-HEADER,+0x00,4,u32,reserved/type,未知（f_700470 不读）,○,读到的只有 +8 的 count
+RAW-HEADER,+0x04,4,u32,reserved,未知（f_700470 不读）,○,
+RAW-HEADER,+0x08,4,u32,count,本帧检测框数,◆,"0x7005F4 ldr w1,[sp,#0xF8]（sp+0xf0+8）"
+RAW-HEADER,+0x0C,0,—,rec[0] 起点,—,◆,"0x70061C add x20,x21,#0xc"
+RAW-REC,+0x00,4,u32,class,类别编号（原始，未映射）,◆,"0x70064C ldr w0,[x20]"
+RAW-REC,+0x04,4,u32（按 u16 读）,x,左上 x（320×240 空间或 crop 空间）,◆,"0x700668 ldrh w1,[x20,#4]"
+RAW-REC,+0x08,4,u32（按 u16 读）,y,左上 y,◆,"0x700670 ldrh w0,[x20,#8]"
+RAW-REC,+0x0C,4,u32（按 u16 读）,w,宽,◆,"0x700680 ldr w2,[x20,#0xc]"
+RAW-REC,+0x10,4,u32（按 u16 读）,h,高,◆,"0x70068C ldr w1,[x20,#0x10]"
+RAW-REC,+0x14,4,u32（按 u16 读）,conf,置信度 0..65535,◆,"0x700698 ldrh w0,[x20,#0x14]"
+RAW-REC,+0x18,0,—,next,记录 stride = 0x18（24 B）,◆,"0x7006B4 add x20,x20,#0x18"
+RAW-TOTAL,—,972,—,—,12 + 40×24 = 0x3CC,◆,0x7004AC memset #0x3CC（帧 0x4C0）
+TBL-HEADER,+0x00,2,u16,count,本帧有效框数（已钳到 ≤40）,◆,"0x700604 strh w26,[x19]"
+TBL-HEADER,+0x02,2,u16,pad,0,◆,memset 从 +4 开始
+TBL-REC,+0x00,4,u32,class,按 mode 重映射后的类别（0..0x11）,◆,0x700630–0x700B18 大 switch
+TBL-REC,+0x04,2,u16,x1,左,◆,"0x70066C strh w1,[x19,#4]"
+TBL-REC,+0x06,2,u16,y1,上,◆,"0x700674 strh w0,[x19,#6]"
+TBL-REC,+0x08,2,u16,x2,右 = x1 + w,◆,"0x700684 add w1,w1,w2 ; 0x700688 strh [x19,#8]"
+TBL-REC,+0x0A,2,u16,y2,下 = y1 + h,◆,"0x700690 add w0,w0,w1 ; 0x700694 strh [x19,#0xa]"
+TBL-REC,+0x0C,1,u8,conf_pct,百分比 = conf*100/65535,◆,0x70069C–0x7006AC（umull 0x80008001，lsr #47）
+TBL-REC,+0x0D,3,u8[3],pad,0（memset）,◆,
+TBL-REC,+0x10,0,—,next,记录 stride = 0x10（16 B）,◆,"0x7006B0 add x19,x19,#0x10"
+TBL-TOTAL,—,644,—,—,4 + 40×16 = 644（memset 640 + 表头 4）,◆,"0x7005E0 mov x2,#0x280"
+TBL-LIMIT,—,—,—,—,n>0x27(39) → log 行 0x2E2 并强制按 0x28(40) 处理,◆,"0x7005F8 cmp w1,#0x27 ; 0x700A00 mov w0,#0x28"
+ABSENT,—,—,—,track id,不存在（表内无该字段）,◆,40×16 全部字段已列尽
+ABSENT,—,—,—,部位 / landmark,不存在（语义只由 class 编号承载）,◆,同上
+TRANSFORM,—,—,—,crop→全画幅 x,x2 = ((x*A)/B + C) * B / D,◆,0x700790–0x7007A8 ; A=[ctx+0x54] B=[ctx+0x40] C=[ctx+0x5C] D=[ctx+0x4C]
+TRANSFORM,—,—,—,crop→全画幅 y,y2 = ((y*E)/F + G) * F / H,◆,0x7007AC–0x7007C4 ; E=[ctx+0x58] F=[ctx+0x44] G=[ctx+0x60] H=[ctx+0x50]
+TRANSFORM,—,—,—,跳过条件,conf_pct == 0 的条目不参与映射,◆,"0x700788 ldrb w1,[x0,#8]（x0 = ent+4）"
+LOG-FORMAT,—,—,—,0x1D62380,①[%2u] class %u ②x(left) %3u ③y(top) %3u ④width %3u ⑤height %3u ⑥confidence %5u,◆,使用点 0x7006E8–0x700718

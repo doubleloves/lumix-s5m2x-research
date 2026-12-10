@@ -1,0 +1,20 @@
+﻿层级,组件/域,入口/函数(file),输入,动作,写入字段/对象,经过/绕过/可注入,证据,置信
+0 主机,主机,PTP 0x9416 LumixExeParamInfo,[u32 ctrl]; DATA 12B=[ctrl][4][u16 x][u16 y] 或 8B=[ctrl][0],下发 AF 点 Start/Move/End/Clear,CtrlID 0x030000A1/A2/A4/A5; 坐标0-1000,起点,148+work/aftest/aftest.py,★ 实测
+1 opcode,postboot5,PTP dispatcher 0x105CF8 → 0xC0460,DATA 长度 >0xB,解析 CtrlID/坐标; 0-1000→像素换算,内部 AF 区请求,经过,R443 09i §7.4,◆ 文档/◇ 换算
+2 缓存,postboot5,AFInfo 组描述表 0xB4228 + 13×24B @0xB4240,tag 0x01000010..1D,读回侧结构,PTP 0x9401 13 TLV,不参与写入,R26 §2.2,◆
+3 跨核,共享内存,u16 命令字 *0x10FA3A1AA,0x2002/0x2003,RTOS 侧只看到内部命令号,命令字,经过（翻译在 compress_pr 外）,0x1589B0 ldrh; 0x1589C0=0x10FA3A1AA; 本二进制0写者,◆ 读/◇ 映射
+4 分发,compress_pr,0x274F80 cmd dispatch,cmd=0x2002/0x2003,0x2750C8 → w0=3,action 号,经过,0x274F8C-0x2750D0,◆
+5 动作,compress_pr,0x29B750 action set,action=3,写 action 字节; 踢 0x5FF800,*0x1150DD6E2=3,经过,0x29B750-0x29B7FC,◆
+6 AF消息,compress_pr,0xBD2348 0x88B AF区消息校验,"子类型<=2; 像素矩形 x/y/w/h; frame_w/h; 4组(type<=15,coord<=511)",校验后提交,0x88B 消息体; 回调@+0xB0,经过（AF区写入入口）,0xBD2360-0xBD25CC,◆
+7 提交,compress_pr,0x1043CD0,payload 0x88B,"memcpy(msg+0x28,payload,0x88); str cbk@0xB0; 0x1043510 投递",IAFMQMB 消息,经过,0x1043D3C-0x1043D58,◆
+8 队列,RTOS,0x11DA79CD0 IAFMQMB,0x88B 消息,"memcpy(msg+0x28,...,0x88); str x22,[msg+0xB0]; 总长0xB8",消息队列,经过,R26 §3.3（227/本轮）,◇
+9 AF区,compress_pr,AF 区表 0x115C0CA98 槽0 +0x340; 0x115C20988,像素矩形→ROI/框,写 ROI/框,+0x340..0x346 ROI; +0x30..0x36 框,可注入（仍写区表）,R26 §3.5,◇
+10 覆盖图,compress_pr,0x385CE0,区表 +0x45/+0x49/+0x56/+0x58,生成 779B 覆盖图,status+0x3188,经过,0x385CE0; caller 0x38A580,◆
+11 资格,compress_pr,0x388100,区中心1格,查覆盖图; 返回0/1; status+0x9C=0..4,status+0x9C,经过,0x388100-0x3882F4,◆
+12 相位,compress_pr,0x37C400→0x3843B0→0x389390,PD记录/区表,峰值→区汇总→PD主计算,status+0xB0/0xBC/0x98,经过,0x37C400/0x3843B0/0x389390,◆
+13 镜头,compress_pr,0x382CF0 + 0x379620,status+0xD0/defocus,方向/限位/回差; defocus→脉冲,+0xD9/+0xDA/+0xDB; 0x3FFF clamp,经过,0x382CF0-0x382F60; 0x379620,◆
+14 主体层,compress_pr,0x391E30 / 0x393FE4 主体估计,40×16B 检测框,打分/选主体/13B×2 覆盖表,13×5 候选,★ 绕过（0引用）,0x3952D8 唯一 caller; 0x3915B0 有 4 个调用点,◆ 负结果
+15 量化层,compress_pr,0x3915B0 13×5 量化,"col,row,cell_w,cell_h,base",13×5→AF 坐标矩形,AF 区矩形,★ 绕过,0x3915B0-0x3915D8,◆
+16 人脸,compress_pr,Face AF/原生主体链路,人脸检测(PFID/CDNN),每帧重写 AF 区,AF 区表,竞争（可能覆盖外部点）,R14/R131 实测 y≈540-600; 分支○,◇/○
+17 OneShot,主机,PTP 0x9405 [0x03000024],—,触发一次 AF,—,可注入,443 09i §7.4,◆
+18 读回,主机,PTP 0x9401 group 0x01000010,—,读 13 TLV 4936B,AFStatus/AFFace/AFFrameDisplay/PDAF,只读,R26 §2.2/§2.5,◆

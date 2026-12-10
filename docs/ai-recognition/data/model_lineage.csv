@@ -1,0 +1,8 @@
+slot,model_name,layers,ops,pool_bytes,coef_bytes,output_n,classes,op_table_sha16,patch_table_sha16,layer_table_same_as_1st,role,class_semantics,version_history,evidence
+1st,nanodetanimal4class_uint8_NCHW,169,510,677376,1041728,9,4,f44b87adf0232f73,c21e27f65d512b8f,yes,动物（4 类）,身体 + 鸟 + 犬科 + 猫科（◇）,V2.0.2 起存在；V2.0.2–V2.7.4 冻结（8 版）,◆ 名/层/输出；◇ 语义
+2nd,nanodethuman2classprecision_uint8_NCHW,169,501,677376,1041216,7,2,76f12852ba81e861,64a2c5e041ae3c85,yes,人（2 类）,身体 + 头/脸（◇；GH7 同族是 Body+Head，S5M2X 未直读）,V2.0.2 起存在；V2.0.2–V2.7.4 冻结（8 版）,◆ 名/层/输出；◇ 语义
+3rd,nanodetABeye_uint8_NCHW,169,501,677376,1042560,7,2,763c79f976f7a1ba,9a4405f4d0f30695,yes,眼/脸（2 类）,眼 + 脸，或人眼 + 动物眼（○）,V2.0.2 起存在；V2.0.2–V2.7.4 冻结（8 版）,◆ 名/层/输出；○ 语义
+4th,nanodettrain_uint8_NCHW（原 nanodetcarglass）,168,489,815488,1042048,8,3,b7aa00c320662012,60e10bac746aaf1a,no,车（3 类）,整车 + 主要部位 + 第三部位（◇；旧名 carglass）,"V2.1.5 carglass（168/489, pool 677,376）→ V2.2.5 train（168/489, pool 815,488）；同拓扑重训/重打包",◆ 旧名/头字段 diff；◇ 语义
+5th,nanodettrain_uint8_NCHW（原 nanodetbikenega1000）,169,501,677376,1041216,7,2,76f12852ba81e861,64a2c5e041ae3c85,yes,摩托（2 类）,整车 + 头盔（◇）,V2.1.5 bikenega1000（168/489）→ V2.2.5 train（169/501）；拓扑变化,◆ 旧名/头字段 diff；◇ 语义
+6th,nanodettrain_uint8_NCHW,169,501,677376,1041728,7,2,76f12852ba81e861,64a2c5e041ae3c85,yes,火车（2 类）,首节车厢 + 主要部位（◇）,V2.2.5 新增；V2.2.5–V2.7.4 冻结（6 版）,◆ 头/版本；◇ 语义
+7th,nanodettrain_uint8_NCHW,169,501,677376,1040960,7,2,763c79f976f7a1ba,9a4405f4d0f30695,yes,飞机（2 类）,机身 + 机头（◇）,V2.2.5 新增；V2.2.5–V2.7.4 冻结（6 版）,◆ 头/版本；◇ 语义

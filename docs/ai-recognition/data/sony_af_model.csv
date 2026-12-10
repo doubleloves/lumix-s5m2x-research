@@ -1,0 +1,46 @@
+concept,sony_field_or_id,evidence,meaning,lumix_counterpart,confidence
+AF 候选区数组,manager+0x470 / +0x474 / stride 0x10,"CPAPP VA 0x27BD30-0x27BDB6",矩形候选区列表（4×u32），逐区求解并输出 2 槽结果,"0x115C0CA98 6 槽×0x3CC；矩形 +0x340..0x346",◆ 结构/◇ 用途
+AF 区数量（候选）,+0x474 u32,"0x27BDB6; 0x27BD3E-0x27BD4C 只清 out[0]/out[1]",候选区个数；该路径输出 2 槽，实际候选≤2（◇）,"0x115C21A70 +0x56 区数",◆ 读点/◇ 上限
+ZPD 源区数组,desc+0x04 / stride 0x20,"0x27BCAE-0x27BCC8",带 defocus 的源区数组；类型位过滤,"无直接对应；41×19=779 PDAF 格 0x388100",◆
+ZPD 源区数量,desc+0x10 u16（≤0x36C，保护 0x36D）,"0x27BBFE-0x27BC4E",源区数上限 876/877,"0x388100 只查中心 1 格（779）",◆
+ZPD 源区类型位,+0x00 & 0x90DF == 0x10,"0x27BCB2-0x27BCC0",参与选取的类型/有效门；另一路径用 0x90CF,"0x388100 资格码 0/2/3/4",◆
+ZPD 源区 defocus,+0x04 s32,"0x27BCC4; format 0x27BD18","有符号 defocus；afarea:%u,defocus(%d)","0x389390 PD / 0x33F920 DFD 输出 defocus",◆
+最小 defocus 选取,0x27BBE8,"CPAPP VA 0x27BBE8",在源区数组上取最小值（含类型门/中点约束）,"0x391E30 13×5 直方图取 argmax；无 per-cell defocus",◆
+平均 defocus 选取,0x27D7DC 附近 / Min Average DF,"CPAPP 串 0x27D7DC",第二套准则（min average）,"无对应",◆ 串/◇ 切换
+AF 点 status/active/type,active@+0x18 / type@+0x1C / status 派生,"0x27BDF0-0x27BE1C","点状态三元组；status=active∈{2,3,4}且type!=0","0x388100 返回码写 status+0x9C",◆
+可靠性四元组,num_no_err@+0x24 / num_reliable@+0x28 / num_lockon@+0x2C / sum_df_abs@+0x34（stride 0x3C）,"0x27CCF8-0x27CD7C",逐项统计块；不是 per-AF-area 字段,"AFStatus/0x391E30 score；无四元组",◆（更正 490）
+人脸记录,"faceID@+4 / eyeA@+8,+0xA / eyeB@+0x10,+0x12 / size@+0x2C / defocus@+0x6E（stride 0x550）","0x284770-0x2847F2；0x27D0AC",人脸 ID+双眼+尺寸+defocus,PFID 人脸/眼位（485/11b）,◆ 偏移/◇ 语义
+人脸优先级 8 槽,manager+0x2F58[0..7] / 链表 +0x4C0 / 计数 +0x4C8,"0x284634-0x2846B4；0x27D23E-0x27D334",最多 8 个 priority 人脸；双链表管理,"11b §6.2 在 0x395020 后置；无 priority 表",◆
+add priority face 日志,add priority face ID:%d @0x284758,"CPAPP 串 0x284758；函数 0x284770",注册/插入 priority 人脸,"485 注册人脸库（身份）",◆
+眼位选择器,TrackingEyeSelector 0x284884,"CPAPP VA 0x284884-0x284930",5 字段结构：upper_ratio/lower_ratio/face_size_min/face_size_max/range；按脸大小线性插值阈值,"无对应；PFID 只有眼位选择",◆ 公式
+眼位选择器禁用 HUMAN,TrackingEyeSelector can't use for HUMAN detection. @0x284850,"CPAPP 串 0x284850",该 selector 只用于非 HUMAN,"人眼检测 0x4CE1D0 路径",◆ 串/◇ 范围
+主体类型枚举,"SUBJECT_DETECTION_{AUTO,HUMAN,ANIMAL_BIRD,ANIMAL,BIRD,INSECT,CAR_TRAIN,PLANE}","appFw @0x4DCC822-0x4DCC9A6",六类主体+组合+自动,"7 个 VPMN 模型（481 §1）；class@+0x12",◆
+主体位移范围,tracking_subj_shift_range_* 1..5（3=STANDARD）,"appFw VAL_* @0x4E87000-0x4E87ADD；PRM_* @0x4C583BB-0x4C5849C",每类 5 档；NARROW→WIDE,"无按类参数；0x391E30/0x395020 共用一套",◆ 档位/◇ 作用
+视频位移灵敏度,"movie_af_subj_shift_sens 1..5（1=LOCKED_ON,5=RESPONSICE）","appFw @0x4E8D0A5; PRM @0x4C58A1D",视频 AF 专用 5 档,无对应,◆
+按主体跟踪灵敏度,subject_recognition_*_tracking_sensitivity / setting_tracking_sensitivity_*,"appFw 多处；animal 枚举 1_RESPONSIVE,2","跟踪器响应旋钮，独立于 shift range","无对应",◆ 存在/○ 档数
+按主体检测灵敏度,subject_recognition_*_detection_sensitivity / setting_detection_sensitivity_*,"appFw 多处",检测阈值旋钮,"AI 类别图置信阈值 +0x10（subject_select_fields 行 33）",◆ 存在/○ 数值
+注册恢复灵敏度,af_tracking_sensitivity_for_speed_change STABLE/STANDARD/RESPONSIVE,"appFw VAL_*_0..3_STABLE/STANDARD/RESPONSIVE",still 注册恢复按速度切 3 档,"无对应",◆ 3 档
+动物/鸟优先,animal_bird_priority / to_remote_event_subject_recognition_animal_bird_priority,"appFw @0x4B9D788",动物/鸟谁优先,"无对应",◆ 存在/○ 数值
+检测部位开关,detection_parts_animal_bird / valid_detection_parts_switch_*0..3,"appFw @0x4E88CA2; BKID_APP_VALID_DETECTION_PARTS_SWITCH_*",4 位部位开关,"无对应",◆ 存在/○ 作用
+Face↔ObjTracking 状态机,Face -> ObjTracking / Lost -> ObjTracking / ObjTracking->FaceTracking / ObjTracking Failed,"CPAPP 串 0x284BC4/0x284BFC/0x285008/0x284C10",双跟踪器显式切换,"10b 失败下一帧重判；ATR 短时保持",◆ 串/◇ 迁移
+丢跟踪判据,judgeTrackingLost full_count/lockon/pre_face_locked_on/face_locked_on @0xE06214,"CPAPP 串 0xE06214",四量判丢,"10b 无显式判据",◆ 串/◇ 阈值
+出界计数器,out_of_lockon_range_count :%d reset/th:%d @0x2A2DD4/0x2A2E1C,"CPAPP 串",连续出界计数+阈值,"无对应",◆ 串/○ 阈值
+锁on范围,PreFaceIsInLockOnRange id:%d min_df:%d @0x27D1BC；lockonNearDf/lockonFarDf @0x2A096C,"CPAPP 串",锁定范围的近/远 defocus 边界,"无对应",◆ 串/○ 数值
+PDAF 状态通知,NID_FOCAL_PLANE_PHASE_STATUS @0x4C0B26F,"appFw 串",CP→AP 相位状态通知 ID,"0x389390 返回 status；无 NID 命名",◆
+PDAF 设置参数,PID_SET_FOCAL_PLANE_PHASE_DETECTION @0x4C0CC40,"appFw 串",AP→CP 相位检测设置 ID,"0x388100 资格/0x389390",◆
+镜头 PDAF 能力,PRM_LensFocalPlanePhaseDetectionAFSupport（SUPPORTED/NOT_SUPPORTED/NA）,"appFw @0x4C33A10/0x4C7BE32",镜头是否支持焦平面相位检测,"镜头能力位 + 0x388100 光圈门",◆ 枚举
+PDAF 区域能力,focal_plane_phase_detection_area_support（NONE/CENTER_ONLY/FULL）,"appFw @0x4C54C15/0x4E5EC59",相位检测区域能力,"0x388100 中心 1 格（41×19）",◆ 枚举
+PDAF 区域开关,setting_phase_detection_af_area（ON/OFF）,"appFw @0x4C5A1BD/0x4E9702C",相位检测 AF 区域开关,"0x374450 光圈门（F8/F18）",◆ 枚举
+混合 AF,hybrid_af_mode（ON/OFF）/ extern_menu_hybrid_af（OFF/AUTO）,"appFw @0x4F6F7EC/0x4F75C5F",相位+对比度混合策略,"PD/DFD 协同（284/285）",◆ 枚举/◇ 触发
+PDAF 组合参数,PRM_HAITA_exposure_modeLensFocalPlanePhaseDetectionAFSupport_LensContrastAFSupport_lens_information,"appFw @0x4C362F6/0x4C3635A",曝光模式×PDAF×对比度×镜头信息组合,"无对应",◆
+CP 相位命令,pGFW: SET_FOCAL_PLANE_PHASE_DETECTION[%d] @0x3085E4,"CPAPP 串 0x3085E4",CP 最终执行点,"0x389390 PD 主计算",◆
+聚焦驱动,SET_FOCUS_DRIVE[%d:%d:%d] @0x305D9C,"CPAPP 0x305D44-0x305D98",3 参；写状态块 +0x74C/+0x74D（+0x754/+0x758 属同区未命名 handler）,"0x382C70 defocus→脉冲 → 0x382CF0 镜头",◆ 格式/◇ 参数
+连续驱动,SET_FOCUS_CONT_DRIVE[%d %d] @0x305DF1,"CPAPP 串 0x305DF1",2 参；宿主未定位,"0x382CF0 连续/迟滞",◆ 格式/○ 宿主
+点触对焦,"SET_TOUCH_SPOT_FOCUS[%d,%d,%d] @0x3055DC","CPAPP 0x305570-0x3055D8",3 参；写 +0x5F0/+0x834/+0x836/+0x744,"无直接对应；AF 点历史 0x115C8A070/80",◆ 格式/◇ 参数
+CP 对焦状态块,0x10FE5D0 + offsets 0x5F0/0x744/0x74C/0x74D/0x754/0x758/0x834/0x836,"CPAPP 0x305570/0x305D44",命令落点；与 0x1407744/0x104C730 不同结构,"0x1172BC3E0 状态块（部分）",◆ 偏移
+lens-status 结构,0x1407744 -> +0x15A u32 / +0x16C / +0x51,"CPAPP 0x888A80-0x888BA8",位域解码到输出状态 bit2/3/4/5/0x80,"0x382CF0 镜头状态（无同构位域）",◆
+lens-unknown 门,0x104C730+0x17 / 0x14F3774 / wrapper 0xA9D718,"CPAPP 0xA9D718；focus_inject.json",镜头已知/未知决定分支,"无对应",◆ 指令/◇ 语义
+5 处 lens-af 注入,0x2AB006/0x2AB21E/0x2ABCB4/0x888ADC/0x888BAC,"deep4_lensaf_verify.json",魔改注入点（官方洞全零）,"非松下对象",◆
+MP→CP AF 区换算,convert_focus_area_mp_to_cp(view_mp_af_window::af_area_type_t) -> cp_af_window_focus_area_t @0x37FB440,"appFw 串 0x37FB440",枚举翻译；具体数值未定位,"0x321090 按点选 6 槽（◇）",◆ 签名/○ 数值
+AF 区类型模型,contrast_detect_af / flexible_spot / zone / custom / tracking / vh_orientation,"appFw 类型名 @0x4C12C68/0x4A963D8/0x4A96650/0x4A96C48/0x4C4A5B4",MP 层多类型→CP 单枚举,"0x115C21A70 +0x56/+0x58 区数/形态；6 槽",◆ 类型名/◇ 归纳
+AF 区显示帧,translate_focus_area_frame_type_app_to_infra / translate_face_tracking_frame_kind_app_to_infra,"appFw @0x4C2E3A0/0x4C2E4E8",显示层类型翻译（不是执行层）,"MP 显示帧/tracking_view",◆

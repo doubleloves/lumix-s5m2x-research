@@ -1,0 +1,79 @@
+﻿stage,parameter,symbol,formula,value_nominal,value_min,value_max,unit,evidence,note
+S0 sensor,sensor full frame,SW×SH,3:2 full frame,6000×4000,,,px,◆,IMX410-class 24MP; 3:2
+S0 sensor,NPU canvas,CW×CH,Y plane 320×256 + UV 320×128,320×256,,,px,◆,VPMN model header; 1680=40×32+20×16+10×8
+S0 sensor,effective content after aspect-fit,EW×EH,"w*1024/h>0x554 -> width 320, h=even(h*320/w)",320×212,,,px,◆,function 0x7596E0; 6000×4000 -> 320×212; 16:9 -> 320×180
+S0 sensor,letterbox bars,B,(256-212)/2,22.0,,,px,◆,top+bottom = 44 px = 17.2% of canvas rows
+S0 sensor,effective vertical fraction,EH/CH,212/256,0.828125,,,ratio,◆,
+S1 footprint,sensor px per model px (x),SX,SW/EW = 6000/320,18.75,,,px/px,◆,square (aspect-fit)
+S1 footprint,sensor px per model px (y),SY,SH/EH = 4000/212,18.8679,,,px/px,◆,18.87 vs 18.75 = +0.63% residual due to even rounding
+S1 footprint,anisotropy,SX/SY-1,18.75/18.868-1,-0.625,,,%,◆,effectively square; <1%
+S1 footprint,model px per AF unit (x),afu_x,320/1000,0.32,,,model px/unit,◇,if AF 0..1000 spans the content width; not statically pinned
+S1 footprint,model px per AF unit (y),afu_y,212/1000,0.212,,,model px/unit,◇,
+S1 footprint,AF unit in sensor px (x),AF_X,6000/1000,6.0,,,sensor px/unit,◆,PTP 0x9416 coordinate convention 0..1000
+S1 footprint,AF unit in sensor px (y),AF_Y,4000/1000,4.0,,,sensor px/unit,◆,
+S1 footprint,640×480 canvas content height,CONT_H,640*4000/6000 = 426.7 -> even,426.0,,,canvas px,◇,if the same 3:2 letterbox is applied to the bbox canvas; bars ~27 px
+S2 stride,feature map stride 8,grid,40×32,40×32,,,cells,◆,40*32 anchors; total 1680
+S2 stride,1 cell at stride 8,cell,8×8,64,,,model px,◆,
+S2 stride,1 cell footprint at stride 8,cell_sensor,8*18.75 × 8*18.87,150.0×150.9,,,sensor px,◆,smallest addressable region; detection needs features beyond 1 cell
+S2 stride,2-cell target at stride 8,2cell,2*s,16,,,model px,◇,practical lower bound for a blob with 1 interior cell
+S2 stride,4-cell target at stride 8,4cell,4*s,32,,,model px,◇,feature-bearing target; closer to practical minimum
+S2 stride,feature map stride 16,grid,20×16,20×16,,,cells,◆,20*16 anchors; total 1680
+S2 stride,1 cell at stride 16,cell,16×16,256,,,model px,◆,
+S2 stride,1 cell footprint at stride 16,cell_sensor,16*18.75 × 16*18.87,300.0×301.9,,,sensor px,◆,smallest addressable region; detection needs features beyond 1 cell
+S2 stride,2-cell target at stride 16,2cell,2*s,32,,,model px,◇,practical lower bound for a blob with 1 interior cell
+S2 stride,4-cell target at stride 16,4cell,4*s,64,,,model px,◇,feature-bearing target; closer to practical minimum
+S2 stride,feature map stride 32,grid,10×8,10×8,,,cells,◆,10*8 anchors; total 1680
+S2 stride,1 cell at stride 32,cell,32×32,1024,,,model px,◆,
+S2 stride,1 cell footprint at stride 32,cell_sensor,32*18.75 × 32*18.87,600.0×603.8,,,sensor px,◆,smallest addressable region; detection needs features beyond 1 cell
+S2 stride,2-cell target at stride 32,2cell,2*s,64,,,model px,◇,practical lower bound for a blob with 1 interior cell
+S2 stride,4-cell target at stride 32,4cell,4*s,128,,,model px,◇,feature-bearing target; closer to practical minimum
+S3 face/eye,face width (adult),Wf,anthropometric,0.15,,,m,◇,0.14-0.16 m
+S3 face/eye,face height (adult),Hf,anthropometric,0.2,,,m,◇,0.18-0.22 m
+S3 face/eye,eye width (palpebral fissure),We,anthropometric,0.03,,,m,◇,0.028-0.033 m
+S3 face/eye,face width model px,Nf,166.67*f*Wf/d / 18.75 = 1.333*f/d,1.333*f/d,,,model px,◇,"f=mm, d=m; exact: (f/36*6000*Wf/d)/18.75"
+S3 face/eye,eye width model px,Ne,166.67*f*We/d / 18.75 = 0.2667*f/d,0.2667*f/d,,,model px,◇,
+S3 face/eye,face full-frame px,Nf_sensor,166.67*f*Wf/d,25*f/d,,,sensor px,◇,
+S3 face/eye,eye full-frame px,Ne_sensor,166.67*f*We/d,5*f/d,,,sensor px,◇,
+S4 13×5,grid constructor,rect,cx=base_x+(col-6)*cell_w; rect=cx±(cell_w+1)/2,13×5,,,cells,◆,"0x3915B0; cell_w/cell_h are runtime u16 args, not constants"
+S4 13×5,cell_w source,ctx+0xA1308,selected by 0x391650 via GetZoomPosition; thresholds 0x30/0x3c,runtime,,,u16,◇,values not statically initialized; must read at runtime
+S4 13×5,cell_h source,ctx+0xA130A/A130E,same selector,runtime,,,u16,◇,
+S4 13×5,conditional full-span step x,step_x,1000/13 if 13*cell_w=1000,76.923,,,AF unit,◇,CONDITIONAL ONLY; code does not enforce 13*cell_w=1000
+S4 13×5,conditional full-span step y,step_y,1000/5 if 5*cell_h=1000,200.0,,,AF unit,◇,CONDITIONAL ONLY
+S4 13×5,conditional cell in canvas px,cell_canvas,"640/13, 480/5",49.23×96.0,,,canvas px,◇,if the grid spans the 640×480 canvas; same AF units as full-span
+S4 13×5,conditional cell in sensor px,cell_sensor,"step*6, step*4",461.5×800.0,,,sensor px,◇,CONDITIONAL
+S4 13×5,nearest-cell max error x,max_x,step_x/2,38.462,,,AF unit,◇,CONDITIONAL
+S4 13×5,nearest-cell max error y,max_y,step_y/2,100.0,,,AF unit,◇,CONDITIONAL
+S4 13×5,nearest-cell RMS error x,rms_x,step_x/sqrt(12),22.206,,,AF unit,◇,uniform assumption
+S4 13×5,nearest-cell RMS error y,rms_y,step_y/sqrt(12),57.735,,,AF unit,◇,uniform assumption
+S4 13×5,max snap error in sensor px x,max_sx,max_x*6,230.8,,,sensor px,◇,CONDITIONAL
+S4 13×5,max snap error in sensor px y,max_sy,max_y*4,400.0,,,sensor px,◇,CONDITIONAL
+S4 13×5,AF-frame-as-cell hypothesis step,cell_meas,measured AF frame 112×169 per-mille,112×169,,,AF unit,○,only if the displayed AF frame equals one 13×5 cell; unproven (13*112=1456>1000)
+S4 13×5,max error under measured-cell hypothesis,max_meas,"112/2, 169/2",56×84.5,,,AF unit,○,
+S5 PD grid,PD grid,41×19,written constants 0x29/0x13,779,,,cells,◆,independent of 13×5; coverage map 779 B at status+0x3188
+S5 PD grid,PD cell width in AF units,pd_x,1000/41,24.39,,,AF unit,◇,if PD grid spans full AF range
+S5 PD grid,PD cell height in AF units,pd_y,1000/19,52.632,,,AF unit,◇,
+S5 PD grid,PD cell in sensor px,pd_sensor,"6000/41, 4000/19",146.34×210.53,,,sensor px,◇,full-frame assumption
+S5 PD grid,PD cell with 80% ROI,pd_roi,"0.8*6000/41, 0.8*4000/19",117.07×168.42,,,sensor px,◇,eep+0x56A0=80 center-kept linear; whether PAS grid spans ROI is not fully pinned
+S5 PD grid,AF area / PD cell under full-span 13×5,ratio,"76.92/24.39, 200/52.63",3.15×3.8,,,PD cells,◇,"an AF area covers ~12 PD cells, not 1"
+S5 PD grid,AF area / PD cell under measured-cell hypothesis,ratio2,"112/24.39, 169/52.63",4.59×3.21,,,PD cells,○,
+S6 record,raw detection record,raw,6×u32,24,,,B,◆,detector output before packing
+S6 record,published detection record,pub,"u32 class + u16 x1,y1,x2,y2 + u8 conf% + 3 pad",16,,,B,◆,"stride 0x10 in 0x700668; 12 B was the payload, not the stride"
+S6 record,result buffer,buf,memset 0x280 = 640 = 40×16,640,,,B,◆,max 40 records
+S6 record,warning threshold,warn,cmp #0x27 = 39,39,,,records,◆,logs when >39; hard cap 40
+S6 record,hard cap,cap,sets count 0x28 = 40 on overflow,40,,,records,◆,first 40 kept
+S6 record,confidence conversion,conf,conf% = conf_u16*100/65536,0..100,,,%,◆,0x70069C; u8 percent in published record
+S6 record,canvas LSB in AF units,lsb_af,"1000/640, 1000/480",1.5625×2.0833,,,AF unit,◇,if canvas is 640×480 and maps linearly to AF 0..1000
+S6 record,canvas LSB in sensor px,lsb_sensor,"6000/640, 4000/480",9.375×8.333,,,sensor px,◇,
+S6 record,center half-LSB,half_lsb,0.5 canvas px,0.781×1.042,,,AF unit,◇,
+S6 affine,output dequant,deq,real=(q-zerop)*scale; scale 0.0180..0.0252; zerop 63..125,"q∈[0,255]",,,float,◆,VPMN output descriptor; AFFINE_ASYMMETRIC
+S6 affine,box LSB if normalized,lsb_norm,0.5*scale*320 model px -> *18.75 sensor px,54.0..75.6,,,sensor px,○,hypothesis: box head predicts normalized 0..1; encoding not statically pinned
+S6 affine,box LSB if stride units,lsb_stride,0.5*scale*stride*18.75,stride8: 1.35..1.89; stride32: 5.4..7.56,,,sensor px,○,hypothesis: box head predicts distance in stride units (NanoDet-style); more plausible
+S6 affine,objectness/class LSB,lsb_obj,0.018..0.0252,0.018..0.0252,,,logit,◆,after sigmoid this is not a linear probability step
+S7 196 test,native AF vs moving target error,e_native,measured 196.2/1000,196.2,,,AF unit,◆,"R14 §26.13; target moving, AF fixed at center; 20/20 'success'"
+S7 196 test,external AI point error,e_ai,measured 4.4/1000,4.4,,,AF unit,◆,R14 §26.13; 0x9416 continuous point
+S7 196 test,improvement ratio,ratio,196.2/4.4,44.6,,,×,◆,~45×
+S7 196 test,196 in sensor px,e_native_px,"196.2*6, 196.2*4",1177.2×784.8,,,sensor px,◆,
+S7 196 test,196 / max 13×5 snap error,ratio_q,"196.2/38.46, 196.2/100",5.1× (x); 1.96× (y),,,×,◇,196 is 2-5× larger than the conditional quantization bound -> not quantization-only
+S8 limits,NMS / conf threshold location,DSP,DetectionOutputLayer inside CEVA-XM6/CDNN,opaque,,,-,◆,no readable numeric threshold in ARM strings; PTP AF Info has no confidence
+S8 limits,PTP AF Info confidence field,none,"13 TLV tags, no confidence",absent,,,-,◆,4936 B AF Info; R14/R154
+S8 limits,ABeye input resolution,ABeye,same 320×256 VPMN input as body models,320×212 effective,,,px,◆,3rd VPMN nanodetABeye; no higher-res eye crop in the VPMN path

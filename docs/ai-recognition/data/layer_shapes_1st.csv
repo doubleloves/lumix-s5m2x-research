@@ -1,0 +1,170 @@
+﻿idx,name,id,uid,coef_block,plane0,plane1,plane2,plane3,block_bytes,k_obs,Cin,Cout,k,params,macs,confidence,basis,param_share,mac_share
+0,com.vivantecorp.extension.evis.pre_process_nv12_copy_U8toU8,0,10000,,,,,,,,,,,,,◆,非卷积,,
+1,ConvolutionReluPoolingLayer2,1,603,1,512,512,512,512,2112,3,3,24,3,648,13271040,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.051%,3.486%
+2,Max Pooling,2,594,,,,,,,,,,,,,◆,非卷积,,
+3,ConvolutionReluPoolingLayer2,3,595,2,704,704,704,704,2880,1,24,58,1,1392,7127040,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.110%,1.872%
+4,ConvolutionReluPoolingLayer2,4,568,3,448,448,448,448,1856,3,58,58,3,522,668160,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.041%,0.176%
+5,ConvolutionReluPoolingLayer2,5,500,4,704,704,704,704,2880,1,58,58,1,3364,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.266%,1.131%
+6,ConvolutionReluPoolingLayer2,6,567,5,512,512,512,512,2112,3,24,24,3,216,276480,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.017%,0.073%
+7,ConvolutionReluPoolingLayer2,7,499,6,704,704,704,704,2880,1,24,58,1,1392,1781760,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.110%,0.468%
+8,ConcatLayer,8,488,,,,,,,,,,,,,◆,非卷积,,
+9,TensorTranspose,9,467,,,,,,,,,,,,,◆,非卷积,,
+10,ConvolutionReluPoolingLayer2,10,548,7,704,704,704,704,2880,1,58,58,1,3364,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.266%,1.131%
+11,ConvolutionReluPoolingLayer2,11,514,8,448,448,448,448,1856,3,58,58,3,522,668160,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.041%,0.176%
+12,ConvolutionReluPoolingLayer2,12,448,9,704,704,704,704,2880,1,58,58,1,3364,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.266%,1.131%
+13,ConcatLayer,13,439,,,,,,,,,,,,,◆,非卷积,,
+14,TensorTranspose,14,423,,,,,,,,,,,,,◆,非卷积,,
+15,ConvolutionReluPoolingLayer2,15,490,10,704,704,704,704,2880,1,58,58,1,3364,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.266%,1.131%
+16,ConvolutionReluPoolingLayer2,16,459,11,448,448,448,448,1856,3,58,58,3,522,668160,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.041%,0.176%
+17,ConvolutionReluPoolingLayer2,17,407,12,704,704,704,704,2880,1,58,58,1,3364,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.266%,1.131%
+18,ConcatLayer,18,397,,,,,,,,,,,,,◆,非卷积,,
+19,TensorTranspose,19,379,,,,,,,,,,,,,◆,非卷积,,
+20,TensorCopy,20,4294967295,,,,,,,,,,,,,◆,非卷积,,
+21,ConvolutionReluPoolingLayer2,21,433,13,704,704,704,704,2880,1,58,58,1,3364,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.266%,1.131%
+22,ConvolutionReluPoolingLayer2,22,408,14,448,448,448,448,1856,3,58,58,3,522,668160,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.041%,0.176%
+23,ConvolutionReluPoolingLayer2,23,360,15,704,704,704,704,2880,1,58,58,1,3364,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.266%,1.131%
+24,TensorTranspose,24,332,,,,,,,,,,,,,◆,非卷积,,
+25,ConvolutionReluPoolingLayer2,25,275,16,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+26,ConvolutionReluPoolingLayer2,26,744,17,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+27,ConvolutionReluPoolingLayer2,27,737,18,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+28,ConvolutionReluPoolingLayer2,28,712,19,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+29,ConvolutionReluPoolingLayer2,29,736,20,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+30,ConvolutionReluPoolingLayer2,30,711,21,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+31,ConcatLayer,31,707,,,,,,,,,,,,,◆,非卷积,,
+32,TensorTranspose,32,699,,,,,,,,,,,,,◆,非卷积,,
+33,ConvolutionReluPoolingLayer2,33,730,22,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+34,ConvolutionReluPoolingLayer2,34,718,23,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+35,ConvolutionReluPoolingLayer2,35,691,24,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+36,ConcatLayer,36,686,,,,,,,,,,,,,◆,非卷积,,
+37,TensorTranspose,37,678,,,,,,,,,,,,,◆,非卷积,,
+38,ConvolutionReluPoolingLayer2,38,709,25,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+39,ConvolutionReluPoolingLayer2,39,697,26,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+40,ConvolutionReluPoolingLayer2,40,670,27,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+41,ConcatLayer,41,665,,,,,,,,,,,,,◆,非卷积,,
+42,TensorTranspose,42,657,,,,,,,,,,,,,◆,非卷积,,
+43,ConvolutionReluPoolingLayer2,43,688,28,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+44,ConvolutionReluPoolingLayer2,44,676,29,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+45,ConvolutionReluPoolingLayer2,45,650,30,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+46,ConcatLayer,46,645,,,,,,,,,,,,,◆,非卷积,,
+47,TensorTranspose,47,637,,,,,,,,,,,,,◆,非卷积,,
+48,ConvolutionReluPoolingLayer2,48,667,31,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+49,ConvolutionReluPoolingLayer2,49,655,32,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+50,ConvolutionReluPoolingLayer2,50,628,33,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+51,ConcatLayer,51,621,,,,,,,,,,,,,◆,非卷积,,
+52,TensorTranspose,52,606,,,,,,,,,,,,,◆,非卷积,,
+53,ConvolutionReluPoolingLayer2,53,647,34,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+54,ConvolutionReluPoolingLayer2,54,634,35,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+55,ConvolutionReluPoolingLayer2,55,589,36,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+56,ConcatLayer,56,579,,,,,,,,,,,,,◆,非卷积,,
+57,TensorTranspose,57,560,,,,,,,,,,,,,◆,非卷积,,
+58,ConvolutionReluPoolingLayer2,58,623,37,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+59,ConvolutionReluPoolingLayer2,59,599,38,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+60,ConvolutionReluPoolingLayer2,60,540,39,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+61,ConcatLayer,61,528,,,,,,,,,,,,,◆,非卷积,,
+62,TensorTranspose,62,505,,,,,,,,,,,,,◆,非卷积,,
+63,TensorCopy,63,4294967295,,,,,,,,,,,,,◆,非卷积,,
+64,ConvolutionReluPoolingLayer2,64,581,40,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+65,ConvolutionReluPoolingLayer2,65,552,41,1216,1216,1216,1216,4928,3,116,116,3,1044,334080,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.083%,0.088%
+66,ConvolutionReluPoolingLayer2,66,483,42,2560,2560,2560,2560,10304,1,116,116,1,13456,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,1.064%,1.131%
+67,TensorTranspose,67,452,,,,,,,,,,,,,◆,非卷积,,
+68,ConvolutionReluPoolingLayer2,68,402,43,4864,4864,4864,4864,19520,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+69,ConvolutionReluPoolingLayer2,69,601,44,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+70,ConvolutionReluPoolingLayer2,70,574,45,3456,3456,3456,3456,13888,3,232,232,3,2088,167040,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.165%,0.044%
+71,ConvolutionReluPoolingLayer2,71,508,46,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+72,ConvolutionReluPoolingLayer2,72,573,47,3456,3456,3456,3456,13888,3,232,232,3,2088,167040,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.165%,0.044%
+73,ConvolutionReluPoolingLayer2,73,507,48,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+74,ConcatLayer,74,495,,,,,,,,,,,,,◆,非卷积,,
+75,TensorTranspose,75,473,,,,,,,,,,,,,◆,非卷积,,
+76,ConvolutionReluPoolingLayer2,76,555,49,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+77,ConvolutionReluPoolingLayer2,77,521,50,2496,2560,2496,2560,10176,3,232,232,3,2088,167040,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.165%,0.044%
+78,ConvolutionReluPoolingLayer2,78,454,51,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+79,ConcatLayer,79,444,,,,,,,,,,,,,◆,非卷积,,
+80,TensorTranspose,80,428,,,,,,,,,,,,,◆,非卷积,,
+81,ConvolutionReluPoolingLayer2,81,497,52,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+82,ConvolutionReluPoolingLayer2,82,465,53,2560,2496,2560,2496,10176,3,232,232,3,2088,167040,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.165%,0.044%
+83,ConvolutionReluPoolingLayer2,83,413,54,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+84,ConcatLayer,84,404,,,,,,,,,,,,,◆,非卷积,,
+85,TensorTranspose,85,385,,,,,,,,,,,,,◆,非卷积,,
+86,TensorCopy,86,4294967295,,,,,,,,,,,,,◆,非卷积,,
+87,ConvolutionReluPoolingLayer2,87,438,55,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+88,ConvolutionReluPoolingLayer2,88,414,56,2560,2560,2560,2496,10240,3,232,232,3,2088,167040,◆结构/◇通道,NN cmd k=3; ShuffleNetV2 1.0x 假设,0.165%,0.044%
+89,ConvolutionReluPoolingLayer2,89,368,57,9664,9664,9664,9664,38720,1,232,232,1,53824,4305920,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,4.258%,1.131%
+90,TensorTranspose,90,339,,,,,,,,,,,,,◆,非卷积,,
+91,ConvolutionReluPoolingLayer2,91,281,58,9472,9472,9472,9472,37952,1,464,96,1,44544,3563520,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,3.523%,0.936%
+92,TensorScale,92,401,,,,,,,,,,,,,◆,非卷积,,
+93,ConcatLayer,93,392,,,,,,,,,,,,,◆,非卷积,,
+94,ConvolutionReluPoolingLayer2,94,492,59,2432,2432,2432,2432,9792,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.729%,0.194%
+95,ConvolutionReluPoolingLayer2,95,434,60,704,704,704,704,2880,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.729%,0.194%
+96,ConvolutionReluPoolingLayer2,96,391,61,896,896,896,896,3648,5,96,96,5,2400,192000,◆结构/◇通道,NN cmd k=5; ShuffleNetV2 1.0x 假设,0.190%,0.050%
+97,ConvolutionReluPoolingLayer2,97,335,62,704,704,704,704,2880,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.729%,0.194%
+98,ConvolutionReluPoolingLayer2,98,336,63,2432,2432,2432,2432,9792,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.729%,0.194%
+99,ConvolutionReluPoolingLayer2,99,278,64,2560,2560,2560,2560,10304,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; ShuffleNetV2 1.0x 假设,0.729%,0.194%
+100,TensorScale,100,274,,,,,,,,,,,,,◆,非卷积,,
+101,ConcatLayer,101,268,,,,,,,,,,,,,◆,非卷积,,
+102,ConvolutionReluPoolingLayer2,102,358,65,2432,2432,2432,2432,9792,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+103,ConvolutionReluPoolingLayer2,103,307,66,704,704,704,704,2880,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+104,ConvolutionReluPoolingLayer2,104,267,67,896,896,896,896,3648,5,96,96,5,2400,192000,◆结构/◇通道,NN cmd k=5; NanoDet-Plus head 96ch 假设,0.190%,0.050%
+105,ConvolutionReluPoolingLayer2,105,231,68,704,704,704,704,2880,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+106,ConvolutionReluPoolingLayer2,106,232,69,2432,2432,2432,2432,9792,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+107,ConvolutionReluPoolingLayer2,107,210,70,2560,2560,2560,2560,10304,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+108,ConvolutionReluPoolingLayer2,108,192,71,1728,1728,1728,1728,6976,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+109,ConvolutionReluPoolingLayer2,109,156,72,704,704,704,704,2880,3,96,96,3,864,69120,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.018%
+110,ConvolutionReluPoolingLayer2,110,120,73,1216,1216,1216,1216,4928,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+111,ConvolutionReluPoolingLayer2,111,84,74,640,704,704,704,2816,3,96,96,3,864,69120,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.018%
+112,ConvolutionReluPoolingLayer2,112,46,75,1088,1088,1088,1088,4416,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+113,ConvolutionReluPoolingLayer2,113,27,76,128,128,128,128,576,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+114,ConvolutionReluPoolingLayer2,114,37,77,128,0,0,0,192,1,96,96,1,9216,737280,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.194%
+115,ActivationLayer,115,10,,,,,,,,,,,,,◆,非卷积,,
+116,ConvolutionReluPoolingLayer2,116,169,79,704,704,704,704,2880,3,96,48,3,864,69120,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.018%
+117,ConvolutionReluPoolingLayer2,117,133,80,1216,1216,1216,1216,4928,1,96,48,1,4608,368640,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.364%,0.097%
+118,ConvolutionReluPoolingLayer2,118,97,81,704,704,704,704,2880,3,96,48,3,864,69120,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.018%
+119,ConvolutionReluPoolingLayer2,119,61,82,1216,1216,1216,1216,4928,1,96,48,1,4608,368640,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.364%,0.097%
+120,ConvolutionReluPoolingLayer2,120,38,83,128,128,128,128,576,1,48,9,1,432,34560,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.034%,0.009%
+121,ActivationLayer,121,11,,,,,,,,,,,,,◆,非卷积,,
+122,ConvolutionReluPoolingLayer2,122,326,85,2240,2240,2176,2176,8896,5,96,96,5,2400,768000,◆结构/◇通道,NN cmd k=5; NanoDet-Plus head 96ch 假设,0.190%,0.202%
+123,ConvolutionReluPoolingLayer2,123,277,86,2560,2560,2560,2560,10304,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+124,ConvolutionReluPoolingLayer2,124,362,87,2432,2432,2432,2432,9792,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+125,ConvolutionReluPoolingLayer2,125,317,88,704,704,704,704,2880,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+126,ConvolutionReluPoolingLayer2,126,269,89,896,896,896,896,3648,5,96,96,5,2400,768000,◆结构/◇通道,NN cmd k=5; NanoDet-Plus head 96ch 假设,0.190%,0.202%
+127,ConvolutionReluPoolingLayer2,127,233,90,704,704,704,704,2880,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+128,ConvolutionReluPoolingLayer2,128,234,91,2432,2432,2432,2432,9792,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+129,ConvolutionReluPoolingLayer2,129,211,92,2560,2560,2560,2560,10304,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+130,ConvolutionReluPoolingLayer2,130,194,93,1728,1728,1728,1728,6976,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+131,ConvolutionReluPoolingLayer2,131,158,94,640,704,704,704,2816,3,96,96,3,864,276480,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.073%
+132,ConvolutionReluPoolingLayer2,132,122,95,1216,1216,1216,1216,4928,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+133,ConvolutionReluPoolingLayer2,133,86,96,576,576,576,576,2368,3,96,96,3,864,276480,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.073%
+134,ConvolutionReluPoolingLayer2,134,49,97,1152,1152,1088,1152,4608,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+135,ConvolutionReluPoolingLayer2,135,30,98,128,128,128,128,576,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+136,ConvolutionReluPoolingLayer2,136,40,99,128,0,0,0,192,1,96,96,1,9216,2949120,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,0.775%
+137,ActivationLayer,137,13,,,,,,,,,,,,,◆,非卷积,,
+138,ConvolutionReluPoolingLayer2,138,171,101,704,704,704,704,2880,3,96,48,3,864,276480,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.073%
+139,ConvolutionReluPoolingLayer2,139,135,102,1216,1216,1216,1216,4928,1,96,48,1,4608,1474560,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.364%,0.387%
+140,ConvolutionReluPoolingLayer2,140,99,103,640,640,576,576,2496,3,96,48,3,864,276480,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.073%
+141,ConvolutionReluPoolingLayer2,141,63,104,1216,1216,1216,1216,4928,1,96,48,1,4608,1474560,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.364%,0.387%
+142,ConvolutionReluPoolingLayer2,142,41,105,128,128,128,128,576,1,48,9,1,432,138240,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.034%,0.036%
+143,ActivationLayer,143,14,,,,,,,,,,,,,◆,非卷积,,
+144,ConvolutionReluPoolingLayer2,144,329,107,2240,2176,2240,2240,8960,5,96,96,5,2400,3072000,◆结构/◇通道,NN cmd k=5; NanoDet-Plus head 96ch 假设,0.190%,0.807%
+145,ConvolutionReluPoolingLayer2,145,280,108,2560,2560,2560,2560,10304,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+146,ConvolutionReluPoolingLayer2,146,366,109,2432,2432,2432,2432,9792,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+147,ConvolutionReluPoolingLayer2,147,320,110,704,704,704,704,2880,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+148,ConvolutionReluPoolingLayer2,148,271,111,896,896,896,896,3648,5,96,96,5,2400,3072000,◆结构/◇通道,NN cmd k=5; NanoDet-Plus head 96ch 假设,0.190%,0.807%
+149,ConvolutionReluPoolingLayer2,149,235,112,704,704,704,704,2880,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+150,ConvolutionReluPoolingLayer2,150,236,113,2432,2432,2432,2432,9792,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+151,ConvolutionReluPoolingLayer2,151,212,114,2560,2560,2560,2560,10304,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+152,ConvolutionReluPoolingLayer2,152,196,115,1728,1728,1728,1728,6976,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+153,ConvolutionReluPoolingLayer2,153,173,116,576,576,576,640,2432,3,96,96,3,864,1105920,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.291%
+154,ConvolutionReluPoolingLayer2,154,137,117,1216,1216,1216,1216,4928,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+155,ConvolutionReluPoolingLayer2,155,101,118,640,576,640,640,2560,3,96,96,3,864,1105920,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.291%
+156,ConvolutionReluPoolingLayer2,156,65,119,1216,1216,1216,1216,4928,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+157,ConvolutionReluPoolingLayer2,157,44,120,128,128,128,128,576,1,96,96,1,9216,11796480,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.729%,3.099%
+158,ActivationLayer,158,17,,,,,,,,,,,,,◆,非卷积,,
+159,ConvolutionReluPoolingLayer2,159,160,122,640,576,576,576,2432,3,96,48,3,864,1105920,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.291%
+160,ConvolutionReluPoolingLayer2,160,124,123,1216,1216,1216,1216,4928,1,96,48,1,4608,5898240,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.364%,1.549%
+161,ConvolutionReluPoolingLayer2,161,88,124,576,576,576,576,2368,3,96,48,3,864,1105920,◆结构/◇通道,NN cmd k=3; NanoDet-Plus head 96ch 假设,0.068%,0.291%
+162,ConvolutionReluPoolingLayer2,162,52,125,1088,1088,1088,1088,4416,1,96,48,1,4608,5898240,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.364%,1.549%
+163,ConvolutionReluPoolingLayer2,163,33,126,64,64,64,64,320,1,96,48,1,4608,5898240,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.364%,1.549%
+164,ConvolutionReluPoolingLayer2,164,43,127,128,0,0,0,192,1,48,9,1,432,552960,◆结构/◇通道,NN cmd k=1; NanoDet-Plus head 96ch 假设,0.034%,0.145%
+165,ActivationLayer,165,16,,,,,,,,,,,,,◆,非卷积,,
+166,ConcatLayer,166,2,,,,,,,,,,,,,◆,非卷积,,
+167,TensorTranspose,167,1,,,,,,,,,,,,,◆,非卷积,,
+168,ConvolutionReluPoolingLayer2,168,4294967295,129,0,0,0,0,64,,,,,,,○,无形状解,,

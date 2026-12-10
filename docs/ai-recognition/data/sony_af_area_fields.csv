@@ -1,0 +1,44 @@
+struct,field,offset,type,meaning,evidence,confidence
+A_candidate_area,count,manager+0x474,u32,候选 AF 区数量；0x27BD30 循环上限,"CPAPP VA 0x27BD5C-0x27BDB6: r5=[fp+0x470]; r4+=0x10; 0x27BDB6 ldr [fp+0x474]",◆
+A_candidate_area,base_ptr,manager+0x470,ptr,候选区数组基址,"0x27BD5C ldr.w r5,[fp+0x470]",◆
+A_candidate_area,rect_coord0,+0x00,u32,"矩形第 1 个坐标（按 (%3u,%3u)-(%3u,%3u) 打印）","0x27BD68 ldr r3,[r5,r4]; 0x27BCD0 format 0x27BDC8",◆
+A_candidate_area,rect_coord1,+0x04,u32,矩形第 2 个坐标,"0x27BD6E ldm.w ip,{r1,r2,ip}",◆
+A_candidate_area,rect_coord2,+0x08,u32,矩形第 3 个坐标,"0x27BD6E ldm.w ip,{r1,r2,ip}",◆
+A_candidate_area,rect_coord3,+0x0C,u32,矩形第 4 个坐标,"0x27BD6E ldm.w ip,{r1,r2,ip}",◆
+A_candidate_area,stride,-,0x10,候选区步进,"0x27BDB2 adds r4,#0x10",◆
+A_candidate_area,coord_unit,-,unknown,坐标单位未证；printf 宽度 %3u 不能证明像素,"0x27BDC8 格式串；未见换算常量",○
+B_zpd_source_area,count,desc+0x10,u16,ZPD 源区数（AFarea num）；>0x36C 时按 0x36D 处理,"0x27BBFE ldrh r0,[r0,#0x10]; 0x27BC48 cmp #0x36c; 0x27BC4E movwhi #0x36d",◆
+B_zpd_source_area,count_max,-,876,正常上限 0x36C；越界保护 877=0x36D,"同上",◆
+B_zpd_source_area,base_ptr,desc+0x04,ptr,源区数组基址,"0x27BCAE ldr r0,[r4,#0x46c]; 0x27BCB6 ldr r0,[r0,#4]",◆
+B_zpd_source_area,type_flags,+0x00,u32,类型/有效位混合字；参与选取需 (v & 0x90DF)==0x10,"0x27BCB2 movw r2,#0x90df; 0x27BCBC ands r1,r2; 0x27BCBE cmp #0x10",◆
+B_zpd_source_area,type_flags_alt,+0x00,u32,另一路径用 (v & 0x90CF) 过滤（bit6 替代 bit4）,"0x27CC88 movw r2,#0x90cf; 0x27CC96 tst r1,r2",◆
+B_zpd_source_area,defocus,+0x04,s32,"有符号 defocus；afarea:%u, defocus(%d) 用 %d 打印","0x27BCC4 ldr.w sl,[r0,#4]; 0x27BCD0 format 0x27BD18",◆
+B_zpd_source_area,area_id,index,u32,区 ID=源区数组索引（afarea:%u 打印的 %u）；无独立全局 ID,"0x27BCD0 format 0x27BD18; r2=r6 索引",◆ 打印/◇ 语义
+B_zpd_source_area,stride,-,0x20,源区步进,"0x27BCE0 add.w fp,fp,#0x20",◆
+B_zpd_source_area,sentinel,-,0xFFFF8000,选取初值/失败哨兵；最后转 0x8000,"0x27BC58 mov.w r0,#0x8000; 0x27BC5E movw r1,#0x8000; 0x27BC64 movt r1,#0xffff",◆
+C_af_point_status,active,+0x18,u32,active 状态；2..4 且 type!=0 时 status=1,"0x27BDFA ldrb r0,[r5,#0x1c]; 0x27BDFE ldr r0,[r5,#0x18]; 0x27BE00 subs #2; cmp #3",◆
+C_af_point_status,type,+0x1C,u8,类型/使能字节,"0x27BE0E ldrb r3,[r5,#0x1c]",◆
+C_af_point_status,status,-,u32,由 active/type 计算出的 status（非独立字段）,"0x27BDF8 movs r4,#0; 0x27BE06 movlo r4,#1; 0x27BE20 format",◆
+C_af_point_status,min_size,-,0x20,结构至少 0x20 B（读到 +0x1C）,"0x27BDF0-0x27BE1C",◇
+D_defocus_stats,stride,-,0x3C,逐项统计块步进,"0x27CD00 add.w r5,r0,#0x34; 0x27CD82 adds r5,#0x3c",◆
+D_defocus_stats,valid_flag,+0x00,u8,循环入口标志；为 0 跳过该项,"0x27CD04 ldrb r0,[r5,#-0x34]; 0x27CD08 cbz",◆
+D_defocus_stats,num_no_err,+0x24,u32,无错误计数（第一个 %d）,"0x27CD64 ldrd r2,r0,[r5,#-0x10]; 0x27CD6A strd fp,r2,[sp]",◆
+D_defocus_stats,num_reliable,+0x28,u32,可靠计数（第二个 %d）,"0x27CD64 ldrd r2,r0,[r5,#-0x10]; 0x27CD70 stm r2!,{r0,r1,r3}",◆
+D_defocus_stats,num_lockon,+0x2C,u32,锁定计数（第三个 %d）,"0x27CD60 ldr r1,[r5,#-8]",◆
+D_defocus_stats,sum_df_abs,+0x34,u32,defocus 绝对值之和（第四个 %d）,"0x27CD68 ldr r3,[r5]; 0x27CD70 stm",◆
+D_defocus_stats,geom_words,+0x0C/+0x0E/+0x10/+0x12,u16 x4,四个 u16（疑矩形/尺寸，未证）,"0x27CD1A ldrh r2,[r5,#-0x26]; 0x27CD1E ldrh r3,[r5,#-0x24]; 0x27CD22 ldrh r4,[r5,#-0x22]; 0x27CD2A ldrh lr,[r5,#-0x28]",◇
+D_defocus_stats,extra_words,+0x18/+0x20,u32,两个 word（含义未证）,"0x27CD0E ldr r1,[r5,#-0x1c]; 0x27CD16 ldr sl,[r5,#-0x14]",○
+E_face_record,stride,-,0x550,人脸记录步进；priority 循环 r6+=0x550,"0x284642 add.w r6,r6,#0x550",◆
+E_face_record,face_id,+0x04,u32,人脸 ID；add priority face ID:%d 打印此值,"0x284720 ldr r0,[r0,#4]; 0x284758 format",◆
+E_face_record,eyeA_x,+0x08,u16,第一组点 X（疑左眼）,"0x2847EA ldrh r6,[r6,#8]; 0x2847EC subs r0,r6,r0",◇
+E_face_record,eyeA_y,+0x0A,u16,第一组点 Y（疑左眼）,"0x2847E8 ldrh r4,[r6,#0xa]",◇
+E_face_record,eyeB_x,+0x10,u16,第二组点 X（疑右眼）,"0x2847D6 ldrh r4,[r6,#0x10]",◇
+E_face_record,eyeB_y,+0x12,u16,第二组点 Y（疑右眼）,"0x2847DC ldrh r5,[r6,#0x12]",◇
+E_face_record,size,+0x2C,u16,尺寸/宽度（参与判断）,"0x284790 ldrh.w sl,[r6,#0x2c]",◇
+E_face_record,defocus,+0x6E,s16,人脸 defocus（与阈值比较）,"0x284794 ldrsh.w r4,[r6,#0x6e]",◆
+E_face_record,flag_4d3,+0x4D3,u8,状态/可用标志,"0x27D0CC ldrb.w r0,[r6,#0x4d3]",◇
+E_face_record,priority_slots,manager+0x2F58,u8[8],8 个 priority 槽标记,"0x284634 movw r0,#0x2f58; 0x28463C ldrb r1,[r0,r4]; 0x284646 cmp r4,#8",◆
+E_face_record,list_head,manager+0x4C0,ptr,"人脸双向链表头（节点 {prev,next,face*}）","0x27D23E ldr.w r4,[sb,#0x4c0]; 0x27D242 add.w r8,sb,#0x4c0",◆
+E_face_record,list_count,manager+0x4C8,u32,链表计数,"0x27D294 ldr.w r0,[sb,#0x4c8]; 0x27D332 subs r0,#1; 0x27D334 str",◆
+F_subject_scale_table,entries,0x27BE58,7 x u32,"241/240/120/60/30/15/14 七档规模；按 [obj+0x18] 0..6 选择","0x27BE40 ldr r0,[r0,#0x18]; cmp #6; 0x27BE4A adr r1,#0xc; 0x27BE4C ldr.w r0,[r1,r0,lsl #2]",◆
+F_subject_scale_table,selector,+0x18,u32,选择 0..6 档的输入字段,"0x27BE44 ldr r0,[r0,#0x18]",◇

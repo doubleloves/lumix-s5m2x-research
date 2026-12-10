@@ -1,0 +1,19 @@
+stage_no,stage,stage_zh,from,to,min_ms,median_ms,max_ms,basis,grade,evidence
+1,exposure,曝光+传感器读出,scene change,SEN frame ready,,,,无时基（sensor/ISP 不在本镜像）,○,-
+2,isp,ISP 成像/取景图,frame ready,CE 输入就绪,,,,无 CE 时基,○,-
+3,ce_scale,CE 缩放/裁剪到 320×240,CE 输入,AI buffer,0.5,1.2,2.0,473 §4.3 旁注（0.5–2 ms），非实测,◇,0x7020A0 / 0x895D30/0x895B30/0x894A70
+4,mb_submit,请求块提交（0x58 环 + post 144/233）,0x701F30 入,worker 收到,0.002,0.01,0.05,O(1) memcpy 0x58 + RTOS post，无实测,◇,0x701F30–0x702060；idx=(idx+1)%5
+5,infer,NPU 推理（DetectObjects）,0xBD29C0 入,0xBD29C0 出,1.5,4.7,15.2,473 §4.3 建模（0.3–0.9 GMAC / 600–1000 MHz / 20–50% 利用）,◇,0x7005BC bl 0xBD29C0
+6,post,后处理 24→16→12 + 仿射 + publish,rawbuf,0x6FFC50 ready=1,0.02,0.05,0.15,≈200 条整数指令 × 40 条，无实测,◇,0x7005D8–0x7006B8；0x6FFC50–0x6FFD2C
+7,notify,完成回调 → 0x71FD30(status=1),callback,状态字 bit0,0.001,0.005,0.02,1 次 blr + 2 次锁/解锁,◇,0x700820–0x700828；0x720D2C
+8,ready_wait,发布→cam_kao 取走（轮询）,ready=1,0x6FFDC0 返回,0,8.3,33.3,0…1 个主循环周期；30fps 上界 33.3，60fps 中位 8.3；未实测,○,0x6FFDC0–0x6FFE4C；0x4B39B4 bl 0x4B2290
+9,cam_kao,取走→24B 落库（含 0x4CE1D0 二次消费）,0x4B2290 入,ctx+0x2958 写完,0.02,0.1,0.3,O(40) 整数 + 2 次 memcpy 量级；未实测,○,0x4B2290–0x4B25F4；0x4CE1D0（固定 5 条）
+10,af_select,AF 选格/评分（13×5 直方图+生长+质心）,0x391E30 入,点/分数写出,0.05,0.2,0.5,函数体 0x23A0 栈帧 / 1959 条；无实测,○,0x391E30；0x395020；0x377F80/0x377F94
+11,qual,AF 区资格（中心 1 格查 779B 图）,0x388100 入,status+0x6D,0.005,0.02,0.05,每区 1 次 41×19 索引 + 1 次字节读,◇,0x388100；0x388380 strb w0 / [x21+0x6d]
+12,pd,PD 主计算（当前帧统计）,0x389390 入,status+0x98/脉冲,0.05,0.2,0.5,724 条量级 + 除法；无实测,○,0x389390–0x389ED4
+13,dfd,DFD（两 plane，N+1 帧）,0x3408B0 投,0x33F920 服务,16.7,33.3,66.7,至少 +1 帧；按 60fps 一帧 16.7 取 1/2/4 帧,◇,0x3408B0 7×0x50 环；0x33F920 门 state==3
+14,lens_cmd,defocus→脉冲→提交,0x382C70 入,写镜头请求,0.01,0.05,0.2,除法 + 1 次驱动写；无实测,○,0x382C70→0x379620；0x383BA0
+15,lens_move,镜头机械行程+位置回读,写请求,影子 0x10FA3B428 到位,1.0,5.0,20.0,机械行程（依赖 defocus/焦距），无实测,○,0x382CF0 比 *0x10FA3B428；±3 死区 / ±9 迟滞
+16,total_sw,已知可加软件段（3+5+6+7）,CE 入,ready=1,2.0,6.0,17.4,行 3+5+6+7 求和,◇,-
+17,total_pd_e2e,场景变化→镜头命令（PD 路）,scene change,lens_cmd,2.2,14.8,52.2,行 3-12+14 求和（不含 1/2/15 与 DFD 并行路）,◇,-
+18,total_dfd_e2e,场景变化→镜头命令（DFD 路）,scene change,lens_cmd,17.0,41.5,101.2,行 17 + 行 13（DFD 并行/兜底路）,◇,-

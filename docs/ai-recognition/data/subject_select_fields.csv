@@ -1,0 +1,81 @@
+﻿category,symbol,offset_or_reg,type,direction,semantics,evidence,confidence
+call,0x377F70 task,file 0x377F70,function,in/out,AI->AF frame task; guard GetZoomPosition<=0x3C then call 0x393FD0 and 0x395020; store ret at [global+4],"0x377F70-0x377F98; 0x377F78 cmp #0x3c; 0x377F94 bl 0x395020; 0x377F98 strb w0,[x22,#4]",A
+wrapper,0x395020,file 0x395020,function,in/out,geometry + 0x391E30 + selected cell -> AF point; returns 0 or score,"entry; 0x3952D8 bl 0x391E30; 0x395684 mov w0,w19; ret 0x39569C",A
+geometry,[0x115C20988]+0x30,0x30,u16,read,AF image rect x/width (input to 13x5 mapping),"0x3950D8 ldrh w6,[x2,#0x30]; 0x3950E0 ldrh w4,[x2,#0x34]",A
+geometry,[0x115C20988]+0x32,0x32,u16,read,AF image rect x2/width2,"0x3950DC ldrh w5,[x2,#0x32]",A
+geometry,[0x115C20988]+0x34,0x34,u16,read,AF image rect y/height,"0x3950E0 ldrh w4,[x2,#0x34]",A
+geometry,[0x115C20988]+0x36,0x36,u16,read,AF image rect y2/height2,"0x395104 ldrh w3,[x2,#0x36]",A
+geometry,[0x115C20988]+0x38/+0x3A,0x38/0x3A,u8/u8,read,right shifts for x / y,"0x3950E8 ldp w3,w7,[x2,#0x38]; 0x3950EC asr",A
+geometry,[0x115C20988]+0x40/+0x42,0x40/0x42,u16/u16,read,divisors for x / y (scale),"0x395110 ldrh w7,[x2,#0x40]; 0x39511C ldrh w2,[x2,#0x42]",A
+geometry,[0x115C20988]+0x64,0x64,u8,read,flag bit7 (mirror/rotation) used for history index,"0x3950E4 ldrb w8,[x2,#0x64]; 0x395148 tbnz w2,#7",A
+shared,0x115C8A08C,0x115C8A08C,u16,read,"base_x for cell (0,0) center","literal 0x395888; 0x395154 ldrh w22,[x2]",A
+shared,0x115C8A094,0x115C8A094,u16,read,"base_y for cell (0,0) center",literal 0x395890; 0x395160 ldrh w23,A
+shared,0x115C8A0A2,0x115C8A0A2,u16,read,cell_w (pixels),literal 0x395898; 0x39516C ldrh w20,A
+shared,0x115C8A09C,0x115C8A09C,u16,read,cell_h (pixels),literal 0x3958A0; 0x395178 ldrh w21,A
+shared,0x115C8A049,0x115C8A049,u8,write,score copy from 0x391E30 return,literal 0x395858; 0x3952FC strb w0,A
+shared,0x115C8A053,0x115C8A053,u8,write/read,selected column 0..12; init 6; read by 0x395020 for 3rd 0x3915B0,literals 0x393CF0/0x395918; write 0x393BE0; read 0x39530C,A
+shared,0x115C8A054,0x115C8A054,u8,write/read,selected row 0..4; init 2; read by 0x395020,literals 0x393CF8/0x395910; write 0x393C0C; read 0x395318,A
+shared,0x115C8A05C,0x115C8A05C,u32,read/write,old AI publish counter copied out; then overwritten by [0x1172BC3E0+0xCC4],literal 0x393CD8; 0x391E60/0x391EC8,A
+shared,0x115C8A060,0x115C8A060,u32,write,stores old 0x115C8A05C value,literal 0x393CD0; 0x391EB8,A
+shared,0x115C8A048,0x115C8A048,u8,read/write,"call counter; <=1 -> force center (6,2)",literal 0x393CE8; 0x391ED4-0x391F04,A
+shared,0x115C8A070,0x115C8A070,s16[6],write,AF point x history: +0 current; +2.. older (d0 shift),literal 0x395908/0x393F98; 0x395354-0x395384,A
+shared,0x115C8A080,0x115C8A080,s16[6],write,AF point y history,literal 0x395920/0x393FA0; 0x395370-0x395388,A
+shared,0x115C89A08,0x115C89A08,u8[13],write,"13-byte per-column envelope, copy A (previous frame)",literal 0x393D58; 0x392B5C-0x392B78,A
+shared,0x115C89A18,0x115C89A18,u8[13],write,"13-byte per-column envelope, copy B",literal 0x393D50; 0x392B54-0x392B74,A
+shared,0x115C899F8,0x115C899F8,u8[5],write,5-byte per-row envelope A,literal 0x393D48; 0x392B20-0x392B30,A
+shared,0x115C89A00,0x115C89A00,u8[5],write,5-byte per-row envelope B,literal 0x393D40; 0x392B1C-0x392B2C,A
+shared,0x115C89A05,0x115C89A05,u8,read/write,previous envelope/score value used in span threshold,literal 0x393D38; 0x392AB8; 0x392B84 strb w4,A
+shared,0x115C8A057,0x115C8A057,u8,write,best-cell row/col mark A,literal 0x393D28; 0x393938-0x393970,A
+shared,0x115C8A058,0x115C8A058,u8,write,best-cell row/col mark B,literal 0x393D20; 0x393938-0x393970,A
+shared,0x115C8A055,0x115C8A055,u8,write,mode/flag out,literal 0x393D60; 0x392B8C,A
+ctx,[0x4B2888]+0x2958,0x2958,u8[0x3C0],read/write,"40 x 24B subject records: 4 groups x 10, group stride 0xF0",0x4B22E0 memset; 0x4B2490-0x4B24A0; 0x4B2644,A
+ctx,record +0x00/+0x04/+0x08/+0x0C,0x00/0x04/0x08/0x0C,u32 x4,write/read,"x,y,w,h",0x4B2514/1C/24/34,A
+ctx,record +0x10,0x10,u8,write/read,conf 0..100,"0x4B2530 strb w1,[x0,#0x10]",A
+ctx,record +0x11,0x11,u8,write/read,pass flag (0/1),"0x4B2570 strb w2,[x0,#0x11]",A
+ctx,record +0x12,0x12,u8,write/read,class (1..17 eligible),"0x4B2508 strb w2,[x0,#0x12]",A
+ctx,[0x4B2888]+0x2D18,0x2D18,u8[4]+u8[4],read/write,per-group class-valid count (+0..3) and conf-pass count (+4..7),0x4B2390 str d0; 0x4B2544/0x4B2560; 0x4B2648,A
+ctx,[0x4B2888]+0x2E02/0x2E04,0x2E02/0x2E04,u16 x2,write,image w/h from AI payload,0x4B2374-0x4B2380,A
+ctx,[0x4B2888]+0x2E08,0x2E08,u32,write,publish seq,0x4B2394,A
+ctx,[0x4B2888]+0x2E0C,0x2E0C,u32,write,mode,0x4B2398,A
+ctx,[0x4B2888]+0x2E20,0x2E20,u32,write,0x400 constant,0x4B23A8,A
+ctx,[0x4B2888]+0x2E28,0x2E28,u32,read,AF mode: 1/2/3 affect 0x395020 post-processing and 0x391650 table select,0x3953A8; 0x391650 0x391690; 0x393FE4 0x3940D0,A
+ctx,[0x4B2888]+0x2E74,0x2E74,u32,read,subject-AF enable: must ==1 for post-processing,0x39539C-0x3953B0,A
+ctx,[0x4B2888]+0x8E,0x8E,u8,read/write,current AF area slot index (0..5; some paths write 8/9),0x356D68 read; writers 0x31B1D4/0x3211D8/0x32A988/0x32AA08,A
+eep,0x10F87A000+0x12E0,0x12E0,u16 (low8),read,region score/priority threshold,0x392F18,A
+eep,0x10F87A000+0x12E2,0x12E2,u16,read,min region cell count for confidence,0x392F90,A
+eep,0x10F87A000+0x12E4/0x12E6,0x12E4/0x12E6,u16 x2,read,min cell_w/cell_h,0x395628/0x395634,A
+eep,0x10F87A000+0x12E8/EA/EC/EE,0x12E8..0x12EE,u16 x4,read,mode-2 rect scale coefficients,0x395410-0x395430,A
+eep,0x10F87A000+0x12F0,0x12F0,u16,read,region cell-count threshold (general),0x393A30,A
+eep,0x10F87A000+0x12F2,0x12F2,u16,read,span threshold coefficient (/100),0x392ACC-0x392AE4,A
+eep,0x10F87A000+0x12F4,0x12F4,u16,read,mode-2 region cell-count threshold,0x3938AC,A
+eep,0x10F87A000+0x12F6,0x12F6,u16,read,min selected-region cell count,0x393B3C,A
+eep,0x10F87A000+0x12F8,0x12F8,u16,read,row search radius,0x393A78,A
+eep,0x10F87A000+0x12FA,0x12FA,u16,read,column search radius (half),0x393A94,A
+eep,0x10F870000+0x3F4A,0x3F4A,u8[16],read,per-class conf threshold table (class-1 index),0x4B234C + 0x4B23B4; used 0x4B2550,A
+eep,0x10F87A000+0x1310,0x1310,u16,read,max |dx|/|dy| movement gate,0x3954B4,A
+eep,0x10F87A000+0x1312,0x1312,u16,read,success counter threshold,0x39559C,A
+0x391E30,w0,w0,u16,in,grid columns = 13,"0x391E44 and w21,w0,#0xffff",A
+0x391E30,w1,w1,u16,in,grid rows = 5,"0x391E48 and w20,w1,#0xffff",A
+0x391E30,w2,w2,u16,in,"base_x (cell 0,0 center x)","0x391E58 str w0,[sp,#0x88]",A
+0x391E30,w3,w3,u16,in,"base_y (cell 0,0 center y)","0x391E64 str w0,[sp,#0x90]",A
+0x391E30,w4,w4,u16,in,cell_w (pixels),"0x391E6C str w0,[sp,#0x78]",A
+0x391E30,w5,w5,u16,in,cell_h (pixels),"0x391E74 str w0,[sp,#0x80]",A
+0x391E30,w6,w6,u16,in,image left bound,"0x391E7C str w0,[sp,#0x98]",A
+0x391E30,w7,w7,u16,in,image right bound,"0x391F30 and w23,w7,#0xffff",A
+0x391E30,[caller+0x00],sp+0x2F0,u16,in,image top bound,"0x391E88 ldrh w22,[x0,#0x2f0]",A
+0x391E30,[caller+0x08],sp+0x2F8,u16,in,image bottom bound,"0x391E8C ldrh w19,[x0,#0x2f8]",A
+0x391E30,[caller+0x10],sp+0x300,u8,in,center column preference = 6,"0x391E90 ldrb w0,[x0,#0x300]",A
+0x391E30,[caller+0x18],sp+0x308,u8,in,center row preference = 2,"0x391EA0 ldrb w28,[x0,#0x308]",A
+0x391E30,[caller+0x20],sp+0x310,s8,in,motion sign -1/0/1 for tie-break,"0x391EA4 ldrsb w0,[x0,#0x310]",A
+0x391E30,return w0,w0,u8,out,score 0..100 (0 = no subject / invalid),0x392FCC-0x392FEC,A
+0x3915B0,w0/w1,w0/w1,u8/u8,in,col 0..12 / row 0..4,0x3915B0-0x3915B4 and #0xff,A
+0x3915B0,w2/w3,w2/w3,u16/u16,in,base_x/base_y,0x3915CC/0x3915F4 add,A
+0x3915B0,w4/w5,w4/w5,u16/u16,in,cell_w/cell_h,0x3915B8/0x3915BC,A
+0x3915B0,x6,x6,ptr,in,out left,"0x391620 strh w4,[x6]",A
+0x3915B0,x7,x7,ptr,in,out right,"0x39162C strh w2,[x7]",A
+0x3915B0,[sp],sp+0,ptr,in,out top,"0x391640 ldp x2,x0,[sp]; 0x391644 strh w1,[x2]",A
+0x3915B0,[sp+8],sp+8,ptr,in,out bottom,"0x391648 strh w3,[x0]",A
+0x356D20,ctx+0x8E,0x8E,u8,read,current slot index; table = 0x115C0CA98 + idx*0x3CC,"0x356D68 ldrb w2,[x0,#0x8e]; 0x356D74 madd",A
+0x388100,descriptor+0x56,0x56,u8,read,area count,"0x388130 ldrb w8,[x20,#0x56]",A
+0x388100,descriptor+0x58,0x58,u8,read,area shape 0x0F/0/1/>1,"0x388138 ldr w1,[x20,#0x58]",A
+0x388100,status+0x9C,0x9C,u32,write,quality code 0..4,0x388118; 0x388274/0x38828C/0x3882D0,A

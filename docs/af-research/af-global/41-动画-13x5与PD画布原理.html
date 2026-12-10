@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动画：13×5 吸附与 PD 画布原理</title>
+<style>
+  :root{
+    --bg:#f4f2ec; --paper:#fffdf8; --ink:#1c2228; --muted:#5d6672;
+    --green:#0b6e4f; --orange:#b3541e; --blue:#26547c; --line:#e1dbcc;
+    --valid:#dff0e8; --invalid:#f3d9d4; --measure:#cfe3f5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+  header{border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+  .kicker{font-size:.72rem;letter-spacing:2px;color:var(--orange)}
+  h1{font-size:1.6rem;margin:4px 0 6px}
+  .sub{color:var(--muted);font-size:.92rem}
+  .layout{display:grid;grid-template-columns:1fr 320px;gap:16px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}}
+  .stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px;position:relative}
+  svg{width:100%;display:block}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .step{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:8px;font-size:.86rem;color:var(--muted)}
+  .step .n{width:20px;height:20px;border-radius:50%;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:.72rem;flex:0 0 auto}
+  .step.active{background:#eaf4ee;color:var(--ink);font-weight:600}
+  .step.active .n{background:var(--green);color:#fff;border-color:var(--green)}
+  .step.done{color:var(--ink)}
+  .step.done .n{background:#cfe6da;border-color:#9db8aa}
+  .narration{margin-top:12px;padding:10px 12px;background:#f6f4ee;border-left:4px solid var(--green);
+    border-radius:0 8px 8px 0;font-size:.88rem;min-height:74px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chip{font-family:Consolas,monospace;font-size:.74rem;padding:2px 7px;border-radius:999px;
+    background:#efeade;border:1px solid var(--line);color:var(--muted)}
+  .chip.ok{background:#eaf4ee;border-color:#9db8aa;color:var(--green)}
+  .chip.bad{background:#fbe9e7;border-color:#d9a79d;color:var(--orange)}
+  .controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+  button{font:inherit;font-size:.85rem;padding:6px 12px;border-radius:8px;border:1px solid var(--line);
+    background:var(--paper);cursor:pointer}
+  button.primary{background:var(--green);color:#fff;border-color:var(--green)}
+  button:disabled{opacity:.45;cursor:default}
+  .scenarios{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .scenarios button.on{outline:2px solid var(--orange);border-color:var(--orange)}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.78rem;color:var(--muted);margin-top:10px}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}
+  .notes{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px;font-size:.9rem}
+  .notes h3{margin:0 0 6px;font-size:1rem;color:var(--green)}
+  .notes table{width:100%;border-collapse:collapse;margin:8px 0;font-size:.84rem}
+  .notes th,.notes td{border-bottom:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+  .notes th{background:#efe9db}
+  .notes ol{margin:6px 0 0 20px;padding:0}
+  .notes li{margin:4px 0}
+  .hidden{display:none}
+  .pulse{animation:pulse 1.1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .fade{transition:opacity .35s}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">LUMIX AF · 动画讲解</div>
+  <h1>13×5 吸附 与 41×19 PD 画布</h1>
+  <p class="sub">AI 主体框 → 13×5 选格 → 生成 AF 框 → 只查中心格 → 框内 PD 测量 → 镜头到位。可切换“正常 / 中心不命中 / 主体占比低”。</p>
+</header>
+
+<div class="layout">
+  <div class="stage">
+    <svg id="stage" viewBox="0 0 900 585" aria-label="AF 原理动画">
+      <rect x="40" y="40" width="820" height="475" fill="#fbfaf6" stroke="#2b3a33" stroke-width="2"/>
+      <g id="grid"></g>
+      <g id="coverage"></g>
+      <g id="grid13" class="hidden"></g>
+      <g id="subject"></g>
+      <g id="measure"></g>
+      <g id="af" class="hidden"></g>
+      <g id="center"></g>
+      <g id="ref"></g>
+      <g id="lens"></g>
+      <text x="40" y="28" font-size="12" fill="#5d6672">全画面 = (0,0,41,19)；每格 1/41 × 1/19</text>
+      <text x="40" y="575" font-size="12" fill="#5d6672">PD 画布：41 列 × 19 行 = 779 格（每格 16 B 统计）</text>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <div id="steps"></div>
+    <div class="narration" id="narration">点击“播放”开始。</div>
+    <div class="chips">
+      <span class="chip" id="code9c">status+0x9C = —</span>
+      <span class="chip" id="code98">status+0x98 = —</span>
+      <span class="chip" id="afstatus">AFStatus = —</span>
+    </div>
+  </div>
+</div>
+
+<div class="controls">
+  <button class="primary" id="play">播放</button>
+  <button id="step">下一步</button>
+  <button id="replay">重放</button>
+  <label style="font-size:.82rem;color:var(--muted)">速度
+    <select id="speed"><option value="0.6">0.6×</option><option value="1" selected>1×</option><option value="1.6">1.6×</option></select>
+  </label>
+  <div class="scenarios">
+    <button data-s="normal" class="on">正常：中心命中</button>
+    <button data-s="miss">中心不命中</button>
+    <button data-s="bg">主体占比低</button>
+  </div>
+</div>
+
+<div class="legend">
+  <span><span class="dot" style="background:var(--valid)"></span>PD 覆盖图 = 1（有数据）</span>
+  <span><span class="dot" style="background:var(--invalid)"></span>覆盖图 = 0（无数据）</span>
+  <span><span class="dot" style="background:var(--measure)"></span>AF 框内参与测量的格</span>
+  <span><span class="dot" style="background:#f6d67a"></span>13×5 吸附格</span>
+</div>
+
+<div class="notes">
+  <h3>动画在讲什么</h3>
+  <ol>
+    <li><b>PD 画布</b>：41×19 是整幅画面的坐标网格；每格 16 B 统计。覆盖图逐格标记 1/0。</li>
+    <li><b>AI 检测</b>：给一个连续坐标的主体框（可能来自上一帧）。</li>
+    <li><b>13×5 吸附</b>：13 列 × 5 行 = 65 个格点，中心 (6,2)；主体框中心被吸附到最近格点。</li>
+    <li><b>生成 AF 框</b>：以该格点为中心，生成约 4.6×3.2 个 PD 格的 AF 框。</li>
+    <li><b>只查中心格</b>：<code>0x388100</code> 取 AF 框中心 → 查覆盖图；中心=0 → 资格码 3，本帧不用 PD。</li>
+    <li><b>框内测量</b>：框内 PD 格参与相关/DFD；主体占比低，背景会把结果拉走。</li>
+    <li><b>到位</b>：执行器 → 镜头 → <code>status+0x98==6</code>；AFStatus=0 只表示“合焦”，不表示“对的是谁”。</li>
+  </ol>
+  <p style="color:var(--muted);font-size:.82rem;margin-top:8px">“中心不命中”演示码 3 → 本帧改 DFD；“主体占比低”演示合焦成功但对在背景。</p>
+  <h3 style="margin-top:14px">细化数字</h3>
+  <table>
+    <tr><th>项</th><th>数值</th><th>含义</th></tr>
+    <tr><td>13×5 格</td><td>13 列 × 5 行 = 65</td><td>每格约 1/13≈7.7% 宽、1/5=20% 高</td></tr>
+    <tr><td>参考点</td><td>主体框中心/脸/眼</td><td>连续坐标，不一定在格点中心</td></tr>
+    <tr><td>最大吸附误差</td><td>半格：≤3.9% 宽 / ≤10% 高</td><td>参考点与 AF 框中心的最大距离</td></tr>
+    <tr><td>AF 框</td><td>约 11.2%×16.9%</td><td>≈4.6×3.2 个 PD 格；大小由 AF 模式/变焦定</td></tr>
+    <tr><td>资格检查</td><td>只查中心 1 个 PD 格</td><td>覆盖图=1 才过；=0 是码 3</td></tr>
+    <tr><td>测量</td><td>框内所有有效 PD 格</td><td>按面积/对比度混合，不是按语义比例</td></tr>
+    <tr><td>无主体框</td><td>不走 13×5</td><td>回退中心/区域/手动点，PD 仍照常</td></tr>
+    <tr><td>1-Area 手动</td><td>绕过 13×5</td><td>AF 框中心=你选的点，最准</td></tr>
+  </table>
+</div>
+</div>
+
+<script>
+(function(){
+  const SVG = 'http://www.w3.org/2000/svg';
+  const F = {x:40, y:40, w:820, h:475};
+  const COLS=41, ROWS=19, CW=F.w/COLS, CH=F.h/ROWS;
+  const G13C=13, G13R=5, CW13=F.w/G13C, CH13=F.h/G13R;
+  const AF_W=4.6*CW, AF_H=3.2*CH;
+  const stage=document.getElementById('stage');
+  const $=id=>document.getElementById(id);
+
+  function el(name, attrs, parent){
+    const n=document.createElementNS(SVG,name);
+    for(const k in attrs) n.setAttribute(k,attrs[k]);
+    if(parent) parent.appendChild(n);
+    return n;
+  }
+
+  // ---------- 静态网格 ----------
+  (function buildGrid(){
+    const g=$('grid');
+    for(let c=0;c<=COLS;c++){
+      el('line',{x1:F.x+c*CW,y1:F.y,x2:F.x+c*CW,y2:F.y+F.h,stroke:'#dbe4de','stroke-width':0.6},g);
+    }
+    for(let r=0;r<=ROWS;r++){
+      el('line',{x1:F.x,y1:F.y+r*CH,x2:F.x+F.w,y2:F.y+r*CH,stroke:'#dbe4de','stroke-width':0.6},g);
+    }
+  })();
+
+  // ---------- 覆盖图 ----------
+  const cov=[];
+  const covRects=[];
+  function covVal(c,r){
+    if(c<1||c>39||r<1||r>17) return 0;
+    if(c>=35) return 0;            // 右边缘无 PD（用于“中心不命中”）
+    return 1;
+  }
+  (function buildCoverage(){
+    const g=$('coverage');
+    for(let r=0;r<ROWS;r++){
+      cov[r]=[];
+      covRects[r]=[];
+      for(let c=0;c<COLS;c++){
+        const v=covVal(c,r); cov[r][c]=v;
+        const rect=el('rect',{x:F.x+c*CW+0.6,y:F.y+r*CH+0.6,width:CW-1.2,height:CH-1.2,
+          fill:v?'#dff0e8':'#f3d9d4',opacity:0},g);
+        covRects[r][c]=rect;
+      }
+    }
+  })();
+
+  // ---------- 13x5 ----------
+  const g13=$('grid13');
+  for(let c=0;c<=G13C;c++) el('line',{x1:F.x+c*CW13,y1:F.y,x2:F.x+c*CW13,y2:F.y+F.h,
+    stroke:'#b07a1e','stroke-width':1.6,'stroke-dasharray':'6 3'},g13);
+  for(let r=0;r<=G13R;r++) el('line',{x1:F.x,y1:F.y+r*CH13,x2:F.x+F.w,y2:F.y+r*CH13,
+    stroke:'#b07a1e','stroke-width':1.6,'stroke-dasharray':'6 3'},g13);
+  el('text',{x:F.x+8,y:F.y+18,'font-size':11,fill:'#b3541e'},g13).textContent='13×5 吸附网格（65 格）';
+  const snapCell=el('rect',{x:0,y:0,width:CW13,height:CH13,fill:'#f6d67a',opacity:0.35,stroke:'#d8b36a','stroke-width':1.5},g13);
+  const snapDot=el('circle',{cx:0,cy:0,r:5,fill:'#b3541e'},g13);
+
+  // ---------- 主体 ----------
+  const subjG=$('subject');
+  const detBox=el('rect',{x:-999,y:-999,width:0,height:0,fill:'none',stroke:'#b3541e',
+    'stroke-width':2,'stroke-dasharray':'6 4'},subjG);
+  const body=el('rect',{x:0,y:0,width:0,height:0,rx:6,fill:'#cfe6da',stroke:'#0b6e4f','stroke-width':1.5},subjG);
+  const head=el('circle',{cx:0,cy:0,r:0,fill:'#cfe6da',stroke:'#0b6e4f','stroke-width':1.5},subjG);
+
+  // ---------- AF 框 / 中心 / 测量 ----------
+  const afG=$('af');
+  const afRect=el('rect',{x:0,y:0,width:AF_W,height:AF_H,fill:'none',stroke:'#b3541e',
+    'stroke-width':2.2,'stroke-dasharray':'7 4'},afG);
+  const afLabel=el('text',{x:0,y:0,'font-size':12,fill:'#b3541e'},afG);
+
+  const centerG=$('center');
+  const centerRect=el('rect',{x:0,y:0,width:CW,height:CH,fill:'none',stroke:'#0b6e4f','stroke-width':3},centerG);
+  const centerLabel=el('text',{x:0,y:0,'font-size':9,fill:'#0b6e4f'},centerG);
+
+  const measureG=$('measure');
+
+  // ---------- 参考点（主体中心）与格点中心的偏移 ----------
+  const refG=$('ref');
+  const refLine=el('line',{x1:0,y1:0,x2:0,y2:0,stroke:'#b3541e','stroke-width':1.4,'stroke-dasharray':'4 3'},refG);
+  const refDot=el('circle',{cx:0,cy:0,r:5,fill:'#b3541e'},refG);
+  const refLabel=el('text',{x:0,y:0,'font-size':10,fill:'#b3541e'},refG);
+  const offLabel=el('text',{x:0,y:0,'font-size':9.5,fill:'#5d6672'},refG);
+
+  // ---------- 镜头进度条 ----------
+  const lensG=$('lens');
+  el('rect',{x:40,y:548,width:820,height:8,rx:4,fill:'#e9e3d5'},lensG);
+  const lensBar=el('rect',{x:40,y:548,width:0,height:8,rx:4,fill:'#0b6e4f'},lensG);
+  const lensText=el('text',{x:40,y:540,'font-size':11,fill:'#5d6672'},lensG);
+  const focusDot=el('circle',{cx:450,cy:250,r:10,fill:'none',stroke:'#b3541e','stroke-width':2,opacity:0},lensG);
+
+  // ---------- 场景 ----------
+  const scenarios={
+    normal:{label:'正常：中心命中',cx:450,cy:262,sw:86,sh:64,ratio:0.70,valid:true},
+    miss:{label:'中心不命中',cx:735,cy:262,sw:150,sh:260,ratio:0.0,valid:false},
+    bg:{label:'主体占比低',cx:450,cy:262,sw:28,sh:38,ratio:0.16,valid:true}
+  };
+  let S='normal', sc=scenarios[S];
+  let af={x:0,y:0,w:AF_W,h:AF_H,cx:0,cy:0,c:0,r:0};
+  let snap={i:6,j:2,cx:450,cy:277.5};
+
+  function compute(){
+    sc=scenarios[S];
+    // 13x5 最近格点
+    let i=Math.round((sc.cx-F.x)/CW13-0.5);
+    let j=Math.round((sc.cy-F.y)/CH13-0.5);
+    i=Math.max(0,Math.min(12,i)); j=Math.max(0,Math.min(4,j));
+    snap.i=i; snap.j=j;
+    snap.cx=F.x+(i+0.5)*CW13; snap.cy=F.y+(j+0.5)*CH13;
+    // AF 框以格点为中心，clamp 到画面内
+    let x=snap.cx-AF_W/2, y=snap.cy-AF_H/2;
+    x=Math.max(F.x,Math.min(F.x+F.w-AF_W,x));
+    y=Math.max(F.y,Math.min(F.y+F.h-AF_H,y));
+    af={x,y,w:AF_W,h:AF_H,cx:x+AF_W/2,cy:y+AF_H/2};
+    af.c=Math.floor((af.cx-F.x)/CW); af.r=Math.floor((af.cy-F.y)/CH);
+    // 静态位置
+    snapCell.setAttribute('x',F.x+i*CW13); snapCell.setAttribute('y',F.y+j*CH13);
+    snapDot.setAttribute('cx',snap.cx); snapDot.setAttribute('cy',snap.cy);
+    afRect.setAttribute('x',x); afRect.setAttribute('y',y);
+    afLabel.setAttribute('x',x+6); afLabel.setAttribute('y',y+16);
+    afLabel.textContent='AF 框';
+    centerRect.setAttribute('x',F.x+af.c*CW); centerRect.setAttribute('y',F.y+af.r*CH);
+    centerLabel.setAttribute('x',F.x+af.c*CW+2); centerLabel.setAttribute('y',F.y+af.r*CH+CH-4);
+    centerLabel.textContent='中心';
+    // 参考点（主体中心）与格点中心
+    refDot.setAttribute('cx',sc.cx); refDot.setAttribute('cy',sc.cy);
+    refLine.setAttribute('x1',sc.cx); refLine.setAttribute('y1',sc.cy);
+    refLine.setAttribute('x2',snap.cx); refLine.setAttribute('y2',snap.cy);
+    refLabel.setAttribute('x',sc.cx+12); refLabel.setAttribute('y',sc.cy-16);
+    refLabel.setAttribute('paint-order','stroke'); refLabel.setAttribute('stroke','#fffdf8'); refLabel.setAttribute('stroke-width','3');
+    refLabel.textContent='参考点';
+    const dx=Math.abs(sc.cx-snap.cx)/F.w*100, dy=Math.abs(sc.cy-snap.cy)/F.h*100;
+    offLabel.setAttribute('x',sc.cx+12); offLabel.setAttribute('y',sc.cy+26);
+    offLabel.setAttribute('paint-order','stroke'); offLabel.setAttribute('stroke','#fffdf8'); offLabel.setAttribute('stroke-width','3');
+    offLabel.textContent='偏移 '+dx.toFixed(1)+'% W / '+dy.toFixed(1)+'% H';
+    // 主体
+    body.setAttribute('x',sc.cx-sc.sw/2); body.setAttribute('y',sc.cy-sc.sh/2+10);
+    body.setAttribute('width',sc.sw); body.setAttribute('height',sc.sh-10);
+    head.setAttribute('cx',sc.cx); head.setAttribute('cy',sc.cy-sc.sh/2+4);
+    head.setAttribute('r',Math.min(sc.sw,sc.sh)*0.18);
+    detBox.setAttribute('x',sc.cx-sc.sw/2-6); detBox.setAttribute('y',sc.cy-sc.sh/2-6);
+    detBox.setAttribute('width',sc.sw+12); detBox.setAttribute('height',sc.sh+12);
+    // 测量格
+    measureG.innerHTML='';
+    const c0=Math.floor((af.x-F.x)/CW), c1=Math.floor((af.x+af.w-F.x)/CW);
+    const r0=Math.floor((af.y-F.y)/CH), r1=Math.floor((af.y+af.h-F.y)/CH);
+    for(let r=Math.max(0,r0);r<=Math.min(ROWS-1,r1);r++){
+      for(let c=Math.max(0,c0);c<=Math.min(COLS-1,c1);c++){
+        const ccx=F.x+(c+0.5)*CW, ccy=F.y+(r+0.5)*CH;
+        if(ccx<af.x || ccx>af.x+af.w || ccy<af.y || ccy>af.y+af.h) continue;
+        el('rect',{x:F.x+c*CW+0.8,y:F.y+r*CH+0.8,width:CW-1.6,height:CH-1.6,
+          fill:'#cfe3f5',opacity:0,class:'mcell'},measureG);
+      }
+    }
+    $('afstatus').className='chip';
+    $('code9c').className='chip';
+    $('code98').className='chip';
+  }
+
+  // ---------- 时间线 ----------
+  const phases=[
+    {name:'PD 快照', dur:1200, text:'41×19 的 PD 画布先就位：每格 16 B 统计；覆盖图逐格标记 1/0。'},
+    {name:'AI 检测', dur:1400, text:'AI 给出主体框（连续坐标，可能来自上一帧）。注意：不是“PD 区域过来”。'},
+    {name:'13×5 吸附', dur:1600, text:'13 列 × 5 行 = 65 个格点；主体框中心被吸附到最近格点（中心是 6,2）。'},
+    {name:'生成 AF 框', dur:1200, text:'以吸附格点为中心生成 AF 框，约 4.6×3.2 个 PD 格。'},
+    {name:'中心格检查', dur:1800, text:'只查 AF 框中心那一格：覆盖图=1 才通过；=0 就是资格码 3。'},
+    {name:'PD 测量', dur:1800, text:'框内 PD 格参与相关/DFD；主体占比低，背景会把结果拉走。'},
+    {name:'镜头到位', dur:1600, text:'执行器 → 镜头 → 到位；status+0x98==6 才合焦。'},
+    {name:'下一帧', dur:1400, text:'没有“PD 试几次换 DFD”的计数器；下一帧重新过门/资格。'}
+  ];
+  const starts=[]; let total=0;
+  phases.forEach(p=>{starts.push(total); total+=p.dur;});
+
+  let elapsed=0, playing=false, speed=1, last=0, phase=-1;
+
+  function phaseAt(t){
+    for(let i=phases.length-1;i>=0;i--) if(t>=starts[i]) return i;
+    return 0;
+  }
+
+  function setSteps(active){
+    const box=$('steps');
+    box.innerHTML='';
+    phases.forEach((p,i)=>{
+      const d=document.createElement('div');
+      d.className='step'+(i===active?' active':(i<active?' done':''));
+      d.innerHTML='<span class="n">'+(i+1)+'</span><span>'+p.name+'</span>';
+      box.appendChild(d);
+    });
+  }
+
+  function enter(i){
+    const p=phases[i];
+    $('narration').textContent=p.text;
+    setSteps(i);
+    $('grid13').classList.toggle('hidden', i<2);
+    $('af').classList.toggle('hidden', i<3);
+    // 覆盖图
+    const showCov=i>=0;
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++)
+      covRects[r][c].setAttribute('opacity', showCov?(cov[r][c]?0.85:0.55):0);
+    // 测量格
+    const cells=measureG.querySelectorAll('.mcell');
+    cells.forEach((n,k)=>{
+      n.setAttribute('opacity', i>=5 ? 0.75 : 0);
+      if(i===5){ n.style.transition='opacity .4s'; }
+    });
+    // 中心
+    const valid=scenarios[S].valid && cov[af.r] && cov[af.r][af.c]===1;
+    centerRect.setAttribute('stroke', valid?'#0b6e4f':'#b3541e');
+    centerRect.classList.toggle('pulse', i===4);
+    centerG.setAttribute('opacity', i>=4?1:0);
+    refG.setAttribute('opacity', i>=1?1:0);
+    refLine.setAttribute('opacity', i>=2?1:0);
+    offLabel.setAttribute('opacity', i>=2?1:0);
+    // 状态
+    if(i>=4){
+      $('code9c').textContent='status+0x9C = '+(valid?'0':'3');
+      $('code9c').className='chip '+(valid?'ok':'bad');
+    }else{ $('code9c').textContent='status+0x9C = —'; $('code9c').className='chip'; }
+    if(i>=6){
+      if(!valid){ $('code98').textContent='status+0x98 = —（无 PD）'; $('code98').className='chip bad'; }
+      else if(S==='bg'){ $('code98').textContent='status+0x98 = 6（但对在背景）'; $('code98').className='chip bad'; }
+      else { $('code98').textContent='status+0x98 = 6'; $('code98').className='chip ok'; }
+    }else{ $('code98').textContent='status+0x98 = —'; $('code98').className='chip'; }
+    if(i>=6){
+      if(!valid){ $('afstatus').textContent='AFStatus = 0xFFFE'; $('afstatus').className='chip bad'; }
+      else if(S==='bg'){ $('afstatus').textContent='AFStatus = 0x0000（错目标）'; $('afstatus').className='chip bad'; }
+      else { $('afstatus').textContent='AFStatus = 0x0000'; $('afstatus').className='chip ok'; }
+    }else{ $('afstatus').textContent='AFStatus = —'; $('afstatus').className='chip'; }
+  }
+
+  function frame(t){
+    const i=phaseAt(t), p=phases[i], prog=Math.min(1,(t-starts[i])/p.dur);
+    if(i!==phase){ phase=i; enter(i); }
+    // 主体淡入/移动
+    const appear=i>=1;
+    subjG.setAttribute('opacity', appear?1:0);
+    if(i===1){
+      const x0=80, x1=sc.cx;
+      subjG.setAttribute('transform','translate('+((x0+(x1-x0)*prog)-sc.cx)+','+0+')');
+    }else{
+      subjG.setAttribute('transform','translate(0,0)');
+    }
+    // 13x5 淡入 + 吸附点移动
+    g13.setAttribute('opacity', i>=2?(i<=4?1:0.22):0);
+    if(i===2){
+      const t0x=F.x+(6+0.5)*CW13, t0y=F.y+(2+0.5)*CH13;
+      const cx=t0x+(snap.cx-t0x)*prog, cy=t0y+(snap.cy-t0y)*prog;
+      snapDot.setAttribute('cx',cx); snapDot.setAttribute('cy',cy);
+    }else{
+      snapDot.setAttribute('cx',snap.cx); snapDot.setAttribute('cy',snap.cy);
+    }
+    // AF 框缩放
+    if(i===3){
+      const k=0.6+0.4*prog;
+      afRect.setAttribute('transform','translate('+(af.cx*(1-k))+','+(af.cy*(1-k))+') scale('+k+')');
+      afRect.setAttribute('transform-origin',af.cx+' '+af.cy);
+    }else{
+      afRect.removeAttribute('transform');
+    }
+    // 镜头条
+    let lens=0;
+    if(i>=6) lens = (!sc.valid)? 0.15 : (S==='bg'?0.62:1);
+    lensBar.setAttribute('width', 820*(i>=6?lens*prog:0));
+    lensText.textContent = i>=6 ? (sc.valid? (S==='bg'?'对焦到位（但结果偏背景）':'对焦到位'):'本帧无 PD，改 DFD') : '镜头：待机';
+    focusDot.setAttribute('opacity', i>=6 && sc.valid? 0.9:0.2);
+    focusDot.setAttribute('cx', af.cx); focusDot.setAttribute('cy', af.cy);
+  }
+
+  function tick(now){
+    if(!last) last=now;
+    const dt=Math.min(80, now-last); last=now;
+    if(playing){
+      elapsed += dt*speed;
+      if(elapsed>=total){ elapsed=total-1; playing=false; $('play').textContent='播放'; }
+    }
+    frame(elapsed);
+    requestAnimationFrame(tick);
+  }
+
+  function reset(){
+    compute(); elapsed=0; phase=-1; last=0; playing=true; $('play').textContent='暂停';
+    enter(0); frame(0);
+  }
+
+  // 控件
+  $('play').onclick=()=>{
+    if(elapsed>=total-1){ elapsed=0; phase=-1; }
+    playing=!playing; $('play').textContent=playing?'暂停':'播放';
+  };
+  $('replay').onclick=reset;
+  $('step').onclick=()=>{
+    playing=false; $('play').textContent='播放';
+    const i=phaseAt(elapsed);
+    const next=Math.min(phases.length-1, (i+1)%phases.length);
+    elapsed=starts[next]+10; phase=-1; frame(elapsed);
+  };
+  $('speed').onchange=e=>{speed=parseFloat(e.target.value);};
+  document.querySelectorAll('.scenarios button').forEach(b=>{
+    b.onclick=()=>{
+      document.querySelectorAll('.scenarios button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on'); S=b.dataset.s; reset();
+    };
+  });
+
+  // 初始化（自动播放；支持 ?phase=4&s=miss 便于截图）
+  const qp = new URLSearchParams(location.search);
+  if (qp.get('s') && scenarios[qp.get('s')]) S = qp.get('s');
+  reset();
+  if (qp.get('phase') !== null) {
+    const n = Math.max(0, Math.min(phases.length - 1, parseInt(qp.get('phase')) || 0));
+    elapsed = starts[n] + 20; playing = false; phase = -1;
+    $('play').textContent = '播放';
+    frame(elapsed);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

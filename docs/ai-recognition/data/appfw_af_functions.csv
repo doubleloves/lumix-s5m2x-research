@@ -1,0 +1,29 @@
+﻿函数,VA,大小,作用,证据,置信
+convert_focus_area_mp_to_cp,0x18B5A78,0x7C,UI 视图层：view_mp_af_window::af_area_type_t(24 值) → cp_af_window_focus_area_t(0..5),"跳表 0x37FB118(24B)；返回块 0x18B5A98/AA0/AA8/AB0/AB8 + 0x18B5AEC(0)；错误块 0x18B5AC0（串 0x37FB440, 行0x47A）",◆
+convert_zone_position_mp_to_cp,0x18B5AF4,0x94,UI 视图层：zone_position_t(0..8) → cp zone(1..9),"跳表 0x37FB130(9B)；错误块 0x18B5B54（串 0x37FB4A0, 行0x4A2）",◆
+view_mp_af_window::send_to_mp_distributor,0x18B7228,0xA24,把 view_mp_af_window::param_t 组装后发给 mp_distributor（UI 内部，不含 CP 消息）,"签名串 0x37FB570，xref 0x18B72D0/0x18B7650；4+3 个 convert 调用点 0x18B7338/0x18B7450/0x18B7478/0x18B751C, 0x18B734C/0x18B7528/0x18B75A0",◆
+view_mp_af_window::get_current_registration_recall_index,0x18B7168,0xC0,登记/召回槽 index：基号 3/6/9/12/0（由 +0x2F0 0..4）+ 0..2（由 +0x2C8）,签名串 0x37FB5B0，xref 0x18B71C0/0x18B71F4；跳表 0x37FB184,◆
+translator_mp_af_window::translate,0x243C5BC,0x1110,模型 → 视图 translate（大函数，含多个 lambda）,签名串 0x4369D28，xref 0x243C5E8 起 8 处,◇(起点由字符串 xref 邻域推)
+"translate::<lambda>(af mode, spot, custom, tracking)",0x2419320,0x17C,7 值 af mode + 子参数 → 24 值 view af_area_type_t,签名串 0x436F2F8；跳表 0x4366CD8(7)/0x4366CE0(5)/0x4366CE8(12),◆
+translate::<lambda>(autofocus_area_zone_t),0x241928C,0x60,模型 zone(0..8) → 视图 zone(0..8),跳表 0x4366CCC；签名串 0x436F0F8,◆
+model::get_zone_focus_frame_rect,0x2E2B70C,0x128,"panel_aspect + 模型 zone → OSD 矩形 (x,y,w,h)",跳表 0x4AEED10(9)；矩形表 0x4AF1B48（2×10×16B）,◆
+infra_wrapper_imaging::detail::set_af_area_i,0x35E6320,0x3B0,组 Camera::CamUserIf::set_param_af_area_msg（19 参）,签名串 0x4C12C68；字表 0x4C0E484/0x4C0E48C/0x4C0E494/0x4C0E4A0/0x4C0E4A4/0x4C0E4B0/0x4C0E4B4,◆
+infra_wrapper_imaging::detail::set_face_priority_tracking_mode_i,0x35E55DC,0x40,人脸优先跟踪模式 → set_param_face_priority_tracking_mode_msg（PID 0x408D）,签名串 0x4C18068，xref 0x35E55F8；PID 0x408D 在 0x35EDD54 也有引用,◆
+infra_wrapper_veric::detail::frame_info_holder::update,0x3648DFC,0x444,CP 跟踪框/人脸框 → App::FocusFrameInfo（含 faceTrackingData 字段校验）,签名串 0x4C2D980，xref 0x3649238；校验日志串 0x4C26BE6 在 0x3634D40 引用,◆
+model::set_focus_area,0x262E688,0x318,模型层写 AF 区（4 个 AF 子模式参数）,签名串 0x4A95EA0，xref 0x262E6F0,◇(起点由表邻域)
+master_input_event::process_EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_HUMAN,0x1BBD110,0x90,值 1..5 → 内部事件码 0x141B..0x141F,签名串 0x3EA6A00；跳表 0x3EA0AC0；尾调 0x1C18464/0x1C1855C,◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_ANIMAL,0x1BBD2E8,0x90,值 1..5 → 0x142B..0x142F,签名串 0x3EA6B20；跳表 0x3EA0AD0,◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_BIRD,0x1BBD778,0x90,值 1..5 → 0x1440..0x1444,"签名串 0x3EA6840；跳表 0x3EA0B10；0x1BBD800 mov w19,#0x1440",◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_CAR_TRAIN,0x1BBD498,0x90,值 1..5 → 0x1464..0x1468,签名串 0x3EA6C40；跳表 0x3EA0AE8,◆(首尾项◇)
+master_input_event::process_EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_INSECT,0x1BBD080,0x90,值 1..5 → 0x1455..0x1459,签名串 0x3EA6BB0；跳表 0x3EA0AB8,◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SUBJ_SHIFT_RANGE_PLANE,0x1BBD6E8,0x90,值 1..5 → 0x1473..0x1477,签名串 0x3EA6A90；跳表 0x3EA0B08（base 0x1BBD71C）,◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SENSITIVITY_ANIMAL,0x1BBD408,0x90,值 1..5 → 0x1430..0x1434,签名串 0x3EA6598；跳表 0x3EA0AE0,◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SENSITIVITY_BIRD,0x1BBD8A0,0x98,值 1..5 → 0x1445..0x1449,签名串 0x3EA62F0；跳表 0x3EA0B20,◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SENSITIVITY_INSECT,0x1BBD1A0,0x90,值 1..5 → 0x145A..0x145E,签名串 0x3EA6620；跳表 0x3EA0AC8,◆
+master_input_event::process_EVENT_REMOTE_TRACKING_SENSITIVITY_CAR_TRAIN,0x1BBD5C0,0x90,值 1..5 → 0x1469..0x146D,签名串 0x3EA67B8；跳表 0x3EA0AF8,◆(首尾项◇)
+master_input_event::process_EVENT_REMOTE_TRACKING_SENSITIVITY_PLANE,0x1BBD808,0x98,值 1..5 → 0x1478..0x147C,签名串 0x3EA6488；跳表 0x3EA0B18,◆
+内部事件码入队 helper A,0x1C18464,≈0x30,把 int 码包装后调 0x1C18398（全局队列/映射）,处理函数公共尾 `bl 0x1C18464`,◆
+内部事件码入队 helper B,0x1C1855C,≈0x30,"把 int 码包装后调 0x1C18494（含 vtable `[x2,#0x250]` 虚调用）",处理函数公共尾 `bl 0x1C1855C`,◆
+CP 端：Camera::FC::Alg::CalcGeneration,,,优先级人脸打分/世代（CPAPP-B，ARM32）,CPAPP-B file 0x175C38（字符串）+ 0x175C90 `CalcGen: num invalid`,◆(串)
+CP 端：add priority face,,,优先级人脸加入（CPAPP-B）,CPAPP-B file 0x17C75C `add priority face ID:%d`,◆(串)
+CP 端：curr_top/select_top 判定,,,DefocusFace 顶端选择（CPAPP-B）,CPAPP-B file 0x175348/0x175370/0x17518C,◆(串)

@@ -1,0 +1,41 @@
+element,value,evidence,source,nanodet_plus_default,nanodet_v1_default,yolox_default,note
+input_size,320×256 (W×H),◆,167 §5.1; 7 个模型 I/O 描述符,320×320,320×320,640×640,相机是固定 5:4 画布，不是 4:3/16:9 原生画幅
+input_format,NV12 两平面：Y 320×256 + UV 320×128，uint8，NCHW,◆,167 §5.1; 模型 input_table,RGB 3 通道,RGB 3 通道,RGB 3 通道,相机直送 NV12，不做 RGB 转换
+input_normalization,0..255 直接进，input scale=1.0，第一层 Conv 自己学归一化,◆,167 §5.1,mean/std normalize,mean/std normalize,mean/std normalize,无 IO 反量化
+input_padding,左上角黑边，按有效画幅补到 320×256,◇,GH7 README（同族契约）；S5M2X 未直读,keep_ratio=False 拉伸,keep_ratio=True letterbox,letterbox,4:3→320×240、16:9→320×180、3:2→约 320×213；多画幅必须覆盖
+backbone,"ShuffleNetV2 1.0x，out_stages=[2,3,4]",◇强,层序 3–90 与 ShuffleNetV2 单元对照；155/167,ShuffleNetV2 1.0x,ShuffleNetV2 1.0x,CSPDarknet,相机是 ReLU 版，不是官方配置的 LeakyReLU
+backbone_activation,ReLU（融合进 ConvolutionReluPoolingLayer2）,◇强,7 模型 0 个 LeakyReluLayer；171 编 NanoDet-Plus 有 71 个 LeakyReluLayer,LeakyReLU,LeakyReLU,SiLU/LeakyReLU,这是与 NanoDet 官方配置最硬的差异之一
+neck,PAN 风格，3 层，16 Concat/17 Transpose，无 resize 层,◇,层序 91–114；167 层表,GhostPAN 4 层,PAN 3 层,PAN/FPN,GhostPAN 未证；3 尺度确定
+head,解耦头：3 尺度 × 2 分支，输出 1+4+C,◇,"6 个 ActivationLayer 成 3 对 (115,121)(137,143)(158,165)；GH7 契约",NanoDetPlusHead C+32,NanoDetHead C+32,解耦头 1+4+C,不是 NanoDet 的共享头；NN/TP 形状可最终确认
+head_branches,每尺度 2 分支（box / obj+cls），分支末端 Activation,◇,同上,共享 stacked convs + 2 个 1×1 输出,共享头 share_cls_reg=True,2 分支解耦,
+box_encoding,"dx, dy, log(w/stride), log(h/stride)",◇强,GH7 README 通道语义；输出范围 −2.8…+3.0 与 logits 一致,ltrb 距离 + DFL,ltrb 距离 + DFL,"dx,dy,log wh",相机输出 4 个 box 通道，DFL 被排除
+scales,3,◆,1680=40×32+20×16+10×8,4,3,3,相机无 stride 64 层
+strides,"8, 16, 32",◆,同上,"8,16,32,64","8,16,32","8,16,32",
+anchors,1680 @320×256,◆,同上,2125 @320×320,1680 @320×320,1680 @320×320,1680 只对 3 尺度成立；Plus-m 在 320×256 会是 1700
+output_layout,"[1(obj)+4(box)+C(cls), 1680]，uint8 affine",◆,167 §5.2; 7 模型 output_table,C+4×(reg_max+1)=C+32,C+32,1+4+C,"张量是 3 维 [N,1680,1]"
+output_quantization,affine uint8；scale 0.0183–0.0252，zerop 63–125,◆,167 §4.5; 本轮 7 模型直读,—,—,—,每个模型不同；由校准分布决定
+class_counts,4/2/2/3/2/2/2（1st…7th）,◆,输出 N=1+4+C 反推,80（COCO）,80（COCO）,80（COCO）,相机是 7 个专用模型
+loss_cls,最可能 BCEWithLogits（有独立 obj）,◇,输出 1+4+C；QFL 无独立 obj,QFL,QFL,BCE,QFL 原样被排除
+loss_obj,最可能 BCEWithLogits,◇,同上,无 obj（QFL 内含质量）,无 obj,BCE obj,
+loss_box,最可能 IoU/GIoU,◇,无 DFL；4 通道解码框,GIoU + DFL,GIoU + DFL,IoU,
+loss_dfl,无,◆,输出只有 4 个 box 通道,有（reg_max=7）,有（reg_max=7）,无,关键差异；DFL 需要 4×(reg_max+1)=32 个 box 通道
+assigner,未知（候选：SimOTA / ATSS / DSLA）,○,固件无 loss/assigner 元数据,DSLA topk=13,ATSS,SimOTA,只能用复刻实验消融
+distillation,无证据；Plus 的 LAD/AGM 是训练期标签分配蒸馏，不是经典 teacher-student,○,固件无教师模型/元数据；公开资料,LAD + AGM,无,无,任务书的 teacher-student 说法需纠正
+optimizer,未知,○,固件无,AdamW,SGD,SGD,三者都常见
+lr,未知,○,固件无,0.001,0.14,0.01×batch/64,与 batch 绑定
+batch,未知（可能 32–64）,○,固件无,96/GPU,160/GPU,64 总,小模型/小数据常见 32–64
+epochs,未知（微调常见 50–150）,○,固件无,300,70,300,
+lr_schedule,未知,○,固件无,Cosine + 500 warmup,"MultiStep [40,55,60,65]",Cosine + 5 warmup,
+weight_decay,未知,○,固件无,0.05,1e-4,5e-4,
+grad_clip,未知,○,固件无,35,未列,未列,
+ema,未知,○,固件无,0.9998,未列,有,
+augmentation,未知；可能不用 Mosaic（相机场景构图固定）,○,固件无,scale/stretch/translate/flip/亮度/对比度/饱和度,同左,Mosaic/MixUp/HSV/RandomAffine,必须做消融，不能默认照搬
+bn,编译期折叠，NBG 无 BN 层,◇,层表无 BN；Acuity 融合,BN,BN,BN,
+quantization_method,PTQ（最可能），QAT 不能排除,◇,Acuity quantize 流程；NBG 无 Q/DQ 元数据,—,—,—,两者在 NBG 层不可区分
+quantization_granularity,per-tensor（每 op/每层一组 scale/zp）,◇强,同架构模型每条 NN 命令只有 4 字节变化；Acuity 文档,—,—,—,不是 per-channel
+calibration,"未知；估计 200–2,000 张，分层采样",○,固件无,—,—,—,Acuity inputmeta dataset
+compiler,Acuity 5.21.1（0x1000E）/ TIM-VX v1.1.42/1.1.50（0x10014）,◆,171；GH7 README + GH7_AI.NB,—,—,—,两条路径都产 target 0x84
+nbg_version,相机 0x00010014；路径 A 0x0001000E；路径 B 0x00010014,◆,167 §2.1; 171; GH7_AI.NB,—,—,—,加载器只拒 >0x10014
+target,0x84（customerID）,◆,167/171；viv_vipnanodi_pid0x84.config,—,—,—,配套 productID 0x25080009 / chipRevision 0x7131 / chipModel 0x8000
+dataset_size,估计 5–20 万图，20–50 万框（去重）,○,按模型容量/公开数据量级估算,118k COCO 图/860k 框,同左,同左,见 dataset_estimate.csv
+annotation,"框 + 部位（眼/脸/头盔/首车/机头）；10 万图约 2,000–6,000 人时",○,按 10–90 s/框估算,—,—,—,部位标注是主要成本

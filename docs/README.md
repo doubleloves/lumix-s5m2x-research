@@ -415,6 +415,14 @@ squashfs 解树、Capstone 反汇编、逐字节差分），辅以有限的**只
 | 454 | [loader1与USB救砖说法核验](454-loader1与USB救砖说法核验.md) | loader1 整份 128 KiB 内 USB 控制器/字符串 0 命中；USB 救砖只可能在 BootROM Mode 4 且需签名；我们的桩走 SD |
 | — | [ram-patch-tutorial](ram-patch-tutorial.md) | RAM 插桩调试交互教程：地址换算、三态判据、写桩七条铁律 |
 
+## 专题全集：af-research 与 AI 识别（2026-12-10 上传）
+
+| 目录 | 内容 |
+|---|---|
+| [`af-research/`](af-research/) | 对焦项目全集：000–004b 主报告 + [`af-global/`](af-research/af-global/)（51 份：框架、照片/视频链路、松下/索尼/尼康对比、优化方案、复核台账）+ [`docs/`](af-research/docs/)（对焦系列 14/16/18–27、221/222/226/227、534/536、research 调研笔记）+ [`visual/`](af-research/visual/) 2 张图 + `tools/` 只读脚本 + `evidence/` |
+| [`ai-recognition/`](ai-recognition/) | AI 识别全景 470–490：端到端流水线、模型本体、算力延迟、准确度、训练配方、自研路线、交接链路、失败闭环、人脸/认人、优化路线；含 **589 KB 合订本**、5 张 XLSX 数据表、4 张图谱 HTML、`sections/`、`data/`、`tools/` |
+| [`517-外置AI识别-总方案.md`](517-外置AI识别-总方案.md) | 外挂 AI 对焦总方案：合并 R14–R27 与 af-global 12/32/33，结论「外部 AI 决定对谁、相机原生 AF 决定对准」 |
+
 ## 第十二批阅读路线
 
 - **想通读固件全貌**：[443](443-S5M2X_V27_字节级寄存器级全拆解.md) → [449](449-全项目链路完整性审计.md)。

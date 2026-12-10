@@ -1,0 +1,17 @@
+﻿id,item,addr_or_field,orig_value,new_value,size,basis,risk,confidence
+P01,seam A,0x38A098 (file),97 ff f8 1a (bl 0x388100),97 f1 df 22 (bl 0x11CA37D20),4 B,14b §4.2；0x38A020 的 w0==5 分支,低,◆
+P02,seam B,0x38A0E0 (file),97 ff f8 08 (bl 0x388100),97 f1 df 10 (bl 0x11CA37D20),4 B,14b §4.2；0x38A020 的 else 分支,低,◆
+P03,B3 cave,file 0x1D20..0x1F7F,0x00 ×608,608 B / 162 insn（b3_cave.bin）,608 B,B2 洞止于 0x1D13；0x1D20..0x2000 全 0；B2 已验证该页可执行,低,◆（字节）/◇（运行）
+P04,gate: cam+0x2E74,cam+0x2E74,运行期,必须 ==1,u32,0x395020 同款门（0x39539c）,若不等于 1 则走原样 fallback,◆
+P05,gate: score,0x115C8A049,运行期,>=10,u8,B2 低分门 <10 保持；0x3952FC 写 score,低分不覆盖,◆（站点）/◇（阈值）
+P06,gate: box count,0x115D23550+0x258,运行期,1..25,u8,25 表计数；clamp 25 防越界,0 框 fallback,◆
+P07,gate: map probe,P+0x3188+idx,运行期,只读，必须 !=0,u8,0x388100 同款查表；不命中 fallback，绝不伪造覆盖,保守,◆
+P08,descriptor +0x56,0x115C89050+0x56,运行期（旧区数）,1,1 B,只写 rect0；调用前保存、0x388100 返回后恢复,多区被暂时折叠为 1 区,◇
+P09,descriptor +0x58,0x115C89050+0x58,运行期（旧形态）,1,4 B,shape<=1 且 rect0 w/h 非 0 → 0x388100 走成功分支,形态值需与模式兼容,◆（读点）/◇（写值）
+P10,descriptor +0x45..48,0x115C89050+0x45,运行期（旧 rect0）,"(pd_col,pd_row,1,1)",4×u8,0x388100 中心 = x+floor((w-1)/2),只改 rect0，不改 rect1+；调用后恢复,◆（字段）/◇（映射）
+P11,6 槽区表 rect,0x115C0CA98+cur*0x3CC+0x340..346,不变,不写,8 B,0x385CE0 不读槽表；只有 0x346CCC/0x358474 写；写它不进入 PD 资格,若为 UI 跟随再单独做 B3b（需处理 0x321090）,◆
+P12,ctx+0x8E,0x115C0C1E0+0x8E,不变,不写,1 B,0x321090 在 0x3211D8 写；B3 不碰,—,◆
+P13,0x385CE0,0x385CE0,不变,不改,—,每轮重建 descriptor +0x45/+0x56/+0x58；B3 后写,不能早写,◆
+P14,0x321090,0x321090,不变,不改,—,只写 ctx+0x8E，不覆盖 descriptor,—,◆
+P15,fallback,L_call,—,保持原 descriptor，bl 0x388100,—,任一 gate 失败/映射越界/覆盖不命中,行为=原厂,◆（代码路径）
+P16,rollback,0x38A098/0x38A0E0,B3 新字节,P01/P02 原字节,8 B,原字 97fff81a / 97fff808；cave 区清零即可,—,◆

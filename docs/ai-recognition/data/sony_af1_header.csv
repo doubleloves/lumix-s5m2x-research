@@ -1,0 +1,41 @@
+﻿block,offset,length,field,value,meaning,raw_hex
+block1,0x0,4,magic,00000004,卷起始魔数 ◆,00000004
+block1,0x4,4,0xAAAAAAAA,aaaaaaaa,定界/填充标记 ◆,aaaaaaaa
+block1,0x8,4,reserved,00000000,常 0 ◆,00000000
+block1,0xc,4,magic4,424b3400,"ASCII ""BK4\0"" ◆",424b3400
+block1,0x10,4,f10,0x333,常量 0x333 (两个卷/32 变体一致) ○ 语义未定(疑格式版本),33030000
+block1,0x14,4,f14,0x901e,卷相关常量，两卷不同；32 变体一致；疑条目/记录计数 ○,1e900000
+block1,0x18,4,f18,0x37500,第一段尺寸(偏移)；与 f1c 之和≈卷长 ◆,00750300
+block1,0x1c,4,f1c,0xbb8e4,第二段尺寸；f18+f1c 对 block2 精确等于卷长，对 block1 差 0x9C(4K 对齐填充) ◆,e4b80b00
+block1,0x20,4,checksum,0x196ae46,内容相关校验（32 个变体 32 个不同值；CRC32 不匹配）○,46ae9601
+block1,0x24,4,hdr_size,0x30,头部长度 48 ◆,30000000
+block1,0x28,16,reserved,0,常 0 ◆,00000000000000000000000000000000
+block1,0x38,2,build_year,0x07EA,构建年(u16 LE) ◆,ea07
+block1,0x3a,1,build_month,4,构建月 ◆,04
+block1,0x3b,1,build_day,18,构建日 ◆,12
+block1,0x3c,1,build_hour,2,构建时 ◆,02
+block1,0x3d,1,build_min,28,构建分 ◆,1c
+block1,0x3e,1,build_sec,38,构建秒 ◆,26
+block1,0x3f,1,pad,0,填充 ◆,00
+block1,0x40,32,version,30181_18.2026041801,版本串 (32 变体一致) ◆,33303138315f31382e3230323630343138303100000000000000000000000000
+block1,0xc0,32,container,CH89101_AF1,容器名 = <型号族><序号>_<地区码> ◆,434838393130315f414631000000000000000000000000000000000000000000
+block2,0x0,4,magic,00000004,卷起始魔数 ◆,00000004
+block2,0x4,4,0xAAAAAAAA,aaaaaaaa,定界/填充标记 ◆,aaaaaaaa
+block2,0x8,4,reserved,00000000,常 0 ◆,00000000
+block2,0xc,4,magic4,424b3400,"ASCII ""BK4\0"" ◆",424b3400
+block2,0x10,4,f10,0x333,常量 0x333 (两个卷/32 变体一致) ○ 语义未定(疑格式版本),33030000
+block2,0x14,4,f14,0x79b9,卷相关常量，两卷不同；32 变体一致；疑条目/记录计数 ○,b9790000
+block2,0x18,4,f18,0x2eea0,第一段尺寸(偏移)；与 f1c 之和≈卷长 ◆,a0ee0200
+block2,0x1c,4,f1c,0x1208fc,第二段尺寸；f18+f1c 对 block2 精确等于卷长，对 block1 差 0x9C(4K 对齐填充) ◆,fc081200
+block2,0x20,4,checksum,0x94745e9,内容相关校验（32 个变体 32 个不同值；CRC32 不匹配）○,e9454709
+block2,0x24,4,hdr_size,0x30,头部长度 48 ◆,30000000
+block2,0x28,16,reserved,0,常 0 ◆,00000000000000000000000000000000
+block2,0x38,2,build_year,0x07EA,构建年(u16 LE) ◆,ea07
+block2,0x3a,1,build_month,4,构建月 ◆,04
+block2,0x3b,1,build_day,18,构建日 ◆,12
+block2,0x3c,1,build_hour,3,构建时 ◆,03
+block2,0x3d,1,build_min,3,构建分 ◆,03
+block2,0x3e,1,build_sec,4,构建秒 ◆,04
+block2,0x3f,1,pad,0,填充 ◆,00
+block2,0x40,32,version,30181_18.2026041801,版本串 (32 变体一致) ◆,33303138315f31382e3230323630343138303100000000000000000000000000
+block2,0xc0,32,container,CH89101_AF1,容器名 = <型号族><序号>_<地区码> ◆,434838393130315f414631000000000000000000000000000000000000000000

@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S5M2X · 60fps 帧时间轴</title>
+<style>
+:root{--bg:#070a0f;--panel:#0d141d;--line:rgba(148,163,184,.16);
+--text:#e2e8f0;--muted:#93a2b5;--dim:#5f7084;--amber:#f59e0b;--cyan:#67e8f9;
+--mono:"Cascadia Code",Consolas,"Noto Sans Mono CJK SC",monospace;
+--sans:"Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#122033 0%,var(--bg) 60%);
+color:var(--text);font:15px/1.6 var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding:42px 22px 70px}
+h1{font-size:30px;margin:0 0 6px} h1 span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 6px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font:600 22px var(--mono);color:var(--amber)}
+.kpi span{font-size:11px;color:var(--dim)}
+h2{font-size:13px;letter-spacing:3px;color:var(--cyan);margin:32px 0 12px}
+h2 i{font-style:normal;color:var(--dim);letter-spacing:0;margin-left:8px}
+.lane{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;margin-bottom:10px}
+.lhead{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+.lhead b{font:700 14px var(--mono);color:var(--cyan)}
+.lhead span{font-size:11.5px;color:var(--dim)}
+.track{display:flex;height:46px;border-radius:8px;overflow:hidden;border:1px solid var(--line);position:relative;background:#0a1017}
+.seg{position:relative;min-width:2px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.seg span{font-size:9.5px;color:#04121a;text-align:center;line-height:1.15;opacity:.95}
+.seg span b{display:block;font:600 9px var(--mono)}
+.seg.tiny span b{font-size:8px}
+.hatch{background:repeating-linear-gradient(45deg,#475569,#475569 5px,#334155 5px,#334155 10px)}
+.hatch span{color:#e2e8f0}
+.blue{background:#3b82f6} .blue2{background:#60a5fa} .cyan{background:#67e8f9}
+.gray{background:#64748b} .amber{background:#f59e0b}
+.green{background:#22c55e} .green2{background:#4ade80} .green3{background:#16a34a}
+.purple{background:#a855f7} .purple2{background:#c084fc} .red{background:#ef4444}
+.budget{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed #f59e0b}
+.budget em{position:absolute;top:-20px;left:4px;font:600 10.5px var(--mono);color:var(--amber);font-style:normal;white-space:nowrap}
+.lfoot{display:flex;justify-content:space-between;font:10.5px var(--mono);color:var(--dim);margin-top:5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th{background:#0a1017;color:var(--dim);font-weight:500;font-size:11px;padding:8px;text-align:left;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid rgba(148,163,184,.07)}
+tr:last-child td{border-bottom:0}
+.note{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:10px;padding:12px 14px;font-size:12.5px;color:#c7d2df}
+.note b{color:var(--amber)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--dim);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.seg span{display:none}}
+</style></head><body><div class="wrap">
+
+<h1>60 fps：一帧 <span>16.7 ms</span>，各段在哪些帧</h1>
+<div class="sub">30/60/120 fps 都用同一套帧位逻辑；这里按 60 fps 画 · ○ = 未测/估计，◇ = 结构推断</div>
+
+<div class="kpis">
+  <div class="kpi"><b>16.7 ms</b><span>60 fps 一帧预算</span></div>
+  <div class="kpi"><b>6.0 ms</b><span>AI 链（CE+VIP+发布）</span></div>
+  <div class="kpi"><b>0.57 ms</b><span>AF 处理（选格/资格/PD/命令）</span></div>
+  <div class="kpi"><b>33.3 ms</b><span>DFD 兜底（N+2）</span></div>
+</div>
+
+<h2>01 / 帧 N <i>传感器/ISP + AI 检测</i></h2>
+
+<div class="lane"><div class="lhead"><b>帧 N</b><span>传感器/ISP + AI 检测</span></div><div class="track"><div class="seg hatch" style="width:45.0000%" title="曝光/读出（估 8–14）（○ 未测）"><span>曝光/读出（估 8–14）<b>9 ms</b></span></div><div class="seg hatch" style="width:15.0000%" title="ISP（估 2–4）（○ 未测）"><span>ISP（估 2–4）<b>3 ms</b></span></div><div class="seg blue" style="width:6.0000%" title="CE 1.2（◇）"><span><b>1.2 ms</b></span></div><div class="seg cyan" style="width:23.5000%" title="VIP 4.7（◇）"><span>VIP 4.7<b>4.7 ms</b></span></div><div class="budget" style="left:83.500%"><em>16.7 ms</em></div></div><div class="lfoot"><span>合计 17.90 ms（含估）</span><span>橙色虚线 = 16.7 ms</span></div></div>
+
+<h2>02 / 帧 N+1 <i>cam_kao + AF 选格/资格 + PD + 镜头</i></h2>
+<div class="lane"><div class="lhead"><b>帧 N+1</b><span>用帧 N 的 AI 结果 + 帧 N+1 的 PD 统计</span></div><div class="track"><div class="seg gray" style="width:41.5000%" title="轮询等待 0–16.7（中位 8.3）（○）"><span>轮询等待 0–16.7（中位 8.3）<b>8.3 ms</b></span></div><div class="seg green" style="width:2.8500%" title="AF 处理 0.57（cam_kao/选格/资格/PD/命令）（○）"><span><b>0.57 ms</b></span></div><div class="seg purple2" style="width:25.0000%" title="镜头行程 5（○）"><span>镜头行程 5<b>5 ms</b></span></div><div class="budget" style="left:83.500%"><em>16.7 ms</em></div></div><div class="lfoot"><span>合计 13.87 ms</span><span>含轮询等待 8.3 ms（非计算）</span></div></div>
+
+<h2>03 / 帧 N+2 <i>DFD 兜底</i></h2>
+<div class="lane"><div class="lhead"><b>帧 N+2</b><span>N+1 请求，N+2 服务（33.3 ms）</span></div><div class="track"><div class="seg red" style="width:100.0000%" title="DFD 33.3（◇）"><span>DFD 33.3<b>33.3 ms</b></span></div></div><div class="lfoot"><span>合计 33.30 ms</span><span>已超 16.7 ms 帧预算，只能隔帧</span></div></div>
+
+<h2>04 / 逐段：帧位 / 时间 / 证据</h2>
+<table><thead><tr><th>阶段</th><th>帧位</th><th>时间（ms）</th><th>证据</th><th>说明</th></tr></thead>
+<tbody><tr><td>曝光/读出</td><td>N</td><td>8–14（估）</td><td>○</td><td>与上一帧重叠；不在本镜像</td></tr><tr><td>ISP 成像 + PD/DFD 统计</td><td>N</td><td>2–4（估）</td><td>○</td><td>输出 YUV 与当前帧统计</td></tr><tr><td>CE 缩放 320×212</td><td>N</td><td>1.2</td><td>◇</td><td>0x7596E0 / 0x700C50</td></tr><tr><td>VIP 推理</td><td>N</td><td>4.7</td><td>◇</td><td>0xBD29C0</td></tr><tr><td>发布 0x204</td><td>N</td><td>0.07</td><td>◇</td><td>0x6FFC50</td></tr><tr><td>轮询取走</td><td>N+1</td><td>0–16.7（中 8.3）</td><td>○</td><td>0x6FFDC0 / cam_kao</td></tr><tr><td>AF 选格</td><td>N+1</td><td>0.2</td><td>○</td><td>0x391E30</td></tr><tr><td>资格</td><td>N+1</td><td>0.02</td><td>◇</td><td>0x388100</td></tr><tr><td>PD 主计算</td><td>N+1</td><td>0.2</td><td>○</td><td>用 N+1 帧 ctx+0x6C</td></tr><tr><td>镜头命令/行程</td><td>N+1</td><td>0.05 / 5</td><td>○</td><td>0x382C70 / 0x382CF0</td></tr><tr><td>DFD 兜底</td><td>N+2</td><td>33.3</td><td>◇</td><td>N+1 请求，N+2 服务</td></tr></tbody></table>
+
+<h2>05 / 怎么理解“曝光/ISP 也要算” <i>它算在预算里，但和 AI 并行</i></h2>
+<div class="note">
+  <b>1. 曝光/ISP 是“一帧的 16.7 ms”里的一部分，不是加在 AI 之后。</b>它们与上一帧的 AI/AF 并行：帧 N 的读出/ISP 在跑时，帧 N-1 的 AI/AF 可能还在跑。<br>
+  <b>2. 它们决定了“帧 N 什么时候可用”。</b>读出+ISP 越长，AI 开始得越晚，AF 就可能从 N+1 滑到 N+2。<br>
+  <b>3. 本镜像测不到它们</b>（传感器/ISP 不在 compress_pr），所以图上用斜纹“估”表示 8–14 ms 读出 + 2–4 ms ISP；真实值要示波器/帧时间戳。<br>
+  <b>4. 60 fps 的预算账</b>：CE 1.2 + VIP 4.7 + 发布 0.07 + AF 0.57 + PD 0.2 + 镜头命令 0.05 = <b>6.79 ms</b>；剩 <b>9.9 ms</b> 给曝光/ISP/其他。若读出+ISP 超过 9.9 ms，就靠流水线重叠，不会“卡住”，但会增加 1 帧延迟。
+</div>
+
+<div class="legend" style="border-top:1px solid var(--line);padding-top:10px;margin-top:16px">
+  <span><i class="hatch" style="display:inline-block;width:10px;height:10px"></i>未测/估计（曝光/ISP）</span>
+  <span><i style="background:#67e8f9"></i>AI</span>
+  <span><i style="background:#22c55e"></i>AF/PD</span>
+  <span><i style="background:#c084fc"></i>镜头</span>
+  <span>数据：09a / 481 §3 · 报告 489</span>
+</div>
+
+</div></body></html>

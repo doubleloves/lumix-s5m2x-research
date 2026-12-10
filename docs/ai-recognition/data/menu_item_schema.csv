@@ -1,0 +1,34 @@
+layer,element_or_field,location_offset,type,meaning,evidence,level
+static_xml,<item>@id,MC8223X_allmenu.xml 1140 个 <item> 标签（851 唯一 id）,string,菜单项唯一标识 menu_item_id_*；同 id 可在不同 section 重复出现（289 个 id 重复）,"re.findall('<item\\b[^>]*\\bid=""([^""]+)""') 计数；whitebalance_auto 见行 464（record_top，带 img）与行 595（record_qmenu，无 img）",◆
+static_xml,<item>@title_id,同上 1140 次,string,标题串键 → titlelist/<title id=…>,XML 属性计数 1140,◆
+static_xml,<item>@func_type,111 次 / 42 种,enum,控件类型：select(52)/submenu(12)/on_off(8)/sp_embeded_*(39 种),XML 属性值统计,◆
+static_xml,<item>@cmd_mode,1053 次 / 唯一值 setsetting,enum,命令类别；全表只有 setsetting 一个值,"cmd_mode="" 全表统计 = 1 种",◆
+static_xml,<item>@cmd_type,1053 次,string,设置键（afmode/af_auto/af_auto_target/af_auto_parts/focusmode/photostyle/…）,XML 属性 + 58 组件扫描（setsetting 仅存在于 XML 内）,◆
+static_xml,<item>@cmd_value,1052 次,string,设置值枚举（portrait/eye_face/v_h/…）；__value__ = 取当前显示值,行 1554-1612 AF 叶子项逐个确认,◆
+static_xml,<item>@cmd_value2,203 次,string,二维枚举第二值（v_h + horizontal|vertical）或 __value__,行 1536/1538 的 v_h 两项,◆
+static_xml,<item>@img,288 次,string,图标 svg symbol 名（如 s_lvf_image_ctrl_standard_sp1）；288/1140 项才有 ⇒ 图标可省,行 464 与 595 同一项有无 img 对比,◆
+static_xml,<item>@img_type,288 次 / 唯一值 svg,enum,图标格式,XML 统计,◆
+static_xml,<item>@min_val/@max_val/@step_val,各 9 次,int,滑条型项的上下限与步长,XML 统计,◆
+static_xml,<group>,71 个标签,container,单选组：组内叶子互斥,行 1554-1564 af_auto_target 的 6 个目标类型,◆
+static_xml,<menu>,19 个标签,container,子菜单容器（点进去的下一屏）,行 1526 afsettings 下 13 个 menu,◆
+static_xml,section: home_menu / play_menu,0 项 / 0 项,container,空容器；S5M2X 这一版首页与播放页没有菜单定义,section 内 <item> 计数,◆
+static_xml,section: record_top / record_qmenu,223 项 / 296 项,container,拍摄首屏参数条 / 快捷菜单,section 内 <item> 计数,◆
+static_xml,section: record_menu,610 项,container,主设置菜单（AF 设置在这里）,section 内 <item> 计数,◆
+static_xml,section: record_tab / record_tab2,6 项 / 5 项,container,分页标签,section 内 <item> 计数,◆
+static_xml,<titlelist>/<language>@code,11 个,enum,en(default)/ja/de/fr/it/es/zh-TW/zh-CN/nl/ru/ko,"<language code="" 统计",◆
+static_xml,<title>@id + 文本,3772 条,string,i18n 标题；en 1089 条（全量），zh-CN 277，ja 311，de 253，fr 261，it 255，es 264，zh-TW 275，nl 252，ru 268，ko 267,逐 language 计数 ⇒ 非 en 缺串必然已有回落 en 的逻辑,◆
+static_xml,<menuset>@model/@version/@date,1 个,string,S5M2X / 2.0 / 20240930,文件头,◆
+runtime_menuinfo,信封 <camrply><result>ok</result>,postboot5 0x139368 / 0x139378,string,网络协议信封（与 0x124b67/0x126517/0x127ec7 其它应答同构）,文件字节,◆
+runtime_menuinfo,"<menuinfo model=""%s"" version=""2.0"">",postboot5 0x139390,string,%s = 机型名（由 bl 0x38fc0 取）,文件字节 + 组装器 0x830a0-0x830b4,◆
+runtime_menuinfo,"片段 <item id=""…"" enable=""%s"" />",postboot5 0x1393e0 起，共 1582 条 / 1426 唯一 id,string,运行期逐项状态；enable 取值由参数 w22 与 attr[i] 决定,反汇编 0x6ccbc-0x6ccd4,◆
+runtime_menuinfo,"片段 <item id=""…"" enable=""no|yes"" value=""%s"" />",postboot5 0x139f48 / 0x139f88 等成对出现,string,"有""当前值""的项用双变体（no/yes 各一条模板）",0x79030 / 0x79038 槽位直接取,◆
+runtime_menuinfo,attr array [0x78f50] → 0x1223e6580,postboot5 0x78f50（指向 BSS）,u32[],每项属性；==2 才输出；装载后由代码填充（写点未定位）,0x6cc40 ldr + 0x6cc5c ldr w1 + 0x6cc64 cmp #2,◆结构/○填充者
+runtime_menuinfo,value string array [0x78f58] → 0x154d40,postboot5 0x78f58,char*[2220],每项的 value 串（pop/noeffect/portrait/1area…）,0x6cc70 ldr + 0x6cc74 ldr x24,◆
+runtime_menuinfo,template pointer array,postboot5 0x78f60 起连续 8B,char*[],指向 0x139xxx 各 <item …> 模板；按 index i 取,0x79028 / 0x79030 槽位 + tables 扫描,◆
+runtime_menuinfo,emitter function,postboot5 0x6cc00（唯一调用者 0x830d4）,code,索引式发射：for i in ranges；attr[i]==2 才追加模板,反汇编,◆
+runtime_menuinfo,assembler function,postboot5 ~0x83000,code,"拼 XML 头 / 信封 / menuinfo / 子块 0x6ca30 + 0x6cc00 + 0x7b190 收尾；随后 mov w0,#0x1210f",0x83080-0x8311c 反汇编,◆
+runtime_menuinfo,source file name,postboot5 0x154958,string,netmw_wlv_menu_info.c（netmw=网络中间件；wlv=无线实时取景）,文件字节,◆
+runtime_menuinfo,<rotate>%d</rotate>,postboot5 0x139310,string,响应里夹的旋转角（另一子块）,文件字节,◆
+save,30_menu_save.bin,analysis/comps/30_menu_save.bin 262144 B,blob,整个组件只有 0xFF 一种字节值；non-FF count=0；无 ASCII 串,逐字节统计,◆
+save,组件名 menu_save,06_compress_pr.bin 0xbd4700,string,组件名表内（邻居 fix/wifi_info/vizu_dp/xtk/grid/usbcharge/xlr）＝组件清单/读写分发,文件字节,◆
+save,menu_save 字段布局,无,unknown,空白模板无法反推；须从写点或模拟器差分获得,○ 未定位,○

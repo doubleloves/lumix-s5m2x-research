@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S5M2X · AI+AF 全链路与优化</title>
+<style>
+:root{--bg:#070a0f;--panel:#0d141d;--panel2:#111a25;--line:rgba(148,163,184,.16);
+--text:#e2e8f0;--muted:#93a2b5;--dim:#5f7084;--amber:#f59e0b;--green:#22c55e;
+--red:#ef4444;--blue:#3b82f6;--cyan:#67e8f9;--purple:#a855f7;
+--mono:"Cascadia Code",Consolas,"Noto Sans Mono CJK SC",monospace;
+--sans:"Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#122033 0%,var(--bg) 60%);
+color:var(--text);font:15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:44px 22px 70px}
+h1{font-size:32px;margin:0 0 8px;letter-spacing:.5px} h1 span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:24px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center}
+.stat b{display:block;font:600 19px/1.3 var(--mono);color:var(--amber)}
+.stat span{font-size:11px;color:var(--dim)}
+section{margin:42px 0} h2{font-size:13px;letter-spacing:3px;color:var(--cyan);margin:0 0 14px}
+h2 i{font-style:normal;color:var(--dim);letter-spacing:0;margin-left:8px}
+.chain{display:flex;flex-wrap:wrap;gap:3px;align-items:stretch}
+.stage{flex:1 1 118px;min-width:112px;background:var(--panel);border:1px solid var(--line);
+border-radius:10px;padding:9px 9px 8px;position:relative}
+.stage .sid{font:600 10px var(--mono);color:var(--dim)}
+.stage h3{margin:1px 0 3px;font-size:12.5px}
+.stage p{margin:0;font-size:10.5px;color:#b9c6d6;line-height:1.45;min-height:44px}
+.stage .meta{display:flex;justify-content:space-between;gap:4px;margin-top:5px;
+font:10px var(--mono);border-top:1px dashed rgba(148,163,184,.14);padding-top:4px}
+.stage .t{color:var(--amber)} .stage .w{color:#fca5a5}
+.stage.ai{border-color:rgba(103,232,249,.35);background:rgba(103,232,249,.05)}
+.stage.wait{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.06)}
+.stage.af{border-color:rgba(34,197,94,.3);background:rgba(34,197,94,.05)}
+.stage.hw{border-color:rgba(168,85,247,.3);background:rgba(168,85,247,.05)}
+.arrow{align-self:center;color:var(--dim);font-size:13px}
+.tl{width:100%;border-collapse:collapse;font-size:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tl th{background:#0a1017;color:var(--dim);font-weight:500;font-size:11px;padding:7px;border-bottom:1px solid var(--line);text-align:left}
+.tl td{padding:6px 7px;border-bottom:1px solid rgba(148,163,184,.07);color:var(--dim)}
+.tl td.on{color:var(--cyan);font-family:var(--mono);font-size:11px}
+.tl tr:last-child td{border-bottom:0}
+.accounts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.acc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.acc h3{margin:0 0 6px;font-size:14px} .acc b{font:600 22px var(--mono);color:var(--amber)}
+.acc p{margin:6px 0 0;font-size:12px;color:#c7d2df}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:13px}
+.opt header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt .rank{font:700 18px var(--mono);color:var(--amber)}
+.opt h3{margin:0;font-size:13.5px;flex:1 1 120px}
+.opt em{font-style:normal;font-size:10px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+.opt .gain{margin:7px 0;font-size:12px;color:#c7d2df;min-height:34px}
+.opt footer{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim);border-top:1px dashed rgba(148,163,184,.14);padding-top:6px}
+.layer{display:inline-block;font:700 11px var(--mono);border-radius:5px;padding:1px 6px}
+.lS{background:rgba(34,197,94,.15);color:#86efac} .lE{background:rgba(103,232,249,.15);color:#a5f3fc}
+.lF{background:rgba(245,158,11,.15);color:#fcd34d} .lA{background:rgba(168,85,247,.15);color:#d8b4fe}
+.mrow{display:grid;grid-template-columns:52px 80px 60px 1fr;gap:10px;align-items:center;
+background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px}
+.mrow b{font-size:13px} .mrow .cnt{font:11px var(--mono);color:var(--amber)}
+.mrow p{margin:0;font-size:11.5px;color:var(--dim)}
+.gaps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gap{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--red);
+border-radius:12px;padding:12px}
+.gap .gcode{font:700 11px var(--mono);color:#fca5a5}
+.gap h3{margin:2px 0 5px;font-size:13px}
+.gap p{margin:0;font-size:11px;color:#c7d2df;min-height:34px}
+.gap footer{margin-top:6px;font-size:10px;color:var(--dim);border-top:1px dashed rgba(148,163,184,.14);padding-top:5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--dim);
+border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:980px){.stats{grid-template-columns:repeat(3,1fr)}
+.accounts,.opts{grid-template-columns:1fr}.stage{flex-basis:46%}
+.mrow{grid-template-columns:44px 70px 1fr}}
+</style></head><body><div class="wrap">
+
+<h1>S5M2X · AI+AF 全链路 <span>与优化</span></h1>
+<div class="sub">从场景到镜头马达的 11 级 / 三张账 / Top 7 · 只读静态分析 · 2026-12-08 · 证据级 ◆◇○★</div>
+<div class="stats"><div class="stat"><b>6.0 ms</b><span>软件链中位</span></div><div class="stat"><b>14.8 ms</b><span>PD 路端到端</span></div><div class="stat"><b>41.5 ms</b><span>DFD 路端到端</span></div><div class="stat"><b>17.2%</b><span>letterbox 白算</span></div><div class="stat"><b>45×</b><span>外挂点误差改善</span></div><div class="stat"><b>14%</b><span>NPU 占空（30fps）</span></div></div>
+
+<section>
+  <h2>01 / 全链路 <i>连起来看，不要只看 AI</i></h2>
+  <div class="chain">
+        <div class="stage env">
+          <div class="sid">L0</div>
+          <h3>场景 / 光</h3>
+          <p>主体大小·照度·镜头·AF 模式·画幅·帧率</p>
+          <div class="meta"><span class="t">—</span><span class="w">不可控</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage hw">
+          <div class="sid">L1</div>
+          <h3>传感器</h3>
+          <p>IMX410 读出（SLVS-EC）→ 12bit RAW</p>
+          <div class="meta"><span class="t">○</span><span class="w">无时基</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage hw">
+          <div class="sid">L2</div>
+          <h3>ISP</h3>
+          <p>成像 + PD/DFD 统计（严格用当前帧 ctx+0x6C）</p>
+          <div class="meta"><span class="t">○</span><span class="w">必须等帧</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage ai">
+          <div class="sid">L3</div>
+          <h3>CE 缩放</h3>
+          <p>3:2 → 320×212，放进 320×256（22+22 行黑边）</p>
+          <div class="meta"><span class="t">1.2 ms</span><span class="w">17.2% MAC 白算</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage ai">
+          <div class="sid">L4</div>
+          <h3>VIP 推理</h3>
+          <p>7 个 VPMN 选 1；0.381 GMAC；1.04 MB 权重</p>
+          <div class="meta"><span class="t">4.7 ms</span><span class="w">占空 14%</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage ai">
+          <div class="sid">L5</div>
+          <h3>发布</h3>
+          <p>0x204 块（12B×40，4 档×10）；A/B/C + ready</p>
+          <div class="meta"><span class="t">0.05 ms</span><span class="w">无帧号/可覆盖</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage wait">
+          <div class="sid">L6</div>
+          <h3>cam_kao</h3>
+          <p>轮询取走 → 40×24B；0x4CE1D0 前 5 条</p>
+          <div class="meta"><span class="t">8.3 ms 等待</span><span class="w">取到缓存 C</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage af">
+          <div class="sid">L7</div>
+          <h3>AF 选格</h3>
+          <p>0x391E30：类别图 13×5 直方图 → 点/分数</p>
+          <div class="meta"><span class="t">0.2 ms</span><span class="w">纵向 10% 跳格</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage af">
+          <div class="sid">L8</div>
+          <h3>区 / 资格</h3>
+          <p>6 槽×0x3CC；0x388100 只查中心 1 格</p>
+          <div class="meta"><span class="t">0.02 ms</span><span class="w">覆盖率低→码 3</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage af">
+          <div class="sid">L9</div>
+          <h3>PD / DFD</h3>
+          <p>0x389390 当前帧 / 0x33F920 N+1</p>
+          <div class="meta"><span class="t">0.2 / 33 ms</span><span class="w">DFD 跨帧</span></div>
+        </div><div class="arrow">→</div>
+        <div class="stage af">
+          <div class="sid">L10</div>
+          <h3>镜头</h3>
+          <p>0x382C70 脉冲 → 0x382CF0 ±3/±9</p>
+          <div class="meta"><span class="t">5 ms</span><span class="w">机械行程</span></div>
+        </div></div>
+</section>
+
+<section>
+  <h2>02 / 帧时间轴 <i>AI、点、PD 不在同一帧</i></h2>
+  <table class="tl"><thead><tr><th>帧</th><th>ISP/PD</th><th>CE</th><th>det</th><th>pub/take</th><th>AF</th></tr></thead>
+  <tbody><tr><th>N-5</th><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>N-4</th><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>N-3</th><td class=""></td><td class="on">CE</td><td class=""></td><td class=""></td><td class=""></td></tr><tr><th>N-2</th><td class=""></td><td class="on">CE</td><td class="on">det</td><td class=""></td><td class=""></td></tr><tr><th>N-1</th><td class=""></td><td class="on">CE</td><td class="on">det</td><td class="on">pub</td><td class=""></td></tr><tr><th>N</th><td class="on">ISP/PD</td><td class=""></td><td class="on">det</td><td class="on">take</td><td class="on">point</td></tr><tr><th>N+1</th><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="on">qual/lens</td></tr><tr><th>N+2</th><td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="on">PD/DFD</td></tr></tbody></table>
+  <p class="sub" style="margin-top:10px">30 fps 下点比 PD 晚 0–1 帧；120 fps 软件链 1.8 帧、最长 6.3 帧 ⇒ 必然跨帧。</p>
+</section>
+
+<section>
+  <h2>03 / 三张账 <i>延迟 · 几何 · 搬运</i></h2>
+  <div class="accounts">
+    <div class="acc"><h3>延迟账</h3><b>6.0 / 14.8 / 41.5 ms</b>
+      <p>软件链 / PD 路 / DFD 路（中位）。30–60 fps 够用；120 fps 跨帧。</p></div>
+    <div class="acc"><h3>几何账</h3><b>17.2%</b>
+      <p>letterbox 白算（≈0.81 ms/帧）；13×5 纵向半格 10%、横向 3.85%（2.6× 各向异性）。</p></div>
+    <div class="acc"><h3>搬运账</h3><b>1.5–2.2%</b>
+      <p>应用层 56 KB/帧，只占 NPU 2.6–3.9 MB 的 1.5–2.2%：拷贝链不是瓶颈。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>04 / Top 7 <i>按“收益×置信 / 成本”排序</i></h2>
+  <div class="opts">
+        <article class="opt">
+          <header><span class="rank">1</span><span class="layer lS">S</span>
+            <h3>1080p60 全画幅 → APS-C</h3><em>设置</em></header>
+          <p class="gain">拿回 PDAF（h=2→h=1）</p>
+          <footer><span>成本 0</span><span>风险 裁 1.46×</span></footer>
+        </article>
+        <article class="opt">
+          <header><span class="rank">2</span><span class="layer lE">E</span>
+            <h3>外挂 AI + PTP 0x9416</h3><em>外挂</em></header>
+          <p class="gain">AF 点误差 196.2→4.4/1000（★45×）</p>
+          <footer><span>成本 3–5 人日</span><span>风险 外挂延迟/遮挡</span></footer>
+        </article>
+        <article class="opt">
+          <header><span class="rank">3</span><span class="layer lF">F</span>
+            <h3>count 检查 + 统一置信门</h3><em>正确性</em></header>
+          <p class="gain">不再吃残留/双门不一致</p>
+          <footer><span>成本 2–3 人日</span><span>风险 选主体行为变</span></footer>
+        </article>
+        <article class="opt">
+          <header><span class="rank">4</span><span class="layer lF">F</span>
+            <h3>类别图直方图直读</h3><em>拷贝</em></header>
+          <p class="gain">省 22.4 KB/帧 + 70 次 memcpy</p>
+          <footer><span>成本 3–5 人日</span><span>风险 改 0x391E30 输入</span></footer>
+        </article>
+        <article class="opt">
+          <header><span class="rank">5</span><span class="layer lF">F</span>
+            <h3>24→16→12 融成 24→12</h3><em>拷贝</em></header>
+          <p class="gain">省 1.28 KB/帧；删私有 16B 表</p>
+          <footer><span>成本 2–3 人日</span><span>风险 低</span></footer>
+        </article>
+        <article class="opt">
+          <header><span class="rank">6</span><span class="layer lF">F</span>
+            <h3>stale 门控 + 去 C/B→out 拷贝</h3><em>时序</em></header>
+          <p class="gain">少 1.5 KB/帧；少看旧结果</p>
+          <footer><span>成本 3–4 人日</span><span>风险 低–中</span></footer>
+        </article>
+        <article class="opt">
+          <header><span class="rank">7</span><span class="layer lA">A</span>
+            <h3>时域 ROI（1× 推理）</h3><em>架构</em></header>
+          <p class="gain">等效 1.6–4× 有效分辨率</p>
+          <footer><span>成本 5–10 人日</span><span>风险 几何错配</span></footer>
+        </article></div>
+</section>
+
+<section>
+  <h2>05 / 优化矩阵 <i>S/E/F/A 四层，36 条</i></h2>
+  
+        <div class="mrow">
+          <span class="layer lS">S</span>
+          <b>设置</b><span class="cnt">10 条</span>
+          <p>零风险、当天可做：S1 APS-C 1080p60 · S4 F≤8 · S5 主体居中 · S7 确认主体 AF</p>
+        </div>
+        <div class="mrow">
+          <span class="layer lE">E</span>
+          <b>外挂</b><span class="cnt">4 条</span>
+          <p>不改固件：E1 0x9416 · E2 外挂跟踪 · E3 HDMI 高分辨率</p>
+        </div>
+        <div class="mrow">
+          <span class="layer lF">F</span>
+          <b>固件小改</b><span class="cnt">16 条</span>
+          <p>参数/门限/拷贝：F1 中心格→多格 · F7/F8 正确性 · F3/F5 拷贝 · F4 stale</p>
+        </div>
+        <div class="mrow">
+          <span class="layer lA">A</span>
+          <b>架构</b><span class="cnt">6 条</span>
+          <p>二级 ROI / 换模型：A1 时域 ROI · A2 同帧两级 · A3 ABeye ROI · A4 重训</p>
+        </div>
+</section>
+
+<section>
+  <h2>06 / 失败闭环 <i>识别不到之后，谁重检？</i></h2>
+  <div class="gaps">
+        <div class="gap"><span class="gcode">G1</span><h3>无新鲜度门</h3>
+          <p>AF 不读 seq/count/score；ready=0 仍返回缓存 C</p><footer>空/旧结果被当新结果</footer></div>
+        <div class="gap"><span class="gcode">G2</span><h3>count=0 不清记录</h3>
+          <p>0x4CE1D0 固定 5 条、不读 count；0x4B2290 不清 40 条</p><footer>5 条候选可能是旧目标</footer></div>
+        <div class="gap"><span class="gcode">G3</span><h3>无失败信号</h3>
+          <p>5 组字段互不汇总，无计数器/无原因码</p><footer>不知道失败了</footer></div>
+        <div class="gap"><span class="gcode">G4</span><h3>无重检/搜索</h3>
+          <p>AF 不请求检测，无失败驱动回中心</p><footer>丢失后原地等</footer></div>
+        <div class="gap"><span class="gcode">G5</span><h3>无 re-ID</h3>
+          <p>S5M2X 无 hm_d_reid</p><footer>回来可能锁别人</footer></div>
+        <div class="gap"><span class="gcode">G6</span><h3>外部无 TTL</h3>
+          <p>0x9416 无时间戳/超时；主机停了仍按最后点</p><footer>外部丢失不释放</footer></div></div>
+  <p class="sub" style="margin-top:10px">检测是自时钟（不等于重试）；AF 每帧同区重判；失败被“保持/陈旧”掩盖。详见 483。</p>
+</section>
+
+<div class="legend">
+  <span>证据：09a 时序 / 09b 浪费 / 480 交接</span>
+  <span>数据：data/chain_latency.csv、waste_inventory.csv、optimization_candidates.csv</span>
+  <span>报告：481-AI识别-09-全链路与优化.md</span>
+</div>
+
+</div></body></html>

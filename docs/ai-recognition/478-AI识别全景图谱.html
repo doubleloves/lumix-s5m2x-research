@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUMIX DC-S5M2X · AI 主体识别全景</title>
+<style>
+:root{--bg:#070a0f;--panel:#0d141d;--panel2:#111a25;--line:rgba(148,163,184,.16);
+--text:#e2e8f0;--muted:#93a2b5;--dim:#5f7084;--amber:#f59e0b;--green:#22c55e;
+--red:#ef4444;--blue:#3b82f6;--cyan:#67e8f9;--purple:#a855f7;
+--mono:"Cascadia Code",Consolas,"Noto Sans Mono CJK SC",monospace;
+--sans:"Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#122033 0%,var(--bg) 60%);
+color:var(--text);font:15px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:48px 22px 80px}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:26px;margin-bottom:28px}
+h1{font-size:34px;line-height:1.25;margin:0 0 8px;letter-spacing:.5px}
+h1 span{color:var(--cyan)}
+.sub{color:var(--muted);font-size:13px;letter-spacing:.3px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:26px 0 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center}
+.stat b{display:block;font:600 20px/1.3 var(--mono);color:var(--amber)}
+.stat span{font-size:11px;color:var(--dim)}
+section{margin:44px 0}
+h2{font-size:13px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;
+margin:0 0 16px;font-weight:600}
+h2 i{font-style:normal;color:var(--dim);margin-left:8px;letter-spacing:0}
+.stacks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stack{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+border-radius:16px;padding:18px}
+.stack.vip{box-shadow:inset 0 2px 0 var(--cyan)}
+.stack.xm6{box-shadow:inset 0 2px 0 var(--purple)}
+.stack header{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.badge{font:600 11px var(--mono);padding:4px 8px;border-radius:6px;background:rgba(103,232,249,.12);
+color:var(--cyan);border:1px solid rgba(103,232,249,.3)}
+.xm6 .badge{background:rgba(168,85,247,.12);color:#d8b4fe;border-color:rgba(168,85,247,.3)}
+.stack h3{margin:0;font-size:15px}
+.stack header p{margin:2px 0 0;font-size:11px;color:var(--dim)}
+.kv{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 0;border-top:1px dashed rgba(148,163,184,.1)}
+.kv i{font-style:normal;font-size:11px;color:var(--dim);text-align:right;padding-top:2px}
+.kv p{margin:0;font-size:12.5px;color:#c7d2df}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px}
+.node{flex:1 1 110px;min-width:104px;background:var(--panel);border:1px solid var(--line);
+border-radius:10px;padding:10px 9px;position:relative}
+.node em{font:600 10px var(--mono);color:var(--dim);font-style:normal}
+.node b{display:block;font-size:12.5px;margin:2px 0 4px}
+.node span{display:block;font:11px var(--mono);color:var(--amber)}
+.node small{display:block;font-size:10px;color:var(--dim);margin-top:4px;line-height:1.45}
+.node.ai{border-color:rgba(103,232,249,.35);background:rgba(103,232,249,.05)}
+.node.af{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.05)}
+.arrow{align-self:center;color:var(--dim);font-size:14px;padding:0 2px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--panel);
+border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th{background:#0a1017;color:var(--dim);font-weight:500;font-size:11px;letter-spacing:.5px;
+text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+td{padding:8px;border-bottom:1px solid rgba(148,163,184,.07)}
+tr:last-child td{border-bottom:0}
+.mono{font-family:var(--mono);font-size:11.5px;color:#a5b4c6}
+.note{color:var(--muted);font-size:11.5px}
+.budget{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.brow{display:grid;grid-template-columns:220px 260px 1fr;gap:14px;background:var(--panel);padding:10px 14px;align-items:center}
+.brow span{color:var(--muted);font-size:12.5px}
+.brow b{font:600 13px var(--mono);color:var(--amber)}
+.brow small{color:var(--dim);font-size:11.5px}
+.routes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.route{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.route header{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.route header span{font:700 18px var(--mono);color:var(--dim)}
+.route h3{margin:0;font-size:14px}
+.route p{margin:0 0 10px;font-size:12px;color:#c7d2df;min-height:56px}
+.route footer{font-size:11px;color:var(--dim);border-top:1px dashed rgba(148,163,184,.15);padding-top:8px}
+.route.good{border-color:rgba(34,197,94,.4)} .route.good footer{color:#86efac}
+.route.warn{border-color:rgba(245,158,11,.4)} .route.warn footer{color:#fcd34d}
+.route.bad{border-color:rgba(239,68,68,.35)} .route.bad footer{color:#fca5a5}
+.route.ok{border-color:rgba(59,130,246,.35)} .route.ok footer{color:#93c5fd}
+.open{margin:0;padding-left:18px;columns:2;column-gap:34px;color:#c7d2df;font-size:13px}
+.open li{margin:0 0 8px;break-inside:avoid}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);
+border-top:1px solid var(--line);padding-top:14px;margin-top:34px}
+.legend b{color:var(--muted);font-weight:500}
+@media (max-width:900px){.stats{grid-template-columns:repeat(3,1fr)}
+.stacks,.routes{grid-template-columns:1fr}.open{columns:1}
+.brow{grid-template-columns:1fr;gap:2px}}
+</style></head><body><div class="wrap">
+
+<header class="hero">
+  <h1>LUMIX DC-S5M2X · AI 主体识别全景<span>·</span> 全景图谱</h1>
+  <div class="sub">V2.7 固件静态复原 + 公开工具链实测 · 2026-12-08　|　证据分级：◆ 直证 ◇ 推断 ○ 未验证　|　只读静态 + 公开资料，不含实测准确率</div>
+  <div class="stats"><div class="stat"><b>7</b><span>个 VPMN 模型</span></div><div class="stat"><b>320×212</b><span>有效检测像素</span></div><div class="stat"><b>1.26 M</b><span>单模型参数</span></div><div class="stat"><b>40</b><span>单帧检测框上限</span></div><div class="stat"><b>13×5</b><span>AF 区候选格</span></div><div class="stat"><b>2</b><span>套 AI 加速栈</span></div></div>
+</header>
+
+<section>
+  <h2>01 / 两套 AI 栈 <i>它们不是同一件事</i></h2>
+  <div class="stacks">
+        <article class="stack vip">
+          <header><span class="badge">VIP</span>
+            <div><h3>VeriSilicon VIP + VIP Lite</h3><p>NBG v1.14 · hw_target 0x84 · IRQ 95 · PD27=CNN</p></div></header>
+          <div class="rows"><div class="kv"><i>输入</i><p>NV12 320×256 画布；3:2 实拍内容 320×212，上下黑边 22+22 行</p></div><div class="kv"><i>模型</i><p>7 × VPMN：animal4class / human2class / ABeye / Car / Moto / Train / Plane</p></div><div class="kv"><i>算</i><p>1.26 M 参数 · 0.381 GMAC · 权重 1.04 MB · pool 677 KB · SRAM 128 KB</p></div><div class="kv"><i>性能</i><p>VIPNano-DI 512 MAC/cycle · 0.61–1.02 TOPS · 单帧中位 4.7 ms</p></div><div class="kv"><i>输出</i><p>[N,1680] uint8 affine；N=1(obj)+4(box)+C(class)，无 DFL</p></div><div class="kv"><i>去向</i><p>24 B 原始 → 16 B 发布 × ≤40 → 0x391E30 主体估计 → 13×5</p></div></div>
+        </article>
+        <article class="stack xm6">
+          <header><span class="badge">XM6</span>
+            <div><h3>CEVA-XM6 + CDNN（第二栈）</h3><p>hm_d_ddr 1 MB 运行时 · hm_c_ddr 3 MB 权重 · MC891 hudet 血统</p></div></header>
+          <div class="rows"><div class="kv"><i>输入</i><p>Y8 裁剪图（PFID_SetImage_Y8：addr/W/H/option）</p></div><div class="kv"><i>模型</i><p>CDNN 编译网络（不可读，需 CEVA 工具链）</p></div><div class="kv"><i>接口</i><p>PFID_SetFacePosition → PFID_GetEyePosition(L/R)</p></div><div class="kv"><i>用途</i><p>人脸/瞳孔级眼位；补 320×256 全图看不到的小目标</p></div><div class="kv"><i>证据</i><p>ian_pupil_and_user_detection_debug.c · EYE_B/EYE_P</p></div></div>
+        </article></div>
+</section>
+
+<section>
+  <h2>02 / 端到端流水线 <i>从 6000×4000 到镜头马达</i></h2>
+  <div class="flow"><div class="node "><em>01</em><b>Sensor / ISP</b><span>6000×4000 RAW → YUV</span><small>ISP 链：SEN→BRO→B2B→B2R→LTM→R2Y→CNR→IPU→RSZ</small></div><div class="arrow">→</div><div class="node "><em>02</em><b>CE 等比缩放</b><span>→ 320×212 + 黑边</span><small>0x7596E0：w*1024/h&gt;1364 按宽，否则按高 240</small></div><div class="arrow">→</div><div class="node ai"><em>03</em><b>VIP Lite</b><span>选网 + 7 模型推理</span><small>mode N → net N−1；一次 DetectObjects</small></div><div class="arrow">→</div><div class="node ai"><em>04</em><b>后处理</b><span>24 B → 16 B × ≤40</span><small>conf u16→%；39 只是告警阈值</small></div><div class="arrow">→</div><div class="node ai"><em>05</em><b>主体估计</b><span>0x391E30</span><small>13 字节×2 行/列覆盖表</small></div><div class="arrow">→</div><div class="node af"><em>06</em><b>AF 区</b><span>13×5 候选格</span><small>0x3915B0 生成格矩形；格宽随变焦</small></div><div class="arrow">→</div><div class="node af"><em>07</em><b>PD 覆盖</b><span>41×19=779</span><small>0x388100 资格检查</small></div><div class="arrow">→</div><div class="node af"><em>08</em><b>镜头</b><span>PDAF / DFD</span><small>0x389390 → 0x382CF0；AI 不参与算相位</small></div></div>
+</section>
+
+<section>
+  <h2>03 / 七个 VPMN 模型 <i>同一容器，不同专家</i></h2>
+  <table>
+    <thead><tr><th>槽</th><th>网络名</th><th>N</th><th>类</th><th>层</th><th>op</th>
+    <th>pool</th><th>系数 B</th><th>scale</th><th>zerop</th><th>备注</th></tr></thead>
+    <tbody><tr><td><b>1st</b></td><td class='mono'>nanodetanimal4class</td><td>9</td><td>4</td><td>169</td><td>510</td><td>677,376</td><td>1,041,728</td><td>0.0183</td><td>80</td><td class='note'>动物 4 类</td></tr><tr><td><b>2nd</b></td><td class='mono'>nanodethuman2classprecision</td><td>7</td><td>2</td><td>169</td><td>501</td><td>677,376</td><td>1,041,216</td><td>0.0227</td><td>125</td><td class='note'>人 2 类</td></tr><tr><td><b>3rd</b></td><td class='mono'>nanodetABeye</td><td>7</td><td>2</td><td>169</td><td>501</td><td>677,376</td><td>1,042,560</td><td>0.0252</td><td>63</td><td class='note'>眼/瞳孔</td></tr><tr><td><b>4th</b></td><td class='mono'>nanodettrain</td><td>8</td><td>3</td><td>168</td><td>489</td><td>815,488</td><td>1,042,048</td><td>0.0219</td><td>73</td><td class='note'>车 3 类 · 少 1 Concat</td></tr><tr><td><b>5th</b></td><td class='mono'>nanodettrain</td><td>7</td><td>2</td><td>169</td><td>501</td><td>677,376</td><td>1,041,216</td><td>0.0180</td><td>79</td><td class='note'>载具专家</td></tr><tr><td><b>6th</b></td><td class='mono'>nanodettrain</td><td>7</td><td>2</td><td>169</td><td>501</td><td>677,376</td><td>1,041,728</td><td>0.0183</td><td>88</td><td class='note'>载具专家</td></tr><tr><td><b>7th</b></td><td class='mono'>nanodettrain</td><td>7</td><td>2</td><td>169</td><td>501</td><td>677,376</td><td>1,040,960</td><td>0.0214</td><td>74</td><td class='note'>载具专家</td></tr></tbody>
+  </table>
+</section>
+
+<section>
+  <h2>04 / 准确度的几何账本 <i>瓶颈不在“模型准不准”</i></h2>
+  <div class="budget"><div class="brow"><span>全画幅像素</span><b>6000×4000</b><small>基线</small></div><div class="brow"><span>CE 适配框</span><b>320×240 → 内容 320×212</b><small>6000×4000 等比缩放</small></div><div class="brow"><span>画布黑边</span><b>22 + 22 行</b><small>256−212=44 行，占 17.2%</small></div><div class="brow"><span>1 模型像素</span><b>18.75 × 18.87 传感器像素</b><small>两轴差 0.63%，实质等比</small></div><div class="brow"><span>人脸 100 px → 模型</span><b>5.3 px</b><small>远景人脸接近极限</small></div><div class="brow"><span>眼 20 px → 模型</span><b>1.1 px</b><small>L1 全图不可检 → 靠 PFID 二级</small></div><div class="brow"><span>框中心取整</span><b>±0.5 模型 px</b><small>≈ ±9.4 传感器像素</small></div><div class="brow"><span>13×5 选择层</span><b>整格跳（格宽运行期）</b><small>格宽随变焦，非固定 1000/13</small></div><div class="brow"><span>AF 点实测误差</span><b>196.2 → 4.4 /1000</b><small>原生 vs 外挂 AI（约 45×）</small></div><div class="brow"><span>检测容量</span><b>40 条</b><small>39 是告警阈值，不是上限</small></div><div class="brow"><span>代理实验 50% 点</span><b>人形 24 px @320</b><small>公开 NanoDet-Plus；非相机实测</small></div></div>
+</section>
+
+<section>
+  <h2>05 / 四条路线 <i>能不能自己训练、自己换</i></h2>
+  <div class="routes"><article class="route warn"><header><span>A</span><h3>机内换模型</h3></header><p>训练→ONNX→Acuity/TIM-VX→NBG 0x84→替换 hm_d_nw_*</p><footer>工具链已通 · 集成/实机待验（25–35% 可交付）</footer></article><article class="route bad"><header><span>B</span><h3>只换权重</h3></header><p>解 LCD 变长压缩编码 + 逐层量化位域</p><footer>未解 · 高风险 · 冻结</footer></article><article class="route ok"><header><span>C</span><h3>改后处理/阈值</h3></header><p>compress_pr 内 iefw/IAN 参数与 13×5</p><footer>收益有限 · 阈值执行位置未闭环</footer></article><article class="route good"><header><span>D</span><h3>外挂 AI</h3></header><p>主机检测 → PTP 0x9416 下发 AF 点</p><footer>已实测 45× 提升 · 推荐先做</footer></article></div>
+</section>
+
+<section>
+  <h2>06 / 仍未闭环 <i>下一轮该测什么</i></h2>
+  <ol class="open"><li>VIP 寄存器基址（DTB 无 reg）与运行期占空比</li><li>320×256 画布里 212→256 的 44 行由谁补黑</li><li>13×5 格宽的运行期数值（ctx+0xA1308/0A/0E）</li><li>置信度阈值 / NMS 的数值与执行位置</li><li>mode 1..7 ↔ 菜单类别的硬赋值点</li><li>PFID 跑在 XM6 还是 VIP（调用点/总线判据）</li><li>ABeye 的 2 类语义（眼+脸 / 左眼+右眼）</li><li>权重 pack() 编码（卡死路线 B）</li><li>v0x1000E / v0x10014 在 S5M2X 的实机接受性</li></ol>
+</section>
+
+<div class="legend">
+  <b>数据来源</b>
+  <span>VPMN 解析：work/vpmn</span>
+  <span>地址：compress_pr_app.bin</span>
+  <span>菜单：af-global/evidence/menu</span>
+  <span>工具链：work/acuity/deliverable</span>
+  <span>报告：本目录 470–477</span>
+</div>
+
+</div></body></html>

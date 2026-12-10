@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DC-S9 对焦链路图 · 照片 / 视频</title>
+<style>
+:root{--bg:#f5f3ed;--paper:#fffdf8;--ink:#1d232a;--muted:#5b6572;--g:#0b6e4f;--r:#b3541e;--b:#26547c;--line:#e2dccd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC",Georgia,serif;line-height:1.8;font-size:16px}
+.wrap{max-width:980px;margin:0 auto;padding:36px 22px 90px}
+header{border-bottom:3px double var(--line);padding-bottom:20px;margin-bottom:18px}
+.kicker{font-size:.74rem;letter-spacing:2px;color:var(--r)}h1{font-size:1.9rem;margin:6px 0 8px;line-height:1.35}
+.sub{color:var(--muted);font-size:.96rem}
+h2{font-size:1.3rem;margin:36px 0 10px;padding-left:11px;border-left:5px solid var(--g)}
+h3{font-size:1.04rem;margin:22px 0 6px;color:var(--g)}
+p{margin:7px 0}
+.legend{font-size:.8rem;color:var(--muted);margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.88rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#efe9db}
+code{background:#efeade;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:.84em}
+.tech{background:#f1f4f7;border:1px dashed #b9c3cf;border-radius:8px;padding:9px 13px;margin:10px 0;font-size:.9rem}
+.tech::before{content:"说明";font-size:.7rem;color:var(--b);border:1px solid #b9c3cf;border-radius:4px;padding:0 5px;margin-right:6px}
+.tabs input{display:none}
+.tabs label{display:inline-block;cursor:pointer;padding:6px 16px;border:1px solid var(--line);border-bottom:none;border-radius:8px 8px 0 0;background:#efe9db;font-size:.9rem;margin-right:3px}
+.tabs input:checked+label{background:var(--paper);color:var(--g);font-weight:600}
+.panel{display:none;border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:12px 14px;background:var(--paper)}
+#p1:checked~#pan1,#p2:checked~#pan2{display:block}
+.fig{overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fffdf8;padding:6px}
+.chain{display:block;min-width:740px}
+.note{font-size:.84rem;color:var(--muted)}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">LUMIX DC-S9 · V2.1 · 详细链路图 · 本地留存</div>
+<h1>S9：同一骨架的“参数化版”</h1>
+<p class="sub">节点=函数/判定；S9 的差异在运行期几何、建表合并、1080p60 读出。地址为 <code>file</code>。</p>
+<p class="legend">◆ 直读｜◇ 推断｜○ 未验证。本文件含 S9 内容，<b>整份本地留存、不上传</b>。</p>
+</header>
+
+<div class="tabs">
+  <input type="radio" name="t" id="p1" checked><label for="p1">照片链路图</label>
+  <input type="radio" name="t" id="p2"><label for="p2">视频链路图</label>
+
+  <div class="panel" id="pan1">
+    <p class="note"><b>箭头按顺序连接各阶段（只写人话，不写代码）</b>：节点下方红色数字是该阶段估算耗时；<b>地址/函数名见下方表格。</b></p>
+    <div class="fig"><div id="photo"></div></div>
+    <p class="note">S9 与 S5M2X 的 13×5 函数字节相同，但网格几何是运行期，量化结果不同。</p>
+
+    <h3>逐节点说明（照片）</h3>
+    <table>
+      <tr><th>#</th><th>节点</th><th>函数/位置</th><th>说明</th></tr>
+      <tr><td>1</td><td>半按 / 帧触发</td><td>帧任务（5 槽调度）</td><td>与 S5M2X 同骨架；不是邮箱。</td></tr>
+      <tr><td>2</td><td>AI 检测</td><td>DSP/CDNN；识别主体</td><td>320×256；≤39 框。</td></tr>
+      <tr><td>3</td><td>主体估计</td><td><code>决定对谁</code> / <code>0x39BE34</code></td><td>1959/953 条，1.000000/0.9979。</td></tr>
+      <tr><td>4</td><td>13×5 量化</td><td><code>0x399400</code>（40 条）</td><td><b>函数字节相同</b>；输入几何不同，结果不同。</td></tr>
+      <tr><td>5</td><td>AF 区 + 覆盖</td><td><code>0x38D970</code>；快照 <code>0x385140</code></td><td>快照 58 条：多拷 <code>画幅/网格按当前模式</code> 几何。</td></tr>
+      <tr><td>6</td><td>光圈上限</td><td><code>0x37B7B0</code>（137 条）</td><td><b>与 S5M2X 1.000000</b>；F8/F18；<code>+0x818 bit4</code> 总开关。</td></tr>
+      <tr><td>7</td><td>PD 资格</td><td><code>能不能用相位</code>（131 条）</td><td>0.9453，局部扩展；失败 <code>ret 0</code>。</td></tr>
+      <tr><td>8</td><td>PD 主计算</td><td><code>算差多远</code>（761 条）</td><td>0.9340；16.16 散焦。</td></tr>
+      <tr><td>9</td><td>DFD 主流程</td><td><code>改用对比度测距（两帧）</code>（945 条）</td><td>0.9989；两帧。</td></tr>
+      <tr><td>10</td><td>执行器</td><td><code>决定这帧怎么走</code>（3486 条）</td><td>0.7223；DFD 残差 <code>修小误差</code>。</td></tr>
+      <tr><td>11</td><td>镜头驱动</td><td><code>镜头走步</code>（183 条）</td><td><b>与 S5M2X 1.000000</b>；±3/±9/==。</td></tr>
+      <tr><td>12</td><td>到位 / 状态</td><td><code>status+0x98</code></td><td><code>==6</code> 确认合焦；无滞回（同 S5M2X）。</td></tr>
+    </table>
+    <div class="tech">S9 把“建表 + 扫描”合并到 <code>0x383820</code>（1015 条，0.7643）；建表仍以 <code>0x30B</code> 为中心步长，779 语义未变（41×19，16 B/格）。</div>
+  </div>
+
+  <div class="panel" id="pan2">
+    <p class="note"><b>箭头按顺序连接各阶段（只写人话，不写代码）</b>：节点下方红色数字是该阶段估算耗时；<b>地址/函数名见下方表格。</b></p>
+    <div class="fig"><div id="video"></div></div>
+    <p class="note">S9 的 1080p60 走 h=1，所以同样一帧里相位仍然存在——这是它视频追焦比 S5M2X 顺的主因。</p>
+
+    <h3>逐节点说明（视频）</h3>
+    <table>
+      <tr><th>#</th><th>节点</th><th>函数/位置</th><th>说明</th></tr>
+      <tr><td>1</td><td>REC / 帧触发</td><td>帧任务；<code>录制中</code></td><td>只加视频分支，无第二套状态机。</td></tr>
+      <tr><td>2</td><td>AI 检测</td><td>同照片</td><td>按 AF 帧触发。</td></tr>
+      <tr><td>3</td><td>主体 → AF 区</td><td><code>决定对谁</code> → <code>0x38D970</code></td><td>13×5 函数同；几何不同，结果不同。</td></tr>
+      <tr><td>4</td><td>光圈上限</td><td><code>0x37B7B0</code></td><td>F8/F18；录制不改变。</td></tr>
+      <tr><td>5</td><td>读出 h</td><td>eSM45→SDM24（6084×1138，h=1）</td><td><b>S9 1080p60 有相位</b>。</td></tr>
+      <tr><td>6</td><td>PD 资格</td><td><code>能不能用相位</code></td><td>通过即建 PD 区。</td></tr>
+      <tr><td>7</td><td>PD 主计算</td><td><code>算差多远</code></td><td>与照片同一函数。</td></tr>
+      <tr><td>8</td><td>DFD 主流程</td><td><code>改用对比度测距（两帧）</code></td><td>无相位/门不过时才走。</td></tr>
+      <tr><td>9</td><td>执行器</td><td><code>决定这帧怎么走</code></td><td>录制时 DFD 武装（<code>0x37BF80</code>）。</td></tr>
+      <tr><td>10</td><td>镜头 → 到位</td><td><code>镜头走步</code></td><td>同照片；status6。</td></tr>
+    </table>
+    <div class="tech">S9 无 EVF：AF 结果直接用于取景/录制；检测与 PD 可同帧配合，因为它不存在 S5M2X 全幅 1080p60 的 h=2 问题。</div>
+  </div>
+</div>
+
+<h2>13×5 到底是什么：为什么需要它</h2>
+<p><b>先说结论：</b>13×5 不是“把 779 个相位格压成 65 个”，也不是 INT8/FP16 那种数值精度；它是<b>主体框 → AF 框</b>的<b>空间吸附层</b>。AI 给出一个连续坐标的主体框，相机只能把 AF 框放在 65 个“合法位置”之一，再把这个 AF 框映射到 41×19 的相位格去测距。</p>
+
+<h3>它解决三个问题</h3>
+<table>
+  <tr><th>问题</th><th>13×5 怎么解决</th><th>代价</th></tr>
+  <tr><td><b>AF 框必须是固定矩形</b></td><td>把任意主体框吸附到 65 个预设位置，生成合法 AF 区矩形</td><td>位置只能落在格点，不能连续微调</td></tr>
+  <tr><td><b>稳定、防抖</b></td><td>主体在格子内移动不切换，跨格才切换；相当于一个“空间滞回”</td><td>切换慢、小目标跨格会跳</td></tr>
+  <tr><td><b>成本</b></td><td>先选 65 个位置，再做 779 格测距；选择层便宜</td><td>选择分辨率只有 65，眼睛级别不够</td></tr>
+</table>
+
+<h3>65 格有多粗</h3>
+<table>
+  <tr><th>项</th><th>数值</th><th>含义</th></tr>
+  <tr><td>网格</td><td>13×5=65</td><td>每格约 <b>1/13≈7.7% 宽</b>、<b>1/5=20% 高</b></td></tr>
+  <tr><td>AF 框实测</td><td>112×169 per-mille</td><td>约 11.2% 宽 × 16.9% 高，和 1 个格子同量级</td></tr>
+  <tr><td>眼睛</td><td>约 1–2% 画面宽</td><td><b>比一个格子小 4–10 倍</b>，所以 13×5 不可能精确指眼</td></tr>
+  <tr><td>吸附误差</td><td>最多半格</td><td>约 3.9% 宽 / 10% 高（画面边缘更明显）</td></tr>
+</table>
+<p>把画面想成一张 <b>13 列 × 5 行</b>的表格：相机只能告诉你“第 7 列第 3 行”，不能告诉你“那个人的左眼”。主体小于一格、跨格、或落在网格外时，AF 框就会框进背景，DFD/反差看到的是“框内平均”，于是容易对到背景。</p>
+
+<h3>为什么是 13×5，而不是更细</h3>
+<p>这是设计取舍，不是物理定律：AF 框本身约 11% 宽，横向步长 7.7% 已经能让相邻框重叠；纵向 20% 步长与 16.9% 框高接近。<b>再细，框会频繁跨格抖动，收益有限、成本更高</b>；再粗，连“对谁”都分不开。65 格是“选主体”够用、“选眼睛”不够用的中间值。</p>
+
+<h3>尼康 / 索尼怎么做</h3>
+<table>
+  <tr><th></th><th>松下</th><th>尼康 Z6/Z8</th><th>索尼 α7III</th></tr>
+  <tr><td>选择层</td><td><b>13×5=65</b> 独立选择层</td><td><b>没有同构的 65 格</b>；直接用 AF 点/区域网格</td><td><b>没有同构的 65 格</b>；直接用 AF 点/区域</td></tr>
+  <tr><td>网格</td><td>65 格 → 779 相位格（41×19）</td><td>273 点（21×13，Z6）/ 493（29×17，Z8）；God 网格运行时换算</td><td>693 点（33×21）+ 425 反差；703 个候选槽</td></tr>
+  <tr><td>检测框怎么落地</td><td>先吸附 65 格，再映射 779</td><td>主体检测/3D 跟踪 → AF 点/区域；CPdAf 块相关算 defocus</td><td>人脸/眼检测 → AF 区；AFA 多候选聚类选组</td></tr>
+  <tr><td>精度瓶颈</td><td>选择层粗（65）</td><td>点阵/相关窗口（273/493）</td><td>点阵/候选聚类（693）</td></tr>
+</table>
+<div class="tech"><b>参考点 ≠ 格点中心</b>：参考点只用来“选哪一格”，AF 框中心是格点中心；参考点最多偏离半格（≤3.9% 画面宽 / ≤10% 高），所以选对格也不代表主体在 AF 框中心。</div>
+<div class="tech"><b>一句话</b>：松下多了一层“65 格选择”，所以“看得见但选不准/选得慢”；尼康/索尼把选择直接放在更细的 AF 点阵上（273/493/693），没有这层 65 格。说“各家量化不一样”是对的：<b>不是函数不一样，而是选择层的分辨率/几何不一样</b>。</div>
+<h2>失败与回退：到底会不会“换道”</h2>
+<table>
+  <tr><th>问题</th><th>S5M2X</th><th>S9</th><th>S1R2</th></tr>
+  <tr><td>PD 失败几次转 DFD？</td><td><b>没有“几次”计数器</b>：本帧失败就本帧不用 PD，下一帧重判</td><td>同 S5M2X</td><td><b>连续 6 次失败 → 锁存切 DFD</b>（<code>0x3AD560</code>）</td></tr>
+  <tr><td>DFD 失败后回 PD 吗？</td><td><b>不粘滞</b>：下一帧重新过门/资格，条件恢复就回 PD</td><td>同 S5M2X</td><td><b>连续 3 次成功 → 解除锁存，回 PD</b>（<code>0x3AD64C</code>）</td></tr>
+  <tr><td>同帧会 PD→DFD 吗？</td><td><b>不会</b>：<code>0x38A020</code> 失败即 <code>ret 0</code></td><td>不会</td><td>不会；锁存只影响后续帧</td></tr>
+  <tr><td>DFD 结果无效</td><td><code>0x33BAAC</code> 判 <code>status!=6</code> → 置 <code>cam+0x700</code> bit4/5，退出本帧</td><td>同族</td><td>同族 + 滞回</td></tr>
+  <tr><td>到位失败</td><td>本帧结束，下一帧再测（±3/±9/==）</td><td>同 S5M2X</td><td>同 + 6/3 计数</td></tr>
+</table>
+<h2>三个词：DFD 武装 / DFD 残差 / 半速块</h2>
+<table>
+  <tr><th>词</th><th>地址</th><th>通俗解释</th></tr>
+  <tr><td><b>DFD 武装</b></td><td><code>0x374BD0</code></td><td>录制开始时把 DFD 主通道从“关闭”变成“可用”（初始化/使能）；拍照时不武装。不是每帧重新上膛。</td></tr>
+  <tr><td><b>DFD 残差</b></td><td><code>0x38F144</code></td><td>相位已经合焦、进入状态 3 后，用 DFD 结果再修一次小误差；要 7 个条件、至少 2 帧。它是“精修”，不是失败回退。</td></tr>
+  <tr><td><b>半速块</b></td><td><code>0x38975C</code></td><td>录制 + fps&gt;30 时把 <code>ctx+0xC8</code> 除以 2。19 号：全镜 3 写 0 读，更像遥测/预算，<b>不等于“PD 更新率减半”</b>。</td></tr>
+</table>
+<h2>阶段时间（估算）</h2>
+<p class="note">没有逐段实测；以下按“指令数 × 时钟 + 内存/马达”估算（◇），只有 AI 的 20ms 来自 ★/○ 实测/估算。帧预算：60fps=16.7ms，30fps=33.3ms。</p>
+<table>
+  <tr><th>阶段</th><th>估算时间</th><th>依据</th></tr>
+  <tr><td>帧触发/调度</td><td>&lt;0.01 ms</td><td>5 槽查表 + 函数调用</td></tr>
+  <tr><td>AI 检测</td><td><b>10–20 ms</b></td><td>单次检测；★/○，且通常隔帧跑</td></tr>
+  <tr><td>主体估计</td><td>10–30 µs</td><td>1959 条 ARM 指令（~1.2GHz，含内存停顿）</td></tr>
+  <tr><td>13×5 量化</td><td>&lt;2 µs</td><td>40 条指令</td></tr>
+  <tr><td>AF 区/覆盖</td><td>20–60 µs</td><td>1122–1524 条 + 779 格遍历</td></tr>
+  <tr><td>光圈门/检查</td><td>1–6 µs</td><td>137 条；S1R2 10 检查另加 2–5 µs</td></tr>
+  <tr><td>PD 资格</td><td>1–3 µs</td><td>125–131 条</td></tr>
+  <tr><td>PD 主计算</td><td>0.1–0.4 ms</td><td>724–990 条 + 779 格相关/峰值</td></tr>
+  <tr><td>DFD</td><td><b>33 / 67 ms</b></td><td>至少两帧（60fps / 30fps），另加计算</td></tr>
+  <tr><td>执行器</td><td>30–100 µs</td><td>3420–3575 条 + 分支/循环</td></tr>
+  <tr><td>镜头驱动</td><td><b>10–100 ms</b></td><td>镜头马达 + 每步表；镜头差异大</td></tr>
+  <tr><td>到位/状态</td><td>1–3 µs</td><td>183 条 + 状态字写</td></tr>
+</table>
+<div class="tech"><b>结论</b>：AF 计算本身约 0.3–1 ms，真正占时间的是 <b>AI（10–20 ms，隔帧）</b> 和 <b>镜头（10–100 ms）</b>；DFD 则是“两帧”的硬延迟。60fps 下 AI 不可能每帧跑，必须隔帧 + 跟踪补位。</div>
+<footer>
+  <p>证据：04a/285/361；只读分析。S9 内容整份本地留存、不上传；不含密钥/序列号/公网 IP。</p>
+</footer>
+</div>
+
+<script>
+(function(){
+  var TIMES={"半按 / 帧触发": "<0.01ms", "AI 检测": "10–20ms", "主体估计": "10–30µs", "13×5 量化": "<2µs", "AF 区 + 覆盖": "20–60µs", "光圈上限？": "1–3µs", "PD 资格？": "1–3µs", "PD 主计算": "0.1–0.3ms", "执行器": "30–100µs", "镜头驱动": "10–100ms", "到位？": "1–3µs", "确认合焦": "<1µs", "DFD 主流程": "2帧 33/67ms", "DFD 残差": "0.05–0.2ms", "REC / 帧触发": "<0.01ms", "主体 → AF 区": "20–80µs", "读出 h？": "帧级", "DFD 武装": "<10µs", "半速块": "<1µs", "运行期几何": "—"};
+  var NS='http://www.w3.org/2000/svg';
+  function draw(id,spec){
+    var box=document.getElementById(id); if(!box) return;
+    var W=spec.w,H=spec.h;
+    var svg=document.createElementNS(NS,'svg');
+    svg.setAttribute('viewBox','0 0 '+W+' '+H); svg.setAttribute('class','chain');
+    var defs=document.createElementNS(NS,'defs');
+    var mk=document.createElementNS(NS,'marker');
+    mk.setAttribute('id','ar-'+id); mk.setAttribute('markerWidth','10'); mk.setAttribute('markerHeight','10');
+    mk.setAttribute('refX','8'); mk.setAttribute('refY','3'); mk.setAttribute('orient','auto');
+    var p=document.createElementNS(NS,'path'); p.setAttribute('d','M0,0 L8,3 L0,6 Z'); p.setAttribute('fill','#5b6572');
+    mk.appendChild(p); defs.appendChild(mk); svg.appendChild(defs);
+    var map={};
+    spec.nodes.forEach(function(n){
+      var x=n.x,y=n.y,w=n.w||210,h=n.h||66; map[n.id]={x:x,y:y,w:w,h:h};
+      var shape;
+      if(n.type==='d'){
+        shape=document.createElementNS(NS,'polygon');
+        shape.setAttribute('points',(x+w/2)+','+(y-8)+' '+(x+w+8)+','+(y+h/2)+' '+(x+w/2)+','+(y+h+8)+' '+(x-8)+','+(y+h/2));
+        shape.setAttribute('fill','#fdf1e7'); shape.setAttribute('stroke','#b3541e'); shape.setAttribute('stroke-width','1.6');
+      }else{
+        shape=document.createElementNS(NS,'rect');
+        shape.setAttribute('x',x); shape.setAttribute('y',y); shape.setAttribute('width',w); shape.setAttribute('height',h);
+        shape.setAttribute('rx','9');
+        var fill=n.type==='dfd'?'#eeeeea':(n.type==='lens'?'#eaf4ee':'#fffdf8');
+        var stroke=n.type==='dfd'?'#8a8375':(n.type==='lens'?'#0b6e4f':'#26547c');
+        shape.setAttribute('fill',fill); shape.setAttribute('stroke',stroke); shape.setAttribute('stroke-width','1.6');
+      }
+      svg.appendChild(shape);
+      var t=document.createElementNS(NS,'text');
+      t.setAttribute('x',x+w/2); t.setAttribute('y',y+(n.type==='d'?h/2-4:22));
+      t.setAttribute('text-anchor','middle'); t.setAttribute('font-size','13'); t.setAttribute('font-weight','600');
+      t.setAttribute('fill','#1d232a'); t.textContent=n.title; svg.appendChild(t);
+      if(n.sub){var s=document.createElementNS(NS,'text');
+        s.setAttribute('x',x+w/2); s.setAttribute('y',y+(n.type==='d'?h/2+16:41));
+        s.setAttribute('text-anchor','middle'); s.setAttribute('font-size','10.5'); s.setAttribute('fill','#5b6572');
+        s.textContent=n.sub; svg.appendChild(s);}
+      var tm=TIMES[n.title];
+      if(tm){var q=document.createElementNS(NS,'text');
+        q.setAttribute('x',x+w/2); q.setAttribute('y',y+h-8);
+        q.setAttribute('text-anchor','middle'); q.setAttribute('font-size','9.5'); q.setAttribute('fill','#b3541e');
+        q.textContent=tm; svg.appendChild(q);}
+    });
+    
+
+    // 主链箭头（同一列，按顺序）
+    var prev=null;
+    spec.nodes.forEach(function(n){
+      if(n.x!==60) return;
+      if(prev){
+        var pw=prev.w||200, ph=prev.h||66; var ax=prev.x+pw/2, ay=prev.y+ph, by=n.y;
+        var path=document.createElementNS(NS,'path');
+        path.setAttribute('d','M'+ax+','+ay+' L'+ax+','+by);
+        path.setAttribute('fill','none'); path.setAttribute('stroke','#5b6572');
+        path.setAttribute('stroke-width','1.6'); path.setAttribute('marker-end','url(#ar-'+id+')');
+        svg.appendChild(path);
+      }
+      prev=n;
+    });
+    // 失败分支：决策节点右侧
+    spec.nodes.forEach(function(n){
+      if(!n.fail) return;
+      var nw=n.w||200; var fx=n.x+nw+40, fy=n.y, fw=200, fh=66;
+      var r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',fx); r.setAttribute('y',fy); r.setAttribute('width',fw); r.setAttribute('height',fh);
+      r.setAttribute('rx','9'); r.setAttribute('fill','#fbe9e7'); r.setAttribute('stroke','#b3541e');
+      r.setAttribute('stroke-width','1.6'); svg.appendChild(r);
+      var t1=document.createElementNS(NS,'text');
+      t1.setAttribute('x',fx+fw/2); t1.setAttribute('y',fy+22); t1.setAttribute('text-anchor','middle');
+      t1.setAttribute('font-size','12'); t1.setAttribute('font-weight','600'); t1.setAttribute('fill','#b3541e');
+      t1.textContent='失败 →'; svg.appendChild(t1);
+      var t2=document.createElementNS(NS,'text');
+      t2.setAttribute('x',fx+fw/2); t2.setAttribute('y',fy+42); t2.setAttribute('text-anchor','middle');
+      t2.setAttribute('font-size','9.5'); t2.setAttribute('fill','#5b6572'); t2.textContent=n.fail;
+      svg.appendChild(t2);
+      var p2=document.createElementNS(NS,'path');
+      p2.setAttribute('d','M'+(n.x+n.w)+','+(n.y+n.h/2)+' L'+fx+','+(fy+fh/2));
+      p2.setAttribute('fill','none'); p2.setAttribute('stroke','#b3541e');
+      p2.setAttribute('stroke-width','1.6'); p2.setAttribute('marker-end','url(#ar-'+id+')');
+      svg.appendChild(p2);
+    });
+    box.appendChild(svg);
+  }
+
+  draw('photo',{w:760,h:1260,nodes:[
+    {id:'a',x:60,y:20,title:'半按 / 帧触发',sub:'每帧一次'},
+    {id:'b',x:60,y:120,title:'AI 检测',sub:'识别主体'},
+    {id:'c',x:60,y:220,title:'主体估计',sub:'决定对谁'},
+    {id:'d',x:60,y:320,title:'13×5 量化',sub:'吸附 65 格（参数不同）'},
+    {id:'e',x:60,y:420,title:'AF 区 + 覆盖',sub:'按当前画幅映射到 779 格'},
+    {id:'f',x:60,y:520,type:'d',title:'光圈上限？',sub:'F8 以内用相位 / F18 特殊',fail:'不建 PD 区；下帧重判'},
+    {id:'g',x:60,y:640,type:'d',title:'PD 资格？',sub:'能不能用相位',fail:'本帧不用 PD；下帧重判'},
+    {id:'h',x:60,y:760,title:'PD 主计算',sub:'算差多远'},
+    {id:'i',x:60,y:860,title:'执行器',sub:'决定这帧怎么走'},
+    {id:'j',x:60,y:960,title:'镜头驱动',sub:'镜头走步'},
+    {id:'k',x:60,y:1060,type:'d',title:'到位？',sub:'到位了吗',fail:'未到位；下帧再测'},
+    {id:'l',x:60,y:1180,title:'确认合焦',sub:'本帧结束'},
+    {id:'geo',x:550,y:420,type:'dfd',title:'运行期几何',sub:'画幅/网格按当前模式'},
+    {id:'dfd',x:550,y:600,type:'dfd',title:'DFD 主流程',sub:'改用对比度测距（两帧）（两帧）'},
+    {id:'res',x:550,y:860,type:'dfd',title:'DFD 残差',sub:'修小误差'}
+  ]});
+
+  draw('video',{w:760,h:1260,nodes:[
+    {id:'a',x:60,y:20,title:'REC / 帧触发',sub:'录制中'},
+    {id:'b',x:60,y:120,title:'AI 检测',sub:'识别主体并选对焦区'},
+    {id:'c',x:60,y:220,title:'主体 → AF 区',sub:'决定对谁 → 0x38D970'},
+    {id:'d',x:60,y:320,type:'d',title:'光圈上限？',sub:'F8 以内用相位 / F18 特殊',fail:'本帧不用 PD；下帧重判'},
+    {id:'e',x:60,y:440,type:'d',title:'读出 h？',sub:'这一档有相位',fail:'无相位时本帧改 DFD'},
+    {id:'f',x:60,y:560,type:'d',title:'PD 资格？',sub:'能不能用相位',fail:'本帧不用 PD；下帧重判'},
+    {id:'g',x:60,y:680,title:'PD 主计算',sub:'算差多远'},
+    {id:'dfd',x:550,y:440,type:'dfd',title:'DFD 主流程',sub:'改用对比度测距（两帧）'},
+    {id:'h',x:60,y:800,title:'执行器',sub:'决定这帧怎么走'},
+    {id:'i',x:60,y:900,title:'镜头驱动',sub:'镜头走步'},
+    {id:'j',x:60,y:1000,type:'d',title:'到位？',sub:'到位了吗',fail:'未到位；下帧再测'},
+    {id:'k',x:60,y:1120,title:'确认合焦',sub:'本帧结束'}
+  ]});
+})();
+</script>
+</body>
+</html>

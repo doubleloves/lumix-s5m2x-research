@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDAF 去哪儿了？· 更正版</title>
+<style>
+  :root{--bg:#f4f2ec;--paper:#fffdf8;--ink:#1c2228;--muted:#5d6672;--g:#0b6e4f;--r:#b3541e;--b:#26547c;--line:#e1dbcc}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8}
+  .wrap{max-width:920px;margin:0 auto;padding:36px 22px 80px}
+  header{border-bottom:3px double var(--line);padding-bottom:22px;margin-bottom:24px}
+  .kicker{font-size:.74rem;letter-spacing:2px;color:var(--r)}
+  h1{font-size:2rem;margin:6px 0 8px;line-height:1.35}
+  .sub{color:var(--muted);font-size:.98rem}
+  h2{font-size:1.28rem;margin:38px 0 10px;padding-left:11px;border-left:5px solid var(--g)}
+  h3{font-size:1.04rem;margin:22px 0 6px;color:var(--g)}
+  p{margin:8px 0}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+  .warn{background:#fdf1e7;border-left:4px solid var(--r);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+  .ok{background:#eaf4ee;border-left:4px solid var(--g);padding:12px 16px;border-radius:0 8px 8px 0;margin:16px 0}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem}
+  th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#efe9db}
+  code{background:#efeade;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:.86em}
+  .flow{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+  .step{flex:1 1 120px;background:var(--paper);border:1px solid var(--b);border-radius:8px;padding:7px 8px;font-size:.82rem;text-align:center}
+  .step b{display:block;color:var(--b)}.step small{color:var(--muted);font-size:.72rem}
+  .step.fail{border-color:var(--r)}.step.fail b{color:var(--r)}
+  .note{font-size:.84rem;color:var(--muted)}
+  footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">LUMIX DC-S5M2X · 更正版 · 2026-12-06</div>
+  <h1>PDAF 去哪儿了？</h1>
+  <p class="sub">全画幅 1080p60 为什么没有相位对焦；以及松下的对焦到底是“DFD 为主”还是“PDAF 先”。</p>
+</header>
+
+<div class="warn">
+  <b>先纠正三个旧结论：</b>
+  <ol style="margin:6px 0 0 20px">
+    <li><b><code>0x374450</code> 不是“DFD 判定”</b>，而是<b>光圈门</b>：镜头位置 → F 值，F8/F18 以内才用 PDAF。</li>
+    <li><b>779 是 41×19 的 PD 采样点/统计格</b>，不是 779 个可选 AF 框；可选 AF 位置在主体模式下是 <b>13×5=65</b>。</li>
+    <li><b>全画幅 1080p60 没有 PDAF，是 h=2 把左右半像素片内相加</b>，不是软件“关掉 PDAF”。</li>
+  </ol>
+</div>
+
+<h2>一、PDAF 像素与 779 个采样点</h2>
+<p>传感器上有一批“左遮/右遮”像素：一对像素分别只看左边/右边的来光；比较两路信号的错位，得到相位差 → 离焦量/方向。</p>
+<ul>
+  <li>网格：<b>41 列 × 19 行 = 779 个 PD 采样点</b>；</li>
+  <li>每个点是统计/相关用的采样，不是 UI 里 779 个可选对焦框；</li>
+  <li>PD 结果经 <code>0x389390</code> 算成 defocus，再送镜头。</li>
+</ul>
+
+<h2>二、为什么全画幅 1080p60 没有 PD</h2>
+<table>
+  <tr><th>档位</th><th>读出</th><th>h</th><th>相位</th></tr>
+  <tr><td>全画幅 1080p60/50/120</td><td>eSM42→SDM18（3042×1718）</td><td><b>2</b></td><td><b>无</b></td></tr>
+  <tr><td>APS-C 1080p60</td><td>eSM30→SDM13（4164×2348）</td><td><b>1</b></td><td><b>有</b></td></tr>
+  <tr><td>像素等倍 1080p60</td><td>eSM66→SDM13</td><td><b>1</b></td><td><b>有</b></td></tr>
+  <tr><td>S9 1080p60</td><td>eSM45→SDM24（6084×1138）</td><td><b>1</b></td><td><b>有</b></td></tr>
+</table>
+<p><b>机制</b>：相位像素是“左半 + 右半”；h=2 把相邻两列先在片内相加，输出“和”，左右差 = 0。AF 代码全篇 <b>0 处</b>读“当前读出模式”，它只认“这一帧有没有 PD 数据”。</p>
+<p class="note">所以“软件开关”是结果，不是原因；真正的原因是传感器读出 h。</p>
+
+<h2>三、松下的对焦顺序：PDAF 先，DFD 兜底</h2>
+<div class="flow">
+  <div class="step"><b>AI 主体框</b><small>320×256 / 7 模型</small></div>
+  <div class="step"><b>13×5 选格</b><small>65 个位置</small></div>
+  <div class="step"><b>AF 框</b><small>约 4.6×3.2 PD 格</small></div>
+  <div class="step"><b>光圈门</b><small>F8 / F18</small></div>
+  <div class="step"><b>中心格覆盖</b><small>只查 1 格</small></div>
+  <div class="step"><b>PD 主计算</b><small>0x389390</small></div>
+  <div class="step"><b>执行器→镜头</b><small>0x38DEF0 / 0x382CF0</small></div>
+  <div class="step"><b>到位</b><small>status+0x98==6</small></div>
+</div>
+<ul>
+  <li><code>0x374450</code> 算 F 值：默认 F8 以内用 PD，F9 起不用；特殊镜头 F18；<code>ctx+0x818 bit4=1</code> 才跳过门。</li>
+  <li><code>0x388100</code> 只查 AF 框<b>中心那一个 PD 格</b>在不在覆盖图上；中心=0 → 码 3，本帧不建 PD 区。</li>
+  <li>同帧<b>不会</b>“PD 失败立刻换 DFD”；本帧结束，下一帧重判。</li>
+</ul>
+
+<h2>四、PD 失败后的 DFD 流程</h2>
+<div class="flow">
+  <div class="step fail"><b>PD 门/资格失败</b><small>本帧无 PD</small></div>
+  <div class="step"><b>state 3 + 请求</b><small>0x3408B0</small></div>
+  <div class="step"><b>DFD 第 1 帧</b><small>焦点位置 A</small></div>
+  <div class="step"><b>DFD 第 2 帧</b><small>焦点位置 B</small></div>
+  <div class="step"><b>比较模糊</b><small>0x33F920</small></div>
+  <div class="step"><b>defocus → 镜头</b><small>0x38DEF0</small></div>
+  <div class="step"><b>到位/重判</b><small>status6</small></div>
+</div>
+<ul>
+  <li>DFD 不是“一张图猜距离”，是<b>两个不同焦点位置各取一帧</b>，比较模糊的方向和大小；</li>
+  <li>至少两帧：60fps 下 33ms、30fps 下 67ms；</li>
+  <li>DFD 结果无效 → <code>0x33BAAC</code> 判 <code>status!=6</code> → 退出本帧，下一帧重判；</li>
+  <li>S5M2X 没有“DFD 失败几次回 PD”的计数器；S1R2 才有 6 连败锁存、3 连胜恢复。</li>
+</ul>
+
+<h2>五、13×5 是选择层，不是 PD 网格</h2>
+<p>主体框 → 参考点 → 最近 13×5 格点 → 以格点中心生成 AF 框 → 框内 PD 格测量。</p>
+<ul>
+  <li>13×5=65 个位置；每格约 7.7% 画面宽 × 20% 高；</li>
+  <li>参考点不一定在格点中心：最多偏半格（≤3.9% 宽 / ≤10% 高）；</li>
+  <li>AF 框约 11.2%×16.9%，≈4.6×3.2 个 PD 格；</li>
+  <li>1-Area / Pinpoint 手动点<b>绕过 13×5</b>。</li>
+</ul>
+
+<h2>六、索尼 / 尼康怎么做</h2>
+<table>
+  <tr><th></th><th>松下 S5M2X</th><th>索尼 α7III</th><th>尼康 Z6/Z8</th></tr>
+  <tr><td>测量</td><td>779 PD 采样点 + DFD</td><td>693 PDAF + 425 反差</td><td>273（Z6）/493（Z8）</td></tr>
+  <tr><td>选择层</td><td><b>13×5=65</b>（主体模式）</td><td><b>693 个可选 AF 点</b></td><td><b>273/493 点</b>（God 网格）</td></tr>
+  <tr><td>PD 失败后</td><td>下一帧 DFD（两帧）</td><td>反差 AF 兜底（同流水线）</td><td>CONTAF 任务并行，结果合并</td></tr>
+  <tr><td>同帧</td><td>严格单通道</td><td>相位粗定 + 反差精调（顺序）</td><td>两条 RTOS 任务并行</td></tr>
+</table>
+
+<h2>七、耗时与边界</h2>
+<table>
+  <tr><th>项</th><th>数值</th><th>说明</th></tr>
+  <tr><td>静态 OneShot</td><td>204–348 ms</td><td>13 点实测；通信约 28–36ms，其余在镜头+DFD</td></tr>
+  <tr><td>DFD</td><td>≥2 帧</td><td>60fps 33ms / 30fps 67ms，不含镜头</td></tr>
+  <tr><td>外部 AI 指点</td><td>AF 点误差 196.2→4.4/1000</td><td>PTP 0x9416，改善“选谁”，不改变内环</td></tr>
+</table>
+<p class="note">旧版 `pdaf-explained.html` 的“DFD 为主/AF-S 以 DFD 为主”已删除；本页以 284/285/286/351 的逐指令结论为准。</p>
+
+<footer>
+  <p>证据：01/02/03/19/34/41；af-global 00–41。含 S9 对照，本地留存、不上传。</p>
+</footer>
+</div>
+</body>
+</html>

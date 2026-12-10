@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>速度门：AF-C 预测的刹车 · 通俗版</title>
+<style>
+  :root{--bg:#f7f5ef;--paper:#fffdf8;--ink:#1f2328;--muted:#5b6570;
+    --accent:#0b6e4f;--accent2:#b3541e;--line:#e3ddcf;--code:#f0ece2;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
+    line-height:1.85;font-size:17px}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 28px 96px}
+  header{border-bottom:3px double var(--line);padding-bottom:28px;margin-bottom:30px}
+  h1{font-size:2.05rem;line-height:1.35;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:1rem}
+  .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;
+    padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  h2{font-size:1.42rem;margin:50px 0 14px;padding-left:12px;border-left:5px solid var(--accent)}
+  h3{font-size:1.1rem;margin:26px 0 8px;color:var(--accent)}
+  p{margin:10px 0}
+  .lead{font-size:1.08rem}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:16px 20px;margin:16px 0}
+  .card h4{margin:0 0 6px;font-size:1rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .kicker{font-size:.78rem;letter-spacing:2px;color:var(--accent2);margin-bottom:4px}
+  blockquote{margin:18px 0;padding:12px 18px;background:#f1ede2;
+    border-left:4px solid var(--accent2);border-radius:0 8px 8px 0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:#efe9db;font-weight:600}
+  code{background:var(--code);padding:1px 6px;border-radius:4px;
+    font-family:ui-monospace,Consolas,monospace;font-size:.88em}
+  .fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px;margin:22px 0;overflow:auto}
+  .fig figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;text-align:center}
+  .num{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+  .warn{background:#fdf1e7;border-left-color:#b3541e}
+  .ok{background:#eaf4ee;border-left-color:#0b6e4f}
+  .toc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 20px;margin:24px 0}
+  .toc a{color:var(--accent);text-decoration:none;margin-right:14px;white-space:nowrap;font-size:.92rem}
+  .toc a:hover{text-decoration:underline}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.78rem;color:var(--muted);margin:0 6px 6px 0}
+  /* 演示区 */
+  .demo{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:22px 0}
+  canvas{width:100%;display:block;border-radius:8px}
+  .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:.92rem}
+  .controls button{border:1px solid var(--line);background:#efe9db;color:var(--ink);
+    padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.9rem;font-family:inherit}
+  .controls button:hover{background:#e6dfcf}
+  .controls button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .controls input[type=range]{width:180px;accent-color:var(--accent)}
+  .hud{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:.86rem;color:var(--muted)}
+  .hud b{color:var(--ink);font-family:ui-monospace,Consolas,monospace}
+  .legend{display:flex;gap:16px;font-size:.82rem;color:var(--muted);margin-top:6px}
+  .legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+  @media print{body{background:#fff}.wrap{padding:0}.card,.fig,.demo{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">LUMIX DC-S5M2X · 对焦研究 · 通俗版</div>
+  <h1>速度门：AF-C 预测的“刹车”<span class="tag">一页看懂</span></h1>
+  <p class="sub">相机跟焦时会“预判”主体下一帧在哪儿。速度门就是它心里的一句判断：这次测到的位移，<b>信不信、要不要拿来预判</b>。</p>
+</header>
+
+<nav class="toc">
+  <a href="#q">一分钟</a><a href="#how">它在干什么</a><a href="#zones">三个区间</a>
+  <a href="#demo">动手试试</a><a href="#numbers">数值</a><a href="#why">为什么这么设</a>
+  <a href="#video">视频里啥感觉</a><a href="#tune">想调怎么办</a><a href="#honest">证据边界</a><a href="#one">一页纸</a>
+</nav>
+
+<h2 id="q">⓪ 一分钟版</h2>
+<div class="grid">
+  <div class="card"><h4>它是什么</h4><p>AF-C 预测里的“信任门槛”。门槛决定相机<b>什么时候开始预判、什么时候放弃预判</b>。</p></div>
+  <div class="card"><h4>S5M2X 的值</h4><p><code>eep+0x5DAE/B0/B2 = 20/20/20</code>，三档但值一样，所以现在选哪档都没区别。</p></div>
+  <div class="card"><h4>20 和 5 的差别</h4><p><b>20 = 稳但慢</b>（要动得明显才肯预判）；<b>5 = 快但抖</b>（稍微动就预判，容易过冲）。</p></div>
+  <div class="card"><h4>最重要的一句</h4><p>它只管“预测”，<b>不改变这一帧有没有相位数据</b>。没有 PD 的档位，改它没用。</p></div>
+</div>
+
+<h2 id="how">一、它在干什么：一个跟车的比喻</h2>
+
+<p class="lead">开车跟车时，你会盯着前车：它稳着走，你就按它的速度跟；它只挪了一点点，你多半不动，怕是眼花；它突然消失又出现，你会松油重新看。</p>
+
+<p>AF-C 也是这么干的。它每帧比较“主体在画面里的焦点位置”，算出<b>位移差 Δ</b>，再决定：</p>
+
+<div class="card">
+  <p><b>Δ 太小</b> → 当成噪声/没动，<b>不预判</b>，镜头不动；<br>
+  <b>Δ 合适</b> → 信，按这个速度<b>外推下一帧</b>，镜头提前去；<br>
+  <b>Δ 太大</b> → 当成遮挡/失锁/跳变，<b>清掉预测</b>，重新来。</p>
+</div>
+
+<p>这里的“太大 / 太小”的界线，就是<b>速度门</b>。它不是一个物理限速器，而是<b>预测逻辑的闸门</b>——这一点很容易误会。</p>
+
+<figure class="fig">
+<svg viewBox="0 0 820 170" width="100%" role="img" aria-label="AF-C 预测流程">
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#0b6e4f"/></marker></defs>
+  <g font-family="sans-serif" font-size="13" fill="#1f2328">
+    <rect x="10" y="40" width="132" height="54" rx="8" fill="#eaf4ee" stroke="#0b6e4f"/>
+    <text x="76" y="62" text-anchor="middle" font-weight="600">这一帧测距</text>
+    <text x="76" y="80" text-anchor="middle" font-size="11" fill="#5b6570">主体 vs 镜头</text>
+
+    <rect x="184" y="40" width="132" height="54" rx="8" fill="#fffdf8" stroke="#e3ddcf"/>
+    <text x="250" y="62" text-anchor="middle" font-weight="600">算 Δ</text>
+    <text x="250" y="80" text-anchor="middle" font-size="11" fill="#5b6570">差距变了多少</text>
+
+    <rect x="358" y="40" width="132" height="54" rx="8" fill="#fdf1e7" stroke="#b3541e"/>
+    <text x="424" y="62" text-anchor="middle" font-weight="600">过速度门</text>
+    <text x="424" y="80" text-anchor="middle" font-size="11" fill="#5b6570">信 / 不信</text>
+
+    <rect x="532" y="16" width="150" height="48" rx="8" fill="#eaf4ee" stroke="#0b6e4f"/>
+    <text x="607" y="38" text-anchor="middle" font-weight="600">信 → 预判位置</text>
+    <text x="607" y="54" text-anchor="middle" font-size="11" fill="#5b6570">镜头提前去</text>
+
+    <rect x="532" y="76" width="150" height="48" rx="8" fill="#f1ede2" stroke="#e3ddcf"/>
+    <text x="607" y="98" text-anchor="middle" font-weight="600">不信 → 不动/清零</text>
+    <text x="607" y="114" text-anchor="middle" font-size="11" fill="#5b6570">只用当前实测</text>
+
+    <line x1="142" y1="67" x2="176" y2="67" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="316" y1="67" x2="350" y2="67" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="490" y1="55" x2="524" y2="42" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="490" y1="80" x2="524" y2="96" stroke="#b3541e" stroke-width="2" marker-end="url(#ar)"/>
+
+    <text x="607" y="150" text-anchor="middle" font-size="11" fill="#5b6570">速度门管的是这两个出口走哪条</text>
+  </g>
+</svg>
+<figcaption>每一帧都过一遍：测距 → 算差 → 过门 → 预判或不动。</figcaption>
+</figure>
+
+<h2 id="zones">二、三个区间：太小不算、合适才信、太大重来</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 820 190" width="100%" role="img" aria-label="速度门三个区间">
+  <g font-family="sans-serif" font-size="13" fill="#1f2328">
+    <rect x="30" y="70" width="200" height="46" fill="#f1ede2" stroke="#e3ddcf"/>
+    <rect x="230" y="70" width="360" height="46" fill="#eaf4ee" stroke="#0b6e4f"/>
+    <rect x="590" y="70" width="200" height="46" fill="#fdf1e7" stroke="#b3541e"/>
+
+    <text x="130" y="99" text-anchor="middle" font-weight="600">太小 → 不预判</text>
+    <text x="410" y="99" text-anchor="middle" font-weight="600">合适 → 信，按速度预判</text>
+    <text x="690" y="99" text-anchor="middle" font-weight="600">太大 → 清零重来</text>
+
+    <text x="130" y="140" text-anchor="middle" font-size="11" fill="#5b6570">当噪声 / 没动</text>
+    <text x="410" y="140" text-anchor="middle" font-size="11" fill="#5b6570">主体稳定在走</text>
+    <text x="690" y="140" text-anchor="middle" font-size="11" fill="#5b6570">遮挡 / 失锁 / 跳变</text>
+
+    <line x1="30" y1="170" x2="790" y2="170" stroke="#5b6570" stroke-width="1.5"/>
+    <text x="30" y="186" font-size="11" fill="#5b6570">位移差 Δ 小</text>
+    <text x="790" y="186" text-anchor="end" font-size="11" fill="#5b6570">位移差 Δ 大</text>
+  </g>
+</svg>
+<figcaption>门限越高，“合适”那段越窄，相机越保守；门限越低，越容易冲进“太大”或把噪声当真。</figcaption>
+</figure>
+
+<p><b>关键细节：</b>“清零”不等于对焦失败。它只是<b>这一帧不按趋势外推</b>，改用当前实测值——体感上就是“顿一下”。</p>
+
+<h2 id="demo">三、动手试试：门限调高调低，跟起来什么区别</h2>
+
+<p>下面是个<b>示意模型</b>（不是固件逐指令复刻）：绿色是主体实际的焦点位置，橙色是镜头跟到的位置。虚线框是“门限”。你可以拖滑块换门限，看看滞后和抖动怎么变。</p>
+
+<div class="demo">
+  <canvas id="sim" aria-label="AF-C 跟焦示意动画"></canvas>
+  <div class="legend">
+    <span><i style="background:#0b6e4f"></i>主体实际位置</span>
+    <span><i style="background:#b3541e"></i>镜头跟到的位置</span>
+    <span><i style="background:#c9c2b2"></i>差距（滞后）</span>
+  </div>
+  <div class="controls">
+    <button id="btnPlay" class="on">暂停</button>
+    <button id="btnReset">重置</button>
+    <label>速度门 <b id="gateVal">20</b>
+      <input id="gate" type="range" min="5" max="30" step="1" value="20">
+    </label>
+    <button data-g="5">5</button>
+    <button data-g="10">10</button>
+    <button data-g="20" class="on">20</button>
+  </div>
+  <div class="hud">
+    <span>此刻差距 <b id="mLag">0.0</b></span>
+    <span>该动没动 <b id="mStall">0</b></span>
+    <span>预测清零 <b id="mJump">0</b></span>
+    <span>镜头换向 <b id="mOver">0</b></span>
+  </div>
+  <p style="font-size:.82rem;color:#5b6570;margin:10px 0 0">
+    看两件事：门限 20 时橙线更平滑，但主体跑远/停下后要更久才追上（稳而慢）；门限 5 时橙线贴得近、回得快，但会一直小幅来回抖（快而抖）。门限 30 时“该动没动”会明显变多。
+  </p>
+</div>
+
+<h2 id="numbers">四、数值：S5M2X 到底是多少</h2>
+
+<table>
+  <tr><th>项</th><th>S5M2X</th><th>S1R2（同一棵源码树）</th></tr>
+  <tr><td>eep 三个 u16</td><td><code>+0x5DAE/5DB0/5DB2 = 20 / 20 / 20</code></td><td><code>5 / 5 / 5</code>，另有 ×1/2/4 倍率块 ⇒ 有效 5/10/20</td></tr>
+  <tr><td>三档怎么选</td><td>由状态 <code>[x0+0x24B]</code> 的值 0 / 2 / 其他 选一档；但三个值相同，选了也没差别</td><td>三档 + 倍率，按状态自适应</td></tr>
+  <tr><td>读它的代码</td><td><code>0x326E44</code>（在 <code>af_cont 0x325E90</code> 里）</td><td>对应门控有倍率指令</td></tr>
+  <tr><td>滤波后的状态</td><td>位移/速度状态钳位 <b>0..200</b>，存 <code>[x19+0xDC/0xDD]</code></td><td>同构</td></tr>
+</table>
+
+<p>一句话：<b>S5M2X 不是“没有速度门”，而是“三档都设成了保守值，而且没有倍率块兜底”。</b>所以它的 AF-C 是全程偏稳，不是按状态变激进。</p>
+
+<h2 id="why">五、为什么要设这个门：不是为了“防快”，是为了“防抖”</h2>
+
+<div class="grid">
+  <div class="card"><h4>① 静止主体防抖</h4><p>手抖、噪声会让相邻帧的位移差来回跳。不设门，镜头会一直微动，画面“呼吸”。</p></div>
+  <div class="card"><h4>② 大跳变防错</h4><p>主体被遮挡、失锁、突然切背景，测量值会“跳一下”。这时硬预判会把镜头甩飞，所以要清零重来。</p></div>
+</div>
+
+<p>代价也在这里：<b>主体真的在加速时，它也可能被当成“不可信”而清掉预测</b>，于是慢半拍。这就是“稳”和“快”的取舍。</p>
+
+<h2 id="video">六、放到视频里，是什么感觉</h2>
+
+<ul>
+  <li><b>匀速走：</b>门限 20 也能跟得不错，只是略滞后；</li>
+  <li><b>走走停停：</b>每次停下再起步，预测会被清一次，画面会“顿一下”；</li>
+  <li><b>突然加速/拐弯：</b>最容易看出差距——镜头像“追不上”，其实是预判被门限拦住了；</li>
+  <li><b>被遮挡又出现：</b>清零是对的，否则镜头会甩到背景去。</li>
+</ul>
+
+<div class="card warn">
+  <h4>先确认一件事</h4>
+  <p>速度门只作用于 <b>AF-C 的预测</b>。如果你拍的是<b>全画幅 1080p 50/60</b>（h=2，没有相位数据），AF 根本走的是 DFD，<b>改速度门没有任何效果</b>。先确认档位，再谈调参。</p>
+</div>
+
+<h2 id="tune">七、想调的话：20 → 10，别一步到 5</h2>
+
+<table>
+  <tr><th>做法</th><th>预期</th><th>风险</th></tr>
+  <tr><td><b>20 → 10</b>（三个 u16 一起，<code>14 00</code> → <code>0a 00</code>）</td><td>慢速/变速主体更早进预测，滞后下降</td><td>过冲、拉风箱、马达发热；幅度需实测</td></tr>
+  <tr><td>20 → 5</td><td>更激进</td><td><b>不建议</b>：S1R2 有 ×1/2/4 倍率块兜底，S5M2X 没有，全状态固定 5 会比 S1R2 还猛</td></tr>
+  <tr><td>改其它邻近参数</td><td>—</td><td>别混：<code>+0x5C60/62/64</code>（500/1500/2500，三级距离门）和 <code>+0x5C80/82</code>（5/3，回差）是另外两组，语义未完全钉死</td></tr>
+</table>
+
+<p><b>做法要求：</b>单变量 A/B——改前记录同场景的“顿挫/失锁”次数，改后对比；失败写回。改 eep 有风险，先在模拟器用 RAM 补丁验证更安全。</p>
+
+<h2 id="honest">八、证据边界（哪些是实的，哪些是猜的）</h2>
+
+<table>
+  <tr><th>结论</th><th>等级</th><th>说明</th></tr>
+  <tr><td>eep 三值为 20/20/20、由 <code>[x0+0x24B]</code> 选档</td><td>◆ 实</td><td>eep 直读 + 反汇编</td></tr>
+  <tr><td>S1R2 为 5/5/5 且有 ×1/2/4 倍率块</td><td>◆ 实</td><td>函数逐条比对</td></tr>
+  <tr><td>滤波状态 0..200 钳位、存 <code>+0xDC/0xDD</code></td><td>◆ 实</td><td>反汇编</td></tr>
+  <tr><td>“超门就清预测状态”的精确语义</td><td>◇ 推断</td><td>239/381 的判读；方向与幅度仍需真机/模拟器验证</td></tr>
+  <tr><td>降到 10 的收益幅度</td><td>○ 未测</td><td>只有方向可定，幅度必须 A/B</td></tr>
+  <tr><td>本页动画的“跟车”行为</td><td>示意</td><td>简化模型，只演示趋势，不是固件数值复刻</td></tr>
+</table>
+
+<h2 id="one">九、一页纸</h2>
+
+<blockquote>
+<p><b>速度门 = AF-C 预测的“信任门槛”。</b></p>
+<p>Δ 太小 → 不预判（当噪声）；Δ 合适 → 信，按速度预判；Δ 太大 → 清零重来（遮挡/跳变）。</p>
+<p>S5M2X 是 <b>20/20/20</b>，三档同值、没有倍率块 → <b>稳但慢</b>；S1R2 是 <b>5/5/5 + ×1/2/4</b> → 快而不乱。</p>
+<p>它只管预测，<b>不管有没有 PD</b>。没有相位的档位改它没用。想快一点，<b>20 → 10</b>，单变量验证，别一步到 5。</p>
+</blockquote>
+
+<footer>
+  <p><span class="pill">◆ 代码/EEP 实证</span><span class="pill">◇ 推断</span><span class="pill">○ 未测</span></p>
+  <p>依据：报告 02（照片链路）、03（视频链路）、12 / 12a（优化方案与补丁可行性）、239 / 330 / 381。数值以 S5M2X V2.7 eep 与 compress_pr 反汇编为准。</p>
+  <p>本文是通俗版，不替代报告里的地址级细节。S9 相关内容仅本地，不入本文。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var cv = document.getElementById('sim');
+  var ctx = cv.getContext('2d');
+  var W = 640, H = 320, DPR = 1;
+
+  function resize(){
+    var r = cv.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(320, Math.floor(r.width));
+    H = 320;
+    cv.width = Math.floor(W * DPR);
+    cv.height = Math.floor(H * DPR);
+    cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  var WIN = 6;          // 显示最近 6 秒
+  var AF_DT = 0.05;     // AF 每 50ms 一次
+  var clamp = function(v, a, b){ return v < a ? a : (v > b ? b : v); };
+
+  var gate = 20;
+  var running = true;
+  var S = {
+    t: 0, d: 30, L: 30, vEst: 0, errPrev: 0,
+    stalls: 0, jumps: 0, rev: 0, lastStep: 0,
+    afAcc: 0, hist: []
+  };
+
+  var el = {
+    play: document.getElementById('btnPlay'),
+    reset: document.getElementById('btnReset'),
+    gate: document.getElementById('gate'),
+    gateVal: document.getElementById('gateVal'),
+    mLag: document.getElementById('mLag'),
+    mStall: document.getElementById('mStall'),
+    mJump: document.getElementById('mJump'),
+    mOver: document.getElementById('mOver')
+  };
+
+  function reset(){
+    S.t = 0; S.d = 30; S.L = 30; S.vEst = 0; S.errPrev = 0;
+    S.stalls = 0; S.jumps = 0; S.rev = 0; S.lastStep = 0;
+    S.afAcc = 0; S.hist = [];
+    // 预热 2.4 秒：让图表一打开就有内容，而不是从空白开始
+    for (var i = 0; i < 144; i++) step(1 / 60);
+    S.stalls = 0; S.jumps = 0; S.rev = 0; S.lastStep = 0;
+    hud();
+  }
+
+  function noise(t){
+    return 0.22 * Math.sin(t * 13.1) + 0.12 * Math.sin(t * 47.7);
+  }
+
+  function subjectVel(t){
+    var c = t % 6;
+    if (c < 1.6) return 10;     // 匀速靠近
+    if (c < 2.4) return 0;      // 停一下
+    if (c < 4.2) return 60;     // 突然加速跑远
+    if (c < 4.7) return -12;    // 回身
+    return 0;
+  }
+
+  function afStep(){
+    var trueErr = S.d - S.L;
+    var err = trueErr + noise(S.t);
+    var delta = err - S.errPrev;
+    S.errPrev = err;
+
+    var g = gate / 20;
+    var dead = 0.30 * g;        // 太小：不预判
+    var jump = 3.2 * g;         // 太大：清零
+    var gain = clamp(0.35 + (30 - gate) / 25, 0.35, 1.35);
+    var step = 0;
+
+    if (Math.abs(delta) < dead){
+      if (Math.abs(trueErr) > 0.8) S.stalls++;
+    } else if (Math.abs(delta) > jump){
+      S.jumps++;
+      S.vEst = 0;
+      step = clamp(trueErr * 0.25, -1.2, 1.2);
+    } else {
+      var vMeas = delta / AF_DT;
+      S.vEst = S.vEst * 0.6 + vMeas * 0.4;
+      step = clamp(trueErr * gain + S.vEst * AF_DT * 0.8, -1.2, 1.2);
+    }
+
+    if (S.lastStep !== 0 && step !== 0 && step * S.lastStep < 0) S.rev++;
+    if (step !== 0) S.lastStep = step;
+    S.L = clamp(S.L + step, 2, 98);
+  }
+
+  function step(dt){
+    S.t += dt;
+    S.d += subjectVel(S.t) * dt;
+    if (S.d > 96) S.d = 96;
+    if (S.d < 4) S.d = 4;
+
+    S.afAcc += dt;
+    while (S.afAcc >= AF_DT){ S.afAcc -= AF_DT; afStep(); }
+
+    S.hist.push({ t: S.t, d: S.d, L: S.L });
+    if (S.hist.length > 1400) S.hist.shift();
+    hud();
+  }
+
+  function hud(){
+    el.mLag.textContent = Math.abs(S.d - S.L).toFixed(1);
+    el.mStall.textContent = S.stalls;
+    el.mJump.textContent = S.jumps;
+    el.mOver.textContent = S.rev;
+  }
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    var padL = 48, padR = 18, padT = 18, padB = 34;
+    var cw = W - padL - padR;
+    var ch = H - padT - padB;
+    var t0 = Math.max(0, S.t - WIN);
+    var t1 = Math.max(0.6, S.t);
+    var xOf = function(t){ return padL + ((t - t0) / (t1 - t0)) * cw; };
+    var yOf = function(v){ return padT + (1 - v / 100) * ch; };
+
+    // 背景
+    ctx.fillStyle = '#fffdf8';
+    ctx.fillRect(0, 0, W, H);
+
+    // 网格
+    ctx.strokeStyle = '#e9e3d5';
+    ctx.lineWidth = 1;
+    for (var v = 0; v <= 100; v += 25){
+      var y = yOf(v);
+      ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + cw, y); ctx.stroke();
+      ctx.fillStyle = '#8a8578';
+      ctx.font = '11px ui-monospace, Consolas, monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(String(v), padL - 8, y + 4);
+    }
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#8a8578';
+    ctx.fillText('焦点位置', padL, padT - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText('时间 →', padL + cw, H - 10);
+
+    // 差距带
+    var hist = S.hist;
+    if (hist.length > 1){
+      ctx.beginPath();
+      var first = true;
+      for (var i = 0; i < hist.length; i++){
+        var p = hist[i];
+        if (p.t < t0) continue;
+        var x = xOf(p.t);
+        if (first){ ctx.moveTo(x, yOf(p.d)); first = false; }
+        else ctx.lineTo(x, yOf(p.d));
+      }
+      for (var j = hist.length - 1; j >= 0; j--){
+        var q = hist[j];
+        if (q.t < t0) continue;
+        ctx.lineTo(xOf(q.t), yOf(q.L));
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(201,194,178,0.45)';
+      ctx.fill();
+    }
+
+    // 主体线
+    ctx.beginPath();
+    ctx.strokeStyle = '#0b6e4f';
+    ctx.lineWidth = 2.5;
+    var started = false;
+    for (var a = 0; a < hist.length; a++){
+      var pa = hist[a];
+      if (pa.t < t0) continue;
+      var xa = xOf(pa.t), ya = yOf(pa.d);
+      if (!started){ ctx.moveTo(xa, ya); started = true; }
+      else ctx.lineTo(xa, ya);
+    }
+    ctx.stroke();
+
+    // 镜头线
+    ctx.beginPath();
+    ctx.strokeStyle = '#b3541e';
+    ctx.lineWidth = 2.5;
+    ctx.setLineDash([7, 5]);
+    var st2 = false;
+    for (var b = 0; b < hist.length; b++){
+      var pb = hist[b];
+      if (pb.t < t0) continue;
+      var xb = xOf(pb.t), yb = yOf(pb.L);
+      if (!st2){ ctx.moveTo(xb, yb); st2 = true; }
+      else ctx.lineTo(xb, yb);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 当前点
+    var nowX = xOf(Math.min(S.t, t1));
+    ctx.beginPath();
+    ctx.arc(nowX, yOf(S.d), 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#0b6e4f';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(nowX, yOf(S.L), 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = '#b3541e';
+    ctx.fill();
+
+    // 右上角门限
+    ctx.fillStyle = '#5b6570';
+    ctx.font = '12px ui-monospace, Consolas, monospace';
+    ctx.textAlign = 'right';
+    ctx.fillText('速度门 ' + gate, padL + cw, padT + 4);
+  }
+
+  var last = performance.now();
+  function loop(now){
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (running) step(dt);
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  el.gate.addEventListener('input', function(){
+    gate = parseInt(el.gate.value, 10) || 20;
+    el.gateVal.textContent = String(gate);
+    for (var k = 0; k < preset.length; k++) preset[k].classList.remove('on');
+  });
+
+  var preset = document.querySelectorAll('button[data-g]');
+  for (var i = 0; i < preset.length; i++){
+    preset[i].addEventListener('click', function(ev){
+      var g = parseInt(ev.currentTarget.getAttribute('data-g'), 10);
+      gate = g;
+      el.gate.value = String(g);
+      el.gateVal.textContent = String(g);
+      for (var k = 0; k < preset.length; k++) preset[k].classList.remove('on');
+      ev.currentTarget.classList.add('on');
+    });
+  }
+
+  el.play.addEventListener('click', function(){
+    running = !running;
+    el.play.textContent = running ? '暂停' : '播放';
+    el.play.classList.toggle('on', running);
+  });
+
+  el.reset.addEventListener('click', reset);
+  window.addEventListener('resize', function(){ resize(); });
+  resize();
+  reset();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
+
+

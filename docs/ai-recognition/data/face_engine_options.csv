@@ -1,0 +1,7 @@
+﻿route,model,input,slot,latency_ms_per_face,workload,risk,verdict,confidence,evidence
+V5 RAM 补丁（PoC）,112x112 MobileFaceNet int8 (VPMN 0x1000E/target 0x84),112x112 NV12 或 RGB（模型内预处理）,无 flash 槽；NBG 放 DRAM，劫持加载/调用,1.0-2.0,低（2-4 人日）,低（断电即失；需代码注入）,PoC 首选,◇,本篇 §1.4/§8；work/acuity deliverable
+V1 复用 7th 槽,112x112 MobileFaceNet int8，文件名沿用 hm_d_nw_7th,112x112 NV12/RGB,"hm_d_nw_7th（0x160000=1,441,792 B）",1.0-2.0,中（模型+选择逻辑补丁+UPD 重打包）,中（Airplane 主体识别失效；安装需 policy=1）,机内量产首选（若必须机内）,◇,本篇 §1.3/§1.4；173 §4.1；223 §3
+V2 新增第 59 组件,同上,同上,新 NAND 区 + 第 8 加载项,1.0-2.0,高（TOC 重排+签名+NAND+代码）,高（TOC 溢出 0x20 B；名字表无 handler 静默跳过；签名必坏）,不推荐,◆（结构）/◇（效果）,本篇 §1.2；223 §3.2；0x7D1E8C-0x7D20D0
+V3 XM6/PFID 栈,在 CEVA CDNN 上加识别头,Y8（PFID 现有）,复用 hm_d_ddr（3 MB）的一部分,未知（CEVA 工具链 NDA）,未知/高,高（PFID 只有 3 个 API，无 feature 输出；闭源）,不推荐,○,480 §3；472 §9
+V4 Linux/A53,MobileFaceNet ONNX，A53 1 核,取帧（HDMI/UVC/共享内存）,rootfs（Linux 侧）,100-250,中（2-4 人月）,中（无 NPU、取帧跨 RTOS/Linux、实时性）,仅离线 PoC,◇,484 §3；473 §1.2
+E 外挂（范围外对照，484 已暂停）,ArcFace/MobileFaceNet 主机侧,HDMI/UVC 1080p,无,60-120 端到端（10 Hz）,低（3-5 人日 demo）,低（不碰固件；外挂延迟/遮挡）,今天就能验证认人是否改善 AF,◇,484 §3；480 §14 E1

@@ -1,0 +1,9 @@
+domain,model,classes,class_semantics,min_images,typical_images,min_boxes,typical_boxes,parts,evidence,notes
+animal,1st nanodetanimal4class,4,身体 + 鸟 + 犬科 + 猫科（◇）,8000,30000,12000,60000,身体；眼部/身体（可选）,○,鸟是最长尾；需要高分辨率裁剪/近景
+human,2nd nanodethuman2classprecision,2,身体 + 头/脸（◇）,20000,80000,40000,200000,眼部/面部/身体；眼部/面部,○,人最多；遮挡/背对/口罩/多画幅
+eye_face,3rd nanodetABeye,2,眼 + 脸，或人眼 + 动物眼（○）,5000,20000,8000,40000,眼/脸小目标,○,需要基于检测框的二次裁剪，不能只靠 320×256 全图
+car,4th nanodettrain（原 carglass）,3,整车 + 主要部位 + 第三部位（◇）,8000,30000,12000,60000,整车；主要部位优先,○,赛车/街车/玻璃/驾驶员；3 类语义未定
+motorcycle,5th nanodettrain（原 bikenega1000）,2,整车 + 头盔（◇）,5000,15000,8000,30000,整车；头盔优先,○,头盔是小目标
+train,6th nanodettrain,2,首节车厢 + 主要部位（◇）,3000,10000,5000,20000,首节车厢；主要部位优先,○,长尾；远景/站台/运动模糊
+airplane,7th nanodettrain,2,机身 + 机头（◇）,3000,10000,5000,20000,机身；机头优先,○,长尾；天空/机场背景
+TOTAL,7 个模型（去重）,17,6 类主体 + 12 部位,50000,200000,90000,500000,框 + 部位,○,同一张图可标多个域；实际数据量可能落在区间内

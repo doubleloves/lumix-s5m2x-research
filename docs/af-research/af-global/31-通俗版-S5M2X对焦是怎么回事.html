@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S5M2X 的对焦到底是怎么回事 · 通俗版 v3</title>
+<style>
+  :root{--bg:#f7f5ef;--paper:#fffdf8;--ink:#1f2328;--muted:#5b6570;
+    --accent:#0b6e4f;--accent2:#b3541e;--line:#e3ddcf;--code:#f0ece2;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Noto Serif SC","Songti SC","Source Han Serif SC",Georgia,serif;
+    line-height:1.85;font-size:17px}
+  .wrap{max-width:880px;margin:0 auto;padding:48px 28px 96px}
+  header{border-bottom:3px double var(--line);padding-bottom:28px;margin-bottom:30px}
+  h1{font-size:2.1rem;line-height:1.35;margin:0 0 10px}
+  .sub{color:var(--muted);font-size:1rem}
+  .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.72rem;
+    padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  h2{font-size:1.42rem;margin:50px 0 14px;padding-left:12px;border-left:5px solid var(--accent)}
+  h3{font-size:1.1rem;margin:26px 0 8px;color:var(--accent)}
+  p{margin:10px 0}
+  .lead{font-size:1.08rem}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:16px 20px;margin:16px 0}
+  .card h4{margin:0 0 6px;font-size:1rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:700px){.grid{grid-template-columns:1fr}}
+  .kicker{font-size:.78rem;letter-spacing:2px;color:var(--accent2);margin-bottom:4px}
+  blockquote{margin:18px 0;padding:12px 18px;background:#f1ede2;
+    border-left:4px solid var(--accent2);border-radius:0 8px 8px 0}
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.94rem}
+  th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+  th{background:#efe9db;font-weight:600}
+  code{background:var(--code);padding:1px 6px;border-radius:4px;
+    font-family:ui-monospace,Consolas,monospace;font-size:.88em}
+  .fig{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:14px;margin:22px 0;overflow:auto}
+  .fig figcaption{font-size:.85rem;color:var(--muted);margin-top:8px;text-align:center}
+  .num{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+  .warn{background:#fdf1e7;border-left-color:#b3541e}
+  .ok{background:#eaf4ee;border-left-color:#0b6e4f}
+  .toc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 20px;margin:24px 0}
+  .toc a{color:var(--accent);text-decoration:none;margin-right:14px;white-space:nowrap;font-size:.92rem}
+  .toc a:hover{text-decoration:underline}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:.78rem;color:var(--muted);margin:0 6px 6px 0}
+  @media print{body{background:#fff}.wrap{padding:0}.card,.fig{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">LUMIX DC-S5M2X · 对焦研究 · 通俗版 v3</div>
+  <h1>S5M2X 的对焦，到底是怎么回事<span class="tag">1080p 与 AI 各有独立版块</span></h1>
+  <p class="sub">把 30 多份技术报告压成一条故事线：按下快门之后发生什么、1080p 为什么没有相位、AI 识别强在哪弱在哪、以及能怎么改。</p>
+</header>
+
+<nav class="toc">
+  <a href="#q">一分钟</a><a href="#schools">三大门派</a><a href="#pipe">流水线</a>
+  <a href="#p1080">1080p 专版</a><a href="#ai">AI 专版</a><a href="#video">视频为什么慢</a>
+  <a href="#compare">三家对比</a><a href="#opt">优化四层</a><a href="#honest">证据边界</a><a href="#one">一页纸</a>
+</nav>
+
+<h2 id="q">⓪ 一分钟版</h2>
+<div class="grid">
+  <div class="card"><h4>对焦是什么</h4><p>测距离 + 推镜头。三派：相位（测距仪）、反差（爬山）、DFD（比较两种模糊）。</p></div>
+  <div class="card"><h4>松下的策略</h4><p><b>相位优先</b>；光圈太小或没有相位数据，才退回 DFD（要两帧）。</p></div>
+  <div class="card"><h4>1080p 之谜</h4><p>全画幅 60/50/120 的 h=2 把左右半像素先相加，相位没了；APS-C/像素等倍 h=1，所以有。</p></div>
+  <div class="card"><h4>AI 的角色</h4><p>只负责“对谁”：检测人/动物/车 → 13×5 粗筛 → AF 区；不参与相位计算。</p></div>
+</div>
+<p><b>AI 的差距在三条线</b>：硬件（有没有专用 NPU/AI 单元）、算法（模型+量化+跟踪）、实际能力（类别/眼控/遮挡/低光）。</p>
+
+<h2 id="schools">一、三大门派：相位、反差、DFD</h2>
+<h3>相位（PDAF）：像两只眼睛</h3>
+<p>传感器上有一批特殊像素，分成“左眼/右眼”。同一个点，左右眼看到的图会错开；错开多少、往哪边错，直接算出“还差多远、往哪推”。一次测量就知道方向，快；但光圈太小、光线太暗时信号弱。</p>
+<p>S5M2X 的相位不是“779 个对焦点”，而是 <span class="num">41×19 = 779</span> 个<b>统计格</b>：每格统计一次相位。格子是测距采样点，不是你能选的对焦框。</p>
+
+<h3>反差（CDAF）：爬山</h3>
+<p>不断推镜头，看对比度什么时候最高。通用，但必须“试走”，慢，会拉风箱。</p>
+
+<h3>DFD：比较“两种模糊”</h3>
+<p>让镜头在两个稍不同的位置各拍一张，比较模糊的程度和形状，反推“差多远”。精度可以很高，但<b>至少要两帧</b>；物体一动、光一变就不准。</p>
+
+<blockquote><b>一句话：</b>相位是测距仪，反差是爬山，DFD 是猜距离。松下：能相位就相位，不行才 DFD，最后用 DFD 修残差。</blockquote>
+
+<h2 id="pipe">二、按下快门之后：一条流水线</h2>
+
+<figure class="fig">
+<svg viewBox="0 0 820 240" width="100%" role="img" aria-label="对焦流水线">
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#0b6e4f"/></marker></defs>
+  <g font-family="sans-serif" font-size="13" fill="#1f2328">
+    <rect x="8" y="40" width="118" height="52" rx="8" fill="#eaf4ee" stroke="#0b6e4f"/>
+    <text x="67" y="62" text-anchor="middle">半按快门</text><text x="67" y="80" text-anchor="middle" font-size="11" fill="#5b6570">按键线程</text>
+    <rect x="156" y="40" width="128" height="52" rx="8" fill="#fffdf8" stroke="#0b6e4f"/>
+    <text x="220" y="62" text-anchor="middle">帧任务（每帧）</text><text x="220" y="80" text-anchor="middle" font-size="11" fill="#5b6570">帧作业调度器</text>
+    <rect x="314" y="40" width="128" height="52" rx="8" fill="#fffdf8" stroke="#0b6e4f"/>
+    <text x="378" y="62" text-anchor="middle">AF 状态机</text><text x="378" y="80" text-anchor="middle" font-size="11" fill="#5b6570">对谁/对哪</text>
+    <rect x="472" y="40" width="148" height="52" rx="8" fill="#fffdf8" stroke="#0b6e4f"/>
+    <text x="546" y="62" text-anchor="middle">测距</text><text x="546" y="80" text-anchor="middle" font-size="11" fill="#5b6570">相位 / DFD / 反差</text>
+    <rect x="650" y="40" width="150" height="52" rx="8" fill="#eaf4ee" stroke="#0b6e4f"/>
+    <text x="725" y="62" text-anchor="middle">镜头走步</text><text x="725" y="80" text-anchor="middle" font-size="11" fill="#5b6570">马达 + 回读</text>
+    <path d="M126 66 H154" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M284 66 H312" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M442 66 H470" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M620 66 H648" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M725 92 V132 H220 V94" stroke="#b3541e" stroke-width="2" fill="none" stroke-dasharray="6 4" marker-end="url(#ar)"/>
+    <text x="470" y="152" text-anchor="middle" font-size="12" fill="#b3541e">下一帧再测，直到“到位 + 状态=6”</text>
+    <text x="8" y="200" font-size="12" fill="#5b6570">AF 不在按键中断里直接跑；半按只是改几个状态字节。</text>
+    <text x="8" y="222" font-size="12" fill="#5b6570">AF 帧走“帧作业调度器”，不是邮箱；邮箱那条线是设 AF 点/回调用。</text>
+  </g>
+</svg>
+<figcaption>图 1 · 对焦是一条每帧跑一次的流水线</figcaption>
+</figure>
+
+<h3>光圈门：为什么 F9 之后不爱用相位</h3>
+<p>相位信号强度和光圈有关。光圈收小、进光少，“左右眼”信噪比变差。松下设门：默认 <b>F8.0</b> 以内才建相位区，特殊镜头/模式放宽到 <b>F18.0</b>，超过退回 DFD。</p>
+<p>这不是“DFD 优先”，恰恰相反：<b>能相位就相位，门不过才 DFD</b>。</p>
+
+<h2 id="p1080">三、【独立版块】1080p 全解</h2>
+
+<h3>3.1 一张表看懂 1080p 各档</h3>
+<table>
+  <tr><th>档位</th><th>读出（eSM→SDM）</th><th>分辨率 / h</th><th>相位</th><th>说明</th></tr>
+  <tr><td><b>全画幅 1080p59.94/50/48/120</b></td><td>eSM42 → SDM18</td><td>3042×1718，<b>h=2</b></td><td><b>无</b></td><td>左右半像素片内相加，相位归零</td></tr>
+  <tr><td><b>APS-C 1080p59.94</b></td><td>eSM30 → SDM13</td><td>4164×2348，<b>h=1</b></td><td><b>有</b></td><td>与 APS-C 4K60 共用读出</td></tr>
+  <tr><td><b>像素等倍 1080p59.94</b></td><td>eSM66 → SDM13</td><td>4164×2348，<b>h=1</b></td><td><b>有</b></td><td>裁切 3.16×</td></tr>
+  <tr><td>S9 1080p60（本地对照）</td><td>eSM45 → SDM24</td><td>6084×1138，<b>h=1</b></td><td><b>有</b></td><td>同代 h=1 的旁证</td></tr>
+</table>
+
+<h3>3.2 为什么 h=2 会“杀死”相位</h3>
+<figure class="fig">
+<svg viewBox="0 0 820 280" width="100%" role="img" aria-label="h=1 与 h=2">
+  <g font-family="sans-serif" font-size="13" fill="#1f2328">
+    <text x="24" y="26" font-weight="600">h = 1（APS-C / 像素等倍）</text>
+    <rect x="34" y="42" width="60" height="30" fill="#cfe6da" stroke="#0b6e4f"/><text x="64" y="62" text-anchor="middle" font-size="11">L</text>
+    <rect x="94" y="42" width="60" height="30" fill="#f3d9c8" stroke="#b3541e"/><text x="124" y="62" text-anchor="middle" font-size="11">R</text>
+    <rect x="164" y="42" width="60" height="30" fill="#cfe6da" stroke="#0b6e4f"/><text x="194" y="62" text-anchor="middle" font-size="11">L</text>
+    <rect x="224" y="42" width="60" height="30" fill="#f3d9c8" stroke="#b3541e"/><text x="254" y="62" text-anchor="middle" font-size="11">R</text>
+    <text x="304" y="62" font-size="12" fill="#0b6e4f">左右分开 → 有相位差</text>
+
+    <text x="24" y="112" font-weight="600">h = 2（全画幅 1080p60）</text>
+    <rect x="34" y="128" width="120" height="30" fill="#e6e0d2" stroke="#8a8375"/><text x="94" y="148" text-anchor="middle" font-size="11">L + R 相加</text>
+    <rect x="154" y="128" width="120" height="30" fill="#e6e0d2" stroke="#8a8375"/><text x="214" y="148" text-anchor="middle" font-size="11">L + R 相加</text>
+    <text x="304" y="148" font-size="12" fill="#b3541e">片内先相加 → 相位差 = 0</text>
+
+    <line x1="24" y1="186" x2="790" y2="186" stroke="#e3ddcf"/>
+    <text x="24" y="212" font-size="12" fill="#5b6570">全画幅 1080p60：eSM42 → SDM18（3042×1718，h=2）→ 无 PD</text>
+    <text x="24" y="234" font-size="12" fill="#5b6570">APS-C 1080p60：eSM30 → SDM13（4164×2348，h=1）→ 有 PD，裁 1.46×</text>
+    <text x="24" y="256" font-size="12" fill="#5b6570">全画幅 4K60：需 3422 行，TG 只给 2600 行周期 → 物理不可能</text>
+  </g>
+</svg>
+<figcaption>图 2 · h=2 把“左右眼”平均掉了；这不是软件开关</figcaption>
+</figure>
+
+<blockquote><b>所以：</b>不是软件把 PDAF 关了，是传感器先把左右眼平均掉了。AF 代码全篇 0 处读“当前读出模式”，只认“这一帧有没有相位数据”。</blockquote>
+
+<h3>3.3 为什么 APS-C 反而有</h3>
+<p>APS-C 1080p60 走 <b>eSM30 → SDM13（h=1）</b>，和 APS-C 4K60 同一档。传感器没做水平合并，相位自然保留。<b>全画幅是“省带宽把相位加没了”，APS-C 是“裁画幅但保住相位”。</b></p>
+
+<h3>3.4 1080p 与 4K 的关系</h3>
+<p>4K30 全画幅有相位（h=1）；4K60 全画幅物理不可能（3422 vs 2600 行）；4K60 APS-C 有相位（2348 行塞得下）。所以“4K60 只能 APS-C”和“1080p60 想有相位也要 APS-C”，是同一个读出约束。</p>
+
+<h3>3.5 三条补救路线</h3>
+<div class="grid">
+  <div class="card ok"><h4>① 切 APS-C（零风险）</h4><p>拿回相位，代价 1.46× 裁切。最推荐。</p></div>
+  <div class="card ok"><h4>② 切像素等倍（零风险）</h4><p>拿回相位，代价 3.16× 裁切；适合长焦/特写。</p></div>
+</div>
+<div class="card"><h4>③ h=1 全画幅新档（研究级）</h4><p>SDM10 改成 16:9 h=1，录制已能跑通 1920×1080；但<b>取景只显示左半</b>，未产品化。</p></div>
+<div class="card warn"><h4>④ mode23 补丁（不推荐）</h4><p>能给 h=1 60p，但输出 3:2，下游压扁 15.3%，录制路不一定跟着走。</p></div>
+
+<h3>3.6 三个常见误区</h3>
+<p>❌ “1080p 数据量小，所以更容易有相位”——错，决定相位的是 <b>h</b>。<br>
+❌ “软件把 PDAF 关了”——错，AF 层没有“按模式关 PDAF”的代码。<br>
+❌ “APS-C 有相位是因为算法不同”——错，同一套 AF，读出档不同。</p>
+
+<h2 id="ai">四、【独立版块】AI 识别与主体跟踪</h2>
+
+<h3>4.1 AI 只负责“对谁”</h3>
+<p>对焦分两步：<b>对谁</b>（主体选择）和<b>对准</b>（测距+驱动）。AI 只负责前者：找脸/眼/人/动物/车，给出框；测距仍靠相位/DFD/反差。</p>
+
+<h3>4.2 硬件：三家各自拿什么跑识别</h3>
+<table>
+  <tr><th></th><th>松下 S5M2X</th><th>索尼 α7III</th><th>尼康 Z6/Z8</th></tr>
+  <tr><td><b>主 SoC</b></td><td>Socionext SC2006B（M20V）</td><td>BIONZ X（CXD90045）</td><td>EXPEED 6（Z6/Z6II）；EXPEED 7（Z8，AArch64）</td></tr>
+  <tr><td><b>识别载体</b></td><td><b>Vivante VIP NPU + CEVA-XM6 DSP</b>；7 个 VPMN 模型（1.44 MB/个）+ reid；CDNN + hudet</td><td>本地固件<b>未见专用 NPU/AI 单元</b>；人脸/眼检测 + 跟踪算法；新机型（A7M4/A7R5/A1 II）有<b>专用 AI 单元</b>【公开】</td><td>本地<b>未见独立 AI 单元</b>；主体检测/3D 跟踪在 EXPEED 上</td></tr>
+  <tr><td><b>运行方式</b></td><td>按 AF 帧触发，NPU 不常开</td><td>持续取景 + 检测/跟踪</td><td>任务/取景驱动</td></tr>
+  <tr><td><b>证据级</b></td><td>模型/管线/地址 ◆</td><td>符号/函数/串 ◆；“无 NPU”是负证据 ◇</td><td>任务/串/函数部分 ◆</td></tr>
+</table>
+<blockquote><b>硬件代差</b>：索尼新机型的专用 AI 单元、尼康 EXPEED 7 的算力，不是“一段可移植代码”。松下的 NPU 是“按 AF 帧触发”，不是常开协处理器。</blockquote>
+
+<h3>4.3 算法：各自怎么“找主体”</h3>
+
+<h4>松下 S5M2X</h4>
+<figure class="fig">
+<svg viewBox="0 0 820 210" width="100%" role="img" aria-label="松下 AI 识别流水线">
+  <defs><marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+    <path d="M0,0 L8,3 L0,6 Z" fill="#0b6e4f"/></marker></defs>
+  <g font-family="sans-serif" font-size="12" fill="#1f2328">
+    <rect x="8" y="40" width="112" height="54" rx="8" fill="#eaf4ee" stroke="#0b6e4f"/>
+    <text x="64" y="62" text-anchor="middle">320×256</text><text x="64" y="80" text-anchor="middle" font-size="10" fill="#5b6570">NV12 画面</text>
+    <rect x="146" y="40" width="128" height="54" rx="8" fill="#fffdf8" stroke="#0b6e4f"/>
+    <text x="210" y="62" text-anchor="middle">7 个 VPMN</text><text x="210" y="80" text-anchor="middle" font-size="10" fill="#5b6570">+ reid / CDNN</text>
+    <rect x="300" y="40" width="128" height="54" rx="8" fill="#fffdf8" stroke="#0b6e4f"/>
+    <text x="364" y="62" text-anchor="middle">≤ 39 个框</text><text x="364" y="80" text-anchor="middle" font-size="10" fill="#5b6570">12 B / 个</text>
+    <rect x="454" y="40" width="128" height="54" rx="8" fill="#fffdf8" stroke="#0b6e4f"/>
+    <text x="518" y="62" text-anchor="middle">13×5 量化</text><text x="518" y="80" text-anchor="middle" font-size="10" fill="#5b6570">中心 (6,2)</text>
+    <rect x="608" y="40" width="112" height="54" rx="8" fill="#fffdf8" stroke="#0b6e4f"/>
+    <text x="664" y="62" text-anchor="middle">AF 区</text><text x="664" y="80" text-anchor="middle" font-size="10" fill="#5b6570">779 格</text>
+    <rect x="736" y="40" width="76" height="54" rx="8" fill="#eaf4ee" stroke="#0b6e4f"/>
+    <text x="774" y="62" text-anchor="middle">相位</text><text x="774" y="80" text-anchor="middle" font-size="10" fill="#5b6570">/DFD</text>
+    <path d="M120 67 H144" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar2)"/>
+    <path d="M274 67 H298" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar2)"/>
+    <path d="M428 67 H452" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar2)"/>
+    <path d="M582 67 H606" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar2)"/>
+    <path d="M720 67 H734" stroke="#0b6e4f" stroke-width="2" marker-end="url(#ar2)"/>
+    <text x="8" y="140" font-size="11" fill="#5b6570">AI 只决定“AF 区”，不参与相位计算；置信度/NMS 在 DSP 内。</text>
+    <text x="8" y="162" font-size="11" fill="#5b6570">13×5 是粗筛层：主体框先落 65 个大格，再映射到 41×19 相位格。</text>
+  </g>
+</svg>
+<figcaption>图 3 · 松下 AI 流水线：7 模型 → ≤39 框 → 13×5 → AF 区</figcaption>
+</figure>
+
+<h4>索尼 α7III</h4>
+<p>人脸/眼检测 + <code>fc_alg_tracking</code> + Human Tracking。眼控四段：FC/AED 检测 → <code>eyePtn</code> 读出图样 → <code>CPafStateEyeStart/EyeFocus</code> 状态 → VDF 画框。AFA 侧 703 个候选槽、693=33×21 的 AF 数组；相位窗口成对 L/R。新机型增加 Real-time Recognition（人/动物/车/飞机）【公开】。</p>
+
+<h4>尼康 Z6/Z8</h4>
+<p><b>3D 跟踪</b>（仅照片）；Z8 主体检测（人/动物/车）。AF 对象 0xC30、环形≤9、每帧取 0..3；<code>[AFObj+0x12C]</code> 相位块、<code>+0x130</code> 模式字段。视频用 Subject-tracking + AF 速度/灵敏度；Z6II 的 token 表里有 <code>/3D-TRACKING</code>，但官方不给——<b>表≠功能</b>。</p>
+
+<h3>4.4 实际识别能力：能认什么、认得多好</h3>
+<div class="card warn"><b>先声明：</b>离线<b>无法测“准确率/召回率”</b>。下表把“能证到的能力”和“体验推断”分开，不把菜单项当实测。</div>
+<table>
+  <tr><th></th><th>松下 S5M2X</th><th>索尼 α7III</th><th>尼康 Z6/Z8</th></tr>
+  <tr><td><b>可识别类别</b></td><td>人/脸/眼/动物/车/摩托/火车/飞机 + 12 部位（菜单 20 项）</td><td>人脸/眼（人）；跟踪可锁任意主体</td><td>Z6/Z6II：人/脸；<b>Z8：人/动物/车</b></td></tr>
+  <tr><td><b>输入/上限</b></td><td>320×256，<b>≤39 框</b></td><td>693 PDAF + 425 反差；703 候选槽</td><td>273 点（Z6）/493（Z8）</td></tr>
+  <tr><td><b>眼控</b></td><td>有眼/部位检测；经 13×5 后小目标易跳</td><td><b>四段眼控</b>，黏性强</td><td>眼部检测；3D 跟踪强</td></tr>
+  <tr><td><b>频率/延迟</b></td><td>按 AF 帧触发；13×5 多一层</td><td>持续检测/跟踪</td><td>任务周期</td></tr>
+  <tr><td><b>强项</b></td><td>类别多、机内模型多、动物/车辆覆盖广</td><td>眼控/追踪黏、主体框直接落 AF 区</td><td>照片 3D 跟踪、Z8 主体类别全</td></tr>
+  <tr><td><b>短板</b></td><td>量化跳、检测频率、低光</td><td>A7III 无专用 AI 单元、类别少</td><td>视频主体跟踪/可调性弱于新索尼</td></tr>
+  <tr><td><b>证据级</b></td><td>菜单/模型/管线 ◆；准确率 ○</td><td>符号/函数/串 ◆；准确率 ○</td><td>任务/串 ◆；Z8 函数语义 ○</td></tr>
+</table>
+
+<p><b>体验上的真实差异</b>（◇，机制+公开反馈，不是实验室数据）：</p>
+<ul>
+  <li><b>人眼</b>：索尼眼控最“黏”；松下能识别人/动物/部位，但眼睛是小目标，13×5 后容易跳。</li>
+  <li><b>动物/车</b>：松下类别覆盖广（20 项菜单），但快速目标受检测频率限制。</li>
+  <li><b>遮挡后找回</b>：索尼/尼康跟踪器更“记得住”；松下靠 af_cont 预测 + 下帧重检。</li>
+  <li><b>低光</b>：AI 置信度下降，三家都退；松下的 DFD 在低光反而有优势。</li>
+</ul>
+
+<h3>4.5 为什么框会跳、会慢</h3>
+<p>① 量化：主体框 → 65 格，边缘/小目标容易跨格跳。② 检测频率：不是每帧都有新结果。③ 遮挡/丢失：要重新检测。④ 低光/逆光：轻量模型置信度掉得快。</p>
+
+<h3>4.6 AI 能怎么优化</h3>
+<div class="grid">
+  <div class="card"><h4>菜单层</h4><p>选对主体类型，关掉不需要的检测，减少误检。</p></div>
+  <div class="card ok"><h4>外部 AI（提升最大）</h4><p>主机取流 → 跟踪 → PTP <code>0x9416</code> 直接下发 AF 点，绕过 13×5。实测 AF 点误差 <b>196 → 4.4 / 1000（约 45×）</b>，OneShot −14%。</p></div>
+  <div class="card warn"><h4>不要改模型内部</h4><p>阈值/NMS 在 DSP 里，静态改不了。</p></div>
+  <div class="card"><h4>视频组合拳</h4><p>外挂 AI + APS-C/像素等倍（先拿回相位）。</p></div>
+</div>
+
+<h2 id="video">五、视频为什么慢：把 1080p 和 AI 合起来看</h2>
+<p>① 没有相位（h=2 档）→ 只能 DFD → 至少两帧。② DFD 只在录制时武装。③ AI 多一层 13×5。④ “半速”其实是仪表盘：被写字段全镜像 3 写 0 读，改了大概率没行为变化。</p>
+<blockquote>视频追焦 = <b>读出（有没有相位）× AI（对谁、多快）× 驱动（镜头跟不跟得上）</b>。</blockquote>
+
+<h2 id="compare">六、三家整体对比（含 AI 硬件/算法/能力）</h2>
+<table>
+  <tr><th>维度</th><th>松下 S5M2X</th><th>索尼 α7III</th><th>尼康 Z6/Z8</th></tr>
+  <tr><td>测距</td><td>相位优先 + DFD 兜底/残差</td><td>相位粗定 + 反差精调</td><td>相位/反差两条 RTOS 任务，结果合并</td></tr>
+  <tr><td>相位</td><td>41×19=779 统计格</td><td>693 点（33×21 数组）</td><td>273（Z6）/493（Z8）</td></tr>
+  <tr><td><b>AI 硬件</b></td><td>NPU（Vivante VIP）+ CEVA-XM6；7 模型</td><td>BIONZ X；无专用 AI 单元（新机型有）</td><td>EXPEED 6/7；无独立 AI 单元证据</td></tr>
+  <tr><td><b>AI 算法</b></td><td>320×256 → 7 模型 → ≤39 → 13×5</td><td>人脸/眼 + fc_alg_tracking + 眼控四段</td><td>3D 跟踪（照片）+ 主体检测（Z8）</td></tr>
+  <tr><td><b>识别类别</b></td><td>人/脸/眼/动物/车/摩托/火车/飞机+12 部位</td><td>人脸/眼；跟踪任意主体</td><td>Z8：人/动物/车</td></tr>
+  <tr><td>跟踪</td><td>af_cont + 速度门 20</td><td>实时追踪 + 眼控</td><td>3D/Subject-tracking</td></tr>
+  <tr><td>驱动</td><td>CSIO8 8B + 镜头表</td><td>E 卡口</td><td>Z 卡口 + AfLensQue</td></tr>
+  <tr><td>视频门控</td><td><b>h=2 无相位、录制半速</b></td><td>保留相位</td><td>保留相位</td></tr>
+  <tr><td>用户可调</td><td>仅 eep（无 AF 速度菜单）</td><td>有 AF 驱动速度</td><td>有 AF 速度/灵敏度（Z8）</td></tr>
+</table>
+
+<p><b>结论</b>：松下的差距一半在“读出”（1080p 没相位），一半在“AI 与调校”（13×5、预测门 20、没滞回、没菜单）。S1R2 证明同一棵源码树可以做得更好。</p>
+
+<h2 id="opt">七、能怎么优化：四层，从稳到险</h2>
+<table>
+  <tr><th>层</th><th>做什么</th><th>收益/代价</th><th>风险</th></tr>
+  <tr><td><b>0 设置</b></td><td>1080p60 切 APS-C/像素等倍；4K60 用 APS-C；静态 AF-S、运动 AF-C；F8 以内；选对主体类型</td><td>立刻拿回相位；裁切</td><td>无</td></tr>
+  <tr><td><b>1 eep</b></td><td>ROI 80→65；预测门 20→10</td><td>背景误拉↓、滞后↓（中等）</td><td>低，可逆；过冲/边缘失 PD</td></tr>
+  <tr><td><b>2 代码</b></td><td><code>0x389764 lsr→nop</code>、2 败 1 胜、S1R2 门控</td><td>不确定；“半速”很可能是空操作</td><td>高；无恢复通道</td></tr>
+  <tr><td><b>3 结构</b></td><td>外部 AI → PTP 下发 AF 点；外置 AI 盒子</td><td>AF 点误差 45×↓；视频“AI+相位”</td><td>体积/延迟</td></tr>
+</table>
+<div class="card ok"><b>建议：</b>先做第 0 层 + 第 1 层（可逆），再用外部 AI 补“指定主体”；代码层只在模拟器/服务模式 RAM 验证，不刷 EEP/UPD。</div>
+
+<h2 id="honest">八、已经拿到的证据，和拿不到的</h2>
+<div class="grid">
+  <div class="card"><h4>拿到的（硬）</h4><p>帧作业投递、光圈门 F8/F18、779 格与 13×5、h=2 根因、47 包/15 机型、索尼 703 候选槽/693=33×21、尼康四任务/0xC30、PTP 13/13 TLV、CSIO8 162 条命令、菜单 70 项/15 落点、7 个 VPMN 模型与 ≤39 检测。</p></div>
+  <div class="card"><h4>拿不到的（要上机/换工具）</h4><p><code>ctx+0xC8</code> 运行期读者、eep bit4 真值、PAS 中断号、全按放行谓词、菜单→模式写入频率、h=1 取景左半、<b>AI 准确率/召回率/延迟</b>。</p></div>
+</div>
+<blockquote class="warn">这一轮最重要的态度：<b>不把“看起来像”写成“就是”</b>。比如 <code>±3</code> 到位判据，一度算错偏移把它否了，后来逐字节复算发现真实存在、只是不完整——已全链路改回并留勘误。</blockquote>
+
+<h2 id="one">九、一页纸总结</h2>
+<div class="card"><h4>给用户</h4><p>拍 1080p60 想要追焦，切 APS-C 或像素等倍；静态 F8 以内、AF 区放中间；主体类型选对；想更强就上外挂 AI。</p></div>
+<div class="card"><h4>给工程师</h4><p>①AF 帧走帧作业 <code>0x4A6D90</code>；②相位有无由读出 h 决定；③<code>ctx+0xC8</code> 没读者；④AI 只决定 AF 区，不参与相位；⑤AI 的硬件/算法/能力要分开评。</p></div>
+<div class="card"><h4>给决策者</h4><p>能改，分层推进：设置立刻可用；eep 可逆、收益中等；代码补丁风险高；大收益在“视频拿回相位 + 外部 AI”。</p></div>
+
+<h2>附：术语表</h2>
+<table>
+  <tr><th>词</th><th>通俗解释</th></tr>
+  <tr><td>PDAF / 相位</td><td>用左右眼的错位直接算距离，快</td></tr>
+  <tr><td>CDAF / 反差</td><td>爬山找最清楚的位置，慢但通用</td></tr>
+  <tr><td>DFD</td><td>比较两种模糊程度猜距离，要两帧</td></tr>
+  <tr><td>779 格</td><td>41×19 个相位统计格，不是对焦框</td></tr>
+  <tr><td>13×5</td><td>主体框先量化到 65 个大格，再到 779 格</td></tr>
+  <tr><td>h=1 / h=2</td><td>传感器水平合并因子；h=2 会把相位加没</td></tr>
+  <tr><td>VPMN</td><td>松下 NPU 上的视觉模型（人/动物/车等）</td></tr>
+  <tr><td>光圈门</td><td>光圈太小就不建相位区，退回 DFD</td></tr>
+  <tr><td>eep</td><td>相机参数存储区；改它可逆</td></tr>
+  <tr><td>无恢复通道</td><td><code>compress_pr</code> 写坏只能靠合法固件盲刷</td></tr>
+</table>
+
+<footer>
+  <p><b>想深入：</b>00-总览 · 07-三家对比 · 12-优化方案 · 12a-补丁可行性 · 29-○清单 · 30-离线证据总结 · 32-AI 实战评估（均在 <code>analysis/af-global/</code>）。</p>
+  <p><span class="pill">证据分级 ◆/◇/○</span><span class="pill">含 S9 引用，本地留存不上传</span><span class="pill">2026-12-06 · v3</span></p>
+</footer>
+
+</div>
+</body>
+</html>

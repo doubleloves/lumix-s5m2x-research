@@ -1,0 +1,38 @@
+﻿slot,slot_base,field,offset,size,abs_va,access,semantics,evidence,confidence
+meta,0x115C0CA98,table base,0x000,0x16C8,0x115C0CA98,r/w,"6 slots x 0x3CC; base literal 95 sites; 0x356D70 ldr x0,[0x3572B8]",0x356D70-0x356D78,A
+meta,0x115C0CA98,slot stride,-,0x3CC,-,-,"stride 0x3CC confirmed by 0x356D74 mov x1,#0x3cc",0x356D74/0x356D78; slot5 +0x163C at 0x321198,A
+meta,ctx+0x8E,current slot index,0x8E,u8,ctx=0x115C0C1E0,r/w,current slot = ctx+0x8E; read 0x356D68; writers 0x31B1D4/0x3211D8/0x32A988/0x32AA08,0x356D68; 0x3211D8; 0x31B1D4,A
+meta,0x115C21A70,area descriptor (NOT the 6-slot table),+0x56/+0x58/+0x45..,-,0x115C21A70,r,"area count +0x56, shape +0x58, rects +0x45..; read by 0x388100; filled by UI/AF path",0x388130/0x388138/0x388188; 287 sec 4.3,A
+field-any,0x115C0CA98+n*0x3CC,rect left,0x340,u16,base+n*0x3CC+0x340,r/w,left edge (PD grid coords),"0x356D7C ldrh w0,[x2,#0x340]; 0x388100 uses +0x45..4c of descriptor",A
+field-any,0x115C0CA98+n*0x3CC,rect right,0x342,u16,base+n*0x3CC+0x342,r/w,right edge,"0x356D84 ldrh w1,[x2,#0x342]",A
+field-any,0x115C0CA98+n*0x3CC,rect top,0x344,u16,base+n*0x3CC+0x344,r/w,top edge,"0x356D8C ldrh w4,[x2,#0x344]",A
+field-any,0x115C0CA98+n*0x3CC,rect bottom,0x346,u16,base+n*0x3CC+0x346,r/w,bottom edge,"0x356D94 ldrh w2,[x2,#0x346]",A
+field-any,0x115C0CA98+n*0x3CC,derived left,0x34C,u16,base+n*0x3CC+0x34C,r/w,derived rect left (2L-R-1),287 sec4.1#3 (0x11CD8E9E0),B
+field-any,0x115C0CA98+n*0x3CC,derived right,0x34E,u16,base+n*0x3CC+0x34E,r/w,derived rect right (L-1),287 sec4.1#3,B
+field-any,0x115C0CA98+n*0x3CC,derived top,0x350,u16,base+n*0x3CC+0x350,r/w,derived rect top,287 sec4.1#3,B
+field-any,0x115C0CA98+n*0x3CC,derived bottom,0x352,u16,base+n*0x3CC+0x352,r/w,derived rect bottom,287 sec4.1#3,B
+field-any,0x115C0CA98+n*0x3CC,clear,0x368,?,base+n*0x3CC+0x368,w,cleared each frame (meaning unknown),287 sec3.2,B
+field-any,0x115C0CA98+n*0x3CC,mask,0x378,u16,base+n*0x3CC+0x378,r,per-slot bitmask used by slot selector: (w0 & mask)==w0 -> keep current,"0x3210D0 ldrh w7,[x4,#0x378]",A
+field-any,0x115C0CA98+n*0x3CC,normalize,0x394/0x395,u8 x2,base+n*0x3CC+0x394/0x395,w,0x3CC record normalization (+0x394 -> +0x395),af-global/01 E7; 355 sec3.5,B
+field-any,0x115C0CA98+n*0x3CC,center,0x738,ptr/u16,base+n*0x3CC+0x738,w,center position computed from rec0 right and rec1 left/top/bottom,287 sec4.1#4 (0x11CDC3B58),B
+field-any,0x115C0CA98+n*0x3CC,mode0,0x040,u16,base+n*0x3CC+0x040,r,mode/geometry field read with slot,"0x356DB8 ldrh w13,[x5,#0x40]",A
+field-any,0x115C0CA98+n*0x3CC,mode1,0x044,u16,base+n*0x3CC+0x044,r,mode/geometry field read with slot,"0x356DAC ldrh w16,[x5,#0x44]",A
+field-any,0x115C0CA98+n*0x3CC,mode2,0x046,u16,base+n*0x3CC+0x046,r,mode/geometry field read with slot,"0x356DB0 ldrh w15,[x5,#0x46]",A
+0,0x115c0ca98,slot base,0x000,-,0x115c0ca98,r/w,slot 0 base = 0x115C0CA98 + 0*0x3CC,0x356D74/0x356D78,A
+0,0x115c0ca98,rect left/right/top/bottom,0x340..0x346,4 x u16,0x115C0CDD8..0x115C0CDDE,r/w,slot 0 rect: left/right/top/bottom,0x356D7C/84/8C/94; 0x321198 slot5 +0x163C,A
+0,0x115c0ca98,derived rect,0x34C..0x352,4 x u16,0x115C0CDE4..0x115C0CDEA,r/w,slot 0 derived rect (expanded/shrunk),287 sec4.1#3,B
+1,0x115c0ce64,slot base,0x000,-,0x115c0ce64,r/w,slot 1 base = 0x115C0CA98 + 1*0x3CC,0x356D74/0x356D78,A
+1,0x115c0ce64,rect left/right/top/bottom,0x340..0x346,4 x u16,0x115C0D1A4..0x115C0D1AA,r/w,slot 1 rect: left/right/top/bottom,0x356D7C/84/8C/94; 0x321198 slot5 +0x163C,A
+1,0x115c0ce64,derived rect,0x34C..0x352,4 x u16,0x115C0D1B0..0x115C0D1B6,r/w,slot 1 derived rect (expanded/shrunk),287 sec4.1#3,B
+2,0x115c0d230,slot base,0x000,-,0x115c0d230,r/w,slot 2 base = 0x115C0CA98 + 2*0x3CC,0x356D74/0x356D78,A
+2,0x115c0d230,rect left/right/top/bottom,0x340..0x346,4 x u16,0x115C0D570..0x115C0D576,r/w,slot 2 rect: left/right/top/bottom,0x356D7C/84/8C/94; 0x321198 slot5 +0x163C,A
+2,0x115c0d230,derived rect,0x34C..0x352,4 x u16,0x115C0D57C..0x115C0D582,r/w,slot 2 derived rect (expanded/shrunk),287 sec4.1#3,B
+3,0x115c0d5fc,slot base,0x000,-,0x115c0d5fc,r/w,slot 3 base = 0x115C0CA98 + 3*0x3CC,0x356D74/0x356D78,A
+3,0x115c0d5fc,rect left/right/top/bottom,0x340..0x346,4 x u16,0x115C0D93C..0x115C0D942,r/w,slot 3 rect: left/right/top/bottom,0x356D7C/84/8C/94; 0x321198 slot5 +0x163C,A
+3,0x115c0d5fc,derived rect,0x34C..0x352,4 x u16,0x115C0D948..0x115C0D94E,r/w,slot 3 derived rect (expanded/shrunk),287 sec4.1#3,B
+4,0x115c0d9c8,slot base,0x000,-,0x115c0d9c8,r/w,slot 4 base = 0x115C0CA98 + 4*0x3CC,0x356D74/0x356D78,A
+4,0x115c0d9c8,rect left/right/top/bottom,0x340..0x346,4 x u16,0x115C0DD08..0x115C0DD0E,r/w,slot 4 rect: left/right/top/bottom,0x356D7C/84/8C/94; 0x321198 slot5 +0x163C,A
+4,0x115c0d9c8,derived rect,0x34C..0x352,4 x u16,0x115C0DD14..0x115C0DD1A,r/w,slot 4 derived rect (expanded/shrunk),287 sec4.1#3,B
+5,0x115c0dd94,slot base,0x000,-,0x115c0dd94,r/w,slot 5 base = 0x115C0CA98 + 5*0x3CC,0x356D74/0x356D78,A
+5,0x115c0dd94,rect left/right/top/bottom,0x340..0x346,4 x u16,0x115C0E0D4..0x115C0E0DA,r/w,slot 5 rect: left/right/top/bottom,0x356D7C/84/8C/94; 0x321198 slot5 +0x163C,A
+5,0x115c0dd94,derived rect,0x34C..0x352,4 x u16,0x115C0E0E0..0x115C0E0E6,r/w,slot 5 derived rect (expanded/shrunk),287 sec4.1#3,B

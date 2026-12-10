@@ -1,0 +1,5 @@
+route,layer,what,workload,accuracy,latency,risk,recommendation,evidence
+E,外挂,HDMI/UVC 取帧 + 检测/对齐/embedding + 5 人库 + 0x9416 下发,3–5 人日 demo,高（ArcFace 级 ◇）,60–120 ms / 10 Hz ◇,不碰固件；外挂延迟/遮挡,★★★★★,★154 / 480 §9
+V,机内 VIP,新增 112×112 embedding NBG（~1 MB int8）+ 人脸 ROI + gallery + 优先级,6–12 人月,中（量化+小脸）,+1–2 ms/脸 ◇,第 8 组件槽/1.44 MB/UI/隐私,★★,472/481 §13
+X,机内 XM6/CDNN,在 PFID 栈里加识别头,未知,未知,低,CEVA 工具链 NDA；PFID 无 ID 输出,★,480 §3
+L,Linux 侧,1×A53 跑 MobileFaceNet,2–4 人月,中,100–250 ms/脸 ○,无 NPU；取帧难,★,209/473

@@ -1,0 +1,36 @@
+id,category,item,address,size_or_rate,per_frame_bytes,avoidable,evidence,confidence,note
+W01,copy,24B→16B 归一化,0x700470 / 0x700610-0x7006B8,40条; 24B→16B,960R+640W,可融合,08a §2.1; 0x7005E0 memset #0x280; 0x700610 双stride循环,◆,16B表私有，可并入24→12单遍
+W02,buffer,16B 中间表,0x700C28 / 0x1_16CC1C00,4+40×16=644B,0(额外),可删,rd.py xref 0x700C28 仅3处，全在0x700470,◆,无外部读者；融合后省一层缓存
+W03,copy,16B→12B 发布压缩,0x6FFC50 / 0x6FFCAC-0x6FFD28,count条; 16B→12B,640R+480W,必须(可融合),08a §2.2; 0x6FFCAC 取16B表、0x6FFD28 写A+0xC,◆,12B契约必须；与24→16融合
+W04,copy,A→B 发布快照,0x6FFD38-0x6FFD44,0x204,516R+516W,必须,"08a §4.2; mov x2,#0x204",◆,生产者A/消费者B隔离
+W05,copy,B→C 上一份缓存,0x6FFE34-0x6FFE44,0x204,516R+516W,可删,08a §5.2; 0x6FFE3C 取C、memcpy 0x204,◆,C只服务stale；可用last-valid指针
+W06,copy,B→out 交付拷贝,0x6FFE1C-0x6FFE30,0x204,516R+516W,可零拷贝,08a §5.2; 0x6FFE30 memcpy out←B,◆,消费者只读；传指针+seq
+W07,copy,C→out stale 拷贝,0x6FFE7C-0x6FFE8C,0x204,516R+516W,可零拷贝,08a §5.2; ready=0 分支,◆,与B→out合并为指针+新旧标志
+W08,copy,12B→24B AF记录扩位,0x4B2290 / 0x4B24FC-0x4B2534,40条; 12B→24B,480R+960W,必须(可瘦身),08a §6.4; 4×ldrh+4×str,◆,坐标实际u16；改AF读取可省960W
+W09,copy,24B→25条AF数组,0x4B1A80 / 0x115D23550,25×24+25×10,600R+850W+604栈,疑似可删,08b §3.3; 0x4B1B00 memcpy #0x25C; [0x4B2260]仅写者取指针,◇,本镜像0外部读者；跨组件未证
+W10,copy,类别图32B头拷贝,0x391F3C-0x391F60,32B,32R+32W,必须,08b §4.4; slot+0xE0→0x10FE162F0,◆,取stride/w/h/句柄
+W11,copy,类别图逐行拷贝,0x392110-0x392130,≈70行×320B; stride 0x1C6,22.4kR+22.4kW; 70次memcpy,可融合,08b §4.4; 0x392130 memcpy; 0x3920D0 dst stride,◆,直方图可直读源图；显式memcpy的~90%
+W12,copy,scale_out 0x48B,0x700C50 / 0x700E6C-0x700E7C,0x48,72R+72W,必须,0x700E6C memcpy #0x48; 写block+0x48,◆,IPC/CE结果
+W13,copy,0x98请求块,0x700F1C,0x98,152R+152W,必须,471 §1.2; 0x700F1C memcpy,◆,145环
+W14,copy,0x58提交块,0x701F30,0x58,88R+88W,必须,471 §1.2; 0x701F30,◆,144/233环
+W15,copy,rawbuf 0x3CC 清零,0x70059C,0x3CC,0W+972W,可缩,0x70059C memset #0x3CC,◆,若0x4CE1D0读count，可只清头
+W16,copy,特殊合并支路块拷贝,0x4B25F4,0x204,516R+516W,罕见,08a §6.6; 条件mode/seq/pass,◆,只在特定模式触发
+W17,buffer,40条中group2/3,ctx+0x2B38..+0x2D17,20×24=480B,480W,疑似可删,0x4B2290全40条写；本镜像只发现group0/1读者,◇,其他AF模式可能读；先watch
+W18,buffer,25条数组+计数+rect,0x115D23550 / 0x34C,600+250+4B,850W,疑似可删,0x4B1A80写；[0x4B2260]无外部读者,◇,跨组件未证
+W19,buffer,5条AF候选,ctx+0x29E3..+0x2A43; 0x115D25850,5×24B级,~120W,低使用,0x4CE1D0写；本镜像无读者,○,共享内存跨组件
+W20,field,0x204+0x1F4 flag,A/B+0x1F4,1B,2W,写了没人读,08a §3.1; 0x6FFD80/84写；imm扫描无LDRB,◆,可能被整体拷出后外部读
+W21,field,0x204+0x1F0 mode,A/B+0x1F0,4B,4W,近乎只写,0x6FFC8C写；0x4B2290存[0x4B2898],◆/○,无其它读者
+W22,field,12B/16B/24B padding,每条+0x01/+0x0B; +0x0D..0F; +0x13..17,8B/条级,~320B,dead,08a §2/§3.2; 0x4CE1D0只用+0x13/+0x14(records5..9),◆/◇,大部分无写无读
+W23,field,0x4CE718 计数器,0x115D25858,u16,2B,只写不读,rd.py xref 0x4CE718 = 0,○,可能跨组件
+W24,field,ctx+0x2E20=0x400,0x4B23A8,4B,4W,常量只写,0x4B23A8写入；读者未定位,○,语义未定
+W25,compute,65格直方图栈,0x391E30 / 0x392260,65×90=5850B,5.85KB清零,可优化,08b §5.1; 0x392260清0x5A/格,◆,只清touched bins
+W26,compute,0x393FE4双点写,0x393FD0/0x393FE4 vs 0x395020,953 instr,每AF帧,成功时冗余,08b §2; 0x377F80先0x393FD0、0x377F94后0x395020；同写0x115C8A070/80,◆/◇,失败时是兜底
+W27,compute,双置信门,0x6FF4A0 30/70 vs 0x4B2290 eep+0x3F4A,2遍,40条级,可统一,08a §4.4/§6.6; 0x6FF528 step 0xA,◆,同一框可能一过一不过
+W28,compute,0x391E30每AF帧重算,0x377F94 / 0x391E30,22.4KB拷贝+22.6k采样,每AF帧,AI未变时冗余,08b §4; 120fps/15ms情景44%stale,◆/◇,按slot seq缓存
+W29,compute,stale块全量重算,0x6FFDC0->0x4B2290,960B写+计数器+5条,每stale帧,可门控,0x6FFDC0 stale返回1；0x4B2290不看seq,◆,先查seq/ready
+W30,geometry,13×5→6槽坍缩,0x321090,65格→6槽,—,分辨率丢弃,08b §7.3; 0x3211D8写ctx+0x8E,◇,若点不用于槽内微调，丢90.8%
+W31,geometry,0x388100中心1格,0x388188-0x3881F0,1/779格/区,—,结构风险,08c §4.2; 公式col/row/idx,◆,覆盖率80-90%时15.4%单区失败
+W32,geometry,41×19边缘损失,779格,1格边框14.9%; 2格28.8%,—,物理/设计,41×19常量0x29/0x13; ROI 80%裁36%面积,◆/◇,边缘主体码3概率高
+W33,geometry,letterbox白算,0x7596E0,3:2 17.2%; 16:9 29.7%,—,模型固定输入,0x7596E0 320×240; 471 §2.2,◆,0.10GMAC/0.8ms@3:2
+W34,buffer,6 AF槽索引越界,0x32AA08 写ctx+0x8E=8/9,6×0x3CC,—,风险,08b §7.3; 槽5=+0x163C,◆/○,clamp到0..5
+W35,buffer,A/B/C槽尾4B,0x208槽距-0x204,2×4B,8B,微浪费,08a §4.1; A尾=D，B/C尾无引用,◆,可忽略
