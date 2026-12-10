@@ -625,6 +625,7 @@ lives in [docs/UPDATE-CHECKLIST.md](docs/UPDATE-CHECKLIST.md).
 | 2026-12-10 | Withdrew docs/01–21 (21) | Early English topic docs removed from the public tree; 46 inbound links remapped to the Chinese reports (132/128/183/137/131/130/136/145/210/204/453/161/156); withdrawal recorded in `docs/README`; `UPDATE-CHECKLIST` gains mandatory step 0 (drift / sanitisation / links). | `1ea5a33` |
 | 2026-12-10 | 53 drifted reports backfilled | All 53 analysis reports newer than their docs copies re-synced and re-sanitised (drive paths, build accounts, external-study filenames, key paths, proxy exit IP); `docs/INDEX` sizes and totals recomputed; scan CLEAN, zero broken .md links. | `2796d7f` |
 | 2026-12-10 | af-research complete set + AI recognition | Published `af-research/af-global/` (51 framework docs), the AF doc series (14/16/18–27, 534/536), `af-research/visual/`, research notes, `ai-recognition/` 470–490 (incl. 589 KB bound volume, 5 XLSX, 4 HTML maps, sections/data/tools) `517-外置AI识别-总方案.md`, plus 127 text-only evidence files under `af-research/work/` (md/txt/csv, 1.6 MB); sanitised, zero broken links. | `a62fb45` |
+| 2026-12-10 | Publishing rule (no new reports) | Hard rule: every sync updates the README in the same commit (`publish.py log` helper; `status` warns when docs changed without README); checklist step 0 gains a README check. | `PENDING` |
 
 ---
 

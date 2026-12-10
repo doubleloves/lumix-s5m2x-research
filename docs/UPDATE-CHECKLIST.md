@@ -18,6 +18,7 @@ python3 work/publish/publish.py status
 | **漂移** | `analysis/` 没有比 `docs/` 新的同题报告 | 跑 `publish.py sync --newer` 重新脱敏同步（自动备份到 `work/publish/backup/`），或在本批说明里写清"不更新及原因" |
 | **扫描** | CLEAN：密钥本体 / 公网 IPv4 / 构建机用户名 / 私有仓库名 / 本机盘符 = 0 | 按下面的替换表清理后重扫 |
 | **链接** | `.md` 断链 = 0 | 补文件或改成纯文本 |
+| **README** | `README.md` / `README.EN.md` / `docs/README.md` / `docs/INDEX.md` 与本批**同一提交** | 补更新日志与统计；只改 `docs/` 不改 README = 不合格（2026-12-10 用户明确） |
 
 **脱敏替换表**（发布副本一律重新执行；`analysis/` 原件不动）：
 
@@ -42,7 +43,7 @@ python3 work/publish/publish.py status
 | 2 | **更新两份 README 的"相关章节"** | `README.zh-CN.md`、`README.md`：进度表、最重要的发现、报告索引、更新日志 |
 | 3 | **更新 `docs/README.md`** | 三批导语、总数、报告表、阅读路线、可视化、合规边界 |
 | 4 | **更新 `docs/INDEX.md`** | 第 0 节目录、第 1 节统计、对应分类表加行、第 4 节口径、第 5 节勘误 |
-| 5 | **加一行更新日志** | 两份 README 的"更新日志"表各加一行（日期 / 新增编号 / 结论一句话 / 提交号） |
+| 5 | **加一行更新日志** | 两份 README 的"更新日志"表各加一行（日期 / 新增编号 / 结论一句话 / 提交号）；**每次同步都必须有**，可用 `publish.py log "摘要" "N 份"` 生成 |
 
 然后才是：合规扫描 → 链接检查 → 提交 → 推送 → 发布后复扫。
 
