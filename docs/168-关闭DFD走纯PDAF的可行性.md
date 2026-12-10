@@ -1,8 +1,45 @@
 # 168 · 关闭 DFD 通道、只走 PDAF 的可行性
 
+> # ⚠️ 勘误（2026-12-03）—— 本文第 ①、③ 节及 §④-F 的结论已被推翻
+>
+> **本文原来说「`0x374450` 返回 DFD 是否可用；DFD 可用时 `0x388100` 直接返回、PDAF 的 PD 区被跳过，所以 S5M2X 是 DFD 优先；把 `0x374450` 改成恒 0 就能让 PDAF 永远优先」，这个说法是错的。**
+> 报告 284 / 285 / 286 已用逐指令证据更正。原文保留以便追溯，但**引用时请以本勘误为准**。
+>
+> ## 一、错在哪
+>
+> - **`0x374450`（VA `0x11CDAA450`）不是 DFD 判定，是「镜头位置 → 光圈 F 值」的门。** 它用 `0xC0C0C0C1` + `umull` + `lsr #0x26` 做 ÷85 索引，查一张 28 项表（`100,110,…,2200`，即 F1.0–F22 的 1/3 档序列 ×100），再和 eep 门限比较：默认 `eep+0x5C26 = 800`（F8.0），特殊 `eep+0x5C7E = 1800`（F18.0）。整个函数没有读 eSM/SDM、h、PD 像素数或 DFD 缓冲区。
+> - **`0x388100` 的前 12 条确实会在 `0x374450 != 0` 时早退；但「非 0」是光圈收小 / 曝光越界 / 镜头状态不通过，不是「DFD 可用」。** 早退的真实含义是：**这一帧不建/不采用 PD 区，PDAF 不可用**。`status+0x9C` 的 0/1/2 是门的结果码，不是 DFD 状态。
+> - **顺序不是「DFD 先、PDAF 被跳过」，而是「PDAF 先、PD 区不可用时才回退 DFD/CDAF」。** `0x388100` 失败后 `0x38A020` 返回 0，调用者本帧退出/回退；这是正常分支，不是「DFD 抢走了测量权」。
+> - **§④-F「把 `0x374450` 开头改成 `mov w0,#0; ret`」不是「优先级开关」，是「关掉光圈门」。** 它会让 F9–F18 也允许建 PD 区，而那些档位的 PD 数据质量未知；286 §8.2 明确**不要在真机上做**。
+>
+> ## 二、正确结论
+>
+> 1. `0x374450` = **光圈/曝光/镜头状态门**；F1.8 的换算值 180 远小于 800/1800，所以大光圈下门是通过的（284 / 285 / 286）。
+> 2. `0x388100` 早退 = **这一帧不建 PD 区**，不是「DFD 可用」；`0x388100` 本身是「当前 AF 区有没有落在 PD 覆盖图里」的资格检查（286 §3.1–3.2）。
+> 3. S5M2X **不是 DFD 主**：PDAF 事件 `0x0A` 每帧都调 `0x389390`；DFD 残差仍在 AF 状态 3（`0x38F144`）参与，但这是「PDAF 粗 → DFD 精」的级联，不是「DFD 先」（286 §4）。
+> 4. 「S1R2 的 PDAF 优先」**不需要移植**；S5M2X 的 PD 建区门本来就是 PDAF 优先，真正缺的是 6 败 3 胜滞回、`af_cont` 706 条版、20/80/100 调校（285 §①）。
+>
+> ## 三、本文仍然有效的部分
+>
+> - **§② 的两条纠错仍成立**：`0x3407E8==3` 是 ARM 自己写的请求标志（不是外部 DSP/DMA）；`0x376940` 的 `b.ne 0x377B70` 只是刷新 DFD 使能字节，不是「选 DFD 不选 PDAF」。
+> - **§2.3 / §3.4 的 DFD 调用链仍成立**：AF 状态 3 的残差精修 → `0x38FE4C` 投递 → 下一帧 `0x33F920` 服务 → DFD 任务 `0x33BFA0` 驱动镜头。**「DFD 残差在 state 3 仍存在」这一点没有推翻。**
+> - **§3.1 的帧循环、§3.3 的事件分派、§3.5 的 4K30 逐层判断**（除「DFD 优先」的命名外）仍可作调用图使用。
+> - **§④ 的 C（`0x38F1E4`，关状态 3 残差）与 B（`0x33F93C`，停 DFD 测量）作为「关 DFD 残差/测量」的机械入口仍成立**；但它们的组合不再被称为「PDAF 优先」。
+> - **§5.2–5.4 关于 DFD 作为距离测量/阻尼器的定性分析**仍成立；受影响的只是「DFD 抢测量权」这个前提。
+>
+> ## 四、受影响的其他报告
+>
+> 238、002、003、280、277、273（以及 194——它已自行加勘误头）。这些报告里「S5M2X 是 DFD 主 / DFD 优先」的前提都要按 284/285/286 重读。
+>
+> **⚠ 原 §④ 的 F+C 推荐组合作废。** F 不再是「优先级开关」；C 仍可用于「关掉状态 3 的 DFD 残差」，但它不再承担「让 PDAF 优先」的语义。
+>
+> 详见：报告 284 / 285 / 286。
+>
+> ---
+
 > 日期：2026-12-02
 > 对象：Panasonic DC-S5M2X，`work/compress_pr_app.bin`（36,160,000 B，AArch64 裸镜像，VA 基址 `0x1_1CA36000`；**本文所有“文件偏移”= VA − 基址**，`0x1_15Cxxxxx` / `0x1_172Bxxxx` / `0x1_15BExxxx` 是运行期共享 RAM，不在文件里）
-> 方法：Capstone AArch64 定点反汇编 + 调用图 + 分支前驱（`af_re\cfg.py`）+ 立即数/字面量扫描。**纯静态，未连接相机、未写任何设备。**
+> 方法：Capstone AArch64 定点反汇编 + 调用图 + 分支前驱（`af_re/cfg.py`）+ 立即数/字面量扫描。**纯静态，未连接相机、未写任何设备。**
 > 证据等级：**◆静态确证**（指令/数据直接读出，带地址）／**◇强推断**（多源自洽，未上机）／**○未验证**
 > 前置报告：133 / 138 / 143 / 148 / 161
 > 任务来源：用户诉求“4K30 支持 PDAF 和 DFD 协同对焦，但我只要 PDAF，不需要 DFD 这条通道去尝试”。
@@ -509,24 +546,24 @@ DFD 环节的物理时序（◆ 结构 + ◇ 时序推断）：
 
 | 文件 | 说明 |
 |---|---|
-| `work/dfdoff\cfg.py` | 基本块前驱查询（`python cfg.py 0x376940 0x378384 0x3778f4 ...`） |
-| `work/dfdoff\calls.py` | 区间内 `bl` 目标列表 |
-| `work/dfdoff\words.py` | 批量读 4 字节原始编码 |
-| `work/dfdoff\dis_376940.txt` / `dis_38def0.txt` / `dis_33f920.txt` / `dis_33bfa0.txt` | 全量反汇编 |
+| `work/dfdoff/cfg.py` | 基本块前驱查询（`python cfg.py 0x376940 0x378384 0x3778f4 ...`） |
+| `work/dfdoff/calls.py` | 区间内 `bl` 目标列表 |
+| `work/dfdoff/words.py` | 批量读 4 字节原始编码 |
+| `work/dfdoff/dis_376940.txt` / `dis_38def0.txt` / `dis_33f920.txt` / `dis_33bfa0.txt` | 全量反汇编 |
 
 ### 9.4 复现命令
 
 ```powershell
-cd work/af_re
-<workspace>/.venv\Scripts\python.exe dd.py 0x376d00 0x377200        # A 决策点
-<workspace>/.venv\Scripts\python.exe dd.py 0x374bd0 0x374c40        # 0x374BD0
-<workspace>/.venv\Scripts\python.exe dd.py 0x374450 0x3746a0        # 0x374450
-<workspace>/.venv\Scripts\python.exe dd.py 0x33f920 0x33fa00        # B 门控
-<workspace>/.venv\Scripts\python.exe dd.py 0x340890 0x340a30        # 3 的写入者
-<workspace>/.venv\Scripts\python.exe dd.py 0x38f180 0x38f230        # C 入口
-<workspace>/.venv\Scripts\python.exe dd.py 0x38fe4c 0x390000        # C 主体
-<workspace>/.venv\Scripts\python.exe dd.py 0x340af0 0x340b80        # cam+0x8D0 设置者
-<workspace>/.venv\Scripts\python.exe dd.py 0x388100 0x388140        # DFD 优先
+cd work\af_re
+.venv/Scripts/python.exe dd.py 0x376d00 0x377200        # A 决策点
+.venv/Scripts/python.exe dd.py 0x374bd0 0x374c40        # 0x374BD0
+.venv/Scripts/python.exe dd.py 0x374450 0x3746a0        # 0x374450
+.venv/Scripts/python.exe dd.py 0x33f920 0x33fa00        # B 门控
+.venv/Scripts/python.exe dd.py 0x340890 0x340a30        # 3 的写入者
+.venv/Scripts/python.exe dd.py 0x38f180 0x38f230        # C 入口
+.venv/Scripts/python.exe dd.py 0x38fe4c 0x390000        # C 主体
+.venv/Scripts/python.exe dd.py 0x340af0 0x340b80        # cam+0x8D0 设置者
+.venv/Scripts/python.exe dd.py 0x388100 0x388140        # DFD 优先
 ```
 
 ---

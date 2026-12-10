@@ -53,7 +53,7 @@
 
 `map.py` 两种都支持：默认 16 MiB（128 点），`--step 0x400000` 即 4 MiB（512 点）。
 
-### 2.3 七个阶段（先安全后危险）
+### 2.3 九个阶段（先安全后危险）
 
 | 阶段 | 范围 | 步长 | 点数 | 风险 | 目的 |
 |---|---|---:|---:|---|---|
@@ -70,7 +70,7 @@
 ### 2.4 安全策略（ERR 会踢掉服务模式的应对）
 
 1. **一次一条 0x48**：6 个 USB 操作换 4 字节，纯只读，不写 `0x9C`、不碰 SMC。
-2. **一会话一封顶**：默认 `--cap 400` 帧、`--session-seconds 60`。2026-12-03 实测 handler 在 ~928 帧后 wedge，400 是保守值。
+2. **一会话一封顶**：默认 `--cap 260` 帧、`--session-seconds 60`。2026-12-03 实测 handler 在 **≈300 帧**后 wedge（旧写“928 帧”是一次异常长读，见 255/261），260 是保守值。
 3. **健康检查**：每 8 个点做一次锚点（`0x9B @0x08200000 == 0x03E0` 且 `0x48 @0x08200000 == AA1F03E0`）；每次 ERR 后立即再做一次，并检查设备是否还在枚举。
 4. **ERR 即停**：`--max-err 1`（默认）。一个 ERR 点就收工，因为下一个动作需要人重进服务模式。
 5. **ERR 点永不重试**：CSV 里已记为 ERR 的地址，续跑时直接跳过（`--retry-err` 才能重试）。
@@ -96,7 +96,7 @@ python map.py status                   # 只做锚点
 
 python map.py scan --phase safe        # 32 点，先建立基线
 python map.py scan --phase grey        # 96 点（可能两次会话）
-python map.py scan --phase mid         # 64 点，4 MiB 步长
+python map.py scan --phase mid         # 256 点，4 MiB 步长
 python map.py scan --phase edge        # 边界 64 KiB
 python map.py scan --phase upper       # 上层 2 GiB 复核
 python map.py scan --phase alias       # 高 32 位别名判据
@@ -119,7 +119,7 @@ python map.py analyze --md 分析输出.md
 |---|---|---|---|
 | `0x4_00000000` | `00000000` | ZERO | 低区保留，本来就可能全 0 |
 | `0x4_10000000` | `00000100` | **DATA** | 非零 → 真内容（或非假值域） |
-| `0x4_20000000` | `40F1FBE7` | **DATA** | ①公式在这里就破了 |
+| `0x4_20000000` | `40F1FBE7` | **DATA** | §④ 的公式在这里就破了 |
 | `0x4_30000000` | `FFFFFFFF` | ALL_F | |
 | `0x4_40000000` | `FFFFFFFF` | ALL_F | |
 | `0x4_50000000` | `FFFBFFFF` | **DATA** | bit18=0，**不是**精确全 F |
@@ -274,7 +274,9 @@ Linux（NS-EL1）→ /dev/exmem mmap 读 → 0x4_8 起总线异常          ❌
         → 用户态读 4 字节
 ```
 
-**关键结论（◆）**：内核侧**没有任何 2 GiB 限制**，只有 `pa < 2^48`；`/dev/mem` 走的是同一组检查（`valid_mmap_phys_addr_range` + `phys_mem_access_prot_allowed`）。所以 `0x4_80000000` 的 ERR **不是内核拒绝，是 CPU 访问了非安全世界不可达的物理地址 → 外部异常/SIGBUS → 服务模式进程死 → USB 掉线 → 相机退出服务模式**。
+**关键结论（◆）**：内核侧**没有任何 2 GiB 限制**，只有 `pa < 2^48`；`/dev/mem` 走的是同一组检查（`valid_mmap_phys_addr_range` + `phys_mem_access_prot_allowed`）。所以 `0x4_80000000` 的 ERR **不是内核拒绝，是 CPU 访问了非安全世界不可达的物理地址 → 外部异常/SIGBUS（用户态 mmap）或内核 oops（`ioremap`）→ 服务模式进程死 → USB 掉线 → 相机退出服务模式**。
+
+> 注：P2 量产路径的 `ua_p2` 走的是 `/dev/scullp0`（ioctl 102/103：`ioremap(phys)` + `memcpy`），不是 exmem；两条路的共同点是**都在 Linux 侧把物理地址变成内核/用户 VA 再访问**，都不做 2 GiB 检查。0x48 具体走哪条未钉死（240 的结论不变），但「不是内核拒绝、是总线异常」这个结论对两条路都成立。
 
 这解释了粗扫里「ERR 之后相机退出服务模式」的因果：不是 USB 协议出错，是**读地址把进程打死了**。
 
@@ -473,7 +475,7 @@ EL3 `0x08200494–0x082004f4` 在每次启动时把 9 个 qword 写进 `0x4_AC00
 
 ## ⑨ 工具、产物与复现
 
-### 9.1 产物（`work\drammap\`）
+### 9.1 产物（`work/drammap/`）
 
 | 文件 | 作用 |
 |---|---|
@@ -485,6 +487,8 @@ EL3 `0x08200494–0x082004f4` 在每次启动时把 9 个 qword 写进 `0x4_AC00
 | `coarse_analysis.md` | 对现有 25 点的分析输出 |
 
 ### 9.2 自测（无相机）
+
+依赖：`pyusb` + `libusb-package`（与 `d48dump.py` 相同）；`plan / selftest / summarize / analyze` 不需要相机。
 
 ```
 python map.py selftest
@@ -547,7 +551,7 @@ EL3 IPC 描述块写入        0x08200494 – 0x082004f4
 安全世界投核（S-EL1）     0x08200408（SCR_EL3=0x400，ELR=0x08400200）
 非安全投核（NS-EL1）      0x082003b0（SCR_EL3=0x531）
 libpvc pvc_mmap           0x1058（mmap offset = pa & ~0xFFF）
-libpvc open("/dev/exmem")  0x13f0 内的 `mov w0,#2; bl open`（pvc_mem_open 包装）
+scullp ioctl 102/103      任意 phys ↔ 内核 VA（ioremap+memcpy；ua_p2 用）
 内核 mmap_exmem           0xffffff800845670c
 内核 valid_mmap_phys…     0xffffff8008095e6c（只查 pa+size < 2^48）
 内核 prot_allowed         0xffffff8008456704（mov w0,#1; ret）
@@ -556,16 +560,16 @@ libpvc open("/dev/exmem")  0x13f0 内的 `mov w0,#2; bl open`（pvc_mem_open 包
 ## 附录 B · 本轮新增的静态结论（供其他报告引用）
 
 1. **video/IPC/audio 五个地址只在 loader1 里构造**；RTOS/U-Boot/kernel/compress_pr 的 movz/movk 常量链里 0 处（PA/VA 两种形式都查过）。
-2. **0x48 的物理读 = Linux 用户态的物理 mmap**（本机是 `/dev/exmem` + `libpvc.pvc_mmap`；`/dev/mem` 也走同一组内核检查），不是 SMC、不是 EL3 stub、不是 NAND。因此它受 Linux 所在世界的地址窗口约束。
+2. **0x48 的物理读在 Linux 侧**：要么 `/dev/exmem` + `pvc_mmap`（mmap，媒体 daemon 用），要么 `/dev/scullp0` ioctl 102/103（`ioremap`+`memcpy`，`ua_p2` 用）。两条路都**不做 2 GiB 检查**，也不是 SMC / EL3 stub / NAND。因此它受 Linux 所在世界的地址窗口约束。
 3. **内核 mmap 路径没有 2 GiB 检查**，只有 2^48 上限；所以 ERR 是总线异常，不是权限拒绝。
 4. **RTOS 侧在安全 EL1（mpidr 1/2 已由 EL3 代码确认）**：这是「EL3 能写 `0x4_C27E0000`、Linux 读不到」的最简解释。
 
 ## 附录 C · 合规
 
-- 无密钥、无指纹、无机身序列号、无非目标机型内容、无公网地址。
+- 无密钥、无指纹、无机身序列号、无公网地址、无其他机型内容。
 - 全部真机数据只来自 2026-12-03 的 0x48 只读记录；本轮未接相机、未写任何寄存器。
 - 工具只读；危险阶段需要显式 `--risky`，且 ERR 即停。
 
 ---
 
-*253 完。工具在 `work\drammap\`，等 lead 跑完细扫后用 `map_analysis.py` 回填 §③/§⑦。*
+*253 完。工具在 `work/drammap/`，等 lead 跑完细扫后用 `map_analysis.py` 回填 §③/§⑦。*

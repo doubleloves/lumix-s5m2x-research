@@ -3,9 +3,9 @@
 > 日期：2026-12-03
 > 对象：Panasonic DC-S5M2X（机型码 **MC8223X**），V2.7（内部版本 `0x0274`）
 > 性质：**恢复可行性判定 + 前置条件设计**。回答“compress_pr 写坏之后到底能不能救、怎么救”，不是“怎么改”。
-> 方法：对 `bootmon_27_full.bin`（loader1，129,024 B）和 `rtos_from_program.bin`（1,726,976 B）做 AArch64 逐指令反汇编；对 `06_compress_pr.bin`（16,777,216 B）做容器结构解析；复核 224/236-a/237/240/242/249/254/265/268/278 的结论。
+> 方法：对 `bootmon_27_full.bin`（loader1，129,024 B）和 `rtos_from_program.bin`（1,726,976 B）做 AArch64 逐指令反汇编；对 `06_compress_pr.bin`（16,777,216 B）做容器结构解析；复核 224/236-a/237/240/242/249/254/265/268/277/278 的结论。
 > 证据等级：**◆ 直接证据**（字节/指令/真机 0x48 读数）｜**◇ 强推断**（多源自洽，未上真机）｜**○ 未验证**（设计/外部单源）。
-> 合规：不含 AES 密钥、不含服务器凭据、不含序列号。
+> 合规：不含 AES 密钥、不含服务器凭据、不含序列号。涉及 S9 的 h1 动机只写一句，标 🔴，不上传。
 
 ---
 
@@ -45,7 +45,7 @@ loader1 main
   → 启动 RTOS / U-Boot
 ```
 
-关键指令（`local-work/cprrecovery\dis_loader1_cpr.txt`）：
+关键指令（`work/cprrecovery/dis_loader1_cpr.txt`）：
 
 ```asm
 08202220  mov  x20, #0x100
@@ -213,7 +213,7 @@ first 16 bytes @0x800  = ff 71 bf 3b 03 d5 20 00 39 d5 03 08 08 12 63 7c
 
 **不是砖。** 相机能开机、UI 和更新器都在，最坏是某个功能坏（例如 h1 不生效/黑屏录制）。这种情况可以用官方 `.upd` 或原组件回滚。
 
-> h1 补丁属于情况 C 的目标：它改的是 SDM14 结构体、eSM 表、TG 记录和 2 条指令，只要 LZ4 重压正确、长度头正确，应用能启动。**真正的风险不是“补丁语义”，而是“写进去的那一次 16 MiB”。**
+> h1 补丁（277）属于情况 C 的目标：它改的是 SDM14 结构体、eSM 表、TG 记录和 2 条指令，只要 LZ4 重压正确、长度头正确，应用能启动。**真正的风险不是“补丁语义”，而是“写进去的那一次 16 MiB”。**
 
 ### 3.1 一张表
 
@@ -314,7 +314,7 @@ first 16 bytes @0x800  = ff 71 bf 3b 03 d5 20 00 39 d5 03 08 08 12 63 7c
 ### 补充 1：原厂 `.upd` 紧急通道
 
 - 存在，handler 在 compress_pr 里：VA `0x11D3BE710`（文件偏移 `0x988710`），调用点在 RTOS 启动任务 `0x11D1750AC`。
-- 触发：SD 卡 + 驱动拨盘第 6 档（`0xCC2`）+ AF-ON + Playback + GPIO `0x89 == 1`。
+- 触发：SD 卡 + 驱动拨盘第 6 档（`0xCC2`）+ Playback + Half-Shutter（❌ 249 勘误：原写 AF-ON + Playback 是误读；0x78/0x7C 非门控判据，详见 293） + GPIO `0x89 == 1`。
 - 扫描 `a:\MC8223Xe.upd` → `a:\MC8223X.upd` → `b:\...`；版本门槛清零；执行器可写 loader1/program/compress_pr/eep 等分区。
 - **但它自己就在 compress_pr 里。** compress_pr 坏 → 应用不启动 → 通道不存在。
 - 它已确证的用途是“救 Linux/rootfs/program 砖”（在 RTOS 还能跑的前提下）；不是“救 compress_pr/loader1 砖”。
@@ -611,7 +611,7 @@ first 16 bytes @0x800  = ff 71 bf 3b 03 d5 20 00 39 d5 03 08 08 12 63 7c
 ## 附录 B · 产物
 
 ```
-local-work/cprrecovery\
+work/cprrecovery/
   dis_loader1_cpr.txt        loader1 加载 compress_pr 的逐指令
   dis_loader1_nandread.txt   loader1 启动介质读包装
   dis_rtos_loader.txt        RTOS LZ4 loader

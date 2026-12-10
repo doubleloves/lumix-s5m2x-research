@@ -1,8 +1,47 @@
 # 251 — DDR 训练结果解析与 8 GiB 定论
 
+> # ⚠️ 勘误（2026-12-03）—— 本文第 7.1 节的“可用 6 GiB / 低 4 GiB 正常读写 / 8/8 公式”已被推翻
+>
+> **本文原来说「`0x4_00000000–0x4_FFFFFFFF` 正常读写；可用 6 GiB；`0x5_0–0x5_7` 的 `data == 0xFFFFFFFF ⇔ (addr>>30)^(addr>>29)&1 == 1` 在 8/8 个点成立」，这些说法是错的。**
+> 报告 253 已用 308 点真机扫描 + 内核链复核更正。原文保留以便追溯，但**引用时请以本勘误为准**。
+>
+> ## 一、错在哪
+>
+> - **“低 4 GiB 正常读写”不成立。** `0x4_0–0x4_7` 可读；**`0x4_80000000` 起 8/8 ERR**。本文 §7.1 的 4 GiB 整段描述过宽。
+> - **“可用 6 GiB”把地址解码口径当成了可读口径。** `0x5_0–0x5_7` 读回的是 0/F 假值；`0x5_8` 起总线异常；Linux/0x48 侧真正可读只有 **2 GiB**。
+> - **8/8 是采样偏差。** 8 个点全是 256 MiB 步长、低 28 位恒 0，且全在 `0x5_` 窗口；**低 4 GiB 只有 5/8**，三个反例：
+>   - `0x4_10000000` → `0x00000100`
+>   - `0x4_20000000` → `0x40F1FBE7`
+>   - `0x4_50000000` → `0xFFFBFFFF`
+> - **本文 §7.1 下方的 261 注记（“8/8 只覆盖 4 种 bit30/29 组合，不要当通用公式”）方向是对的，但还不够**：它没有给出低 4 GiB 的 5/8 与三个反例，读者仍可能把 8/8 当“所有可读点”的规律。
+>
+> ## 二、正确结论
+>
+> 1. **可读地图**：`0x4_0–0x4_7` = 2 GiB 可读；`0x4_8–0x4_F` = 2 GiB ERR；`0x5_0–0x5_7` = 2 GiB 假值；`0x5_8–0x5_F` = 无解码（253 §8.2）。
+> 2. **假值公式的适用域只有 `0x5_0–0x5_7`**；低 4 GiB 实测 5/8，三个反例见上（253 §4）。
+> 3. **“可用 6 GiB”改为“地址解码上限 6 GiB，不是可读/可用 6 GiB”**；Linux/0x48 侧可读只有 2 GiB。
+> 4. **`0x5_8` 以上确实没有解码**（一次 32 位读即总线异常），本文“最后 2 GiB 不能加进 DTB/RTOS”的结论仍成立。
+>
+> ## 三、本文仍然有效的部分
+>
+> - **§② `MILBEAUT` 记录格式**：`0x65F8` B、三份副本（`0x4_80000000` / `0x4_80020000` / `0x4_80040000`）、`0x60000` 的 0xFF 填充——全部仍成立。
+> - **§③ PHY 寄存器快照解析**：`0x902` 镜像、`0x6C` 时序结构体、`0x4BF` 自描述表——仍成立。
+> - **§④ rank/channel/容量证据**、**§⑤ 与 ROM 默认表对比**、**§⑥ 为什么只放行 3 个**——仍成立（拓扑解释仍标 ◇）。
+> - **§⑦.2「不能把最后 2 GiB 加进 DTB/RTOS」**、**§⑦.3 训练了几组仍待读记录**——仍成立。
+> - **§⑧ 手工训练不可行/不建议**、**§⑨ 工具与复现**、**§⑩ 未闭环清单**——基本仍成立；受影响的只是 §7.1 的“6 GiB 可用/低 4 GiB 正常”表述。
+> - **§7.3 的“物理 8 GiB、可用 6 GiB”要改成“物理 8 GiB、地址解码上限 6 GiB、NS 可读 2 GiB”**；其余判断不变。
+>
+> ## 四、受影响的其他报告
+>
+> 243（同一假值公式的来源）、260（引用本文的 MILBEAUT/6 GiB）、253（已重绘）、292（B3/B4 已记）。
+>
+> 详见：报告 253 §4、§8.2；本文 §7.2 的“最后 2 GiB 不能加”不受影响。
+>
+> ---
+
 > 对象：DC-S5M2X（SC2006B / Milbeaut M20V，2×4GB LPDDR4X-4266）
 > 材料：`243-DDR训练与6GiB映射解析.md`、`bootmon_27_full.bin`（loader1 V2.7）、
-> `work\ddrtrain\`、`work\rtosdump\d48dump.py`、
+> `work/ddrtrain/`、`work/rtosdump/d48dump.py`、
 > 外部同机型研究仓的 1.02 / GH6 on-chip dumps（本地只读，仅引用结构统计，不复制原文）
 > 口径：◆ = 本轮反汇编/代码/实测直接证实；◇ = 由证据推出的高置信推断；○ = 未闭环
 > 相机：本轮**没有**相机访问。相机侧工具已写好（`d48train.py`），所有"记录内容"
@@ -377,6 +416,8 @@ dump，票会集中在 `0x54800`，并且 `match_rate` 接近 1。若不是，�
 | `0x5_80000000–0x5_FFFFFFFF` | 2 GiB | 一次 32 位读即总线异常（USB 错误/服务模式退出） | ◆ 无解码 |
 | 物理颗粒 | 8 GiB | 2×4GB LPDDR4X-4266 在板上 | ◆ 拆机 |
 
+> **⚠ 采样口径（报告 261）**：`8/8` 是 8 个 256 MiB 间隔点、低 28 位恒为 0，只覆盖 bit30/29 的 4 种组合；判“假值”成立，但不要把它当全地址空间的通用公式。254 已把“8/8 安全区”修正为单点干净证据。
+
 **可用 = 6 GiB**；最后 2 GiB 不在地址空间里。`0x5_0–0x5_7` 的 0/F 不是
 "训练留下的 pattern"：训练代码只写 PHY 窗口，唯一写 DRAM 的是 save 函数
 （写 `0x4_80000000`），不会在 `0x5_` 留下地址异或规律。
@@ -456,29 +497,29 @@ dump，票会集中在 `0x54800`，并且 `match_rate` 接近 1。若不是，�
 
 ```powershell
 cd work\ddrtrain
-$py = 'python'
+$py = '.venv/Scripts/python.exe'
 
 & $py d48train.py probe          # 3 × 0x40 B 头，最便宜
 & $py d48train.py dump           # 自动挑有签名的副本，读 0x65F8，自动解析
 & $py d48train.py dump --safe    # 190 词/1.9 s/8 ms（~35 会话）
 & $py d48train.py dump --fast    # 700 词/2.4 s（~10 会话）
 & $py d48train.py dump --core-only   # 只读 0x247C
-& $py d48train.py parse out\train_copy0.bin
+& $py d48train.py parse out/train_copy0.bin
 ```
 
 等价的单条命令（长度已修正为 0x65F8）：
 
 ```
-python work\rtosdump\d48dump.py ^
+python work/rtosdump/d48dump.py ^
   --base 0x4_80000000 --length 0x65F8 --out train_copy0.bin ^
-  --cap-start 400 --cap-max 400 --fixed-cap ^
+  --cap-start 260 --cap-max 260 --fixed-cap ^
   --pace 0.001 --session-seconds 2.0
 ```
 
 - 主份：`0x4_80000000`；副本：`0x4_80020000`、`0x4_80040000`；
-- `0x65F8 / 400 词/4 B = 17 个会话`；190 词保守配方约 35 个会话；
-- 一次连接约 928 帧 / 2.9 s 后 wedge；`d48dump` 一个进程 = 一个新会话，
-  supervisor 自动续读；rc=5 时重新进服务模式，不要连续重试。
+- `0x65F8 / 4 B = 6,534 词`；260 词约 26 个会话，190 词约 35 个会话；
+- 一次连接约 **300 帧**后 wedge（旧写“928 帧/2.9 s”是一次异常长读，见 255/261）；
+  `d48dump` 一个进程 = 一个新会话，supervisor 自动续读；rc=5 时重新进服务模式，不要连续重试。
 
 ### 9.2 解析器输出
 
@@ -494,11 +535,11 @@ python work\rtosdump\d48dump.py ^
 ### 9.3 本轮新增/修改的文件
 
 ```
-work\ddrtrain\d48train.py          相机侧一键 probe/dump/parse
-work\ddrtrain\ddrtrain_parse.py    记录解析器（离线）
-work\ddrtrain\TRAIN_RECORD.md      格式/命令/判读说明
-work\ddrtrain\selftest_record.bin  合成自测记录（可删）
-work\ddrtrain\selftest_parse.json  合成自测输出（可删）
+work/ddrtrain/d48train.py          相机侧一键 probe/dump/parse
+work/ddrtrain/ddrtrain_parse.py    记录解析器（离线）
+work/ddrtrain/TRAIN_RECORD.md      格式/命令/判读说明
+work/ddrtrain/selftest_record.bin  合成自测记录（可删）
+work/ddrtrain/selftest_parse.json  合成自测输出（可删）
 ```
 
 ---

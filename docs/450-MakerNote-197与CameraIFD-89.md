@@ -57,10 +57,10 @@
 
 ## 5. 关键阻塞：本机 RW2 没有 `0x0120`
 
-- 真机 `P1074777.RW2` IFD0 59 条，tag 列表里 **没有 0x0120**；
-- ExifIFD 31 条也没有 0x0120；
-- 因此这台相机这张 RW2 **没有写出 89 字段 CameraIFD**；
-- 无法从本文件读到 89 字段的“真实值”，只能做 schema/语义映射。
+- 真机 `P1074777.RW2` IFD0 59 条，直挂列表里**没有** 0x0120；
+- 但 IFD0 `0x0064` → sub-IFD @0x684，其中第 2 条就是 `0x0120`（type=7, count=0x800, value=0x6D2）；
+- `0x0120` → CameraIFD @0x6D2：count=89，tag/type/count 序列与 app `0x99AD90` 的 89 字段表 **89/89 完全一致**；
+- ⇒ **89 字段真实值已经可以读**（见 `31-dng-cif`），原“无法读到真实值”作废。
 
 > 09n 的 89 字段是 **写出器**（0x99AD90）的结构；它的值来自运行期 `x21+0x20…`，不是静态 eep。
 
@@ -74,7 +74,7 @@
 ## 7. 复现
 
 ```powershell
-python work\photos\build_mn_map.py
+python work/photos/build_mn_map.py
 ```
 
 输出：

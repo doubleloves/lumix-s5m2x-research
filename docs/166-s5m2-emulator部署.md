@@ -1,4 +1,4 @@
-# 166 · S5M2 相机固件模拟器 —— 远程部署报告
+# S5M2 相机固件模拟器 — 远程部署报告
 
 - 目标机：`<emulator-host>:1022`（用户 `<user>`，主机名 `<host>`）
 - 仓库：<https://github.com/wynnmod/s5m2-emulator>
@@ -12,7 +12,7 @@
 
 **部署成功，且已做成常驻 systemd 服务在跑。** 它是一个基于 QEMU 9.2.4 的 Panasonic LUMIX DC-S5M2 固件模拟器（命令行程序，**不是 Web 服务、默认不监听任何端口**）；目前 QEMU 已用 4 个 vCPU 跑起 V3.7 原厂固件，LCD 首次开机画面 `Please set the time zone` 已实际渲染出来（见下图），可通过 **SSH 隧道 + VNC** 访问，VNC 握手 `RFB 003.008` 已验证。
 
-![模拟器 LCD 首屏：原厂固件首次开机要求设置时区](../images/166-s5m2-emulator-lcd.png)
+![模拟器 LCD 首屏：原厂固件首次开机要求设置时区](166-s5m2-emulator-lcd.png)
 
 ---
 
@@ -96,8 +96,8 @@ StartLimitBurst=5
 
 [Service]
 Type=simple
-User=<user>
-Group=<user>
+User=yp
+Group=yp
 WorkingDirectory=/home/<user>/s5m2-emulator
 Environment=HOME=/home/<user>
 Environment=S5M2_LOG=/home/<user>/s5m2-emulator/work/qemu-s5m2/run-service.log

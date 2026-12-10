@@ -14,8 +14,8 @@
 
 > 报告 212 / 2026-12-02 / **纯静态分析 + 既有实测数据复核；本轮没有碰相机**
 > 对象：LUMIX DC-S5M2X（MC8223X）V2.7，4×A53（core0–2 = T-Kernel 1.00.01 SMP，core3 = Linux 4.19.124）
-> 前置：136（固件逐部分）、185（模拟器能力极限）、194（协同对焦）、209（负载）、210（服务模式）
-> 产物：`work\rtosobs\`（`addr.py` 地址换算工具、`objname_registry.csv` 对象名表、
+> 前置：136（固件逐部分）、185（模拟器能力极限）、194（协同对焦）、206（攻击面）、209（负载）、210（服务模式）
+> 产物：`work/rtosobs/`（`addr.py` 地址换算工具、`objname_registry.csv` 对象名表、
 > `rtos_map.csv` 39 段物理内存地图、`notes.md` 证据笔记、`mkobjname.py` 提取器）
 > 口径：**◆ 静态确证 / ◇ 估算 / ○ 未验证**
 
@@ -48,7 +48,7 @@
 **顺带纠正一个被反复引用的前提**：「60 个 TSK / 103 SEM / 62 DTQ / 38 FLG / 31 MTX / 12 MBX / 9 ALM」
 **不是对象数，是一张 8 字节/槽的名字表被 40 字节步长抽样后的计数**。
 真实的静态登记名是 **1572 个**（TSK 310 / SEM 438 / DTQ 274 / FLG 194 / MTX 149 / MPF 89 / MBX 49 / ALM 38 / MPL 21 / CYC 10）。
-证据在 §④.5 和 `rtosobs\notes.md`。**"这台相机跑 60 个任务"这句话不应再当事实用。**
+证据在 §④.5 和 `rtosobs/notes.md`。**"这台相机跑 60 个任务"这句话不应再当事实用。**
 
 ---
 
@@ -147,13 +147,13 @@
 
 | 问题 | 答案 | 依据 |
 |---|---|---|
-| 能读任意物理地址吗 | ✅ 能。EL3 是 `SCTLR_EL3.M=0`、MMU off ⇒ load/store 是**平坦物理地址、非缓存** | 报告 210 §3.3；外部同平台 stage 2a/2b/2c 实证 |
+| 能读任意物理地址吗 | ✅ 能。EL3 是 `SCTLR_EL3.M=0`、MMU off ⇒ load/store 是**平坦物理地址、非缓存** | 报告 206 §4.3；外部 stage 2a/2b/2c 实证 |
 | 能读内核数据结构吗 | ✅ 能——**它就是普通内存**。55 MiB 系统内存、TCB、队列、栈都能搬 | 本报告 §④ |
 | 能改吗 | ✅ 能，但有**两个硬约束**：① 写完要 `dc civac`（数据）/ `ic ialluis`（代码），否则 RTOS 核的 cache 里还是旧值；② 改错会立刻让 RTOS 崩（`b .` 静默挂死，报告 177 的失败形态） | ◇ 推断 + 报告 210 §7 的补丁实践 |
 | 能调 RTOS 的函数吗 | ❌ 基本不能。RTOS 是 EL1 + MMU on + 锁/上下文；从 EL3 直接 `BL` 到 EL1 代码会踩空页表 | ◇ |
 | 能直接写 flash 吗 | ❌ 不能。boot monitor 只有 NAND 读栈有高层包装；PROGRAM/ERASE 只有裸 op 指针、没有调用者 | 报告 210 §5.4 |
 | 能长时间跑吗 | ⚠️ 只能"每次 SMC 跑一小段"。要长跑必须自己做：游标 + 序号 + SRAM 自旋锁 + 非目标 SMC **透传**给原 dispatcher（否则 Linux 的 PSCI `CPU_ON`/`SYSTEM_RESET` 会被劫持） | ◇ 设计约束 |
-| 会误触发吗 | ⚠️ 会。`0x0820CC2C` 是 `vec_lowEL_a64_sync` 里的 `BL`，**任何核的任何 SMC 都会经过它**（不只拍照）。这既是"免费触发器"（不需要按快门），也是风险（stub 必须可重入/幂等） | ◆ 静态（210 §3.3 + 附录 B） |
+| 会误触发吗 | ⚠️ 会。`0x0820CC2C` 是 `vec_lowEL_a64_sync` 里的 `BL`，**任何核的任何 SMC 都会经过它**（不只拍照）。这既是"免费触发器"（不需要按快门），也是风险（stub 必须可重入/幂等） | ◆ 静态（206 §4.3 + 210 附录 B） |
 | 怎么恢复 | 把 `0x0820CC2C` 写回 `0xFC64`，stub 槽的 SRAM 内容随断电消失。**全程不写 flash** | 报告 210 §2 |
 | 中转缓冲多大 | loader SRAM `0x08400000–0x0840FFFF` = **64 KiB**；扣掉 stub 自己的栈，实用 **48 KiB/轮** | ◆ 静态（`svc.py` 的窗口） |
 
@@ -209,13 +209,13 @@ compress_pr   文件偏移 o  →  PA = 0x4_1CA36000 + o     (VA = 0x1_1CA36000 
 
 | 交叉验证 | 本口径算出 | 既有报告 | 一致 |
 |---|---|---|---|
-| 密钥在镜像 `+0xC0B90` | PA `0x4_0F9E6B90` | 外部同平台结论 `0x4_0F9E6B90` | ✅ |
+| 密钥在镜像 `+0xC0B90` | PA `0x4_0F9E6B90` | 206 引用的外部结论 `0x4_0F9E6B90` | ✅ |
 | DFD 关断补丁 `compress_pr +0x374450` | PA `0x4_1CDAA450` | 210 §7.2 的 `F` 补丁 `0x41CDAA450` | ✅ |
 | DFD 门控字 VA `0x1_15BECF2C` | 落在 §4.3 的 55 MiB 系统内存内 | 185 §6 说它是 RTOS 侧全局状态字 | ✅ |
 
-工具：`python work\rtosobs\addr.py <地址>` / `--va` / `--off` / `--app`。
+工具：`python work/rtosobs/addr.py <地址>` / `--va` / `--off` / `--app`。
 
-### 4.2 物理内存地图（◆ 静态确证；完整 39 段见 `rtosobs\rtos_map.csv`）
+### 4.2 物理内存地图（◆ 静态确证；完整 39 段见 `rtosobs/rtos_map.csv`）
 
 ```
 0x00000000  低地址 SRAM / 复位跳板            ← 0x9B/0x5C 可达
@@ -343,7 +343,7 @@ ldr  x6, =0x1_17D3A5F0       ; 终点
 
 ⇒ 那 345 条"T-Kernel 对象"是**同一张名字表被抽样后的结果**，不是对象清单。
 **运行时到底有多少个活对象，只能读 §4.3 那块内存才知道。**
-（完整名单：`work\rtosobs\objname_registry.csv`，可 `addr.py --find TSK1119` 反查地址。）
+（完整名单：`work/rtosobs/objname_registry.csv`，可 `addr.py --find TSK1119` 反查地址。）
 
 ### 4.6 想回答的 5 个问题 → 要读什么 → 怎么读
 
@@ -363,7 +363,7 @@ ldr  x6, =0x1_17D3A5F0       ; 终点
 
 | 步 | 做什么 | 风险 | 上机次数 | 时间 | 产出 |
 |---|---|---|---|---|---|
-| **M0** | **离线固化地址口径**（本报告 + `rtosobs\`） | 0 | 0 | 已完成 | 地址工具、内存地图、对象名表 |
+| **M0** | **离线固化地址口径**（本报告 + `rtosobs/`） | 0 | 0 | 已完成 | 地址工具、内存地图、对象名表 |
 | **M1** | **服务模式只读探针**：`status` → 三个窗口 `blk` → **IPCU/GIC 差分轮询** | 0（只读 MMIO） | 1 | 30 min | "RTOS 在动"的证据：门铃/中断的时间线 |
 | **M2** | **EL3 read-proof**：stub 把 `0x4_0F926000` 的 4 KiB 搬到 `0x08405000`，`0x5C` 读回，与本地 `rtos.bin[0:0x1000]` 比 | 低（写 SRAM + 改 1 半字，写回即恢复） | 1 | 1–2 h（含写 stub 工具） | **证明"这台机器能读 RTOS 内存"** + 证明"我们的镜像与该机一致" |
 | **M3** | **1.7 MB 全镜像 dump**（36 轮） | 低 | 1 | 20–40 min | 逐字节比对：哪些地方和 `rtos.bin` 不同 ⇒ **静态分析能不能直接当运行期事实** |
@@ -374,17 +374,17 @@ ldr  x6, =0x1_17D3A5F0       ; 终点
 
 ```powershell
 # 0) 进服务模式（P 档 + 单拍 + 按住 PLAY+AF-ON 开机），确认 04DA:2370
-python work\ramanual\svc.py status
+python work/ramanual/svc.py status
 #    期望：switch=0xfc64 OFF/original、counter=0x0、stub slot EMPTY
 
 # 1) 三个"已知安全"的只读窗口
-python ...\svc.py blk 0x00000000 1024 low.bin         # 复位跳板
-python ...\svc.py blk 0x08200000 0x14000 bootmon.bin  # EL3 boot monitor（可离线逆 SMC 派发）
-python ...\svc.py blk 0x08400000 0x10000 loader.bin   # loader SRAM（信箱/握手字）
+python .../svc.py blk 0x00000000 1024 low.bin         # 复位跳板
+python .../svc.py blk 0x08200000 0x14000 bootmon.bin  # EL3 boot monitor（可离线逆 SMC 派发）
+python .../svc.py blk 0x08400000 0x10000 loader.bin   # loader SRAM（信箱/握手字）
 
 # 2) 差分轮询：RTOS 的外部行为窗口（只读 MMIO）
-python ...\svc.py blk 0x0C851000 0x1000 ipcu0_1.bin   # 每隔 ~50 ms 再读一次
-python ...\svc.py blk 0x0D000000 0x1000 gicd_1.bin    # GICD ISENABLER/ISPENDR 段
+python .../svc.py blk 0x0C851000 0x1000 ipcu0_1.bin   # 每隔 ~50 ms 再读一次
+python .../svc.py blk 0x0D000000 0x1000 gicd_1.bin    # GICD ISENABLER/ISPENDR 段
 #    离线 diff 连续采样 → 找出"在动"的偏移，再和相机动作对齐
 ```
 
@@ -438,7 +438,7 @@ M4 是"真正看到 RTOS"，但**解析器还没写**。在拿到 55 MiB 二进�
 
 | 项 | 值 |
 |---|---|
-| 位置 | 209（`<user>@<host>，`~/s5m2-emulator`（QEMU **9.2.4** + 自制机器模型 `s5m2.c`）、`~/emus5m2x/x27`（S5M2X 六组件）、`~/emumax`（工具与证据） |
+| 位置 | 209（`yp@…`），`~/s5m2-emulator`（QEMU **9.2.4** + 自制机器模型 `s5m2.c`）、`~/emus5m2x/x27`（S5M2X 六组件）、`~/emumax`（工具与证据） |
 | 建模 | 4×Cortex-A53（**CPU0 = Linux，CPU1–3 = RTOS**，与真机的 0–2/3 相反）、GC355（`S5M2_GPU_VG=gc355`）、NAND（**只读**）、SD、部分 I2C、UART7 可选 |
 | 稳定性 | 7/7 稳定起到首屏 + `PSM:… bootup done`；`uid=0` root shell 在 `ttyUSI1`（需 `S5M2_UART_EXTRA=7` + 改 DTB） |
 | 已验证能力 | 运行时内存补丁（`devmem3` 任意 PA 读写）、执行证明（断点计数 84→0）、全 DRAM 搜 VPMN 0 命中、`policy` 位翻转、截图逐像素比对（报告 185） |
@@ -580,20 +580,20 @@ python3 bp.py --bp 11cd75920 --z0 --ack --secs 4
 
 ```powershell
 # 地址换算 / 这是哪一块 / 对象名反查
-$py = "python"
-& $py work\rtosobs\addr.py 0x40F926000
-& $py work\rtosobs\addr.py --va 0x10F926000
-& $py work\rtosobs\addr.py --off 0x197F48
-& $py work\rtosobs\addr.py --app 0x374450
-& $py work\rtosobs\addr.py --find TSK1119
-& $py work\rtosobs\addr.py --names
+$py = "C:\Users\<user>\.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe"
+& $py work/rtosobs/addr.py 0x40F926000
+& $py work/rtosobs/addr.py --va 0x10F926000
+& $py work/rtosobs/addr.py --off 0x197F48
+& $py work/rtosobs/addr.py --app 0x374450
+& $py work/rtosobs/addr.py --find TSK1119
+& $py work/rtosobs/addr.py --names
 
 # 服务模式（已实测可用；详见报告 210）
-python work\ramanual\svc.py status
-python work\ramanual\svc.py read 0x0820CC2C
-python work\ramanual\svc.py blk 0x08200000 0x14000 bootmon.bin
-python work\ramanual\svc.py blk 0x08400000 0x10000 loader.bin
-python work\ramanual\svc.py blk 0x0C851000 0x1000 ipcu0.bin
+python work/ramanual/svc.py status
+python work/ramanual/svc.py read 0x0820CC2C
+python work/ramanual/svc.py blk 0x08200000 0x14000 bootmon.bin
+python work/ramanual/svc.py blk 0x08400000 0x10000 loader.bin
+python work/ramanual/svc.py blk 0x0C851000 0x1000 ipcu0.bin
 
 # 模拟器（209 上）
 python3 gs.py 7020 -c 'id'                     # guest root shell
@@ -607,7 +607,7 @@ python3 qk.py /tmp/qmp.sock x.json             # pmemsave / 截图 / 按键
 |---|---|---|---|
 | 1 | 136 §3.3.1、209 §4.2、任务书 | 「60 个 TSK / 103 SEM / 62 DTQ / 38 FLG / 31 MTX / 12 MBX / 9 ALM / 24 TM」 | **是 40 B 步长抽样假象**；静态登记名共 **1572** 个（TSK 310 / SEM 438 / DTQ 274 / FLG 194 / MTX 149 / MPF 89 / MBX 49 / ALM 38 / MPL 21 / CYC 10）。活对象数必须运行期数（§4.5） |
 | 2 | 210 §2.5、任务书方案 A | 「用服务模式 `0x9B` 慢慢扫一段（比如 RTOS 的 .data 段）」 | **不成立**：地址字段 32 位，DRAM 在 `0x4_0000_0000`。`0x9B`/`0x5C` 一个字节都读不到 RTOS 内存（§3.1/§2.2） |
-| 3 | `unpacked\rtos\README.md`「关键结论」 | 「没有任何『镜像内绝对指针』（u32/u64 扫描均为 0）」 | **错**：`0x197D80` 起是一张 8 B/项绝对指针表（指向 `0x1_0F95xxxx`）；启动 stub 的 `0x1C8/0x1D0/0x218` 也是 64 位绝对地址。这条更正让"从数据表反推代码入口"变得可行 |
+| 3 | `unpacked/rtos/README.md`「关键结论」 | 「没有任何『镜像内绝对指针』（u32/u64 扫描均为 0）」 | **错**：`0x197D80` 起是一张 8 B/项绝对指针表（指向 `0x1_0F95xxxx`）；启动 stub 的 `0x1C8/0x1D0/0x218` 也是 64 位绝对地址。这条更正让"从数据表反推代码入口"变得可行 |
 | 4 | 210 §4.4 / 任务书 | 「4 GB 要读多久」 | 4 GiB 用 `0x5C` = 3–5 h（但**够不到**）；用 `0x9B` = 87 天。真正的目标是 55 MiB，2.8–3.7 min（§3.1） |
 | 5 | 209 §4.2 | 「RTOS 三核在模拟器稳态 idle」 | 现象正确，**原因需要补充**：机器模型没有 sensor/ISP/编码，帧循环任务没有事件可等 ⇒ 不是"RTOS 什么都没干"，是"模拟器不会让它干"（§6.3） |
 
@@ -624,4 +624,4 @@ python3 qk.py /tmp/qmp.sock x.json             # pmemsave / 截图 / 按键
 
 ---
 
-*报告 212 完。工具与数据：`work\rtosobs\`。*
+*报告 212 完。工具与数据：`work/rtosobs/`。*
