@@ -553,7 +553,7 @@ Linux / rootfs / `program` 砖有一条 RTOS 早期的原厂 `.upd` 全分区通
 | 2026-12-10 | 撤下 docs/01–21（21 份） | 早期英文专题从公开树移除，46 处引用改指中文报告（132/128/183/137/131/130/136/145/210/204/453/161/156）；`docs/README` 未收录说明记录撤下；`UPDATE-CHECKLIST` 增“第 0 步：同步与脱敏三查”。 | `1ea5a33` |
 | 2026-12-10 | 53 份漂移报告回填 | `analysis/` 比 `docs/` 新的 53 份全部重新脱敏同步（盘符/构建账号/外部材料名/密钥路径/代理出口 IP 已泛化）；`docs/INDEX` 报告大小与总数重算；扫描 CLEAN、`.md` 断链 0。 | `2796d7f` |
 | 2026-12-10 | af-research 全集 + AI 识别全景 | `af-research/af-global/` 51 份框架文档、`af-research/docs/` 对焦系列（含 14/16/18–27、534/536）、`af-research/visual/`、`research/` 调研笔记；`ai-recognition/` 470–490（含合订本 589 KB、5 张 xlsx、4 张图谱、sections/data/tools）；`517-外置AI识别-总方案.md`；另有 `af-research/work/` 纯文本证据 127 份（md/txt/csv，1.6 MB）。已脱敏并 0 断链。 | `a62fb45` |
-| 2026-12-10 | 发布规则（无新报告） | 固化“每次同步必须同批更新 README”：`publish.py log` 生成日志行、`status` 检测“改了 docs 没改 README”；UPDATE-CHECKLIST 第 0 步增 README 检查项。 | `PENDING` |
+| 2026-12-10 | 发布规则（无新报告） | 固化“每次同步必须同批更新 README”：`publish.py log` 生成日志行、`status` 检测“改了 docs 没改 README”；UPDATE-CHECKLIST 第 0 步增 README 检查项。 | `3ea50c9` |
 
 ---
 
