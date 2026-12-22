@@ -25,14 +25,15 @@ OpenHarmony/
 ├── 04-外部鸿蒙生态联动/                       # HarmonyOS NEXT 客户端对接与 flow_ptp 方案
 ├── 05-内核升级与无线驱动重写工程清单.md         # 内核升级与 QCA9377 无线改造工程总表
 ├── 05-App控制协议与OpenAPI文档.md             # 手机/电脑端类 LUMIX Lab App 控制协议与 OpenAPI 3.0 规范
+├── 07-443交付包RTOS与SMU能力深挖总表.md        # 443 的 RTOS/SMU/Micon 可接入能力总表（2026-12-22 晚）
 ├── drivers-and-kernel/
 │   ├── README.md                            # 阶段 1 & 阶段 2 实测验收总表
 │   ├── phase1-4.19-wireless/                # 4.19 SDIO 200MHz 解锁补丁与调优配置
 │   ├── phase1-rtos-bridge-oss/              # 3 个开源 RTOS 桥接驱动源码（兼容 4.19 / 5.10 / 6.6）
 │   ├── phase1-prebuilt-arm64/               # 4.19 预编译验证产物
 │   ├── phase2-kernel-5.10/                  # SC2006B / M20V 平台驱动与参考 DTB
-│   ├── phase2-oh-services/                  # oh_dsoftbus_lite.c + s5m2x-nas-sync.c 源码
-│   └── phase2-prebuilt-k66-arm64/           # Linux 6.6.166 内核、纯净 DTB、2.57MB initramfs 与预编译组件
+│   ├── phase2-oh-services/                  # DSoftBus/HTTP/WebDAV + hdcd-lite、HiChain/KV/HiLog、443 hwmap 等源码
+│   └── phase2-prebuilt-k66-arm64/           # Linux 6.6.166 内核、纯净 DTB、约 2.9MB initramfs 与预编译组件
 ├── tools/
     ├── run-k66-emu-nas.sh                   # 本地 QEMU 一键启动脚本（含 SLIRP 联网与 SD1 挂载）
     ├── lumix-oh-ctl.py                      # macOS / Linux / Windows 配套控制端（发现/参数/下片/LUT/NAS同步）
@@ -78,7 +79,17 @@ python3 tools/lumix-oh-ctl.py --host 127.0.0.1 nas-sync \
 
 ---
 
-## 4. 安全与合规声明
+## 4. 2026-12-22 晚新增内容
+
+- **443 能力深挖总表**：[`07-443交付包RTOS与SMU能力深挖总表.md`](07-443交付包RTOS与SMU能力深挖总表.md) — 汇总 CCU / PMU / VIF / DISP / HDMI / AVIO / AF/AWB 等 12 组只读硬件遥测入口及 `/dev/mem` 访问边界。
+- **`oh_dsoftbus_lite` 扩展**：新增默认全部 OFF 的 9 项 Feature Menu（`GET /api/menu`、`POST /api/menu/toggle`、TCP `MENU_LIST/MENU_SET`）；新增 `GET /api/hwmap`、`/api/telemetry`、`/api/samgr`、`/api/kv`、`/api/hilog`、`/api/security`、`/api/liveview.mjpeg`、`/api/liveview.jpg`、`/api/gyro/latest` 与 `/dav/` 只读 WebDAV；新增 TCP 命令 `AF_POINT`、`FOCUS_STACK`、`TIMELAPSE`、`REC`、`OSD_SET`、`TELEMETRY`、`FN_BIND`、`WIFI_POWER`、`SD_ARB`、`GYRO_CAPTURE`、`PAIR_REQ`、`AUTH`、`KV_GET/KV_PUT`、`HILOG`、`SD_THUMB`。
+- **新增头文件 / 服务**：`oh_feature_menu.h`（默认关闭的 feature 开关）、`oh_hdcd_lite.c`（TCP `8710`：`TARGETS` / `SHELL` / `FILE_RECV` / `FILE_SEND`，由 `hdcd_debug` 开关启停）、`oh_hichain_coap.h`（CoAP + HiChain 配对）、`oh_samgr_kv.h`（Samgr/KV）、`oh_hilog.h`（HiLog 环形缓冲）、`rtos_cap_engine.h`、`rtos_443_hwmap.h`（12 块 `/dev/mem` 只读采集）。
+- **工具/文档同步**：`tools/run-k66-emu-nas.sh` 增加 `TCP:8710` 转发与 `/dav/` 提示；`tools/lumix-oh-ctl.py` 增加 `af-point` / `focus-stack` / `timelapse` / `rec` / `osd-set` / `telemetry` / `fn-bind` / `wifi-power` / `sd-arb` / `gyro-capture` 子命令；[`05-App控制协议与OpenAPI文档.md`](05-App控制协议与OpenAPI文档.md) 同步新增命令与端点。
+- 已同步更新 `oh_dsoftbus_lite`、`oh_hdcd_lite` 与 `initramfs-s5m2x-k66-clean.cpio.gz` 等预编译产物。**所有 feature 默认 OFF；`/dev/mem` 采集为只读，任何写入仍须按安全边界单独评审与验证。**
+
+---
+
+## 5. 安全与合规声明
 
 - **严禁破坏性真机写入**：本项目全部内核与 rootfs 变更均在 QEMU 模拟器内验证；在无 NAND 编程器整片备份或备机前，**严禁直接向真机 `/dev/nvmd0` 写入或覆盖 `loader1` / `program #0 (RTOS)` / `compress_pr`**。
 - **不含私有密钥与厂商固件**：本仓库不包含任何机型 AES 密钥、厂商闭源固件二进制镜像或个人账号/服务器凭证。

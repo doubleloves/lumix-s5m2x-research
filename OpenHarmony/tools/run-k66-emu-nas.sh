@@ -44,7 +44,8 @@ echo "   SD1 Image    : $SD_IMG"
 echo "   SSH          : ssh -i /tmp/s5m2x_qemu_ed25519 -p 2222 root@127.0.0.1"
 echo "   OH Discovery : UDP 127.0.0.1:5684"
 echo "   OH Control   : TCP 127.0.0.1:37025"
-echo "   HTTP Media   : http://127.0.0.1:8080/api/sd/list"
+echo "   HTTP & DAV   : http://127.0.0.1:8080/  (WebDAV mount: http://127.0.0.1:8080/dav/)"
+echo "   OH hdcd      : TCP 127.0.0.1:8710"
 echo "   Outbound LAN : Guest can directly reach your real FnOS NAS!"
 echo "================================================================"
 
@@ -61,5 +62,5 @@ exec env \
   --qemu-args \
     -initrd "$BASE/initramfs-s5m2x-k66-clean.cpio.gz" \
     -monitor none \
-    -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:37025-:37025,hostfwd=tcp:127.0.0.1:8080-:8080,hostfwd=udp:127.0.0.1:5684-:5684" \
+    -netdev "user,id=net0,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:37025-:37025,hostfwd=tcp:127.0.0.1:8080-:8080,hostfwd=tcp:127.0.0.1:8710-:8710,hostfwd=udp:127.0.0.1:5684-:5684" \
     -device virtio-net-device,netdev=net0

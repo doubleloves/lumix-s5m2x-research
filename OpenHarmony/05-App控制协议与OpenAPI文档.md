@@ -32,6 +32,16 @@
 | `LUT_LIST` | `LUT_LIST` | `{"luts":[{"name":"cine_teal.cube","size":1024}]}` |
 | `LUT_PUT <name> <bytes>` | `LUT_PUT cine.cube 1024\n<1024B>` | 保存 `.cube/.vlt` 至 `/tmp/luts/<name>` 并设为当前 `activeLut`，返回确认 JSON（上限 4 MB） |
 | `NAS_SYNC <url> [u:p]` | `NAS_SYNC https://dav.xxx.5ddd.com:443/Photos/LUMIX user:pass` | 实时流式回传 `s5m2x-nas-sync` 上传日志与汇总 |
+| `AF_POINT <x> <y>` | `AF_POINT 640 360` | 经 ICC (`0x1004`) 下发点触追焦坐标（0..1000） |
+| `FOCUS_STACK <n> <step>` | `FOCUS_STACK 5 12` | 经 ICC (`0x1003` + `0x1001`) 执行焦点堆栈（连拍 N 张 + 自动步进马达） |
+| `TIMELAPSE <n> <ms>` | `TIMELAPSE 3 50` | 经 ICC (`0x1001`) 执行间隔延时拍摄 |
+| `REC <start\|stop>` | `REC start` | 经 ICC (`0x1005`) 启动/停止录像 |
+| `OSD_SET <text>[\|<qr>]` | `OSD_SET NAS UP 2/2\|http://192.168.7.2:8080` | 更新 LCD/EVF OSD 状态条与配网二维码并经 ICC (`0x1006`) 通知 RTOS |
+| `TELEMETRY` | `TELEMETRY` | 读取电量、温度、Fn 键绑定、SD 卡归属权、自动上传安全门控（`uploadAllowed`）、OSD 与陀螺仪状态 |
+| `FN_BIND <action>` | `FN_BIND nas_sync` | 绑定机身 Fn1 自定义键动作 |
+| `WIFI_POWER <on\|off>` | `WIFI_POWER on` | 经 ICC (`0x1007`) 控制 QCA9377 供电开关 |
+| `SD_ARB <linux_ro\|rtos_rw>` | `SD_ARB rtos_rw` | 经 ICC (`0x1008`) 安全仲裁 SD1 卡槽（移交 RTOS 时自动 `umount /mnt/sd1`，收回时自动只读挂载） |
+| `GYRO_CAPTURE [n]` | `GYRO_CAPTURE 50` | 经 ICC (`0x1009`) 采集 IBIS 陀螺仪并生成标准 **Gyroflow `.gcsv` (v1.3)** 日志 |
 
 ---
 
@@ -94,4 +104,28 @@ paths:
       responses:
         '200':
           description: 快门触发确认 JSON
+  /api/telemetry:
+    get:
+      summary: 获取电量/温度/安全门控/Fn键/SD仲裁/OSD/陀螺仪综合遥测
+      responses:
+        '200':
+          description: 综合遥测 JSON
+  /api/liveview.mjpeg:
+    get:
+      summary: 零拷贝实时取景 MJPEG 视频流（multipart/x-mixed-replace，浏览器/App 可直接播放）
+      responses:
+        '200':
+          description: 持续 MJPEG 帧流
+  /api/liveview.jpg:
+    get:
+      summary: 获取单帧实时取景 JPEG 快照
+      responses:
+        '200':
+          description: image/jpeg
+  /api/gyro/latest:
+    get:
+      summary: 下载最新采集的 Gyroflow 兼容 IBIS 陀螺仪日志（.gcsv v1.3）
+      responses:
+        '200':
+          description: text/csv (GYROFLOW IMU LOG)
 ```

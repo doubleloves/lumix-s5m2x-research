@@ -145,6 +145,38 @@ def main() -> int:
     p_lp.add_argument("file", help="Local .cube/.vlt file")
     p_lp.add_argument("--name", default="", help="Optional target filename on camera")
 
+    p_af = sub.add_parser("af-point", help="Set AF tracking coordinate (0..1000)")
+    p_af.add_argument("x", type=int); p_af.add_argument("y", type=int)
+
+    p_fs = sub.add_parser("focus-stack", help="Run focus stacking sequence (shots, step)")
+    p_fs.add_argument("shots", type=int, default=5, nargs="?")
+    p_fs.add_argument("step", type=int, default=10, nargs="?")
+
+    p_tl = sub.add_parser("timelapse", help="Run intervalometer timelapse (shots, interval_ms)")
+    p_tl.add_argument("shots", type=int, default=3, nargs="?")
+    p_tl.add_argument("interval_ms", type=int, default=100, nargs="?")
+
+    p_rec = sub.add_parser("rec", help="Start or stop video recording via ICC")
+    p_rec.add_argument("state", choices=["start", "stop"])
+
+    p_osd = sub.add_parser("osd-set", help="Draw text + optional QR URL on LCD/EVF OSD overlay")
+    p_osd.add_argument("text")
+    p_osd.add_argument("--qr", default="")
+
+    sub.add_parser("telemetry", help="Read battery, temp, Fn-key, Wi-Fi power, SD owner, OSD & Gyro status")
+
+    p_fn = sub.add_parser("fn-bind", help="Bind camera Fn1 key action (e.g. nas_sync, wifi_toggle)")
+    p_fn.add_argument("action")
+
+    p_wp = sub.add_parser("wifi-power", help="Control QCA9377 power via RTOS ICC (on|off)")
+    p_wp.add_argument("state", choices=["on", "off"])
+
+    p_sd = sub.add_parser("sd-arb", help="Safe SD1 arbitration (linux_ro|rtos_rw)")
+    p_sd.add_argument("owner", choices=["linux_ro", "rtos_rw"])
+
+    p_gy = sub.add_parser("gyro-capture", help="Capture IBIS Gyroflow .gcsv log (samples)")
+    p_gy.add_argument("samples", type=int, default=50, nargs="?")
+
     p_sync = sub.add_parser("nas-sync", help="Trigger direct SD1 -> WebDAV NAS incremental upload")
     p_sync.add_argument("url", help="WebDAV URL (http://...:5005/... or https://dav.*.5ddd.com:443/...)")
     p_sync.add_argument("--user", default="", help="Optional Basic Auth user:pass")
@@ -159,9 +191,29 @@ def main() -> int:
         "params": "CAM_PARAMS",
         "sd-list": "SD_LIST",
         "lut-list": "LUT_LIST",
+        "telemetry": "TELEMETRY",
     }
     if args.cmd in mapping:
         return cmd_tcp(args.host, args.session_port, mapping[args.cmd], args.timeout)
+    if args.cmd == "af-point":
+        return cmd_tcp(args.host, args.session_port, f"AF_POINT {args.x} {args.y}", args.timeout)
+    if args.cmd == "focus-stack":
+        return cmd_tcp(args.host, args.session_port, f"FOCUS_STACK {args.shots} {args.step}", max(args.timeout, 15.0))
+    if args.cmd == "timelapse":
+        return cmd_tcp(args.host, args.session_port, f"TIMELAPSE {args.shots} {args.interval_ms}", max(args.timeout, 15.0))
+    if args.cmd == "rec":
+        return cmd_tcp(args.host, args.session_port, f"REC {args.state}", args.timeout)
+    if args.cmd == "osd-set":
+        payload = f"{args.text}|{args.qr}" if args.qr else args.text
+        return cmd_tcp(args.host, args.session_port, f"OSD_SET {payload}", args.timeout)
+    if args.cmd == "fn-bind":
+        return cmd_tcp(args.host, args.session_port, f"FN_BIND {args.action}", args.timeout)
+    if args.cmd == "wifi-power":
+        return cmd_tcp(args.host, args.session_port, f"WIFI_POWER {args.state}", args.timeout)
+    if args.cmd == "sd-arb":
+        return cmd_tcp(args.host, args.session_port, f"SD_ARB {args.owner}", args.timeout)
+    if args.cmd == "gyro-capture":
+        return cmd_tcp(args.host, args.session_port, f"GYRO_CAPTURE {args.samples}", args.timeout)
     if args.cmd == "sd-get":
         return cmd_sd_get(args.host, args.session_port, args.relpath, args.out, max(args.timeout, 30.0))
     if args.cmd == "shutter":

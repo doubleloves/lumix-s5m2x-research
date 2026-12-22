@@ -20,7 +20,7 @@
 | **6.6 主线无线 + 联网 + 3 个 6.6 开源 RTOS `.ko`** | ✅ **PASS** | `/sys/bus/sdio/drivers/ath10k_sdio` 就绪、`eth0 (52:54:00:12:34:56)` 拉起、`ttyUSI1` QCA BT 5.0 应答正常、3 个 6.6 `.ko` 全部 `insmod` 成功 |
 | **Linux 6.6.166 原生 GICv3 SGI 15 硬件中断（`irq_domain_alloc_irqs`）** | ✅ **PASS** | `GICv3: allocated RTOS ICC SGI 15 -> virq 9`；`iefwcpuiccdrv_oss` 自动以 `mode=percpu-irq` 注册成功，`/proc/interrupts` 实测：`9: 0 GICv3 15 Edge iccdrv interrupt` |
 | **本地 QEMU `libslirp` 宿主机/局域网直连 + 完整 SD→NAS 闭环** | ✅ **PASS** | 本地 QEMU 已开启 `-netdev user`（`libslirp 4.9.1`）；`lumix-oh-ctl.py` 经 macOS 直连 QEMU 实测 `discover`(UDP 5684) / `params` / `sd-list` / `nas-sync` 全通过；`s5m2x-nas-sync`（内置 `mbedTLS 3.6.7` TLS 1.2/1.3、`MKCOL` 自动按月建目录、Basic Auth、主备自动回退）成功将 `/mnt/sd1/DCIM` 照片与 RAW 传到宿主机 WebDAV（`HTTP 201`，字节完整）；一键联调启动脚本：`tools/run-k66-emu-nas.sh` |
-| **纯净零垃圾 `initramfs-s5m2x-k66-clean.cpio.gz`（2.56 MB）端到端实跑** | ✅ **PASS** | 0.68s 启动；16 槽硬件环 `iefwcpuiccdrv_oss`（原生 GICv3 SGI 15 `percpu-irq`）+ `icsm` + `dfs_lock` 自动加载；`/dev/mmcblk0` 自动**只读挂载** `/mnt/sd1`；内置 USB-C NCM 脚本（`/usr/sbin/usb-ncm-up.sh`）、BT 5.0 探测脚本、`oh_dsoftbus_lite` 与 HTTPS 版 `s5m2x-nas-sync`；内存仅占 **12 MB** |
+| **纯净零垃圾 `initramfs-s5m2x-k66-clean.cpio.gz`（约 2.9 MB）端到端实跑** | ✅ **PASS** | 0.68s 启动；16 槽硬件环 `iefwcpuiccdrv_oss`（原生 GICv3 SGI 15 `percpu-irq`）+ `icsm` + `dfs_lock` 自动加载；`/dev/mmcblk0` 自动**只读挂载** `/mnt/sd1`；内置 USB-C NCM 脚本（`/usr/sbin/usb-ncm-up.sh`）、BT 5.0 探测脚本、`oh_dsoftbus_lite` 与 HTTPS 版 `s5m2x-nas-sync`；内存仅占 **12 MB** |
 
 ---
 

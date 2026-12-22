@@ -47,7 +47,7 @@
     <rect x="816" y="224" width="352" height="122" rx="18" fill="#122135" stroke="#2B415E" filter="url(#shadow)"/>
     <text x="840" y="261" fill="#93A4BC" font-size="18">常驻守护进程</text>
     <text x="840" y="316" fill="#F8FAFC" font-size="36" font-weight="800">25+ <tspan fill="#FBBF24">→</tspan> 3</text>
-    <text x="840" y="337" fill="#34D399" font-size="16">2.57 MB 纯净 initramfs</text>
+    <text x="840" y="337" fill="#34D399" font-size="16">2.9 MB 纯净 initramfs</text>
 
     <rect x="1192" y="224" width="344" height="122" rx="18" fill="#122135" stroke="#2B415E" filter="url(#shadow)"/>
     <text x="1216" y="261" fill="#93A4BC" font-size="18">RTOS 桥接闭源 .ko</text>
@@ -102,7 +102,7 @@
     <rect x="846" y="708" width="690" height="116" rx="16" fill="url(#newCard)" stroke="#1F6B68"/>
     <rect x="846" y="708" width="6" height="116" rx="3" fill="#34D399"/>
     <text x="870" y="736" fill="#67E8F9" font-size="16" font-weight="700">系统纯净度 / 内存</text>
-    <text x="870" y="767" fill="#E2E8F0" font-size="22">2.57 MB 纯净 initramfs · 仅 3 个常驻进程</text>
+    <text x="870" y="767" fill="#E2E8F0" font-size="22">2.9 MB 纯净 initramfs · 仅 3 个常驻进程</text>
     <text x="870" y="798" fill="#CBD5E1" font-size="20">开机 12 MB RAM（72 MB 可用）</text>
     <circle cx="800" cy="766" r="25" fill="#1D4ED8"/>
     <path d="M787 766 H813 M805 758 L814 766 L805 774" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
