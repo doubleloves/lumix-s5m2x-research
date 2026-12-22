@@ -194,7 +194,7 @@
 | 2026-12-22 | 新增根目录 `OpenHarmony/` 项目 | 并入 Linux 6.6.166 LTS / OpenHarmony 轻量软总线 / QCA9377 无线 / GPL RTOS 桥接 / SD→NAS 全链路资料；原 `杂项/projects/openharmony/` 与 `oh-l2/` 合并移除；清理 `.git`、已打补丁的 `compress_pr` 16MB 固件片段、`.dis` 草稿；文本脱敏、`.ko` 去调试信息、内核构建字符串脱敏；首页与中英文索引同步。 | `1fd8c0a` |
 | 2026-12-22 | OpenHarmony 对比图 | 新增 `OpenHarmony/images/linux-6.6-vs-4.19-advantages.png` / `.svg`：原厂 Linux 4.19 与 Linux 6.6.166 + OpenHarmony 轻量软总线 5 个维度对比（SDIO、内存、常驻进程、GPL 桥接、控制面），已嵌入 OpenHarmony README 与首页。 | `b2e761a` |
 | 2026-12-22 | OpenHarmony 晚间新增能力同步 | 新增 `07-443交付包RTOS与SMU能力深挖总表.md`；同步新版 `oh_dsoftbus_lite`（默认 OFF Feature Menu、hwmap/telemetry/liveview/gyro/WebDAV 等 REST、AF_POINT 等 TCP 命令）、`oh_hdcd_lite`、HiChain/CoAP、Samgr/KV、HiLog、443 hwmap 只读采集源码与工具/OpenAPI 文档；更新预编译 `oh_dsoftbus_lite` / `oh_hdcd_lite` / initramfs（去除内嵌 .ko 调试路径）与对比图 2.9MB 标注。 | `26cd31e` |
-| 2026-12-22 | OpenHarmony 真机只读探针与快照 | 新增 `s5m2x-hwprobe.c` / 预编译 `s5m2x-hwprobe`（1.7 KB，O_RDONLY `/dev/mem`）、`tools/real-cam-hwprobe.py` 与 3 份 `real-cam-snapshots/`；原厂 4.19 真机确认 CCU 50 active gate 与 PMU/AF/AWB/LTM/R2Y/ICC/ICSM 可读，`0x16484200` 触发 Bus error → `rtos_443_hwmap.h` 改读 `0x1648531C`/`0x16485328`；同步 `oh_dsoftbus_lite`、`s5m2x-nas-sync`、`oh_hdcd_lite`、`iefwcpuiccdrv_oss.c` 与预编译产物；修复更新日志中历史回填多出的空列。 | — |
+| 2026-12-22 | OpenHarmony 真机只读探针与快照 | 新增 `s5m2x-hwprobe.c` / 预编译 `s5m2x-hwprobe`（1.7 KB，O_RDONLY `/dev/mem`）、`tools/real-cam-hwprobe.py` 与 3 份 `real-cam-snapshots/`；原厂 4.19 真机确认 CCU 50 active gate 与 PMU/AF/AWB/LTM/R2Y/ICC/ICSM 可读，`0x16484200` 触发 Bus error → `rtos_443_hwmap.h` 改读 `0x1648531C`/`0x16485328`；同步 `oh_dsoftbus_lite`、`s5m2x-nas-sync`、`oh_hdcd_lite`、`iefwcpuiccdrv_oss.c` 与预编译产物；修复更新日志中历史回填多出的空列。 | `2c54c18` |
 
 ---
 
