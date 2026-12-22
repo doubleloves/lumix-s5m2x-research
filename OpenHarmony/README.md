@@ -87,6 +87,14 @@ python3 tools/lumix-oh-ctl.py --host 127.0.0.1 nas-sync \
 - **工具/文档同步**：`tools/run-k66-emu-nas.sh` 增加 `TCP:8710` 转发与 `/dav/` 提示；`tools/lumix-oh-ctl.py` 增加 `af-point` / `focus-stack` / `timelapse` / `rec` / `osd-set` / `telemetry` / `fn-bind` / `wifi-power` / `sd-arb` / `gyro-capture` 子命令；[`05-App控制协议与OpenAPI文档.md`](05-App控制协议与OpenAPI文档.md) 同步新增命令与端点。
 - 已同步更新 `oh_dsoftbus_lite`、`oh_hdcd_lite` 与 `initramfs-s5m2x-k66-clean.cpio.gz` 等预编译产物。**所有 feature 默认 OFF；`/dev/mem` 采集为只读，任何写入仍须按安全边界单独评审与验证。**
 
+
+### 4.1 真机只读硬件探针与快照（2026-12-22 19:22–19:28）
+
+- 新增 `drivers-and-kernel/phase2-oh-services/s5m2x-hwprobe.c` 与预编译 `s5m2x-hwprobe`（约 1.7 KB 的 freestanding aarch64 探针；`/dev/mem` 以 `O_RDONLY|O_SYNC` 打开、`PROT_READ` mmap，最多读 64 个 u32）；`tools/real-cam-hwprobe.py` 经 USB-C 调试控制台（`04da:2380`）将其送到相机 `/tmp` 执行，按 443 硬件块采集 20 项只读数据并清理 `/tmp`。
+- 新增 `real-cam-snapshots/`：[`real_cam_443_20261222_192250.json`](real-cam-snapshots/real_cam_443_20261222_192250.json)、[`real_cam_443_20261222_192406.json`](real-cam-snapshots/real_cam_443_20261222_192406.json)、[`real_cam_confirm_20261222_192829.txt`](real-cam-snapshots/real_cam_confirm_20261222_192829.txt)。原厂 Linux 4.19.124 真机只读结果显示 CCU 50 个 active gate，PMU / AF / AWB / LTM / R2Y / ICC / ICSM 等可读；`0x16484200` 读取触发 Bus error。
+- 相应修正 `rtos_443_hwmap.h`：DISP 改读安全地址 `0x1648531C` / `0x16485328`（避开真机 SIGBUS）；`run-k66-emu-nas.sh` 开启 `S5M2_HW_FIDELITY=1` 并使用 3 GiB RAM。
+- 同期增强 `oh_dsoftbus_lite`（JSON 清理、`fork/exec` 调用 NAS、零拷贝发送等）、`s5m2x-nas-sync`（MKCOL 缓存、路径边界）、`iefwcpuiccdrv_oss.c`（16 槽与释放清理）；`oh_hdcd_lite` 的 `FILE_RECV` 明确禁止写 `/dev/nvmd*`、`/dev/mtd*`、`/dev/mem`。真机采样全程只读，无 NAND/EEPROM/固件写入。
+
 ---
 
 ## 5. 安全与合规声明

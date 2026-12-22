@@ -35,6 +35,10 @@ static void oh_hilog(unsigned int domain, char level, const char *tag, const cha
     va_start(ap, fmt);
     vsnprintf(e->msg, sizeof(e->msg), fmt, ap);
     va_end(ap);
+    for (char *p = e->msg; *p; p++) {
+        if (*p == '"' || *p == '\\' || *p == '\n' || *p == '\r')
+            *p = ' ';
+    }
     g_hilog_head = (g_hilog_head + 1) % HILOG_CAP;
     if (g_hilog_count < HILOG_CAP)
         g_hilog_count++;

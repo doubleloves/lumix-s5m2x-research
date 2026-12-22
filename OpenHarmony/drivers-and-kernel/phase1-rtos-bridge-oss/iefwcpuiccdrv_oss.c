@@ -40,7 +40,7 @@
 
 #define ICC_MAJOR_DEFAULT	123
 #define ICC_DEV_NAME		"icc"
-#define ICC_NUM_UNITS		6
+#define ICC_NUM_UNITS		16
 #define ICC_MAX_PAYLOAD		128
 #define ICC_HDR_LEN		8
 
@@ -477,8 +477,14 @@ static void __exit icc_exit(void)
 		iounmap(icc_lock_va);
 	if (icc_ring_va)
 		iounmap(icc_ring_va);
-	for (i = 0; i < ICC_NUM_UNITS; i++)
+	for (i = 0; i < ICC_NUM_UNITS; i++) {
+		struct icc_msg_node *node, *tmp;
+		list_for_each_entry_safe(node, tmp, &icc_units[i].rx_list, list) {
+			list_del(&node->list);
+			kfree(node);
+		}
 		cdev_del(&icc_units[i].cdev);
+	}
 	unregister_chrdev_region(icc_devno, ICC_NUM_UNITS);
 }
 

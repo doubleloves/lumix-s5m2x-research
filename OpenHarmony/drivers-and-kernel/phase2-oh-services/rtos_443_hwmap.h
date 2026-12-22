@@ -87,8 +87,10 @@ static void oh_hwmap_dump_json(char *buf, size_t sz)
     int ok_vif = (hw_read_u32(fd, 0x417CE85E8ULL, &vif_y) == 0 && hw_read_u32(fd, 0x417CE85ECULL, &vif_c) == 0 &&
                   hw_read_u32(fd, 0x417CE86D8ULL, &vif_wh) == 0 && hw_read_u32(fd, 0x417CE86E0ULL, &vif_crop) == 0);
 
+    /* NOTE: Real-silicon probe (2026-12-22) proved PA 0x16484200 raises SIGBUS
+     * on non-secure read; use safe DISP timing registers 0x1648531C & 0x16485328 (OVSIZE=640). */
     uint32_t disp_l = 0, disp_t = 0, hdmi0 = 0, hdmi1 = 0;
-    int ok_disp = (hw_read_u32(fd, 0x16484200ULL, &disp_l) == 0 && hw_read_u32(fd, 0x1648531CULL, &disp_t) == 0);
+    int ok_disp = (hw_read_u32(fd, 0x1648531CULL, &disp_l) == 0 && hw_read_u32(fd, 0x16485328ULL, &disp_t) == 0);
     int ok_hdmi = (hw_read_u32(fd, 0x1648F000ULL, &hdmi0) == 0 && hw_read_u32(fd, 0x16496000ULL, &hdmi1) == 0);
 
     uint16_t af_def = 0, af_spc = 0, ltm0 = 0, r2y0 = 0;

@@ -87,6 +87,12 @@ static void handle_client(int cfd)
             char path[256] = {0};
             long long sz = 0;
             if (sscanf(line + 10, "%255s %lld", path, &sz) == 2 && sz >= 0 && sz <= 16*1024*1024) {
+                /* Hardware safety red line: never allow writing to NAND/MTD/mem devices */
+                if (strstr(path, "/dev/nvmd") || strstr(path, "/dev/mtd") || strstr(path, "/dev/mem")) {
+                    write_all(cfd, "ERR forbidden_device\n", 21);
+                    fclose(fp);
+                    return;
+                }
                 int fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0644);
                 if (fd < 0) {
                     write_all(cfd, "ERR open_failed\n", 16);

@@ -1,0 +1,38 @@
+{
+  "timestamp": "20261222_192406",
+  "version": "Linux version 4.19.124 (<build-user>@<build-host>) (gcc version 7.5.0 (Linaro GCC 7.5-2019.12)) #1 SMP Thu Jan 22 11:40:11 JST 2026",
+  "cmdline": "DBGALIVE 11:24:06\nrdinit=/sbin/finit root=/dev/mtdblock0 slram=slram0,0x4012A0000,+0x00400000,slram1,0x4016A0000,+0x02060000 rootwait nr_cpu=1 nokaslr loglevel=0 console=null",
+  "hwmap_443": {
+    "ccu_0x0D152000_64": {
+      "active_gates": 50,
+      "first4": [
+        "0x04001e20",
+        "0x00024100",
+        "0x55222222",
+        "0x00050002"
+      ]
+    },
+    "pmu_pd_0x0DFFF080": "0x03020100 0x07060504 0x0b0a0908 0x0f0e0d0c 0x13121110 0x17161514 0x1b1a1918 0x1f1e1d1c",
+    "pmu_st_0x0DFF4000": "0x70000007 0x00010000",
+    "disp_layer_0x16484200": "Bus error",
+    "disp_timing_0x1648531C": "0x00000020 0x00000000 0x00000000 0x00000280",
+    "hdmi_0x1648F000": "0x00000000 0x00000000",
+    "vou_0x16496000": "0x00000000 0x00000000",
+    "ce_0x16000C54": "0x00000000 0x00000004",
+    "avio_0x0E200000": "0x00000000 0x00000000 0x00000000 0x00000000",
+    "avio_0x0E200100": "0x00000001 0x00000000 0x00000001 0x00000000",
+    "icc_ring_0x400100000": "0x000010c0 0x03030303 0x00000002 0x00000000",
+    "icsm_ctrl_0x400102000": "0x03000000 0x00000038 0x00103000 0x00000004",
+    "af_gate_0x40F875C24": "0x03200014 0x07d03232 0x00506414 0x056dffc4",
+    "af_spc_0x40F875C7C": "0x07080000 0x00030005",
+    "awb_0x40F870300": "0x031f0486 0x03db04ea 0x054705a2 0x05dc0602",
+    "ltm_0x40FA5B230": "0x00070000 0x0016000f 0x0025001d 0x0033002c",
+    "r2y_0x40FA5B860": "0x008c0000 0x01960114 0x028e0216 0x036e0304",
+    "mce_0x417284400": "0x00000000 0x00000000 0x00000000 0x00000000",
+    "vif_t_0x417CE85E8": "0x00000000 0x00000000 0x00000000 0x00000001",
+    "vif_d_0x417CE86D8": "0x00000000 0x00000000 0x00000000 0x00000000"
+  },
+  "meminfo": "MemTotal:         134468 kB\nMemFree:           60296 kB\nMemAvailable:      86580 kB\nBuffers:            7836 kB\nCached:            16396 kB\nSwapCached:            0 kB\nActive:            19180 kB\nInactive:           9920 kB",
+  "lsmod": "Module                  Size  Used by\nusb_f_acm              16384  2\nu_serial               20480  3 usb_f_acm\nusb_mem                16384  0\nusb_f_fs               32768  3\nlibcomposite           49152  12 usb_f_fs,usb_f_acm\ndwc3_milbeaut          16384  0\ndwc3                  122880  1 dwc3_milbeaut\nuhadev                 16384  2\nscullp                 16384  0\nmac80211              507904  0\ncfg80211              507904  1 mac80211\nsdd                   249856  1\npvc_dfs_lock           16384  1 sdd\npvc_eepromdrv          16384  0\niefwcpuicsmdrv         16384  1\niefwcpuiccdrv          24576  3\nDBGALIVE 11:24:06",
+  "icc_interrupts": "4:      10965     GICv3  15 Edge      iccdrv interrupt\nIPI8:         0       Receive SGI from RTOS"
+}

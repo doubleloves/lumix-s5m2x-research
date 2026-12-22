@@ -1,0 +1,9 @@
+{
+  "timestamp": "20261222_192250",
+  "uname": "sh: uname: not found\nDBGALIVE 11:22:50",
+  "hwmap_443": "Bus error",
+  "meminfo": "MemTotal:         134468 kB\nMemFree:           60380 kB\nMemAvailable:      86608 kB\nBuffers:            7836 kB\nCached:            16388 kB\nSwapCached:            0 kB\nActive:            17296 kB\nInactive:          11776 kB",
+  "lsmod": "DBGALIVE 11:22:50\nModule                  Size  Used by\nusb_f_acm              16384  2\nu_serial               20480  3 usb_f_acm\nusb_mem                16384  0\nusb_f_fs               32768  3\nlibcomposite           49152  12 usb_f_fs,usb_f_acm\ndwc3_milbeaut          16384  0\ndwc3                  122880  1 dwc3_milbeaut\nuhadev                 16384  2\nscullp                 16384  0\nmac80211              507904  0\ncfg80211              507904  1 mac80211\nsdd                   249856  1\npvc_dfs_lock           16384  1 sdd\npvc_eepromdrv          16384  0\niefwcpuicsmdrv         16384  1\niefwcpuiccdrv          24576  3",
+  "icc_interrupts": "4:      10208     GICv3  15 Edge      iccdrv interrupt\nIPI8:         0       Receive SGI from RTOS",
+  "reserved_memory_nodes": ""
+}

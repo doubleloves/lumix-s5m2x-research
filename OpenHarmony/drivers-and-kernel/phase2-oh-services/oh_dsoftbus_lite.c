@@ -10,7 +10,7 @@
  *       SD_GET <relpath>             -> OK <bytes>\n<raw bytes>
  *       SHUTTER [press|half|release] -> sends ICC cmd 0x1001 + JSON reply
  *       SET_PARAM <key> <val>        -> sends ICC cmd 0x1002 + JSON reply
- *       LUT_LIST                     -> JSON list of /tmp/luts/*
+ *       LUT_LIST                     -> JSON list of /tmp/luts/
  *       LUT_PUT <name> <bytes>       -> receives raw .cube/.vlt LUT into /tmp/luts/
  *       NAS_SYNC <url> [user:pass]   -> triggers s5m2x-nas-sync WebDAV upload
  *       QUIT
@@ -38,6 +38,7 @@
 #include <sys/socket.h>
 #include <sys/stat.h>
 #include <sys/utsname.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #include "rtos_cap_engine.h"
 #include "oh_hilog.h"
@@ -312,14 +313,22 @@ static int extract_embedded_thumb(const char *fullpath, unsigned char **out_buf,
     return 0;
 }
 
+static void sanitize_json_str(char *s)
+{
+    for (; s && *s; s++) {
+        if (*s == '"' || *s == '\\' || *s == '\n' || *s == '\r')
+            *s = ' ';
+    }
+}
+
 static void handle_sd_get(int cfd, const char *rel)
 {
     if (!is_safe_relpath(rel)) {
         write_all(cfd, "ERR invalid_path\n", 17);
         return;
     }
-    char full[512];
-    snprintf(full, sizeof(full), "/mnt/sd1/%s", rel);
+    char full[600];
+    snprintf(full, sizeof(full), "/mnt/sd1/%.510s", rel);
     struct stat st;
     if (stat(full, &st) != 0 || !S_ISREG(st.st_mode)) {
         write_all(cfd, "ERR not_found\n", 14);
@@ -390,25 +399,43 @@ static void run_nas_sync_cmd(int cfd, const char *args)
         write_all(cfd, "{\"error\":\"usage: NAS_SYNC <http(s)://host:port/prefix> [user:pass]\"}\n", 69);
         return;
     }
-    char cmd[640];
-    if (n >= 2 && userpass[0]) {
-        snprintf(cmd, sizeof(cmd),
-                 "/usr/bin/s5m2x-nas-sync /mnt/sd1/DCIM '%s' --user '%s' --by-month 2>&1",
-                 url, userpass);
-    } else {
-        snprintf(cmd, sizeof(cmd),
-                 "/usr/bin/s5m2x-nas-sync /mnt/sd1/DCIM '%s' --by-month 2>&1",
-                 url);
-    }
-    FILE *p = popen(cmd, "r");
-    if (!p) {
-        write_all(cfd, "{\"error\":\"popen_failed\"}\n", 25);
+    int pfd[2];
+    if (pipe(pfd) != 0) {
+        write_all(cfd, "{\"error\":\"pipe_failed\"}\n", 24);
         return;
     }
-    char out[256];
-    while (fgets(out, sizeof(out), p) != NULL)
-        write_all(cfd, out, strlen(out));
-    pclose(p);
+    pid_t pid = fork();
+    if (pid < 0) {
+        close(pfd[0]); close(pfd[1]);
+        write_all(cfd, "{\"error\":\"fork_failed\"}\n", 24);
+        return;
+    }
+    if (pid == 0) {
+        close(pfd[0]);
+        dup2(pfd[1], STDOUT_FILENO);
+        dup2(pfd[1], STDERR_FILENO);
+        close(pfd[1]);
+        char *argv[8];
+        int ac = 0;
+        argv[ac++] = (char *)"/usr/bin/s5m2x-nas-sync";
+        argv[ac++] = (char *)"/mnt/sd1/DCIM";
+        argv[ac++] = url;
+        if (n >= 2 && userpass[0]) {
+            argv[ac++] = (char *)"--user";
+            argv[ac++] = userpass;
+        }
+        argv[ac++] = (char *)"--by-month";
+        argv[ac] = NULL;
+        execv(argv[0], argv);
+        _exit(127);
+    }
+    close(pfd[1]);
+    char out[512];
+    ssize_t rn;
+    while ((rn = read(pfd[0], out, sizeof(out))) > 0)
+        write_all(cfd, out, (size_t)rn);
+    close(pfd[0]);
+    waitpid(pid, NULL, 0);
 }
 
 static void handle_tcp_client(int cfd)
@@ -531,8 +558,10 @@ static void handle_tcp_client(int cfd)
                 memcpy(text, line + 8, tl);
                 snprintf(qr, sizeof(qr), "%s", sep + 1);
             } else {
-                snprintf(text, sizeof(text), "%s", line + 8);
+                snprintf(text, sizeof(text), "%.127s", line + 8);
             }
+            sanitize_json_str(text);
+            sanitize_json_str(qr);
             cap_set_osd(cfd, text, qr);
         } else if (strcmp(line, "TELEMETRY") == 0) {
             cap_build_telemetry_json(resp, sizeof(resp));
@@ -575,6 +604,8 @@ static void handle_tcp_client(int cfd)
         } else if (strncmp(line, "KV_PUT ", 7) == 0) {
             char k[48] = {0}, v[128] = {0};
             if (sscanf(line + 7, "%47s %127s", k, v) == 2) {
+                sanitize_json_str(k);
+                sanitize_json_str(v);
                 long ver = oh_kv_put(k, v);
                 oh_hilog(0xD005, 'I', "DistKV", "PUT %s=%s (v%ld)", k, v, ver);
                 snprintf(resp, sizeof(resp), "{\"ok\":true,\"key\":\"%s\",\"value\":\"%s\",\"ver\":%ld}\n", k, v, ver);
@@ -623,17 +654,30 @@ static void handle_tcp_client(int cfd)
     fclose(fp);
 }
 
+static const char *http_reason(int code)
+{
+    switch (code) {
+    case 200: return "OK";
+    case 204: return "No Content";
+    case 400: return "Bad Request";
+    case 403: return "Forbidden";
+    case 404: return "Not Found";
+    case 405: return "Method Not Allowed";
+    default:  return "Internal Server Error";
+    }
+}
+
 /* Lightweight Embedded HTTP REST & Media Server on TCP:8080 */
 static void send_http_json(int cfd, int code, const char *body)
 {
     char hdr[512];
     int hlen = snprintf(hdr, sizeof(hdr),
-                        "HTTP/1.1 %d OK\r\n"
+                        "HTTP/1.1 %d %s\r\n"
                         "Content-Type: application/json\r\n"
                         "Access-Control-Allow-Origin: *\r\n"
                         "Content-Length: %zu\r\n"
                         "Connection: close\r\n\r\n",
-                        code, strlen(body));
+                        code, http_reason(code), strlen(body));
     write_all(cfd, hdr, (size_t)hlen);
     write_all(cfd, body, strlen(body));
 }
@@ -677,7 +721,7 @@ static void handle_webdav_sd1(int cfd, const char *method, const char *path)
                 struct dirent *de;
                 while ((de = readdir(d)) != NULL) {
                     if (de->d_name[0] == '.') continue;
-                    char cf[600];
+                    char cf[900];
                     struct stat cst;
                     snprintf(cf, sizeof(cf), "%s/%.240s", full, de->d_name);
                     if (stat(cf, &cst) != 0) continue;
@@ -704,21 +748,31 @@ static void handle_webdav_sd1(int cfd, const char *method, const char *path)
         return;
     }
     if ((strcmp(method, "GET") == 0 || strcmp(method, "HEAD") == 0) && S_ISREG(st.st_mode)) {
+        if (strcmp(method, "GET") == 0) {
+            if (fork() == 0) {
+                char hdr[256];
+                int hlen = snprintf(hdr, sizeof(hdr),
+                    "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\n"
+                    "Content-Length: %lld\r\nConnection: close\r\n\r\n", (long long)st.st_size);
+                write_all(cfd, hdr, (size_t)hlen);
+                int fd = open(full, O_RDONLY);
+                if (fd >= 0) {
+                    static unsigned char b[65536];
+                    ssize_t rn;
+                    while ((rn = read(fd, b, sizeof(b))) > 0)
+                        if (write_all(cfd, b, (size_t)rn) != 0) break;
+                    close(fd);
+                }
+                close(cfd);
+                _exit(0);
+            }
+            return;
+        }
         char hdr[256];
         int hlen = snprintf(hdr, sizeof(hdr),
             "HTTP/1.1 200 OK\r\nContent-Type: application/octet-stream\r\n"
             "Content-Length: %lld\r\nConnection: close\r\n\r\n", (long long)st.st_size);
         write_all(cfd, hdr, (size_t)hlen);
-        if (strcmp(method, "GET") == 0) {
-            int fd = open(full, O_RDONLY);
-            if (fd >= 0) {
-                static unsigned char b[65536];
-                ssize_t rn;
-                while ((rn = read(fd, b, sizeof(b))) > 0)
-                    if (write_all(cfd, b, (size_t)rn) != 0) break;
-                close(fd);
-            }
-        }
         return;
     }
     send_http_json(cfd, 405, "{\"error\":\"read_only_distributed_fs\"}\n");
@@ -929,19 +983,24 @@ static void handle_http_client(int cfd)
         const char *ctype = "application/octet-stream";
         if (strstr(rel, ".JPG") || strstr(rel, ".jpg") || strstr(rel, ".JPEG"))
             ctype = "image/jpeg";
-        char hdr[512];
-        int hlen = snprintf(hdr, sizeof(hdr),
-                            "HTTP/1.1 200 OK\r\n"
-                            "Content-Type: %s\r\n"
-                            "Access-Control-Allow-Origin: *\r\n"
-                            "Content-Length: %lld\r\n"
-                            "Connection: close\r\n\r\n",
-                            ctype, (long long)st.st_size);
-        write_all(cfd, hdr, (size_t)hlen);
-        static unsigned char fbuf[65536];
-        ssize_t rn;
-        while ((rn = read(fd, fbuf, sizeof(fbuf))) > 0) {
-            if (write_all(cfd, fbuf, (size_t)rn) != 0) break;
+        if (fork() == 0) {
+            char hdr[512];
+            int hlen = snprintf(hdr, sizeof(hdr),
+                                "HTTP/1.1 200 OK\r\n"
+                                "Content-Type: %s\r\n"
+                                "Access-Control-Allow-Origin: *\r\n"
+                                "Content-Length: %lld\r\n"
+                                "Connection: close\r\n\r\n",
+                                ctype, (long long)st.st_size);
+            write_all(cfd, hdr, (size_t)hlen);
+            static unsigned char fbuf[65536];
+            ssize_t rn;
+            while ((rn = read(fd, fbuf, sizeof(fbuf))) > 0) {
+                if (write_all(cfd, fbuf, (size_t)rn) != 0) break;
+            }
+            close(fd);
+            close(cfd);
+            _exit(0);
         }
         close(fd);
     } else {

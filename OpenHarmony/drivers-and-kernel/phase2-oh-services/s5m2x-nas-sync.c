@@ -82,7 +82,7 @@ static int parse_url(const char *url, struct url_parts *u)
         *colon = '\0';
         u->port = atoi(colon + 1);
     }
-    snprintf(u->host, sizeof(u->host), "%s", hostport);
+    snprintf(u->host, sizeof(u->host), "%.127s", hostport);
     if (slash) {
         snprintf(u->prefix, sizeof(u->prefix), "%s", slash);
         size_t l = strlen(u->prefix);
@@ -282,12 +282,35 @@ static int http_simple_req(const struct url_parts *u, const char *method,
     return code;
 }
 
+#define MKCOL_CACHE_MAX 64
+static char g_mkcol_cache[MKCOL_CACHE_MAX][512];
+static int g_mkcol_cache_cnt = 0;
+
+static int mkcol_cached(const char *path)
+{
+    for (int i = 0; i < g_mkcol_cache_cnt; i++) {
+        if (strcmp(g_mkcol_cache[i], path) == 0)
+            return 1;
+    }
+    return 0;
+}
+
+static void mkcol_remember(const char *path)
+{
+    if (g_mkcol_cache_cnt < MKCOL_CACHE_MAX) {
+        snprintf(g_mkcol_cache[g_mkcol_cache_cnt], sizeof(g_mkcol_cache[0]), "%.511s", path);
+        g_mkcol_cache_cnt++;
+    }
+}
+
 static void ensure_remote_dirs(const struct url_parts *u, const char *rel_dir, const char *auth_b64)
 {
     char cur[512];
     snprintf(cur, sizeof(cur), "%s", u->prefix);
-    if (cur[0])
+    if (cur[0] && !mkcol_cached(cur)) {
         (void)http_simple_req(u, "MKCOL", cur, auth_b64, 5);
+        mkcol_remember(cur);
+    }
 
     if (!rel_dir || !rel_dir[0])
         return;
@@ -297,7 +320,10 @@ static void ensure_remote_dirs(const struct url_parts *u, const char *rel_dir, c
     while (tok) {
         size_t l = strlen(cur);
         snprintf(cur + l, sizeof(cur) - l, "/%s", tok);
-        (void)http_simple_req(u, "MKCOL", cur, auth_b64, 5);
+        if (!mkcol_cached(cur)) {
+            (void)http_simple_req(u, "MKCOL", cur, auth_b64, 5);
+            mkcol_remember(cur);
+        }
         tok = strtok(NULL, "/");
     }
 }
@@ -306,8 +332,8 @@ static int already_synced(const char *relpath, off_t sz)
 {
     FILE *fp = fopen(STATE_FILE, "r");
     if (!fp) return 0;
-    char line[512], key[512];
-    snprintf(key, sizeof(key), "%s|%lld\n", relpath, (long long)sz);
+    char line[560], key[560];
+    snprintf(key, sizeof(key), "%.510s|%lld\n", relpath, (long long)sz);
     int found = 0;
     while (fgets(line, sizeof(line), fp)) {
         if (strcmp(line, key) == 0) { found = 1; break; }
@@ -345,8 +371,8 @@ static int upload_file(const struct url_parts *u, const char *fullpath,
         return -1;
     }
 
-    char rpath[512], hdr[1024];
-    snprintf(rpath, sizeof(rpath), "%s/%s", u->prefix, remote_rel);
+    char rpath[800], hdr[1280];
+    snprintf(rpath, sizeof(rpath), "%.255s/%.511s", u->prefix, remote_rel);
     int hlen = snprintf(hdr, sizeof(hdr),
                         "PUT %s HTTP/1.1\r\nHost: %s:%d\r\n%s%s%s"
                         "Content-Length: %lld\r\nConnection: close\r\n\r\n",
@@ -406,10 +432,10 @@ static void scan_dir(const char *root, const char *sub,
     struct dirent *de;
     while ((de = readdir(d)) != NULL) {
         if (de->d_name[0] == '.') continue;
-        char rel[512], full[512];
-        if (sub[0]) snprintf(rel, sizeof(rel), "%s/%s", sub, de->d_name);
-        else snprintf(rel, sizeof(rel), "%s", de->d_name);
-        snprintf(full, sizeof(full), "%s/%s", root, rel);
+        char rel[512], full[1040];
+        if (sub[0]) snprintf(rel, sizeof(rel), "%.250s/%.250s", sub, de->d_name);
+        else snprintf(rel, sizeof(rel), "%.255s", de->d_name);
+        snprintf(full, sizeof(full), "%.510s/%.510s", root, rel);
 
         struct stat st;
         if (stat(full, &st) != 0) continue;

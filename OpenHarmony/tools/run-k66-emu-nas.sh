@@ -53,10 +53,11 @@ exec env \
   QEMU="$EMU_DIR/build/qemu-system-aarch64" \
   S5M2_VIRTIO_MMIO=1 \
   S5M2_BT_HCI_QCA=1 \
+  S5M2_HW_FIDELITY=1 \
   "$EMU_DIR/runtime/emulator/run.sh" \
   --kernel "$BASE/Image-6.6.166-s5m2x" \
   --dtb "$BASE/dtb_s5m2x_k66_clean.dtb" \
-  --ram 256M --smp 4 \
+  --ram 3072M --smp 4 \
   --sd-image "$SD_IMG" \
   --args "nr_cpus=1 nokaslr loglevel=7 console=ttyUSI0,115200n8 mem=160M rdinit=/init" \
   --qemu-args \

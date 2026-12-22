@@ -1,0 +1,185 @@
+================ iomem ================
+0d151000-0d151fff : pinctrl
+0d152000-0d154fff : clk@d152000
+1988c100-1988ffff : dwc3@19880000
+1ba00200-1ba00fff : exstop
+1ba60000-1ba7ffff : reg-subsys
+1bb00e00-1bb00e7f : pcie_apb
+403700000-40d6fffff : System RAM
+  403880000-4042bffff : Kernel code
+  4042c0000-4044cffff : reserved
+  4044d0000-404654fff : Kernel data
+  40b000000-40cffffff : reserved
+  40d28f000-40d295fff : reserved
+  40d61a000-40d67afff : reserved
+  40d67b000-40d6d2fff : reserved
+  40d6d5000-40d6d5fff : reserved
+  40d6d6000-40d6d9fff : reserved
+  40d6da000-40d6f3fff : reserved
+  40d6f4000-40d6fefff : reserved
+  40d6ff000-40d6fffff : reserved
+
+================ interrupts ================
+CPU0       
+  4:      13589     GICv3  15 Edge      iccdrv interrupt
+  7:      50954     GICv3  30 Level     arch_timer
+ 12:        142     GICv3 221 Level     sd1_uhs1
+ 13:          0     GICv3 224 Level     sd1_uhs2
+ 17:        605     GICv3 217 Level     dwc3
+IPI0:         0       Rescheduling interrupts
+IPI1:         0       Function call interrupts
+IPI2:         0       CPU stop interrupts
+IPI3:         0       CPU stop (for crash dump) interrupts
+IPI4:         0       Timer broadcast interrupts
+IPI5:         0       IRQ work interrupts
+IPI6:         0       CPU wake-up interrupts
+IPI7:         0       User RESERVE
+IPI8:         0       Receive SGI from RTOS
+Err:          0
+
+================ dev_nodes ================
+crw-r--r-- 1 0 0   1, 12 Dec  9 12:25 /dev/exmem
+crw-rw-rw- 1 0 0 123,  0 Dec  9 12:25 /dev/icc0
+crw-rw-rw- 1 0 0 123,  1 Dec  9 12:25 /dev/icc1
+crw-rw-rw- 1 0 0 123, 10 Dec  9 12:25 /dev/icc10
+crw-rw-rw- 1 0 0 123, 11 Dec  9 12:25 /dev/icc11
+crw-rw-rw- 1 0 0 123, 12 Dec  9 12:25 /dev/icc12
+crw-rw-rw- 1 0 0 123, 13 Dec  9 12:25 /dev/icc13
+crw-rw-rw- 1 0 0 123, 14 Dec  9 12:25 /dev/icc14
+crw-rw-rw- 1 0 0 123, 15 Dec  9 12:25 /dev/icc15
+crw-rw-rw- 1 0 0 123,  2 Dec  9 12:25 /dev/icc2
+crw-rw-rw- 1 0 0 123,  3 Dec  9 12:25 /dev/icc3
+crw-rw-rw- 1 0 0 123,  4 Dec  9 12:25 /dev/icc4
+crw-rw-rw- 1 0 0 123,  5 Dec  9 12:25 /dev/icc5
+crw-rw-rw- 1 0 0 123,  6 Dec  9 12:25 /dev/icc6
+crw-rw-rw- 1 0 0 123,  7 Dec  9 12:25 /dev/icc7
+crw-rw-rw- 1 0 0 123,  8 Dec  9 12:25 /dev/icc8
+crw-rw-rw- 1 0 0 123,  9 Dec  9 12:25 /dev/icc9
+crw-r--r-- 1 0 0 124,  0 Dec  9 12:25 /dev/icsm
+crw-rw-rw- 1 0 0 231,  0 Dec  9 12:25 /dev/scullp0
+crw-rw-rw- 1 0 0  80,  0 Dec  9 12:25 /dev/sdd0
+crw-rw-rw- 1 0 0  80,  1 Dec  9 12:25 /dev/sdd1
+crw------- 1 0 0 246,  0 Dec  9 12:25 /dev/ttyUSI0
+crw------- 1 0 0 246,  1 Dec  9 12:25 /dev/ttyUSI1
+
+================ dt_memory ================
+/sys/firmware/devicetree/base/:
+total 0
+-r--r--r--  1 0 0  4 Dec 22 11:28 #address-cells
+-r--r--r--  1 0 0  4 Dec 22 11:28 #size-cells
+drwxr-xr-x 14 0 0  0 Dec 22 11:22 .
+drwxr-xr-x  3 0 0  0 Dec 22 11:22 ..
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 aliases
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 chosen
+drwxr-xr-x  6 0 0  0 Dec 22 11:28 clocks
+-r--r--r--  1 0 0 46 Dec 22 11:28 compatible
+drwxr-xr-x  6 0 0  0 Dec 22 11:28 cpus
+drwxr-xr-x  3 0 0  0 Dec 22 11:28 gpio-leds
+-r--r--r--  1 0 0  4 Dec 22 11:28 interrupt-parent
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 memory@4,03700000
+-r--r--r--  1 0 0 25 Dec 22 11:28 model
+-r--r--r--  1 0 0  1 Dec 22 11:28 name
+drwxr-xr-x  3 0 0  0 Dec 22 11:28 nor_mem@20000000
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 psci
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 shared_commem
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 snipcufs_rtos@0
+drwxr-xr-x 74 0 0  0 Dec 22 11:28 soc
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 timer
+
+/sys/firmware/devicetree/base/memory@4,03700000:
+total 0
+drwxr-xr-x  2 0 0  0 Dec 22 11:28 .
+drwxr-xr-x 14 0 0  0 Dec 22 11:22 ..
+-r--r--r--  1 0 0  7 Dec 22 11:28 device_type
+-r--r--r--  1 0 0  7 Dec 22 11:28 name
+-r--r--r--  1 0 0 16 Dec 22 11:28 reg
+
+================ net_sdio ================
+/sys/bus/sdio/devices:
+total 0
+drwxr-xr-x 2 0 0 0 Dec 22 11:28 .
+drwxr-xr-x 4 0 0 0 Dec 22 11:28 ..
+
+/sys/class/net:
+total 0
+drwxr-xr-x  2 0 0 0 Dec 22 11:28 .
+drwxr-xr-x 44 0 0 0 Jan  1  1970 ..
+lrwxrwxrwx  1 0 0 0 Dec 22 11:28 lo -> ../../devices/virtual/net/lo
+
+/sys/class/udc:
+total 0
+drwxr-xr-x  2 0 0 0 Dec 22 11:06 .
+drwxr-xr-x 44 0 0 0 Jan  1  1970 ..
+lrwxrwxrwx  1 0 0 0 Dec 22 11:06 19880000.dwc3 -> ../../devices/platform/soc/1ba60000.usb31/19880000.dwc3/udc/19880000.dwc3
+
+================ ps_list ================
+PID TTY          TIME CMD
+    1 ?        00:00:00 init
+    2 ?        00:00:00 kthreadd
+    3 ?        00:00:00 rcu_gp
+    4 ?        00:00:00 rcu_par_gp
+    5 ?        00:00:00 kworker/0:0-mm_
+    6 ?        00:00:00 kworker/0:0H-kb
+    7 ?        00:00:00 kworker/u8:0-ev
+    8 ?        00:00:00 mm_percpu_wq
+    9 ?        00:00:00 ksoftirqd/0
+   10 ?        00:00:01 rcu_sched
+   11 ?        00:00:00 rcu_bh
+   12 ?        00:00:00 migration/0
+   13 ?        00:00:00 cpuhp/0
+   14 ?        00:00:00 cpuhp/1
+   15 ?        00:00:00 migration/1
+   16 ?        00:00:00 ksoftirqd/1
+   17 ?        00:00:00 kworker/1:0
+   18 ?        00:00:00 kworker/1:0H
+   19 ?        00:00:00 cpuhp/2
+   20 ?        00:00:00 migration/2
+   21 ?        00:00:00 ksoftirqd/2
+   22 ?        00:00:00 kworker/2:0
+   23 ?        00:00:00 kworker/2:0H
+   24 ?        00:00:00 cpuhp/3
+   25 ?        00:00:00 migration/3
+   26 ?        00:00:00 ksoftirqd/3
+   27 ?        00:00:00 kworker/3:0
+   28 ?        00:00:00 kworker/3:0H
+   29 ?        00:00:00 kdevtmpfs
+   30 ?        00:00:00 netns
+   31 ?        00:00:00 rcu_tasks_kthre
+   32 ?        00:00:00 kworker/0:1-mtd
+   33 ?        00:00:00 oom_reaper
+   34 ?        00:00:00 writeback
+   35 ?        00:00:00 crypto
+   36 ?        00:00:00 kblockd
+   37 ?        00:00:00 watchdogd
+   38 ?        00:00:00 kworker/u8:1-ev
+   39 ?        00:00:00 kswapd0
+   40 ?        00:00:00 cifsiod
+   41 ?        00:00:00 cifsoplockd
+   42 ?        00:00:00 ipcufs_recv
+   76 ?        00:00:00 uas
+   77 ?        00:00:00 ipv6_addrconf
+   82 ?        00:00:00 kworker/0:1H-kb
+  108 ?        00:00:06 nwa
+  117 ?        00:00:32 dfs
+  334 ?        00:00:00 cfg80211
+  340 ?        00:00:00 net
+  343 ?        00:00:00 picm
+  344 ?        00:00:00 link
+  345 ?        00:00:00 psm
+  346 ?        00:00:00 lvdp
+  347 ?        00:00:00 nws
+  348 ?        00:00:00 bt
+  349 ?        00:00:00 rtmp
+  350 ?        00:00:00 rtp
+  351 ?        00:00:00 rtsp
+  352 ?        00:00:00 linuxutil
+  353 ?        00:00:00 frameio
+  361 ?        00:00:00 usbd
+  371 ?        00:00:00 uha
+  597 ?        00:00:00 irq/17-dwc3
+  610 ?        00:00:00 bash
+11337 ?        00:00:00 kworker/u8:2-ev
+14271 ?        00:00:00 bash
+14272 ?        00:00:00 busybox.nosuid
+14273 ?        00:00:00 ps
+
