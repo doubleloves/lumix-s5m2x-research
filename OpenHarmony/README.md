@@ -33,7 +33,7 @@ OpenHarmony/
 │   ├── phase1-prebuilt-arm64/               # 4.19 预编译验证产物
 │   ├── phase2-kernel-5.10/                  # SC2006B / M20V 平台驱动与参考 DTB
 │   ├── phase2-oh-services/                  # DSoftBus/HTTP/WebDAV + hdcd-lite、HiChain/KV/HiLog、443 hwmap 等源码
-│   └── phase2-prebuilt-k66-arm64/           # Linux 6.6.166 内核、纯净 DTB、约 2.9MB initramfs 与预编译组件
+│   └── phase2-prebuilt-k66-arm64/           # Linux 6.6.166 内核、纯净 DTB、约 3.3MB initramfs 与预编译组件
 ├── tools/
     ├── run-k66-emu-nas.sh                   # 本地 QEMU 一键启动脚本（含 SLIRP 联网与 SD1 挂载）
     ├── lumix-oh-ctl.py                      # macOS / Linux / Windows 配套控制端（发现/参数/下片/LUT/NAS同步）

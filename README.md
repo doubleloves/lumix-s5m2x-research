@@ -48,13 +48,11 @@
 
 - **是什么**：在保留 Core 0–2 原厂 RTOS 影像管线的前提下，把 Core 3 的 Linux 4.19 升级为 Linux 6.6.166 LTS + OpenHarmony 轻量软总线/控制面；含 QCA9377 无线、闭源 RTOS 桥接驱动开源重写、SD→NAS 直传与类 LUMIX Lab 控制面。
 - **有什么**：`01-架构与协议调研/`（可行性、协议、上屏/内存边界等 27 份报告与 `H1-OH.md`）；`02-OH-L2主系统与去界面路线/`（OH-L2 综合报告、439–457 系列、demo/research/scripts/svc.jsonl）；`03-代码原型与模拟器脚本/`（ICC/ICSM/exmem 接管层与总线原型、48 项验收）；`04-外部鸿蒙生态联动/`；`05-App控制协议与OpenAPI文档.md`、`05-内核升级与无线驱动重写工程清单.md`；`drivers-and-kernel/`（4.19 SDIO/BT 补丁、3 个 GPL 桥接驱动源码与 `.ko`、5.10 平台驱动源码、6.6 内核/DTB/initramfs/用户态预编译）；`tools/`（`run-k66-emu-nas.sh`、`lumix-oh-ctl.py`、`lumix-dbg.py`）。
+- **对比原厂 Linux 4.19.124 新增**：内核由 4.19 升至 **6.6.166 LTS**；QCA9377 SDIO 由 44.4 MHz 解锁到 **200 MHz**，改用主线 `ath10k_sdio`、`hci_qca`（BT 5.0）和 `USB NCM`；3 个闭源 RTOS 桥接 `.ko` 改为 **100% GPL C 重写**（16 槽硬件环 + 跨核自旋锁 + GICv3 SGI 15）；initramfs 约 **3.3 MB**、仅 3 个常驻进程、开机约 **12 MB RAM**（原厂约 48 MB）；SD 卡支持内核只读挂载 `/mnt/sd1` + TLS 1.3 WebDAV/NAS；控制面新增单进程 `oh_dsoftbus_lite` 的 UDP 5684 发现、TCP 37025 控制与 HTTP 8080 REST/媒体流。
 - **进度**：本地 QEMU 中阶段 1 已全链路闭环（SDIO 200MHz、开源 `.ko` 加载、蓝牙 5.0 应答）；阶段 2 `Image-6.6.166-s5m2x` + `ath10k_sdio`/`hci_qca` + GICv3 SGI 15 + 纯净 initramfs（~12 MB RAM）+ SD→WebDAV/NAS 全链路通过。**均为本地模拟器/离线验证，未上真机写入**；真机红线不变。删减与脱敏说明见 [`OpenHarmony/PUBLISH-NOTES.md`](OpenHarmony/PUBLISH-NOTES.md)。
 - **最新增补（2026-12-22 晚）**：[`07-443交付包RTOS与SMU能力深挖总表.md`](OpenHarmony/07-443交付包RTOS与SMU能力深挖总表.md) 汇总 12 组只读硬件遥测；`oh_dsoftbus_lite` 新增默认 OFF 的 Feature Menu、`/api/hwmap`、`/api/telemetry`、`/api/liveview.*`、`/api/gyro/latest`、`/dav/` 只读 WebDAV 与新 TCP 命令；新增 `oh_hdcd_lite`（TCP 8710）、HiChain/CoAP、Samgr/KV、HiLog 与 443 hwmap 只读采集源码；`lumix-oh-ctl.py` 已加对应子命令。
 
 - **真机只读探针（2026-12-22 19:22–19:28）**：新增 `s5m2x-hwprobe`（1.7 KB，`/dev/mem` O_RDONLY）+ `tools/real-cam-hwprobe.py` 与 `real-cam-snapshots/`；原厂 Linux 4.19.124 真机确认 CCU 50 个 active gate 与 PMU/AF/AWB/LTM/R2Y/ICC/ICSM 可读，`0x16484200` 触发 Bus error → `rtos_443_hwmap.h` 改读安全 DISP 地址 `0x1648531C`/`0x16485328`。
-![OpenHarmony：原厂 Linux 4.19 与 Linux 6.6.166 + OpenHarmony 轻量软总线对比](OpenHarmony/images/linux-6.6-vs-4.19-advantages.png)
-
-> 对比图数据见 [OpenHarmony/README.md](OpenHarmony/README.md)；均为本地 QEMU / 离线验证，尚未上真机。
 
 ### 4. [`af-research/`](af-research/README.md) — 对焦系统专题
 
@@ -192,9 +190,10 @@
 | 2026-12-22 | 443 交付包增补 GC22 / STAB22 / AF22 + §122–§123 | **交付包同步**：`master_rows.csv` +60 行（20,904→20,964；`GC22-*` 22 / `STAB22-*` 16 / `AF22-*` 22）；`03_报告` 追加第 122 章（Google HDR+ / 视频 ISP / 超级防抖）与第 123 章（机内原生精准追焦优化）；`02_总表` XLSX 全部明细/WF 表/总览/寄存器·组件·证据索引重建；README、接收说明、PUBLISH-NOTES、修改索引、MANIFEST 同步；⚠ Google HDR TDL 与 cinema TDL 共用同一组平面，只能二选一（§122.6） | `ca66d44` |
 | 2026-12-22 | 首页 README 重写 | 首页改为项目文件夹导向：逐项说明“是什么 / 有什么 / 进度”，补充当前成果、推荐阅读路径与安全合规；旧的按章节发现列表不再重复，详细内容由各项目 README 与交付包维护。README.EN 同步。 | `f970eee` |
 | 2026-12-22 | 新增根目录 `OpenHarmony/` 项目 | 并入 Linux 6.6.166 LTS / OpenHarmony 轻量软总线 / QCA9377 无线 / GPL RTOS 桥接 / SD→NAS 全链路资料；原 `杂项/projects/openharmony/` 与 `oh-l2/` 合并移除；清理 `.git`、已打补丁的 `compress_pr` 16MB 固件片段、`.dis` 草稿；文本脱敏、`.ko` 去调试信息、内核构建字符串脱敏；首页与中英文索引同步。 | `1fd8c0a` |
-| 2026-12-22 | OpenHarmony 对比图 | 新增 `OpenHarmony/images/linux-6.6-vs-4.19-advantages.png` / `.svg`：原厂 Linux 4.19 与 Linux 6.6.166 + OpenHarmony 轻量软总线 5 个维度对比（SDIO、内存、常驻进程、GPL 桥接、控制面），已嵌入 OpenHarmony README 与首页。 | `b2e761a` |
-| 2026-12-22 | OpenHarmony 晚间新增能力同步 | 新增 `07-443交付包RTOS与SMU能力深挖总表.md`；同步新版 `oh_dsoftbus_lite`（默认 OFF Feature Menu、hwmap/telemetry/liveview/gyro/WebDAV 等 REST、AF_POINT 等 TCP 命令）、`oh_hdcd_lite`、HiChain/CoAP、Samgr/KV、HiLog、443 hwmap 只读采集源码与工具/OpenAPI 文档；更新预编译 `oh_dsoftbus_lite` / `oh_hdcd_lite` / initramfs（去除内嵌 .ko 调试路径）与对比图 2.9MB 标注。 | `26cd31e` |
+| 2026-12-22 | OpenHarmony 对比图 | 新增 `OpenHarmony/images/linux-6.6-vs-4.19-advantages.png` / `.svg`：原厂 Linux 4.19 与 Linux 6.6.166 + OpenHarmony 轻量软总线 5 个维度对比（SDIO、内存、常驻进程、GPL 桥接、控制面），已嵌入 OpenHarmony README（首页改为文字概述）。 | `b2e761a` |
+| 2026-12-22 | OpenHarmony 晚间新增能力同步 | 新增 `07-443交付包RTOS与SMU能力深挖总表.md`；同步新版 `oh_dsoftbus_lite`（默认 OFF Feature Menu、hwmap/telemetry/liveview/gyro/WebDAV 等 REST、AF_POINT 等 TCP 命令）、`oh_hdcd_lite`、HiChain/CoAP、Samgr/KV、HiLog、443 hwmap 只读采集源码与工具/OpenAPI 文档；更新预编译 `oh_dsoftbus_lite` / `oh_hdcd_lite` / initramfs（去除内嵌 .ko 调试路径）与对比图 initramfs 体积标注。 | `26cd31e` |
 | 2026-12-22 | OpenHarmony 真机只读探针与快照 | 新增 `s5m2x-hwprobe.c` / 预编译 `s5m2x-hwprobe`（1.7 KB，O_RDONLY `/dev/mem`）、`tools/real-cam-hwprobe.py` 与 3 份 `real-cam-snapshots/`；原厂 4.19 真机确认 CCU 50 active gate 与 PMU/AF/AWB/LTM/R2Y/ICC/ICSM 可读，`0x16484200` 触发 Bus error → `rtos_443_hwmap.h` 改读 `0x1648531C`/`0x16485328`；同步 `oh_dsoftbus_lite`、`s5m2x-nas-sync`、`oh_hdcd_lite`、`iefwcpuiccdrv_oss.c` 与预编译产物；修复更新日志中历史回填多出的空列。 | `2c54c18` |
+| 2026-12-22 | 首页 OpenHarmony 板块去图片、改文字 | 首页 README 移除对比图，改为文字列出相对原厂 Linux 4.19.124 的新增：6.6.166 LTS、SDIO 200MHz、主线 ath10k_sdio/hci_qca/USB NCM、GPL C 重写 RTOS 桥接、约 3.3MB initramfs / 12MB RAM / 3 常驻进程、只读 SD/WebDAV NAS 与控制面；OpenHarmony 项目 README 保留对比图；initramfs 体积标注同步 3.3MB。 | — |
 
 ---
 
