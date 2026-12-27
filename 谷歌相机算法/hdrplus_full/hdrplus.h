@@ -33,6 +33,20 @@ typedef enum {
 
 typedef void (*hdrplus_status_cb_t)(hdrplus_phase_t phase, const char *msg, void *user_ctx);
 
+/* Google Ultra HDR (ISO 21496-1 / hdrgm v1.0) 对数增益图 */
+typedef struct {
+    int width;
+    int height;
+    uint8_t *data;          /* [width * height] 8-bit 归一化 log2 Gain Map */
+    float gain_map_min;     /* log2(min_gain), 通常 0.0 */
+    float gain_map_max;     /* log2(max_gain), 如 1.0 ~ 2.585 (+1 ~ +2.6 stops) */
+    float gamma;            /* 默认 1.0 */
+    float offset_sdr;       /* 默认 1/64 = 0.015625 */
+    float offset_hdr;       /* 默认 1/64 = 0.015625 */
+    float hdr_capacity_min; /* 默认 0.0 */
+    float hdr_capacity_max; /* 默认 = gain_map_max */
+} hdrplus_gainmap_t;
+
 /* 对应 libgcam_jni.so 的 RawMergeParams + RawFinishParams */
 typedef struct {
     int width;                  /* Bayer 宽度（偶数） */
@@ -67,8 +81,10 @@ typedef struct {
     int write_ref_finish;       /* 1=额外对参考帧再跑一遍 finishing 作对照（默认 0，省一半 finishing 时间） */
     float frame_ev[64];         /* 每帧曝光偏移 EV（默认全 0.0；如 -3.0 表示短曝 3 档保高光） */
     int superres_scale;         /* 0=关闭(常规 Bayer 合并), 1=1x 真彩多帧去马赛克, 2=2x 手持超分辨率 */
+    int use_fp32_fft;           /* 0=默认 ARM64 NEON int16x8_t 定点正变换 FFT; 1=强制 float32x4_t FFT */
     hdrplus_status_cb_t status_cb; /* 可选阶段回调（机内映射 SET_OSDMSG / CLEAR_OSDMSG） */
     void *status_ctx;           /* 回调上下文 */
+    hdrplus_gainmap_t *gainmap_out; /* 可选：非空时在 Finishing 中同步生成 Ultra HDR Gain Map */
 } hdrplus_params_t;
 
 /* 逐 tile 对齐位移场（单通道灰度坐标，对应 Bayer 像素位移 = 2*dx, 2*dy） */
@@ -88,6 +104,15 @@ void hdrplus_default_params(hdrplus_params_t *p);
 
 /* 工具函数：计时（秒） */
 double hdrplus_now_s(void);
+
+/* Lucky Imaging: 自动从基准曝光帧中挑选最锐利的一帧作为参考帧 */
+int hdrplus_select_ref_frame(const uint16_t *const *frames,
+                             const hdrplus_params_t *p);
+
+/* 噪声模型估计：支持 S5M2X 14-bit 双原生 ISO (640/4000) 与 10-bit IPOL 兼容模式 */
+void hdrplus_estimate_noise(const hdrplus_params_t *p,
+                            float *out_lambda_s,
+                            float *out_lambda_r);
 
 /* Stage 1: 多尺度金字塔逐 tile 对齐 */
 int hdrplus_align(const uint16_t *const *frames,
@@ -135,6 +160,9 @@ int hdrplus_finish_linear_rgb(float *rgb, int w, int h,
 
 /* Stage 4: I/O 与导出 */
 int hdrplus_write_ppm(const char *path, const uint8_t *rgb8, int w, int h);
+int hdrplus_write_pgm(const char *path, const uint8_t *gray8, int w, int h);
+int hdrplus_write_gainmap_meta(const char *path, const hdrplus_gainmap_t *gm);
+void hdrplus_gainmap_free(hdrplus_gainmap_t *gm);
 int hdrplus_write_dng(const char *path, const uint16_t *bayer, const hdrplus_params_t *p);
 int hdrplus_export_cube_lut(const char *path, const hdrplus_params_t *p, int size);
 

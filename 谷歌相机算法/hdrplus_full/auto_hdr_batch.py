@@ -2,8 +2,8 @@
 """auto_hdr_batch.py — S5M2X 一键自动连拍分拣 & Google HDR+ / Night Sight / 包围 HDR / 2x 超分批量出片工具
 
 用法示例：
-  python3 auto_hdr_batch.py <DCIM目录>/107_PANA --out <输出目录>
-  python3 auto_hdr_batch.py <DCIM目录>/107_PANA --superres 2 --max-groups 1
+  python3 auto_hdr_batch.py <user>/Movies/DCIM/107_PANA --out work/谷歌相机算法/results/auto_batch
+  python3 auto_hdr_batch.py <user>/Movies/DCIM/107_PANA --superres 2 --max-groups 1
 
 功能：
   1. 自动扫描目录中所有 .RW2，读取 EXIF（拍摄时间、ISO、快门、光圈）与 RAW 色彩元数据（WB / CCM / CFA）；
@@ -12,12 +12,15 @@
      - 存在 >= 0.8 EV 快门/ISO 差异 -> 自动启用 Pixel 5+ 非等曝光包围 (--ev)；
      - >= 10 张连拍 -> 自动启用 Night Sight 极限夜景模式；
      - 2..9 张连拍  -> 自动启用标准 Google HDR+ 模式；
-  4. 调用 v6/v7 hdrplus_full 引擎高速并行出片，输出 16-bit 线性合并 DNG + 成品 JPG！
+  4. 调用 v10 hdrplus_full 引擎（int16x8_t 定点 FFT + Lucky Imaging `--ref auto` + Ultra HDR Gain Map）
+     高速并行出片，输出 16-bit 线性合并 DNG + 标准 Google Ultra HDR JPG（兼容所有 SDR 查看器）！
 """
 import argparse
+import os
 import math
 import struct
 import subprocess
+import sys
 import tempfile
 import time
 from datetime import datetime
@@ -27,7 +30,11 @@ import cv2
 import numpy as np
 import rawpy
 
-BIN = Path(__file__).resolve().parent / "hdrplus_full"
+SCRIPT_DIR = Path(__file__).resolve().parent
+BIN = Path(os.environ.get("LUMIX_HDR_BIN", str(SCRIPT_DIR / "hdrplus_full")))
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+from pack_ultrahdr import pack_ultrahdr, verify_ultrahdr
 
 
 def parse_rw2_exif_quick(path: Path):
@@ -106,7 +113,9 @@ def group_bursts(rw2_files, max_gap_s=2.5, max_frames=15):
     return groups
 
 
-def process_group(grp, out_dir: Path, group_idx: int, superres_scale: int = 0, threads: int = 8):
+def process_group(grp, out_dir: Path, group_idx: int, superres_scale: int = 0, threads: int = 8,
+                  ref_mode: str = "auto", ultrahdr: bool = True, quality: int = 95,
+                  keep_intermediate: bool = False):
     names = [x["path"].name for x in grp]
     evs = []
     base_ev = math.log2(max(1e-6, grp[0]["exp_s"] * grp[0]["iso"]))
@@ -153,10 +162,13 @@ def process_group(grp, out_dir: Path, group_idx: int, superres_scale: int = 0, t
     tmp_raw = Path(tempfile.gettempdir()) / f"autobatch_{stem}.raw"
     np.stack(frames, axis=0).tofile(str(tmp_raw))
 
+    effective_ref = "0" if (is_bracket and ref_mode == "auto") else ref_mode
+    use_gainmap = ultrahdr and (superres_scale == 0)
+
     cmd = [
         str(BIN), str(tmp_raw), prefix,
         "--w", str(meta["w"]), "--h", str(meta["h"]),
-        "--nf", str(len(frames)), "--ref", "0",
+        "--nf", str(len(frames)), "--ref", effective_ref,
         "--cfa", meta["cfa"],
         "--black", f"{meta['bl']:.1f}", "--white", f"{meta['wl']:.1f}",
         "--wb", f"{meta['wb'][0]:.4f},{meta['wb'][1]:.4f},{meta['wb'][2]:.4f}",
@@ -169,33 +181,56 @@ def process_group(grp, out_dir: Path, group_idx: int, superres_scale: int = 0, t
         cmd += ["--ev", ",".join(f"{e:.2f}" for e in evs)]
     if superres_scale > 0:
         cmd += ["--superres", str(superres_scale)]
+    if use_gainmap:
+        cmd += ["--export-gainmap"]
 
     t0 = time.time()
     res = subprocess.run(cmd, capture_output=True, text=True, check=True)
     tmp_raw.unlink(missing_ok=True)
     for ln in res.stdout.splitlines():
-        if any(k in ln for k in ("[dng]", "[finish]", "[superres", "[bracket]", "TIMES")):
+        if any(k in ln for k in ("[dng]", "[finish]", "[superres", "[bracket]", "[ref]", "[lucky]", "[gainmap]", "TIMES")):
             print(" ", ln, flush=True)
 
-    # Convert PPM -> high-quality JPG and remove huge PPM
     ppm = Path(f"{prefix}_superres_{superres_scale}x.ppm") if superres_scale > 0 else Path(f"{prefix}_hdr_full.ppm")
-    if ppm.exists():
+    gm_pgm = Path(f"{prefix}_gainmap.pgm")
+    gm_json = Path(f"{prefix}_gainmap.json")
+
+    if use_gainmap and ppm.exists() and gm_pgm.exists() and gm_json.exists():
+        uhdr_jpg = Path(f"{prefix}_ultrahdr.jpg")
+        info = pack_ultrahdr(ppm, gm_pgm, gm_json, uhdr_jpg, quality=quality)
+        verify_ultrahdr(uhdr_jpg)
+        if not keep_intermediate:
+            ppm.unlink(missing_ok=True)
+            gm_pgm.unlink(missing_ok=True)
+            gm_json.unlink(missing_ok=True)
+        print(
+            f"  [ultrahdr] {uhdr_jpg.name} ({info['total_size']/1024:.1f} KB = "
+            f"Primary {info['primary_size']/1024:.1f} KB + GainMap {info['gainmap_size']/1024:.1f} KB, "
+            f"headroom=+{info['gain_map_max_ev']:.2f} EV, VERIFY OK, {time.time()-t0:.2f}s)",
+            flush=True,
+        )
+    elif ppm.exists():
         img = cv2.imread(str(ppm))
         jpg = ppm.with_suffix(".jpg")
-        cv2.imwrite(str(jpg), img, [cv2.IMWRITE_JPEG_QUALITY, 96])
-        ppm.unlink(missing_ok=True)
+        cv2.imwrite(str(jpg), img, [cv2.IMWRITE_JPEG_QUALITY, quality])
+        if not keep_intermediate:
+            ppm.unlink(missing_ok=True)
         print(f"  [out] {jpg.name} ({time.time()-t0:.2f}s)", flush=True)
 
 
 def main():
-    ap = argparse.ArgumentParser(description="S5M2X 一键自动连拍分拣 & Google HDR+ 批量处理")
-    ap.add_argument("input_dir", help="包含 .RW2 文件的目录（如 <DCIM目录>/107_PANA）")
-    ap.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "results" / "auto_batch"))
+    ap = argparse.ArgumentParser(description="S5M2X 一键自动连拍分拣 & Google HDR+ / Ultra HDR 批量处理")
+    ap.add_argument("input_dir", help="包含 .RW2 文件的目录（如 <user>/Movies/DCIM/107_PANA）")
+    ap.add_argument("--out", default="work/谷歌相机算法/results/auto_batch")
     ap.add_argument("--gap", type=float, default=2.5, help="连拍分组最大时间间隔（秒）")
     ap.add_argument("--max-frames", type=int, default=15)
     ap.add_argument("--max-groups", type=int, default=0, help="0=全部处理，>0 仅处理最新 N 组")
     ap.add_argument("--superres", type=int, default=0, choices=[0, 1, 2])
     ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--ref", default="auto", help="参考帧选择：auto（Lucky Imaging 自动选最锐利帧）或帧编号如 0")
+    ap.add_argument("--no-ultrahdr", action="store_true", help="关闭 Ultra HDR Gain Map 封装，仅输出普通 SDR JPG")
+    ap.add_argument("--quality", type=int, default=95, help="输出 JPEG 质量 (默认 95)")
+    ap.add_argument("--keep-intermediate", action="store_true", help="保留中间 PPM/PGM/JSON 文件")
     ap.add_argument("--dry-run", action="store_true", help="仅列出自动分组结果，不执行计算")
     args = ap.parse_args()
 
@@ -213,7 +248,15 @@ def main():
         if args.dry_run:
             print(f"  Group {idx:02d}: {len(g):2d} frames ({g[0]['path'].name} .. {g[-1]['path'].name}), ISO={g[0]['iso']}, exp={g[0]['exp_s']:.4f}s")
         else:
-            process_group(g, out_dir, idx, superres_scale=args.superres, threads=args.threads)
+            process_group(
+                g, out_dir, idx,
+                superres_scale=args.superres,
+                threads=args.threads,
+                ref_mode=args.ref,
+                ultrahdr=not args.no_ultrahdr,
+                quality=args.quality,
+                keep_intermediate=args.keep_intermediate,
+            )
 
 
 if __name__ == "__main__":

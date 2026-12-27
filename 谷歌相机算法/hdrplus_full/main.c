@@ -93,8 +93,10 @@ int main(int argc, char **argv) {
     hdrplus_default_params(&p);
 
     int export_dng = 0;
+    int export_gainmap = 0;
     int synth_mode = 0;
     int livecomp_sim = 0;
+    int auto_ref = 0;
     const char *lut_path = NULL;
     const char *status_file = NULL;
 
@@ -102,7 +104,12 @@ int main(int argc, char **argv) {
         if (!strcmp(argv[i], "--w") && i + 1 < argc) p.width = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--h") && i + 1 < argc) p.height = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--nf") && i + 1 < argc) p.num_frames = atoi(argv[++i]);
-        else if (!strcmp(argv[i], "--ref") && i + 1 < argc) p.ref_idx = atoi(argv[++i]);
+        else if (!strcmp(argv[i], "--ref") && i + 1 < argc) {
+            const char *rv = argv[++i];
+            if (!strcmp(rv, "auto")) auto_ref = 1;
+            else p.ref_idx = atoi(rv);
+        }
+        else if (!strcmp(argv[i], "--auto-ref")) auto_ref = 1;
         else if (!strcmp(argv[i], "--black") && i + 1 < argc) {
             float b = (float)atof(argv[++i]);
             for (int k = 0; k < 4; k++) p.black_level[k] = b;
@@ -131,6 +138,8 @@ int main(int argc, char **argv) {
         }
         else if (!strcmp(argv[i], "--no-finish")) { p.do_finish = 0; export_dng = 1; }
         else if (!strcmp(argv[i], "--export-dng")) export_dng = 1;
+        else if (!strcmp(argv[i], "--export-gainmap")) export_gainmap = 1;
+        else if (!strcmp(argv[i], "--fp32-fft")) p.use_fp32_fft = 1;
         else if (!strcmp(argv[i], "--export-lut") && i + 1 < argc) lut_path = argv[++i];
         else if (!strcmp(argv[i], "--threads") && i + 1 < argc) p.num_threads = atoi(argv[++i]);
         else if (!strcmp(argv[i], "--write-ref")) p.write_ref_finish = 1;
@@ -196,6 +205,9 @@ int main(int argc, char **argv) {
         }
     }
     for (int i = 0; i < p.num_frames; i++) frames[i] = all_buf + (size_t)i * frame_pix;
+    if (auto_ref) {
+        p.ref_idx = hdrplus_select_ref_frame(frames, &p);
+    }
     double t1 = hdrplus_now_s();
 
     printf("=== Google HDR+ Full C99 Engine%s ===\n", livecomp_sim ? " [LiveComposite 0x4DF4D0 Streaming Hook]" : "");
@@ -305,12 +317,28 @@ int main(int argc, char **argv) {
     if (p.do_finish) {
         uint8_t *rgb_hdr = (uint8_t *)malloc(frame_pix * 3);
         float gain_used = 0.0f;
+        hdrplus_gainmap_t gm;
+        memset(&gm, 0, sizeof(gm));
+        if (export_gainmap) p.gainmap_out = &gm;
 
         hdrplus_finish(merged_bayer, &p, rgb_hdr, &gain_used);
+        p.gainmap_out = NULL;
+
         char o1[600];
         snprintf(o1, sizeof(o1), "%s_hdr_full.ppm", out_prefix);
         hdrplus_write_ppm(o1, rgb_hdr, p.width, p.height);
         free(rgb_hdr);
+
+        if (export_gainmap && gm.data) {
+            char ogm[600], ometa[600];
+            snprintf(ogm, sizeof(ogm), "%s_gainmap.pgm", out_prefix);
+            snprintf(ometa, sizeof(ometa), "%s_gainmap.json", out_prefix);
+            hdrplus_write_pgm(ogm, gm.data, gm.width, gm.height);
+            hdrplus_write_gainmap_meta(ometa, &gm);
+            printf("  [ultrahdr] wrote %dx%d Gain Map (max=+%.2f EV) -> %s & %s\n",
+                   gm.width, gm.height, gm.gain_map_max, ogm, ometa);
+            hdrplus_gainmap_free(&gm);
+        }
 
         if (p.write_ref_finish) {
             uint8_t *rgb_ref = (uint8_t *)malloc(frame_pix * 3);

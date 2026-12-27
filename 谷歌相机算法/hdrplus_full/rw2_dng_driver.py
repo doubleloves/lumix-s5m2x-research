@@ -13,7 +13,6 @@ import os
 import subprocess
 import sys
 import tempfile
-from pathlib import Path
 import numpy as np
 import rawpy
 import cv2
@@ -42,7 +41,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("input_dir", help="包含多张 .RW2 或 .DNG 的目录（或单个文件做 finishing 测试）")
     ap.add_argument("out_prefix", help="输出文件前缀")
-    ap.add_argument("--bin", default=str(Path(__file__).resolve().parent / "hdrplus_full"))
+    ap.add_argument("--bin", default="work/谷歌相机算法/hdrplus_full/hdrplus_full")
     ap.add_argument("--max-frames", type=int, default=10)
     ap.add_argument("--crop", default="", help="可选裁切 x0,y0,w,h（偶数）")
     ap.add_argument("--iso", type=int, default=400)

@@ -13,12 +13,12 @@ import time
 from pathlib import Path
 import cv2
 
-EMU_ROOT = Path(os.environ.get("EMU_ROOT", Path.home() / "emu-s5m2x"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-sys.path.insert(0, str(EMU_ROOT / "aux"))
+sys.path.insert(0, "<user>/emu-s5m2x/aux")
 import google_hdr_menu_patch as patcher
 import power_run_local as prl
 
+EMU_ROOT = Path(os.environ.get("EMU_ROOT", str(Path(__file__).resolve().parents[2] / "emulator")))
 QEMU = EMU_ROOT / "build/qemu-system-aarch64"
 NAND = EMU_ROOT / "aux/boot/s5m2x-loader1-console.raw"
 SHOT_DIR = Path(__file__).resolve().parent / "shots"

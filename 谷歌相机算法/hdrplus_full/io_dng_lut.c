@@ -25,6 +25,49 @@ int hdrplus_write_ppm(const char *path, const uint8_t *rgb8, int w, int h) {
     return ok ? 0 : -1;
 }
 
+int hdrplus_write_pgm(const char *path, const uint8_t *gray8, int w, int h) {
+    FILE *f = fopen(path, "wb");
+    if (!f) return -1;
+    fprintf(f, "P5\n%d %d\n255\n", w, h);
+    size_t n = (size_t)w * h;
+    int ok = (fwrite(gray8, 1, n, f) == n);
+    fclose(f);
+    return ok ? 0 : -1;
+}
+
+int hdrplus_write_gainmap_meta(const char *path, const hdrplus_gainmap_t *gm) {
+    if (!gm) return -1;
+    FILE *f = fopen(path, "w");
+    if (!f) return -1;
+    fprintf(f,
+            "{\n"
+            "  \"version\": \"1.0\",\n"
+            "  \"width\": %d,\n"
+            "  \"height\": %d,\n"
+            "  \"gain_map_min\": %.6f,\n"
+            "  \"gain_map_max\": %.6f,\n"
+            "  \"gamma\": %.6f,\n"
+            "  \"offset_sdr\": %.6f,\n"
+            "  \"offset_hdr\": %.6f,\n"
+            "  \"hdr_capacity_min\": %.6f,\n"
+            "  \"hdr_capacity_max\": %.6f\n"
+            "}\n",
+            gm->width, gm->height,
+            gm->gain_map_min, gm->gain_map_max,
+            gm->gamma, gm->offset_sdr, gm->offset_hdr,
+            gm->hdr_capacity_min, gm->hdr_capacity_max);
+    fclose(f);
+    return 0;
+}
+
+void hdrplus_gainmap_free(hdrplus_gainmap_t *gm) {
+    if (!gm) return;
+    free(gm->data);
+    gm->data = NULL;
+    gm->width = 0;
+    gm->height = 0;
+}
+
 /* 小端写辅助 */
 static void put_u16(uint8_t *p, uint16_t v) { p[0] = v & 0xFF; p[1] = (v >> 8) & 0xFF; }
 static void put_u32(uint8_t *p, uint32_t v) {

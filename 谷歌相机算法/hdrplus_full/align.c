@@ -372,3 +372,68 @@ void hdrplus_align_free(align_field_t *f) {
     f->dx = NULL; f->dy = NULL;
     f->sub_dx = NULL; f->sub_dy = NULL;
 }
+
+/* Lucky Imaging: 在中心 60% ROI 上按 2x2 Bayer 块计算归一化拉普拉斯锐度，自动挑选最清晰参考帧 */
+int hdrplus_select_ref_frame(const uint16_t *const *frames,
+                             const hdrplus_params_t *p) {
+    if (!frames || !p || p->num_frames <= 1) return 0;
+
+    int has_base_ev = 0;
+    for (int fi = 0; fi < p->num_frames && fi < 64; fi++) {
+        if (fabsf(p->frame_ev[fi]) < 0.01f) { has_base_ev = 1; break; }
+    }
+
+    int w = p->width, h = p->height;
+    int x0 = ((w / 5) & ~1); if (x0 < 4) x0 = 4;
+    int x1 = ((w * 4 / 5) & ~1); if (x1 > w - 4) x1 = w - 4;
+    int y0 = ((h / 5) & ~1); if (y0 < 4) y0 = 4;
+    int y1 = ((h * 4 / 5) & ~1); if (y1 > h - 4) y1 = h - 4;
+    int step = (w >= 3000) ? 8 : 4;
+    int bl = (int)lroundf(0.25f * (p->black_level[0] + p->black_level[1] + p->black_level[2] + p->black_level[3]));
+    int sat_thr = (int)(p->white_level * 0.95f);
+
+    int best_idx = 0;
+    double best_score = -1.0;
+    int candidates = 0;
+
+    for (int fi = 0; fi < p->num_frames; fi++) {
+        if (has_base_ev && fi < 64 && fabsf(p->frame_ev[fi]) >= 0.01f) continue;
+        candidates++;
+        const uint16_t *img = frames[fi];
+        double lap_sum = 0.0;
+        double mean_sum = 0.0;
+        long cnt = 0;
+
+        for (int y = y0; y < y1; y += step) {
+            const uint16_t *ru  = img + (size_t)(y - 2) * w;
+            const uint16_t *ru1 = img + (size_t)(y - 1) * w;
+            const uint16_t *rc  = img + (size_t)y * w;
+            const uint16_t *rc1 = img + (size_t)(y + 1) * w;
+            const uint16_t *rd  = img + (size_t)(y + 2) * w;
+            const uint16_t *rd1 = img + (size_t)(y + 3) * w;
+            for (int x = x0; x < x1; x += step) {
+                int p00 = rc[x], p01 = rc[x + 1], p10 = rc1[x], p11 = rc1[x + 1];
+                if (p00 >= sat_thr || p01 >= sat_thr || p10 >= sat_thr || p11 >= sat_thr) continue;
+                int c = (p00 + p01 + p10 + p11) - 4 * bl;
+                if (c < 0) c = 0;
+                int l = (rc[x - 2] + rc[x - 1] + rc1[x - 2] + rc1[x - 1]) - 4 * bl;
+                int r = (rc[x + 2] + rc[x + 3] + rc1[x + 2] + rc1[x + 3]) - 4 * bl;
+                int u = (ru[x] + ru[x + 1] + ru1[x] + ru1[x + 1]) - 4 * bl;
+                int d = (rd[x] + rd[x + 1] + rd1[x] + rd1[x + 1]) - 4 * bl;
+                int lx = 2 * c - l - r; if (lx < 0) lx = -lx;
+                int ly = 2 * c - u - d; if (ly < 0) ly = -ly;
+                lap_sum += (double)(lx + ly);
+                mean_sum += (double)c;
+                cnt++;
+            }
+        }
+        double score = (cnt > 0) ? (lap_sum / (mean_sum + (double)cnt * 64.0)) : 0.0;
+        if (score > best_score) {
+            best_score = score;
+            best_idx = fi;
+        }
+    }
+    printf("  [lucky] auto-selected sharpest ref=%d (score=%.4f, candidates=%d)\n",
+           best_idx, best_score, candidates);
+    return best_idx;
+}

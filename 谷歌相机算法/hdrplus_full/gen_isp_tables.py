@@ -9,9 +9,8 @@
 import math
 import os
 import struct
-from pathlib import Path
 
-OUT_DIR = str(Path(__file__).resolve().parent.parent / "results" / "isp_tables")
+OUT_DIR = os.environ.get("LUMIX_ISP_OUT", str(__import__("pathlib").Path(__file__).resolve().parent.parent / "results" / "isp_tables"))
 os.makedirs(OUT_DIR, exist_ok=True)
 
 def save_u16_257(path, vals):

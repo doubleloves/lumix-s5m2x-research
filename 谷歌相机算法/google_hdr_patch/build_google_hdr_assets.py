@@ -11,12 +11,12 @@
 import hashlib
 import json
 import math
-import os
 import struct
 from pathlib import Path
 import numpy as np
 
-ROOT = Path(os.environ.get("LUMIX_ROOT", Path(__file__).resolve().parents[2]))
+ROOT = Path(os.environ.get("LUMIX_ROOT", str(Path(__file__).resolve().parents[3])))
+OUT = Path(__file__).resolve().parent
 APP = ROOT / "work/compress_pr_app.bin"
 OUT = Path(__file__).resolve().parent / "data"
 OUT.mkdir(parents=True, exist_ok=True)

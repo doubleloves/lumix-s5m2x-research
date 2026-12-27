@@ -5,11 +5,11 @@
 ## 目录结构
 
 ```
-谷歌相机算法/
+work/谷歌相机算法/
 ├── hdrplus_full/          # C99/NEON 核心引擎（Google HDR+ / Night Sight 15帧 / Super Res Zoom 2x / Pixel 5+ 包围 / LiveComposite 0x4DF4D0 1:1 借壳核）
 │   ├── align.c            # Stage 1: int16x8_t NEON 4层金字塔 + 亚像素位移场 + EV 包围归一化
-│   ├── merge.c            # Stage 2: 双实数打包 2D FFT + 双Tile IFFT + 16行 L2循环条带 + 软膝高光恢复
-│   ├── finish.c           # Finishing: Malvar 5x5 + 保边净彩 + Mertens 7层 LTM + 纯亮度 Y 三层 USM
+│   ├── merge.c            # Stage 2 (v8): 无二次转置 2D FFT + Hermitian 半谱 Wiener(-43.75%除法) + 全核条带并行(3核提速2.03x) + 软膝高光恢复
+│   ├── finish.c           # Finishing: Malvar 5x5 + 高光色度重建(防品红) + 保边净彩 + Mertens 7层 LTM + 纯亮度 Y 三层 USM
 │   ├── superres.c         # Google Super Res Zoom (Wronski 2019): 2x2 结构张量核 + 双带宽 G/RB + Post-LTM 净彩
 │   ├── livecomp_hook.c    # S5M2X 0x4DF4D0 1:1 借壳流式核（stride=0x3200，AtBlendComplete 回调）
 │   ├── io_dng_lut.c       # 16-bit 线性 DNG 1.4 / PPM / 17^3 .cube 导出
@@ -23,27 +23,27 @@
 └── results/               # 24MP 真机对比图、DNG、ISP 曲线表与可直拷 SD 卡的 Google .cube LUT
     ├── s5m2x_google_look.cube
     ├── real_burst_107/
-    └── isp_tables/
+    ├── isp_tables/       # v1 旧表
+    └── isp_tables_v2/    # v2: Google HDR+ LTM Knee L1/L2/L3 + R2Y GM49 + 真机 RW2 仿真对比
 ```
 
 ## 常用命令
 
-以下命令在仓库根目录执行；需要用户自备合法解包的固件 / 本地模拟器，可用环境变量
-`LUMIX_ROOT`、`EMU_ROOT` 指定路径：
-
 ```bash
 # 1. 重编 Mac + S5M2X aarch64 引擎（零警告）
-cd 谷歌相机算法/hdrplus_full && make clean && make && make aarch64
+cd work/谷歌相机算法/hdrplus_full && make clean && make && make aarch64
 
 # 2. 自动分拣并批量处理真机 .RW2 连拍目录
-python3 谷歌相机算法/hdrplus_full/auto_hdr_batch.py <DCIM目录> --dry-run
+.venv-mac/bin/python \
+  work/谷歌相机算法/hdrplus_full/auto_hdr_batch.py \
+  <user>/Movies/DCIM/107_PANA --dry-run
 
 # 3. 校验 59 项「只增不改」双槽菜单与免持稳 OSD 补丁
-LUMIX_ROOT=<包含 work/compress_pr_app.bin 的本地工作区> \
-  python3 谷歌相机算法/google_hdr_patch/google_hdr_menu_patch.py plan
+.venv-mac/bin/python \
+  work/谷歌相机算法/google_hdr_patch/google_hdr_menu_patch.py plan
 ```
 
-> 详细字节级地址与整合实施总手册见
-> [852 · 全栈计算摄影与超级防抖整合实施总手册](../杂项/docs/852-S5M2X全栈影像与超级防抖整合实施总手册-20261222.md)。
+> 详细字节级地址与整合实施总手册见 `analysis/852-S5M2X全栈影像与超级防抖整合实施总手册-20261222.md`。
 
-> ⚠ **TDL 冲突提示**：本目录 `google_hdr_patch` 的 Google HDR 17³ TDL 与 `防抖算法/` 的电影高光滚落 TDL 使用**同一组 3 个 TDL 平面**（`0x41E9018F0/0x41E9065B4/0x41E90B278`，58,956 B），同一份 `compress_pr_app.bin` **只能二选一**，不能同时写入。详见 [852 总手册 §122.6](../杂项/docs/852-S5M2X全栈影像与超级防抖整合实施总手册-20261222.md)。
+
+> 🆕 2026-12-27 更新：机内双档位调度 `s5m2x_hw_hdr`（H1 XM6 / H2 流式异步 `IM_3DNR` 双 Pipe）、LTM 自动选档、`int16x8_t` 定点 FFT、多线程 LUT Finishing、Google Ultra HDR Gain Map、单拍→自动连拍 HRS 桥接与 `s5m2x_hw_hdr_rtos.bin` 均已同步；20/20 Mock 单测通过。

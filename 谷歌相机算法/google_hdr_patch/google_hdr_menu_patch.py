@@ -6,14 +6,15 @@
   - 绝不写真机 NAND，绝不修改原厂固件文件。
 """
 import argparse
-import hashlib
 import os
+import hashlib
 import socket
 import struct
 import sys
 from pathlib import Path
 
-ROOT = Path(os.environ.get("LUMIX_ROOT", Path(__file__).resolve().parents[2]))
+ROOT = Path(os.environ.get("LUMIX_ROOT", str(Path(__file__).resolve().parents[3])))
+OUT = Path(__file__).resolve().parent
 APP = ROOT / "work/compress_pr_app.bin"
 DATA = Path(__file__).resolve().parent / "data"
 
