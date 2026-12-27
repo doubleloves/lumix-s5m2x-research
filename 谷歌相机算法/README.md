@@ -27,6 +27,12 @@ work/谷歌相机算法/
     └── isp_tables_v2/    # v2: Google HDR+ LTM Knee L1/L2/L3 + R2Y GM49 + 真机 RW2 仿真对比
 ```
 
+## 流程图：单拍快门 → 机内自动连拍合成 → 成片落盘
+
+![S5M2X 单拍快门 → 机内自动连拍合成流程图](hdrplus_full/shutter_flow.png)
+
+> 矢量版：[shutter_flow.svg](hdrplus_full/shutter_flow.svg) · Mermaid 源码：[shutter_flow.mmd](hdrplus_full/shutter_flow.mmd) · 复现生成：[make_shutter_flow_svg.py](hdrplus_full/make_shutter_flow_svg.py)
+
 ## 常用命令
 
 ```bash

@@ -3,6 +3,8 @@
 > 与 `851-机内双档位Google-HDR架构与硬件ISP挂载点-20261221.md` 第十节、[852](../../杂项/docs/852-S5M2X全栈影像与超级防抖整合实施总手册-20261222.md) 第十一节配套。
 > 纯 Mermaid 源码见同目录 `shutter_flow.mmd`。
 
+![S5M2X 单拍快门→机内自动连拍合成→成片落盘 流程图](shutter_flow.png)
+
 ```mermaid
 flowchart TD
     A["📸 按下快门（单拍模式 S）"] --> B["静照请求构造<br/>capture_mode(+0x124)=0<br/>PhotoStyle 原始 code 位于 +0xE27"]

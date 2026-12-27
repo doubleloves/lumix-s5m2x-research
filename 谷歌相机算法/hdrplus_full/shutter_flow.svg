@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1900" viewBox="0 0 1480 1900">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+  </marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+  </marker>
+  <marker id="arr-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#d97706"/>
+  </marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+  </marker>
+  <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+    <feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-opacity="0.12"/>
+  </filter>
+</defs>
+<rect width="1480" height="1900" fill="#f7f9fc"/>
+<text x="740.0" y="42" font-size="24" fill="#1e293b" font-weight="bold" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">S5M2X 谷歌 HDR+ 单拍快门 → 机内自动连拍合成 → 成片落盘 流程图</text>
+<text x="740.0" y="68" font-size="14" fill="#64748b" font-weight="normal" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">拍照拨盘留在单拍 (S)；Photo Style 选 GHDR Fast / GHDR Full → 按一次快门，机内静默连拍 4–6 帧并合成 1 张成片</text>
+<rect x="30" y="96" width="290" height="34" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="42" y="119" font-size="15" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">① 拍前预热（切模式 / 半按快门时）</text>
+<rect x="46" y="142" width="258" height="128" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="170" font-size="14" fill="#64748b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">切到 GHDR 风格时</text>
+<text x="60" y="192.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">preload_curves(): LTM/R2Y 写 SRAM</text>
+<text x="60" y="209.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">h1_preheat(): PD26 上电+搬固件</text>
+<text x="60" y="226.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">257×u16 曲线缓存，免重复写</text>
+<text x="60" y="243.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">原厂曲线快照，退出可还原</text>
+<text x="60" y="260.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">已预热，省 ~80–150ms 冷启动</text>
+<path d="M 175,270 L 175,322" fill="none" stroke="#7c3aed" stroke-width="2.0" stroke-dasharray="6,4" marker-end="url(#arr-purple)"/>
+<rect x="152.72" y="283" width="44.56" height="19" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="175" y="297" font-size="12" fill="#7c3aed" font-weight="bold" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">预热完成</text>
+<rect x="46" y="322" width="258" height="92" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="350" font-size="14" fill="#64748b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">当前 Photo Style 原始 code</text>
+<text x="60" y="372.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">位于请求/上下文 +0xE27</text>
+<text x="60" y="389.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">GHDR Fast = 12 · GHDR Full = 10</text>
+<text x="60" y="406.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">保留原厂全部 20 个风格不受影响</text>
+<rect x="350" y="96" width="1100" height="34" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="362" y="119" font-size="15" fill="#2563eb" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">② 按下快门（单拍模式 S）→ 请求拦截改写 capture_mode</text>
+<rect x="350" y="142" width="220" height="76" rx="10" fill="#2563eb" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="365" y="172" font-size="18" fill="#ffffff" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">📸 按下快门</text>
+<text x="365" y="196" font-size="13" fill="#dbeafe" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">单拍模式 S · request 构造</text>
+<rect x="640" y="142" width="250" height="76" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="654" y="170" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">静照请求结构体 (req)</text>
+<text x="654" y="192.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">capture_mode [+0x124] = 0（单拍）</text>
+<text x="654" y="209.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">target_frames [+0x10] = 1</text>
+<path d="M 570,180 L 638,180" fill="none" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arr)"/>
+<rect x="640" y="246" width="280" height="120" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" filter="url(#shadow)"/>
+<rect x="650" y="256" width="52" height="22" rx="11" fill="#d97706" stroke="#d97706" stroke-width="0"/>
+<text x="676.0" y="271" font-size="12" fill="#ffffff" font-weight="bold" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">钩子</text>
+<text x="654" y="274" font-size="13.5" fill="#d97706" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">s5m2x_single_shot_patch_request()</text>
+<text x="654" y="296.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">挂于 +0x84EE88 分发循环之前</text>
+<text x="654" y="313.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">style_code = 12 (GHDR Fast)? → 7 / 4帧</text>
+<text x="654" y="330.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">style_code = 10 (GHDR Full)? → 7 / 6帧</text>
+<text x="654" y="347.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">其他风格原样放行 (capture_mode=0)</text>
+<text x="654" y="364.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">写回 [+0x124]=7 与 [+0x10]=4/6</text>
+<path d="M 765,218 L 765,244" fill="none" stroke="#d97706" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+<polygon points="1135.0,150 1230,193.0 1135.0,236 1040,193.0" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" filter="url(#shadow)"/>
+<text x="1135.0" y="188" font-size="14" fill="#d97706" font-weight="bold" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">Photo Style</text>
+<text x="1135.0" y="208" font-size="14" fill="#d97706" font-weight="bold" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">是 GHDR？</text>
+<path d="M 890,180 L 1038,193" fill="none" stroke="#d97706" stroke-width="2.0" marker-end="url(#arr)"/>
+<rect x="1280" y="150" width="166" height="86" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="1294" y="178" font-size="13.5" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">否：原样放行</text>
+<text x="1294" y="200.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">capture_mode 保持 0</text>
+<text x="1294" y="217.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">→ sfw_FrontStill_Main</text>
+<text x="1294" y="234.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">   +0x8C4240 · 单帧</text>
+<path d="M 1230,193 L 1278,193" fill="none" stroke="#64748b" stroke-width="2.0" marker-end="url(#arr)"/>
+<rect x="1224.16" y="168" width="59.68" height="19" rx="4" fill="#ffffff" opacity="0.92"/>
+<text x="1254" y="182" font-size="11.5" fill="#64748b" font-weight="bold" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">非 GHDR</text>
+<rect x="480" y="380" width="520" height="96" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="494" y="408" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">静照前端分发循环 +0x84EE88</text>
+<text x="494" y="430.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">ldr w0, [x19, #0x124] → mode = 7 (HRS 自动多帧)</text>
+<text x="494" y="447.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">→ +0x84EF34 → launcher +0x8C2840 → HRS 前端 +0x8C2080</text>
+<text x="494" y="464.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">（原厂 mode 判据 +0x84EC70: 运行模式 0x501/0x502 → 7）</text>
+<path d="M 1135,236 L 1135,300 L 740,300 L 740,378" fill="none" stroke="#d97706" stroke-width="2.0" marker-end="url(#arr-orange)"/>
+<rect x="1157.24" y="270" width="165.51999999999998" height="19" rx="4" fill="#f7f9fc" opacity="0.92"/>
+<text x="1240" y="284" font-size="12" fill="#d97706" font-weight="bold" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">是：capture_mode ← 7</text>
+<path d="M 1110,340 L 1110,378" fill="none" stroke="#475569" stroke-width="2.0" marker-end="url(#arr)"/>
+<rect x="480" y="510" width="520" height="96" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="494" y="538" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">HRS 自动多帧前端循环 +0x8C2080</text>
+<text x="494" y="560.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">当前帧 [x19,#0xB8] 从 0 到 总帧数-1 [x19,#0x10]</text>
+<text x="494" y="577.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">自动高速连拍 4–6 帧 RAW → DRAM（电子快门优先）</text>
+<text x="494" y="594.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">共用底层采帧：+0x8CA2C0 / +0x8A0D40 / +0x8C3F70</text>
+<path d="M 740,476 L 740,508" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+<rect x="30" y="632" width="700" height="34" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.2"/>
+<text x="42" y="655" font-size="15" fill="#059669" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">③A GHDR Fast（日常 / 逆光）— 流式异步 H2 双 Pipe（推荐）</text>
+<rect x="750" y="632" width="700" height="34" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="762" y="655" font-size="15" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">③B GHDR Full（暗夜 / 大光比）— XM6 CH1 24MP 轻量合成 H1</text>
+<rect x="46" y="682" width="668" height="108" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="710" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">stream_begin() 开启流式会话</text>
+<text x="60" y="732.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">tdnr_pipe=0 (Pipe0 IM_3DNR) · rawdev_pipe=1 (Pipe1 显影) · rawdev_async=1</text>
+<text x="60" y="749.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">LTM_AUTO → 第 0 帧 16x 亮度统计自动选 L1/L2/L3；skip_redundant_curve_load=1</text>
+<text x="60" y="766.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">gyro_shift_fn 可选：IBIS/GyroEIS 位移（零 RAW 读）</text>
+<rect x="46" y="810" width="668" height="128" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="838" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">每落 1 帧立即 stream_push_frame()</text>
+<text x="60" y="860.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">• 第 0 帧：锁定参考帧，仅 1 次 16x 下采样 + 亮度分类 + 缓存参考图</text>
+<text x="60" y="877.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">• 第 k 帧：显式 ext_shift_opt → gyro_shift_fn → 否则 16x SAD 粗对齐</text>
+<text x="60" y="894.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">• 位移或 SAD 超过阈值 → 剔除坏帧 (frames_rejected)</text>
+<text x="60" y="911.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">• 异步提交 IM_3DNR（Pipe0，不阻塞等待）；dst/scratch 乒乓地址交替</text>
+<path d="M 380.0,790 L 380.0,808" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+<path d="M 380.0,790 L 380.0,808" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+<rect x="46" y="958" width="668" height="92" rx="10" fill="#ffffff" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="986" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">异步两相等待 &amp; stream_finish()</text>
+<text x="60" y="1008.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">若上一轮 IM_3DNR 仍在运行：push/finish 前 tdnr_wait_idle_pub()</text>
+<text x="60" y="1025.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">IM_3DNR_Get_Tdnrtrg → TDNRTRG==2 (IDLE)；确认 idle → 最终 24MP RAW 地址</text>
+<path d="M 380.0,938 L 380.0,956" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+<rect x="766" y="682" width="668" height="108" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="780" y="710" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">HRS 多帧 RAW 全部落入 DRAM</text>
+<text x="780" y="732.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">已预热 PD26 (XM6 CH1) → 跳过冷启动重搬运 (h1_preheated=1)</text>
+<text x="780" y="749.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">sfw_FrontHrs_ProcessRaw +0x8C0DC0 → +0x8A5760 / +0x8A4300 构造 ipu_in</text>
+<path d="M 766,626 L 1010,626 L 1010,660" fill="none" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+<rect x="766" y="810" width="668" height="128" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="780" y="838" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">XM6 CH1（PD26）24MP 轻量合成 · 跳过 96MP 超分</text>
+<text x="780" y="860.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">ulInputRawAdr[0..N-1] = N 帧 RAW 地址 (4–6 帧)</text>
+<text x="780" y="877.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">ulOutputRawAdr = 0 (关闭 96MP) · ulOutputSmallRawAdr = 24MP 输出</text>
+<text x="780" y="894.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">ucHandHeldModeSW=1 (3 级块匹配+旋转+亚像素) · ucMoveCorrectionSW=1</text>
+<text x="780" y="911.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">ucLightweightModeSW=1 · ucCompositeFrame=4/6 → hireso_shot_mid +0x6EEE30</text>
+<path d="M 1100.0,790 L 1100.0,808" fill="none" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+<rect x="766" y="958" width="668" height="92" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="780" y="986" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">等待完成（h1_timeout_ms 默认 3000ms）</text>
+<text x="780" y="1008.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">wait_fn 信号量/事件；AUTO 超时 → 自动降级 H2 → 再失败 → 单帧硬件显影</text>
+<text x="780" y="1025.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">AUTO 选档：L3 夜景→H1，L1/L2 日常→H2（16x 亮度统计）</text>
+<path d="M 1100.0,938 L 1100.0,956" fill="none" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+<rect x="30" y="1082" width="1420" height="34" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2"/>
+<text x="42" y="1105" font-size="15" fill="#2563eb" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">④ 共同后端：硬件曲线装载（带缓存/快照）→ 离线硬件 ISP rawdev 显影 → 落盘</text>
+<rect x="46" y="1132" width="1400" height="106" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="1160" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">GS 硬件 LTM / R2Y 257×u16 曲线表装载（同 Pipe 同档位命中缓存跳过 SRAM 写入）</text>
+<text x="60" y="1182.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">LTM_SET_DEKNEE(pipe, 0, deknee) +0x107AF00 → 0x16A48000    |    LTM_SET_KNEE(pipe, 0, knee) +0x107B170 → 0x16A49000</text>
+<text x="60" y="1199.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">R2Y_LOAD_CURVE(pipe, ch=0..2, r2y) +0x10AD4A0 → 0x16B6A000（R/G/B 三通道）</text>
+<text x="60" y="1216.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">退出/切回原厂：s5m2x_hw_hdr_restore_original_curves(pipe) 还原原厂 LTM/R2Y SRAM</text>
+<path d="M 380,1050 L 380,1130" fill="none" stroke="#059669" stroke-width="2.0" marker-end="url(#arr-green)"/>
+<path d="M 1010,1050 L 1010,1130" fill="none" stroke="#7c3aed" stroke-width="2.0" marker-end="url(#arr-purple)"/>
+<rect x="46" y="1268" width="1400" height="104" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="1296" font-size="14" fill="#1e293b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">rawdev_submit_get_yc +0x849C10（rawdev_async=1 提交即返回，双 Pipe 背靠背）</text>
+<text x="60" y="1318.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">req: input_mode=2 (线性 16-bit DRAM Bayer), raw_buf_addr=最终 24MP RAW, stride=0x3200, 6000×4000, 回调对 cb(0x849C44)/ctx(0x849C4C)</text>
+<text x="60" y="1335.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">硬件离线 ISP (~0.1s): B2R → LTM(0x16240000) → R2Y(0x16300000) → CNR → 编码 → 24MP JPEG + EXIF 写 SD 卡</text>
+<path d="M 746,1238 L 746,1266" fill="none" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arr)"/>
+<rect x="46" y="1402" width="1400" height="86" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.5" filter="url(#shadow)"/>
+<text x="60" y="1430" font-size="14" fill="#059669" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">OSD / 收尾 / 下一张</text>
+<text x="60" y="1452.0" font-size="12.5" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">拍完立即显示「已拍完，可放下相机」→ 完成清除；s5m2x_hw_hdr_wait_rawdev() 结清异步显影；恢复取景器可立刻拍下一张；切回原厂风格自动还原 LTM/R2Y 曲线</text>
+<path d="M 746,1372 L 746,1400" fill="none" stroke="#2563eb" stroke-width="2.0" marker-end="url(#arr)"/>
+<rect x="30" y="1520" width="1420" height="34" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="42" y="1543" font-size="15" fill="#cbd5e1" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">⑤ 分支与保护摘要</text>
+<text x="52" y="1582" font-size="13.5" fill="#64748b" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">非 GHDR 风格</text>
+<text x="190" y="1582" font-size="13" fill="#64748b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">style_code 非 10/12</text>
+<text x="470" y="1582" font-size="13" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">patch_request 返回 0 原样放行 → 普通单拍 1 帧（100% 原厂）</text>
+<text x="52" y="1612" font-size="13.5" fill="#059669" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">GHDR Fast</text>
+<text x="190" y="1612" font-size="13" fill="#64748b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">style_code=12</text>
+<text x="470" y="1612" font-size="13" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">mode=7 自动连拍 4 帧 → 流式异步 IM_3DNR（Pipe0）+ 异步 rawdev（Pipe1）</text>
+<text x="52" y="1642" font-size="13.5" fill="#7c3aed" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">GHDR Full</text>
+<text x="190" y="1642" font-size="13" fill="#64748b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">style_code=10</text>
+<text x="470" y="1642" font-size="13" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">mode=7 自动连拍 6 帧 → 预热 XM6 CH1（PD26）→ hireso_shot_mid 24MP SmallRaw</text>
+<text x="52" y="1672" font-size="13.5" fill="#2563eb" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">AUTO 选档</text>
+<text x="190" y="1672" font-size="13" fill="#64748b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">job.mode=AUTO</text>
+<text x="470" y="1672" font-size="13" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">16x 亮度统计：L3 夜景→H1；L1/L2 日常逆光→H2；超时/失败自动互降，最终单帧保底</text>
+<text x="52" y="1702" font-size="13.5" fill="#d97706" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">H2 坏帧</text>
+<text x="190" y="1702" font-size="13" fill="#64748b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">位移 &gt; max_shift 或 SAD/px &gt; max_sad</text>
+<text x="470" y="1702" font-size="13" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">跳过坏帧；全坏则直接以最锐参考帧送硬件显影（fallback_triggered=1）</text>
+<text x="52" y="1732" font-size="13.5" fill="#2563eb" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">异步显影</text>
+<text x="190" y="1732" font-size="13" fill="#64748b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">rawdev_async=1</text>
+<text x="470" y="1732" font-size="13" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">stream_finish 提交后立返；wait_rawdev() 收尾；下一张连拍可背靠背开始</text>
+<text x="52" y="1762" font-size="13.5" fill="#dc2626" font-weight="bold" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">曲线污染</text>
+<text x="190" y="1762" font-size="13" fill="#64748b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">退出 GHDR / 切回原厂</text>
+<text x="470" y="1762" font-size="13" fill="#1e293b" font-weight="normal" text-anchor="start" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">s5m2x_hw_hdr_restore_original_curves(pipe) 还原原厂 LTM/R2Y SRAM</text>
+<text x="740.0" y="1878" font-size="12.5" fill="#64748b" font-weight="normal" text-anchor="middle" font-family="'PingFang SC','Hiragino Sans GB','Noto Sans SC','Microsoft YaHei',sans-serif">状态：20/20 Mock 单测通过 · s5m2x_hw_hdr_rtos.bin 16 KB (AArch64 freestanding, +0x0 入口表 S5M2XHDR) · 待 QEMU/真机接线验证（+0x84EE88 前挂入 patch_request）</text>
+</svg>
