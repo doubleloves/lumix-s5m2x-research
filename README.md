@@ -35,7 +35,7 @@
 ### 1. [`谷歌相机算法/`](谷歌相机算法/README.md) — Google HDR+ 计算摄影栈
 
 - **是什么**：面向 S5M2X 的 Google Camera 风格计算摄影算法与机内双槽菜单/OSD 补丁研究。目标是在机内（或离线）复现 HDR+、Night Sight、Super Res Zoom 与 LiveComposite 流式融合。
-- **有什么**：`hdrplus_full/`（C99/NEON：`align.c` / `merge.c` / `finish.c` / `superres.c` / `livecomp_hook.c` / `io_dng_lut.c`，Mac 与 aarch64 构建、批处理工具）；`google_hdr_patch/`（`GHDR Fast` / `GHDR Full` 双槽「只增不改」菜单、免持稳 OSD、硬件 Gamma/TDL 生成脚本与截图）；`results/`（24MP 真拍 JPG/DNG、257×u16 ISP 曲线表、`.cube` LUT）。
+- **有什么**：`hdrplus_full/`（C99/NEON v10：`align.c` / `merge.c` / `finish.c` / `superres.c` / `livecomp_hook.c` / `io_dng_lut.c` / `s5m2x_hw_hdr.c/.h` / `pack_ultrahdr.py` / `gen_isp_tables_v2.py`，Mac 与 aarch64 构建、批处理工具，以及流程图 `shutter_flow.png/.svg/.md/.mmd`）；`google_hdr_patch/`（`GHDR Fast` / `GHDR Full` 双槽「只增不改」菜单、免持稳 OSD、硬件 Gamma/TDL 生成脚本与截图）；`results/`（24MP 真拍 JPG/DNG、`isp_tables/` v1 与 `isp_tables_v2/` L1/L2/L3 257×u16 硬件曲线表 + R2Y GM49、`.cube` LUT）。
 - **进度**：C99/NEON 引擎已完成；24MP 实拍验证 HDR+ / Night Sight，15 帧 24MP + 2× Super Res；LiveComposite `0x4DF4D0` 流式核与批处理 1:1 等价；59/59 项双槽菜单写回在本地 Camera-UI 模拟器通过。**全机内 LiveComposite 融合闭环仍未实装**；`852` 总手册与交付包 `§122` 是本项目的最新汇总。⚠ Google HDR 17³ TDL 与 `防抖算法/` 的 cinema TDL 共用同一组 TDL 平面，**只能二选一**。
 
 ### 2. [`防抖算法/`](防抖算法/README.md) — 视频硬件 ISP 与超级防抖
