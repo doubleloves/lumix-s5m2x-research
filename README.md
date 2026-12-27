@@ -195,7 +195,7 @@
 | 2026-12-22 | OpenHarmony 真机只读探针与快照 | 新增 `s5m2x-hwprobe.c` / 预编译 `s5m2x-hwprobe`（1.7 KB，O_RDONLY `/dev/mem`）、`tools/real-cam-hwprobe.py` 与 3 份 `real-cam-snapshots/`；原厂 4.19 真机确认 CCU 50 active gate 与 PMU/AF/AWB/LTM/R2Y/ICC/ICSM 可读，`0x16484200` 触发 Bus error → `rtos_443_hwmap.h` 改读 `0x1648531C`/`0x16485328`；同步 `oh_dsoftbus_lite`、`s5m2x-nas-sync`、`oh_hdcd_lite`、`iefwcpuiccdrv_oss.c` 与预编译产物；修复更新日志中历史回填多出的空列。 | `2c54c18` |
 | 2026-12-22 | 首页 OpenHarmony 板块去图片、改文字 | 首页 README 移除对比图，改为文字列出相对原厂 Linux 4.19.124 的新增：6.6.166 LTS、SDIO 200MHz、主线 ath10k_sdio/hci_qca/USB NCM、GPL C 重写 RTOS 桥接、约 3.3MB initramfs / 12MB RAM / 3 常驻进程、只读 SD/WebDAV NAS 与控制面；OpenHarmony 项目 README 保留对比图；initramfs 体积标注同步 3.3MB。 | `28cf710` |
 
-| 2026-12-27 | 谷歌相机算法 v9/10 全栈更新 | `谷歌相机算法/` 同步：`hdrplus_full` v9 多线程 LUT Finishing + Ultra HDR Gain Map + `int16x8_t` 定点 FFT + Lucky Frame 选帧；新增 `s5m2x_hw_hdr` 机内双档位调度（H1 XM6 24MP / H2 流式异步 IM_3DNR 双 Pipe / AUTO 选档 / LTM 自动曲线 / 单拍→自动连拍 HRS 桥接 / PD26 预热 / GyroEIS 回调）与 16 KB `s5m2x_hw_hdr_rtos.bin`；新增 `pack_ultrahdr.py`、`gen_isp_tables_v2.py`、流程图 `shutter_flow.md/.mmd` 与 `results/isp_tables_v2/`；同步 852 总手册 §10–§11（单拍自动多帧全链 + 流程图）；脚本路径改为 `LUMIX_ROOT`/`EMU_ROOT` 可移植；20/20 Mock 单测通过，扫描 CLEAN。 | `PENDING` |
+| 2026-12-27 | 谷歌相机算法 v9/10 全栈更新 | `谷歌相机算法/` 同步：`hdrplus_full` v9 多线程 LUT Finishing + Ultra HDR Gain Map + `int16x8_t` 定点 FFT + Lucky Frame 选帧；新增 `s5m2x_hw_hdr` 机内双档位调度（H1 XM6 24MP / H2 流式异步 IM_3DNR 双 Pipe / AUTO 选档 / LTM 自动曲线 / 单拍→自动连拍 HRS 桥接 / PD26 预热 / GyroEIS 回调）与 16 KB `s5m2x_hw_hdr_rtos.bin`；新增 `pack_ultrahdr.py`、`gen_isp_tables_v2.py`、流程图 `shutter_flow.md/.mmd` 与 `results/isp_tables_v2/`；同步 852 总手册 §10–§11（单拍自动多帧全链 + 流程图）；脚本路径改为 `LUMIX_ROOT`/`EMU_ROOT` 可移植；20/20 Mock 单测通过，扫描 CLEAN。 | `60346c0` |
 
 ---
 
