@@ -10,7 +10,7 @@ The repository is organised as **top-level project folders**: each folder is a s
 
 ---
 
-## 1. Status (2026-12-22)
+## 1. Status (2026-12-29)
 
 | Item | Status |
 |---|---|
@@ -21,6 +21,7 @@ The repository is organised as **top-level project folders**: each folder is a s
 | Emulator | Custom QEMU `s5m2` model boots real firmware to the first screen; power-on / storage / USB / lens / audio / sensor / ICC lines closed and unified ([`519-…`](杂项/docs/519-模拟器1比1差距矩阵与补齐计划-20261209.md), [`530-模拟器整体收束与回归-20261210.md`](杂项/docs/530-模拟器整体收束与回归-20261210.md)) |
 | OpenHarmony | Root [`OpenHarmony/`](OpenHarmony/README.md): Linux 6.6.166 LTS + OpenHarmony lightweight softbus / QCA9377 wireless / GPL RTOS-bridge work; 6.6/OH stages 1–2 pass in local QEMU (not yet on hardware); a read-only hardware probe was run on the stock 4.19 Linux |
 | Read-only tools | **CamTop v2.8** ([`CamTop性能监测软件/`](CamTop性能监测软件/README.md), macOS 14+ / Apple Silicon); USB-C console tools and read-only probes |
+| Current camera state | **Bricked after the 2026-12-23 U-Boot `0x0379` hardware incident** (CPU3/Linux does not boot; RTOS viewfinder UI may still light; USB console, SD, menu update and blind flash are all unavailable). `loader1=s3`, RTOS, `compress_pr` and EEP are unchanged. 2026-12-29 deep audit: on retail strap mode 7 there is no software-triggerable recovery entry; next steps are 30-pin power-on probing / BOOT_STRAP scan / JTAG / BGA67 programmer fallback (see `HANDOVER/S5M2X救砖调研交接-20261229.md`, `analysis/855`, `856`, and delivery package `36_全面深挖20261213/01_启动升级恢复/` BOOT-0137–BOOT-0157) |
 | Research boundary | Hardware work is read-only by default; reversible DRAM patches (battery pull restores stock) are marked; no NAND writes or custom firmware flashing |
 
 ---
