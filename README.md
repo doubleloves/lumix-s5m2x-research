@@ -196,7 +196,7 @@
 | 2026-12-22 | 首页 OpenHarmony 板块去图片、改文字 | 首页 README 移除对比图，改为文字列出相对原厂 Linux 4.19.124 的新增：6.6.166 LTS、SDIO 200MHz、主线 ath10k_sdio/hci_qca/USB NCM、GPL C 重写 RTOS 桥接、约 3.3MB initramfs / 12MB RAM / 3 常驻进程、只读 SD/WebDAV NAS 与控制面；OpenHarmony 项目 README 保留对比图；initramfs 体积标注同步 3.3MB。 | `28cf710` |
 | 2026-12-27 | 谷歌相机算法 v9/10 全栈更新 | `谷歌相机算法/` 同步：`hdrplus_full` v9 多线程 LUT Finishing + Ultra HDR Gain Map + `int16x8_t` 定点 FFT + Lucky Frame 选帧；新增 `s5m2x_hw_hdr` 机内双档位调度（H1 XM6 24MP / H2 流式异步 IM_3DNR 双 Pipe / AUTO 选档 / LTM 自动曲线 / 单拍→自动连拍 HRS 桥接 / PD26 预热 / GyroEIS 回调）与 16 KB `s5m2x_hw_hdr_rtos.bin`；新增 `pack_ultrahdr.py`、`gen_isp_tables_v2.py`、流程图 `shutter_flow.md/.mmd` 与 `results/isp_tables_v2/`；同步 852 总手册 §10–§11（单拍自动多帧全链 + 流程图）；脚本路径改为 `LUMIX_ROOT`/`EMU_ROOT` 可移植；20/20 Mock 单测通过，扫描 CLEAN。 | `60346c0` |
 
-| 2026-12-29 | 443 交付包救砖深挖增补 | 同步 `S5M2X_V27_字节级全量交付包/` 本地新增：`38_主板芯片实拍/`、`14_视频音频/18-Codec实拍与音频能力边界-20261224.md`、`05_数据/round11_60pPDAF_20261218/` 原始数据、`37_参数复核20261215/` 补漏；`36_全面深挖20261213/01_启动升级恢复/` 追加 BOOT-0137–BOOT-0157（21 行，rows 157 / relations 27）与 `section.md §9`（BootROM/loader1/U-Boot 0379/RTOS DFS+NAND/boot task 0x73E110 逐字节审计）。发布副本已脱敏并重算 MANIFEST。 | `PENDING` |
+| 2026-12-29 | 443 交付包救砖深挖增补 | 同步 `S5M2X_V27_字节级全量交付包/` 本地新增：`38_主板芯片实拍/`、`14_视频音频/18-Codec实拍与音频能力边界-20261224.md`、`05_数据/round11_60pPDAF_20261218/` 原始数据、`37_参数复核20261215/` 补漏；`36_全面深挖20261213/01_启动升级恢复/` 追加 BOOT-0137–BOOT-0157（21 行，rows 157 / relations 27）与 `section.md §9`（BootROM/loader1/U-Boot 0379/RTOS DFS+NAND/boot task 0x73E110 逐字节审计）。发布副本已脱敏并重算 MANIFEST。 | `3372e0b` |
 ---
 
 *最新首页重写：2026-12-22 — 项目导向目录（每个文件夹：是什么 / 有什么 / 进度）+ 当前成果 + 推荐阅读 + 更新记录。旧的“按章节罗列发现”已由项目 README 与 443 主报告继续维护。*
