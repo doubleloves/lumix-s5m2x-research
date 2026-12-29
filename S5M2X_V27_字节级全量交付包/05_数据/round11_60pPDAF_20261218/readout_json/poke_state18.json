@@ -1,0 +1,124 @@
+{
+  "variant": "custom",
+  "timestamp": "2026-12-15T08:01:16Z",
+  "writes": [
+    {
+      "name": "raw_415be5ca1",
+      "pa": 17544666273,
+      "len": 1,
+      "live_hex": "04",
+      "old_hex": "04",
+      "new_hex": "12",
+      "desired_hex": "12",
+      "exp_source": "live_preflight",
+      "desired_source": "new_hex"
+    }
+  ],
+  "already": [],
+  "windows": {
+    "win0": [
+      "0x4172bc000",
+      "0x4172c4000"
+    ],
+    "win1": [
+      "0x415be5000",
+      "0x415be6000"
+    ]
+  },
+  "armed": {
+    "armed": true,
+    "ndesc": 1,
+    "win0": [
+      "0x4172bc000",
+      "0x4172c4000"
+    ],
+    "win1": [
+      "0x415be5000",
+      "0x415be6000"
+    ],
+    "flags": 1
+  },
+  "wait": {
+    "timeout": true,
+    "done": 0,
+    "seconds": 60.0
+  },
+  "verdict": "DONE_TIMEOUT",
+  "pkg_inline": {
+    "variant": "custom",
+    "windows": {
+      "win0": [
+        "0x4172bc000",
+        "0x4172c4000"
+      ],
+      "win1": [
+        "0x415be5000",
+        "0x415be6000"
+      ]
+    },
+    "windows_meta": {
+      "win0_kind": "poke_base",
+      "win1_kind": "extra",
+      "allow_ptr_page": false,
+      "extra_ranges": [
+        [
+          "0x415be5000",
+          "0x415be6000"
+        ]
+      ]
+    },
+    "declared_bytes": 1,
+    "descs": [
+      {
+        "name": "raw_415be5ca1",
+        "field": null,
+        "file": null,
+        "file_note": "runtime DRAM (not in app image)",
+        "pa": 17544666273,
+        "va": 4659764385,
+        "len": 1,
+        "width": 1,
+        "old_hex": "04",
+        "new_hex": "12",
+        "old_value": 4,
+        "new_value": 18,
+        "op": "set",
+        "op_value": 18,
+        "deref_of": null,
+        "ptr_pa": null,
+        "ptr_value": null,
+        "note": "raw DRAM target"
+      }
+    ],
+    "diag_fields": []
+  },
+  "read": {
+    "schema": "poke_d38_read/v1",
+    "date": "2026-12-15",
+    "camera_connected": true,
+    "note": "poke_apply.py run pre-write snapshot",
+    "fields": {
+      "raw_415be5ca1": {
+        "name": "raw_415be5ca1",
+        "width": 1,
+        "value": 4,
+        "hex": "04",
+        "pa": "0x415be5ca1",
+        "va": "0x115be5ca1",
+        "desc": "raw DRAM target"
+      }
+    },
+    "timestamp": "2026-12-15T08:01:16Z",
+    "stub_before": {
+      "switch_lo": 64949,
+      "switch_hi": 38911,
+      "installed": true,
+      "stock": false
+    }
+  },
+  "plan_meta": {
+    "old_mode": "refresh",
+    "revert": false,
+    "allow_ptr_page": false
+  }
+}

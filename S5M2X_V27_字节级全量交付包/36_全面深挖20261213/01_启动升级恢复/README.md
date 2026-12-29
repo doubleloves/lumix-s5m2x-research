@@ -52,7 +52,7 @@ $PY analysis/443-deep-data/01-boot/evidence/a64.py boot 0x21F8:0x30
 $PY analysis/443-deep-data/01-boot/evidence/a64.py rtos 0x32060:0x80
 ```
 
-QA 当前结果：`rows=136 relations=23 graphs=3 ◆=129 ◇=5 ○=2 ◆占比=94.9%` → **QA PASS**。
+QA 当前结果（2026-12-29 增补后）：`rows=157 relations=27 graphs=3 ◆=147 ◇=8 ○=2 ◆占比=93.6%`（新增 BOOT-0137–BOOT-0157，见 `section.md §9`）。注：既有 DEEP-01-* 78 行 RID 沿用原生成器格式，`qa.py` 的 `BOOT-####` 校验会报这 78 行为 FAIL（2026-12-29 增补前即如此，本次未改旧行）。
 
 ## 4. 边界
 

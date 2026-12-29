@@ -16,7 +16,7 @@ The repository is organised as **top-level project folders**: each folder is a s
 |---|---|
 | Firmware baseline | V2.7 (BCD `0x0274`); 58 components; UPD container, boot chain, RTOS, Linux, rootfs, main app and imaging pipeline documented |
 | Reports | **604 public**: 596 main-series reports in [`杂项/docs/`](杂项/docs/README.md) + 8 af-research reports in [`af-research/`](af-research/README.md) |
-| Full delivery package | [`S5M2X_V27_字节级全量交付包/`](S5M2X_V27_字节级全量交付包/README.md): **20,964 master rows**, 38-sheet XLSX, **53,653-line report / chapters 1–123**, 5,180 files (~101.5 MB) |
+| Full delivery package | [`S5M2X_V27_字节级全量交付包/`](S5M2X_V27_字节级全量交付包/README.md): **20,964 master rows**, 38-sheet XLSX, **55,598-line report / chapters 1–123**, **6,310 files** (incl. 12-24 board teardown/codec and 12-29 un-brick audit, ~134 MB) |
 | Latest hardware progress | **FULL 1080p 60p true PDAF** (2026-12-21, all frame rates); **native precision-AF 4-module 660 B stack active in camera DRAM** (2026-12-22, 7/7 read-backs); **built-in ARRI LogC3** (2026-12-17, S1M2E native 1:1) |
 | Emulator | Custom QEMU `s5m2` model boots real firmware to the first screen; power-on / storage / USB / lens / audio / sensor / ICC lines closed and unified ([`519-…`](杂项/docs/519-模拟器1比1差距矩阵与补齐计划-20261209.md), [`530-模拟器整体收束与回归-20261210.md`](杂项/docs/530-模拟器整体收束与回归-20261210.md)) |
 | OpenHarmony | Root [`OpenHarmony/`](OpenHarmony/README.md): Linux 6.6.166 LTS + OpenHarmony lightweight softbus / QCA9377 wireless / GPL RTOS-bridge work; 6.6/OH stages 1–2 pass in local QEMU (not yet on hardware); a read-only hardware probe was run on the stock 4.19 Linux |
@@ -90,7 +90,7 @@ The repository is organised as **top-level project folders**: each folder is a s
 ### 10. [`S5M2X_V27_字节级全量交付包/`](S5M2X_V27_字节级全量交付包/README.md) — the 443 full delivery package
 
 - **What it is**: the single authoritative full package: byte/register-level disassembly, measurements, graphs, reviews and pseudocode.
-- **What is inside**: `01_图谱` (interactive HTML), `02_总表` (38-sheet XLSX), `03_报告` (53,653 lines, chapters 1–123), `04_QA`, `05_数据/master_rows.csv` (20,964 × 18), `06_修改索引`, `07_版本差分`, `08–24`, `36_全面深挖20261213/`, `37_参数复核20261215/` (review + 1,414 functions / 375,694 instructions).
+- **What is inside**: `01_图谱` (interactive HTML), `02_总表` (38-sheet XLSX), `03_报告` (55,598 lines, chapters 1–123), `04_QA`, `05_数据/master_rows.csv` (20,964 × 18), `06_修改索引`, `07_版本差分`, `08–24`, `36_全面深挖20261213/`, `37_参数复核20261215/` (review + 1,414 functions / 375,694 instructions).
 - **Progress**: 2026-12-21 added FULL 1080p60 true PDAF (21 `PD2121-*` + §121); **2026-12-22 added, append-only**, 60 rows `GC22-*` / `STAB22-*` / `AF22-*` (20,904→20,964) and **§122–§123**, with XLSX details/WF/overview/indexes synchronised. **Previous 20,904 rows and existing chapters are preserved; new data is appended.** No firmware, keys, EEPROM dumps or credentials; see [`PUBLISH-NOTES.md`](S5M2X_V27_字节级全量交付包/PUBLISH-NOTES.md).
 - **Key boundary**: Google HDR 17³ TDL and cinema 17³ TDL share the same planes and are mutually exclusive ([`§122.6`](S5M2X_V27_字节级全量交付包/03_报告/S5M2X_V27_字节级寄存器级全拆解.md)); `37_参数复核20261215/` reviewed the old 20,883-row snapshot and is unchanged; newer chapters/reviews override older conflicts.
 
@@ -194,6 +194,7 @@ The repository is organised as **top-level project folders**: each folder is a s
 
 | 2026-12-27 | 谷歌相机算法 v9/10 full-stack update | Synced `谷歌相机算法/`: `hdrplus_full` v9 multithread LUT Finishing + Ultra HDR Gain Map + `int16x8_t` fixed-point FFT + Lucky Frame auto-ref; added `s5m2x_hw_hdr` on-camera scheduler (H1 XM6 24MP / H2 streaming async IM_3DNR dual Pipe / AUTO mode / LTM auto curve / single-shot→auto-burst HRS bridge / PD26 preheat / GyroEIS callback) with `s5m2x_hw_hdr_rtos.bin`; added `pack_ultrahdr.py`, `gen_isp_tables_v2.py`, flowchart `shutter_flow.png/.svg/.md/.mmd` (embedded in README) + `make_shutter_flow_svg.py` + `results/isp_tables_v2/`; sync 852 handbook §10–§11; scripts portablized via `LUMIX_ROOT`/`EMU_ROOT`; 20/20 Mock tests PASS, scan CLEAN. | `f916899` |
 
+| 2026-12-29 | 443 delivery package un-brick deep-dive | Synced local additions into `S5M2X_V27_字节级全量交付包/`: `38_主板芯片实拍/`, `14_视频音频/18-Codec实拍与音频能力边界-20261224.md`, `05_数据/round11_60pPDAF_20261218/`, `37_参数复核20261215/` supplements; `36_全面深挖20261213/01_启动升级恢复/` adds BOOT-0137–BOOT-0157 (21 rows; rows=157 / relations=27) and `section.md §9` (BootROM / loader1(s3) / U-Boot 0x0379 / RTOS DFS+NAND / boot task 0x73E110 byte-level audit). Public copy sanitised and MANIFEST recomputed. | `PENDING` |
 ---
 
 *Latest README rewrite: 2026-12-22 — project-oriented directory (what each folder is / contains / progress), current results, reading paths and changelog. The old "findings by chapter" list is superseded by the project READMEs and the 443 main report.*

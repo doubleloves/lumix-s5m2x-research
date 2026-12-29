@@ -22,3 +22,7 @@ BOOT-0113,特殊记录名表,app rodata 名称实体 0x1E2CF58('loader1'…'eep_
 BOOT-0084,program T1[1..7],UPD 更新引擎整包写（不区分记录）,loader1 不消费；app 侧 loaders 0x7D27E0…0x7D2A80 候选（本轮未逐项证实对应关系）,T1[1..7] 的读取者在 loader1 之外（○）,本表实测：loader1 main 无 T1[1..7] 访问；09c §5.2 提 compress_pr 五个 loader,○
 BOOT-0094,image7（program#7，逻辑 0x1D81400）,UPD 更新引擎写 program 记录,未知消费者（loader1 不加载；T1 load=0）,消费方 ○；DSP 初始化数据为假设,本表实测 + work/unpacked/image7/README.md,○
 BOOT-0080,MMIO 0xD154244,loader1 交接路径：0x08201E34-0x08201E38 写 6（RTOS 交接）、0x08201DD4-0x08201DD8 写 8（core3/U-Boot 交接）,读取者 ○（misc_top 内部/PMU 状态机）,两条交接路径互斥值,本表实测；dis_boot_chain.txt [boot] 0x1DD4/0x1E34,◆
+BOOT-0140,BootROM Mode 7 分发,strap 0x0DFF4000→mode,0x104002A8[mode]→0x0800E320 跳转 或 0x0800E508 挂死,mode 7 且失败→直接挂死，无 SD/USB 降级,bootrom-branches-deep 复核 0x0800E384-0x0800E514,◆
+BOOT-0144,s3 cave→ROM E190 调用,loader1 0x08216088 blr 0x0800E190(2),ROM 0x0800E190 内部硬编码 PA+0x08000000 别名,loader1 处于物理窗口，SD 读全 1 后 0x08005F00 死等,analysis/468 §7.2-7.3；本机 capstone 重核 cave,◆
+BOOT-0153,本地 NAND write 0x7e4e90,eepapi.c 0x512440 / pq_nand_3dlut.c 0x8077a0 等 8 个函数,本地 flash 介质（<=0xf980000 范围）,EEP保存/校准/LUT 等内部业务，非 boot 自动/非外部触发,rtos-nand-callgraph 全 BL caller 扫描,◆
+BOOT-0156,盲刷等待链,RTOS boot task 0x73E110→0x73F0A0 永久等待 0x7CA400,0x988710→0x5032D0→0x4FE920→0x132A50 ICC 0x12000 等 Linux dfs,无超时/无本地SD回退；U-Boot挂死CPU3期间触发即永久阻塞,boottask-73e110-audit；analysis/335/855,◆

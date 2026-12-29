@@ -1,0 +1,134 @@
+{
+ "schema": "a12w_sdm10/v1",
+ "date": "20261216",
+ "offline": true,
+ "camera_connected": false,
+ "installed": false,
+ "variant": "w34_100_eep_ram",
+ "base": "round11_minimal(361+T0+A0+SDM18+8E+NOP1+2); additive single variable",
+ "semantics": {
+  "note": "W34=K=u16[0x0F875C34] 2B 数据补丁（eep_fix RAM 副本 +0x5C34；PA 0x4_0F875C34）→ 100。默认 old=0x0050(80)=静态 eep_fix 与 2026-12-07 真机 F 区 dump 值；若 live W34≠80，须用 --old <live> 重建，否则 stage_pkg 门禁拒绝不写。",
+  "single_variable": "data @ PA 0x4_0F875C34 (2 B), --flags 0（数据目标，无需 ic ialluis）",
+  "read_first": "先读 live W34（v95conv IN1: w34/w34_* 桶，或 lumixctl snap --addr 0x4_0F875C34 --len 4，前 2B LE）。静态/真机F区先验=80 ⇒ 若 live=80，K>100 假设不成立，不建议作为过冲修复投本包；若 live>100，先按 live 重建再投。",
+  "warning": "若 live=80(K=80) 而仍投 100：目标 step 放大 1.25×（非 5.77×），pg60 的 B0=47728 仍被 AC=42081 钳位，不是过冲修复；只作 K=100 探索 A/B。"
+ },
+ "app": {
+  "path": "work/compress_pr_app.bin",
+  "sha256": "75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333",
+  "len": 36160000,
+  "va_base": "0x11ca36000",
+  "pa_base": "0x41ca36000"
+ },
+ "gates": {
+  "t0_42": {
+   "stock": 18,
+   "new": 18
+  },
+  "t0_46": {
+   "stock": 7,
+   "new": 10
+  },
+  "t0_63": {
+   "stock": 65535,
+   "new": 10
+  },
+  "sdm10_f0c": {
+   "new": 4
+  },
+  "sdm10_o13": {
+   "new": 1
+  },
+  "sdm10_f28": {
+   "new": 4
+  },
+  "sdm10_o23": {
+   "new": 1
+  },
+  "last_sdm_pa": "0x40fa66970",
+  "last_sdm_forbidden": 10
+ },
+ "windows": {
+  "win0": [
+   "0x40F875000",
+   "0x40F876000"
+  ],
+  "win1": [
+   "0x40F875000",
+   "0x40F876000"
+  ]
+ },
+ "descs": [
+  {
+   "name": "w34_100",
+   "file": null,
+   "region": "eep_ram_copy",
+   "eep_off": "0x5c34",
+   "pa": 17440398388,
+   "len": 2,
+   "old_hex": "5000",
+   "new_hex": "6400"
+  }
+ ],
+ "batches": [
+  {
+   "tag": "A",
+   "names": [
+    "w34_100"
+   ],
+   "payload_len": 2
+  }
+ ],
+ "declared_bytes": 2,
+ "payload_new_sha256": "4658d6abbbaf7748c172ed5a3e003cdb8997648f88724834e41f75e54520e142",
+ "patched_app_sha256": "75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333",
+ "eep_fix_patched_sha256": "7e0d5a2ba449b41c95c6b0913d2cfc644424b2255c512c93f507f6c6b7c6f386",
+ "effective_diff": 2,
+ "judge": "A/B only if live W34>100 (or live==80 & explicitly exploring K=100); read live first; see README",
+ "meta": {
+  "capstone_version": "5.0.7",
+  "w34_read": {
+   "adrp_x24_file": "0x383174",
+   "adrp_x24_page": "0x11cdb9000",
+   "0x38355c": "x0, [x24, #0xfe8]",
+   "0x383560": "x0, x0, #4, lsl #12",
+   "0x383564": "w0, [x0, #0x1c34]",
+   "0x383568": "x20, w0, w20",
+   "literal_va": "0x11cdb9fe8",
+   "literal_file": "0x383fe8",
+   "eep_base_va": "0x10f870000",
+   "w34_va": "0x10f875c34",
+   "w34_pa": "0x40f875c34",
+   "neg_branch": "0x38356c tbnz x20,#63 -> 0x383a60 (same x20=K*diff; /100 neg magic)"
+  },
+  "mapping_evidence": [
+   "443 §0.3: eep_fix VA=0x1_0F870000+off / PA=0x4_0F870000+off（运行期 eep RAM 副本）",
+   "443 §14: eep_fix 就是 F 区本身；运行期 VA 0x1_0F870000/PA 0x4_0F870000",
+   "448 §2.2: 真机 AF 门限 0x4_0F875C26 读出 0x0708；与 F 区 dump 0x5C26=0x0708 一致（静态 eep_fix=0x0320）",
+   "app 0x383174 adrp x24 + 0x38355c ldr [x24,#0xfe8] → literal file 0x383fe8 = 0x1_0F870000 + 0x4000 + 0x1c34 = 0x1_0F875C34"
+  ],
+  "values": {
+   "static_eep_fix_0x5C34": "0x0050",
+   "real_F_dump_0x5C34": "0x0050",
+   "static_eep_fix_0x5C26": "0x0320",
+   "real_F_dump_0x5C26": "0x0708",
+   "static_eep_fix_0x5C06": "0x0000",
+   "real_F_dump_0x5C06": "0x0000",
+   "chosen_old": "0x0050",
+   "chosen_new": "0x0064",
+   "old_matches_static_and_real_F": true
+  },
+  "math_note": [
+   "x28 = round((K/100)*res)（正支 0x383570；负支 0x383a60 用同一 x20=K*diff）",
+   "K=80: res=+5648 -> x28≈4519; S+38=42080+4519=46599>AC=42081 -> 钳到 42081; S+3C≈0.4*4519≈1807",
+   "K=100: res=+5648 -> x28=5648; S+38=47728>AC -> 钳到 42081; S+3C≈0.4*5648≈2259",
+   "K=577: res=+5648 -> x28≈32589; S+38 巨大 -> 钳到 42081; S+3C 被 w19/[sp+7C] 钳",
+   "结论：K=80 时 W34=100 只把步长/速率放大 ~1.25×，不是过冲修复；仅 live W34>100 才有放大意义"
+  ],
+  "source_files": {
+   "app": "work/compress_pr_app.bin",
+   "eep_fix_static": "work/upd_tools/out/v27_plain/18_eep_fix.bin (sha256 43a58802…)",
+   "eep_fix_real_F": "work/eeprom_sd/S5M2XF.bin (sha256 11da0a59…; 2026-12-07)"
+  },
+  "build_cmd": ".venv-mac/bin/python work/w34_100/build_w34_100.py [--old <live_u16>] [--new 100]"
+ }
+}

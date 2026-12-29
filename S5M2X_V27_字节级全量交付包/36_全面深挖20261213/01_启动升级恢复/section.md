@@ -449,3 +449,46 @@ $PY analysis/443-deep-data/01-boot/evidence/a64.py rtos 0x32060:0x80
 - 所有“表”给：表地址（file/VA/PA）、条目大小、条目数、字段偏移、消费者函数；每条事实可回 `evidence/` 或 rows.csv 的 evidence 列。
 - 本册相对 443 的“原字节事实”与“推断”严格分级：凡只引旧报告而未本轮直读的（如 bootargs/init 脚本/DDR 时序量级/写后回读缺失的反证）
   在 rows.csv 标 ◇/○，并在 section 中注明。
+
+
+---
+
+## 9. 救砖可行性深挖增补（2026-12-29，BOOT-0137–BOOT-0157）
+
+> 对象：本机变砖状态（`0x0379` U-Boot 写坏 CPU3、`loader1=s3`、零售 strap mode 7、RTOS CPU0-2 仍活）。
+> 方法：纯离线只读（本机字节 + 逐指令反汇编 + 已有真机只读记录的交叉），**未连接相机、未写 NAND、未改任何包/镜像**。
+> 新证据行 21 条：`BOOT-0137`–`BOOT-0157`（`rows.csv` 共 157 行，WF02=55 / WF16=50）；`relations.csv` 新增 4 条。
+
+### 9.1 BootROM 层
+
+- **模式分派仅由 strap 决定**：`0x0800E38C` 读 `[0x15FF4000]&0xF`（PA `0x0DFF4000`）存 `0x10407C68`；零售 `0x70000007 → mode 7`；无按键/软件覆写（BOOT-0137）。
+- **Mode 2/3 `/SD.DAT` 免签**：`0x0800E190` 在 FAT 根目录按 8.3 名 `SD      .DAT` 读整文件到 `0x10200000`（PA `0x08200000`），无头/无签名/无校验，`0x0800E320→0x0800E664→0x08001104` 直接 `br x0`（BOOT-0138）。
+- **Mode 4 USB**：`0x0800E518` 初始化 DWC3 `0x19880000`，收镜像到 PA `0x08200000`，成功状态 `0x0a` 后经同一跳转链进入；VID/PID `0x2B88/0x200F` 仅外部文献（◇）（BOOT-0139）。
+- **Mode 7 失败不降级**：`0x0800E3B8` 对 mode 5–11 直接 `b 0x0800E508`；mode 7 只有 table `0x104002A8[7]` 返回 `w20=0` 才成功，非 0 只有 `w20==1` 重试（最多 4 次）后仍 `0x0800E508 b .`；无 NAND 内容依赖路径跳到 SD/USB（BOOT-0140）。
+- **ROM 别名窗口**：`0x0800E190` 内硬编码 SD 基址 `0x21820000/0x21824000`、MDR/clock `0x15150000`、缓冲 `0x10200000`，全是硬件 PA `+0x08000000`；只在 ROM 自身别名窗口成立（BOOT-0141）。
+
+### 9.2 loader1 (s3)
+
+- 相对 V2.7 原厂共 **210 个差异字节**：入口 `0x00800` 由 `e0 03 1f aa` 改为 `00 58 00 14`（`b 0x08216000`）；其余在 `0x16800–0x168E7` 的 232B cave（BOOT-0142）。
+- cave 在 `0x08216000` 读 `0xD15101C`(bit7) 与 `[+0x14]`=`0xD151030`(bit2)，键值满足写入 marker `SDDA@0x0821FF00` 并置 mode=2，再 `blr 0x08014B64(2)` / `blr 0x0800E190(2)`（BOOT-0143）。
+- 这条调 ROM E190 在真机必挂：E190 硬编码 ROM 别名地址（见 9.1 / BOOT-0141），在 loader1 物理窗口读 SD 得到全 1，在 `0x08005F00` 的 `CLKCON bit26` 无超时死等，永远走不到恢复 mode=7 的返回路径（BOOT-0144；`analysis/468 §3.2/§7.2-7.3`）。
+
+### 9.3 U-Boot `0x0379`
+
+- `bootcmd`（1364B，`0x35058`）先写诊断头 `OH79` → GPIO → CCU `0xd1520a0/000` → 两控制器胶水层 `0x19820xxx/0x19824xxx` → `mmc list`，全部在 `mmc dev`/`fatload` 之前；挂死发生在预置段，换卡/插 `KERNEL.BIN` 无效（BOOT-0145）。
+- CCU 位解码：`0xc0c→0x808` 只停/开 `sd4clk0/sd4clk1`（bit2/10+伴随 3/11）；`hclk_uhs10/11` 原本 0，CPU3/APB/AXI/DMAC 门控在 `0xd1520d0/d4` 未被写；不是“停 CPU 时钟”错误（BOOT-0146）。
+- 挂死候选锁定在手写胶水层写（`+0x200=0` 复位断言 / `+0x1e0` 整字覆盖）或随后 `mmc list` 重探；具体单条未隔离（◇，真机无读回）（BOOT-0147）。
+- U-Boot 自身初始化 `serial7=0xE700070`（1.8V，115200），会先打印横幅/`Model`/bootcmd 输出；`CONFIG_BOOTDELAY=-2` 下 `autoboot_command` 跳过 `tstc()`，UART 不能进 CLI（BOOT-0148/0149）。
+
+### 9.4 RTOS / `compress_pr`
+
+- 本地 DFS 栈**活着**：`TSK4273–4276`=`dfs_task` `0x5088c0`（MBX046–049 + MPF077–080），跑在 RTOS CPU0–2 不依赖 Linux；只支持 4 个文件 IO opcode（`0x1001` mount / `0x1002` open-create / `0x1003` rd-wr / `0x1004` wr-close），**无执行/无 NAND 写 opcode**（BOOT-0150）。
+- 唯一消息构造者 `dfs_send 0x505860` 只有 4 个 BL 调用点、全在 `dfs_api_ex.c` 内（`0x100208/0x102744/0x10297c/0x1036bc`）；`0xa8c` 其余 6 个调用者目标 id 为 2/5/6/调用方传值，无一指向 MBX046–049（BOOT-0151）。
+- 本地 NAND 驱动活着：read `0x7e5170` / write `0x7e4e90` / erase `0x7e53e0`（范围 `<=0xf980000`）；写/擦被 `eepapi.c`、`pq_nand_3dlut.c`、`AddrKizu_Hosei.c`、`avs_avc_api.c`、`sub_micon_ctrl_add.c`、`dfs_common.c` 等内部业务调用，无 boot task 自动调用、无外部触发写 U-Boot 路径（BOOT-0152/0153）。
+- 更新链（`0x988710→0x5032D0→0x4FE920→0x132A50` ICC `0x12000`）全部等 Linux `dfs`，无本地 SD fallback；`DJlgn_updupdate_nand.c` 字符串无代码引用（BOOT-0154）。
+- Boot task `0x73E110` 正常启动不等 Linux；仅盲刷分支 `0x73F0AC` 调 `0x988710`，先 `0x7CA400(0x7FFFFFFF,-1)` 永久等 RTOS 对象、再卡在 ICC 等 Linux（无超时/无回退/无看门狗），条件 `0x747410 && 0x771CE0`（BOOT-0155/0156）。
+- 开机固定文件名只有盲刷 `a:\%s.upd`（依赖 ICC）与工厂诊断 `A:\DCIM\HORI.TXT` 等 5 个（工厂状态机写状态，`0x73E110` 不调用、不读作配置/脚本执行）（BOOT-0157）。
+
+### 9.5 结论
+
+纯软件层（BootROM 分发 / `s3` cave / `0379` U-Boot / RTOS 本地 SD 与 NAND / 盲刷链）**没有可在零售 mode 7 下自触发恢复或刷写的入口**；本地 NAND 写能力存在但仅封闭在 EEP/LUT/校准等内部业务；仍未闭环的真实希望集中在硬件侧：30-pin 上电实测（`A10` 有 1.8V 脉冲、`A10–A14/B5–B10` 270kΩ 簇是否 JTAG/UART）、`BOOT_STRAP` 扫描、UART7/JTAG 测试点、BGA67 编程器兜底。
