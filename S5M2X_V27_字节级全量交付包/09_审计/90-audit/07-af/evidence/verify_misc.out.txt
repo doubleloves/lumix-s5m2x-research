@@ -1,0 +1,96 @@
+== AF-0733 CC0 ctrl @file 0xE89B00 ==
+  entry0: reg=0x16300080 nameptr=0x11EBFED70 name='IO_R2Y[0].F_R2Y.CC0CTL'
+  entry1: reg=0x11EBE6BB8 nameptr=0x163000A0 name=''
+  entry2: reg=0x11EBFED88 nameptr=0x163000A4 name=''
+  entry3: reg=0x11EBFEDA0 nameptr=0x163000A8 name=''
+== AF-0734 CC0 K @file 0xE89B18 ==
+  entry0: reg=0x163000A0 nameptr=0x11EBFED88 name='IO_R2Y[0].F_R2Y.CC0K[0]'
+  entry1: reg=0x163000A4 nameptr=0x11EBFEDA0 name='IO_R2Y[0].F_R2Y.CC0K[1]'
+  entry2: reg=0x163000A8 nameptr=0x11EBFEDB8 name='IO_R2Y[0].F_R2Y.CC0K[2]'
+  entry3: reg=0x163000AC nameptr=0x11EBFEDD0 name='IO_R2Y[0].F_R2Y.CC0K[3]'
+== AF-0735 CC0 Yb @file 0xE89B68 ==
+  entry0: reg=0x163000C0 nameptr=0x11EBFEE00 name='IO_R2Y[0].F_R2Y.CC0YBOF[0]'
+  entry1: reg=0x163000C4 nameptr=0x11EBFEE20 name='IO_R2Y[0].F_R2Y.CC0YBOF[1]'
+  entry2: reg=0x163000C8 nameptr=0x11EBFEE40 name='IO_R2Y[0].F_R2Y.CC0YBGA[0]'
+  entry3: reg=0x163000CC nameptr=0x11EBFEE60 name='IO_R2Y[0].F_R2Y.CC0YBGA[1]'
+string b'CAM_Bm_CopyAeAwbBm': off=0x1D067D4 VA=0x11E73C7D4
+string b'CAM_BM_MergeAeAwb': off=0x1D06AD0 VA=0x11E73CAD0
+string b'sDriveInfo.eFlicker': off=0x1D2CC90 VA=0x11E762C90
+string b'vReadDefocusData': off=0x1E23F91 VA=0x11E859F91
+string b'vReadFocusLimitPulseData': off=0x1E240B9 VA=0x11E85A0B9
+string b'sDriveInfo.eSensorMode': off=0x1D2CBF0 VA=0x11E762BF0
+== AF-0763 ptr array @0x1CB8298 0x78 B ==
+  [ 0] 0x10F850240
+  [ 1] 0x10F850260
+  [ 2] 0x10F8502A0
+  [ 3] 0x10F8502E0
+  [ 4] 0x10F850320
+  [ 5] 0x10F850200
+  [ 6] 0x10F850220
+  [ 7] 0x10F850280
+  [ 8] 0x10F8502C0
+  [ 9] 0x10F850300
+  [10] 0x10F850440
+  [11] 0x10F850460
+  [12] 0x10F8504A0
+  [13] 0x10F8504E0
+  [14] 0x10F850520
+== 0x434620 (AF-0766 second site) ==
+0011CE6A620: adrp     x0, #0x11ce6a000
+0011CE6A624: ldr      x0, [x0, #0x700]
+0011CE6A628: ldrh     w1, [x0, #0x44c]
+0011CE6A62C: lsl      w1, w1, #6
+0011CE6A630: str      w1, [x19]
+0011CE6A634: ldrh     w1, [x0, #0x44e]
+0011CE6A638: lsl      w1, w1, #6
+0011CE6A63C: str      w1, [x19, #4]
+0011CE6A640: ldrh     w1, [x0, #0x450]
+0011CE6A644: lsl      w1, w1, #6
+0011CE6A648: str      w1, [x19, #8]
+0011CE6A64C: ldrh     w0, [x0, #0x452]
+0011CE6A650: lsl      w0, w0, #6
+0011CE6A654: str      w0, [x19, #0xc]
+0011CE6A658: adrp     x0, #0x11ce6a000
+0011CE6A65C: ldr      x0, [x0, #0x708]
+0011CE6A660: ldrb     w0, [x0]
+0011CE6A664: cbz      w0, #0x11ce6a678
+0011CE6A668: adrp     x0, #0x11ce6a000
+0011CE6A66C: ldr      x0, [x0, #0x710]
+0011CE6A670: ldrh     w0, [x0, #2]
+0011CE6A674: tbnz     w0, #1, #0x11ce6a6d0
+0011CE6A678: ldr      x30, [sp, #0x10]
+0011CE6A67C: ldp      x19, x20, [sp], #0x20
+0011CE6A680: ret      
+0011CE6A684: ldrh     w0, [x20, #0x5fe]
+0011CE6A688: cmp      w0, #0xf
+0011CE6A68C: b.ne     #0x11ce6a620
+== WBGA fill 0x587C90-0x587CE0 ==
+0011CFBDC90: ldrb     w0, [x19, #0x10f]
+0011CFBDC94: strb     w0, [x20, #1]
+0011CFBDC98: ldrh     w0, [x19, #0xd6]
+0011CFBDC9C: strh     w0, [x20, #0x48]
+0011CFBDCA0: ldrh     w0, [x19, #0xee]
+0011CFBDCA4: strh     w0, [x20, #0x4a]
+0011CFBDCA8: ldrh     w0, [x19, #0xf0]
+0011CFBDCAC: strh     w0, [x20, #0x4c]
+0011CFBDCB0: ldrh     w0, [x19, #0xf2]
+0011CFBDCB4: strh     w0, [x20, #0x4e]
+0011CFBDCB8: ldrb     w0, [x19, #0x1d8]
+0011CFBDCBC: strb     w0, [x20, #0xe6]
+0011CFBDCC0: ldrh     w0, [x19, #0x9a0]
+0011CFBDCC4: strh     w0, [x20, #0xe8]
+0011CFBDCC8: ldrh     w0, [x19, #0x9a8]
+0011CFBDCCC: strh     w0, [x20, #0xf0]
+0011CFBDCD0: ldrh     w0, [x19, #0x9aa]
+0011CFBDCD4: strh     w0, [x20, #0xf2]
+0011CFBDCD8: ldrb     w0, [x19, #0x9d8]
+0011CFBDCDC: strb     w0, [x20, #0xf4]
+0011CFBDCE0: ldrh     w0, [x19, #0x9e8]
+0011CFBDCE4: strh     w0, [x20, #0xf6]
+0011CFBDCE8: mov      x2, #0x3c
+0011CFBDCEC: add      x1, x19, #0x15d
+== 0x37C400 eep-window immediates ==
+   0011CDB2570: ldrh w0, [x0, #0x1c20]
+0x439108 eep ptr: slot VA 0x11CE6F280 file 0x439280 -> 0x10F870000
+0x43B5A8 eep ptr: slot VA 0x11CE715D0 file 0x43B5D0 -> 0x10F870000
+eep+0x32C/0x32E = (2060, 2054)

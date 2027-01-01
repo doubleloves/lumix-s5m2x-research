@@ -1,0 +1,33 @@
+rid,subject,writer,reader,condition,evidence,confidence
+DEEP-06-0037,sdd 驱动装载,rootfs0:/usr/pvc/bin/dfs,Linux kmod loader (modprobe sdd debug_log_addr/size),boot 后 DFS 初始化存储子系统时,dfs strings:1772,◆
+DEEP-06-0038,sdd debug log 窗口,DFS (modprobe 参数 debug_log_addr/size),sdd.ko sdd_debug_log_init -> __ioremap,modprobe 时带非零参数,sdd.dis:29580-29612,◆
+DEEP-06-0022,SD 时钟停止,sdd.ko Register_Access_Set_CLKSTOP,SD 控制器时钟门 (CCU+0x9C+4n),打开/关闭 SD 通道时,sdd.dis:29994-30000,◆
+DEEP-06-0023,SD ch0 时钟释放,sdd.ko SDD_Open(dev0),CCU+0xA0 bit4/bit6,首次 open /dev/sdd0,sdd.dis:1908-1928,◆
+DEEP-06-0024,SD ch1 时钟释放,sdd.ko SDD_Open(dev1),CCU+0xA0 bit12/bit14,首次 open /dev/sdd1,sdd.dis:1900-1928,◆
+DEEP-06-0012,SD ch1 主机寄存器,sdd.ko MD_SD1_Reg_Init,0x19820000 UHS-I host 寄存器,模块装载时一次,sdd.dis:28429-28431,◆
+DEEP-06-0013,SD ch1 UHS-II 寄存器,sdd.ko MD_SD1_Reg_Init,0x19828000 UHS-II link 寄存器,模块装载时一次,sdd.dis:28401-28404,◆
+DEEP-06-0014,SD ch2 寄存器,sdd.ko MD_SD2_Reg_Init,0x19824000/0x1982c000,模块装载时一次,sdd.dis:44253-44261,◆
+DEEP-06-0039,SD/USB 设备面,DFSLib/dfs,/dev/sdd0、/dev/sdd1、/dev/sda、/dev/sdb,DFS 初始化与热插拔时,dfs strings:1773-1785,◆
+DEEP-06-0041,USB SSD 物理格式化,dfs (SG_IO),USB SSD (SGIO_T7s_physicalformat/SGIO_FORMAT),用户触发低格/格式化时,dfs strings:1766-1807,◆
+DEEP-06-0043,SD EEPROM 驱动信息,dfs (libpvc_eeprom),SD 卡 EEPROM 区,挂载/卷标更新时,dfs strings:2203-2212,◆
+DEEP-06-0004,Linux 根文件系统,loader1 (预载 rootfs0/1 到 DRAM),Linux slram/mtdblock0/1,每次上电,GPL dts:30,◆
+DEEP-06-0052,板载 NAND 写入,loader1/RTOS/EL3 更新引擎,NAND 写入单元,仅固件更新/服务写操作,DEEP-06-0004/0005/0007/0049,◇
+DEEP-06-0063,gadget 功能选择,usbd 身份表 idx,configfs functions/<module>.<iface>,usbd 收到 ICC 模式消息后,e4-usbd-ptpip.txt,◆
+DEEP-06-0065,gadget 身份字段,RTOS/ICC 消息,usbd 身份结构 +0x480..+0x4D4,USB 模式切换时,e4-usbd-ptpip.txt; 08d §3.8,◆
+DEEP-06-0067,/tmp/usbgadget.conf,usbd (写 13 字段),/etc/init.d/usbgadget (. $2 读取),usbd 每次建立 gadget 时,e4-usbd-ptpip.txt,◆
+DEEP-06-0068,configfs gadget 身份,usbgadget 脚本,"/sys/kernel/config/usb_gadget/g1/{idVendor,idProduct,...}",gadget start,usbgadget:34-61,◆
+DEEP-06-0067,UDC 绑定,usbd (echo udc > g1/UDC),dwc3 UDC 驱动 -> 主机枚举,gadget 配置完成后,usbd 0x4048E4-0x404908,◆
+DEEP-06-0071,FFS 物理地址重映射,usb_mem.ko,usbd (/dev/usb_mem) 与 FFS fd,PTP/MNT 功能使用 PHYADDR_REMAP 时,usbd strings 0x9998; functionfs.h:43,◆
+DEEP-06-0077,PTP 请求解码,PTP/IP 或 USB FFS 到达的容器,postboot5_r dispatcher (opcode=[req+6]),每次 PTP command 容器到达,e3-ptp-dispatch.txt,◆
+DEEP-06-0078,PTP 响应码,postboot5_r handler,响应容器 +6,每个 command 处理结束,e3-ptp-dispatch.txt,◆
+DEEP-06-0075,PTP/IP 报文类型,ptpip 收包循环,handler 表 0x40A230,TCP 15740 收到报文时,e4-usbd-ptpip.txt,◆
+DEEP-06-0074,服务器证书,psm (make_cert_server) / 主机 Cer_Set,lighttpd ssl 与 ptpip (SSL_CTX_use_certificate),HTTPS/PTPIP 启动前,e5-network.txt,◆
+DEEP-06-0097,证书链参数,psm,make_cert_root/make_cert_server 脚本,HTTP server 设置事件,psm strings:6681-6712,◆
+DEEP-06-0090,HTTP 请求转发,lighttpd (fastcgi),/etc/www/cam.fcgi,请求 /cam.cgi 或 JSON 端点,lighttpd.conf:220-235,◆
+DEEP-06-0093,CGI 到 psm,cam.fcgi,/tmp/unix_sockstream_psm_cgi,每次 CGI 请求,cam.fcgi strings,◆
+DEEP-06-0099,AP 配置,psm (NETUTIL/写配置),hostapd (读 /etc/hostapd.conf),AP 模式启动 WiFi 时,e5-network.txt,◇
+DEEP-06-0101,DHCP 服务,psm (写 /var/lib/dhcp/dhcpd.conf),/usr/sbin/dhcpd 或 dhcpcd,AP/STA 网络设置事件,psm strings:6749-6772,◆
+DEEP-06-0102,端口关闭,psm (iptables -I/-D),内核 netfilter,服务启停/网络模式切换,psm strings:3912,◆
+DEEP-06-0108,WiFi 模块与配置,psm/libnetutil (netdevstart 参数),sdhci_milbeaut + wlan.ko + qcom_cfg.ini,WiFi 启停事件,netdevstart; e5-network.txt,◆
+DEEP-06-0089,网络运行期配置,nwa/psm (libnetutil),/tmp/NETUTIL_Config_* 与 /var/lighttpd_port.conf,网络设置/服务启动时,libnetutil strings:234-303,◆
+DEEP-06-0087,启动服务编排,S10-ifup,nwa -> netstart/usbdevstart/usbhostinit/mediastart/bt,INIT 阶段,S10-ifup; nwa strings,◆

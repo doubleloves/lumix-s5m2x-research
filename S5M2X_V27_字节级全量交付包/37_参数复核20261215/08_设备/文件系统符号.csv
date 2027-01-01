@@ -1,0 +1,16 @@
+rid,name,bytes,elf_offset,image_offset
+STOR-0102,exfat_mount,224,0x560508,0x55f508
+STOR-0103,exfat_fill_super,1036,0x56515c,0x56415c
+STOR-0104,exfat_get_entry_type,264,0x55d638,0x55c638
+STOR-0105,exfat_find_dir_entry,888,0x55f38c,0x55e38c
+STOR-0106,exfat_alloc_cluster,460,0x561e8c,0x560e8c
+STOR-0107,exfat_readdir,908,0x5634a4,0x5624a4
+STOR-0108,exfat_direct_IO,148,0x567808,0x566808
+STOR-0230,ipcufs_mount,1088,0x2da9e0,0x2d99e0
+STOR-0231,ipcufs_transfer,716,0x2d7034,0x2d6034
+STOR-0232,ipcufs_readdir,1088,0x2d9180,0x2d8180
+STOR-0233,ipcufs_lookup,504,0x2d8d38,0x2d7d38
+STOR-0234,ipcufs_direct_IO,1540,0x2d9788,0x2d8788
+STOR-0235,sn_ipcufs_probe,876,0x2d7b90,0x2d6b90
+STOR-0247,uas_probe,920,0x4c8fcc,0x4c7fcc
+STOR-0248,usb_stor_probe1,1064,0x4cc9ac,0x4cb9ac

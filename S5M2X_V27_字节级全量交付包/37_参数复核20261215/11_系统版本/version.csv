@@ -1,0 +1,411 @@
+rid,test,result,detail,source
+VDC-0001,版本及组件清单摘要,限定,七版清单版本号与各自 program 摘要 7/7 对应。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0002,组件总长,吻合,V21 起该组长度 97517568 B。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0003,组件总长,吻合,V24 起该组长度 46923776 B。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0004,子镜像表扇区换算,吻合,V21 第 3 项，文件内起点 0x3bb4e00，长度 5625856 B，加载字段逐项对照。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0005,子镜像表扇区换算,吻合,V22 第 3 项，文件内起点 0x3be5000，长度 5625856 B，加载字段逐项对照。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0006,子镜像表扇区换算,吻合,V23 第 3 项，文件内起点 0x3bd0000，长度 5625856 B，加载字段逐项对照。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0007,子镜像表扇区换算,吻合,V24 第 3 项，文件内起点 0x1f3e00，长度 5625856 B，加载字段逐项对照。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0008,子镜像表扇区换算,吻合,V25 第 3 项，文件内起点 0x1f3e00，长度 5625856 B，加载字段逐项对照。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0009,子镜像表扇区换算,吻合,V26 第 3 项，文件内起点 0x1f3e00，长度 5625856 B，加载字段逐项对照。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0010,子镜像表扇区换算,吻合,V27 第 3 项，文件内起点 0x1f1400，长度 5625856 B，加载字段逐项对照。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0011,子镜像表扇区换算,吻合,V21 第 2 项，文件内起点 0x3b69600，长度 309248 B，加载字段逐项对照。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0012,子镜像表扇区换算,吻合,V22 第 2 项，文件内起点 0x3b99800，长度 309248 B，加载字段逐项对照。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0013,子镜像表扇区换算,吻合,V23 第 2 项，文件内起点 0x3b84800，长度 309248 B，加载字段逐项对照。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0014,子镜像表扇区换算,吻合,V24 第 2 项，文件内起点 0x1a8600，长度 309248 B，加载字段逐项对照。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0015,子镜像表扇区换算,吻合,V25 第 2 项，文件内起点 0x1a8600，长度 309248 B，加载字段逐项对照。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0016,子镜像表扇区换算,吻合,V26 第 2 项，文件内起点 0x1a8600，长度 309248 B，加载字段逐项对照。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0017,子镜像表扇区换算,吻合,V27 第 2 项，文件内起点 0x1a5c00，长度 309248 B，加载字段逐项对照。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0018,子镜像表扇区换算,吻合,V21 第 4 项，文件内起点 0x4112600，长度 26624 B，加载字段逐项对照。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0019,子镜像表扇区换算,吻合,V22 第 4 项，文件内起点 0x4142800，长度 26624 B，加载字段逐项对照。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0020,子镜像表扇区换算,吻合,V23 第 4 项，文件内起点 0x412d800，长度 26624 B，加载字段逐项对照。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0021,子镜像表扇区换算,吻合,V24 第 4 项，文件内起点 0x751600，长度 26624 B，加载字段逐项对照。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0022,子镜像表扇区换算,吻合,V25 第 4 项，文件内起点 0x751600，长度 26624 B，加载字段逐项对照。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0023,子镜像表扇区换算,吻合,V26 第 4 项，文件内起点 0x751600，长度 26624 B，加载字段逐项对照。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0024,子镜像表扇区换算,吻合,V27 第 4 项，文件内起点 0x74ec00，长度 26624 B，加载字段逐项对照。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0025,子镜像尺寸与摘要,吻合,七版第 7 项均 303104 B，摘要一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0026,七版结构交叉,吻合,七版 gzip 文件头含名称共 16 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0027,七版结构交叉,吻合,七版 FLG=8。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0028,七版结构交叉,吻合,七版 XFL=0、OS=3。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0029,gzip 时间小端复算,吻合,V21 2024-09-04 21:50:43 JST。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0030,gzip 时间小端复算,吻合,V22 2025-01-10 15:28:19 JST。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0031,gzip 时间小端复算,吻合,V23 2025-06-16 12:04:26 JST。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0032,gzip 时间小端复算,吻合,V24 2025-09-09 22:09:02 JST。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0033,gzip 时间小端复算,吻合,V25 2025-09-09 22:09:02 JST。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0034,gzip 时间小端复算,吻合,V26 2025-09-09 22:09:02 JST。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0035,gzip 时间小端复算,吻合,V27 2026-01-22 11:41:31 JST。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0036,逐成员解压至流末,吻合,V21 成员 5625768 B，零填充 88 B。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0037,逐成员解压至流末,吻合,V22 成员 5625771 B，零填充 85 B。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0038,逐成员解压至流末,吻合,V23 成员 5625759 B，零填充 97 B。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0039,逐成员解压至流末,吻合,V24 成员 5625779 B，零填充 77 B。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0040,逐成员解压至流末,吻合,V25 成员 5625779 B，零填充 77 B。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0041,逐成员解压至流末,吻合,V26 成员 5625779 B，零填充 77 B。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0042,逐成员解压至流末,吻合,V27 成员 5625769 B，零填充 87 B。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0043,尾字段动态位置,差异,ISIZE 均为 13834248 B，位置是各自成员长度减 4。原偏移 0x55F8A8 已越过压缩区。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0044,解压 CRC32 与尾字段交叉,吻合,V21 CRC32 0x29ed6743，成员末前 8 B。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0045,解压 CRC32 与尾字段交叉,吻合,V22 CRC32 0x8980eb25，成员末前 8 B。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0046,解压 CRC32 与尾字段交叉,吻合,V23 CRC32 0x8580f475，成员末前 8 B。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0047,解压 CRC32 与尾字段交叉,吻合,V24 CRC32 0x8c6497c1，成员末前 8 B。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0048,解压 CRC32 与尾字段交叉,吻合,V25 CRC32 0x8c6497c1，成员末前 8 B。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0049,解压 CRC32 与尾字段交叉,吻合,V26 CRC32 0x8c6497c1，成员末前 8 B。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0050,解压 CRC32 与尾字段交叉,吻合,V27 CRC32 0xc2be75ac，成员末前 8 B。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0051,区域 SHA-256 与长度,吻合,V21 内核压缩区 5625856 B，摘要前缀 b083c007。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0052,区域 SHA-256 与长度,吻合,V22 内核压缩区 5625856 B，摘要前缀 b541659f。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0053,区域 SHA-256 与长度,吻合,V23 内核压缩区 5625856 B，摘要前缀 11ea8a1f。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0054,区域 SHA-256 与长度,吻合,V24 内核压缩区 5625856 B，摘要前缀 44303f11。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0055,区域 SHA-256 与长度,吻合,V25 内核压缩区 5625856 B，摘要前缀 44303f11。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0056,区域 SHA-256 与长度,吻合,V26 内核压缩区 5625856 B，摘要前缀 44303f11。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0057,区域 SHA-256 与长度,吻合,V27 内核压缩区 5625856 B，摘要前缀 d3bba1ce。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0058,七版 Image 头小端读取,吻合,偏移 0x0，4 B，值 0x14290000，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0059,七版 Image 头小端读取,吻合,偏移 0x4，4 B，值 0x0，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0060,七版 Image 头小端读取,吻合,偏移 0x8，8 B，值 0x80000，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0061,七版 Image 头小端读取,吻合,偏移 0x10，8 B，值 0xdd5000，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0062,七版 Image 头小端读取,吻合,偏移 0x18，8 B，值 0xa，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0063,七版 Image 头小端读取,吻合,偏移 0x20，24 B，值 0x0，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0064,七版 Image 头小端读取,吻合,偏移 0x38，4 B，值 0x644d5241，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0065,七版 Image 头小端读取,吻合,偏移 0x3c，4 B，值 0x0，七版一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0066,头部 SHA-256,吻合,七版前 64 B 逐字节一致，摘要与原表相符。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0067,七版结构交叉,吻合,七版 Image 文件均为 13834248 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0068,分界长度算术,限定,原分界差 7274496 B，原长 7274496 B。仅检查区间长度。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0069,分界长度算术,限定,原分界差 3473408 B，原长 3473408 B。仅检查区间长度。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0070,分界长度算术,限定,原分界差 598016 B，原长 598016 B。仅检查区间长度。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0071,分界长度算术,限定,原分界差 1564672 B，原长 1564672 B。仅检查区间长度。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0072,分界长度算术,限定,原分界差 923656 B，原长 923656 B。仅检查区间长度。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0073,分界长度算术,限定,原分界差 669688 B，原长 669688 B。仅检查区间长度。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0074,七版结构交叉,吻合,配置压缩数据长 25615 B，自标记后 8 B 开始。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0075,七版结构交叉,吻合,配置展开 111532 B，七版 SHA-256 相同。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0076,内核版本字段位置与长度,限定,V21 内核 4.19.124，版本文字 135 B，记录长度 135 B。仅校验版本号与非空字符跨度。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0077,内核版本字段位置与长度,限定,V22 内核 4.19.124，版本文字 136 B，记录长度 136 B。仅校验版本号与非空字符跨度。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0078,内核版本字段位置与长度,限定,V23 内核 4.19.124，版本文字 130 B，记录长度 130 B。仅校验版本号与非空字符跨度。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0079,内核版本字段位置与长度,限定,V24 内核 4.19.124，版本文字 134 B，记录长度 134 B。仅校验版本号与非空字符跨度。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0080,内核版本字段位置与长度,限定,V25 内核 4.19.124，版本文字 134 B，记录长度 134 B。仅校验版本号与非空字符跨度。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0081,内核版本字段位置与长度,限定,V26 内核 4.19.124，版本文字 134 B，记录长度 134 B。仅校验版本号与非空字符跨度。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0082,内核版本字段位置与长度,限定,V27 内核 4.19.124，版本文字 133 B，记录长度 133 B。仅校验版本号与非空字符跨度。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0083,构建摘要字段逐字节比较,吻合,V21 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0084,构建摘要字段逐字节比较,吻合,V22 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0085,构建摘要字段逐字节比较,吻合,V23 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0086,构建摘要字段逐字节比较,吻合,V24 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0087,构建摘要字段逐字节比较,吻合,V25 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0088,构建摘要字段逐字节比较,吻合,V26 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0089,构建摘要字段逐字节比较,吻合,V27 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0090,构建摘要字段逐字节比较,吻合,V21 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0091,构建摘要字段逐字节比较,吻合,V22 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0092,构建摘要字段逐字节比较,吻合,V23 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0093,构建摘要字段逐字节比较,吻合,V24 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0094,构建摘要字段逐字节比较,吻合,V25 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0095,构建摘要字段逐字节比较,吻合,V26 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0096,构建摘要字段逐字节比较,吻合,V27 字段 20 B，按内核文件偏移比较。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0097,文本字段边界,差异,V21 内核日期串含终止符 35 B，原长 36 B。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0098,文本字段边界,吻合,V22 内核日期串含终止符 36 B，原长 36 B。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0099,文本字段边界,吻合,V23 内核日期串含终止符 36 B，原长 36 B。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0100,文本字段边界,差异,V24 内核日期串含终止符 35 B，原长 36 B。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0101,文本字段边界,差异,V25 内核日期串含终止符 35 B，原长 36 B。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0102,文本字段边界,差异,V26 内核日期串含终止符 35 B，原长 36 B。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0103,文本字段边界,吻合,V27 内核日期串含终止符 36 B，原长 36 B。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0104,Image 全长逐字节,吻合,V21→V22，90 B 改变，比例 0.0007%。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0105,连续差异区间,吻合,V21→V22 共 11 区间，首 7274794，末端 12971026（右开）。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0106,统一分区逐字节比较,吻合,"V21→V22 五段差异 [0, 65, 0, 0, 25] B，合计 90 B。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0107,代码区变化对齐字重计,限定,V21→V22 两段共 0 个 4 B 对齐字变化，未推断运行语义。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0108,gzip 完整区与成员分离,限定,V21→V22 含尾部零填充的完整压缩区差 1840359 B，10159 段。原统计按区域计算。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0109,Image 全长逐字节,吻合,V22→V23，4720 B 改变，比例 0.0341%。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0110,连续差异区间,吻合,V22→V23 共 2342 区间，首 29645，末端 12971017（右开）。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0111,统一分区逐字节比较,吻合,"V22→V23 五段差异 [161, 3814, 10, 725, 10] B，合计 4720 B。",work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0112,代码区变化对齐字重计,限定,V22→V23 两段共 117 个 4 B 对齐字变化，未推断运行语义。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0113,gzip 完整区与成员分离,限定,V22→V23 含尾部零填充的完整压缩区差 5593649 B，25032 段。原统计按区域计算。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0114,Image 全长逐字节,吻合,V23→V24，4738 B 改变，比例 0.0342%。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0115,连续差异区间,吻合,V23→V24 共 2333 区间，首 29645，末端 12971026（右开）。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0116,统一分区逐字节比较,吻合,"V23→V24 五段差异 [161, 3816, 10, 725, 26] B，合计 4738 B。",work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0117,代码区变化对齐字重计,限定,V23→V24 两段共 117 个 4 B 对齐字变化，未推断运行语义。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0118,gzip 完整区与成员分离,限定,V23→V24 含尾部零填充的完整压缩区差 5593487 B，25247 段。原统计按区域计算。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0119,Image 全长逐字节,吻合,V24→V25，0 B 改变，比例 0.0000%。,work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin
+VDC-0120,连续差异区间,吻合,V24→V25 共 0 区间，首 None，末端 None（右开）。,work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin
+VDC-0121,统一分区逐字节比较,吻合,"V24→V25 五段差异 [0, 0, 0, 0, 0] B，合计 0 B。",work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin
+VDC-0122,代码区变化对齐字重计,限定,V24→V25 两段共 0 个 4 B 对齐字变化，未推断运行语义。,work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin
+VDC-0123,gzip 完整区与成员分离,限定,V24→V25 含尾部零填充的完整压缩区差 0 B，0 段。原统计按区域计算。,work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin
+VDC-0124,Image 全长逐字节,吻合,V25→V26，0 B 改变，比例 0.0000%。,work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin
+VDC-0125,连续差异区间,吻合,V25→V26 共 0 区间，首 None，末端 None（右开）。,work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin
+VDC-0126,统一分区逐字节比较,吻合,"V25→V26 五段差异 [0, 0, 0, 0, 0] B，合计 0 B。",work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin
+VDC-0127,代码区变化对齐字重计,限定,V25→V26 两段共 0 个 4 B 对齐字变化，未推断运行语义。,work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin
+VDC-0128,gzip 完整区与成员分离,限定,V25→V26 含尾部零填充的完整压缩区差 0 B，0 段。原统计按区域计算。,work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin
+VDC-0129,Image 全长逐字节,吻合,V26→V27，272 B 改变，比例 0.0020%。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0130,连续差异区间,吻合,V26→V27 共 16 区间，首 7274607，末端 12971026（右开）。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0131,统一分区逐字节比较,吻合,"V26→V27 五段差异 [0, 246, 1, 0, 25] B，合计 272 B。",work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0132,代码区变化对齐字重计,限定,V26→V27 两段共 1 个 4 B 对齐字变化，未推断运行语义。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0133,gzip 完整区与成员分离,限定,V26→V27 含尾部零填充的完整压缩区差 1838824 B，11230 段。原统计按区域计算。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0134,Image 全长逐字节,吻合,V21→V27，272 B 改变，比例 0.0020%。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0135,连续差异区间,吻合,V21→V27 共 18 区间，首 7274607，末端 12971026（右开）。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0136,统一分区逐字节比较,吻合,"V21→V27 五段差异 [0, 246, 1, 0, 25] B，合计 272 B。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0137,代码区变化对齐字重计,限定,V21→V27 两段共 1 个 4 B 对齐字变化，未推断运行语义。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0138,gzip 完整区与成员分离,限定,V21→V27 含尾部零填充的完整压缩区差 1843026 B，8281 段。原统计按区域计算。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0139,按历史间隔合并后核起止,限定,V21→V22 +0x6f012a 起，跨度 29 B，实际改变 26 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0140,按历史间隔合并后核起止,限定,V21→V22 +0x6f52c8 起，跨度 20 B，实际改变 20 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0141,按历史间隔合并后核起止,限定,V21→V22 +0xa324e8 起，跨度 20 B，实际改变 19 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0142,按历史间隔合并后核起止,限定,V21→V22 +0xc5ebf6 起，跨度 28 B，实际改变 25 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0143,按历史间隔合并后核起止,限定,V22→V23 +0x6f1130 起，跨度 826 B，实际改变 755 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0144,按历史间隔合并后核起止,限定,V22→V23 +0x6f1f90 起，跨度 569 B，实际改变 202 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0145,按历史间隔合并后核起止,限定,V22→V23 +0x6f0158 起，跨度 538 B，实际改变 70 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0146,按历史间隔合并后核起止,限定,V22→V23 +0x6f255a 起，跨度 490 B，实际改变 136 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0147,按历史间隔合并后核起止,限定,V22→V23 +0x6f22f2 起，跨度 487 B，实际改变 119 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0148,按历史间隔合并后核起止,限定,V22→V23 +0x8485b4 起，跨度 341 B，实际改变 88 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0149,按历史间隔合并后核起止,限定,V22→V23 +0x6f16ea 起，跨度 314 B，实际改变 77 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0150,按历史间隔合并后核起止,限定,V22→V23 +0x6f3fc8 起，跨度 307 B，实际改变 162 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0151,按历史间隔合并后核起止,限定,V23→V24 +0x6f1130 起，跨度 826 B，实际改变 755 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0152,按历史间隔合并后核起止,限定,V23→V24 +0x6f1f90 起，跨度 569 B，实际改变 202 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0153,按历史间隔合并后核起止,限定,V23→V24 +0x6f0158 起，跨度 538 B，实际改变 70 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0154,按历史间隔合并后核起止,限定,V23→V24 +0x6f255a 起，跨度 490 B，实际改变 136 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0155,按历史间隔合并后核起止,限定,V23→V24 +0x6f22f2 起，跨度 487 B，实际改变 119 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0156,按历史间隔合并后核起止,限定,V23→V24 +0x8485b4 起，跨度 341 B，实际改变 88 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0157,按历史间隔合并后核起止,限定,V23→V24 +0x6f16ea 起，跨度 314 B，实际改变 77 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0158,按历史间隔合并后核起止,限定,V23→V24 +0x6f3fc8 起，跨度 307 B，实际改变 162 B。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0159,按历史间隔合并后核起止,限定,V26→V27 +0x6f006f 起，跨度 213 B，实际改变 205 B。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0160,按历史间隔合并后核起止,限定,V26→V27 +0x6f52c8 起，跨度 20 B，实际改变 20 B。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0161,按历史间隔合并后核起止,限定,V26→V27 +0x8485b4 起，跨度 1 B，实际改变 1 B。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0162,按历史间隔合并后核起止,限定,V26→V27 +0xa324e8 起，跨度 20 B，实际改变 20 B。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0163,按历史间隔合并后核起止,限定,V26→V27 +0xa40a79 起，跨度 1 B，实际改变 1 B。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0164,按历史间隔合并后核起止,限定,V26→V27 +0xc5ebf7 起，跨度 27 B，实际改变 25 B。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0165,按历史间隔合并后核起止,限定,V21→V27 +0x6f006f 起，跨度 215 B，实际改变 205 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0166,按历史间隔合并后核起止,限定,V21→V27 +0x6f52c8 起，跨度 20 B，实际改变 20 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0167,按历史间隔合并后核起止,限定,V21→V27 +0x8485b4 起，跨度 1 B，实际改变 1 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0168,按历史间隔合并后核起止,限定,V21→V27 +0xa324e8 起，跨度 20 B，实际改变 20 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0169,按历史间隔合并后核起止,限定,V21→V27 +0xa40a79 起，跨度 1 B，实际改变 1 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0170,按历史间隔合并后核起止,限定,V21→V27 +0xc5ebf6 起，跨度 28 B，实际改变 25 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0171,内核版本文字起点差,吻合,V22 至 V23 版本文字起点前移 6 B。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0172,代码差异按对齐字与立即数字段计数,吻合,V22→V23 共 107 个变化字，立即数差 -8 共 107 处。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0173,代码差异按对齐字与立即数字段计数,吻合,V22→V23 共 10 个变化字，立即数差 -8 共 9 处、-6 共 1 处。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0174,差异区间计数,限定,V22 至 V23 原表 341 B 跨度中有 88 个实际改变字节。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0176,代码差异按对齐字与立即数字段计数,吻合,V23→V24 共 10 个变化字，立即数差 +5 共 1 处、+8 共 9 处。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0177,七版结构交叉,吻合,七版引导镜像均 309248 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0179,区域 SHA-256 与长度,吻合,V21 引导镜像 309248 B，摘要前缀 8aed94cb。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0180,区域 SHA-256 与长度,吻合,V22 引导镜像 309248 B，摘要前缀 3579cfef。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0181,区域 SHA-256 与长度,吻合,V23 引导镜像 309248 B，摘要前缀 6521b432。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0182,区域 SHA-256 与长度,吻合,V24 引导镜像 309248 B，摘要前缀 cb880dcd。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0183,区域 SHA-256 与长度,吻合,V25 引导镜像 309248 B，摘要前缀 cb880dcd。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0184,区域 SHA-256 与长度,吻合,V26 引导镜像 309248 B，摘要前缀 cb880dcd。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0185,区域 SHA-256 与长度,吻合,V27 引导镜像 309248 B，摘要前缀 db60b0cc。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0186,文本字段边界,吻合,V21 发行版本串含终止符 56 B，原长 56 B。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0187,文本字段边界,吻合,V22 发行版本串含终止符 56 B，原长 56 B。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0188,文本字段边界,吻合,V23 发行版本串含终止符 56 B，原长 56 B。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0189,文本字段边界,吻合,V24 发行版本串含终止符 56 B，原长 56 B。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0190,文本字段边界,吻合,V25 发行版本串含终止符 56 B，原长 56 B。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0191,文本字段边界,吻合,V26 发行版本串含终止符 56 B，原长 56 B。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0192,文本字段边界,吻合,V27 发行版本串含终止符 56 B，原长 56 B。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0193,引导镜像日期范围,吻合,七版完整比较，所有变化字节均处于版本串的日期和时间范围内。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0194,引导镜像整体比较,吻合,V21→V22 共 12 B、6 段不同，全部位于版本日期范围。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0195,引导镜像整体比较,吻合,V22→V23 共 7 B、5 段不同，全部位于版本日期范围。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0196,引导镜像整体比较,吻合,V23→V24 共 9 B、5 段不同，全部位于版本日期范围。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0197,引导镜像整体比较,吻合,V24→V25 共 0 B、0 段不同，全部位于版本日期范围。,work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin
+VDC-0198,引导镜像整体比较,吻合,V25→V26 共 0 B、0 段不同，全部位于版本日期范围。,work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin
+VDC-0199,引导镜像整体比较,吻合,V26→V27 共 12 B、6 段不同，全部位于版本日期范围。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0200,引导镜像整体比较,吻合,V21→V27 共 11 B、6 段不同，全部位于版本日期范围。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0201,工具链版本文字边界,限定,七版含终止符 54 B，原字段末尾换行在 CSV 转成空格，版本文字一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0202,工具链版本文字边界,限定,七版含终止符 50 B，原字段末尾换行在 CSV 转成空格，版本文字一致。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0220,区域 SHA-256 与长度,吻合,V21 设备树区 26624 B，摘要前缀 d7d5db72。,work/upd_tools/out/v21_plain/05_program.bin
+VDC-0221,区域 SHA-256 与长度,吻合,V22 设备树区 26624 B，摘要前缀 d7d5db72。,work/upd_tools/out/v22_plain/05_program.bin
+VDC-0222,区域 SHA-256 与长度,吻合,V23 设备树区 26624 B，摘要前缀 d7d5db72。,work/upd_tools/out/v23_plain/05_program.bin
+VDC-0223,区域 SHA-256 与长度,吻合,V24 设备树区 26624 B，摘要前缀 d7d5db72。,work/upd_tools/out/v24_plain/05_program.bin
+VDC-0224,区域 SHA-256 与长度,吻合,V25 设备树区 26624 B，摘要前缀 d7d5db72。,work/upd_tools/out/v25_plain/05_program.bin
+VDC-0225,区域 SHA-256 与长度,吻合,V26 设备树区 26624 B，摘要前缀 d7d5db72。,work/upd_tools/out/v26_plain/05_program.bin
+VDC-0226,区域 SHA-256 与长度,吻合,V27 设备树区 26624 B，摘要前缀 d7d5db72。,work/upd_tools/out/v27_plain/05_program.bin
+VDC-0227,DTB 头大端 u32,吻合,七版 magic=3490578157（0xd00dfeed），偏移 0。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0228,DTB 头大端 u32,吻合,七版 size=26392（0x6718），偏移 4。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0229,DTB 头大端 u32,吻合,七版 struct=56（0x38），偏移 8。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0230,DTB 头大端 u32,吻合,七版 strings=25280（0x62c0），偏移 12。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0231,DTB 头大端 u32,吻合,七版 reservations=40（0x28），偏移 16。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0232,DTB 头大端 u32,吻合,七版 version=17（0x11），偏移 20。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0233,DTB 头大端 u32,吻合,七版 compatible=16（0x10），偏移 24。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0234,DTB 头大端 u32,吻合,七版 cpu=0（0x0），偏移 28。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0235,DTB 头大端 u32,吻合,七版 string_size=1112（0x458），偏移 32。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0236,DTB 头大端 u32,吻合,七版 struct_size=25224（0x6288），偏移 36。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0237,DTB 独立遍历,吻合,含根节点 131 个。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0238,DTB 独立遍历,吻合,属性 835 项。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0239,DTB 独立遍历,吻合,保留表仅 16 B 终止记录。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0240,DTB 独立遍历,吻合,区尾零填充 232 B。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0242,设备树完整路径映射比较,吻合,V21→V22，节点、属性新增删除和改动均为 0。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin
+VDC-0243,设备树完整路径映射比较,吻合,V22→V23，节点、属性新增删除和改动均为 0。,work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin
+VDC-0244,设备树完整路径映射比较,吻合,V23→V24，节点、属性新增删除和改动均为 0。,work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin
+VDC-0245,设备树完整路径映射比较,吻合,V24→V25，节点、属性新增删除和改动均为 0。,work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin
+VDC-0246,设备树完整路径映射比较,吻合,V25→V26，节点、属性新增删除和改动均为 0。,work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin
+VDC-0247,设备树完整路径映射比较,吻合,V26→V27，节点、属性新增删除和改动均为 0。,work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0248,设备树完整路径映射比较,吻合,V21→V27，节点、属性新增删除和改动均为 0。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0249,设备树首尾全对比,吻合,七版全区逐字节相同，含 232 B 零填充。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0250,属性值位置、长度与内容,吻合,"七版 +0x4c，46 B，socionext,pvc04v-MC8223X-2ND / socionext,sc2006。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0251,属性值位置、长度与内容,吻合,七版 +0xb8，25 B，Socionext pvc04v MC8223X。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0256,属性值位置、长度与内容,吻合,七版 +0x5f60，16 B，共 4 个大端单元。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0257,属性值位置、长度与内容,吻合,"七版 +0x128，15 B，arm,cortex-a53。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0258,属性值位置、长度与内容,吻合,七版 +0x144，4 B，共 1 个大端单元。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0259,属性值位置、长度与内容,吻合,七版 +0x168，9 B，disabeld。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0260,属性值位置、长度与内容,吻合,"七版 +0x30c，13 B，arm,psci-0.2。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0261,属性值位置、长度与内容,吻合,七版 +0x328，4 B，smc。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0262,属性值位置、长度与内容,吻合,七版 +0x2f8，5 B，okay。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0263,属性值位置、长度与内容,吻合,"七版 +0x348，16 B，arm,armv8-timer。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0264,属性值位置、长度与内容,吻合,七版 +0x3ac，11 B，simple-bus。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0265,属性值位置、长度与内容,吻合,"七版 +0x34e8，34 B，socionext,milbeaut-m20v-sdhci-3.0。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0266,属性值位置、长度与内容,吻合,七版 +0x3518，8 B，共 2 个大端单元。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0267,属性值位置、长度与内容,吻合,七版 +0x3594，5 B，okay。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0268,属性值位置、长度与内容,吻合,"七版 +0x35fc，12 B，cdns,hp-nfc。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0269,属性值位置、长度与内容,吻合,七版 +0x35e4，9 B，disabled。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0270,属性值位置、长度与内容,吻合,"七版 +0x3728，25 B，socionext,mlb01-emmc-5.0。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0271,属性值位置、长度与内容,吻合,七版 +0x3750，16 B，共 4 个大端单元。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0275,属性值位置、长度与内容,吻合,"七版 +0x3904，15 B，socionext,ogma。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0276,属性值位置、长度与内容,吻合,七版 +0x38ec，9 B，disabled。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0277,属性值位置、长度与内容,吻合,"七版 +0x2df4，40 B，socionext,milbeaut-pcie-rc / snps,dw-pcie。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0278,属性值位置、长度与内容,吻合,七版 +0x308c，9 B，disabled。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0279,属性值位置、长度与内容,吻合,"七版 +0x5f94，25 B，socionext, shared-commem。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0280,属性值位置、长度与内容,吻合,七版 +0x6068，8 B，disable。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0281,属性值位置、长度与内容,吻合,七版 +0x6214，16 B，共 4 个大端单元。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0282,属性值位置、长度与内容,吻合,"七版 +0x61cc，22 B，socionext,ipcufs-rtos。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0283,属性值位置、长度与内容,吻合,七版 +0x6280，6 B，led14。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0284,按实际内容去重,吻合,七版内核、引导和设备树分别有 5、5、1 种完整内容。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0285,相邻代码字差异计数,差异,"七对比较的变化字数依次为 [0, 117, 117, 0, 0, 1, 1]。V2.6→2.7 和首尾对各有一处，不能概括为其余全零。",work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDC-0287,五段差异复算,差异,V2.6→2.7 和首尾对的初始化代码段均有 1 B 不同，合计 272 B，原说差异全在数据段不成立。,work/upd_tools/out/v21_plain/05_program.bin + work/upd_tools/out/v22_plain/05_program.bin + work/upd_tools/out/v23_plain/05_program.bin + work/upd_tools/out/v24_plain/05_program.bin + work/upd_tools/out/v25_plain/05_program.bin + work/upd_tools/out/v26_plain/05_program.bin + work/upd_tools/out/v27_plain/05_program.bin
+VDD-0001,镜像定位、超块字段与全卷摘要,吻合,V21 r0 长 3481600，使用 3477811 B，inode=982，LZO 128 KiB，构建日 2024-09-04。,work/upd_tools/out/v21_plain/05_program.bin + work/alldiff/rootfs/v21_r0.sqfs
+VDD-0002,镜像定位、超块字段与全卷摘要,吻合,V21 r1 长 19193856，使用 19190850 B，inode=547，LZO 128 KiB，构建日 2024-09-04。,work/upd_tools/out/v21_plain/05_program.bin + work/alldiff/rootfs/v21_r1.sqfs
+VDD-0003,镜像定位、超块字段与全卷摘要,吻合,V22 r0 长 3485696，使用 3482608 B，inode=984，LZO 128 KiB，构建日 2025-01-10。,work/upd_tools/out/v22_plain/05_program.bin + work/alldiff/rootfs/v22_r0.sqfs
+VDD-0004,镜像定位、超块字段与全卷摘要,吻合,V22 r1 长 19226624，使用 19225854 B，inode=547，LZO 128 KiB，构建日 2025-01-10。,work/upd_tools/out/v22_plain/05_program.bin + work/alldiff/rootfs/v22_r1.sqfs
+VDD-0005,镜像定位、超块字段与全卷摘要,吻合,V23 r0 长 3497984，使用 3495788 B，inode=984，LZO 128 KiB，构建日 2025-06-16。,work/upd_tools/out/v23_plain/05_program.bin + work/alldiff/rootfs/v23_r0.sqfs
+VDD-0006,镜像定位、超块字段与全卷摘要,吻合,V23 r1 长 19218432，使用 19216921 B，inode=547，LZO 128 KiB，构建日 2025-06-16。,work/upd_tools/out/v23_plain/05_program.bin + work/alldiff/rootfs/v23_r1.sqfs
+VDD-0007,镜像定位、超块字段与全卷摘要,吻合,V24 r0 长 3485696，使用 3484524 B，inode=985，LZO 128 KiB，构建日 2025-09-09。,work/upd_tools/out/v24_plain/05_program.bin + work/alldiff/rootfs/v24_r0.sqfs
+VDD-0008,镜像定位、超块字段与全卷摘要,吻合,V24 r1 长 19226624，使用 19224669 B，inode=548，LZO 128 KiB，构建日 2025-09-09。,work/upd_tools/out/v24_plain/05_program.bin + work/alldiff/rootfs/v24_r1.sqfs
+VDD-0009,镜像定位、超块字段与全卷摘要,吻合,V25 r0 长 3485696，使用 3484524 B，inode=985，LZO 128 KiB，构建日 2025-09-09。,work/upd_tools/out/v25_plain/05_program.bin + work/alldiff/rootfs/v25_r0.sqfs
+VDD-0010,镜像定位、超块字段与全卷摘要,吻合,V25 r1 长 19226624，使用 19224669 B，inode=548，LZO 128 KiB，构建日 2025-09-09。,work/upd_tools/out/v25_plain/05_program.bin + work/alldiff/rootfs/v25_r1.sqfs
+VDD-0011,镜像定位、超块字段与全卷摘要,吻合,V26 r0 长 3485696，使用 3484524 B，inode=985，LZO 128 KiB，构建日 2025-09-09。,work/upd_tools/out/v26_plain/05_program.bin + work/alldiff/rootfs/v26_r0.sqfs
+VDD-0012,镜像定位、超块字段与全卷摘要,吻合,V26 r1 长 19226624，使用 19224669 B，inode=548，LZO 128 KiB，构建日 2025-09-09。,work/upd_tools/out/v26_plain/05_program.bin + work/alldiff/rootfs/v26_r1.sqfs
+VDD-0013,镜像定位、超块字段与全卷摘要,吻合,V27 r0 长 3497984，使用 3494565 B，inode=985，LZO 128 KiB，构建日 2026-01-22。,work/upd_tools/out/v27_plain/05_program.bin + work/alldiff/rootfs/v27_r0.sqfs
+VDD-0014,镜像定位、超块字段与全卷摘要,吻合,V27 r1 长 19226624，使用 19226570 B，inode=548，LZO 128 KiB，构建日 2026-01-22。,work/upd_tools/out/v27_plain/05_program.bin + work/alldiff/rootfs/v27_r1.sqfs
+VDD-0015,镜像内存清单与 inode 守恒,吻合,V21 r0 非目录 896，常规 236、链接 539、字符 112、块 9。加目录 88 减重复硬链接 2 得 982。,work/alldiff/rootfs/v21_r0.sqfs
+VDD-0016,镜像内存清单与 inode 守恒,吻合,V22 r0 非目录 898，常规 238、链接 539、字符 112、块 9。加目录 88 减重复硬链接 2 得 984。,work/alldiff/rootfs/v22_r0.sqfs
+VDD-0017,镜像内存清单与 inode 守恒,吻合,V23 r0 非目录 898，常规 238、链接 539、字符 112、块 9。加目录 88 减重复硬链接 2 得 984。,work/alldiff/rootfs/v23_r0.sqfs
+VDD-0018,镜像内存清单与 inode 守恒,吻合,V24 r0 非目录 899，常规 238、链接 540、字符 112、块 9。加目录 88 减重复硬链接 2 得 985。,work/alldiff/rootfs/v24_r0.sqfs
+VDD-0019,镜像内存清单与 inode 守恒,吻合,V25 r0 非目录 899，常规 238、链接 540、字符 112、块 9。加目录 88 减重复硬链接 2 得 985。,work/alldiff/rootfs/v25_r0.sqfs
+VDD-0020,镜像内存清单与 inode 守恒,吻合,V26 r0 非目录 899，常规 238、链接 540、字符 112、块 9。加目录 88 减重复硬链接 2 得 985。,work/alldiff/rootfs/v26_r0.sqfs
+VDD-0021,镜像内存清单与 inode 守恒,吻合,V27 r0 非目录 899，常规 238、链接 540、字符 112、块 9。加目录 88 减重复硬链接 2 得 985。,work/alldiff/rootfs/v27_r0.sqfs
+VDD-0022,镜像内存清单与 inode 守恒,吻合,V21 r1 非目录 473，常规 473、链接 0、字符 0、块 0。加目录 74 减重复硬链接 0 得 547。,work/alldiff/rootfs/v21_r1.sqfs
+VDD-0023,镜像内存清单与 inode 守恒,吻合,V24 r1 非目录 474，常规 474、链接 0、字符 0、块 0。加目录 74 减重复硬链接 0 得 548。,work/alldiff/rootfs/v24_r1.sqfs
+VDD-0024,镜像内存清单与 inode 守恒,吻合,V27 r1 非目录 474，常规 474、链接 0、字符 0、块 0。加目录 74 减重复硬链接 0 得 548。,work/alldiff/rootfs/v27_r1.sqfs
+VDD-0025,两镜像路径集合及文件内容比较,吻合,V21→V22 r0 增 2，删 0，改 19，其中等长 12。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs
+VDD-0026,两镜像路径集合及文件内容比较,吻合,V22→V23 r0 增 0，删 0，改 13，其中等长 7。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs
+VDD-0027,两镜像路径集合及文件内容比较,吻合,V23→V24 r0 增 1，删 0，改 11，其中等长 9。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs
+VDD-0028,两镜像路径集合及文件内容比较,吻合,V24→V25 r0 增 0，删 0，改 0，其中等长 0。,work/alldiff/rootfs/v24_r0.sqfs + work/alldiff/rootfs/v25_r0.sqfs
+VDD-0029,两镜像路径集合及文件内容比较,吻合,V25→V26 r0 增 0，删 0，改 0，其中等长 0。,work/alldiff/rootfs/v25_r0.sqfs + work/alldiff/rootfs/v26_r0.sqfs
+VDD-0030,两镜像路径集合及文件内容比较,吻合,V26→V27 r0 增 0，删 0，改 97，其中等长 95。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs
+VDD-0031,两镜像路径集合及文件内容比较,吻合,V21→V22 r1 增 0，删 0，改 87，其中等长 80。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs
+VDD-0032,两镜像路径集合及文件内容比较,吻合,V22→V23 r1 增 0，删 0，改 88，其中等长 84。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs
+VDD-0033,两镜像路径集合及文件内容比较,吻合,V23→V24 r1 增 1，删 0，改 94，其中等长 89。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs
+VDD-0034,两镜像路径集合及文件内容比较,吻合,V24→V25 r1 增 0，删 0，改 0，其中等长 0。,work/alldiff/rootfs/v24_r1.sqfs + work/alldiff/rootfs/v25_r1.sqfs
+VDD-0035,两镜像路径集合及文件内容比较,吻合,V25→V26 r1 增 0，删 0，改 0，其中等长 0。,work/alldiff/rootfs/v25_r1.sqfs + work/alldiff/rootfs/v26_r1.sqfs
+VDD-0036,两镜像路径集合及文件内容比较,吻合,V26→V27 r1 增 0，删 0，改 424，其中等长 420。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs
+VDD-0037,完整镜像及文件逐版比较,吻合,V24、V25、V26 三版各自对应的两卷逐字节相同，四组相邻卷零差异。,"work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"
+VDD-0040,符号链接与内容区分,吻合,V24 r0 新增 34 B 链接，目标在 r1。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs
+VDD-0041,库文件 ELF 和长度,吻合,V24 r1 新增 35064 B 库，ELF64 机器号 183，类型 3。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs
+VDD-0042,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，2127→2541 B，差 +414 B，前后摘要已比对。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #etc/init.d/lighttpd
+VDD-0046,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，439677→455470 B，差 +15793 B，前后摘要已比对。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #etc/menuxml/MC8223X_allmenu.xml
+VDD-0047,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，18640→18640 B，差 +0 B，前后摘要已比对。变化节数 6，代码节变化。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #etc/www/cam.fcgi
+VDD-0048,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，30808→30744 B，差 -64 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuiccdrv.ko
+VDD-0049,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，15296→15296 B，差 +0 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko
+VDD-0050,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，137048→137048 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/nvmd.ko
+VDD-0051,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，5000→5000 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+VDD-0052,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，11592→11592 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/pvc_eepromdrv.ko
+VDD-0053,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，14512→14512 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/pvc_pci_power.ko
+VDD-0054,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，459896→459832 B，差 -64 B，前后摘要已比对。变化节数 4，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/sdd.ko
+VDD-0055,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，7328→7328 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #lib/modules/4.19.124/extra/usb_mem.ko
+VDD-0057,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，481832→481832 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #usr/pvc/bin/dfs
+VDD-0058,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，18912→18912 B，差 +0 B，前后摘要已比对。变化节数 2，代码节变化。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #usr/pvc/bin/nwa
+VDD-0059,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，35096→35096 B，差 +0 B，前后摘要已比对。变化节数 16，代码节变化。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #usr/pvc/lib/libnetutil.so
+VDD-0060,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r0，10160→10160 B，差 +0 B，前后摘要已比对。变化节数 2，代码节变化。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v22_r0.sqfs #usr/pvc/lib/libpvc.so
+VDD-0061,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，7205824→7200512 B，差 -5312 B，前后摘要已比对。变化节数 9，代码节相同。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #lib/modules/4.19.124/extra/wlan.ko
+VDD-0062,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，18744→18768 B，差 +24 B，前后摘要已比对。变化节数 11，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #lib/modules/4.19.124/kernel/drivers/net/usb/ipheth.ko
+VDD-0063,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，118432→119336 B，差 +904 B，前后摘要已比对。变化节数 6，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/bt
+VDD-0064,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，992736→992736 B，差 +0 B，前后摘要已比对。变化节数 2，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/dlna
+VDD-0065,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，220976→220976 B，差 +0 B，前后摘要已比对。变化节数 9，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/link
+VDD-0066,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，14600→14600 B，差 +0 B，前后摘要已比对。变化节数 2，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/linuxutil
+VDD-0067,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，55944→64384 B，差 +8440 B，前后摘要已比对。变化节数 18，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/lvdp
+VDD-0068,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，647032→680000 B，差 +32968 B，前后摘要已比对。变化节数 19，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/psm
+VDD-0069,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，39520→68208 B，差 +28688 B，前后摘要已比对。变化节数 19，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/ptpip
+VDD-0070,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，31320→31320 B，差 +0 B，前后摘要已比对。变化节数 17，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/rtmp
+VDD-0071,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，138120→138120 B，差 +0 B，前后摘要已比对。变化节数 2，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/bin/rtp
+VDD-0072,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，109912→109960 B，差 +48 B，前后摘要已比对。变化节数 20，代码节变化。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #usr/pvc/lib/librtmp.so
+VDD-0073,原卷逐文件长度、摘要与 ELF 节比较,限定,V21→V22 r1，4012→4012 B，差 +0 B，前后摘要已比对。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs #lib/firmware/wlan_org/regulatory.db
+VDD-0075,ELF 逐节大小与内容指纹,限定,V21→V22 r1 仅构建标记节变化 73 个，不能由此独立确定源代码。,work/alldiff/rootfs/v21_r1.sqfs + work/alldiff/rootfs/v22_r1.sqfs
+VDD-0078,菜单 item 实计与跨版逐字节比较,吻合,"七版条目数 [1115, 1140, 1140, 1140, 1140, 1140, 1140]，第二版至末版内容一致。","work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"
+VDD-0082,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，30744→30872 B，差 +128 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuiccdrv.ko
+VDD-0083,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，15296→15360 B，差 +64 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko
+VDD-0084,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，137048→137048 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/nvmd.ko
+VDD-0085,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，5000→5000 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+VDD-0086,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，11592→11592 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/pvc_eepromdrv.ko
+VDD-0087,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，14512→14512 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/pvc_pci_power.ko
+VDD-0088,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，459832→459896 B，差 +64 B，前后摘要已比对。变化节数 15，代码节变化。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/sdd.ko
+VDD-0089,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，7328→7328 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #lib/modules/4.19.124/extra/usb_mem.ko
+VDD-0091,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，481832→481832 B，差 +0 B，前后摘要已比对。变化节数 6，代码节变化。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #usr/pvc/bin/dfs
+VDD-0092,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r0，10160→10168 B，差 +8 B，前后摘要已比对。变化节数 16，代码节变化。,work/alldiff/rootfs/v22_r0.sqfs + work/alldiff/rootfs/v23_r0.sqfs #usr/pvc/lib/libpvc.so
+VDD-0093,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，7200512→7206720 B，差 +6208 B，前后摘要已比对。变化节数 9，代码节相同。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #lib/modules/4.19.124/extra/wlan.ko
+VDD-0094,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，119336→119336 B，差 +0 B，前后摘要已比对。变化节数 7，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/bt
+VDD-0095,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，992736→996848 B，差 +4112 B，前后摘要已比对。变化节数 19，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/dlna
+VDD-0096,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，68248→68248 B，差 +0 B，前后摘要已比对。变化节数 3，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/frameio
+VDD-0097,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，220976→220976 B，差 +0 B，前后摘要已比对。变化节数 8，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/link
+VDD-0098,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，64384→64384 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/lvdp
+VDD-0099,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，64496→64496 B，差 +0 B，前后摘要已比对。变化节数 3，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/picm
+VDD-0100,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，680000→684120 B，差 +4120 B，前后摘要已比对。变化节数 19，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/psm
+VDD-0101,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，68208→43832 B，差 -24376 B，前后摘要已比对。变化节数 19，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/ptpip
+VDD-0102,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，138120→138120 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/rtp
+VDD-0103,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，44096→44096 B，差 +0 B，前后摘要已比对。变化节数 4，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/bin/usbd
+VDD-0104,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，80800→80800 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/lib/libipsearch.so
+VDD-0105,原卷逐文件长度、摘要与 ELF 节比较,限定,V22→V23 r1，40560→40560 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs #usr/pvc/lib/libnfs.so
+VDD-0107,ELF 逐节大小与内容指纹,限定,V22→V23 r1 仅构建标记节变化 74 个，不能由此独立确定源代码。,work/alldiff/rootfs/v22_r1.sqfs + work/alldiff/rootfs/v23_r1.sqfs
+VDD-0110,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，30872→30936 B，差 +64 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuiccdrv.ko
+VDD-0111,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，15360→15360 B，差 +0 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko
+VDD-0112,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，137048→137048 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/nvmd.ko
+VDD-0113,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，5000→5000 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+VDD-0114,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，11592→11592 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/pvc_eepromdrv.ko
+VDD-0115,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，14512→14512 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/pvc_pci_power.ko
+VDD-0116,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，459896→459896 B，差 +0 B，前后摘要已比对。变化节数 12，代码节变化。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/sdd.ko
+VDD-0117,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，7328→7328 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #lib/modules/4.19.124/extra/usb_mem.ko
+VDD-0119,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r0，481832→481832 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v23_r0.sqfs + work/alldiff/rootfs/v24_r0.sqfs #usr/pvc/bin/dfs
+VDD-0120,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，7206720→7211136 B，差 +4416 B，前后摘要已比对。变化节数 9，代码节相同。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #lib/modules/4.19.124/extra/wlan.ko
+VDD-0121,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，2412920→2412920 B，差 +0 B，前后摘要已比对。变化节数 2，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/lib/libbluetoothdefault.so.0.0.0
+VDD-0122,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，119336→124464 B，差 +5128 B，前后摘要已比对。变化节数 11，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/bt
+VDD-0123,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，996848→996848 B，差 +0 B，前后摘要已比对。变化节数 4，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/dlna
+VDD-0124,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，68248→47720 B，差 -20528 B，前后摘要已比对。变化节数 19，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/frameio
+VDD-0125,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，220976→220976 B，差 +0 B，前后摘要已比对。变化节数 7，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/link
+VDD-0126,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，64384→68480 B，差 +4096 B，前后摘要已比对。变化节数 10，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/lvdp
+VDD-0127,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，64496→64496 B，差 +0 B，前后摘要已比对。变化节数 3，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/picm
+VDD-0128,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，684120→684152 B，差 +32 B，前后摘要已比对。变化节数 19，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/psm
+VDD-0129,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，138120→138120 B，差 +0 B，前后摘要已比对。变化节数 3，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/rtp
+VDD-0130,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，44096→44096 B，差 +0 B，前后摘要已比对。变化节数 6，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/bin/usbd
+VDD-0131,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，80800→80800 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/lib/libipsearch.so
+VDD-0132,原卷逐文件长度、摘要与 ELF 节比较,限定,V23→V24 r1，40560→40560 B，差 +0 B，前后摘要已比对。变化节数 8，代码节变化。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs #usr/pvc/lib/libnfs.so
+VDD-0134,ELF 逐节大小与内容指纹,限定,V23→V24 r1 仅构建标记节变化 80 个，不能由此独立确定源代码。,work/alldiff/rootfs/v23_r1.sqfs + work/alldiff/rootfs/v24_r1.sqfs
+VDD-0136,完整镜像及文件逐版比较,吻合,V24、V25、V26 三版各自对应的两卷逐字节相同，四组相邻卷零差异。,"work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"
+VDD-0137,末版 ELF 与其他文件差分重计,限定,r0 变化 97 个，标记节变化 90，其余 ELF 5，非 ELF 2。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs
+VDD-0138,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r0，18640→18640 B，差 +0 B，前后摘要已比对。变化节数 6，代码节变化。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs #etc/www/cam.fcgi
+VDD-0139,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r0，481832→481832 B，差 +0 B，前后摘要已比对。变化节数 6，代码节变化。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs #usr/pvc/bin/dfs
+VDD-0140,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r0，30936→30872 B，差 -64 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuiccdrv.ko
+VDD-0141,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r0，15360→15360 B，差 +0 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs #lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko
+VDD-0142,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r0，459896→459896 B，差 +0 B，前后摘要已比对。变化节数 15，代码节变化。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs #lib/modules/4.19.124/extra/sdd.ko
+VDD-0145,末版 ELF 重新分类,限定,仅标记节变化共 90，其中内核模块 6。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs
+VDD-0146,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r0，721400→721400 B，差 +0 B，前后摘要已比对。变化节数 2，代码节相同。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs #bin/bash
+VDD-0147,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r0，1316888→1316888 B，差 +0 B，前后摘要已比对。变化节数 1，代码节相同。,work/alldiff/rootfs/v26_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs #lib/libc-2.27.so
+VDD-0149,末版 ELF 与其他文件差分重计,限定,r1 变化 424 个，标记节变化 408，其余 ELF 15，非 ELF 1。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs
+VDD-0150,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，562096→562096 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #bin/busybox.nosuid
+VDD-0151,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，52104→52104 B，差 +0 B，前后摘要已比对。变化节数 3，代码节相同。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #bin/busybox.suid
+VDD-0152,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，7211136→7208064 B，差 -3072 B，前后摘要已比对。变化节数 9，代码节相同。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #lib/modules/4.19.124/extra/wlan.ko
+VDD-0153,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，194696→194696 B，差 +0 B，前后摘要已比对。变化节数 9，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/lib/libexpat.so.1.6.7
+VDD-0154,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，124464→124464 B，差 +0 B，前后摘要已比对。变化节数 6，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/bt
+VDD-0155,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，996848→996840 B，差 -8 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/dlna
+VDD-0156,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，47720→47720 B，差 +0 B，前后摘要已比对。变化节数 3，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/frameio
+VDD-0157,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，220976→220976 B，差 +0 B，前后摘要已比对。变化节数 7，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/link
+VDD-0158,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，68480→72576 B，差 +4096 B，前后摘要已比对。变化节数 13，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/lvdp
+VDD-0159,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，64496→64496 B，差 +0 B，前后摘要已比对。变化节数 3，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/picm
+VDD-0160,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，684152→692328 B，差 +8176 B，前后摘要已比对。变化节数 10，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/psm
+VDD-0161,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，138120→138120 B，差 +0 B，前后摘要已比对。变化节数 3，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/rtp
+VDD-0162,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，44096→44096 B，差 +0 B，前后摘要已比对。变化节数 4，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/bin/usbd
+VDD-0163,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，80800→80800 B，差 +0 B，前后摘要已比对。变化节数 5，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/lib/libipsearch.so
+VDD-0164,原卷逐文件长度、摘要与 ELF 节比较,限定,V26→V27 r1，40560→40560 B，差 +0 B，前后摘要已比对。变化节数 8，代码节变化。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs #usr/pvc/lib/libnfs.so
+VDD-0166,ELF 逐节大小与内容指纹,限定,V26→V27 r1 仅构建标记节变化 408 个，不能由此独立确定源代码。,work/alldiff/rootfs/v26_r1.sqfs + work/alldiff/rootfs/v27_r1.sqfs
+VDD-0170,首尾链接直接比较,吻合,539→540，原有 539 项目标相同。,work/alldiff/rootfs/v21_r0.sqfs + work/alldiff/rootfs/v27_r0.sqfs
+VDD-0171,末版链接目标分类,吻合,跨卷 273，相对 257，其他绝对 10。,work/alldiff/rootfs/v27_r0.sqfs
+VDD-0172,七版设备类型计数,吻合,七版 r0 均有字符 112、块 9，共 121 个设备路径。,"work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"
+VDD-0173,末版同名路径与链接识别,限定,非目录交集 259 项，原条目相同 0。按链接目标计，有 259 个同名文件和 14 个同名目录，共 273。273 含目录。,work/alldiff/rootfs/v27_r0.sqfs + work/alldiff/rootfs/v27_r1.sqfs
+VDD-0175,按脚本路径集合复算,吻合,"七版脚本数 [48, 49, 49, 49, 49, 49, 49]，首尾新增 1。","work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"
+VDD-0176,常规路径逻辑字节求和,吻合,首尾 r0 7658543→7698157 B，r1 46945867→47039091 B，含硬链接路径。,"work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"
+VDD-0177,相邻差异路径并集与首尾直比,差异,"相邻对变化路径去重 r0/r1=[105, 436]，首尾直接变化 [104, 436]，全程新增 3/1，删除 0。","work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"
+VDD-0178,七版两卷 inode 守恒,吻合,r0 的 inode 为 982/984/984/985/985/985/985，r1 为 547/547/547/548/548/548/548。,"work/alldiff/rootfs/v{21..27}_r{0,1}.sqfs"

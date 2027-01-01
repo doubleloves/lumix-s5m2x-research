@@ -1,0 +1,9 @@
+prop,value
+buf-addr,0x4ac000008
+buf-size,0x4ac000010
+sync-addr,0x4ac000018
+sync-size,0x4ac000020
+video-addr,0x4ac000028
+video-size,0x4ac000030
+audio-addr,0x4ac000038
+audio-size,0x4ac000040

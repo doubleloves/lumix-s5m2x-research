@@ -1,0 +1,15 @@
+id,subsystem,known,missing,read_method,priority
+S01,传感器/前端,IMX410 PDAF、SDM24、TG182、CE 14-bit 静态表,无 live 一帧；SDM tail 4 项语义；TG 覆盖池,service snap SDM/TG/CE；live 取景,P1
+S02,ISP 核心,0x16000000–0x16003FFF 页级基线（54/8/10/32 非零）；分级函数/表,块级寄存器映射未完成；无 per-mode live 配置,service page 16 页 + live 模式切换,P0
+S03,色彩管线,AWB 曲线（0x4_0F870300）、LTM knee/deknee（0x4_0FA5B230/860）已读,CCM 矩阵、gamma/LUT、V-Log/PhotoStyle 切换未 live,找表+service snap；拍不同模式对照,P0
+S04,降噪 3DNR/CNR/WNR/YSPR,"13 版逐字节冻结；CNR 148 / (1023,128) 历史结论",运行期参数表/寄存器基址未定位；无 per-ISO live,strings/表模式搜索 + service snap,P1
+S05,GPU 2D,CCU 有 M20V_GPU2D_HANU/gpu2dclk；任务 GPUS/GPU,GPU MMIO 基址/寄存器映射未定位；是否参与图像管线未知,DTB/CCU/任务表；找 GPU 寄存器访问,P1
+S06,NPU/AI,未发现独立 NPU 证据；master 的 NPU 命中是 INPUT 子串,需 DTB/strings 负结果确认；AI AF 走 CPU/DSP 还是 ISP 统计未定,DTB/strings 扫描；AF 数据流,P2
+S07,DSP,DSP2 出现在音频路由；无图像 DSP 证据,DSP 实例/固件/寄存器未定位,strings/任务表/AVIO,P2
+S08,VIF/DISP,OVSIZE/OHSIZE=640/960、LISIZE、pitch、CLBDT 真机已读,VIF D crop w、Y/C buffer 内容未 live；HDMI 未验,normal live + 只读 hook,P0
+S09,AE/AWB/AF 控制环,AF 门限 0x0708、AWB 曲线、ISO 表已读,live AF 镜头协议/AFFace；AE 收敛；AWB 统计,live + 镜头协议,P1
+S10,电源/时钟/热,PMU 0x0DFFF000 128 非零、strap 0x70000007、CCU 3 页,CCU 门控语义；温度/AVS；PD 顺序 runtime,service page/snap + 模式切换,P1
+S11,音频,AVIO 页 40 非零；AAC 48k/2ch；4ch LPCM 终端,Codec 寄存器/BCLK/IOS 总线；live 播放/录音,AVIO page + live,P1
+S12,存储/USB/网络,SD1 页、USB dwc3、PTP DeviceInfo、MSC 文件,DFS/ipcufs live；PTP 对象；网络,读卡器/PTP/UART,P2
+S13,RTOS/Linux/调试,任务表/IPC 静态；USIO 页 250 非零；GIC 页,live 任务/IPC trace；rootfs 进程状态,UART/服务 snap,P2
+S14,安全/升级,ECDSA 验证/NAND 写/回滚静态；F 区 policy=1,真实升级+回滚未做；恢复边界未实证,QEMU 彩排→真机,P0

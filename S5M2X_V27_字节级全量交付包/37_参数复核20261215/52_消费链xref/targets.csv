@@ -1,0 +1,40 @@
+rid,module,offset,topic
+MISC-0114,app,32045432,LUT_3D_SIZE 字符串（仅名称表 0x807538 引用）
+MISC-0114,app,8418352,LUT 名称表起点（0x807430..0x807560；0x807538→LUT_3D_SIZE）
+MISC-0114,app,8416208,LUT 头/名称解析器（读 0x807438..0x807560；0x806D08 起）
+MISC-0114,app,8421744,.cube 解析/装载器（调用 0x806BD0；0x8081B4）
+MISC-0114,app,8407296,包装器：0x41B948/0x421684 → 0x804900 → 0x808170
+MISC-0114,app,4307200,.cube 导入调用点（扩展名 .cube/.CUB/.cub/.CUBE @0x1CADE10）
+MISC-0114,app,380633088,3D LUT 硬件基址候选（14 指针槽 @0x10AD628..；26 处 TDL setter 引用）
+B2-0102,app,18127304,LUTL/LUTE/LUTT 三条 5×u64 记录表（无 ADRP/指针 xref）
+B2-0102,app,30049128,LUTL/LUTE/LUTT 名称串（0x1CA8368/70/78）
+B2-0102,app,373836416,LUTL src1（表内唯一出现）；同组 0x16484A94/0x16C8D000
+R2YTAB-0067,app,8517208,B 槽→0x1_1E8C6D48；file 0x81EE80 读取
+R2YTAB-0067,app,8517200,A 槽→0x1_1E8C6C88；file 0x81EEC0 读取（w1=5，备用分支）
+R2YTAB-0067,app,8517216,C 槽→0x1_1E8C6CD8；file 0x81EA6C 读取（w3≠0）
+R2YTAB-0067,app,8514080,A/B/C 表载入器（w3=0→B，w3≠0→C；特殊 ctx 分支→A）
+R2YTAB-0067,app,8519784,调用者：w3=0/1 成对调用（B/C，out+0x00/out+0x80）
+R2YTAB-0067,app,8523976,第二调用者：w3=0/1 成对调用
+NC2-0047,app,8410704,0x17D22 7 值消费/12 项展开；写 slot+0x6438
+NC2-0047,app,8409312,LTM apply；CG setter 输入 x19+0x136（=slot+0x65F6）
+NC2-0047,app,17279184,CG setter；调用点 0x8053F4/0x805518
+NC2-0047,app,10048896,LTM 10-keyframe builder（输出 0x268B，CG@+0x136；不读 0x17D22）
+NC2-0047,eep,97570,"7×u16 曲线：{0,178,203,228,76,25,3}"
+MCS-0027,app,8535536,MCK/MC builder（唯一调用 0x82AAC0）
+MCS-0027,app,8563392,builder 包装器（唯一调用 0x803BCC；x1=0x111676898）
+MCS-0027,app,8404608,#0x108 默认槽专用分支（汇入 0x803BCC）
+MCS-0027,app,8536712,"bit1 判定：tbnz w1,#1 → 0x825BE8（w1=[ctx+0xC000+0x140]）"
+MCS-0027,app,8543208,备用路径入口（读 eep+0xC174 等，12 份 eep 全 0）
+LTC-0091,app,17280768,Set_Deknee_Table（w1=bank 0..3）
+LTC-0091,app,17281392,Set_Knee_Table（w1=bank 0..3）
+LTC-0091,app,10740628,Set_Deknee 调用 w1=0
+LTC-0091,app,10740788,Set_Knee 调用 w1=0
+LTC-0091,app,10741232,Set_Knee 调用 w1=w22（动态）
+LTC-0091,app,10741320,Set_Deknee 调用 w1=w26（动态/成功返回 0）
+LTC-0091,app,10741524,Set_Knee 调用 w1=2
+LTC-0091,app,10741568,Set_Deknee 调用 w1=2
+WGT-0001,app,17420960,"TOP.CNTL 清零写者：str wzr,[x2,x1]（0x16300000+pipe<<19）"
+WGT-0001,app,17503132,"TOP.CNTL bits[9:8] 置 01：bfi #8,#2"
+WGT-0001,app,17503292,TOP.CNTL bits[9:8] 清 0：and #0xFFFFFCFF
+WGT-0001,app,15241832,dump 描述符 0x16300000；0xE89270 名称 IO_R2Y[0].F_R2Y.CNTL
+WGT-0001,app,15241328,R2Y dump 函数（只读日志 CNTL/FGRCTL/SECCTL）

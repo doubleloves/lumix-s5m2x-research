@@ -1,0 +1,97 @@
+﻿rid,module,offset,topic
+BOOT-0009,pmu,0x0dff0000,PMU 页（服务模式读全 0，非命令页）
+BOOT-0009,pmu,0x0dfff000,PMU 命令/状态页（+0x04=1、+0x18=0x08160217、+0x28=0xFFFFFFFF）
+BOOT-0009,pmu,0x0dff4000,PMU strap 页（+0x00=0x70000007、+0x04=0x00010000）
+BOOT-0009,bootrom,-,BootROM/板级电源树不在离线包内
+BOOT-0010,bootrom,-,BootROM 信任链不在离线包内
+BOOT-0010,loader1,0x0,loader1 131072 B 原始字节无 ECDSA/P-256 明文常量或验签串
+SEN-0014,app,0x3dff00,sensor/Codec 初始化与采样率档位相关写序
+SEN-0014,app,0x3e1c80,AIF/采样率配置调用者
+SEN-0014,rtos,-,ims 181 对/52 项 ISO 与 TG 主池（02/03 专题）
+MISC-0114,app,0x1e8f978,LUT_3D_SIZE 字符串（.cube 解析器）
+MISC-0114,app,0x14e7ed8,#LUMIXPHOTOSTYLE / LUT_3D_SIZE 同块字符串
+MISC-0114,app,0x1e2d060,lut_data 更新器组件名
+MISC-0114,app,0x1ca8368,B2R 显示 LUT 单元名 LUTL/LUTE/LUTT
+MISC-0114,app,0x1e2d070,lut2_data 更新器组件名
+EXIF2-0194,app,0x1dbaa60,app 唯一 Exif 标识（jpeg_header.c 读取器）
+EXIF2-0194,app,0x99ade4,RW2 CameraIFD 小端 TIFF 头合成点
+EXIF2-0194,app,0x99b1e4,jpeg_header.c 解析器相关路径（07_照片）
+EXIF2-0194,pb1,0x8b660,pb1 缩略图/JPEG 模板上层
+EXIF2-0194,pb3,0x4c3d60,pb3 片段间隙比较与 0xFF 填充
+MED-0894,pb3,0x4c3b30,SOI 片段访问器（步长 0x70 组）
+MED-0894,pb3,0x4c3ba0,APP1 片段访问器
+MED-0894,pb3,0x4c3c10,APP2 片段访问器
+MED-0894,pb3,0x4c3c80,Exif 片段访问器
+MED-0894,pb3,0x4c3cf0,MPF 片段访问器
+MED-0894,pb3,0x4c3d60,间隙比较与 0xFF 填充
+MED-0894,pb3,0x57ff58,makeJpegHeader RTTI 字符串（非入口证据）
+MED-0894,pb3_2,0x89b4c8,pb3 第二镜像 Exif\0\0 片段常量（13_postboot3_r_2.bin）
+MED-0897,app,0xd80380,raw worker：raw_compress 布局/行距
+MED-0897,app,0xd81180,raw_compress==4 → 0x18/0x19 分支
+MED-0897,app,0x2187888,STL_DNG_RAW_ENCODE 能力名
+MED-0897,app,0x21878a0,STL_DNG_RAW_DECODE 能力名（相邻）
+MED-8044,pb3,0x4c3d60,IFD0 动态写出同一缺口：仅间隙填充
+MED-8044,app,0x758570,app Exif 读取器（非标准 IFD0 写出）
+MED-8044,pb1,0x8b660,pb1 模板取址/长度上层
+FMT-0023,app,0x102c6e0,D+0x58 裁剪矩形读取并送 0x1024F70
+FMT-0023,app,0x1024f70,裁剪/限幅矩形求交上层
+FMT-0023,app,0x1023e10,"(x,y,w,h) 矩形求交"
+FMT-0023,app,0x102cb9c,合成裁剪结果送 0x105D2F0 写 DISP +0x400..+0x40C
+FMT-0023,app,0x105d2f0,DISP 输出窗口/裁剪写者
+FMT-0023,host,0x16485328,page_16485000.bin 内 OVSIZE=640
+FMT-0023,host,0x1648532c,page_16485000.bin 内 OHSIZE=960
+FMT-0023,host,0x164853a8,page_16485000.bin 内未标注 480（+0x13A8）
+FMT-0024,app,0x105cc00,DISP 输入尺寸/地址配置（对应 17157120，442 §⑪）
+FMT-0024,app,0x105d2f0,DISP 输出窗口写者（OHSIZE/OVSIZE）
+FMT-0024,host,0x16484000,page_16484000.bin：LIDT/LISIZE/L0YHGA/FHSIZE0
+FMT-0024,host,0x16485000,page_16485000.bin：OVSIZE/OHSIZE
+AAC-0048,app,0x3dff00,Codec AIF1/AIF2 初始化写序（0x500/0x540=0xD/0xF）
+AAC-0048,app,0x3e1c80,AIF 初始化调用者
+AAC-0048,app,0x99d7a0,AVIO 主控窗配置写者（配置结构体→MMIO）
+AAC-0048,app,0xafed20,AVIO 配置结构体拷贝并调用 0x99D7A0
+AAC-0048,host,0x0e200000,page_0E200000.bin：AVIO 未启动态
+AAC-0056,rtos,0xa9af0,AUD_IN 任务记录（pri=27，TCB 0x1_1D3E1DD0）
+AAC-0056,rtos,0xa9b58,AUD_OUT 任务记录
+AAC-0056,pb3,0x5b79d0,AVD_getAudioBufferInfo 串
+AAC-0056,app,0x9abdd0,AUD_IN 相关 app 路径候选
+AUDMAP-0070,app,0x15375c0,AVIO 名字首串 AudioClockControl
+AUDMAP-0070,app,0x3d5b80,AudioClockControl 名字指针槽
+AUDMAP-0070,app,0x3d56c0,AudioClockControl/AudioClockOutEnable debug 读值函数
+AUDMAP-0070,app,0x3d7840,AVIO 主控窗 0x0E200100–0x0E200250 批量读
+AUDMAP-0070,app,0x3d7e20,AVIO dump 族相关函数
+AUDMAP-0070,app,0x99d7a0,AVIO 主控窗配置写者（新定位）
+AUDMAP-0070,app,0xafed20,AVIO 配置结构体拷贝调用者（新定位）
+AUDMAP-0072,app,0x153d748,audio_slideshow/soundplay 串族起点
+AUDMAP-0072,app,0x153d760,audio 相关串（sound/raw/mount）
+AUDMAP-0072,app,0x153db90,music 相关串族末尾
+AUDMAP-0072,pkg,0x25_music.bin,"music 组件 3,538,944 B（无静态读取者）"
+CODEC-0216,app,0x3dff00,Codec 初始化写 0x100=0x42
+CODEC-0216,linux,-,madera/arizona 驱动枚举对照（无 Madera SRC=2 完整表）
+CPLL-0025,app,0x3dff00,FLL1/AIF 初始化写序（0x172..0x176、0x101）
+CPLL-0025,app,0x3e1c80,采样率/时钟档位调用者
+CPLL-0025,app,0x99d7a0,AVIO AUMCLKO 配置写路径（字段映射未命名）
+CPLL-0025,host,0x0e200000,page_0E200000.bin：未启动态读值
+CPLL-0027,app,0x3dff00,Codec FLL1/SYSCLK 配置
+CPLL-0027,linux,-,clk-milbeaut*.c 无 audio/AVIO 时钟项
+CPLL-0030,app,0x99d7a0,AVIO 主控窗 DIVMCK/DIVMCKO 候选写点（+0x110/+0x114）
+CPLL-0030,app,0x3dff00,Codec 0x101/0x171–0x17A 写序
+CPLL-0030,host,0x0e200000,page_0E200000.bin +0x110=8/+0x114=0xFFF8（未启动态）
+MED4-0002,app,0x3dff00,采样率相关初始化（ADC 独立寄存器未定位）
+MED4-0002,app,0x3e1c80,采样率/位深设置调用者
+MISC-0103,app,0x153d748,audio_slideshow/soundplay 串族
+MISC-0103,app,0x153db90,music 相关串族末尾
+MISC-0103,app,0x153d760,audio 相关串（sound/raw/mount）
+MISC-0119,pkg,0x0,"49_grid_data.bin 全零 2,359,296 B（V24–V27）"
+MISC-0119,app,0x1e2d080,更新器组件名表 grid_data
+SEN5-0060,app,0x1096170,AFPBLPD 等 AFPB 字段写者包装（0x1096170）
+SEN5-0060,app,0x1089bb0,AFPB HAL 字段写者
+SEN5-0060,app,0xced240,StatPas 侧 AFPB 参数来源
+SEN5-0060,pages,-,17_ISP页与服务模式页均无 0x1600E000 页
+SEN5-0061,app,0xfa3444,STAT.AF 名称/打印引用路一（AFTRG 一路，16397380）
+SEN5-0061,app,0xfb3250,STAT.AF 名称/打印引用路二（16462416）
+SEN5-0061,pages,-,两批页均无 0x16022000/0x16024000
+SEN5-0080,app,0xa13770,tPdafPixel 请求/几何消费者
+SEN5-0080,app,0xa1de20,PD 请求校验/像素间隔
+SEN5-0080,pages,-,AFPB/STAT.AF 页不在已保存页清单
+FMT-0024,app,0x105d250,IM_DISP_Set_Addr（对应 17158736）
+FMT-0024,app,0x1060970,IM_DISP_Ctrl_Output 写 OVSIZE/OHSIZE（对应 17172848）

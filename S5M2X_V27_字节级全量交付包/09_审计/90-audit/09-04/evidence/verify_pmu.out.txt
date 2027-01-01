@@ -1,0 +1,795 @@
+﻿#### 1. loader1 PD init block file 0x26AC..0x28A8
+
+=== loader1 PD init file 0x26AC VA 0x8201EAC ===
+0x8201EAC (file 0x26AC): ret      
+0x8201EB0 (file 0x26B0): mov      w0, #2
+0x8201EB4 (file 0x26B4): ret      
+0x8201EB8 (file 0x26B8): mov      w0, #1
+0x8201EBC (file 0x26BC): ret      
+0x8201EC0 (file 0x26C0): cbz      x0, #0x8201f7c
+0x8201EC4 (file 0x26C4): cbz      w1, #0x8201f7c
+0x8201EC8 (file 0x26C8): stp      x19, x20, [sp, #-0x40]!
+0x8201ECC (file 0x26CC): stp      x21, x22, [sp, #0x10]
+0x8201ED0 (file 0x26D0): stp      x23, x24, [sp, #0x20]
+0x8201ED4 (file 0x26D4): adrp     x22, #0x8400000
+0x8201ED8 (file 0x26D8): ldr      x2, [x22, #0x230]
+0x8201EDC (file 0x26DC): str      x30, [sp, #0x30]
+0x8201EE0 (file 0x26E0): cbnz     x2, #0x8201efc
+0x8201EE4 (file 0x26E4): mov      w0, #1
+0x8201EE8 (file 0x26E8): ldp      x21, x22, [sp, #0x10]
+0x8201EEC (file 0x26EC): ldp      x23, x24, [sp, #0x20]
+0x8201EF0 (file 0x26F0): ldr      x30, [sp, #0x30]
+0x8201EF4 (file 0x26F4): ldp      x19, x20, [sp], #0x40
+0x8201EF8 (file 0x26F8): ret      
+0x8201EFC (file 0x26FC): add      w21, w1, #0x1ff
+0x8201F00 (file 0x2700): lsr      w21, w21, #9
+0x8201F04 (file 0x2704): ldr      w2, [x2, #4]
+0x8201F08 (file 0x2708): cmp      w2, w21
+0x8201F0C (file 0x270C): b.lo     #0x8201f84
+0x8201F10 (file 0x2710): mov      x20, x0
+0x8201F14 (file 0x2714): mov      w23, #4
+0x8201F18 (file 0x2718): mov      w19, w1
+0x8201F1C (file 0x271C): add      x24, x0, x19
+0x8201F20 (file 0x2720): ldr      x0, [x22, #0x230]
+0x8201F24 (file 0x2724): mov      x2, x20
+0x8201F28 (file 0x2728): mov      w1, w21
+0x8201F2C (file 0x272C): ldr      w3, [x0, #8]
+0x8201F30 (file 0x2730): ldr      w0, [x0]
+0x8201F34 (file 0x2734): bl       #0x8205ed8
+0x8201F38 (file 0x2738): cbz      w0, #0x8201f48
+0x8201F3C (file 0x273C): subs     w23, w23, #1
+0x8201F40 (file 0x2740): b.ne     #0x8201f20
+0x8201F44 (file 0x2744): b        #0x8201ee4
+0x8201F48 (file 0x2748): ldr      x0, [x22, #0x230]
+0x8201F4C (file 0x274C): mov      x2, x24
+0x8201F50 (file 0x2750): mov      w1, w21
+0x8201F54 (file 0x2754): ldr      w3, [x0, #8]
+0x8201F58 (file 0x2758): ldr      w0, [x0]
+0x8201F5C (file 0x275C): bl       #0x8205e08
+0x8201F60 (file 0x2760): cbnz     w0, #0x8201f3c
+0x8201F64 (file 0x2764): mov      x2, x19
+0x8201F68 (file 0x2768): mov      x1, x20
+0x8201F6C (file 0x276C): mov      x0, x24
+0x8201F70 (file 0x2770): bl       #0x82029ac
+0x8201F74 (file 0x2774): cbnz     w0, #0x8201f3c
+0x8201F78 (file 0x2778): b        #0x8201ee8
+0x8201F7C (file 0x277C): mov      w0, #2
+0x8201F80 (file 0x2780): ret      
+0x8201F84 (file 0x2784): mov      w0, #2
+0x8201F88 (file 0x2788): b        #0x8201ee8
+0x8201F8C (file 0x278C): cbz      x0, #0x8201ff4
+0x8201F90 (file 0x2790): mov      w4, w1
+0x8201F94 (file 0x2794): mov      w1, w2
+0x8201F98 (file 0x2798): cbz      w2, #0x8201ff4
+0x8201F9C (file 0x279C): adrp     x2, #0x8400000
+0x8201FA0 (file 0x27A0): ldr      x2, [x2, #0x230]
+0x8201FA4 (file 0x27A4): cbz      x2, #0x8201fec
+0x8201FA8 (file 0x27A8): ldr      w3, [x2, #0x10]
+0x8201FAC (file 0x27AC): cmp      w3, w4
+0x8201FB0 (file 0x27B0): b.ls     #0x8201ff4
+0x8201FB4 (file 0x27B4): str      x30, [sp, #-0x10]!
+0x8201FB8 (file 0x27B8): add      w5, w1, w4
+0x8201FBC (file 0x27BC): cmp      w3, w5
+0x8201FC0 (file 0x27C0): b.hs     #0x8201fc8
+0x8201FC4 (file 0x27C4): sub      w1, w3, w4
+0x8201FC8 (file 0x27C8): ldr      w5, [x2, #0xc]
+0x8201FCC (file 0x27CC): ldr      w3, [x2, #0x14]
+0x8201FD0 (file 0x27D0): mov      x2, x0
+0x8201FD4 (file 0x27D4): add      w0, w4, w5
+0x8201FD8 (file 0x27D8): bl       #0x8205e08
+0x8201FDC (file 0x27DC): cmp      w0, #0
+0x8201FE0 (file 0x27E0): cset     w0, ne
+0x8201FE4 (file 0x27E4): ldr      x30, [sp], #0x10
+0x8201FE8 (file 0x27E8): ret      
+0x8201FEC (file 0x27EC): mov      w0, #1
+0x8201FF0 (file 0x27F0): ret      
+0x8201FF4 (file 0x27F4): mov      w0, #2
+0x8201FF8 (file 0x27F8): ret      
+0x8201FFC (file 0x27FC): stp      x19, x20, [sp, #-0x20]!
+0x8202000 (file 0x2800): stp      x21, x30, [sp, #0x10]
+0x8202004 (file 0x2804): mov      x21, x0
+0x8202008 (file 0x2808): mov      x20, x1
+0x820200C (file 0x280C): bl       #0x82023b8
+0x8202010 (file 0x2810): cmp      x20, #3
+0x8202014 (file 0x2814): b.hi     #0x820209c
+0x8202018 (file 0x2818): adrp     x0, #0x8400000
+0x820201C (file 0x281C): ldrb     w19, [x0, #0x278]
+0x8202020 (file 0x2820): cbz      w19, #0x8202064
+0x8202024 (file 0x2824): cbz      x21, #0x82020a0
+0x8202028 (file 0x2828): adrp     x0, #0xd150000
+0x820202C (file 0x282C): add      x0, x0, #0
+0x8202030 (file 0x2830): add      x0, x0, #4, lsl #12
+0x8202034 (file 0x2834): adrp     x2, #0x820c000
+0x8202038 (file 0x2838): add      x2, x2, #0xfd8
+0x820203C (file 0x283C): ldr      w2, [x2, x20, lsl #2]
+0x8202040 (file 0x2840): ldr      w1, [x0, #0x44]
+0x8202044 (file 0x2844): ldr      w0, [x0, #0x44]
+0x8202048 (file 0x2848): and      w1, w1, w2
+0x820204C (file 0x284C): adrp     x0, #0xc86a000
+0x8202050 (file 0x2850): add      x0, x0, #0
+0x8202054 (file 0x2854): ldr      w2, [x0, #0x10]
+0x8202058 (file 0x2858): ldr      w0, [x0, #0x10]
+0x820205C (file 0x285C): bics     wzr, w1, w0
+0x8202060 (file 0x2860): cset     w19, eq
+0x8202064 (file 0x2864): mov      w0, w19
+0x8202068 (file 0x2868): bl       #0x820230c
+0x820206C (file 0x286C): cbz      w19, #0x8202094
+0x8202070 (file 0x2870): adrp     x0, #0x820c000
+0x8202074 (file 0x2874): add      x0, x0, #0xfd8
+0x8202078 (file 0x2878): ldr      w1, [x0, x20, lsl #2]
+0x820207C (file 0x287C): adrp     x0, #0xd150000
+0x8202080 (file 0x2880): add      x0, x0, #0
+0x8202084 (file 0x2884): add      x0, x0, #4, lsl #12
+0x8202088 (file 0x2888): str      w1, [x0, #0x344]
+0x820208C (file 0x288C): ldr      w0, [x0, #0x44]
+0x8202090 (file 0x2890): bl       #0x820bc84
+0x8202094 (file 0x2894): mov      w0, w19
+0x8202098 (file 0x2898): bl       #0x82022c4
+0x820209C (file 0x289C): b        #0x820209c
+0x82020A0 (file 0x28A0): mov      w19, #0
+0x82020A4 (file 0x28A4): b        #0x8202064
+0x82020A8 (file 0x28A8): sub      sp, sp, #0x860
+
+-- hexdump of 19-byte PD list candidate 0x26B0..0x26E0
+40008052c0035fd620008052c0035fd6e00500b4c1050034f353bca9f55b01a9f76302a9f60f00f0c21a41f9fe1b00f9e20000b520008052f55b41a9f76342a9
+
+-- constants 0x0E005xxx / 0x0DFF7000 in 0x26AC..0x28A8: []
+-- 0x0DFF constants in block: []
+
+#### 2. loader1 strap normalization at file 0x779C..0x77D4 (VA 0x08206F9C)
+
+=== loader1 strap file 0x7750 VA 0x8206F50 ===
+0x8206F50 (file 0x7750): bl       #0x8207558
+0x8206F54 (file 0x7754): cbnz     w0, #0x8206f10
+0x8206F58 (file 0x7758): mov      w0, #-7
+0x8206F5C (file 0x775C): b        #0x8206f34
+0x8206F60 (file 0x7760): mov      w0, #-4
+0x8206F64 (file 0x7764): b        #0x8206f34
+0x8206F68 (file 0x7768): ldrh     w3, [x0, #8]
+0x8206F6C (file 0x776C): adrp     x1, #0x19800000
+0x8206F70 (file 0x7770): add      x1, x1, #0
+0x8206F74 (file 0x7774): ldr      w2, [x1, #0x424]
+0x8206F78 (file 0x7778): bfxil    w2, w3, #0, #0x10
+0x8206F7C (file 0x777C): str      w2, [x1, #0x424]
+0x8206F80 (file 0x7780): ldrh     w3, [x0, #0xc]
+0x8206F84 (file 0x7784): ldr      w2, [x1, #0x428]
+0x8206F88 (file 0x7788): bfxil    w2, w3, #0, #0x10
+0x8206F8C (file 0x778C): str      w2, [x1, #0x428]
+0x8206F90 (file 0x7790): ldrh     w2, [x0, #0x10]
+0x8206F94 (file 0x7794): ldr      w0, [x1, #0x428]
+0x8206F98 (file 0x7798): bfi      w0, w2, #0x10, #0x10
+0x8206F9C (file 0x779C): str      w0, [x1, #0x428]
+0x8206FA0 (file 0x77A0): mov      w0, #0
+0x8206FA4 (file 0x77A4): ret      
+0x8206FA8 (file 0x77A8): adrp     x2, #0x19800000
+0x8206FAC (file 0x77AC): add      x1, x2, #0
+0x8206FB0 (file 0x77B0): adrp     x0, #0x8403000
+0x8206FB4 (file 0x77B4): add      x3, x0, #0xfc4
+0x8206FB8 (file 0x77B8): ldr      w4, [x1, #0x808]
+0x8206FBC (file 0x77BC): and      w4, w4, #0xff
+0x8206FC0 (file 0x77C0): str      w4, [x0, #0xfc4]
+0x8206FC4 (file 0x77C4): ldr      w4, [x1, #0x808]
+0x8206FC8 (file 0x77C8): ubfx     x4, x4, #0x10, #8
+0x8206FCC (file 0x77CC): str      w4, [x3, #4]
+0x8206FD0 (file 0x77D0): mov      w4, #0x40000000
+0x8206FD4 (file 0x77D4): ldr      w1, [x1, #0x80c]
+0x8206FD8 (file 0x77D8): and      w1, w1, #0xc0000000
+0x8206FDC (file 0x77DC): cmp      w1, w4
+0x8206FE0 (file 0x77E0): mov      x1, x0
+0x8206FE4 (file 0x77E4): b.ne     #0x820709c
+0x8206FE8 (file 0x77E8): str      wzr, [x3, #8]
+0x8206FEC (file 0x77EC): add      x2, x2, #0
+0x8206FF0 (file 0x77F0): add      x0, x1, #0xfc4
+0x8206FF4 (file 0x77F4): ldr      w3, [x2, #0x424]
+0x8206FF8 (file 0x77F8): and      w3, w3, #0xffff
+0x8206FFC (file 0x77FC): str      w3, [x0, #0x14]
+0x8207000 (file 0x7800): ldr      w3, [x2, #0x428]
+0x8207004 (file 0x7804): and      w3, w3, #0xffff
+0x8207008 (file 0x7808): str      w3, [x0, #0x18]
+0x820700C (file 0x780C): ldr      w2, [x2, #0x428]
+
+#### 3. loader1 video/audio ring descriptor file 0xCA0..0xD20 (VA 0x082004A0..)
+
+=== loader1 shared desc file 0xC90 VA 0x8200490 ===
+0x8200490 (file 0xC90): str      w0, [x1, #4]
+0x8200494 (file 0xC94): mov      x0, #0xac000000
+0x8200498 (file 0xC98): movk     x0, #4, lsl #32
+0x820049C (file 0xC9C): mov      x1, #4
+0x82004A0 (file 0xCA0): str      x1, [x0]
+0x82004A4 (file 0xCA4): mov      x1, #0xac100000
+0x82004A8 (file 0xCA8): movk     x1, #4, lsl #32
+0x82004AC (file 0xCAC): str      x1, [x0, #8]
+0x82004B0 (file 0xCB0): mov      x1, #0xc0000
+0x82004B4 (file 0xCB4): str      x1, [x0, #0x10]
+0x82004B8 (file 0xCB8): mov      x1, #0xac1c0000
+0x82004BC (file 0xCBC): movk     x1, #4, lsl #32
+0x82004C0 (file 0xCC0): str      x1, [x0, #0x18]
+0x82004C4 (file 0xCC4): mov      x1, #0x60
+0x82004C8 (file 0xCC8): str      x1, [x0, #0x20]
+0x82004CC (file 0xCCC): mov      x1, #0xc27e0000
+0x82004D0 (file 0xCD0): movk     x1, #4, lsl #32
+0x82004D4 (file 0xCD4): str      x1, [x0, #0x28]
+0x82004D8 (file 0xCD8): mov      x1, #0xb400000
+0x82004DC (file 0xCDC): str      x1, [x0, #0x30]
+0x82004E0 (file 0xCE0): mov      x1, #0x8000
+0x82004E4 (file 0xCE4): movk     x1, #0xacf0, lsl #16
+0x82004E8 (file 0xCE8): movk     x1, #4, lsl #32
+0x82004EC (file 0xCEC): str      x1, [x0, #0x38]
+0x82004F0 (file 0xCF0): mov      x1, #0x180000
+0x82004F4 (file 0xCF4): str      x1, [x0, #0x40]
+0x82004F8 (file 0xCF8): dsb      sy
+0x82004FC (file 0xCFC): mov      x2, #0x10
+0x8200500 (file 0xD00): mov      w1, #0
+0x8200504 (file 0xD04): adrp     x0, #0x840f000
+0x8200508 (file 0xD08): add      x0, x0, #0xff0
+0x820050C (file 0xD0C): bl       #0x8202948
+0x8200510 (file 0xD10): isb      
+0x8200514 (file 0xD14): ldr      x30, [sp], #0x10
+0x8200518 (file 0xD18): ret      
+0x820051C (file 0xD1C): adrp     x0, #0xdc00000
+
+#### 4. app DD_PMU region file 0xAF3500..0xAF3E00
+
+=== DD_PMU_PD_Off head file 0xAF3600 VA 0x11D529600 ===
+
+=== DD_PMU PATH_EN RMW file 0xAF3720 VA 0x11D529720 ===
+0x11D529720 (file 0xAF3720): mov      w20, #0x20002
+0x11D529724 (file 0xAF3724): ldp      x21, x22, [sp, #0x10]
+0x11D529728 (file 0xAF3728): ldp      x23, x24, [sp, #0x20]
+0x11D52972C (file 0xAF372C): b        #0x11d529668
+0x11D529730 (file 0xAF3730): mov      w1, #0xaa02
+0x11D529734 (file 0xAF3734): mov      w20, #0x64
+0x11D529738 (file 0xAF3738): str      w22, [x19, #0x3040]
+0x11D52973C (file 0xAF373C): ldr      w0, [x19, #0x3010]
+0x11D529740 (file 0xAF3740): orr      w0, w0, #0x20
+0x11D529744 (file 0xAF3744): str      w0, [x19, #0x3010]
+0x11D529748 (file 0xAF3748): ldr      w0, [x19, #0x3000]
+0x11D52974C (file 0xAF374C): orr      w0, w0, w1
+0x11D529750 (file 0xAF3750): str      w0, [x19, #0x3000]
+0x11D529754 (file 0xAF3754): b        #0x11d529768
+0x11D529758 (file 0xAF3758): mov      w0, #0x2710
+0x11D52975C (file 0xAF375C): bl       #0x11ca377ec
+0x11D529760 (file 0xAF3760): subs     w20, w20, #1
+0x11D529764 (file 0xAF3764): b.eq     #0x11d529770
+0x11D529768 (file 0xAF3768): ldr      w0, [x19, #0x300c]
+0x11D52976C (file 0xAF376C): tbz      w0, #5, #0x11d529758
+0x11D529770 (file 0xAF3770): ldr      x0, [x23, #0x880]
+0x11D529774 (file 0xAF3774): add      x0, x0, #0x3fc, lsl #12
+0x11D529778 (file 0xAF3778): mov      w20, #0
+0x11D52977C (file 0xAF377C): ldr      w0, [x0, #0x300c]
+
+=== DD_PMU_PD_On literal/base file 0xAF3880 VA 0x11D529880 ===
+0x11D529880 (file 0xAF3880): ld1      {v0.b}[0], [x0], x0
+0x11D529884 (file 0xAF3884): udf      #0
+0x11D529888 (file 0xAF3888): b        #0x11b7ff7c8
+0x11D52988C (file 0xAF388C): udf      #1
+
+=== DD_PMU PD_On PATH_EN/CMD file 0xAF39A0 VA 0x11D5299A0 ===
+0x11D5299A0 (file 0xAF39A0): bl       #0x11ca3667c
+0x11D5299A4 (file 0xAF39A4): mov      w19, w0
+0x11D5299A8 (file 0xAF39A8): cbnz     w0, #0x11d529aec
+0x11D5299AC (file 0xAF39AC): ldr      x21, [x22, #0xd00]
+0x11D5299B0 (file 0xAF39B0): add      x21, x21, #0x3fc, lsl #12
+0x11D5299B4 (file 0xAF39B4): mov      w1, #0xaa01
+0x11D5299B8 (file 0xAF39B8): mov      w19, #0x64
+0x11D5299BC (file 0xAF39BC): str      w25, [x21, #0x3020]
+0x11D5299C0 (file 0xAF39C0): ldr      w0, [x21, #0x3010]
+0x11D5299C4 (file 0xAF39C4): orr      w0, w0, #0x10
+0x11D5299C8 (file 0xAF39C8): str      w0, [x21, #0x3010]
+0x11D5299CC (file 0xAF39CC): ldr      w0, [x21, #0x3000]
+0x11D5299D0 (file 0xAF39D0): orr      w0, w0, w1
+0x11D5299D4 (file 0xAF39D4): str      w0, [x21, #0x3000]
+0x11D5299D8 (file 0xAF39D8): b        #0x11d5299ec
+0x11D5299DC (file 0xAF39DC): mov      w0, #0x2710
+0x11D5299E0 (file 0xAF39E0): bl       #0x11ca377ec
+0x11D5299E4 (file 0xAF39E4): subs     w19, w19, #1
+0x11D5299E8 (file 0xAF39E8): b.eq     #0x11d5299f4
+0x11D5299EC (file 0xAF39EC): ldr      w0, [x21, #0x300c]
+0x11D5299F0 (file 0xAF39F0): tbz      w0, #4, #0x11d5299dc
+0x11D5299F4 (file 0xAF39F4): ldr      x0, [x22, #0xd00]
+0x11D5299F8 (file 0xAF39F8): add      x0, x0, #0x3fc, lsl #12
+0x11D5299FC (file 0xAF39FC): mov      w19, #0
+
+=== DD_PMU timeout? file 0xAF39C0 VA 0x11D5299C0 ===
+0x11D5299C0 (file 0xAF39C0): ldr      w0, [x21, #0x3010]
+0x11D5299C4 (file 0xAF39C4): orr      w0, w0, #0x10
+0x11D5299C8 (file 0xAF39C8): str      w0, [x21, #0x3010]
+0x11D5299CC (file 0xAF39CC): ldr      w0, [x21, #0x3000]
+0x11D5299D0 (file 0xAF39D0): orr      w0, w0, w1
+0x11D5299D4 (file 0xAF39D4): str      w0, [x21, #0x3000]
+0x11D5299D8 (file 0xAF39D8): b        #0x11d5299ec
+0x11D5299DC (file 0xAF39DC): mov      w0, #0x2710
+0x11D5299E0 (file 0xAF39E0): bl       #0x11ca377ec
+0x11D5299E4 (file 0xAF39E4): subs     w19, w19, #1
+0x11D5299E8 (file 0xAF39E8): b.eq     #0x11d5299f4
+0x11D5299EC (file 0xAF39EC): ldr      w0, [x21, #0x300c]
+0x11D5299F0 (file 0xAF39F0): tbz      w0, #4, #0x11d5299dc
+0x11D5299F4 (file 0xAF39F4): ldr      x0, [x22, #0xd00]
+0x11D5299F8 (file 0xAF39F8): add      x0, x0, #0x3fc, lsl #12
+0x11D5299FC (file 0xAF39FC): mov      w19, #0
+0x11D529A00 (file 0xAF3A00): ldr      w0, [x0, #0x300c]
+0x11D529A04 (file 0xAF3A04): tbnz     w0, #4, #0x11d529a24
+0x11D529A08 (file 0xAF3A08): adrp     x0, #0x11d529000
+0x11D529A0C (file 0xAF3A0C): ldr      x0, [x0, #0xce0]
+0x11D529A10 (file 0xAF3A10): ldr      x0, [x0]
+0x11D529A14 (file 0xAF3A14): ldrh     w0, [x0]
+0x11D529A18 (file 0xAF3A18): tbnz     w0, #2, #0x11d529c00
+0x11D529A1C (file 0xAF3A1C): mov      w19, #0x13
+
+-- mov #0x64 / mov #0x2710 in DD_PMU region:
+  file 0xAF3758: movz w0,#0x2710
+  file 0xAF39DC: movz w0,#0x2710
+
+#### 5. PMUCRSC rtos 0xA83E8
+bytes: b800000000000000000000000000000041000000010000000100000000000000504d554352534300
+id +0x00: 0xb8  ptr +0x08: 0x0  flags +0x10: 0x100000041  cnt +0x18: 0x1  name: b'PMUCRSC\x00'
+
+#### 6. rtos CLKSTOP2 writer 0x2E95C
+
+=== rtos 0x2E95C file 0x2E8C0 VA 0x10F9548C0 ===
+0x10F9548C0 (file 0x2E8C0): ldr      x20, [x0, #0xaa0]
+0x10F9548C4 (file 0x2E8C4): add      x20, x20, #0x3fc, lsl #12
+0x10F9548C8 (file 0x2E8C8): adrp     x0, #0x10f954000
+0x10F9548CC (file 0x2E8CC): ldr      x22, [x0, #0xaa8]
+0x10F9548D0 (file 0x2E8D0): mov      x0, x22
+0x10F9548D4 (file 0x2E8D4): str      x23, [sp, #0x20]
+0x10F9548D8 (file 0x2E8D8): ldr      w21, [x20, #0x2144]
+0x10F9548DC (file 0x2E8DC): lsr      w21, w21, #0x18
+0x10F9548E0 (file 0x2E8E0): bl       #0x10f94cab0
+0x10F9548E4 (file 0x2E8E4): mov      x23, x0
+0x10F9548E8 (file 0x2E8E8): orr      w21, w21, #1
+0x10F9548EC (file 0x2E8EC): ldr      w0, [x20, #0x2144]
+0x10F9548F0 (file 0x2E8F0): bfxil    w0, w21, #0, #8
+0x10F9548F4 (file 0x2E8F4): str      w0, [x20, #0x2144]
+0x10F9548F8 (file 0x2E8F8): mov      x0, x22
+0x10F9548FC (file 0x2E8FC): bl       #0x10f94cb00
+0x10F954900 (file 0x2E900): mov      x0, x23
+0x10F954904 (file 0x2E904): bl       #0x10f94ca18
+0x10F954908 (file 0x2E908): mov      w1, #1
+0x10F95490C (file 0x2E90C): mov      w0, w19
+0x10F954910 (file 0x2E910): bl       #0x10f9568c0
+0x10F954914 (file 0x2E914): mov      w0, #1
+0x10F954918 (file 0x2E918): bl       #0x10f956e70
+0x10F95491C (file 0x2E91C): mov      w20, w0
+0x10F954920 (file 0x2E920): cbz      w0, #0x10f954848
+0x10F954924 (file 0x2E924): adrp     x0, #0x10f954000
+0x10F954928 (file 0x2E928): ldr      x0, [x0, #0xa58]
+0x10F95492C (file 0x2E92C): ldr      x0, [x0]
+0x10F954930 (file 0x2E930): ldrh     w0, [x0]
+0x10F954934 (file 0x2E934): tbnz     w0, #2, #0x10f954a24
+0x10F954938 (file 0x2E938): mov      w0, #0x14
+0x10F95493C (file 0x2E93C): bl       #0x10f955540
+0x10F954940 (file 0x2E940): ldp      x21, x22, [sp, #0x10]
+0x10F954944 (file 0x2E944): ldr      x23, [sp, #0x20]
+0x10F954948 (file 0x2E948): b        #0x10f954764
+0x10F95494C (file 0x2E94C): adrp     x0, #0x10f954000
+0x10F954950 (file 0x2E950): ldr      x0, [x0, #0xa90]
+0x10F954954 (file 0x2E954): mov      w2, #2
+0x10F954958 (file 0x2E958): ldr      w1, [x0, #0x20a4]
+0x10F95495C (file 0x2E95C): bfi      w1, w2, #0xe, #2
+0x10F954960 (file 0x2E960): str      w1, [x0, #0x20a4]
+0x10F954964 (file 0x2E964): mov      w1, #1
+0x10F954968 (file 0x2E968): mov      w0, w19
+0x10F95496C (file 0x2E96C): bl       #0x10f9568c0
+0x10F954970 (file 0x2E970): mov      w0, #0
+0x10F954974 (file 0x2E974): bl       #0x10f956e70
+0x10F954978 (file 0x2E978): mov      w20, w0
+0x10F95497C (file 0x2E97C): cbz      w0, #0x10f954850
+0x10F954980 (file 0x2E980): adrp     x0, #0x10f954000
+0x10F954984 (file 0x2E984): ldr      x0, [x0, #0xa58]
+0x10F954988 (file 0x2E988): ldr      x0, [x0]
+0x10F95498C (file 0x2E98C): ldrh     w0, [x0]
+0x10F954990 (file 0x2E990): tbz      w0, #2, #0x10f954814
+0x10F954994 (file 0x2E994): bl       #0x10f94ed80
+0x10F954998 (file 0x2E998): mov      x5, x0
+0x10F95499C (file 0x2E99C): cbz      x0, #0x10f954814
+0x10F9549A0 (file 0x2E9A0): mov      w4, w19
+0x10F9549A4 (file 0x2E9A4): mov      w3, w20
+0x10F9549A8 (file 0x2E9A8): adrp     x0, #0x10f954000
+0x10F9549AC (file 0x2E9AC): ldr      x2, [x0, #0xa60]
+0x10F9549B0 (file 0x2E9B0): mov      w1, #0x7b
+0x10F9549B4 (file 0x2E9B4): adrp     x0, #0x10f954000
+0x10F9549B8 (file 0x2E9B8): ldr      x0, [x0, #0xa98]
+0x10F9549BC (file 0x2E9BC): blr      x5
+0x10F9549C0 (file 0x2E9C0): b        #0x10f954814
+0x10F9549C4 (file 0x2E9C4): bl       #0x10f94ed80
+0x10F9549C8 (file 0x2E9C8): mov      x5, x0
+0x10F9549CC (file 0x2E9CC): cbz      x0, #0x10f9548ac
+0x10F9549D0 (file 0x2E9D0): mov      w4, w19
+0x10F9549D4 (file 0x2E9D4): mov      w3, w20
+0x10F9549D8 (file 0x2E9D8): adrp     x0, #0x10f954000
+0x10F9549DC (file 0x2E9DC): ldr      x2, [x0, #0xa60]
+-- callers: scan rtos for bl to 0x1_0F95495C (file 0x2E95C)
+
+#### 7. DD_I2C_Start_Master app VA 0x1_1D527540 (file 0xAF4540)
+
+=== DD_I2C Start_Master file 0xAF4500 VA 0x11D52A500 ===
+0x11D52A500 (file 0xAF4500): strb     w2, [x1, #6]
+0x11D52A504 (file 0xAF4504): ldr      w0, [x0]
+0x11D52A508 (file 0xAF4508): ubfx     x0, x0, #0, #1
+0x11D52A50C (file 0xAF450C): strb     w0, [x1, #7]
+0x11D52A510 (file 0xAF4510): b.eq     #0x11d52a5b4
+0x11D52A514 (file 0xAF4514): cmp      w5, #3
+0x11D52A518 (file 0xAF4518): b.eq     #0x11d52a5a8
+0x11D52A51C (file 0xAF451C): ubfx     x0, x4, #4, #4
+0x11D52A520 (file 0xAF4520): ubfx     x4, x4, #0, #4
+0x11D52A524 (file 0xAF4524): cmp      w5, #1
+0x11D52A528 (file 0xAF4528): csel     w4, w4, w0, ne
+0x11D52A52C (file 0xAF452C): strb     w4, [x1, #8]
+0x11D52A530 (file 0xAF4530): ubfx     x0, x3, #7, #1
+0x11D52A534 (file 0xAF4534): strb     w0, [x1, #9]
+0x11D52A538 (file 0xAF4538): ubfx     x3, x3, #4, #1
+0x11D52A53C (file 0xAF453C): strb     w3, [x1, #0xa]
+0x11D52A540 (file 0xAF4540): ldr      x0, [x6, #0x600]
+0x11D52A544 (file 0xAF4544): mov      x2, #0x18
+0x11D52A548 (file 0xAF4548): madd     x19, x19, x2, x0
+0x11D52A54C (file 0xAF454C): ldr      x0, [x19, #0x10]
+0x11D52A550 (file 0xAF4550): str      x0, [x1, #0x10]
+0x11D52A554 (file 0xAF4554): mov      w0, #0
+0x11D52A558 (file 0xAF4558): ldp      x19, x30, [sp], #0x10
+0x11D52A55C (file 0xAF455C): ret      
+0x11D52A560 (file 0xAF4560): adrp     x0, #0x11d52a000
+0x11D52A564 (file 0xAF4564): ldr      x0, [x0, #0x5e0]
+0x11D52A568 (file 0xAF4568): ldr      x0, [x0]
+0x11D52A56C (file 0xAF456C): ldrh     w0, [x0]
+0x11D52A570 (file 0xAF4570): tbz      w0, #3, #0x11d52a430
+0x11D52A574 (file 0xAF4574): bl       #0x11ca368dc
+0x11D52A578 (file 0xAF4578): mov      x1, x0
+0x11D52A57C (file 0xAF457C): cbz      x0, #0x11d52a430
+0x11D52A580 (file 0xAF4580): adrp     x0, #0x11d52a000
+0x11D52A584 (file 0xAF4584): ldr      x0, [x0, #0x5f0]
+0x11D52A588 (file 0xAF4588): blr      x1
+0x11D52A58C (file 0xAF458C): mov      w0, #1
+0x11D52A590 (file 0xAF4590): movk     w0, #0x50, lsl #16
+0x11D52A594 (file 0xAF4594): b        #0x11d52a438
+0x11D52A598 (file 0xAF4598): mov      x10, #0x2054
+0x11D52A59C (file 0xAF459C): add      x2, x2, x10
+0x11D52A5A0 (file 0xAF45A0): add      x0, x2, x0
+0x11D52A5A4 (file 0xAF45A4): b        #0x11d52a4a0
+0x11D52A5A8 (file 0xAF45A8): ubfx     x4, x4, #0xc, #4
+0x11D52A5AC (file 0xAF45AC): strb     w4, [x1, #8]
+0x11D52A5B0 (file 0xAF45B0): b        #0x11d52a530
+0x11D52A5B4 (file 0xAF45B4): ubfx     x4, x4, #8, #4
+0x11D52A5B8 (file 0xAF45B8): strb     w4, [x1, #8]
+0x11D52A5BC (file 0xAF45BC): b        #0x11d52a530
+0x11D52A5C0 (file 0xAF45C0): mov      x7, #0x203c
+0x11D52A5C4 (file 0xAF45C4): add      x2, x2, x7
+0x11D52A5C8 (file 0xAF45C8): add      x0, x2, x0
+0x11D52A5CC (file 0xAF45CC): b        #0x11d52a4a0
+0x11D52A5D0 (file 0xAF45D0): mov      x6, #0x204c
+0x11D52A5D4 (file 0xAF45D4): add      x2, x2, x6
+0x11D52A5D8 (file 0xAF45D8): add      x0, x2, x0
+0x11D52A5DC (file 0xAF45DC): b        #0x11d52a4a0
+0x11D52A5E0 (file 0xAF45E0): smlal    v16.2d, v11.2s, v11.s[3]
+0x11D52A5E4 (file 0xAF45E4): udf      #1
+
+#### 8. app I2C base table file 0x2179CC8
+  i2c[0] = 0xE005000
+  i2c[1] = 0xE005400
+  i2c[2] = 0xE005800
+  i2c[3] = 0xDFF7000
+  i3c table file 0x2179DA8: ['0xe007000', '0xdff7400']
+
+#### 9. peri_uart map & DD_UART_Open
+  app string near file 0x1E8BAB8: b'peri_uart_api_v11.c\x00\x00\x00\x00\x00\x14\x1c\x7f\x1e\x01\x00\x00\x00\x18\x1c\x7f\x1e\x01\x00\x00\x00'
+  map literal target file 0x2249000, first bytes 000102030405060708000000000000005045525552253032640000000000000050455255532530326400000000000000504552554400000053434f4a53454d00
+  as u8 : [0, 1, 2, 3, 4, 5, 6, 7, 8, 0, 0, 0, 0, 0, 0, 0, 80, 69, 82, 85, 82, 37, 48, 50, 100, 0, 0, 0, 0, 0, 0, 0]
+  as u32: [50462976, 117835012, 8, 0, 1431455056, 842016082, 100, 0]
+
+=== peri_uart map use site (file -0x40) file 0x2248FC0 VA 0x11EC7EFC0 ===
+0x11EC7EFC0 (file 0x2248FC0): saddl    v16.4s, v0.4h, v16.4h
+0x11EC7EFC4 (file 0x2248FC4): udf      #0
+0x11EC7EFC8 (file 0x2248FC8): saddl    v0.4s, v1.4h, v16.4h
+0x11EC7EFCC (file 0x2248FCC): udf      #0
+0x11EC7EFD0 (file 0x2248FD0): saddl    v16.4s, v1.4h, v16.4h
+0x11EC7EFD4 (file 0x2248FD4): udf      #0
+0x11EC7EFD8 (file 0x2248FD8): saddl    v0.4s, v2.4h, v16.4h
+0x11EC7EFDC (file 0x2248FDC): udf      #0
+0x11EC7EFE0 (file 0x2248FE0): saddl    v16.4s, v2.4h, v16.4h
+0x11EC7EFE4 (file 0x2248FE4): udf      #0
+0x11EC7EFE8 (file 0x2248FE8): saddl    v0.4s, v3.4h, v16.4h
+0x11EC7EFEC (file 0x2248FEC): udf      #0
+0x11EC7EFF0 (file 0x2248FF0): saddl    v16.4s, v3.4h, v16.4h
+0x11EC7EFF4 (file 0x2248FF4): udf      #0
+0x11EC7EFF8 (file 0x2248FF8): ld2      {v0.b, v1.b}[0], [x0], x0
+0x11EC7EFFC (file 0x2248FFC): udf      #0
+
+=== DD_UART_Open (VA 0x1_1D5316D0) file 0xAF56D0 VA 0x11D52B6D0 ===
+0x11D52B6D0 (file 0xAF56D0): b        #0x11d52b68c
+0x11D52B6D4 (file 0xAF56D4): mov      x2, #0x204c
+0x11D52B6D8 (file 0xAF56D8): add      x1, x1, x2
+0x11D52B6DC (file 0xAF56DC): adrp     x2, #0x11d52b000
+0x11D52B6E0 (file 0xAF56E0): ldr      x2, [x2, #0x738]
+0x11D52B6E4 (file 0xAF56E4): add      x1, x1, x2
+0x11D52B6E8 (file 0xAF56E8): b        #0x11d52b68c
+0x11D52B6EC (file 0xAF56EC): mov      x3, #0x203c
+0x11D52B6F0 (file 0xAF56F0): add      x1, x1, x3
+0x11D52B6F4 (file 0xAF56F4): adrp     x2, #0x11d52b000
+0x11D52B6F8 (file 0xAF56F8): ldr      x2, [x2, #0x738]
+0x11D52B6FC (file 0xAF56FC): add      x1, x1, x2
+0x11D52B700 (file 0xAF5700): b        #0x11d52b68c
+0x11D52B704 (file 0xAF5704): nop      
+0x11D52B708 (file 0xAF5708): smlal    v16.2d, v11.2s, v11.s[3]
+0x11D52B70C (file 0xAF570C): udf      #1
+
+#### 10. sub-Micon cmd/len checks: row file 0x934E38 (VA 0x1_1D36AE38) vs text 0x933038
+
+=== sub-micon cmd check region A (0x932F00..) file 0x932F00 VA 0x11D368F00 ===
+0x11D368F00 (file 0x932F00): add      w1, w0, #1
+0x11D368F04 (file 0x932F04): sdiv     w0, w2, w1
+0x11D368F08 (file 0x932F08): sxth     w0, w0
+0x11D368F0C (file 0x932F0C): ldr      x3, [x3, #0x8d0]
+0x11D368F10 (file 0x932F10): stp      w2, w1, [x3]
+0x11D368F14 (file 0x932F14): adrp     x3, #0x11d369000
+0x11D368F18 (file 0x932F18): ldr      x2, [x3, #0x8d8]
+0x11D368F1C (file 0x932F1C): ldp      w4, w1, [x2]
+0x11D368F20 (file 0x932F20): cmp      w1, #3
+0x11D368F24 (file 0x932F24): b.gt     #0x11d369378
+0x11D368F28 (file 0x932F28): add      x2, x2, w1, sxtw #1
+0x11D368F2C (file 0x932F2C): strh     w0, [x2, #8]
+0x11D368F30 (file 0x932F30): add      w0, w4, w0
+0x11D368F34 (file 0x932F34): add      w1, w1, #1
+0x11D368F38 (file 0x932F38): ldr      x2, [x3, #0x8d8]
+0x11D368F3C (file 0x932F3C): stp      w0, w1, [x2]
+0x11D368F40 (file 0x932F40): bl       #0x11ce7d7b0
+0x11D368F44 (file 0x932F44): cmp      w20, w0, uxth
+0x11D368F48 (file 0x932F48): b.hs     #0x11d369720
+0x11D368F4C (file 0x932F4C): ldr      x0, [x21, #0x8b8]
+0x11D368F50 (file 0x932F50): ldrh     w22, [x0]
+0x11D368F54 (file 0x932F54): ldr      x0, [x19, #0x870]
+0x11D368F58 (file 0x932F58): add      x0, x0, #8, lsl #12
+0x11D368F5C (file 0x932F5C): ldrh     w19, [x0, #0x1200]
+0x11D368F60 (file 0x932F60): ldrh     w20, [x0, #0x122c]
+0x11D368F64 (file 0x932F64): ldrh     w24, [x0, #0x1218]
+0x11D368F68 (file 0x932F68): ldrh     w23, [x0, #0x122e]
+0x11D368F6C (file 0x932F6C): bl       #0x11ce7d7b0
+0x11D368F70 (file 0x932F70): ubfx     w0, w0, #1, #0xf
+0x11D368F74 (file 0x932F74): cmp      w19, w0
+0x11D368F78 (file 0x932F78): b.hs     #0x11d3691dc
+0x11D368F7C (file 0x932F7C): movi     v0.2s, #0
+0x11D368F80 (file 0x932F80): adrp     x0, #0x11d369000
+0x11D368F84 (file 0x932F84): ldr      x0, [x0, #0x8e0]
+0x11D368F88 (file 0x932F88): mov      w19, #1
+0x11D368F8C (file 0x932F8C): str      d0, [x0]
+0x11D368F90 (file 0x932F90): adrp     x0, #0x11d369000
+0x11D368F94 (file 0x932F94): ldr      x0, [x0, #0x8e8]
+0x11D368F98 (file 0x932F98): str      d0, [x0]
+0x11D368F9C (file 0x932F9C): bl       #0x11ce7d7b0
+0x11D368FA0 (file 0x932FA0): ubfx     w0, w0, #1, #0xf
+0x11D368FA4 (file 0x932FA4): cmp      w20, w0
+0x11D368FA8 (file 0x932FA8): b.hs     #0x11d369118
+0x11D368FAC (file 0x932FAC): movi     v0.2s, #0
+0x11D368FB0 (file 0x932FB0): adrp     x0, #0x11d369000
+0x11D368FB4 (file 0x932FB4): ldr      x0, [x0, #0x8f0]
+0x11D368FB8 (file 0x932FB8): orr      w19, w19, #0x10
+0x11D368FBC (file 0x932FBC): and      w19, w19, #0xffff
+0x11D368FC0 (file 0x932FC0): str      d0, [x0]
+0x11D368FC4 (file 0x932FC4): adrp     x0, #0x11d369000
+0x11D368FC8 (file 0x932FC8): ldr      x0, [x0, #0x8f8]
+0x11D368FCC (file 0x932FCC): str      d0, [x0]
+0x11D368FD0 (file 0x932FD0): orr      w0, w19, #0x400
+0x11D368FD4 (file 0x932FD4): and      w0, w0, #0xffff
+0x11D368FD8 (file 0x932FD8): tst      w22, #6
+0x11D368FDC (file 0x932FDC): csel     w19, w0, w19, ne
+0x11D368FE0 (file 0x932FE0): orr      w0, w19, #0x800
+0x11D368FE4 (file 0x932FE4): and      w0, w0, #0xffff
+0x11D368FE8 (file 0x932FE8): mov      w1, #0x88
+0x11D368FEC (file 0x932FEC): tst      w19, w1
+0x11D368FF0 (file 0x932FF0): csel     w19, w0, w19, ne
+0x11D368FF4 (file 0x932FF4): bl       #0x11d1a5850
+0x11D368FF8 (file 0x932FF8): orr      w1, w19, #0x200
+0x11D368FFC (file 0x932FFC): and      w1, w1, #0xffff
+0x11D369000 (file 0x933000): tst      w0, #0xff
+0x11D369004 (file 0x933004): csel     w19, w1, w19, ne
+0x11D369008 (file 0x933008): adrp     x0, #0x11d369000
+0x11D36900C (file 0x93300C): ldr      x20, [x0, #0x900]
+0x11D369010 (file 0x933010): ldrh     w0, [x20]
+0x11D369014 (file 0x933014): cmp      w0, w19
+0x11D369018 (file 0x933018): b.eq     #0x11d369038
+0x11D36901C (file 0x93301C): adrp     x0, #0x11d369000
+0x11D369020 (file 0x933020): ldr      x0, [x0, #0x908]
+0x11D369024 (file 0x933024): strb     w19, [x0, #0x208]
+0x11D369028 (file 0x933028): ubfx     x1, x19, #8, #0x10
+0x11D36902C (file 0x93302C): strb     w1, [x0, #0x209]
+0x11D369030 (file 0x933030): bl       #0x11cf8a180
+0x11D369034 (file 0x933034): strh     w19, [x20]
+0x11D369038 (file 0x933038): ldr      x0, [x21, #0x8b8]
+0x11D36903C (file 0x93303C): ldrh     w0, [x0]
+0x11D369040 (file 0x933040): tst      w0, #6
+0x11D369044 (file 0x933044): b.eq     #0x11d3691b8
+0x11D369048 (file 0x933048): tbz      w0, #3, #0x11d36941c
+0x11D36904C (file 0x93304C): adrp     x0, #0x11d369000
+0x11D369050 (file 0x933050): ldr      x0, [x0, #0x910]
+0x11D369054 (file 0x933054): ldrh     w19, [x0]
+0x11D369058 (file 0x933058): bl       #0x11d124440
+0x11D36905C (file 0x93305C): tst      w0, #0xff
+0x11D369060 (file 0x933060): b.eq     #0x11d3696c4
+0x11D369064 (file 0x933064): adrp     x0, #0x11d369000
+0x11D369068 (file 0x933068): ldr      x0, [x0, #0x918]
+0x11D36906C (file 0x93306C): ldr      w1, [x0]
+0x11D369070 (file 0x933070): cmp      w1, #1
+0x11D369074 (file 0x933074): b.hi     #0x11d36943c
+0x11D369078 (file 0x933078): tbz      w19, #0, #0x11d36943c
+0x11D36907C (file 0x93307C): mov      w1, #2
+0x11D369080 (file 0x933080): str      w1, [x0]
+0x11D369084 (file 0x933084): mov      w0, #0xc00
+0x11D369088 (file 0x933088): bl       #0x11d367cb0
+0x11D36908C (file 0x93308C): ldp      x21, x22, [sp, #0x10]
+0x11D369090 (file 0x933090): ldp      x23, x24, [sp, #0x20]
+0x11D369094 (file 0x933094): bl       #0x11d367c10
+0x11D369098 (file 0x933098): ldr      x30, [sp, #0x30]
+0x11D36909C (file 0x93309C): ldp      x19, x20, [sp], #0x50
+0x11D3690A0 (file 0x9330A0): ret      
+0x11D3690A4 (file 0x9330A4): mov      x3, #0
+0x11D3690A8 (file 0x9330A8): mov      x2, #0
+0x11D3690AC (file 0x9330AC): mov      w1, #0
+0x11D3690B0 (file 0x9330B0): mov      x0, #0
+0x11D3690B4 (file 0x9330B4): bl       #0x11d366c80
+0x11D3690B8 (file 0x9330B8): bl       #0x11d368740
+0x11D3690BC (file 0x9330BC): bl       #0x11d367c10
+0x11D3690C0 (file 0x9330C0): ldr      x30, [sp, #0x30]
+0x11D3690C4 (file 0x9330C4): ldp      x19, x20, [sp], #0x50
+0x11D3690C8 (file 0x9330C8): ret      
+0x11D3690CC (file 0x9330CC): bl       #0x11d365e00
+0x11D3690D0 (file 0x9330D0): adrp     x20, #0x11d369000
+0x11D3690D4 (file 0x9330D4): ldr      x1, [x20, #0x848]
+0x11D3690D8 (file 0x9330D8): ldrb     w0, [x1]
+0x11D3690DC (file 0x9330DC): cmp      w0, #1
+0x11D3690E0 (file 0x9330E0): b.eq     #0x11d369518
+0x11D3690E4 (file 0x9330E4): cbz      w0, #0x11d3694e8
+0x11D3690E8 (file 0x9330E8): cmp      w0, #2
+0x11D3690EC (file 0x9330EC): b.eq     #0x11d369728
+0x11D3690F0 (file 0x9330F0): cmp      w0, #3
+0x11D3690F4 (file 0x9330F4): b.eq     #0x11d369670
+0x11D3690F8 (file 0x9330F8): adrp     x22, #0x11d369000
+0x11D3690FC (file 0x9330FC): cmp      w0, #0xa
+0x11D369100 (file 0x933100): b.hi     #0x11d369540
+0x11D369104 (file 0x933104): add      w0, w0, #1
+0x11D369108 (file 0x933108): strb     w0, [x1]
+0x11D36910C (file 0x93310C): adrp     x22, #0x11d369000
+0x11D369110 (file 0x933110): adrp     x19, #0x11d369000
+0x11D369114 (file 0x933114): b        #0x11d369550
+0x11D369118 (file 0x933118): sxth     w20, w20
+0x11D36911C (file 0x93311C): adrp     x2, #0x11d369000
+0x11D369120 (file 0x933120): ldr      x1, [x2, #0x8f0]
+0x11D369124 (file 0x933124): ldp      w3, w0, [x1]
+0x11D369128 (file 0x933128): cmp      w0, #0xf
+0x11D36912C (file 0x93312C): b.gt     #0x11d3694b4
+0x11D369130 (file 0x933130): add      x1, x1, w0, sxtw #1
+0x11D369134 (file 0x933134): strh     w20, [x1, #8]
+0x11D369138 (file 0x933138): add      w20, w3, w20
+0x11D36913C (file 0x93313C): add      w1, w0, #1
+0x11D369140 (file 0x933140): sdiv     w0, w20, w1
+0x11D369144 (file 0x933144): sxth     w0, w0
+0x11D369148 (file 0x933148): ldr      x2, [x2, #0x8f0]
+0x11D36914C (file 0x93314C): stp      w20, w1, [x2]
+0x11D369150 (file 0x933150): adrp     x3, #0x11d369000
+0x11D369154 (file 0x933154): ldr      x2, [x3, #0x8f8]
+0x11D369158 (file 0x933158): ldp      w4, w1, [x2]
+0x11D36915C (file 0x93315C): cmp      w1, #0xf
+0x11D369160 (file 0x933160): b.gt     #0x11d369480
+0x11D369164 (file 0x933164): add      x2, x2, w1, sxtw #1
+0x11D369168 (file 0x933168): strh     w0, [x2, #8]
+0x11D36916C (file 0x93316C): add      w0, w0, w4
+0x11D369170 (file 0x933170): add      w1, w1, #1
+0x11D369174 (file 0x933174): sdiv     w2, w0, w1
+0x11D369178 (file 0x933178): sxth     w2, w2
+0x11D36917C (file 0x93317C): ldr      x3, [x3, #0x8f8]
+0x11D369180 (file 0x933180): stp      w0, w1, [x3]
+0x11D369184 (file 0x933184): and      w0, w2, #0xffff
+0x11D369188 (file 0x933188): adrp     x1, #0x11d369000
+0x11D36918C (file 0x93318C): ldr      x1, [x1, #0x868]
+0x11D369190 (file 0x933190): add      x1, x1, #0x18, lsl #12
+0x11D369194 (file 0x933194): ldrh     w2, [x1, #0x1804]
+0x11D369198 (file 0x933198): cmp      w2, w23
+0x11D36919C (file 0x93319C): b.hi     #0x11d369454
+0x11D3691A0 (file 0x9331A0): ldrh     w2, [x1, #0x1802]
+0x11D3691A4 (file 0x9331A4): orr      w1, w19, #0x40
+0x11D3691A8 (file 0x9331A8): and      w1, w1, #0xffff
+0x11D3691AC (file 0x9331AC): cmp      w2, w0
+0x11D3691B0 (file 0x9331B0): csel     w19, w1, w19, ls
+0x11D3691B4 (file 0x9331B4): b        #0x11d368fd0
+0x11D3691B8 (file 0x9331B8): adrp     x0, #0x11d369000
+0x11D3691BC (file 0x9331BC): ldr      x0, [x0, #0x918]
+0x11D3691C0 (file 0x9331C0): str      wzr, [x0]
+0x11D3691C4 (file 0x9331C4): ldp      x21, x22, [sp, #0x10]
+0x11D3691C8 (file 0x9331C8): ldp      x23, x24, [sp, #0x20]
+0x11D3691CC (file 0x9331CC): bl       #0x11d367c10
+0x11D3691D0 (file 0x9331D0): ldr      x30, [sp, #0x30]
+0x11D3691D4 (file 0x9331D4): ldp      x19, x20, [sp], #0x50
+0x11D3691D8 (file 0x9331D8): ret      
+0x11D3691DC (file 0x9331DC): sxth     w19, w19
+0x11D3691E0 (file 0x9331E0): adrp     x2, #0x11d369000
+0x11D3691E4 (file 0x9331E4): ldr      x1, [x2, #0x8e0]
+0x11D3691E8 (file 0x9331E8): ldp      w3, w0, [x1]
+0x11D3691EC (file 0x9331EC): cmp      w0, #0xf
+0x11D3691F0 (file 0x9331F0): b.gt     #0x11d369344
+0x11D3691F4 (file 0x9331F4): add      x1, x1, w0, sxtw #1
+0x11D3691F8 (file 0x9331F8): strh     w19, [x1, #8]
+0x11D3691FC (file 0x9331FC): add      w19, w3, w19
+0x11D369200 (file 0x933200): add      w1, w0, #1
+0x11D369204 (file 0x933204): sdiv     w0, w19, w1
+0x11D369208 (file 0x933208): sxth     w0, w0
+0x11D36920C (file 0x93320C): ldr      x2, [x2, #0x8e0]
+0x11D369210 (file 0x933210): stp      w19, w1, [x2]
+0x11D369214 (file 0x933214): adrp     x3, #0x11d369000
+0x11D369218 (file 0x933218): ldr      x2, [x3, #0x8e8]
+0x11D36921C (file 0x93321C): ldp      w4, w1, [x2]
+
+=== sub-micon row region B (0x934D00..) file 0x934D00 VA 0x11D36AD00 ===
+0x11D36AD00 (file 0x934D00): ldr      w0, [sp, #0x1c]
+0x11D36AD04 (file 0x934D04): cmp      w0, #2
+0x11D36AD08 (file 0x934D08): adrp     x0, #0x11d36a000
+0x11D36AD0C (file 0x934D0C): ldr      x1, [x0, #0xd50]
+0x11D36AD10 (file 0x934D10): cset     w0, ne
+0x11D36AD14 (file 0x934D14): bl       #0x11d3c1440
+0x11D36AD18 (file 0x934D18): mov      w0, #1
+0x11D36AD1C (file 0x934D1C): str      w0, [x19]
+0x11D36AD20 (file 0x934D20): ldp      x19, x30, [sp], #0x20
+0x11D36AD24 (file 0x934D24): ret      
+0x11D36AD28 (file 0x934D28): adrp     x0, #0x11d36a000
+0x11D36AD2C (file 0x934D2C): ldr      x0, [x0, #0xd70]
+0x11D36AD30 (file 0x934D30): ldrb     w0, [x0]
+0x11D36AD34 (file 0x934D34): cbz      w0, #0x11d36ac94
+0x11D36AD38 (file 0x934D38): b        #0x11d36ac78
+0x11D36AD3C (file 0x934D3C): nop      
+0x11D36AD40 (file 0x934D40): b        #0x119e55ce0
+0x11D36AD44 (file 0x934D44): udf      #1
+0x11D36AD48 (file 0x934D48): smlsl    v24.2d, v6.2s, v6.s[1]
+0x11D36AD4C (file 0x934D4C): udf      #1
+-- cmp #0xc / cmp #8 instructions in 0x930000..0x936000:
+  file 0x930AC8 VA 0x11D366AC8: cmp w4,#0x8
+  file 0x9314D4 VA 0x11D3674D4: cmp w0,#0xC
+  file 0x933C60 VA 0x11D369C60: cmp w2,#0x8
+  file 0x93503C VA 0x11D36B03C: cmp w20,#0xC
+  file 0x935068 VA 0x11D36B068: cmp w0,#0x8
+
+#### 11. app RTC string / literal
+  file 0x20B8A80 = b'Sub Micon RTC Error\x00\x00\x00\x00\x00\x1f\x1c\x1f\x1e\x1f\x1e\x1f\x1f\x1e\x1f\x1e\x1f\x18\x04\x04\x04'
+  literal at file 0x9577A0 = 0x11EAEEA80 -> file 0x20B8A80
+  at target: b'Sub Micon RTC Error\x00\x00\x00\x00\x00\x1f\x1c\x1f\x1e\x1f\x1e\x1f\x1f\x1e\x1f\x1e\x1f\x18\x04\x04\x04'
+
+#### 12. 32 PD name table: file 0x1D2D258, pointer array file 0x114A8A0
+  PD0  ptr-file 0x114A8A0  PD0  SDRAM0/1-PHY
+  PD1  ptr-file 0x114A8A8  PD1  SDRAM2/3-PHY
+  PD2  ptr-file 0x114A8B0  PD2  Reserved
+  PD3  ptr-file 0x114A8B8  PD3  LTM1, TDNR1
+  PD4  ptr-file 0x114A8C0  PD4  B2B0(ELF)
+  PD5  ptr-file 0x114A8C8  PD5  SRO1, B2B1, B2R1
+  PD6  ptr-file 0x114A8D0  PD6  Reserved
+  PD7  ptr-file 0x114A8D8  PD7  Reserved
+  PD8  ptr-file 0x114A8E0  PD8  B2B1(ELF)
+  PD9  ptr-file 0x114A8E8  PD9  STAT_SRD
+  PD10 ptr-file 0x114A8F0  PD10 IPU_DCE0/1
+  PD11 ptr-file 0x114A8F8  PD11 Reserved
+  PD12 ptr-file 0x114A900  PD12 R2Y1
+  PD13 ptr-file 0x114A908  PD13 Reserved
+  PD14 ptr-file 0x114A910  PD14 RAW
+  PD15 ptr-file 0x114A918  PD15 HDR
+  PD16 ptr-file 0x114A920  PD16 Bayer-Comp.Decomp
+  PD17 ptr-file 0x114A928  PD17 Reserved
+  PD18 ptr-file 0x114A930  PD18 Reserved
+  PD19 ptr-file 0x114A938  PD19 Reserved
+  PD20 ptr-file 0x114A940  PD20 DISP_CORE1
+  PD21 ptr-file 0x114A948  PD21 HEVC_AVC0
+  PD22 ptr-file 0x114A950  PD22 HEVC_AVC1
+  PD23 ptr-file 0x114A958  PD23 HEVC_AVC2
+  PD24 ptr-file 0x114A960  PD24 TIGA
+  PD25 ptr-file 0x114A968  PD25 DSP-XM6 CH0
+  PD26 ptr-file 0x114A970  PD26 DSP-XM6 CH1
+  PD27 ptr-file 0x114A978  PD27 CNN
+  PD28 ptr-file 0x114A980  PD28 Codec Decomp1
+  PD29 ptr-file 0x114A988  PD29 Codec Decomp2
+  PD30 ptr-file 0x114A990  PD30 Reserved
+  PD31 ptr-file 0x114A998  PD31 Reserved
+
+#### 13. CLK gate table from 08b clock_extract.json
+  top keys: ['t1_entries', 't2_entries', 'clkstop_entries_seen', 'gates', 'ccu_other', 'syswin_other', 't2']
+
+#### 14. DTB / kernel negative check
+  dts lines matching pmic|regulator: []
+  dts i2c nodes: ['i2c@e005000 {', 'i2c@e005400 {', 'i2c@e005800 {']
+  i2c@e005000 status line context:
+    ['        i2c@e005000 {', '            compatible = "socionext,m20v-i2c";', '            reg = <0x0 0xe005000 0x0 0x400>;', '            interrupts = <0x0 0xec 0x4>;', '            clocks = <0x5 0x24>;', '            clock-frequency = <0x186a0>;']
+  kallsyms rows: 72707
+  pmic symbol hits: 0 []

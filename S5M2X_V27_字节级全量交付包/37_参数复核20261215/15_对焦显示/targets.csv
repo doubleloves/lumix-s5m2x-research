@@ -1,0 +1,124 @@
+﻿rid,module,offset,topic
+MED2-0374,app,0x97E190,VdOut表值与读取宽度
+LENS-0046,app,0x7A7FF0,镜头能力记录
+LENS-0047,app,0x7A80B0,镜头能力记录
+LENS-0048,app,0x7A8170,镜头能力记录
+LENS-0049,app,0x7A83B0,镜头能力记录
+LENS-0050,app,0x7A85D0,镜头能力记录
+LENS-0051,app,0x7A86C0,镜头能力记录
+LENS-0052,app,0x7A8780,镜头能力记录
+LENS-0053,app,0x7A8840,镜头能力记录
+LENS-0054,app,0x7A8900,镜头能力记录
+LENS-0055,app,0x7A8A80,镜头能力记录
+LENS-0056,app,0x7A8B40,镜头能力记录
+LENS-0057,app,0x7A8C00,镜头能力记录
+LENS-0058,app,0x7A8F40,镜头能力记录
+LENS-0059,app,0x7A9000,镜头能力记录
+LENS-0060,app,0x7A9640,镜头能力记录
+LENS-0061,app,0x7A9890,镜头能力记录
+LENS-0062,app,0x7A9A10,镜头能力记录
+LENS-0063,app,0x7A9B90,镜头能力记录
+LENS-0064,app,0x7A9C50,镜头能力记录
+LENS-0065,app,0x7AA400,镜头能力记录
+LENS-0066,app,0x7AA570,镜头能力记录
+LENS-0067,app,0x7AA6B0,镜头能力记录
+LENS-0068,app,0x7AA790,镜头能力记录
+AWB2-0003,app,0x434FE0,AWB 曲线消费者 A=f(B)
+AWB2-0003,app,0x4CE910,AWB 曲线消费者 A=f(B)
+AWB2-0004,app,0x435240,AWB 曲线消费者 mired=g(B)
+AWB2-0005,app,0x4353A0,mired→Kelvin 换算
+AWB2-0006,app,0x435440,Kelvin 量化到 100K
+AWB2-0007,app,0x4356B0,temp[2] 白点定位与 tint 估计
+AWB2-0008,app,0x435AC0,temp 对 → 双增益仿射映射
+AWB2-0008,app,0x4CEA10,temp 对 → 双增益仿射映射
+AWB2-0009,app,0x4406A0,AWB 增益输出
+AWB2-0010,app,0x43C7D0,AWB 控制主函数
+AWB2-0010,app,0x435960,AWB 控制主函数
+AWB2-0031,app,0x43CC20,Awb_Ctrl_CalcAutoWhiteBalance 起点
+AWB2-0032,app,0x43B6C0,AWB_Conv_SetTemp 与 temp 写回
+AWB2-0040,app,0xE892D0,R2Y 寄存器镜像块布局
+AWB2-0041,app,0x587B00,WBGA 32 位寄存器装两路 16 位增益
+AWB2-0042,app,0xEC6EF0,R2Y 提交函数（36 段冲刷）
+AWB2-0043,app,0xEC7580,R2Y 段调度表
+AWB2-0050,pb1,0x1040,postboot1 LOAD 头
+AWB2-0055,pb1,0x1A9D70,闪烁错误消息目录
+AWB2-0058,pb1,0x1A9714,ucFlickerRd 字段名与序号
+AWB2-0061,pb1,0x1A82C0,ucFlickerRd setter
+AWB2-0064,app,0x4FDCD0,闪烁检测消费者
+AFLENS-0001,app,0x38AA80,AF/镜头
+AFLENS-0005,app,0x356AC0,AF/镜头
+AFLENS-0007,app,0x374450,AF/镜头
+AFLENS-0024,app,0x1005370,AF/镜头
+AFLENS-0025,app,0x7486B0,AF/镜头
+AFLENS-0025,app,0x749230,AF/镜头
+AFLENS-0032,app,0x382C70,AF/镜头
+AFLENS-0033,app,0x382CF0,AF/镜头
+AFLENS-0033,app,0x389390,AF/镜头
+AFLENS-0034,app,0x7A32F0,AF/镜头
+LENS-0003,app,0x748540,镜头 CMD16
+LENS-0003,app,0x748870,镜头 CMD16
+LENS-0012,app,0x748350,镜头 CMD16
+LENS-0015,app,0x7A27C0,镜头 CMD16
+LENS-0015,app,0x77A9A0,镜头 CMD16
+AF4-0001,app,0x37AF10,AF 模块/上下文对象
+AF4-0005,app,0x38DEF0,AF 模块/上下文对象
+AF4-0005,app,0x38E1C0,AF 模块/上下文对象
+AF4-0006,app,0x33F920,AF 模块/上下文对象
+AF4-0006,app,0x3408B0,AF 模块/上下文对象
+AF4-0006,app,0x33F7F0,AF 模块/上下文对象
+AF4-0011,app,0x38A020,AF 模块/上下文对象
+AF4-0023,app,0xA13770,PDAF 输入 CE/SRO/PAS
+AF4-0023,app,0xA1DE20,PDAF 输入 CE/SRO/PAS
+AF4-0039,app,0x379AE0,PD 快照与帧环
+AF4-0042,app,0x37DCD0,PD 快照与帧环
+AF4-0047,app,0x385CE0,PD 快照与帧环
+AF4-0103,app,0x836AE0,DFD 调度与残差
+AF4-0114,app,0x340AC0,DFD 调度与残差
+AF4-0118,app,0xCF3C20,DFD 调度与残差
+AF4-0118,app,0xCF48C0,DFD 调度与残差
+AF4-0130,app,0x388310,AF 状态机/执行器
+AF4-0137,app,0x3915B0,AI 主体与 13×5
+AF4-0180,app,0x379730,PD 快照与帧环
+AF4-0268,app,0x434F20,AWB 色温表/增益
+AF4-0334,app,0x937050,未决/方法
+AF4-0337,app,0x37DC50,未决/方法
+AF4-0337,app,0x37DE40,未决/方法
+AF-0009,app,0x376940,AF 任务 IAFPTSK
+AF-0013,app,0xACDFB0,AE 测光
+AF3-0024,app,0x37BF50,AE/AWB 与 PDAF 表
+AF5-0022,app,0x7F3D50,镜头协议 CSIO8
+AF5-0029,app,0x89AD40,未决
+AWB2-0020,app,0x434070,AWB adjust 层（awb_adjust.c）
+AWB2-0022,app,0x437440,AWB BM 层（awb_bm.c / awb_bm_task.c）
+AWB2-0023,app,0x43A838,AWB calc 层（awb_calc.c）
+AWB2-0027,app,0x442560,AWB limit 层（awb_limit.c）
+AWB2-0028,app,0x442BC0,AWB main 层（awb_main.c）
+AWB2-0029,app,0x444058,AWB merge_bm 层（awb_merge_bm.c）
+AWB2-0030,app,0x4452E0,AWB preset/whiteset/smoothing 层
+AF-0710,app,0x43F2C0,AWB 控制局部解码
+AF-0751,app,0xACE930,AWB/AE 统计驱动局部解码
+AF-0752,app,0xACEBC0,AWB/AE 统计驱动局部解码
+AF-0753,app,0xACECC0,AWB/AE 统计驱动局部解码
+AF4-0044,app,0x37C400,PD 快照与帧环局部解码
+AF4-0098,app,0x346AC0,相位/散焦/镜头驱动局部解码
+AF4-0101,app,0x7989E0,相位/散焦/镜头驱动局部解码
+AF4-0113,app,0x340A00,DFD 调度与残差局部解码
+AF4-0116,app,0x374BD0,DFD 调度与残差局部解码
+AF4-0119,app,0x33ABB0,DFD 调度与残差局部解码
+AF4-0132,app,0xBD29C0,AI 主体与 13×5局部解码
+AF4-0133,app,0x6FFC50,AI 主体与 13×5局部解码
+AF4-0144,app,0x374770,DFD 调度与残差局部解码
+AF4-0150,app,0x389010,相位/散焦/镜头驱动局部解码
+AF4-0155,app,0x37D310,PD 快照与帧环局部解码
+AF4-0158,app,0x3843B0,相位/散焦/镜头驱动局部解码
+AF4-0160,app,0x37F4E0,相位/散焦/镜头驱动局部解码
+AF4-0167,app,0x32A2D0,AF 状态机/执行器局部解码
+AF4-0168,app,0x325E90,AF 状态机/执行器局部解码
+AF4-0170,app,0x391E30,AI 主体与 13×5局部解码
+AF4-0171,app,0x393FE4,AI 主体与 13×5局部解码
+AF4-0173,app,0x31F630,PDAF 输入 CE/SRO/PAS局部解码
+AF4-0174,app,0x5CC650,PDAF 输入 CE/SRO/PAS局部解码
+AF4-0176,app,0xA23B40,PDAF 输入 CE/SRO/PAS局部解码
+AF4-0177,app,0xA9FD50,PDAF 输入 CE/SRO/PAS局部解码
+AF4-0279,app,0xABA190,镜头协议帧局部解码
+AF4-0280,app,0xAE8490,镜头协议帧局部解码

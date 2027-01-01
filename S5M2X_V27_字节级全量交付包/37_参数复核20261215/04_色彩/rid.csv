@@ -1,0 +1,971 @@
+rid,test,result,detail,source
+CBIND-0019,追踪上游返回值、混合函数和跨组件指针,限定,0x440070→0x4435C0 分段表 file 0x1CFFF10。输入987/1712/2054/2149/2183/2294对应107/256/512/714/848/1387。5个输入来自AWB B，1712为app常量。不能直接标成K。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CBIND-0021,小端解表与字段逐值核对,限定,0x9929B0 读源+0xAE8的32位值，下一条只取低字节给R2Y+0x1CE。同偏移的另一个全局副本不能混为来源。,work/compress_pr_app.bin
+CBIND-0022,小端解表与字段逐值核对,差异,B全零18行，7/15非零。输入5个锚点来自AWB B列，原文仅凭B稀疏排斥WB关联缺依据。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CBIND-0023,追踪上游返回值、混合函数和跨组件指针,限定,0x440070→0x4435C0 分段表 file 0x1CFFF10。输入987/1712/2054/2149/2183/2294对应107/256/512/714/848/1387。5个输入来自AWB B，1712为app常量。不能直接标成K。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CBIND-0024,小端解表与字段逐值核对,吻合,20条名称表含VLOG=10、VLOGL=11、2100HLG=48、2100HLGF=34，末项46。,work/compress_pr_app.bin
+CBIND-0025,小端解表与字段逐值核对,限定,0x9929B0 读源+0xAE8的32位值，下一条只取低字节给R2Y+0x1CE。同偏移的另一个全局副本不能混为来源。,work/compress_pr_app.bin
+CBIND-0034,小端解表与字段逐值核对,吻合,"逐条1060 B比较，重复簇 [[10, 11, 13, 14], [5, 16], [6, 17], [7, 15]]",work/compress_pr_app.bin
+CCT-0001,小端解表与字段逐值核对,吻合,(0x1D13800−0x1D0D1A0)/208=126。每条 X/Y 各49个u16，偏移12/110，Y非降且57种。,work/compress_pr_app.bin
+CCT-0002,小端解表与字段逐值核对,差异,0x1D0B618=VA 0x11E741618，95×72 B，760槽中的241个非零指针均落在记录首，覆盖126条。主表称237，少4。,work/compress_pr_app.bin
+CCT-0003,小端解表与字段逐值核对,吻合,rec109 @0x1D12A30，sha16 f36a5875b1fb09f9。X 前6=0 8 12 16 20 26 至16383，Y 前6=0 42 63 81 97 117 至771。,work/compress_pr_app.bin
+CCT-0004,小端解表与字段逐值核对,吻合,0x827AF8 的u64指向0x11E749800，file 0x1D13800，20×1060 B 到0x1D18AD0。,work/compress_pr_app.bin
+CCT-0005,小端解表与字段逐值核对,吻合,style7 CC2A @0x1D158FC，B同值，Q9 540 -39 11 -20 591 -59 32 -306 786。,work/compress_pr_app.bin
+CCT-0006,小端解表与字段逐值核对,限定,+2起24个s16共48 B，+0x32起进入BT.601常量，0x40 B不等于24系数净长。,work/compress_pr_app.bin
+CCT-0007,小端解表与字段逐值核对,吻合,0x1D0B5D0 连续18个u32，值 9 9 9 18 10 16 18 11 12 13 13 18 18 14 15 16 18 18。18的用途需结合选择器。,work/compress_pr_app.bin
+CCT-0008,小端解表与字段逐值核对,吻合,file 0x827BD0 的36个u64按12组三平面解析，各组内间距0x4CC4。,work/compress_pr_app.bin
+CCT-0009,小端解表与字段逐值核对,限定,36×4913×4净长0xACB90，连续跨度0xACBBC，组间11处各4 B间隙。若按净长连续切会丢末44 B。,work/compress_pr_app.bin
+CCT-0010,小端解表与字段逐值核对,吻合,id7平面偏移 0x1F30520 0x1F351E4 0x1F39EA8，三平面共58956 B。,work/compress_pr_app.bin
+CCT-0011,小端解表与字段逐值核对,限定,0x1E8F8A0 32项，0..59151，sha16=e7b658fb6f2e88c4。32个u16打包为16个word。,work/compress_pr_app.bin
+CCT-0012,小端解表与字段逐值核对,吻合,0x1E2F8A0 16项，738..1413，sha16=08b9b2114be8c43b。旧处为16个小整数。,work/compress_pr_app.bin
+CCT-0013,小端解表与字段逐值核对,限定,RTOS +0x135230 257个u16，0..16383，514 B。只复核静态。,work/unpacked/rtos/rtos.bin
+CCT-0014,小端解表与字段逐值核对,限定,RTOS +0x135860 257个u16，0..3996，514 B。只复核静态。,work/unpacked/rtos/rtos.bin
+CCT-0015,小端解表与字段逐值核对,吻合,27对指针逐个落至eep+0x300+i×4及+2。温度 1800..11500 K，A 1158..2602，B 799..2294。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CCT-0016,小端解表与字段逐值核对,吻合,27对指针逐个落至eep+0x300+i×4及+2。温度 1800..11500 K，A 1158..2602，B 799..2294。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CCT-0017,小端解表与字段逐值核对,吻合,0x135A90/1362A0各513个u32含末点68160，2052 B同哈希52d542935d2c6e31。,work/unpacked/rtos/rtos.bin
+CNRM-0001,增益键、记录边界与字段复算,吻合,V27 eep 131072 B sha16=43a58802a3a37536,analysis/comps/18_eep_fix.bin
+CNRM-0002,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0003,增益键、记录边界与字段复算,限定,普通0xC800窗，sha16=89ecfd6914b10064。7条主记录MC首阈=512 512 512 768 1023 1023 1023。固定记录偏移与VLog不对称。,analysis/comps/18_eep_fix.bin
+CNRM-0004,增益键、记录边界与字段复算,限定,0x801C10入口，0x801C2C读取s16增益+0x1FA，u32模式+0xA74以掩码排出0/8，+9是另一标记。未把模式编号映射为产品规格。,work/compress_pr_app.bin
+CNRM-0005,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0006,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0007,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0008,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0009,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0010,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0011,增益键、记录边界与字段复算,限定,key为增益键，ISO估计=100×2^(key/256)。VLog主表与t0..7共键，683/1365/1366约635.53/4028.11/4039.03。t8从341起。,analysis/comps/18_eep_fix.bin
+CNRM-0012,增益键、记录边界与字段复算,吻合,0xD800 71个u16与证据数组逐值比较，key=683，约ISO635.534，MC色1023 768 512 256，LC色1023 480 120 60，sha16=826969a9af7d7aaa。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0013,增益键、记录边界与字段复算,吻合,0xD88E 71个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=32994f7ad03c93eb。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0014,增益键、记录边界与字段复算,吻合,0xD91C 71个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色1023 768 512 256，LC色1023 480 120 60，sha16=5ac30c081010ada5。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0015,增益键、记录边界与字段复算,吻合,0xD9AA 71个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色1023 768 512 256，LC色1023 480 120 60，sha16=b239ef54a64f6f1a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0016,增益键、记录边界与字段复算,吻合,0xDA38 71个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色1023 768 512 256，LC色1023 480 120 60，sha16=41c6ea53e9fc384d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0017,增益键、记录边界与字段复算,吻合,0xDAC6 71个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3aa0fe4363e17611。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0018,增益键、记录边界与字段复算,吻合,0xDB54 71个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色1023 768 512 256，LC色1023 480 120 60，sha16=ae1c96997de0aff2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0019,增益键、记录边界与字段复算,吻合,"t0 [0xDBE2,0xDD16) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0020,增益键、记录边界与字段复算,吻合,0xDBE2 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色1023 768 512 256，LC色1023 480 120 60，sha16=e1a5e07e3dd9192a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0021,增益键、记录边界与字段复算,吻合,0xDC0E 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3bebc49811ed3682。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0022,增益键、记录边界与字段复算,吻合,0xDC3A 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色1023 768 512 256，LC色1023 480 120 60，sha16=48e357790c7ea964。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0023,增益键、记录边界与字段复算,吻合,0xDC66 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色1023 768 512 256，LC色1023 480 120 60，sha16=5bcd3ffebf7a418d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0024,增益键、记录边界与字段复算,吻合,0xDC92 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色1023 768 512 256，LC色1023 480 120 60，sha16=24a492413cde3bb4。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0025,增益键、记录边界与字段复算,吻合,0xDCBE 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色1023 768 512 256，LC色1023 480 120 60，sha16=61e498101bb37f7a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0026,增益键、记录边界与字段复算,吻合,0xDCEA 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色1023 768 512 256，LC色1023 480 120 60，sha16=f503543f3f468e9a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0027,增益键、记录边界与字段复算,吻合,"t1 [0xDD16,0xDE4A) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0028,增益键、记录边界与字段复算,吻合,0xDD16 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色1023 768 512 256，LC色1023 480 120 60，sha16=e1a5e07e3dd9192a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0029,增益键、记录边界与字段复算,吻合,0xDD42 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3bebc49811ed3682。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0030,增益键、记录边界与字段复算,吻合,0xDD6E 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色1023 768 512 256，LC色1023 480 120 60，sha16=48e357790c7ea964。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0031,增益键、记录边界与字段复算,吻合,0xDD9A 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色1023 768 512 256，LC色1023 480 120 60，sha16=5bcd3ffebf7a418d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0032,增益键、记录边界与字段复算,吻合,0xDDC6 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色1023 768 512 256，LC色1023 480 120 60，sha16=24a492413cde3bb4。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0033,增益键、记录边界与字段复算,吻合,0xDDF2 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色1023 768 512 256，LC色1023 480 120 60，sha16=61e498101bb37f7a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0034,增益键、记录边界与字段复算,吻合,0xDE1E 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色1023 768 512 256，LC色1023 480 120 60，sha16=f503543f3f468e9a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0035,增益键、记录边界与字段复算,吻合,"t2 [0xDE4A,0xDF7E) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0036,增益键、记录边界与字段复算,吻合,0xDE4A 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色1023 768 512 256，LC色1023 480 120 60，sha16=e1a5e07e3dd9192a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0037,增益键、记录边界与字段复算,吻合,0xDE76 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3bebc49811ed3682。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0038,增益键、记录边界与字段复算,吻合,0xDEA2 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色1023 768 512 256，LC色1023 480 120 60，sha16=48e357790c7ea964。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0039,增益键、记录边界与字段复算,吻合,0xDECE 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色1023 768 512 256，LC色1023 480 120 60，sha16=5bcd3ffebf7a418d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0040,增益键、记录边界与字段复算,吻合,0xDEFA 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色1023 768 512 256，LC色1023 480 120 60，sha16=24a492413cde3bb4。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0041,增益键、记录边界与字段复算,吻合,0xDF26 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色1023 768 512 256，LC色1023 480 120 60，sha16=61e498101bb37f7a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0042,增益键、记录边界与字段复算,吻合,0xDF52 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色1023 768 512 256，LC色1023 480 120 60，sha16=f503543f3f468e9a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0043,增益键、记录边界与字段复算,吻合,"t3 [0xDF7E,0xE0B2) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0044,增益键、记录边界与字段复算,吻合,0xDF7E 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色102 76 51 25，LC色102 48 12 6，sha16=7b5b63464240144d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0045,增益键、记录边界与字段复算,吻合,0xDFAA 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色102 76 51 25，LC色102 48 12 6，sha16=8e1ff9815aeb2323。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0046,增益键、记录边界与字段复算,吻合,0xDFD6 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色102 76 51 25，LC色102 48 12 6，sha16=4475b0bbbf6fcddf。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0047,增益键、记录边界与字段复算,吻合,0xE002 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色102 76 51 25，LC色102 48 12 6，sha16=4c5e88a7f44a5ed2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0048,增益键、记录边界与字段复算,吻合,0xE02E 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色102 76 51 25，LC色102 48 12 6，sha16=1898e0ae376ef1e6。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0049,增益键、记录边界与字段复算,吻合,0xE05A 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色102 76 51 25，LC色102 48 12 6，sha16=11833fc58e497808。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0050,增益键、记录边界与字段复算,吻合,0xE086 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色102 76 51 25，LC色102 48 12 6，sha16=56df643542ff2c94。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0051,增益键、记录边界与字段复算,吻合,"t4 [0xE0B2,0xE1E6) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0052,增益键、记录边界与字段复算,吻合,0xE0B2 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色1023 768 512 256，LC色1023 480 120 60，sha16=e1a5e07e3dd9192a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0053,增益键、记录边界与字段复算,吻合,0xE0DE 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3bebc49811ed3682。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0054,增益键、记录边界与字段复算,吻合,0xE10A 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色1023 768 512 256，LC色1023 480 120 60，sha16=48e357790c7ea964。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0055,增益键、记录边界与字段复算,吻合,0xE136 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色1023 768 512 256，LC色1023 480 120 60，sha16=5bcd3ffebf7a418d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0056,增益键、记录边界与字段复算,吻合,0xE162 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色1023 768 512 256，LC色1023 480 120 60，sha16=24a492413cde3bb4。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0057,增益键、记录边界与字段复算,吻合,0xE18E 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色1023 768 512 256，LC色1023 480 120 60，sha16=61e498101bb37f7a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0058,增益键、记录边界与字段复算,吻合,0xE1BA 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色1023 768 512 256，LC色1023 480 120 60，sha16=f503543f3f468e9a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0059,增益键、记录边界与字段复算,吻合,"t5 [0xE1E6,0xE31A) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0060,增益键、记录边界与字段复算,吻合,0xE1E6 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色102 76 51 25，LC色102 48 12 6，sha16=7b5b63464240144d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0061,增益键、记录边界与字段复算,吻合,0xE212 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色102 76 51 25，LC色102 48 12 6，sha16=8e1ff9815aeb2323。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0062,增益键、记录边界与字段复算,吻合,0xE23E 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色102 76 51 25，LC色102 48 12 6，sha16=4475b0bbbf6fcddf。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0063,增益键、记录边界与字段复算,吻合,0xE26A 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色102 76 51 25，LC色102 48 12 6，sha16=4c5e88a7f44a5ed2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0064,增益键、记录边界与字段复算,吻合,0xE296 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色102 76 51 25，LC色102 48 12 6，sha16=1898e0ae376ef1e6。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0065,增益键、记录边界与字段复算,吻合,0xE2C2 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色102 76 51 25，LC色102 48 12 6，sha16=11833fc58e497808。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0066,增益键、记录边界与字段复算,吻合,0xE2EE 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色102 76 51 25，LC色102 48 12 6，sha16=56df643542ff2c94。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0067,增益键、记录边界与字段复算,吻合,"t6 [0xE31A,0xE44E) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0068,增益键、记录边界与字段复算,吻合,0xE31A 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色1023 768 512 256，LC色1023 480 120 60，sha16=e1a5e07e3dd9192a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0069,增益键、记录边界与字段复算,吻合,0xE346 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3bebc49811ed3682。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0070,增益键、记录边界与字段复算,吻合,0xE372 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色1023 768 512 256，LC色1023 480 120 60，sha16=48e357790c7ea964。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0071,增益键、记录边界与字段复算,吻合,0xE39E 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色1023 768 512 256，LC色1023 480 120 60，sha16=5bcd3ffebf7a418d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0072,增益键、记录边界与字段复算,吻合,0xE3CA 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色1023 768 512 256，LC色1023 480 120 60，sha16=24a492413cde3bb4。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0073,增益键、记录边界与字段复算,吻合,0xE3F6 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色1023 768 512 256，LC色1023 480 120 60，sha16=61e498101bb37f7a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0074,增益键、记录边界与字段复算,吻合,0xE422 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色1023 768 512 256，LC色1023 480 120 60，sha16=f503543f3f468e9a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0075,增益键、记录边界与字段复算,吻合,"t7 [0xE44E,0xE582) 7×44 B，键 683 1365 1366 2219 2475 2731 2987。",analysis/comps/18_eep_fix.bin
+CNRM-0076,增益键、记录边界与字段复算,吻合,0xE44E 22个u16与证据数组逐值比较，key=683，约ISO635.534，MC色1023 768 512 256，LC色1023 480 120 60，sha16=e1a5e07e3dd9192a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0077,增益键、记录边界与字段复算,吻合,0xE47A 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3bebc49811ed3682。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0078,增益键、记录边界与字段复算,吻合,0xE4A6 22个u16与证据数组逐值比较，key=1366，约ISO4039.032，MC色1023 768 512 256，LC色1023 480 120 60，sha16=48e357790c7ea964。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0079,增益键、记录边界与字段复算,吻合,0xE4D2 22个u16与证据数组逐值比较，key=2219，约ISO40674.16，MC色1023 768 512 256，LC色1023 480 120 60，sha16=5bcd3ffebf7a418d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0080,增益键、记录边界与字段复算,吻合,0xE4FE 22个u16与证据数组逐值比较，key=2475，约ISO81348.32，MC色1023 768 512 256，LC色1023 480 120 60，sha16=24a492413cde3bb4。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0081,增益键、记录边界与字段复算,吻合,0xE52A 22个u16与证据数组逐值比较，key=2731，约ISO162696.641，MC色1023 768 512 256，LC色1023 480 120 60，sha16=61e498101bb37f7a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0082,增益键、记录边界与字段复算,吻合,0xE556 22个u16与证据数组逐值比较，key=2987，约ISO325393.282，MC色1023 768 512 256，LC色1023 480 120 60，sha16=f503543f3f468e9a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0083,增益键、记录边界与字段复算,吻合,"t8 [0xE582,0xE6B6) 7×44 B，键 341 853 1365 1621 1877 2133 2389。",analysis/comps/18_eep_fix.bin
+CNRM-0084,增益键、记录边界与字段复算,吻合,0xE582 22个u16与证据数组逐值比较，key=341，约ISO251.757，MC色1023 768 512 256，LC色1023 480 120 60，sha16=ad1a68ea2c0a74e1。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0085,增益键、记录边界与字段复算,吻合,0xE5AE 22个u16与证据数组逐值比较，key=853，约ISO1007.028，MC色1023 768 512 256，LC色1023 480 120 60，sha16=24d6b12cf8d7e891。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0086,增益键、记录边界与字段复算,吻合,0xE5DA 22个u16与证据数组逐值比较，key=1365，约ISO4028.11，MC色1023 768 512 256，LC色1023 480 120 60，sha16=3bebc49811ed3682。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0087,增益键、记录边界与字段复算,吻合,0xE606 22个u16与证据数组逐值比较，key=1621，约ISO8056.22，MC色1023 768 512 256，LC色1023 480 120 60，sha16=08deed3b85ae9c4a。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0088,增益键、记录边界与字段复算,吻合,0xE632 22个u16与证据数组逐值比较，key=1877，约ISO16112.441，MC色1023 768 512 256，LC色1023 480 120 60，sha16=e1fc09e2b9f55b0c。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0089,增益键、记录边界与字段复算,吻合,0xE65E 22个u16与证据数组逐值比较，key=2133，约ISO32224.882，MC色1023 768 512 256，LC色1023 480 120 60，sha16=f379b9ded8c43e9d。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0090,增益键、记录边界与字段复算,吻合,0xE68A 22个u16与证据数组逐值比较，key=2389，约ISO64449.763，MC色1023 768 512 256，LC色1023 480 120 60，sha16=8260879ec6dd7aea。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0091,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0092,增益键、记录边界与字段复算,限定,key为增益键，ISO估计=100×2^(key/256)。VLog主表与t0..7共键，683/1365/1366约635.53/4028.11/4039.03。t8从341起。,analysis/comps/18_eep_fix.bin
+CNRM-0093,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0094,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0095,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0096,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0097,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0098,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0099,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0100,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0101,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0102,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0103,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0104,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0105,增益键、记录边界与字段复算,差异,固定记录实读边缘463/575/687/799/911在[44..48]即0xE70E..0xE716。旧[42..46]实际0/0/463/575/687，尾0/10/2在[49..51]。,analysis/comps/18_eep_fix.bin
+CNRM-0106,增益键、记录边界与字段复算,限定,"仅flag非零且mode不为0/8，k=128，H=min(1023,(V×128+512)>>10)。普通VLog组MC/LC为128/96/64/32和128/60/15/8，t3/t5为13/10/6/3和13/6/2/1。",analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0107,增益键、记录边界与字段复算,吻合,t0 app+0x802B78→eep+0xE720，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0108,增益键、记录边界与字段复算,吻合,t1 app+0x802B08→eep+0xE736，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0109,增益键、记录边界与字段复算,吻合,t2 app+0x802B18→eep+0xE74C，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0110,增益键、记录边界与字段复算,吻合,t3 app+0x802B28→eep+0xE762，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0111,增益键、记录边界与字段复算,吻合,t4 app+0x802B38→eep+0xE778，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0112,增益键、记录边界与字段复算,吻合,t5 app+0x802B48→eep+0xE78E，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0113,增益键、记录边界与字段复算,吻合,t6 app+0x802B58→eep+0xE7A4，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0114,增益键、记录边界与字段复算,吻合,t7 app+0x802B68→eep+0xE7BA，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0115,增益键、记录边界与字段复算,吻合,t8 app+0x802B88→eep+0xE7D0，11u16=1 1 1 1 1 1 0 0 0 10 2。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0116,增益键、记录边界与字段复算,限定,普通0xC800窗，sha16=89ecfd6914b10064。7条主记录MC首阈=512 512 512 768 1023 1023 1023。固定记录偏移与VLog不对称。,analysis/comps/18_eep_fix.bin
+CNRM-0117,增益键、记录边界与字段复算,限定,普通0xC800窗，sha16=89ecfd6914b10064。7条主记录MC首阈=512 512 512 768 1023 1023 1023。固定记录偏移与VLog不对称。,analysis/comps/18_eep_fix.bin
+CNRM-0118,增益键、记录边界与字段复算,限定,0x802AF8/B00 槽分别指0xE6B6/D6B8，普通默认指0xD7D2，非0xD7D0。普通[51]值2未进VLog缩放。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0119,增益键、记录边界与字段复算,限定,0x801C10入口，0x801C2C读取s16增益+0x1FA，u32模式+0xA74以掩码排出0/8，+9是另一标记。未把模式编号映射为产品规格。,work/compress_pr_app.bin
+CNRM-0120,增益键、记录边界与字段复算,限定,0x801C10入口，0x801C2C读取s16增益+0x1FA，u32模式+0xA74以掩码排出0/8，+9是另一标记。未把模式编号映射为产品规格。,work/compress_pr_app.bin
+CNRM-0121,增益键、记录边界与字段复算,限定,0x801C10入口，0x801C2C读取s16增益+0x1FA，u32模式+0xA74以掩码排出0/8，+9是另一标记。未把模式编号映射为产品规格。,work/compress_pr_app.bin
+CNRM-0122,增益键、记录边界与字段复算,限定,0x801C10入口，0x801C2C读取s16增益+0x1FA，u32模式+0xA74以掩码排出0/8，+9是另一标记。未把模式编号映射为产品规格。,work/compress_pr_app.bin
+CNRM-0123,增益键、记录边界与字段复算,限定,两组9节点指针对按132/14 B步进，起点0x16E20和0x17360，非4 KiB窗。mode0/8进入首组，不能单凭起点判档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0124,增益键、记录边界与字段复算,限定,0x802AF8/B00 槽分别指0xE6B6/D6B8，普通默认指0xD7D2，非0xD7D0。普通[51]值2未进VLog缩放。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0125,增益键、记录边界与字段复算,限定,0x802AF8/B00 槽分别指0xE6B6/D6B8，普通默认指0xD7D2，非0xD7D0。普通[51]值2未进VLog缩放。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0127,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0128,增益键、记录边界与字段复算,限定,内部模式0xA，指针表 0x1E8F448→eep 0xDBE2，开关 0xE720。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0129,增益键、记录边界与字段复算,限定,内部模式0xB，指针表 0x1E8F4B8→eep 0xDD16，开关 0xE736。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0130,增益键、记录边界与字段复算,限定,内部模式0xC，指针表 0x1E8F528→eep 0xDE4A，开关 0xE74C。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0131,增益键、记录边界与字段复算,限定,内部模式0xD，指针表 0x1E8F598→eep 0xDF7E，开关 0xE762。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0132,增益键、记录边界与字段复算,限定,内部模式0xE，指针表 0x1E8F608→eep 0xE0B2，开关 0xE778。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0133,增益键、记录边界与字段复算,限定,内部模式0xF，指针表 0x1E8F678→eep 0xE1E6，开关 0xE78E。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0134,增益键、记录边界与字段复算,限定,内部模式0x10，指针表 0x1E8F6E8→eep 0xE31A，开关 0xE7A4。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0135,增益键、记录边界与字段复算,限定,内部模式0x11，指针表 0x1E8F758→eep 0xE44E，开关 0xE7BA。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0136,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0137,增益键、记录边界与字段复算,限定,内部模式default，指针表 0x1E8F368→eep 0xE582，开关 0xE7D0。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0138,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0139,增益键、记录边界与字段复算,限定,"仅flag非零且mode不为0/8，k=128，H=min(1023,(V×128+512)>>10)。普通VLog组MC/LC为128/96/64/32和128/60/15/8，t3/t5为13/10/6/3和13/6/2/1。",analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0140,增益键、记录边界与字段复算,限定,两组9节点指针对按132/14 B步进，起点0x16E20和0x17360，非4 KiB窗。mode0/8进入首组，不能单凭起点判档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0141,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0142,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0143,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0144,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0145,增益键、记录边界与字段复算,限定,内部模式0xA，指针表 0x1E8F448→eep 0xDBE2，开关 0xE720。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0146,增益键、记录边界与字段复算,限定,内部模式0xB，指针表 0x1E8F4B8→eep 0xDD16，开关 0xE736。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0147,增益键、记录边界与字段复算,限定,内部模式0xC，指针表 0x1E8F528→eep 0xDE4A，开关 0xE74C。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0148,增益键、记录边界与字段复算,限定,内部模式0xD，指针表 0x1E8F598→eep 0xDF7E，开关 0xE762。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0149,增益键、记录边界与字段复算,限定,内部模式0xE，指针表 0x1E8F608→eep 0xE0B2，开关 0xE778。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0150,增益键、记录边界与字段复算,限定,内部模式0xF，指针表 0x1E8F678→eep 0xE1E6，开关 0xE78E。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0151,增益键、记录边界与字段复算,限定,内部模式0x10，指针表 0x1E8F6E8→eep 0xE31A，开关 0xE7A4。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0152,增益键、记录边界与字段复算,限定,内部模式0x11，指针表 0x1E8F758→eep 0xE44E，开关 0xE7BA。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0153,增益键、记录边界与字段复算,限定,内部模式default，指针表 0x1E8F368→eep 0xE582，开关 0xE7D0。不推用户档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0154,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0155,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0156,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0157,增益键、记录边界与字段复算,差异,仅三个输入的断言不完整。另有0x802280 读ctx+0x28，非零时走3点辅助插值。NR滑杆是否间接参与未决。,work/compress_pr_app.bin
+CNRM-0158,增益键、记录边界与字段复算,限定,0x801C10入口，0x801C2C读取s16增益+0x1FA，u32模式+0xA74以掩码排出0/8，+9是另一标记。未把模式编号映射为产品规格。,work/compress_pr_app.bin
+CNRM-0159,增益键、记录边界与字段复算,限定,"仅flag非零且mode不为0/8，k=128，H=min(1023,(V×128+512)>>10)。普通VLog组MC/LC为128/96/64/32和128/60/15/8，t3/t5为13/10/6/3和13/6/2/1。",analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0161,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0162,增益键、记录边界与字段复算,限定,key为增益键，ISO估计=100×2^(key/256)。VLog主表与t0..7共键，683/1365/1366约635.53/4028.11/4039.03。t8从341起。,analysis/comps/18_eep_fix.bin
+CNRM-0163,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+CNRM-0165,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0166,增益键、记录边界与字段复算,限定,key为增益键，ISO估计=100×2^(key/256)。VLog主表与t0..7共键，683/1365/1366约635.53/4028.11/4039.03。t8从341起。,analysis/comps/18_eep_fix.bin
+CNRM-0169,增益键、记录边界与字段复算,限定,0x802AF8/B00 槽分别指0xE6B6/D6B8，普通默认指0xD7D2，非0xD7D0。普通[51]值2未进VLog缩放。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CNRM-0170,增益键、记录边界与字段复算,限定,两组9节点指针对按132/14 B步进，起点0x16E20和0x17360，非4 KiB窗。mode0/8进入首组，不能单凭起点判档名。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+CSEM-0001,小端解表与字段逐值核对,吻合,CC0 输入9+9+3+3个s16。compact 7和15整条相同，B尾−8、offB尾−16。,work/compress_pr_app.bin
+CSEM-0002,小端解表与字段逐值核对,吻合,0x823E14..28 取ctx+0x224，阈256和512，0x82CE50有符号端点夹紧，区间内wB=(v−256)×2^23，wA=2^31−wB。,work/compress_pr_app.bin
+CSEM-0003,小端解表与字段逐值核对,限定,20行+0x32均有9×s16 BT.601，独立的3字节权重77/150/29与其首行数值相同，不能将全部9数归为3字节。,work/compress_pr_app.bin
+CSEM-0004,小端解表与字段逐值核对,吻合,CC0 输入9+9+3+3个s16。compact 7和15整条相同，B尾−8、offB尾−16。,work/compress_pr_app.bin
+CSEM-0005,小端解表与字段逐值核对,吻合,逐条取Y最大值，1023×114、771×9、1302×2、57787×1。,work/compress_pr_app.bin
+CSEM-0006,小端解表与字段逐值核对,吻合,set26→109，45→1/0，90.p0和p4同指rec26，0x1D0E6C0，端点65535/57787。,work/compress_pr_app.bin
+CSEM-0007,小端解表与字段逐值核对,吻合,0x1D0B5D0 连续18个u32，值 9 9 9 18 10 16 18 11 12 13 13 18 18 14 15 16 18 18。18的用途需结合选择器。,work/compress_pr_app.bin
+CSEM-0008,小端解表与字段逐值核对,限定,20项×16 B，10/11=VLOG/VLOGL，48/34=2100HLG/2100HLGF，46为空，12不在这20项内。HLG短串另在0x1D33938。,work/compress_pr_app.bin
+CSEM-0009,小端解表与字段逐值核对,吻合,第一分发0x8267F4读取compact，7/15→7，9→8，10→9，12→10，16/17→5/6，19→11。,work/compress_pr_app.bin
+CSEM-0010,小端解表与字段逐值核对,限定,0x1E8F918见11个名称，VLOG另在0x1D33940。命名顺序没有证明LUT顺序。,work/compress_pr_app.bin
+CSEM-0011,追踪上游返回值、混合函数和跨组件指针,限定,0x440070→0x4435C0 分段表 file 0x1CFFF10。输入987/1712/2054/2149/2183/2294对应107/256/512/714/848/1387。5个输入来自AWB B，1712为app常量。不能直接标成K。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+DNRT-0002,增益键、记录边界与字段复算,吻合,0x803CA4→0x7FABA0→0x7F76A0。两段均对枚举15/16的s16增益键减256，模式字段在+0xA74。,work/compress_pr_app.bin
+DNRT-0003,增益键、记录边界与字段复算,差异,由0x803CA4的BL定位0x7FABA0，VA 0x11D230BA0。原file 0x7F7BA0少0x3000。,work/compress_pr_app.bin
+DNRT-0004,增益键、记录边界与字段复算,吻合,0x803CA4→0x7FABA0→0x7F76A0。两段均对枚举15/16的s16增益键减256，模式字段在+0xA74。,work/compress_pr_app.bin
+DNRT-0007,增益键、记录边界与字段复算,吻合,app+0x992888取风格原枚举，减10截8位后无符号≤1，10和11令ctx[9]为1。,work/compress_pr_app.bin
+DNRT-0008,增益键、记录边界与字段复算,吻合,app+0x992888取风格原枚举，减10截8位后无符号≤1，10和11令ctx[9]为1。,work/compress_pr_app.bin
+DNRT-0009,增益键、记录边界与字段复算,限定,app+0x4B8F20的0x402081000位图与<35保护仅接收12/19/25/34。枚举48不在集合。,work/compress_pr_app.bin
+DNRT-0010,增益键、记录边界与字段复算,吻合,0x803CA4→0x7FABA0→0x7F76A0。两段均对枚举15/16的s16增益键减256，模式字段在+0xA74。,work/compress_pr_app.bin
+DNRT-0011,增益键、记录边界与字段复算,吻合,0x803CA4→0x7FABA0→0x7F76A0。两段均对枚举15/16的s16增益键减256，模式字段在+0xA74。,work/compress_pr_app.bin
+DNRT-0017,增益键、记录边界与字段复算,限定,normal 0xFB1C u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+DNRT-0018,增益键、记录边界与字段复算,限定,VLog 0x10B0C u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+DNRT-0019,增益键、记录边界与字段复算,限定,third 0x11ACC u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+DNRT-0020,增益键、记录边界与字段复算,吻合,normal 0xEB40 起10×7×58 B。首组键 0 682 683 1536 1792 2304 2816，默认组 0 512 1024 1280 1536 1792 2048。,analysis/comps/18_eep_fix.bin
+DNRT-0021,增益键、记录边界与字段复算,吻合,VLog 0xFD60 起10×7×50 B。首组键 683 1365 1366 1536 1792 2048 2304，默认组 597 1109 1621 1877 2133 2389 2645。,analysis/comps/18_eep_fix.bin
+DNRT-0022,增益键、记录边界与字段复算,吻合,third 0x10D20 起10×7×50 B。首组键 512 1194 1195 1792 2048 2304 2816，默认组 341 853 1365 1621 1877 2133 2389。,analysis/comps/18_eep_fix.bin
+DNRT-0023,增益键、记录边界与字段复算,限定,key512→ISO400，1194/1195按对数公式约2535.261 2542.135。第二原生档未决。,analysis/comps/18_eep_fix.bin
+DNRT-0024,增益键、记录边界与字段复算,限定,key512→ISO400，1194/1195按对数公式约2535.261 2542.135。第二原生档未决。,analysis/comps/18_eep_fix.bin
+DNRT-0025,增益键、记录边界与字段复算,限定,app+0x4B8F20的0x402081000位图与<35保护仅接收12/19/25/34。枚举48不在集合。,work/compress_pr_app.bin
+DNRT-0026,增益键、记录边界与字段复算,限定,app+0x4B8F20的0x402081000位图与<35保护仅接收12/19/25/34。枚举48不在集合。,work/compress_pr_app.bin
+DNRT-0027,增益键、记录边界与字段复算,吻合,VLog 0xFD60 起10×7×50 B。首组键 683 1365 1366 1536 1792 2048 2304，默认组 597 1109 1621 1877 2133 2389 2645。,analysis/comps/18_eep_fix.bin
+DNRT-0028,增益键、记录边界与字段复算,吻合,third 0x10D20 起10×7×50 B。首组键 512 1194 1195 1792 2048 2304 2816，默认组 341 853 1365 1621 1877 2133 2389。,analysis/comps/18_eep_fix.bin
+DNRT-0029,增益键、记录边界与字段复算,吻合,normal 0xEB40 起10×7×58 B。首组键 0 682 683 1536 1792 2304 2816，默认组 0 512 1024 1280 1536 1792 2048。,analysis/comps/18_eep_fix.bin
+DNRT-0031,增益键、记录边界与字段复算,差异,0..8组63条FD候选值10，第9组7条均0，三套均有例外。,analysis/comps/18_eep_fix.bin
+DNRT-0032,增益键、记录边界与字段复算,差异,VLog hw6和普通hw10前9组255，默认组为0。,analysis/comps/18_eep_fix.bin
+DNRT-0033,增益键、记录边界与字段复算,限定,VLog组0 hw7各节点0/3/2/3/4/6/8，默认组全16。不可推广单调或由此推断画面混帧。,analysis/comps/18_eep_fix.bin
+DNRT-0034,增益键、记录边界与字段复算,限定,第0组首行WGHTGOF=1024/320/256/1280，NORM=32/0/255/255，SPE=2/8/16/6。第9组分别256×4、0×4、255×4。,analysis/comps/18_eep_fix.bin
+DNRT-0035,增益键、记录边界与字段复算,限定,第0组首行WGHTGOF=1024/320/256/1280，NORM=32/0/255/255，SPE=2/8/16/6。第9组分别256×4、0×4、255×4。,analysis/comps/18_eep_fix.bin
+DNRT-0052,增益键、记录边界与字段复算,限定,本地另一份eep指纹554d8cdb2808ee11，与原厂等长差2 B，0xC200..0x14B94一致=True。不同留档不能沿用固定差字节数。,analysis/comps/18_eep_fix.bin + work/eeprom/eep_fix.bin
+GM-0016,小端解表与字段逐值核对,限定,eep+0x144AC u16=32。app 0x81D764比较32，相等到0x81D820清参数字节2。静态默认条件，不能断言所有场景读回。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GM-0017,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0018,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0019,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0020,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0021,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0022,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0023,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0024,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0025,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0026,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0029,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+GM-0034,小端解表与字段逐值核对,差异,原证据 pipe<<17 属word索引，换字节须再乘4，pipe1增加0x80000，GMYBX[0]=0x16382C00。,work/compress_pr_app.bin
+GM-0038,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GM-0039,小端解表与字段逐值核对,限定,0x824734 调 0x81D6F0。X/Y 源 +0x10A/+0x16C，副本 +0x12A/+0x18C，各98 B。存储u16不等于硬件精度。,work/compress_pr_app.bin
+GM-0040,小端解表与字段逐值核对,限定,0x824734 调 0x81D6F0。X/Y 源 +0x10A/+0x16C，副本 +0x12A/+0x18C，各98 B。存储u16不等于硬件精度。,work/compress_pr_app.bin
+GM-0041,小端解表与字段逐值核对,吻合,(0x1D13800−0x1D0D1A0)/208=126。每条 X/Y 各49个u16，偏移12/110，Y非降且57种。,work/compress_pr_app.bin
+GM-0042,小端解表与字段逐值核对,差异,0x1D0B618=VA 0x11E741618，95×72 B，760槽中的241个非零指针均落在记录首，覆盖126条。主表称237，少4。,work/compress_pr_app.bin
+GM-0043,小端解表与字段逐值核对,吻合,0x1D0B5D0 连续18个u32，值 9 9 9 18 10 16 18 11 12 13 13 18 18 14 15 16 18 18。18的用途需结合选择器。,work/compress_pr_app.bin
+GM-0044,小端解表与字段逐值核对,限定,set26.p0→109，set65.p0→117，两条XY一致。不可把某个描述符外推为整个V-Log模式唯一入口。,work/compress_pr_app.bin
+GM-0045,小端解表与字段逐值核对,限定,set45.p0/p1→1/0，二者原厂208 B相等，Y末1302。限10位的Yb支路与原始Y须分开。,work/compress_pr_app.bin
+GM-0046,小端解表与字段逐值核对,吻合,set26→109，45→1/0，90.p0和p4同指rec26，0x1D0E6C0，端点65535/57787。,work/compress_pr_app.bin
+GM-0047,小端解表与字段逐值核对,限定,0x824734 调 0x81D6F0。X/Y 源 +0x10A/+0x16C，副本 +0x12A/+0x18C，各98 B。存储u16不等于硬件精度。,work/compress_pr_app.bin
+GM-0048,小端解表与字段逐值核对,限定,eep+0x144AC u16=32。app 0x81D764比较32，相等到0x81D820清参数字节2。静态默认条件，不能断言所有场景读回。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GM-0053,小端解表与字段逐值核对,限定,raw12 与 compact10 须分层。eep=32时独立Yb分支未选，GMAL保留1302是参数路径，不能直接等同记录码值。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GM-0054,小端解表与字段逐值核对,限定,0x824734 调 0x81D6F0。X/Y 源 +0x10A/+0x16C，副本 +0x12A/+0x18C，各98 B。存储u16不等于硬件精度。,work/compress_pr_app.bin
+GM-0060,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F020 配对 IO_R2Y[0].F_R2Y.GMALX[0]=0x16302400，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0061,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F038 配对 IO_R2Y[0].F_R2Y.GMALX[1]=0x16302404，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0062,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F048 配对 IO_R2Y[0].F_R2Y.GMALX[2]=0x16302408，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0063,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F058 配对 IO_R2Y[0].F_R2Y.GMALX[3]=0x1630240C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0064,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F068 配对 IO_R2Y[0].F_R2Y.GMALX[4]=0x16302410，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0065,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F078 配对 IO_R2Y[0].F_R2Y.GMALX[5]=0x16302414，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0066,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F088 配对 IO_R2Y[0].F_R2Y.GMALX[6]=0x16302418，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0067,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F098 配对 IO_R2Y[0].F_R2Y.GMALX[7]=0x1630241C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0068,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F0A8 配对 IO_R2Y[0].F_R2Y.GMALX[8]=0x16302420，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0069,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F0B8 配对 IO_R2Y[0].F_R2Y.GMALX[9]=0x16302424，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0070,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F0C8 配对 IO_R2Y[0].F_R2Y.GMALX[10]=0x16302428，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0071,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F0D8 配对 IO_R2Y[0].F_R2Y.GMALX[11]=0x1630242C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0072,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F0E8 配对 IO_R2Y[0].F_R2Y.GMALX[12]=0x16302430，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0073,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F0F8 配对 IO_R2Y[0].F_R2Y.GMALX[13]=0x16302434，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0074,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F108 配对 IO_R2Y[0].F_R2Y.GMALX[14]=0x16302438，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0075,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F118 配对 IO_R2Y[0].F_R2Y.GMALX[15]=0x1630243C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0076,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F128 配对 IO_R2Y[0].F_R2Y.GMALX[16]=0x16302440，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0077,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F138 配对 IO_R2Y[0].F_R2Y.GMALX[17]=0x16302444，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0078,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F148 配对 IO_R2Y[0].F_R2Y.GMALX[18]=0x16302448，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0079,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F158 配对 IO_R2Y[0].F_R2Y.GMALX[19]=0x1630244C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0080,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F168 配对 IO_R2Y[0].F_R2Y.GMALX[20]=0x16302450，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0081,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F178 配对 IO_R2Y[0].F_R2Y.GMALX[21]=0x16302454，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0082,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F188 配对 IO_R2Y[0].F_R2Y.GMALX[22]=0x16302458，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0083,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F198 配对 IO_R2Y[0].F_R2Y.GMALX[23]=0x1630245C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0084,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F1A8 配对 IO_R2Y[0].F_R2Y.GMALX[24]=0x16302460，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0085,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F1B8 配对 IO_R2Y[0].F_R2Y.GMALY[0]=0x16302480，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0086,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F1C8 配对 IO_R2Y[0].F_R2Y.GMALY[1]=0x16302484，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0087,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F1D8 配对 IO_R2Y[0].F_R2Y.GMALY[2]=0x16302488，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0088,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F1E8 配对 IO_R2Y[0].F_R2Y.GMALY[3]=0x1630248C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0089,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F1F8 配对 IO_R2Y[0].F_R2Y.GMALY[4]=0x16302490，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0090,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F208 配对 IO_R2Y[0].F_R2Y.GMALY[5]=0x16302494，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0091,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F218 配对 IO_R2Y[0].F_R2Y.GMALY[6]=0x16302498，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0092,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F228 配对 IO_R2Y[0].F_R2Y.GMALY[7]=0x1630249C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0093,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F238 配对 IO_R2Y[0].F_R2Y.GMALY[8]=0x163024A0，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0094,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F248 配对 IO_R2Y[0].F_R2Y.GMALY[9]=0x163024A4，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0095,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F258 配对 IO_R2Y[0].F_R2Y.GMALY[10]=0x163024A8，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0096,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F268 配对 IO_R2Y[0].F_R2Y.GMALY[11]=0x163024AC，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0097,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F278 配对 IO_R2Y[0].F_R2Y.GMALY[12]=0x163024B0，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0098,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F288 配对 IO_R2Y[0].F_R2Y.GMALY[13]=0x163024B4，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0099,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F298 配对 IO_R2Y[0].F_R2Y.GMALY[14]=0x163024B8，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0100,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F2A8 配对 IO_R2Y[0].F_R2Y.GMALY[15]=0x163024BC，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0101,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F2B8 配对 IO_R2Y[0].F_R2Y.GMALY[16]=0x163024C0，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0102,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F2C8 配对 IO_R2Y[0].F_R2Y.GMALY[17]=0x163024C4，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0103,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F2D8 配对 IO_R2Y[0].F_R2Y.GMALY[18]=0x163024C8，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0104,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F2E8 配对 IO_R2Y[0].F_R2Y.GMALY[19]=0x163024CC，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0105,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F2F8 配对 IO_R2Y[0].F_R2Y.GMALY[20]=0x163024D0，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0106,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F308 配对 IO_R2Y[0].F_R2Y.GMALY[21]=0x163024D4，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0107,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F318 配对 IO_R2Y[0].F_R2Y.GMALY[22]=0x163024D8，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0108,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F328 配对 IO_R2Y[0].F_R2Y.GMALY[23]=0x163024DC，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0109,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F338 配对 IO_R2Y[0].F_R2Y.GMALY[24]=0x163024E0，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0110,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F348 配对 IO_R2Y[0].F_R2Y.GMALR[0]=0x16302500，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0111,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F358 配对 IO_R2Y[0].F_R2Y.GMALR[1]=0x16302504，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0112,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F368 配对 IO_R2Y[0].F_R2Y.GMALR[2]=0x16302508，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0113,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F378 配对 IO_R2Y[0].F_R2Y.GMALR[3]=0x1630250C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0114,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F388 配对 IO_R2Y[0].F_R2Y.GMALR[4]=0x16302510，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0115,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F398 配对 IO_R2Y[0].F_R2Y.GMALR[5]=0x16302514，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0116,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F3A8 配对 IO_R2Y[0].F_R2Y.GMALR[6]=0x16302518，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0117,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F3B8 配对 IO_R2Y[0].F_R2Y.GMALR[7]=0x1630251C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0118,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F3C8 配对 IO_R2Y[0].F_R2Y.GMALR[8]=0x16302520，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0119,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F3D8 配对 IO_R2Y[0].F_R2Y.GMALR[9]=0x16302524，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0120,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F3E8 配对 IO_R2Y[0].F_R2Y.GMALR[10]=0x16302528，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0121,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F3F8 配对 IO_R2Y[0].F_R2Y.GMALR[11]=0x1630252C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0122,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F408 配对 IO_R2Y[0].F_R2Y.GMALR[12]=0x16302530，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0123,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F418 配对 IO_R2Y[0].F_R2Y.GMALR[13]=0x16302534，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0124,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F428 配对 IO_R2Y[0].F_R2Y.GMALR[14]=0x16302538，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0125,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F438 配对 IO_R2Y[0].F_R2Y.GMALR[15]=0x1630253C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0126,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F448 配对 IO_R2Y[0].F_R2Y.GMALR[16]=0x16302540，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0127,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F458 配对 IO_R2Y[0].F_R2Y.GMALR[17]=0x16302544，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0128,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F468 配对 IO_R2Y[0].F_R2Y.GMALR[18]=0x16302548，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0129,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F478 配对 IO_R2Y[0].F_R2Y.GMALR[19]=0x1630254C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0130,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F488 配对 IO_R2Y[0].F_R2Y.GMALR[20]=0x16302550，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0131,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F498 配对 IO_R2Y[0].F_R2Y.GMALR[21]=0x16302554，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0132,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F4A8 配对 IO_R2Y[0].F_R2Y.GMALR[22]=0x16302558，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0133,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F4B8 配对 IO_R2Y[0].F_R2Y.GMALR[23]=0x1630255C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0134,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F4C8 配对 IO_R2Y[0].F_R2Y.GMALR[24]=0x16302560，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0135,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F4D8 配对 IO_R2Y[0].F_R2Y.GMRX[0]=0x16302600，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0136,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F4E8 配对 IO_R2Y[0].F_R2Y.GMRX[1]=0x16302604，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0137,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F4F8 配对 IO_R2Y[0].F_R2Y.GMRX[2]=0x16302608，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0138,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F508 配对 IO_R2Y[0].F_R2Y.GMRX[3]=0x1630260C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0139,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F518 配对 IO_R2Y[0].F_R2Y.GMRX[4]=0x16302610，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0140,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F528 配对 IO_R2Y[0].F_R2Y.GMRX[5]=0x16302614，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0141,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F538 配对 IO_R2Y[0].F_R2Y.GMRX[6]=0x16302618，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0142,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F548 配对 IO_R2Y[0].F_R2Y.GMRX[7]=0x1630261C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0143,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F558 配对 IO_R2Y[0].F_R2Y.GMRX[8]=0x16302620，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0144,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F568 配对 IO_R2Y[0].F_R2Y.GMRX[9]=0x16302624，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0145,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F578 配对 IO_R2Y[0].F_R2Y.GMRX[10]=0x16302628，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0146,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F588 配对 IO_R2Y[0].F_R2Y.GMRX[11]=0x1630262C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0147,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F598 配对 IO_R2Y[0].F_R2Y.GMRX[12]=0x16302630，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0148,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F5A8 配对 IO_R2Y[0].F_R2Y.GMRX[13]=0x16302634，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0149,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F5B8 配对 IO_R2Y[0].F_R2Y.GMRX[14]=0x16302638，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0150,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F5C8 配对 IO_R2Y[0].F_R2Y.GMRX[15]=0x1630263C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0151,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F5D8 配对 IO_R2Y[0].F_R2Y.GMRX[16]=0x16302640，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0152,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F5E8 配对 IO_R2Y[0].F_R2Y.GMRX[17]=0x16302644，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0153,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F5F8 配对 IO_R2Y[0].F_R2Y.GMRX[18]=0x16302648，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0154,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F608 配对 IO_R2Y[0].F_R2Y.GMRX[19]=0x1630264C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0155,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F618 配对 IO_R2Y[0].F_R2Y.GMRX[20]=0x16302650，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0156,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F628 配对 IO_R2Y[0].F_R2Y.GMRX[21]=0x16302654，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0157,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F638 配对 IO_R2Y[0].F_R2Y.GMRX[22]=0x16302658，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0158,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F648 配对 IO_R2Y[0].F_R2Y.GMRX[23]=0x1630265C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0159,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F658 配对 IO_R2Y[0].F_R2Y.GMRX[24]=0x16302660，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0160,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F668 配对 IO_R2Y[0].F_R2Y.GMRY[0]=0x16302680，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0161,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F678 配对 IO_R2Y[0].F_R2Y.GMRY[1]=0x16302684，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0162,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F688 配对 IO_R2Y[0].F_R2Y.GMRY[2]=0x16302688，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0163,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F698 配对 IO_R2Y[0].F_R2Y.GMRY[3]=0x1630268C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0164,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F6A8 配对 IO_R2Y[0].F_R2Y.GMRY[4]=0x16302690，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0165,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F6B8 配对 IO_R2Y[0].F_R2Y.GMRY[5]=0x16302694，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0166,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F6C8 配对 IO_R2Y[0].F_R2Y.GMRY[6]=0x16302698，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0167,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F6D8 配对 IO_R2Y[0].F_R2Y.GMRY[7]=0x1630269C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0168,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F6E8 配对 IO_R2Y[0].F_R2Y.GMRY[8]=0x163026A0，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0169,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F6F8 配对 IO_R2Y[0].F_R2Y.GMRY[9]=0x163026A4，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0170,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F708 配对 IO_R2Y[0].F_R2Y.GMRY[10]=0x163026A8，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0171,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F718 配对 IO_R2Y[0].F_R2Y.GMRY[11]=0x163026AC，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0172,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F728 配对 IO_R2Y[0].F_R2Y.GMRY[12]=0x163026B0，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0173,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F738 配对 IO_R2Y[0].F_R2Y.GMRY[13]=0x163026B4，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0174,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F748 配对 IO_R2Y[0].F_R2Y.GMRY[14]=0x163026B8，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0175,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F758 配对 IO_R2Y[0].F_R2Y.GMRY[15]=0x163026BC，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0176,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F768 配对 IO_R2Y[0].F_R2Y.GMRY[16]=0x163026C0，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0177,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F778 配对 IO_R2Y[0].F_R2Y.GMRY[17]=0x163026C4，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0178,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F788 配对 IO_R2Y[0].F_R2Y.GMRY[18]=0x163026C8，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0179,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F798 配对 IO_R2Y[0].F_R2Y.GMRY[19]=0x163026CC，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0180,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F7A8 配对 IO_R2Y[0].F_R2Y.GMRY[20]=0x163026D0，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0181,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F7B8 配对 IO_R2Y[0].F_R2Y.GMRY[21]=0x163026D4，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0182,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F7C8 配对 IO_R2Y[0].F_R2Y.GMRY[22]=0x163026D8，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0183,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F7D8 配对 IO_R2Y[0].F_R2Y.GMRY[23]=0x163026DC，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0184,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F7E8 配对 IO_R2Y[0].F_R2Y.GMRY[24]=0x163026E0，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0185,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F7F8 配对 IO_R2Y[0].F_R2Y.GMRR[0]=0x16302700，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0186,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F808 配对 IO_R2Y[0].F_R2Y.GMRR[1]=0x16302704，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0187,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F818 配对 IO_R2Y[0].F_R2Y.GMRR[2]=0x16302708，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0188,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F828 配对 IO_R2Y[0].F_R2Y.GMRR[3]=0x1630270C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0189,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F838 配对 IO_R2Y[0].F_R2Y.GMRR[4]=0x16302710，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0190,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F848 配对 IO_R2Y[0].F_R2Y.GMRR[5]=0x16302714，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0191,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F858 配对 IO_R2Y[0].F_R2Y.GMRR[6]=0x16302718，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0192,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F868 配对 IO_R2Y[0].F_R2Y.GMRR[7]=0x1630271C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0193,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F878 配对 IO_R2Y[0].F_R2Y.GMRR[8]=0x16302720，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0194,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F888 配对 IO_R2Y[0].F_R2Y.GMRR[9]=0x16302724，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0195,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F898 配对 IO_R2Y[0].F_R2Y.GMRR[10]=0x16302728，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0196,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F8A8 配对 IO_R2Y[0].F_R2Y.GMRR[11]=0x1630272C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0197,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F8B8 配对 IO_R2Y[0].F_R2Y.GMRR[12]=0x16302730，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0198,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F8C8 配对 IO_R2Y[0].F_R2Y.GMRR[13]=0x16302734，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0199,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F8D8 配对 IO_R2Y[0].F_R2Y.GMRR[14]=0x16302738，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0200,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F8E8 配对 IO_R2Y[0].F_R2Y.GMRR[15]=0x1630273C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0201,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F8F8 配对 IO_R2Y[0].F_R2Y.GMRR[16]=0x16302740，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0202,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F908 配对 IO_R2Y[0].F_R2Y.GMRR[17]=0x16302744，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0203,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F918 配对 IO_R2Y[0].F_R2Y.GMRR[18]=0x16302748，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0204,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F928 配对 IO_R2Y[0].F_R2Y.GMRR[19]=0x1630274C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0205,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F938 配对 IO_R2Y[0].F_R2Y.GMRR[20]=0x16302750，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0206,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F948 配对 IO_R2Y[0].F_R2Y.GMRR[21]=0x16302754，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0207,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F958 配对 IO_R2Y[0].F_R2Y.GMRR[22]=0x16302758，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0208,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F968 配对 IO_R2Y[0].F_R2Y.GMRR[23]=0x1630275C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0209,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F978 配对 IO_R2Y[0].F_R2Y.GMRR[24]=0x16302760，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0210,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F988 配对 IO_R2Y[0].F_R2Y.GMGX[0]=0x16302800，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0211,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F998 配对 IO_R2Y[0].F_R2Y.GMGX[1]=0x16302804，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0212,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F9A8 配对 IO_R2Y[0].F_R2Y.GMGX[2]=0x16302808，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0213,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F9B8 配对 IO_R2Y[0].F_R2Y.GMGX[3]=0x1630280C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0214,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F9C8 配对 IO_R2Y[0].F_R2Y.GMGX[4]=0x16302810，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0215,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F9D8 配对 IO_R2Y[0].F_R2Y.GMGX[5]=0x16302814，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0216,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F9E8 配对 IO_R2Y[0].F_R2Y.GMGX[6]=0x16302818，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0217,厂内地址-名称对与节点序号交叉,吻合,app+0xE9F9F8 配对 IO_R2Y[0].F_R2Y.GMGX[7]=0x1630281C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0218,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA08 配对 IO_R2Y[0].F_R2Y.GMGX[8]=0x16302820，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0219,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA18 配对 IO_R2Y[0].F_R2Y.GMGX[9]=0x16302824，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0220,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA28 配对 IO_R2Y[0].F_R2Y.GMGX[10]=0x16302828，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0221,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA38 配对 IO_R2Y[0].F_R2Y.GMGX[11]=0x1630282C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0222,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA48 配对 IO_R2Y[0].F_R2Y.GMGX[12]=0x16302830，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0223,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA58 配对 IO_R2Y[0].F_R2Y.GMGX[13]=0x16302834，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0224,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA68 配对 IO_R2Y[0].F_R2Y.GMGX[14]=0x16302838，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0225,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA78 配对 IO_R2Y[0].F_R2Y.GMGX[15]=0x1630283C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0226,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA88 配对 IO_R2Y[0].F_R2Y.GMGX[16]=0x16302840，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0227,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FA98 配对 IO_R2Y[0].F_R2Y.GMGX[17]=0x16302844，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0228,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FAA8 配对 IO_R2Y[0].F_R2Y.GMGX[18]=0x16302848，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0229,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FAB8 配对 IO_R2Y[0].F_R2Y.GMGX[19]=0x1630284C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0230,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FAC8 配对 IO_R2Y[0].F_R2Y.GMGX[20]=0x16302850，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0231,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FAD8 配对 IO_R2Y[0].F_R2Y.GMGX[21]=0x16302854，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0232,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FAE8 配对 IO_R2Y[0].F_R2Y.GMGX[22]=0x16302858，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0233,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FAF8 配对 IO_R2Y[0].F_R2Y.GMGX[23]=0x1630285C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0234,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB08 配对 IO_R2Y[0].F_R2Y.GMGX[24]=0x16302860，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0235,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB18 配对 IO_R2Y[0].F_R2Y.GMGY[0]=0x16302880，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0236,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB28 配对 IO_R2Y[0].F_R2Y.GMGY[1]=0x16302884，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0237,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB38 配对 IO_R2Y[0].F_R2Y.GMGY[2]=0x16302888，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0238,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB48 配对 IO_R2Y[0].F_R2Y.GMGY[3]=0x1630288C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0239,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB58 配对 IO_R2Y[0].F_R2Y.GMGY[4]=0x16302890，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0240,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB68 配对 IO_R2Y[0].F_R2Y.GMGY[5]=0x16302894，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0241,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB78 配对 IO_R2Y[0].F_R2Y.GMGY[6]=0x16302898，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0242,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB88 配对 IO_R2Y[0].F_R2Y.GMGY[7]=0x1630289C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0243,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FB98 配对 IO_R2Y[0].F_R2Y.GMGY[8]=0x163028A0，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0244,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FBA8 配对 IO_R2Y[0].F_R2Y.GMGY[9]=0x163028A4，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0245,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FBB8 配对 IO_R2Y[0].F_R2Y.GMGY[10]=0x163028A8，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0246,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FBC8 配对 IO_R2Y[0].F_R2Y.GMGY[11]=0x163028AC，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0247,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FBD8 配对 IO_R2Y[0].F_R2Y.GMGY[12]=0x163028B0，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0248,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FBE8 配对 IO_R2Y[0].F_R2Y.GMGY[13]=0x163028B4，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0249,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FBF8 配对 IO_R2Y[0].F_R2Y.GMGY[14]=0x163028B8，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0250,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC08 配对 IO_R2Y[0].F_R2Y.GMGY[15]=0x163028BC，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0251,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC18 配对 IO_R2Y[0].F_R2Y.GMGY[16]=0x163028C0，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0252,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC28 配对 IO_R2Y[0].F_R2Y.GMGY[17]=0x163028C4，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0253,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC38 配对 IO_R2Y[0].F_R2Y.GMGY[18]=0x163028C8，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0254,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC48 配对 IO_R2Y[0].F_R2Y.GMGY[19]=0x163028CC，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0255,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC58 配对 IO_R2Y[0].F_R2Y.GMGY[20]=0x163028D0，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0256,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC68 配对 IO_R2Y[0].F_R2Y.GMGY[21]=0x163028D4，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0257,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC78 配对 IO_R2Y[0].F_R2Y.GMGY[22]=0x163028D8，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0258,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC88 配对 IO_R2Y[0].F_R2Y.GMGY[23]=0x163028DC，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0259,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FC98 配对 IO_R2Y[0].F_R2Y.GMGY[24]=0x163028E0，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0260,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FCA8 配对 IO_R2Y[0].F_R2Y.GMGR[0]=0x16302900，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0261,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FCB8 配对 IO_R2Y[0].F_R2Y.GMGR[1]=0x16302904，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0262,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FCC8 配对 IO_R2Y[0].F_R2Y.GMGR[2]=0x16302908，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0263,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FCD8 配对 IO_R2Y[0].F_R2Y.GMGR[3]=0x1630290C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0264,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FCE8 配对 IO_R2Y[0].F_R2Y.GMGR[4]=0x16302910，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0265,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FCF8 配对 IO_R2Y[0].F_R2Y.GMGR[5]=0x16302914，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0266,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD08 配对 IO_R2Y[0].F_R2Y.GMGR[6]=0x16302918，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0267,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD18 配对 IO_R2Y[0].F_R2Y.GMGR[7]=0x1630291C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0268,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD28 配对 IO_R2Y[0].F_R2Y.GMGR[8]=0x16302920，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0269,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD38 配对 IO_R2Y[0].F_R2Y.GMGR[9]=0x16302924，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0270,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD48 配对 IO_R2Y[0].F_R2Y.GMGR[10]=0x16302928，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0271,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD58 配对 IO_R2Y[0].F_R2Y.GMGR[11]=0x1630292C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0272,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD68 配对 IO_R2Y[0].F_R2Y.GMGR[12]=0x16302930，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0273,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD78 配对 IO_R2Y[0].F_R2Y.GMGR[13]=0x16302934，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0274,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD88 配对 IO_R2Y[0].F_R2Y.GMGR[14]=0x16302938，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0275,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FD98 配对 IO_R2Y[0].F_R2Y.GMGR[15]=0x1630293C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0276,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FDA8 配对 IO_R2Y[0].F_R2Y.GMGR[16]=0x16302940，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0277,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FDB8 配对 IO_R2Y[0].F_R2Y.GMGR[17]=0x16302944，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0278,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FDC8 配对 IO_R2Y[0].F_R2Y.GMGR[18]=0x16302948，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0279,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FDD8 配对 IO_R2Y[0].F_R2Y.GMGR[19]=0x1630294C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0280,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FDE8 配对 IO_R2Y[0].F_R2Y.GMGR[20]=0x16302950，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0281,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FDF8 配对 IO_R2Y[0].F_R2Y.GMGR[21]=0x16302954，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0282,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE08 配对 IO_R2Y[0].F_R2Y.GMGR[22]=0x16302958，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0283,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE18 配对 IO_R2Y[0].F_R2Y.GMGR[23]=0x1630295C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0284,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE28 配对 IO_R2Y[0].F_R2Y.GMGR[24]=0x16302960，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0285,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE38 配对 IO_R2Y[0].F_R2Y.GMBX[0]=0x16302A00，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0286,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE48 配对 IO_R2Y[0].F_R2Y.GMBX[1]=0x16302A04，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0287,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE58 配对 IO_R2Y[0].F_R2Y.GMBX[2]=0x16302A08，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0288,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE68 配对 IO_R2Y[0].F_R2Y.GMBX[3]=0x16302A0C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0289,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE78 配对 IO_R2Y[0].F_R2Y.GMBX[4]=0x16302A10，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0290,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE88 配对 IO_R2Y[0].F_R2Y.GMBX[5]=0x16302A14，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0291,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FE98 配对 IO_R2Y[0].F_R2Y.GMBX[6]=0x16302A18，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0292,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FEA8 配对 IO_R2Y[0].F_R2Y.GMBX[7]=0x16302A1C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0293,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FEB8 配对 IO_R2Y[0].F_R2Y.GMBX[8]=0x16302A20，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0294,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FEC8 配对 IO_R2Y[0].F_R2Y.GMBX[9]=0x16302A24，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0295,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FED8 配对 IO_R2Y[0].F_R2Y.GMBX[10]=0x16302A28，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0296,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FEE8 配对 IO_R2Y[0].F_R2Y.GMBX[11]=0x16302A2C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0297,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FEF8 配对 IO_R2Y[0].F_R2Y.GMBX[12]=0x16302A30，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0298,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF08 配对 IO_R2Y[0].F_R2Y.GMBX[13]=0x16302A34，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0299,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF18 配对 IO_R2Y[0].F_R2Y.GMBX[14]=0x16302A38，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0300,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF28 配对 IO_R2Y[0].F_R2Y.GMBX[15]=0x16302A3C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0301,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF38 配对 IO_R2Y[0].F_R2Y.GMBX[16]=0x16302A40，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0302,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF48 配对 IO_R2Y[0].F_R2Y.GMBX[17]=0x16302A44，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0303,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF58 配对 IO_R2Y[0].F_R2Y.GMBX[18]=0x16302A48，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0304,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF68 配对 IO_R2Y[0].F_R2Y.GMBX[19]=0x16302A4C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0305,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF78 配对 IO_R2Y[0].F_R2Y.GMBX[20]=0x16302A50，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0306,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF88 配对 IO_R2Y[0].F_R2Y.GMBX[21]=0x16302A54，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0307,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FF98 配对 IO_R2Y[0].F_R2Y.GMBX[22]=0x16302A58，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0308,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FFA8 配对 IO_R2Y[0].F_R2Y.GMBX[23]=0x16302A5C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0309,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FFB8 配对 IO_R2Y[0].F_R2Y.GMBX[24]=0x16302A60，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0310,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FFC8 配对 IO_R2Y[0].F_R2Y.GMBY[0]=0x16302A80，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0311,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FFD8 配对 IO_R2Y[0].F_R2Y.GMBY[1]=0x16302A84，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0312,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FFE8 配对 IO_R2Y[0].F_R2Y.GMBY[2]=0x16302A88，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0313,厂内地址-名称对与节点序号交叉,吻合,app+0xE9FFF8 配对 IO_R2Y[0].F_R2Y.GMBY[3]=0x16302A8C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0314,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0008 配对 IO_R2Y[0].F_R2Y.GMBY[4]=0x16302A90，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0315,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0018 配对 IO_R2Y[0].F_R2Y.GMBY[5]=0x16302A94，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0316,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0028 配对 IO_R2Y[0].F_R2Y.GMBY[6]=0x16302A98，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0317,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0038 配对 IO_R2Y[0].F_R2Y.GMBY[7]=0x16302A9C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0318,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0048 配对 IO_R2Y[0].F_R2Y.GMBY[8]=0x16302AA0，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0319,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0058 配对 IO_R2Y[0].F_R2Y.GMBY[9]=0x16302AA4，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0320,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0068 配对 IO_R2Y[0].F_R2Y.GMBY[10]=0x16302AA8，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0321,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0078 配对 IO_R2Y[0].F_R2Y.GMBY[11]=0x16302AAC，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0322,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0088 配对 IO_R2Y[0].F_R2Y.GMBY[12]=0x16302AB0，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0323,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0098 配对 IO_R2Y[0].F_R2Y.GMBY[13]=0x16302AB4，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0324,厂内地址-名称对与节点序号交叉,吻合,app+0xEA00A8 配对 IO_R2Y[0].F_R2Y.GMBY[14]=0x16302AB8，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0325,厂内地址-名称对与节点序号交叉,吻合,app+0xEA00B8 配对 IO_R2Y[0].F_R2Y.GMBY[15]=0x16302ABC，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0326,厂内地址-名称对与节点序号交叉,吻合,app+0xEA00C8 配对 IO_R2Y[0].F_R2Y.GMBY[16]=0x16302AC0，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0327,厂内地址-名称对与节点序号交叉,吻合,app+0xEA00D8 配对 IO_R2Y[0].F_R2Y.GMBY[17]=0x16302AC4，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0328,厂内地址-名称对与节点序号交叉,吻合,app+0xEA00E8 配对 IO_R2Y[0].F_R2Y.GMBY[18]=0x16302AC8，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0329,厂内地址-名称对与节点序号交叉,吻合,app+0xEA00F8 配对 IO_R2Y[0].F_R2Y.GMBY[19]=0x16302ACC，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0330,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0108 配对 IO_R2Y[0].F_R2Y.GMBY[20]=0x16302AD0，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0331,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0118 配对 IO_R2Y[0].F_R2Y.GMBY[21]=0x16302AD4，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0332,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0128 配对 IO_R2Y[0].F_R2Y.GMBY[22]=0x16302AD8，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0333,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0138 配对 IO_R2Y[0].F_R2Y.GMBY[23]=0x16302ADC，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0334,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0148 配对 IO_R2Y[0].F_R2Y.GMBY[24]=0x16302AE0，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0335,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0158 配对 IO_R2Y[0].F_R2Y.GMBR[0]=0x16302B00，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0336,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0168 配对 IO_R2Y[0].F_R2Y.GMBR[1]=0x16302B04，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0337,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0178 配对 IO_R2Y[0].F_R2Y.GMBR[2]=0x16302B08，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0338,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0188 配对 IO_R2Y[0].F_R2Y.GMBR[3]=0x16302B0C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0339,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0198 配对 IO_R2Y[0].F_R2Y.GMBR[4]=0x16302B10，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0340,厂内地址-名称对与节点序号交叉,吻合,app+0xEA01A8 配对 IO_R2Y[0].F_R2Y.GMBR[5]=0x16302B14，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0341,厂内地址-名称对与节点序号交叉,吻合,app+0xEA01B8 配对 IO_R2Y[0].F_R2Y.GMBR[6]=0x16302B18，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0342,厂内地址-名称对与节点序号交叉,吻合,app+0xEA01C8 配对 IO_R2Y[0].F_R2Y.GMBR[7]=0x16302B1C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0343,厂内地址-名称对与节点序号交叉,吻合,app+0xEA01D8 配对 IO_R2Y[0].F_R2Y.GMBR[8]=0x16302B20，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0344,厂内地址-名称对与节点序号交叉,吻合,app+0xEA01E8 配对 IO_R2Y[0].F_R2Y.GMBR[9]=0x16302B24，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0345,厂内地址-名称对与节点序号交叉,吻合,app+0xEA01F8 配对 IO_R2Y[0].F_R2Y.GMBR[10]=0x16302B28，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0346,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0208 配对 IO_R2Y[0].F_R2Y.GMBR[11]=0x16302B2C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0347,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0218 配对 IO_R2Y[0].F_R2Y.GMBR[12]=0x16302B30，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0348,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0228 配对 IO_R2Y[0].F_R2Y.GMBR[13]=0x16302B34，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0349,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0238 配对 IO_R2Y[0].F_R2Y.GMBR[14]=0x16302B38，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0350,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0248 配对 IO_R2Y[0].F_R2Y.GMBR[15]=0x16302B3C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0351,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0258 配对 IO_R2Y[0].F_R2Y.GMBR[16]=0x16302B40，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0352,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0268 配对 IO_R2Y[0].F_R2Y.GMBR[17]=0x16302B44，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0353,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0278 配对 IO_R2Y[0].F_R2Y.GMBR[18]=0x16302B48，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0354,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0288 配对 IO_R2Y[0].F_R2Y.GMBR[19]=0x16302B4C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0355,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0298 配对 IO_R2Y[0].F_R2Y.GMBR[20]=0x16302B50，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0356,厂内地址-名称对与节点序号交叉,吻合,app+0xEA02A8 配对 IO_R2Y[0].F_R2Y.GMBR[21]=0x16302B54，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0357,厂内地址-名称对与节点序号交叉,吻合,app+0xEA02B8 配对 IO_R2Y[0].F_R2Y.GMBR[22]=0x16302B58，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0358,厂内地址-名称对与节点序号交叉,吻合,app+0xEA02C8 配对 IO_R2Y[0].F_R2Y.GMBR[23]=0x16302B5C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0359,厂内地址-名称对与节点序号交叉,吻合,app+0xEA02D8 配对 IO_R2Y[0].F_R2Y.GMBR[24]=0x16302B60，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0360,厂内地址-名称对与节点序号交叉,吻合,app+0xEA02E8 配对 IO_R2Y[0].F_R2Y.GMYBX[0]=0x16302C00，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0361,厂内地址-名称对与节点序号交叉,吻合,app+0xEA02F8 配对 IO_R2Y[0].F_R2Y.GMYBX[1]=0x16302C04，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0362,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0308 配对 IO_R2Y[0].F_R2Y.GMYBX[2]=0x16302C08，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0363,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0318 配对 IO_R2Y[0].F_R2Y.GMYBX[3]=0x16302C0C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0364,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0328 配对 IO_R2Y[0].F_R2Y.GMYBX[4]=0x16302C10，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0365,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0338 配对 IO_R2Y[0].F_R2Y.GMYBX[5]=0x16302C14，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0366,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0348 配对 IO_R2Y[0].F_R2Y.GMYBX[6]=0x16302C18，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0367,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0358 配对 IO_R2Y[0].F_R2Y.GMYBX[7]=0x16302C1C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0368,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0368 配对 IO_R2Y[0].F_R2Y.GMYBX[8]=0x16302C20，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0369,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0378 配对 IO_R2Y[0].F_R2Y.GMYBX[9]=0x16302C24，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0370,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0388 配对 IO_R2Y[0].F_R2Y.GMYBX[10]=0x16302C28，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0371,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0398 配对 IO_R2Y[0].F_R2Y.GMYBX[11]=0x16302C2C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0372,厂内地址-名称对与节点序号交叉,吻合,app+0xEA03A8 配对 IO_R2Y[0].F_R2Y.GMYBX[12]=0x16302C30，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0373,厂内地址-名称对与节点序号交叉,吻合,app+0xEA03B8 配对 IO_R2Y[0].F_R2Y.GMYBX[13]=0x16302C34，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0374,厂内地址-名称对与节点序号交叉,吻合,app+0xEA03C8 配对 IO_R2Y[0].F_R2Y.GMYBX[14]=0x16302C38，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0375,厂内地址-名称对与节点序号交叉,吻合,app+0xEA03D8 配对 IO_R2Y[0].F_R2Y.GMYBX[15]=0x16302C3C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0376,厂内地址-名称对与节点序号交叉,吻合,app+0xEA03E8 配对 IO_R2Y[0].F_R2Y.GMYBX[16]=0x16302C40，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0377,厂内地址-名称对与节点序号交叉,吻合,app+0xEA03F8 配对 IO_R2Y[0].F_R2Y.GMYBX[17]=0x16302C44，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0378,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0408 配对 IO_R2Y[0].F_R2Y.GMYBX[18]=0x16302C48，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0379,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0418 配对 IO_R2Y[0].F_R2Y.GMYBX[19]=0x16302C4C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0380,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0428 配对 IO_R2Y[0].F_R2Y.GMYBX[20]=0x16302C50，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0381,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0438 配对 IO_R2Y[0].F_R2Y.GMYBX[21]=0x16302C54，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0382,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0448 配对 IO_R2Y[0].F_R2Y.GMYBX[22]=0x16302C58，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0383,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0458 配对 IO_R2Y[0].F_R2Y.GMYBX[23]=0x16302C5C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0384,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0468 配对 IO_R2Y[0].F_R2Y.GMYBX[24]=0x16302C60，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0385,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0478 配对 IO_R2Y[0].F_R2Y.GMYBY[0]=0x16302C80，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0386,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0488 配对 IO_R2Y[0].F_R2Y.GMYBY[1]=0x16302C84，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0387,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0498 配对 IO_R2Y[0].F_R2Y.GMYBY[2]=0x16302C88，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0388,厂内地址-名称对与节点序号交叉,吻合,app+0xEA04A8 配对 IO_R2Y[0].F_R2Y.GMYBY[3]=0x16302C8C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0389,厂内地址-名称对与节点序号交叉,吻合,app+0xEA04B8 配对 IO_R2Y[0].F_R2Y.GMYBY[4]=0x16302C90，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0390,厂内地址-名称对与节点序号交叉,吻合,app+0xEA04C8 配对 IO_R2Y[0].F_R2Y.GMYBY[5]=0x16302C94，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0391,厂内地址-名称对与节点序号交叉,吻合,app+0xEA04D8 配对 IO_R2Y[0].F_R2Y.GMYBY[6]=0x16302C98，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0392,厂内地址-名称对与节点序号交叉,吻合,app+0xEA04E8 配对 IO_R2Y[0].F_R2Y.GMYBY[7]=0x16302C9C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0393,厂内地址-名称对与节点序号交叉,吻合,app+0xEA04F8 配对 IO_R2Y[0].F_R2Y.GMYBY[8]=0x16302CA0，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0394,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0508 配对 IO_R2Y[0].F_R2Y.GMYBY[9]=0x16302CA4，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0395,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0518 配对 IO_R2Y[0].F_R2Y.GMYBY[10]=0x16302CA8，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0396,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0528 配对 IO_R2Y[0].F_R2Y.GMYBY[11]=0x16302CAC，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0397,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0538 配对 IO_R2Y[0].F_R2Y.GMYBY[12]=0x16302CB0，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0398,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0548 配对 IO_R2Y[0].F_R2Y.GMYBY[13]=0x16302CB4，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0399,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0558 配对 IO_R2Y[0].F_R2Y.GMYBY[14]=0x16302CB8，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0400,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0568 配对 IO_R2Y[0].F_R2Y.GMYBY[15]=0x16302CBC，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0401,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0578 配对 IO_R2Y[0].F_R2Y.GMYBY[16]=0x16302CC0，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0402,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0588 配对 IO_R2Y[0].F_R2Y.GMYBY[17]=0x16302CC4，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0403,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0598 配对 IO_R2Y[0].F_R2Y.GMYBY[18]=0x16302CC8，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0404,厂内地址-名称对与节点序号交叉,吻合,app+0xEA05A8 配对 IO_R2Y[0].F_R2Y.GMYBY[19]=0x16302CCC，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0405,厂内地址-名称对与节点序号交叉,吻合,app+0xEA05B8 配对 IO_R2Y[0].F_R2Y.GMYBY[20]=0x16302CD0，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0406,厂内地址-名称对与节点序号交叉,吻合,app+0xEA05C8 配对 IO_R2Y[0].F_R2Y.GMYBY[21]=0x16302CD4，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0407,厂内地址-名称对与节点序号交叉,吻合,app+0xEA05D8 配对 IO_R2Y[0].F_R2Y.GMYBY[22]=0x16302CD8，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0408,厂内地址-名称对与节点序号交叉,吻合,app+0xEA05E8 配对 IO_R2Y[0].F_R2Y.GMYBY[23]=0x16302CDC，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0409,厂内地址-名称对与节点序号交叉,吻合,app+0xEA05F8 配对 IO_R2Y[0].F_R2Y.GMYBY[24]=0x16302CE0，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GM-0410,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0608 配对 IO_R2Y[0].F_R2Y.GMYBR[0]=0x16302D00，低/高半字节点0/1。,work/compress_pr_app.bin
+GM-0411,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0618 配对 IO_R2Y[0].F_R2Y.GMYBR[1]=0x16302D04，低/高半字节点2/3。,work/compress_pr_app.bin
+GM-0412,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0628 配对 IO_R2Y[0].F_R2Y.GMYBR[2]=0x16302D08，低/高半字节点4/5。,work/compress_pr_app.bin
+GM-0413,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0638 配对 IO_R2Y[0].F_R2Y.GMYBR[3]=0x16302D0C，低/高半字节点6/7。,work/compress_pr_app.bin
+GM-0414,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0648 配对 IO_R2Y[0].F_R2Y.GMYBR[4]=0x16302D10，低/高半字节点8/9。,work/compress_pr_app.bin
+GM-0415,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0658 配对 IO_R2Y[0].F_R2Y.GMYBR[5]=0x16302D14，低/高半字节点10/11。,work/compress_pr_app.bin
+GM-0416,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0668 配对 IO_R2Y[0].F_R2Y.GMYBR[6]=0x16302D18，低/高半字节点12/13。,work/compress_pr_app.bin
+GM-0417,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0678 配对 IO_R2Y[0].F_R2Y.GMYBR[7]=0x16302D1C，低/高半字节点14/15。,work/compress_pr_app.bin
+GM-0418,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0688 配对 IO_R2Y[0].F_R2Y.GMYBR[8]=0x16302D20，低/高半字节点16/17。,work/compress_pr_app.bin
+GM-0419,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0698 配对 IO_R2Y[0].F_R2Y.GMYBR[9]=0x16302D24，低/高半字节点18/19。,work/compress_pr_app.bin
+GM-0420,厂内地址-名称对与节点序号交叉,吻合,app+0xEA06A8 配对 IO_R2Y[0].F_R2Y.GMYBR[10]=0x16302D28，低/高半字节点20/21。,work/compress_pr_app.bin
+GM-0421,厂内地址-名称对与节点序号交叉,吻合,app+0xEA06B8 配对 IO_R2Y[0].F_R2Y.GMYBR[11]=0x16302D2C，低/高半字节点22/23。,work/compress_pr_app.bin
+GM-0422,厂内地址-名称对与节点序号交叉,吻合,app+0xEA06C8 配对 IO_R2Y[0].F_R2Y.GMYBR[12]=0x16302D30，低/高半字节点24/25。,work/compress_pr_app.bin
+GM-0423,厂内地址-名称对与节点序号交叉,吻合,app+0xEA06D8 配对 IO_R2Y[0].F_R2Y.GMYBR[13]=0x16302D34，低/高半字节点26/27。,work/compress_pr_app.bin
+GM-0424,厂内地址-名称对与节点序号交叉,吻合,app+0xEA06E8 配对 IO_R2Y[0].F_R2Y.GMYBR[14]=0x16302D38，低/高半字节点28/29。,work/compress_pr_app.bin
+GM-0425,厂内地址-名称对与节点序号交叉,吻合,app+0xEA06F8 配对 IO_R2Y[0].F_R2Y.GMYBR[15]=0x16302D3C，低/高半字节点30/31。,work/compress_pr_app.bin
+GM-0426,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0708 配对 IO_R2Y[0].F_R2Y.GMYBR[16]=0x16302D40，低/高半字节点32/33。,work/compress_pr_app.bin
+GM-0427,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0718 配对 IO_R2Y[0].F_R2Y.GMYBR[17]=0x16302D44，低/高半字节点34/35。,work/compress_pr_app.bin
+GM-0428,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0728 配对 IO_R2Y[0].F_R2Y.GMYBR[18]=0x16302D48，低/高半字节点36/37。,work/compress_pr_app.bin
+GM-0429,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0738 配对 IO_R2Y[0].F_R2Y.GMYBR[19]=0x16302D4C，低/高半字节点38/39。,work/compress_pr_app.bin
+GM-0430,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0748 配对 IO_R2Y[0].F_R2Y.GMYBR[20]=0x16302D50，低/高半字节点40/41。,work/compress_pr_app.bin
+GM-0431,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0758 配对 IO_R2Y[0].F_R2Y.GMYBR[21]=0x16302D54，低/高半字节点42/43。,work/compress_pr_app.bin
+GM-0432,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0768 配对 IO_R2Y[0].F_R2Y.GMYBR[22]=0x16302D58，低/高半字节点44/45。,work/compress_pr_app.bin
+GM-0433,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0778 配对 IO_R2Y[0].F_R2Y.GMYBR[23]=0x16302D5C，低/高半字节点46/47。,work/compress_pr_app.bin
+GM-0434,厂内地址-名称对与节点序号交叉,吻合,app+0xEA0788 配对 IO_R2Y[0].F_R2Y.GMYBR[24]=0x16302D60，低半字节点48，高半字无新节点。,work/compress_pr_app.bin
+GMYB-0032,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0035,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0036,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0037,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0038,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0039,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0040,小端解表与字段逐值核对,限定,0x81D7F0..804 同步清零相对 +0xC8 和 +0x1EE 两个49×s16 区，对当前构造器成立。,work/compress_pr_app.bin
+GMYB-0041,小端解表与字段逐值核对,吻合,0x81DA90 指向eep，+0x144AC=32命中清字节2分支。仅非32时有独立Yb的Y夹至1023，0x81C714..71C以参数字节2==1分支。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0042,增益键、记录边界与字段复算,限定,固定偏移0x144AC不平移，依次 16 16 32 32 32 32 32 32 32 32 32 32 32，不证明旧版同一消费者。,work/upd_tools/out/v*_plain/*_eep_fix.bin
+GMYB-0044,小端解表与字段逐值核对,限定,raw12 与 compact10 须分层。eep=32时独立Yb分支未选，GMAL保留1302是参数路径，不能直接等同记录码值。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+GMYB-0045,小端解表与字段逐值核对,吻合,set45→1/0，头一致，X末16383，Y超10位节点 40 41 42 43 44 45 46 47 48，数值 1039 1082 1123 1155 1187 1208 1246 1274 1302,work/compress_pr_app.bin
+GMYB-0046,小端解表与字段逐值核对,吻合,set45→1/0，头一致，X末16383，Y超10位节点 40 41 42 43 44 45 46 47 48，数值 1039 1082 1123 1155 1187 1208 1246 1274 1302,work/compress_pr_app.bin
+GMYB-0047,小端解表与字段逐值核对,吻合,set45→1/0，头一致，X末16383，Y超10位节点 40 41 42 43 44 45 46 47 48，数值 1039 1082 1123 1155 1187 1208 1246 1274 1302,work/compress_pr_app.bin
+GMYB-0048,小端解表与字段逐值核对,吻合,set45→1/0，头一致，X末16383，Y超10位节点 40 41 42 43 44 45 46 47 48，数值 1039 1082 1123 1155 1187 1208 1246 1274 1302,work/compress_pr_app.bin
+GMYB-0049,小端解表与字段逐值核对,限定,raw12 与 compact10 须分层。eep=32时独立Yb分支未选，GMAL保留1302是参数路径，不能直接等同记录码值。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8042,小端解表与字段逐值核对,限定,20行×4块=80块，960个3×3矩阵全为Q10单位阵。68/68仅能指子样本。,work/compress_pr_app.bin
+ISP-8046,小端解表与字段逐值核对,吻合,(0x1D13800−0x1D0D1A0)/208=126。每条 X/Y 各49个u16，偏移12/110，Y非降且57种。,work/compress_pr_app.bin
+ISP-8047,小端解表与字段逐值核对,吻合,rec109 @0x1D12A30，sha16 f36a5875b1fb09f9。X 前6=0 8 12 16 20 26 至16383，Y 前6=0 42 63 81 97 117 至771。,work/compress_pr_app.bin
+ISP-8048,小端解表与字段逐值核对,吻合,style7 CC2A @0x1D158FC，B同值，Q9 540 -39 11 -20 591 -59 32 -306 786。,work/compress_pr_app.bin
+ISP-8049,小端解表与字段逐值核对,限定,2 pipe各375曲线寄存器，5族×3数组×25 word，族步长512 B、数组128 B、word 4 B。49点末字仅低半字有效。,work/compress_pr_app.bin
+ISP-8060,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8061,增益键、记录边界与字段复算,限定,普通0xC800窗，sha16=89ecfd6914b10064。7条主记录MC首阈=512 512 512 768 1023 1023 1023。固定记录偏移与VLog不对称。,analysis/comps/18_eep_fix.bin
+ISP-8062,增益键、记录边界与字段复算,差异,应读eep+0xE71E=128，对应VA 0x10F87E71E。file_offset误录为0xD800，那里是首键683。,analysis/comps/18_eep_fix.bin
+ISP-8063,增益键、记录边界与字段复算,差异,file 0xD71E=2属普通固定块末项[51]。VA应为0x10F87D71E，原0x10F87C71E值0。0x8020A0在普通套跳过乘k，不支持强64倍。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8064,增益键、记录边界与字段复算,限定,7主记录仅增益键变化。MCYTH=1023/768/512/256，仅首项到10位上限。无法按首项判断实际像素退化。,analysis/comps/18_eep_fix.bin
+ISP-8065,增益键、记录边界与字段复算,差异,VLog固定块0xE6B6，普通块指针为0xD6B8。按同一索引44..48，普通值为64 256 320 384 640。332/412/496/588在两套较早字段。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8066,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+ISP-8067,增益键、记录边界与字段复算,限定,normal 0xFB1C u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+ISP-8068,增益键、记录边界与字段复算,限定,VLog 0x10B0C u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+ISP-8069,增益键、记录边界与字段复算,限定,third 0x11ACC u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+ISP-8070,增益键、记录边界与字段复算,差异,"第三套FMDEN后常量按[0x11ACE,0x11CE0)为530 B，0x11CE0已是WNR首键。普通/另两套整窗4640/4032/4032 B。",analysis/comps/18_eep_fix.bin
+ISP-8071,增益键、记录边界与字段复算,差异,10×7×32 B完整记录起于0x11CE0，VA 0x10F881CE0。0x11CE2是首个数据域，按该地址取2240 B会含下块2 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8072,增益键、记录边界与字段复算,限定,VLog独立键0x127A0起10×14 B，首9组683/1365/1366/2219/2475/2731/2987，与3DNR后三档不同。默认组597/1109/1621/2133/2389/2645/2901。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8073,增益键、记录边界与字段复算,限定,0x12BA0起7个指针对，键256/768/1024/1280/1536/1792/2048。每行6个半字均0，0x12C02..0x12C40为零。只证静态默认。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8074,增益键、记录边界与字段复算,吻合,V11..21对齐+0x200，V22起0，0xC200..12C40不含末位，13版27200 B逐字节相等。V22/23仍为17_eep_fix。,work/upd_tools/out/v*_plain/*_eep_fix.bin
+ISP-8075,增益键、记录边界与字段复算,限定,R2Y对齐后4组，11、12、13至21、22至27。仅核此区间。,work/upd_tools/out/v*_plain/*_eep_fix.bin
+ISP-8076,增益键、记录边界与字段复算,差异,0x1D3C8888属于VA低32位，应为file 0x992888，VA 0x11D3C8888，PA 0x41D3C8888。原file超出app长度。,work/compress_pr_app.bin
+ISP-8077,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+ISP-8078,小端解表与字段逐值核对,吻合,CC0 输入9+9+3+3个s16。compact 7和15整条相同，B尾−8、offB尾−16。,work/compress_pr_app.bin
+ISP-8080,小端解表与字段逐值核对,限定,0x1E8F8A0 32项，0..59151，sha16=e7b658fb6f2e88c4。32个u16打包为16个word。,work/compress_pr_app.bin
+ISP-8081,小端解表与字段逐值核对,限定,file 0x806088 的64位槽确指向0x11E8C58A0。0x805B3C起16 B未含0x805B4C调用本身。,work/compress_pr_app.bin
+ISP-8082,小端解表与字段逐值核对,吻合,0x1E2F8A0 16项，738..1413，sha16=08b9b2114be8c43b。旧处为16个小整数。,work/compress_pr_app.bin
+ISP-8083,小端解表与字段逐值核对,吻合,20行逐字节并集49/1060可变，1011恒定，整条去重14种。,work/compress_pr_app.bin
+ISP-8084,小端解表与字段逐值核对,差异,+2/+0x14各9个，+0x26/+0x2C各3个，合计24输入。style0 A=-22 -40 -8 -60 0 52 -20 0 4。12个指混合后。,work/compress_pr_app.bin
+ISP-8085,小端解表与字段逐值核对,差异,CC2每行+0x400/+0x412各18 B，两块共36 B。原file从行首取292 B未覆盖任一CC2。,work/compress_pr_app.bin
+ISP-8092,小端解表与字段逐值核对,限定,eep+0x17D22 两组7半字=0 178 203 228 76 25 3 0 64 192 306 592 788 910，共28 B，原14 B长度仅涵盖前组。,analysis/comps/18_eep_fix.bin
+ISP-8093,小端解表与字段逐值核对,限定,eep+0x17D76 三个u16为162、102、4096。4096=2^12为尺度，12bit无符号最大码4095。实际量纲未定。,analysis/comps/18_eep_fix.bin
+LAND-0001,EEP记录签名与应用双指针逐项,限定,A 键0x12F40=768，app 0x1E90C88指向0x13820的22 B值块 255 128 128 128 128 128 128 384 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0002,EEP记录签名与应用双指针逐项,限定,A 键0x12F62=1536，app 0x1E90C98指向0x13836的22 B值块 255 128 128 128 128 128 128 384 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0003,EEP记录签名与应用双指针逐项,限定,A 键0x12F84=2048，app 0x1E90CA8指向0x1384C的22 B值块 255 80 64 128 128 128 128 384 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0004,EEP记录签名与应用双指针逐项,限定,A 键0x12FA6=2304，app 0x1E90CB8指向0x13862的22 B值块 255 48 16 128 128 128 128 512 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0005,EEP记录签名与应用双指针逐项,限定,A 键0x12FC8=2816，app 0x1E90CC8指向0x13878的22 B值块 255 0 0 128 128 128 128 512 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0006,EEP记录签名与应用双指针逐项,限定,B 键0x14660=0，app 0x1E90D48指向0x149C0的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0007,EEP记录签名与应用双指针逐项,限定,B 键0x146AE=512，app 0x1E90D58指向0x149EC的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0008,EEP记录签名与应用双指针逐项,限定,B 键0x146FC=1024，app 0x1E90D68指向0x14A18的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0009,EEP记录签名与应用双指针逐项,限定,B 键0x1474A=1280，app 0x1E90D78指向0x14A44的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0010,EEP记录签名与应用双指针逐项,限定,B 键0x14798=1536，app 0x1E90D88指向0x14A70的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0011,EEP记录签名与应用双指针逐项,限定,B 键0x147E6=1792，app 0x1E90D98指向0x14A9C的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0012,EEP记录签名与应用双指针逐项,限定,B 键0x14834=2048，app 0x1E90DA8指向0x14AC8的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0013,EEP记录签名与应用双指针逐项,限定,C 键0x14660=0，app 0x1E90CD8指向0x149D6的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0014,EEP记录签名与应用双指针逐项,限定,C 键0x146AE=512，app 0x1E90CE8指向0x14A02的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0015,EEP记录签名与应用双指针逐项,限定,C 键0x146FC=1024，app 0x1E90CF8指向0x14A2E的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0016,EEP记录签名与应用双指针逐项,限定,C 键0x1474A=1280，app 0x1E90D08指向0x14A5A的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0017,EEP记录签名与应用双指针逐项,限定,C 键0x14798=1536，app 0x1E90D18指向0x14A86的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0018,EEP记录签名与应用双指针逐项,限定,C 键0x147E6=1792，app 0x1E90D28指向0x14AB2的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0019,EEP记录签名与应用双指针逐项,限定,C 键0x14834=2048，app 0x1E90D38指向0x14ADE的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0020,EEP记录签名与应用双指针逐项,限定,G2 键0x13008=768，+6起五点及V1/V2 3 3 3 3 3 6 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0021,EEP记录签名与应用双指针逐项,限定,G2 键0x1302A=1536，+6起五点及V1/V2 5 5 5 5 5 4 20，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0022,EEP记录签名与应用双指针逐项,限定,G2 键0x1304C=2048，+6起五点及V1/V2 5 5 5 5 5 3 18，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0023,EEP记录签名与应用双指针逐项,限定,G2 键0x1306E=2304，+6起五点及V1/V2 8 8 8 8 8 2 14，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0024,EEP记录签名与应用双指针逐项,限定,G2 键0x13090=2816，+6起五点及V1/V2 8 8 8 8 8 2 10，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0025,EEP记录签名与应用双指针逐项,限定,G3 键0x130E4=768，+6起五点及V1/V2 3 3 3 3 3 24 24，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0026,EEP记录签名与应用双指针逐项,限定,G3 键0x13106=1536，+6起五点及V1/V2 5 5 5 5 5 15 15，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0027,EEP记录签名与应用双指针逐项,限定,G3 键0x13128=2048，+6起五点及V1/V2 5 5 5 5 5 13 13，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0028,EEP记录签名与应用双指针逐项,限定,G3 键0x1314A=2304，+6起五点及V1/V2 8 8 8 8 8 10 10，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0029,EEP记录签名与应用双指针逐项,限定,G3 键0x1316C=2816，+6起五点及V1/V2 8 8 8 8 8 7 7，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0030,EEP记录签名与应用双指针逐项,限定,G4 键0x131CA=768，+6起五点及V1/V2 3 3 3 3 3 32 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0031,EEP记录签名与应用双指针逐项,限定,G4 键0x131EC=1536，+6起五点及V1/V2 5 5 5 5 5 20 20，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0032,EEP记录签名与应用双指针逐项,限定,G4 键0x1320E=2048，+6起五点及V1/V2 5 5 5 5 5 18 18，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0033,EEP记录签名与应用双指针逐项,限定,G4 键0x13230=2304，+6起五点及V1/V2 8 8 8 8 8 14 14，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0034,EEP记录签名与应用双指针逐项,限定,G4 键0x13252=2816，+6起五点及V1/V2 8 8 8 8 8 10 10，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0035,EEP记录签名与应用双指针逐项,限定,G5 键0x13292=768，+6起五点及V1/V2 3 3 3 3 3 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0036,EEP记录签名与应用双指针逐项,限定,G5 键0x132B4=1536，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0037,EEP记录签名与应用双指针逐项,限定,G5 键0x132D6=2048，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0038,EEP记录签名与应用双指针逐项,限定,G5 键0x132F8=2304，+6起五点及V1/V2 8 8 8 8 8 0 8，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0039,EEP记录签名与应用双指针逐项,限定,G5 键0x1331A=2816，+6起五点及V1/V2 8 8 8 8 8 0 0，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0040,EEP记录签名与应用双指针逐项,限定,G6 键0x1333C=768，+6起五点及V1/V2 3 3 3 3 3 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0041,EEP记录签名与应用双指针逐项,限定,G6 键0x1335E=1536，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0042,EEP记录签名与应用双指针逐项,限定,G6 键0x13380=2048，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0043,EEP记录签名与应用双指针逐项,限定,G6 键0x133A2=2304，+6起五点及V1/V2 8 8 8 8 8 0 8，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0044,EEP记录签名与应用双指针逐项,限定,G6 键0x133C4=2816，+6起五点及V1/V2 8 8 8 8 8 0 0，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0045,EEP记录签名与应用双指针逐项,限定,G7 键0x133E6=768，+6起五点及V1/V2 3 3 3 3 3 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0046,EEP记录签名与应用双指针逐项,限定,G7 键0x13408=1536，+6起五点及V1/V2 5 5 5 5 5 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0047,EEP记录签名与应用双指针逐项,限定,G7 键0x1342A=2048，+6起五点及V1/V2 5 5 5 5 5 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0048,EEP记录签名与应用双指针逐项,限定,G7 键0x1344C=2304，+6起五点及V1/V2 8 8 8 8 8 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LAND-0049,EEP记录签名与应用双指针逐项,限定,G7 键0x1346E=2816，+6起五点及V1/V2 8 8 8 8 8 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+LTC-0094,小端解表与字段逐值核对,限定,eep+0x17D76 三个u16为162、102、4096。4096=2^12为尺度，12bit无符号最大码4095。实际量纲未定。,analysis/comps/18_eep_fix.bin
+NC2-0002,小端解表与字段逐值核对,限定,V27 eep+0xC580=0，0x999510→eep，0x9955A0固定表门不成立，转0x996150。仅核本型号。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NC2-0005,小端解表与字段逐值核对,限定,V27 eep+0xC580=0，0x999510→eep，0x9955A0固定表门不成立，转0x996150。仅核本型号。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NC2-0007,小端解表与字段逐值核对,吻合,0x20C9668→0x20C7B10，10×700 B，各首s16轴 427 512 597 683 939 1195 1451 1707 1963 2219,work/compress_pr_app.bin
+NC2-0008,小端解表与字段逐值核对,吻合,0x20CB1F8→0x20C9678，10×700 B，各首s16轴 -256 -171 -85 0 256 512 768 1024 1280 1536,work/compress_pr_app.bin
+NCONV-0023,小端解表与字段逐值核对,限定,V27 eep+0xC580=0，0x999510→eep，0x9955A0固定表门不成立，转0x996150。仅核本型号。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NCONV-0024,小端解表与字段逐值核对,限定,V27 eep+0xC580=0，0x999510→eep，0x9955A0固定表门不成立，转0x996150。仅核本型号。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NCONV-0026,小端解表与字段逐值核对,吻合,0x20C9668→0x20C7B10，10×700 B，各首s16轴 427 512 597 683 939 1195 1451 1707 1963 2219,work/compress_pr_app.bin
+NCONV-0027,小端解表与字段逐值核对,吻合,0x20CB1F8→0x20C9678，10×700 B，各首s16轴 -256 -171 -85 0 256 512 768 1024 1280 1536,work/compress_pr_app.bin
+NREEP-0001,增益键、记录边界与字段复算,吻合,V27 eep 131072 B sha16=43a58802a3a37536,analysis/comps/18_eep_fix.bin
+NREEP-0002,增益键、记录边界与字段复算,吻合,V11..21对齐+0x200，V22起0，0xC200..12C40不含末位，13版27200 B逐字节相等。V22/23仍为17_eep_fix。,work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0003,增益键、记录边界与字段复算,限定,key为增益键，ISO估计=100×2^(key/256)。VLog主表与t0..7共键，683/1365/1366约635.53/4028.11/4039.03。t8从341起。,analysis/comps/18_eep_fix.bin
+NREEP-0004,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0005,增益键、记录边界与字段复算,限定,普通0xC800窗，sha16=89ecfd6914b10064。7条主记录MC首阈=512 512 512 768 1023 1023 1023。固定记录偏移与VLog不对称。,analysis/comps/18_eep_fix.bin
+NREEP-0006,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0007,增益键、记录边界与字段复算,限定,key为增益键，ISO估计=100×2^(key/256)。VLog主表与t0..7共键，683/1365/1366约635.53/4028.11/4039.03。t8从341起。,analysis/comps/18_eep_fix.bin
+NREEP-0008,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x2，4×u16=1023 768 512 256,analysis/comps/18_eep_fix.bin
+NREEP-0009,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0xA，4×u16=1023 768 512 256,analysis/comps/18_eep_fix.bin
+NREEP-0010,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x12，2×u16=0 448,analysis/comps/18_eep_fix.bin
+NREEP-0011,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x16，7×u16=0 0 0 0 0 0 0,analysis/comps/18_eep_fix.bin
+NREEP-0012,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x24，7×u16=128 128 128 128 128 128 128,analysis/comps/18_eep_fix.bin
+NREEP-0013,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x32，7×u16=128 128 128 128 128 128 128,analysis/comps/18_eep_fix.bin
+NREEP-0014,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x40，4×u16=1023 480 120 60,analysis/comps/18_eep_fix.bin
+NREEP-0015,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x48，4×u16=1023 480 120 60,analysis/comps/18_eep_fix.bin
+NREEP-0016,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x50，2×u16=0 400,analysis/comps/18_eep_fix.bin
+NREEP-0017,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x54，21×u16=0 0 0 0 0 0 0 128 128 128 128 128 128 128 128 128 128 128 128 128 128,analysis/comps/18_eep_fix.bin
+NREEP-0018,增益键、记录边界与字段复算,吻合,7/7条VLog主表+0x7E，8×u16=0 0 0 0 0 0 32 32,analysis/comps/18_eep_fix.bin
+NREEP-0019,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0020,增益键、记录边界与字段复算,限定,key为增益键，ISO估计=100×2^(key/256)。VLog主表与t0..7共键，683/1365/1366约635.53/4028.11/4039.03。t8从341起。,analysis/comps/18_eep_fix.bin
+NREEP-0021,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0022,增益键、记录边界与字段复算,吻合,63条模式记录按非键字段分两组，t3/t5的MC、LC色阈为102/76/51/25与102/48/12/6，其余1023/768/512/256与1023/480/120/60。每组内7节点等值。,analysis/comps/18_eep_fix.bin
+NREEP-0023,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0024,增益键、记录边界与字段复算,限定,0xE6B6[21]按u16为1，地址0xE6E0。使能名沿用文献，未实测。,analysis/comps/18_eep_fix.bin
+NREEP-0025,增益键、记录边界与字段复算,差异,固定记录实读边缘463/575/687/799/911在[44..48]即0xE70E..0xE716。旧[42..46]实际0/0/463/575/687，尾0/10/2在[49..51]。,analysis/comps/18_eep_fix.bin
+NREEP-0026,增益键、记录边界与字段复算,限定,"仅flag非零且mode不为0/8，k=128，H=min(1023,(V×128+512)>>10)。普通VLog组MC/LC为128/96/64/32和128/60/15/8，t3/t5为13/10/6/3和13/6/2/1。",analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0027,增益键、记录边界与字段复算,限定,"仅flag非零且mode不为0/8，k=128，H=min(1023,(V×128+512)>>10)。普通VLog组MC/LC为128/96/64/32和128/60/15/8，t3/t5为13/10/6/3和13/6/2/1。",analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0028,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0029,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0030,增益键、记录边界与字段复算,限定,内部mode 6/9于0x802508令模式表指针为零，使用主表。A..11用t0..7，其他非0/8用t8。风格标志选普通或VLog。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0031,增益键、记录边界与字段复算,吻合,2048个u16，非零1653，范围0..2987，53种。,analysis/comps/18_eep_fix.bin
+NREEP-0032,增益键、记录边界与字段复算,限定,7主记录仅增益键变化。MCYTH=1023/768/512/256，仅首项到10位上限。无法按首项判断实际像素退化。,analysis/comps/18_eep_fix.bin
+NREEP-0033,增益键、记录边界与字段复算,限定,普通0xC800窗，sha16=89ecfd6914b10064。7条主记录MC首阈=512 512 512 768 1023 1023 1023。固定记录偏移与VLog不对称。,analysis/comps/18_eep_fix.bin
+NREEP-0034,增益键、记录边界与字段复算,限定,普通0xC800窗，sha16=89ecfd6914b10064。7条主记录MC首阈=512 512 512 768 1023 1023 1023。固定记录偏移与VLog不对称。,analysis/comps/18_eep_fix.bin
+NREEP-0035,增益键、记录边界与字段复算,限定,0x802AF8/B00 槽分别指0xE6B6/D6B8，普通默认指0xD7D2，非0xD7D0。普通[51]值2未进VLog缩放。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0036,增益键、记录边界与字段复算,吻合,0xC200..0xC800非零字节数 7。0xC02C起28个u16从64至16383。,analysis/comps/18_eep_fix.bin
+NREEP-0037,增益键、记录边界与字段复算,吻合,0xC200..0xC800非零字节数 7。0xC02C起28个u16从64至16383。,analysis/comps/18_eep_fix.bin
+NREEP-0038,增益键、记录边界与字段复算,吻合,0xE800 7×88 B，首记录键后 15 0 3 3 3 7 7 3 3 512 512 512 512 0 0 16 16 3200 5440 50 1280 5 250 16 16 8 8 400 75 75 0 0 75 75 75 75 0 0 16383 16383 128 15 2。,analysis/comps/18_eep_fix.bin
+NREEP-0039,增益键、记录边界与字段复算,吻合,0xE800 7×88 B，首记录键后 15 0 3 3 3 7 7 3 3 512 512 512 512 0 0 16 16 3200 5440 50 1280 5 250 16 16 8 8 400 75 75 0 0 75 75 75 75 0 0 16383 16383 128 15 2。,analysis/comps/18_eep_fix.bin
+NREEP-0040,增益键、记录边界与字段复算,未决,0xEA68至0xEB40为216 B，首8个u16 4 1 0 14 0 14 0 57344。读者未定。,analysis/comps/18_eep_fix.bin
+NREEP-0041,增益键、记录边界与字段复算,吻合,normal 0xEB40 起10×7×58 B。首组键 0 682 683 1536 1792 2304 2816，默认组 0 512 1024 1280 1536 1792 2048。,analysis/comps/18_eep_fix.bin
+NREEP-0042,增益键、记录边界与字段复算,限定,普通键后28个半字，VLog键后24个。普通多4个前置半字。0x32记录分段0x02/1A/22。,analysis/comps/18_eep_fix.bin
+NREEP-0043,增益键、记录边界与字段复算,限定,normal 0xFB1C u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+NREEP-0045,增益键、记录边界与字段复算,吻合,VLog 0xFD60 起10×7×50 B。首组键 683 1365 1366 1536 1792 2048 2304，默认组 597 1109 1621 1877 2133 2389 2645。,analysis/comps/18_eep_fix.bin
+NREEP-0046,增益键、记录边界与字段复算,限定,前9张VLog首键683，默认表首键597。默认键序列另见dnr.csv。,analysis/comps/18_eep_fix.bin
+NREEP-0047,增益键、记录边界与字段复算,限定,普通键后28个半字，VLog键后24个。普通多4个前置半字。0x32记录分段0x02/1A/22。,analysis/comps/18_eep_fix.bin
+NREEP-0048,增益键、记录边界与字段复算,差异,0..8组63条FD候选值10，第9组7条均0，三套均有例外。,analysis/comps/18_eep_fix.bin
+NREEP-0049,增益键、记录边界与字段复算,差异,VLog hw6和普通hw10前9组255，默认组为0。,analysis/comps/18_eep_fix.bin
+NREEP-0050,增益键、记录边界与字段复算,限定,VLog组0 hw7各节点0/3/2/3/4/6/8，默认组全16。不可推广单调或由此推断画面混帧。,analysis/comps/18_eep_fix.bin
+NREEP-0051,增益键、记录边界与字段复算,限定,第0组首行WGHTGOF=1024/320/256/1280，NORM=32/0/255/255，SPE=2/8/16/6。第9组分别256×4、0×4、255×4。,analysis/comps/18_eep_fix.bin
+NREEP-0052,增益键、记录边界与字段复算,限定,第0组首行WGHTGOF=1024/320/256/1280，NORM=32/0/255/255，SPE=2/8/16/6。第9组分别256×4、0×4、255×4。,analysis/comps/18_eep_fix.bin
+NREEP-0053,增益键、记录边界与字段复算,限定,第0组首行WGHTGOF=1024/320/256/1280，NORM=32/0/255/255，SPE=2/8/16/6。第9组分别256×4、0×4、255×4。,analysis/comps/18_eep_fix.bin
+NREEP-0054,增益键、记录边界与字段复算,限定,VLog 0x10B0C u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+NREEP-0056,增益键、记录边界与字段复算,吻合,third 0x10D20 起10×7×50 B。首组键 512 1194 1195 1792 2048 2304 2816，默认组 341 853 1365 1621 1877 2133 2389。,analysis/comps/18_eep_fix.bin
+NREEP-0057,增益键、记录边界与字段复算,吻合,第三套首行键512，其后24个半字为 10 0 255 0 0 255 255 0 1024 288 352 1280 32 0 255 255 1 4 8 3 2 0 0 64。,analysis/comps/18_eep_fix.bin
+NREEP-0058,增益键、记录边界与字段复算,限定,third 0x11ACC u16=1，恰接70条记录末。仅证静态参数。,analysis/comps/18_eep_fix.bin
+NREEP-0059,增益键、记录边界与字段复算,差异,"第三套FMDEN后常量按[0x11ACE,0x11CE0)为530 B，0x11CE0已是WNR首键。普通/另两套整窗4640/4032/4032 B。",analysis/comps/18_eep_fix.bin
+NREEP-0061,增益键、记录边界与字段复算,差异,10×7×32 B完整记录起于0x11CE0，VA 0x10F881CE0。0x11CE2是首个数据域，按该地址取2240 B会含下块2 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0062,增益键、记录边界与字段复算,差异,第0表hw0=0/20/12/32/56/124/320，key682→683下降。前9表均有回落，不能称随增益单调。,analysis/comps/18_eep_fix.bin
+NREEP-0063,增益键、记录边界与字段复算,差异,第0表hw0=0/20/12/32/56/124/320，key682→683下降。前9表均有回落，不能称随增益单调。,analysis/comps/18_eep_fix.bin
+NREEP-0064,增益键、记录边界与字段复算,限定,VLog独立键0x127A0起10×14 B，首9组683/1365/1366/2219/2475/2731/2987，与3DNR后三档不同。默认组597/1109/1621/2133/2389/2645/2901。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0065,增益键、记录边界与字段复算,吻合,10个VLog因子指针0x1282C起步46 B，hw21=0x3080 0x3080 0x3080 0x2880 0x2880 0x3080 0x2880 0x3080 0x3080 0x8080。第三套键0x12A00，因子0x12A8C，步26 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0066,增益键、记录边界与字段复算,限定,0x13E68=0x5080，高字节80，若以128归一得到0.625。实际选择需结合输入。,analysis/comps/18_eep_fix.bin
+NREEP-0067,增益键、记录边界与字段复算,差异,"辅助区[0x125A0,0x127A0)共512 B。指针首两项0x125A0/125E2差66 B，此后8次差48 B。11×46=506，不等于510。",analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0068,增益键、记录边界与字段复算,限定,0x129F8至0x12A00间隔8 B。后续140 B键与260 B因子，至0x12B90。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0070,增益键、记录边界与字段复算,限定,0x12BA0起7个指针对，键256/768/1024/1280/1536/1792/2048。每行6个半字均0，0x12C02..0x12C40为零。只证静态默认。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0071,增益键、记录边界与字段复算,限定,0x12BA0起7个指针对，键256/768/1024/1280/1536/1792/2048。每行6个半字均0，0x12C02..0x12C40为零。只证静态默认。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0073,增益键、记录边界与字段复算,限定,0x12BA0起7个指针对，键256/768/1024/1280/1536/1792/2048。每行6个半字均0，0x12C02..0x12C40为零。只证静态默认。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0074,增益键、记录边界与字段复算,吻合,"13版 [0xC800,0xD800) 共4096 B，逐字节分1组，V27 sha16=89ecfd6914b10064。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0075,增益键、记录边界与字段复算,吻合,"13版 [0xD800,0xE800) 共4096 B，逐字节分1组，V27 sha16=b0b59c525704d919。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0076,增益键、记录边界与字段复算,吻合,"13版 [0xC200,0xC800) 共1536 B，逐字节分1组，V27 sha16=a8ae2638380e018a。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0077,增益键、记录边界与字段复算,吻合,"13版 [0xE800,0xFD60) 共5472 B，逐字节分1组，V27 sha16=a120c8a3fb495b49。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0078,增益键、记录边界与字段复算,吻合,"13版 [0xFD60,0x10D20) 共4032 B，逐字节分1组，V27 sha16=4b3383095bb71c21。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0079,增益键、记录边界与字段复算,限定,"13版 [0x10D20,0x11CE2) 共4034 B，逐字节分1组，V27 sha16=96c7f3b79d7230af。区间按旧口径复核，WNR起点另见0x11CE0。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0080,增益键、记录边界与字段复算,限定,"13版 [0x11CE2,0x12BA0) 共3774 B，逐字节分1组，V27 sha16=d37474cbfc312748。区间按旧口径复核，WNR起点另见0x11CE0。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0081,增益键、记录边界与字段复算,吻合,"13版 [0x12BA0,0x12C40) 共160 B，逐字节分1组，V27 sha16=b13cd3814baa5085。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0082,增益键、记录边界与字段复算,吻合,"13版 [0xC200,0x12C40) 共27200 B，逐字节分1组，V27 sha16=1468989dcb22079f。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0083,增益键、记录边界与字段复算,吻合,"13版 [0x12C40,0x14B94) 共8020 B，逐字节分4组，V27 sha16=c8d261a3ae0d2656。",work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0084,增益键、记录边界与字段复算,吻合,V11..21对齐+0x200，V22起0，0xC200..12C40不含末位，13版27200 B逐字节相等。V22/23仍为17_eep_fix。,work/upd_tools/out/v*_plain/*_eep_fix.bin
+NREEP-0085,增益键、记录边界与字段复算,限定,本地另一份eep指纹554d8cdb2808ee11，与原厂等长差2 B，0xC200..0x14B94一致=True。不同留档不能沿用固定差字节数。,analysis/comps/18_eep_fix.bin + work/eeprom/eep_fix.bin
+NREEP-0086,增益键、记录边界与字段复算,限定,0x12C40..0x14B94跨度8020 B，20/64标记42次。B、C共用7个键，5+7+7+30=49个逻辑条目。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0087,增益键、记录边界与字段复算,限定,两组9节点净长9×(132+14)=1314 B，含间隔跨度0x173DE−0x16E20=1470 B。2528 B需另列附属范围。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0090,增益键、记录边界与字段复算,限定,0x129F8至0x12A00间隔8 B。后续140 B键与260 B因子，至0x12B90。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+NREEP-0092,增益键、记录边界与字段复算,未决,0xEA68至0xEB40为216 B，首8个u16 4 1 0 14 0 14 0 57344。读者未定。,analysis/comps/18_eep_fix.bin
+PS-0001,小端解表与字段逐值核对,吻合,0x827AF8 的u64指向0x11E749800，file 0x1D13800，20×1060 B 到0x1D18AD0。,work/compress_pr_app.bin
+PS-0002,小端解表与字段逐值核对,吻合,0x827AF8 的u64指向0x11E749800，file 0x1D13800，20×1060 B 到0x1D18AD0。,work/compress_pr_app.bin
+PS-0003,小端解表与字段逐值核对,吻合,0x827AF8 的u64指向0x11E749800，file 0x1D13800，20×1060 B 到0x1D18AD0。,work/compress_pr_app.bin
+PS-0005,小端解表与字段逐值核对,吻合,0x827AF8 的u64指向0x11E749800，file 0x1D13800，20×1060 B 到0x1D18AD0。,work/compress_pr_app.bin
+PS-0006,小端解表与字段逐值核对,吻合,20行 DP/pad/DP2 分别为 2/0/0。,work/compress_pr_app.bin
+PS-0007,小端解表与字段逐值核对,吻合,20行 DP/pad/DP2 分别为 2/0/0。,work/compress_pr_app.bin
+PS-0008,小端解表与字段逐值核对,限定,CC0 A范围−60..56，行和−82..46。offA各轴−16..16、−12..10、−8..40。A和offA各14种，非20种。,work/compress_pr_app.bin
+PS-0009,小端解表与字段逐值核对,差异,B全零18行，7和15的末项均−8。原19行计数不成立。,work/compress_pr_app.bin
+PS-0010,小端解表与字段逐值核对,限定,CC0 A范围−60..56，行和−82..46。offA各轴−16..16、−12..10、−8..40。A和offA各14种，非20种。,work/compress_pr_app.bin
+PS-0011,小端解表与字段逐值核对,吻合,offB末项7/15为−16，8为−14，其余为0，前两项全零。,work/compress_pr_app.bin
+PS-0012,小端解表与字段逐值核对,吻合,20/20 +0x32 = 77 150 29 -43 -85 128 128 -107 -21。,work/compress_pr_app.bin
+PS-0013,小端解表与字段逐值核对,吻合,20/20 +0x44 = 6964 3738 1120 1120 6964 3738 2186 659 5194 2186 2186 2186 6964 5194 2998 2998。,work/compress_pr_app.bin
+PS-0014,小端解表与字段逐值核对,吻合,20/20 +0x64 = 0 1 2 3 3 3 4 5 6 7。,work/compress_pr_app.bin
+PS-0015,小端解表与字段逐值核对,吻合,20/20 +0x78 = 7 8 9 9 9 9 10 11 0 0。,work/compress_pr_app.bin
+PS-0016,小端解表与字段逐值核对,吻合,0x8C/164/23C/314 四块各20×12个矩阵，全部对角1024、非对角0。,work/compress_pr_app.bin
+PS-0017,小端解表与字段逐值核对,吻合,0x8C/164/23C/314 四块各20×12个矩阵，全部对角1024、非对角0。,work/compress_pr_app.bin
+PS-0018,小端解表与字段逐值核对,吻合,0x8C/164/23C/314 四块各20×12个矩阵，全部对角1024、非对角0。,work/compress_pr_app.bin
+PS-0019,小端解表与字段逐值核对,吻合,0x8C/164/23C/314 四块各20×12个矩阵，全部对角1024、非对角0。,work/compress_pr_app.bin
+PS-0020,小端解表与字段逐值核对,吻合,20/20 +0x3EC = 0 0 4096 4096 4096 288 1008 23170 23170。,work/compress_pr_app.bin
+PS-0021,小端解表与字段逐值核对,限定,20/20 +0x3F6 = 288 1008 23170。索引5..7，后面仍有第8号元素23170。,work/compress_pr_app.bin
+PS-0022,小端解表与字段逐值核对,吻合,20行 DP/pad/DP2 分别为 2/0/0。,work/compress_pr_app.bin
+PS-0023,小端解表与字段逐值核对,限定,20行CC2 A=B，60行行和均512，去重9种。,work/compress_pr_app.bin
+PS-0024,小端解表与字段逐值核对,限定,20行CC2 A=B，60行行和均512，去重9种。,work/compress_pr_app.bin
+PS-0025,小端解表与字段逐值核对,吻合,20行逐字节并集49/1060可变，1011恒定，整条去重14种。,work/compress_pr_app.bin
+PS-0026,小端解表与字段逐值核对,吻合,20行逐字节并集49/1060可变，1011恒定，整条去重14种。,work/compress_pr_app.bin
+PS-0027,小端解表与字段逐值核对,差异,+0x30/+0x31 可变，连续974 B恒定区是 +0x32..+0x3FF，不能从+0x2C起算。,work/compress_pr_app.bin
+PS-0028,小端解表与字段逐值核对,吻合,20行逐字节并集49/1060可变，1011恒定，整条去重14种。,work/compress_pr_app.bin
+PS-0029,小端解表与字段逐值核对,吻合,CC0 输入9+9+3+3个s16。compact 7和15整条相同，B尾−8、offB尾−16。,work/compress_pr_app.bin
+PS-0031,小端解表与字段逐值核对,限定,20行CC2 A=B，60行行和均512，去重9种。,work/compress_pr_app.bin
+R2YIQ-0025,小端解表与字段逐值核对,吻合,0x827AF8 的u64指向0x11E749800，file 0x1D13800，20×1060 B 到0x1D18AD0。,work/compress_pr_app.bin
+R2YTAB-0001,增益键、记录边界与字段复算,限定,0x12C40..0x14B94跨度8020 B，20/64标记42次。B、C共用7个键，5+7+7+30=49个逻辑条目。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0002,增益键、记录边界与字段复算,限定,0x12C40..0x14B94跨度8020 B，20/64标记42次。B、C共用7个键，5+7+7+30=49个逻辑条目。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0003,增益键、记录边界与字段复算,限定,0x12C40..0x14B94跨度8020 B，20/64标记42次。B、C共用7个键，5+7+7+30=49个逻辑条目。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0004,增益键、记录边界与字段复算,限定,0x12C40..0x14B94跨度8020 B，20/64标记42次。B、C共用7个键，5+7+7+30=49个逻辑条目。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0005,增益键、记录边界与字段复算,限定,0x12C40..0x14B94跨度8020 B，20/64标记42次。B、C共用7个键，5+7+7+30=49个逻辑条目。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0006,增益键、记录边界与字段复算,吻合,A/B/C的描述符分别在app+0x1E90C88/D48/CD8，元素16 B。A值步22 B，B/C步44 B，相差22 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0007,增益键、记录边界与字段复算,吻合,A/B/C的描述符分别在app+0x1E90C88/D48/CD8，元素16 B。A值步22 B，B/C步44 B，相差22 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0008,增益键、记录边界与字段复算,吻合,A/B/C的描述符分别在app+0x1E90C88/D48/CD8，元素16 B。A值步22 B，B/C步44 B，相差22 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0009,EEP记录签名与应用双指针逐项,吻合,A 键0x12F40=768，app 0x1E90C88指向0x13820的22 B值块 255 128 128 128 128 128 128 384 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0010,EEP记录签名与应用双指针逐项,吻合,A 键0x12F62=1536，app 0x1E90C98指向0x13836的22 B值块 255 128 128 128 128 128 128 384 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0011,EEP记录签名与应用双指针逐项,吻合,A 键0x12F84=2048，app 0x1E90CA8指向0x1384C的22 B值块 255 80 64 128 128 128 128 384 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0012,EEP记录签名与应用双指针逐项,吻合,A 键0x12FA6=2304，app 0x1E90CB8指向0x13862的22 B值块 255 48 16 128 128 128 128 512 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0013,EEP记录签名与应用双指针逐项,吻合,A 键0x12FC8=2816，app 0x1E90CC8指向0x13878的22 B值块 255 0 0 128 128 128 128 512 640 768 1023。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0014,EEP记录签名与应用双指针逐项,吻合,B 键0x14660=0，app 0x1E90D48指向0x149C0的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0015,EEP记录签名与应用双指针逐项,吻合,B 键0x146AE=512，app 0x1E90D58指向0x149EC的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0016,EEP记录签名与应用双指针逐项,吻合,B 键0x146FC=1024，app 0x1E90D68指向0x14A18的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0017,EEP记录签名与应用双指针逐项,吻合,B 键0x1474A=1280，app 0x1E90D78指向0x14A44的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0018,EEP记录签名与应用双指针逐项,吻合,B 键0x14798=1536，app 0x1E90D88指向0x14A70的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0019,EEP记录签名与应用双指针逐项,吻合,B 键0x147E6=1792，app 0x1E90D98指向0x14A9C的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0020,EEP记录签名与应用双指针逐项,吻合,B 键0x14834=2048，app 0x1E90DA8指向0x14AC8的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0021,EEP记录签名与应用双指针逐项,吻合,C 键0x14660=0，app 0x1E90CD8指向0x149D6的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0022,EEP记录签名与应用双指针逐项,吻合,C 键0x146AE=512，app 0x1E90CE8指向0x14A02的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0023,EEP记录签名与应用双指针逐项,吻合,C 键0x146FC=1024，app 0x1E90CF8指向0x14A2E的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0024,EEP记录签名与应用双指针逐项,吻合,C 键0x1474A=1280，app 0x1E90D08指向0x14A5A的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0025,EEP记录签名与应用双指针逐项,吻合,C 键0x14798=1536，app 0x1E90D18指向0x14A86的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0026,EEP记录签名与应用双指针逐项,吻合,C 键0x147E6=1792，app 0x1E90D28指向0x14AB2的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0027,EEP记录签名与应用双指针逐项,吻合,C 键0x14834=2048，app 0x1E90D38指向0x14ADE的22 B值块 255 0 128 128 128 128 128 32 192 255 255。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0028,EEP记录签名与应用双指针逐项,吻合,G2 键0x13008=768，+6起五点及V1/V2 3 3 3 3 3 6 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0029,EEP记录签名与应用双指针逐项,吻合,G2 键0x1302A=1536，+6起五点及V1/V2 5 5 5 5 5 4 20，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0030,EEP记录签名与应用双指针逐项,吻合,G2 键0x1304C=2048，+6起五点及V1/V2 5 5 5 5 5 3 18，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0031,EEP记录签名与应用双指针逐项,吻合,G2 键0x1306E=2304，+6起五点及V1/V2 8 8 8 8 8 2 14，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0032,EEP记录签名与应用双指针逐项,吻合,G2 键0x13090=2816，+6起五点及V1/V2 8 8 8 8 8 2 10，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0033,EEP记录签名与应用双指针逐项,吻合,G3 键0x130E4=768，+6起五点及V1/V2 3 3 3 3 3 24 24，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0034,EEP记录签名与应用双指针逐项,吻合,G3 键0x13106=1536，+6起五点及V1/V2 5 5 5 5 5 15 15，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0035,EEP记录签名与应用双指针逐项,吻合,G3 键0x13128=2048，+6起五点及V1/V2 5 5 5 5 5 13 13，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0036,EEP记录签名与应用双指针逐项,吻合,G3 键0x1314A=2304，+6起五点及V1/V2 8 8 8 8 8 10 10，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0037,EEP记录签名与应用双指针逐项,吻合,G3 键0x1316C=2816，+6起五点及V1/V2 8 8 8 8 8 7 7，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0038,EEP记录签名与应用双指针逐项,吻合,G4 键0x131CA=768，+6起五点及V1/V2 3 3 3 3 3 32 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0039,EEP记录签名与应用双指针逐项,吻合,G4 键0x131EC=1536，+6起五点及V1/V2 5 5 5 5 5 20 20，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0040,EEP记录签名与应用双指针逐项,吻合,G4 键0x1320E=2048，+6起五点及V1/V2 5 5 5 5 5 18 18，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0041,EEP记录签名与应用双指针逐项,吻合,G4 键0x13230=2304，+6起五点及V1/V2 8 8 8 8 8 14 14，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0042,EEP记录签名与应用双指针逐项,吻合,G4 键0x13252=2816，+6起五点及V1/V2 8 8 8 8 8 10 10，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0043,EEP记录签名与应用双指针逐项,吻合,G5 键0x13292=768，+6起五点及V1/V2 3 3 3 3 3 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0044,EEP记录签名与应用双指针逐项,吻合,G5 键0x132B4=1536，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0045,EEP记录签名与应用双指针逐项,吻合,G5 键0x132D6=2048，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0046,EEP记录签名与应用双指针逐项,吻合,G5 键0x132F8=2304，+6起五点及V1/V2 8 8 8 8 8 0 8，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0047,EEP记录签名与应用双指针逐项,吻合,G5 键0x1331A=2816，+6起五点及V1/V2 8 8 8 8 8 0 0，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0048,EEP记录签名与应用双指针逐项,吻合,G6 键0x1333C=768，+6起五点及V1/V2 3 3 3 3 3 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0049,EEP记录签名与应用双指针逐项,吻合,G6 键0x1335E=1536，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0050,EEP记录签名与应用双指针逐项,吻合,G6 键0x13380=2048，+6起五点及V1/V2 5 5 5 5 5 0 16，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0051,EEP记录签名与应用双指针逐项,吻合,G6 键0x133A2=2304，+6起五点及V1/V2 8 8 8 8 8 0 8，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0052,EEP记录签名与应用双指针逐项,吻合,G6 键0x133C4=2816，+6起五点及V1/V2 8 8 8 8 8 0 0，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0053,EEP记录签名与应用双指针逐项,吻合,G7 键0x133E6=768，+6起五点及V1/V2 3 3 3 3 3 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0054,EEP记录签名与应用双指针逐项,吻合,G7 键0x13408=1536，+6起五点及V1/V2 5 5 5 5 5 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0055,EEP记录签名与应用双指针逐项,吻合,G7 键0x1342A=2048，+6起五点及V1/V2 5 5 5 5 5 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0056,EEP记录签名与应用双指针逐项,吻合,G7 键0x1344C=2304，+6起五点及V1/V2 8 8 8 8 8 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0057,EEP记录签名与应用双指针逐项,吻合,G7 键0x1346E=2816，+6起五点及V1/V2 8 8 8 8 8 0 32，描述符数据偏移 2 6 20。仅核原始项，最终子块需另证。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0058,增益键、记录边界与字段复算,限定,0x1E91148/15C8/1978首项数据各指键+6/+20/+2。+0x14不等于+0x10的V1。,work/compress_pr_app.bin
+R2YTAB-0081,增益键、记录边界与字段复算,吻合,A0=255 128 128 128 128 128 128 384 640 768 1023。A2=255 80 64 128 128 128 128 384 640 768 1023，B0=C0。G2-0与G7-0末两项6/32、0/32。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0082,增益键、记录边界与字段复算,吻合,A0=255 128 128 128 128 128 128 384 640 768 1023。A2=255 80 64 128 128 128 128 384 640 768 1023，B0=C0。G2-0与G7-0末两项6/32、0/32。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0083,增益键、记录边界与字段复算,吻合,A0=255 128 128 128 128 128 128 384 640 768 1023。A2=255 80 64 128 128 128 128 384 640 768 1023，B0=C0。G2-0与G7-0末两项6/32、0/32。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0084,增益键、记录边界与字段复算,吻合,A0=255 128 128 128 128 128 128 384 640 768 1023。A2=255 80 64 128 128 128 128 384 640 768 1023，B0=C0。G2-0与G7-0末两项6/32、0/32。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0085,增益键、记录边界与字段复算,吻合,A0=255 128 128 128 128 128 128 384 640 768 1023。A2=255 80 64 128 128 128 128 384 640 768 1023，B0=C0。G2-0与G7-0末两项6/32、0/32。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+R2YTAB-0086,增益键、记录边界与字段复算,吻合,A0=255 128 128 128 128 128 128 384 640 768 1023。A2=255 80 64 128 128 128 128 384 640 768 1023，B0=C0。G2-0与G7-0末两项6/32、0/32。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+SEN-0029,小端解表与字段逐值核对,吻合,rec109 @0x1D12A30，sha16 f36a5875b1fb09f9。X 前6=0 8 12 16 20 26 至16383，Y 前6=0 42 63 81 97 117 至771。,work/compress_pr_app.bin
+SEN-0030,小端解表与字段逐值核对,限定,0x2268F68 为 V-Log/V-LogL 字串。枚举指针表在0x1D33760，矩阵库另在0x1D13800。,work/compress_pr_app.bin
+SEN-0031,小端解表与字段逐值核对,吻合,file 0x827BD0 的36个u64按12组三平面解析，各组内间距0x4CC4。,work/compress_pr_app.bin
+SEN-0032,小端解表与字段逐值核对,差异,125/56 少计，0x6660 B 容纳126条，Y去重57，rec125也有49点。,work/compress_pr_app.bin
+SEN-0033,增益键、记录边界与字段复算,吻合,VLog 0xD800..0xE800，994+2772+104+2+198+26=4096 B，70对描述符，小端非键字段分别70/21个，末26 B全零。sha16=b0b59c525704d919,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+SG-0014,小端解表与字段逐值核对,吻合,0x1D192E0 19个u32 = 5 2 3 4 6 1 8 7 16 9 10 11 16 16 12 16 13 14 15,work/compress_pr_app.bin
+SG-0016,小端解表与字段逐值核对,吻合,0x1D19330 34个u8 = 17 18 16 24 19 20 21 22 25 31 23 26 27 28 32 33 35 34 29 16 16 16 16 16 30 16 16 16 16 36 16 16 16 26,work/compress_pr_app.bin
+SG-0019,小端解表与字段逐值核对,限定,0x9929B0 读源+0xAE8的32位值，下一条只取低字节给R2Y+0x1CE。同偏移的另一个全局副本不能混为来源。,work/compress_pr_app.bin
+SG-0020,小端解表与字段逐值核对,限定,0x9929B0 读源+0xAE8的32位值，下一条只取低字节给R2Y+0x1CE。同偏移的另一个全局副本不能混为来源。,work/compress_pr_app.bin
+SG-0035,小端解表与字段逐值核对,限定,set26.p0→109，set65.p0→117，两条XY一致。不可把某个描述符外推为整个V-Log模式唯一入口。,work/compress_pr_app.bin
+SG-0036,小端解表与字段逐值核对,限定,set45.p0/p1→1/0，二者原厂208 B相等，Y末1302。限10位的Yb支路与原始Y须分开。,work/compress_pr_app.bin
+SG-0037,小端解表与字段逐值核对,限定,set0.p0→88，静态数值不足以唯一确定 Standard 的实际选取。,work/compress_pr_app.bin
+SG-0039,小端解表与字段逐值核对,吻合,file 0x827BD0 的36个u64按12组三平面解析，各组内间距0x4CC4。,work/compress_pr_app.bin
+SG-0040,小端解表与字段逐值核对,吻合,第一分发0x8267F4读取compact，7/15→7，9→8，10→9，12→10，16/17→5/6，19→11。,work/compress_pr_app.bin
+SG-0041,小端解表与字段逐值核对,限定,0x82A9D8 的12个首平面槽按出现顺序对应 id 7 0 1 9 10 8 6 5 4 3 2 11，不能以槽号替代id。,work/compress_pr_app.bin
+SG-0043,小端解表与字段逐值核对,差异,0x1E8C5918 是低32位VA，file=0x1E8F918，实际VA=0x11E8C5918。这里有L.CLASN至2100共11个名称。,work/compress_pr_app.bin
+SG-0044,小端解表与字段逐值核对,限定,第一分发表 compact 16 对应id5，首平面 0x1EA0600。仅核映射，名称另证。,work/compress_pr_app.bin
+SG-0045,小端解表与字段逐值核对,限定,第一分发表 compact 17 对应id6，首平面 0x1EAEC50。仅核映射，名称另证。,work/compress_pr_app.bin
+SG-0046,小端解表与字段逐值核对,吻合,id7平面偏移 0x1F30520 0x1F351E4 0x1F39EA8，三平面共58956 B。,work/compress_pr_app.bin
+SG-0046,小端解表与字段逐值核对,限定,第一分发表 compact 7 对应id7，首平面 0x1F30520。仅核映射，名称另证。,work/compress_pr_app.bin
+SG-0047,小端解表与字段逐值核对,限定,第一分发表 compact 9 对应id8，首平面 0x1E91FB0。仅核映射，名称另证。,work/compress_pr_app.bin
+SG-0048,小端解表与字段逐值核对,限定,第一分发表 compact 10 对应id9，首平面 0x1ECB8F0。仅核映射，名称另证。,work/compress_pr_app.bin
+SG-0049,小端解表与字段逐值核对,限定,第一分发表 compact 12 对应id10，首平面 0x1EBD2A0。仅核映射，名称另证。,work/compress_pr_app.bin
+SG-0050,小端解表与字段逐值核对,限定,第一分发表 compact 19 对应id11，首平面 0x1ED9F40。仅核映射，名称另证。,work/compress_pr_app.bin
+VLOG-0001,增益键、记录边界与字段复算,吻合,app+0x992888取风格原枚举，减10截8位后无符号≤1，10和11令ctx[9]为1。,work/compress_pr_app.bin
+WNR-0001,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0002,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0003,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0004,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0005,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0006,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0007,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0008,增益键、记录边界与字段复算,差异,第0表hw0=0/20/12/32/56/124/320，key682→683下降。前9表均有回落，不能称随增益单调。,analysis/comps/18_eep_fix.bin
+WNR-0009,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0010,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0011,增益键、记录边界与字段复算,限定,hw12/13在前9表均为16383，默认表全零。,analysis/comps/18_eep_fix.bin
+WNR-0012,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0013,增益键、记录边界与字段复算,限定,VLog独立键0x127A0起10×14 B，首9组683/1365/1366/2219/2475/2731/2987，与3DNR后三档不同。默认组597/1109/1621/2133/2389/2645/2901。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0014,增益键、记录边界与字段复算,吻合,10个VLog因子指针0x1282C起步46 B，hw21=0x3080 0x3080 0x3080 0x2880 0x2880 0x3080 0x2880 0x3080 0x3080 0x8080。第三套键0x12A00，因子0x12A8C，步26 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0015,增益键、记录边界与字段复算,吻合,10个VLog因子指针0x1282C起步46 B，hw21=0x3080 0x3080 0x3080 0x2880 0x2880 0x3080 0x2880 0x3080 0x3080 0x8080。第三套键0x12A00，因子0x12A8C，步26 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0016,增益键、记录边界与字段复算,吻合,10个VLog因子指针0x1282C起步46 B，hw21=0x3080 0x3080 0x3080 0x2880 0x2880 0x3080 0x2880 0x3080 0x3080 0x8080。第三套键0x12A00，因子0x12A8C，步26 B。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0017,增益键、记录边界与字段复算,差异,"辅助区[0x125A0,0x127A0)共512 B。指针首两项0x125A0/125E2差66 B，此后8次差48 B。11×46=506，不等于510。",analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0018,增益键、记录边界与字段复算,限定,0x125D0距首指针48 B，处于首两引用之间，第二实际指针0x125E2。单凭+0x2E不能判第2记录。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0019,增益键、记录边界与字段复算,限定,0x13E68=0x5080，高字节80，若以128归一得到0.625。实际选择需结合输入。,analysis/comps/18_eep_fix.bin
+WNR-0020,增益键、记录边界与字段复算,限定,0x13E68=0x5080，高字节80，若以128归一得到0.625。实际选择需结合输入。,analysis/comps/18_eep_fix.bin
+WNR-0021,增益键、记录边界与字段复算,差异,0x13E52=0x9980。0x0080..0xA080共21项应取0x13E54..0x13E7C含末点，0x5080为零基10。,analysis/comps/18_eep_fix.bin
+WNR-0023,增益键、记录边界与字段复算,差异,0x13E52=0x9980。0x0080..0xA080共21项应取0x13E54..0x13E7C含末点，0x5080为零基10。,analysis/comps/18_eep_fix.bin
+WNR-0028,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0029,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0030,增益键、记录边界与字段复算,吻合,210对u64指针验证。10×7共享15个半字，键从0x11CE0，数据+2。普通第0表键0/682/683/1536/1792/2304/2816，第9组数据全零。,analysis/comps/18_eep_fix.bin + work/compress_pr_app.bin
+WNR-0060,增益键、记录边界与字段复算,吻合,0xFB1E至0xFB5A共60 B，前置段末0xFB4E起9 B全0，首6个u16 256 1 358 256 32680 32584。,analysis/comps/18_eep_fix.bin
+WNR-0061,增益键、记录边界与字段复算,吻合,0xFB1E至0xFB5A共60 B，前置段末0xFB4E起9 B全0，首6个u16 256 1 358 256 32680 32584。,analysis/comps/18_eep_fix.bin
+WNR-0062,增益键、记录边界与字段复算,吻合,0xFB1E至0xFB5A共60 B，前置段末0xFB4E起9 B全0，首6个u16 256 1 358 256 32680 32584。,analysis/comps/18_eep_fix.bin
+WNR-0064,增益键、记录边界与字段复算,限定,按0x40首条、后续0x32步进，+0x14各10条普通/第三为1，VLog为0。普通第0行B段 48 160 192 240 56。映射名沿用文献。,analysis/comps/18_eep_fix.bin
+WNR-0066,增益键、记录边界与字段复算,限定,按0x40首条、后续0x32步进，+0x14各10条普通/第三为1，VLog为0。普通第0行B段 48 160 192 240 56。映射名沿用文献。,analysis/comps/18_eep_fix.bin
+WNR-0067,增益键、记录边界与字段复算,限定,前9组+0xA普通/第三为48，VLog为24。沿表列步长，第9组此项三套都为0。,analysis/comps/18_eep_fix.bin
+WNR-0068,增益键、记录边界与字段复算,限定,按0x40首条、后续0x32步进，+0x14各10条普通/第三为1，VLog为0。普通第0行B段 48 160 192 240 56。映射名沿用文献。,analysis/comps/18_eep_fix.bin
+WNR-0069,增益键、记录边界与字段复算,限定,按0x40首条、后续0x32步进，+0x14各10条普通/第三为1，VLog为0。普通第0行B段 48 160 192 240 56。映射名沿用文献。,analysis/comps/18_eep_fix.bin
+WNRC-0011,增益键、记录边界与字段复算,吻合,0x803CA4→0x7FABA0→0x7F76A0。两段均对枚举15/16的s16增益键减256，模式字段在+0xA74。,work/compress_pr_app.bin

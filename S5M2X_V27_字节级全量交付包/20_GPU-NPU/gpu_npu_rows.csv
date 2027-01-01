@@ -1,0 +1,11 @@
+rid,workflow,stage_seq,stage,lane,layer,component,file_offset,length,va,pa,register,bits,value,meaning,evidence,confidence,tags
+GPU-0001,WF04,1,GPU2D 块图,host,static,galcore,,,,,0x16E00000,,0x1000; IRQ151,GPU2D/VG MMIO base=0x16E00000、窗口 0x1000、IRQ=151；galcore 6.2.4.180378 + OpenVG 1.1,work/gpu_npu/REPORT.md,◆,static;gpu
+GPU-0002,WF04,1,GPU2D 命令提交,host,static,galcore,,,,,+0x654/+0x658,,FE_COMMAND_ADDRESS/CONTROL,命令缓冲提交：+0x654 地址、+0x658 = 0x10000|size>>3；提交函数 0xB23D30/0xB248F0/0xB2B4F0/0xB2D92C,work/gpu_npu/REPORT.md,◆,static;gpu
+GPU-0003,WF14,1,GPU2D 任务,host,static,RTOS GPUS/GPUU,,,,,TID505..509,,5 tasks,GPUS000 TID505 0xB31F80、GPUU000 TID506 0xB2E510、GPUU001 TID507 0xB1BAE0、GPUS001 TID508 0xB4D800、GPUU002 TID509 0xB0DAD0,work/gpu_npu/REPORT.md,◆,static;gpu
+GPU-0004,WF04,1,GPU2D 时钟门控,host,static,CCU,,,,,0xD1520BC bit0,,gpu2dclk,gpu2dclk gate=0xD1520BC bit0（aclk bit6/hclk bit4；1=停，+1 写使能）；MUX=0xD152020[27:21]，HANU=0xD152020[14:0],work/gpu_npu/REPORT.md,◆,static;gpu
+GPU-0005,WF14,1,GPU2D 用途,host,static,galcore,,,,,OpenVG/EGL,,UI/合成,GPU2D 服务 UI/合成（OpenVG/EGL 栈；219 无 GPU 实验 UI 纯黑）；未发现参与 ISP/CE/RSZ/编码采集,work/gpu_npu/REPORT.md,◇,static;gpu
+GPU-0006,WF04,1,NPU 命名负结果,host,static,DTB/app/CCU,,,,,npu|neural|tensor,,0 命中,独立 npu/neural/tensor 命名在 DTB、app 36MB ASCII、CCU、RTOS 名册 0 命中；不能写绝对“没有 NPU”,work/gpu_npu/REPORT.md,○,static;gpu
+VIP-0001,WF04,1,Verisilicon VIP,host,static,DTB cnn_drv,,,,,"verisilicon,vip-device",,IRQ95 disabled,"DTB cnn_drv=verisilicon,vip-device，IRQ 95，status=disabled，无 reg；cnn_peri is-xm6=0，reg 0x1D000000/0x1D04042C，disabled",work/gpu_npu/REPORT.md,◆,static;gpu
+VIP-0002,WF04,1,VIP 时钟,host,static,CCU,,,,,0xD1520C8 bit24,,cnnclk,cnnclk gate=0xD1520C8 bit24（aclk_cnn bit26、hclk_dsp bit6、dspclk0/1 bit0/2）；M20V_CNNCLK_HANU=0xD15200C[18:4],work/gpu_npu/REPORT.md,◆,static;gpu
+VIP-0003,WF14,1,VIP 软件,host,static,app,,,,,0x21847F8,,VIP Lite/vipcore/nbg,"app 内 VIP Lite、vipcore/nbg、human_detect_* 字符串；7×VPMN 模型 hm_d_nw_1st..7th 各 1,441,792 B",work/gpu_npu/REPORT.md,◇,static;gpu
+VIP-0004,WF14,1,VIP 模型,host,static,app 50-56_hm_d_nw,,,,,7 models,,"1,441,792 B each",7 个 VPMN 权重模型（BASE-0077..0083）是真实 neural/AI 模型，不是 INPUT 子串误命中,analysis/443-data/00-base/master_rows.csv,◆,static;gpu

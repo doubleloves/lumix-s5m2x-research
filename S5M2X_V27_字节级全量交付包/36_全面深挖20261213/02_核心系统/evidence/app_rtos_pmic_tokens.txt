@@ -1,0 +1,12 @@
+PMIC app=0 rtos=0
+pmic app=0 rtos=0
+BD7 app=48 rtos=0
+BD9 app=13 rtos=0
+MAX7 app=0 rtos=0
+MAX8 app=0 rtos=0
+RT5 app=0 rtos=0
+TPS6 app=0 rtos=0
+ISL9 app=0 rtos=0
+BQ2 app=21 rtos=0
+PCA9 app=0 rtos=0
+regulator app=0 rtos=0

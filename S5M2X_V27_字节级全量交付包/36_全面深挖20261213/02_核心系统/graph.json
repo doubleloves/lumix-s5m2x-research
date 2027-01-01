@@ -1,0 +1,553 @@
+[
+  {
+    "workflow": "WF03",
+    "title": "内存与地址空间：PA/VA、carveout、IPC 共享内存、T2 描述块",
+    "summary": "T1 的 PA 目标表（T1[0] loader1；T1[1..7] 消费者 ○，C24）与 PA 0x4_AC000000 的 T2 IPC 描述块；RTOS BSS/TCB 池在其后；Linux 只拿到 0x4_03700000 起的 160 MiB 窗口",
+    "lanes": [
+      "HW",
+      "BOOTROM",
+      "EL3",
+      "RTOS",
+      "LINUX"
+    ],
+    "nodes": [
+      {
+        "id": "wf03-01",
+        "lane": "HW",
+        "seq": 1,
+        "label": "DRAM 物理空间",
+        "sub": "8 GiB，已用低 2 GiB",
+        "addr": "0x4_00000000–0x4_7FFFFFFF",
+        "kind": "hw",
+        "rows": [
+          "HW-9022"
+        ]
+      },
+      {
+        "id": "wf03-02",
+        "lane": "EL3",
+        "seq": 2,
+        "label": "loader1 读 program T1",
+        "sub": "8×32 B 子镜像表",
+        "addr": "0x0820CFF0 / NAND 0x80000",
+        "kind": "boot",
+        "rows": [
+          "HW-9020",
+          "HW-9021"
+        ]
+      },
+      {
+        "id": "wf03-03",
+        "lane": "EL3",
+        "seq": 3,
+        "label": "T1 子镜像落位",
+        "sub": "T1[0] loader1；T1[1..7] 消费者 ○（C24）",
+        "addr": "0x4_00180000 … 0x4_016A0000",
+        "kind": "boot",
+        "rows": [
+          "HW-9015",
+          "HW-9016",
+          "HW-9017",
+          "HW-9018",
+          "HW-9019"
+        ]
+      },
+      {
+        "id": "wf03-04",
+        "lane": "EL3",
+        "seq": 4,
+        "label": "写 T2 IPC 描述块",
+        "sub": "9×8 B @PA 0x4_AC000000",
+        "addr": "0x08200464",
+        "kind": "boot",
+        "rows": [
+          "HW-9001",
+          "HW-9003"
+        ]
+      },
+      {
+        "id": "wf03-05",
+        "lane": "RTOS",
+        "seq": 5,
+        "label": "RTOS 镜像+BSS",
+        "sub": "1.65 MiB 镜像 + 54.92 MiB BSS",
+        "addr": "0x4_0F926000 / 0x4_1464EE20–0x4_17D3A5F0",
+        "kind": "kernel",
+        "rows": [
+          "HW-9024",
+          "HW-9025",
+          "HW-9026"
+        ]
+      },
+      {
+        "id": "wf03-06",
+        "lane": "RTOS",
+        "seq": 6,
+        "label": "TCB/栈池（运行期）",
+        "sub": "BSS 内对象",
+        "addr": "0x4_17D7D2B0（○ 运行期）",
+        "kind": "kernel",
+        "rows": [
+          "SW-9010"
+        ]
+      },
+      {
+        "id": "wf03-07",
+        "lane": "LINUX",
+        "seq": 7,
+        "label": "Linux 160 MiB 窗口",
+        "sub": "/memory@4,03700000 + slram0/1",
+        "addr": "0x4_03700000–0x4_0D700000",
+        "kind": "kernel",
+        "rows": [
+          "HW-9022",
+          "HW-9023"
+        ]
+      },
+      {
+        "id": "wf03-08",
+        "lane": "LINUX",
+        "seq": 8,
+        "label": "ipcufs 映射 T2 页",
+        "sub": "/snipcufs_rtos reg=0x4AC000008",
+        "addr": "0x4_AC000000",
+        "kind": "driver",
+        "rows": [
+          "HW-9013",
+          "HW-9014"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "wf03-01",
+        "to": "wf03-02",
+        "label": "T1 读"
+      },
+      {
+        "from": "wf03-02",
+        "to": "wf03-03",
+        "label": "DMA"
+      },
+      {
+        "from": "wf03-03",
+        "to": "wf03-04",
+        "label": "建共享内存"
+      },
+      {
+        "from": "wf03-03",
+        "to": "wf03-05",
+        "label": "RTOS 落位"
+      },
+      {
+        "from": "wf03-05",
+        "to": "wf03-06",
+        "label": "BSS 内分配"
+      },
+      {
+        "from": "wf03-01",
+        "to": "wf03-07",
+        "label": "DTB memory"
+      },
+      {
+        "from": "wf03-04",
+        "to": "wf03-08",
+        "label": "DTB ipcufs"
+      }
+    ]
+  },
+  {
+    "workflow": "WF04",
+    "title": "时钟/复位/电源/中断/GPIO",
+    "summary": "loader1 用 T1/T2 两张写表交付 CCU/misc_top/PMU 初态；运行期 app 通过 DD_PMU 调 PD；IRQ 由 app 安装器把 RTOS 静态 448 项描述符装入两级表并编 GIC 路由",
+    "lanes": [
+      "HW",
+      "EL3",
+      "RTOS",
+      "LINUX"
+    ],
+    "nodes": [
+      {
+        "id": "wf04-01",
+        "lane": "EL3",
+        "seq": 1,
+        "label": "T1/T2 表应用",
+        "sub": "T1=122 项 CCU/PMU；T2=207 项 misc_top",
+        "addr": "0x082020A8 → 0x082016A8/0x08201604",
+        "kind": "boot",
+        "rows": [
+          "HW-9101",
+          "HW-9102",
+          "HW-9103",
+          "HW-9104"
+        ]
+      },
+      {
+        "id": "wf04-02",
+        "lane": "EL3",
+        "seq": 2,
+        "label": "PD 初始化",
+        "sub": "19 项名单+ON/OFF 掩码+0xAA00 命令",
+        "addr": "0x082016A8",
+        "kind": "boot",
+        "rows": [
+          "HW-9105",
+          "HW-9106",
+          "HW-9107",
+          "HW-9108",
+          "HW-9109",
+          "HW-9110",
+          "HW-9111"
+        ]
+      },
+      {
+        "id": "wf04-03",
+        "lane": "HW",
+        "seq": 3,
+        "label": "PMU 寄存器页",
+        "sub": "0x0DFFF000–0x0DFFF0A0",
+        "addr": "0x0DFFF018/020/040/00C",
+        "kind": "hw",
+        "rows": [
+          "HW-9110",
+          "HW-9111"
+        ]
+      },
+      {
+        "id": "wf04-04",
+        "lane": "RTOS",
+        "seq": 4,
+        "label": "DD_PMU 运行期",
+        "sub": "On/Off/Get_Status + 26 调用点",
+        "addr": "0x1_1D5298B0/0x1D529610/0x1D529510",
+        "kind": "driver",
+        "rows": [
+          "HW-9115",
+          "HW-9116",
+          "HW-9117"
+        ]
+      },
+      {
+        "id": "wf04-05",
+        "lane": "HW",
+        "seq": 5,
+        "label": "CCU 0xD152000",
+        "sub": "PLL/gate/div 由 bootloader 定",
+        "addr": "0xD152000+0x3000",
+        "kind": "hw",
+        "rows": [
+          "HW-9175",
+          "HW-9177",
+          "HW-9179"
+        ]
+      },
+      {
+        "id": "wf04-06",
+        "lane": "RTOS",
+        "seq": 6,
+        "label": "CCU 监视读",
+        "sub": "100 MHz/(div+1)",
+        "addr": "0x0DFFE100/110/140/150",
+        "kind": "kernel",
+        "rows": [
+          "HW-9183",
+          "HW-9184",
+          "HW-9185",
+          "HW-9186"
+        ]
+      },
+      {
+        "id": "wf04-07",
+        "lane": "HW",
+        "seq": 7,
+        "label": "GIC distributor/redistributor",
+        "sub": "GICv3",
+        "addr": "0x0D000000/0x0D080000",
+        "kind": "hw",
+        "rows": [
+          "HW-9193",
+          "HW-9194"
+        ]
+      },
+      {
+        "id": "wf04-08",
+        "lane": "RTOS",
+        "seq": 8,
+        "label": "INTID 描述符表",
+        "sub": "448×0x38 B 静态默认表",
+        "addr": "0x1_0FAAC6F0",
+        "kind": "kernel",
+        "rows": [
+          "HW-9195",
+          "HW-9196",
+          "HW-9197",
+          "HW-9198",
+          "HW-9200"
+        ]
+      },
+      {
+        "id": "wf04-09",
+        "lane": "RTOS",
+        "seq": 9,
+        "label": "app IRQ 安装器",
+        "sub": "448 循环/跳 118/安装 330/编 GIC",
+        "addr": "0x1_1D5EBF80 (file 0xBB5D80)",
+        "kind": "app",
+        "rows": [
+          "HW-9202",
+          "HW-9204",
+          "HW-9206",
+          "HW-9207"
+        ]
+      },
+      {
+        "id": "wf04-10",
+        "lane": "RTOS",
+        "seq": 10,
+        "label": "两级 IRQ 表",
+        "sub": "一级 0x117D2CA98 / 二级 0x117D2A850",
+        "addr": "BSS 运行期",
+        "kind": "kernel",
+        "rows": [
+          "HW-9202"
+        ]
+      },
+      {
+        "id": "wf04-11",
+        "lane": "RTOS",
+        "seq": 11,
+        "label": "MCEIS 记录",
+        "sub": "24 条 IM 对象（非 IRQ 号）",
+        "addr": "0x1_0F9CE8B0",
+        "kind": "driver",
+        "rows": [
+          "HW-9209",
+          "HW-9210",
+          "HW-9211"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "wf04-01",
+        "to": "wf04-05",
+        "label": "CCU 写"
+      },
+      {
+        "from": "wf04-01",
+        "to": "wf04-02",
+        "label": "T1 内 PD 分支"
+      },
+      {
+        "from": "wf04-02",
+        "to": "wf04-03",
+        "label": "掩码/命令"
+      },
+      {
+        "from": "wf04-04",
+        "to": "wf04-03",
+        "label": "运行期 On/Off"
+      },
+      {
+        "from": "wf04-05",
+        "to": "wf04-06",
+        "label": "监视寄存器"
+      },
+      {
+        "from": "wf04-08",
+        "to": "wf04-09",
+        "label": "描述符表"
+      },
+      {
+        "from": "wf04-09",
+        "to": "wf04-10",
+        "label": "irq_attach SVC 0x80430200"
+      },
+      {
+        "from": "wf04-10",
+        "to": "wf04-07",
+        "label": "GIC IAR/EOI"
+      },
+      {
+        "from": "wf04-09",
+        "to": "wf04-07",
+        "label": "IGROUPR/IROUTER"
+      }
+    ]
+  },
+  {
+    "workflow": "WF14",
+    "title": "RTOS 内核与服务：T-Kernel 任务/SVC/IPCU 邮箱",
+    "summary": "126 个命名任务全部落在 app，经 RTOS 内 T-Kernel API 桩（SVC#6 + 0x80MMFF00 服务码 + 127 项功能表）调用内核；IPCU 是 3 unit×8 箱的 0x38 B 消息头邮箱，IPCUS/IPCUR 各 24 任务收发自闭环",
+    "lanes": [
+      "RTOS",
+      "USER",
+      "LINUX"
+    ],
+    "nodes": [
+      {
+        "id": "wf14-01",
+        "lane": "RTOS",
+        "seq": 1,
+        "label": "B 表任务派发表",
+        "sub": "126 任务 + KEY",
+        "addr": "0x1_0F9D0B00",
+        "kind": "kernel",
+        "rows": [
+          "SW-9001",
+          "SW-9002",
+          "SW-9003",
+          "SW-9004"
+        ]
+      },
+      {
+        "id": "wf14-02",
+        "lane": "USER",
+        "seq": 2,
+        "label": "app 任务入口",
+        "sub": "126/126 在 compress_pr",
+        "addr": "0x1_1D…",
+        "kind": "app",
+        "rows": [
+          "SW-9002"
+        ]
+      },
+      {
+        "id": "wf14-03",
+        "lane": "RTOS",
+        "seq": 3,
+        "label": "SVC 站/服务码",
+        "sub": "146 站；84 有效码 0x80MMFF00",
+        "addr": "rtos +0x32C60..0x34000",
+        "kind": "kernel",
+        "rows": [
+          "SW-9011",
+          "SW-9012",
+          "SW-9013"
+        ]
+      },
+      {
+        "id": "wf14-04",
+        "lane": "RTOS",
+        "seq": 4,
+        "label": "SVC 总派发/功能表",
+        "sub": "ESR→6/7/8/9/4；表 127×8",
+        "addr": "0x1_0F95AE80 / 0x1_0F95A2F0",
+        "kind": "kernel",
+        "rows": [
+          "SW-9014",
+          "SW-9016",
+          "SW-9017"
+        ]
+      },
+      {
+        "id": "wf14-05",
+        "lane": "RTOS",
+        "seq": 5,
+        "label": "T-Kernel 内核",
+        "sub": "任务/信号量/邮箱/内存池 API",
+        "addr": "rtos 0x10F95…",
+        "kind": "kernel",
+        "rows": [
+          "SW-9044",
+          "SW-9045"
+        ]
+      },
+      {
+        "id": "wf14-06",
+        "lane": "RTOS",
+        "seq": 6,
+        "label": "IPCU 邮箱硬件",
+        "sub": "3 unit×8 mb×0x80 B 窗",
+        "addr": "0xC851000+0x100+unit*0x1000+mb*0x80",
+        "kind": "hw",
+        "rows": [
+          "SW-9029",
+          "SW-9030",
+          "SW-9032",
+          "SW-9033"
+        ]
+      },
+      {
+        "id": "wf14-07",
+        "lane": "USER",
+        "seq": 7,
+        "label": "IPCUS0..23 发送",
+        "sub": "16 B 载荷",
+        "addr": "app 0xAB6900",
+        "kind": "app",
+        "rows": [
+          "SW-9037",
+          "SW-9021"
+        ]
+      },
+      {
+        "id": "wf14-08",
+        "lane": "USER",
+        "seq": 8,
+        "label": "IPCUR0..23 接收",
+        "sub": "中断→回调→ACK",
+        "addr": "app 0xAB67D0",
+        "kind": "app",
+        "rows": [
+          "SW-9038"
+        ]
+      },
+      {
+        "id": "wf14-09",
+        "lane": "LINUX",
+        "seq": 9,
+        "label": "ipcufs/IPCU 边界",
+        "sub": "Linux 侧 24 个 snrtos 节点 disabled",
+        "addr": "0x4_AC000008",
+        "kind": "driver",
+        "rows": [
+          "SW-9040",
+          "SW-9041"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "wf14-01",
+        "to": "wf14-02",
+        "label": "entry VA"
+      },
+      {
+        "from": "wf14-02",
+        "to": "wf14-03",
+        "label": "API 桩"
+      },
+      {
+        "from": "wf14-03",
+        "to": "wf14-04",
+        "label": "SVC #6"
+      },
+      {
+        "from": "wf14-04",
+        "to": "wf14-05",
+        "label": "blr handler"
+      },
+      {
+        "from": "wf14-07",
+        "to": "wf14-06",
+        "label": "Ctrl/Start"
+      },
+      {
+        "from": "wf14-06",
+        "to": "wf14-08",
+        "label": "事件/ACK"
+      },
+      {
+        "from": "wf14-05",
+        "to": "wf14-07",
+        "label": "任务调度"
+      },
+      {
+        "from": "wf14-09",
+        "to": "wf14-08",
+        "label": "（边界，未证实）"
+      }
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+ "functions": 1414,
+ "with_pc": 1414,
+ "instructions": 375694,
+ "targets_rows": 5291,
+ "targets_covered": 4709,
+ "targets_unresolved": 582,
+ "rid_with_code": 4230,
+ "modules": {
+  "app": 4822,
+  "rtos": 138,
+  "pb1": 36,
+  "pb3": 295
+ },
+ "status": {
+  "已还原": 1161,
+  "已还原+待复核": 249,
+  "部分还原/需复核": 3,
+  "部分还原/需复核+待复核": 1
+ }
+}

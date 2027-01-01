@@ -1,0 +1,6 @@
+# /etc/inittab
+#
+# This inittab is a basic inittab sample for sysvinit, which mimics
+# Buildroot's default inittab for BusyBox.
+id:5:initdefault:
+fini::sysinit:/sbin/finit

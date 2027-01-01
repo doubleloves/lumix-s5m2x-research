@@ -1,0 +1,156 @@
+# e4_audio.py — WF11 音频 + shared_commem（video/audio 环）
+# app sha256=75a4946f2b762f0b rtos sha256=d5560d157761dd32 pb3 sha256=e34626eecd271ae4 loader1 sha256=f2fd6cd3d04f30e4
+AVIO page 0x0E200000: bytes=1024 nonzero=40 [('0x18', '0x3'), ('0x1c', '0x3'), ('0x20', '0x6'), ('0x34', '0x3f'), ('0x100', '0x1'), ('0x108', '0x1'), ('0x110', '0x8'), ('0x114', '0xfff8'), ('0x11c', '0x1'), ('0x120', '0x1'), ('0x128', '0x7fff'), ('0x134', '0x400000'), ('0x138', '0x400000'), ('0x13c', '0x400000'), ('0x140', '0x400000'), ('0x14c', '0x1')]
+AVIO dump avio.txt: 16 B all-zero=True
+AVIO accessors movz/movk consts in app 0x3DBE20..0x3DC400: n=33
+  addresses=['0xe200004', '0xe200008', '0xe20000c', '0xe200010', '0xe200014', '0xe200018', '0xe20001c', '0xe200020', '0xe200024', '0xe200028', '0xe20002c', '0xe200030', '0xe200034', '0xe200040', '0xe200044', '0xe200048', '0xe200054', '0xe200058', '0xe20005c', '0xe200060', '0xe200064', '0xe200068', '0xe20006c', '0xe200070', '0xe200074', '0xe200078', '0xe20007c', '0xe200080', '0xe200084', '0xe200088', '0xe20008c', '0xe200090', '0xe200094']
+  main-ctl(0x100..0x2FF)=[]
+  data/stat(0x300..0x7FF)=[]
+  channel(cur+0x1000*n)=[]
+  AVIO insn file 0x3DBE98 bl       #0x11ca3625c
+  AVIO insn file 0x3DBE9C mov      x10, x0
+  AVIO insn file 0x3DBEA0 mov      x0, #0xe200000
+  AVIO insn file 0x3DBEA4 mov      x9, #0xc
+  AVIO insn file 0x3DBEA8 movk     x9, #0xe20, lsl #16
+  AVIO insn file 0x3DBEAC mov      x8, #0x14
+APP string 'AIF_I2S_FORMAT_L_JUST'  at ['0x1530be0']
+APP string 'AIF_I2S_FORMAT_L_JUST'  at ['0x1530be0']
+APP string 'AIF_I2S_FORMAT_R_JUST'  at ['0x1530bf8']
+APP string 'AIF_I2S_FORMAT_I2S'     at ['0x1530c10']
+APP string 'AudioClockControl'      at ['0x15375c0']
+APP string 'AudioClockOutEnable'    at ['0x15375e0']
+APP string 'AVIO_AUDIO_'            at ['0x1530e40', '0x1530e80', '0x1530eb0', '0x1530ed8', '0x1530f08', '0x1530f40']
+APP string 'BCLK'                   at ['0x1530b9c', '0x1530bb4', '0x1530bcc', '0x153a92e', '0x153ab6e', '0x1d2c5c2']
+  string 'AIF_I2S_FORMAT_I2S'   VA 0x11DF66C10 adrp+add refs=[]
+  string 'AudioClockControl'    VA 0x11DF6D5C0 adrp+add refs=[]
+CRUS write calls csv rows=220, I2S/BCLK-related=0
+--- postboot3 convAudioBitrate @file 0x14AD10（bps=枚举×1000）---
+  file 0x14AD10 cmp      w0, #0x100
+  file 0x14AD14 b.eq     #0x11f560f04
+  file 0x14AD18 mov      w1, w0
+  file 0x14AD1C b.hi     #0x11f560d54
+  file 0x14AD20 cmp      w0, #0x60
+  file 0x14AD24 b.eq     #0x11f560f10
+  file 0x14AD28 b.hi     #0x11f560d88
+  file 0x14AD2C cmp      w0, #0x38
+  file 0x14AD30 b.eq     #0x11f560ed8
+  file 0x14AD34 b.hi     #0x11f560e70
+  file 0x14AD38 mov      w0, #0x7d00
+  file 0x14AD3C cmp      w1, #0x20
+  file 0x14AD40 b.eq     #0x11f560e8c
+  file 0x14AD44 mov      w0, #0xbb80
+  file 0x14AD48 cmp      w1, #0x30
+  file 0x14AD4C b.eq     #0x11f560e8c
+  file 0x14AD50 b        #0x11f560e34
+  file 0x14AD54 cmp      w0, #0x900
+  file 0x14AD58 b.eq     #0x11f560f1c
+  file 0x14AD5C b.hi     #0x11f560db0
+  file 0x14AD60 cmp      w0, #0x1c0
+  file 0x14AD64 b.eq     #0x11f560ef8
+  file 0x14AD68 b.hi     #0x11f560de0
+  file 0x14AD6C cmp      w0, #0x140
+  file 0x14AD70 b.eq     #0x11f560ec0
+  file 0x14AD74 mov      w0, #0xdc00
+  file 0x14AD78 movk     w0, #5, lsl #16
+  file 0x14AD7C cmp      w1, #0x180
+  file 0x14AD80 b.eq     #0x11f560e8c
+  file 0x14AD84 b        #0x11f560e34
+  file 0x14AD88 cmp      w0, #0xa0
+  file 0x14AD8C b.eq     #0x11f560eec
+--- postboot3 convAudioSamplingRate @file 0x14AF30 ---
+  file 0x14AF30 cmp      w0, #2
+  file 0x14AF34 b.eq     #0x11f560fcc
+  file 0x14AF38 mov      w1, w0
+  file 0x14AF3C b.ls     #0x11f560f9c
+  file 0x14AF40 cmp      w0, #5
+  file 0x14AF44 b.eq     #0x11f560fb4
+  file 0x14AF48 mov      w0, #0x5dc0
+  file 0x14AF4C cmp      w1, #6
+  file 0x14AF50 b.eq     #0x11f560fb0
+  file 0x14AF54 cmp      w1, #4
+  file 0x14AF58 b.eq     #0x11f560fc0
+  file 0x14AF5C str      x30, [sp, #-0x10]!
+  file 0x14AF60 adrp     x4, #0x11f93b000
+  file 0x14AF64 add      x4, x4, #0x258
+  file 0x14AF68 mov      w5, #0x195
+  file 0x14AF6C add      x4, x4, #0x40
+  file 0x14AF70 adrp     x3, #0x11f9f2000
+  file 0x14AF74 adrp     x2, #0x11f9bc000
+  file 0x14AF78 add      x3, x3, #0x5f0
+  file 0x14AF7C add      x2, x2, #0xd40
+  file 0x14AF80 adrp     x1, #0x11f9c1000
+  file 0x14AF84 mov      w0, #4
+  file 0x14AF88 add      x1, x1, #0x808
+  file 0x14AF8C bl       #0x11f570380
+  file 0x14AF90 mov      w0, #0x7d00
+  file 0x14AF94 ldr      x30, [sp], #0x10
+  file 0x14AF98 ret      
+  file 0x14AF9C mov      w0, #0xbb80
+  file 0x14AFA0 cbz      w1, #0x11f560fb0
+  file 0x14AFA4 mov      w0, #0xac44
+  file 0x14AFA8 cmp      w1, #1
+  file 0x14AFAC b.ne     #0x11f560f5c
+AAC real-file P1074915.MP4: frames=589 samples/frame=1024 total_samples=603136 mdhd_dur=603136 esds=000000000319000000041140150006000001f4000001f40005021190060102
+  => 1024 samples/frame check: PASS ; AAC-LC 48k stereo from DSI 0x1190
+--- loader1 共享区描述符 writer（PA 0x08200494..0x082004F4, file 0x0C94..0x0CF4）---
+  08200494 file 0x0C94 mov      x0, #0xac000000
+  08200498 file 0x0C98 movk     x0, #4, lsl #32
+  0820049c file 0x0C9C mov      x1, #4
+  082004a0 file 0x0CA0 str      x1, [x0]
+  082004a4 file 0x0CA4 mov      x1, #0xac100000
+  082004a8 file 0x0CA8 movk     x1, #4, lsl #32
+  082004ac file 0x0CAC str      x1, [x0, #8]
+  082004b0 file 0x0CB0 mov      x1, #0xc0000
+  082004b4 file 0x0CB4 str      x1, [x0, #0x10]
+  082004b8 file 0x0CB8 mov      x1, #0xac1c0000
+  082004bc file 0x0CBC movk     x1, #4, lsl #32
+  082004c0 file 0x0CC0 str      x1, [x0, #0x18]
+  082004c4 file 0x0CC4 mov      x1, #0x60
+  082004c8 file 0x0CC8 str      x1, [x0, #0x20]
+  082004cc file 0x0CCC mov      x1, #0xc27e0000
+  082004d0 file 0x0CD0 movk     x1, #4, lsl #32
+  082004d4 file 0x0CD4 str      x1, [x0, #0x28]
+  082004d8 file 0x0CD8 mov      x1, #0xb400000
+  082004dc file 0x0CDC str      x1, [x0, #0x30]
+  082004e0 file 0x0CE0 mov      x1, #0x8000
+  082004e4 file 0x0CE4 movk     x1, #0xacf0, lsl #16
+  082004e8 file 0x0CE8 movk     x1, #4, lsl #32
+  082004ec file 0x0CEC str      x1, [x0, #0x38]
+  082004f0 file 0x0CF0 mov      x1, #0x180000
+  082004f4 file 0x0CF4 str      x1, [x0, #0x40]
+  082004f8 file 0x0CF8 dsb      sy
+  082004fc file 0x0CFC mov      x2, #0x10
+  shared_commem PA 0x4_AC000000+0x00 = 0x4 (4)
+  shared_commem PA 0x4_AC000000+0x08 = 0x4AC100000 (20066598912)
+  shared_commem PA 0x4_AC000000+0x10 = 0xC0000 (786432)
+  shared_commem PA 0x4_AC000000+0x18 = 0x4AC1C0000 (20067385344)
+  shared_commem PA 0x4_AC000000+0x20 = 0x60 (96)
+  shared_commem PA 0x4_AC000000+0x28 = 0x4C27E0000 (20442906624)
+  shared_commem PA 0x4_AC000000+0x30 = 0xB400000 (188743680)
+  shared_commem PA 0x4_AC000000+0x38 = 0x4ACF08000 (20081311744)
+  shared_commem PA 0x4_AC000000+0x40 = 0x180000 (1572864)
+DTB work/flashpath/linux_v27.dtb shared_commem: {'compatible': '736f63696f6e6578742c207368617265642d636f6d6d656d00', 'address64': '', 'buf-addr': '00000004ac000008', 'buf-size': '00000004ac000010', 'sync-addr': '00000004ac000018', 'sync-size': '00000004ac000020', 'video-addr': '00000004ac000028', 'video-size': '00000004ac000030', 'audio-addr': '00000004ac000038', 'audio-size': '00000004ac000040', 'status': '64697361626c6500'}
+  audio-addr  u64=0x4_AC000038 (pointer-to-descriptor-field)
+  audio-size  u64=0x4_AC000040 (pointer-to-descriptor-field)
+  video-addr  u64=0x4_AC000028 (pointer-to-descriptor-field)
+  video-size  u64=0x4_AC000030 (pointer-to-descriptor-field)
+  status      u64=0x64697361_626C6500 (pointer-to-descriptor-field)
+DTB work/emufinish/dtb_x27_cam.dtb shared_commem: {'compatible': '736f63696f6e6578742c207368617265642d636f6d6d656d00', 'address64': '', 'buf-addr': '00000004ac000008', 'buf-size': '00000004ac000010', 'sync-addr': '00000004ac000018', 'sync-size': '00000004ac000020', 'video-addr': '00000004ac000028', 'video-size': '00000004ac000030', 'audio-addr': '00000004ac000038', 'audio-size': '00000004ac000040', 'status': '6f6b617900'}
+  audio-addr  u64=0x4_AC000038 (pointer-to-descriptor-field)
+  audio-size  u64=0x4_AC000040 (pointer-to-descriptor-field)
+  video-addr  u64=0x4_AC000028 (pointer-to-descriptor-field)
+  video-size  u64=0x4_AC000030 (pointer-to-descriptor-field)
+  status      b'okay\x00'
+literal 0x4_ACF08000 qword in app      : 0 命中
+literal 0x4_ACF08000 qword in rtos     : 0 命中
+literal 0x4_ACF08000 qword in postboot3: 0 命中
+literal 0x4_ACF08000 qword in loader1  : 0 命中
+--- rtos.bin 音频描述符（VA=file+0x1_0F926000）---
+  DEV AUDIN    file 0xA8420 class=0x41 id=0xBA raw=41000000010000000100000000000000415544494e000000
+  DEV AUDOUT   file 0xA8450 class=0x1 id=0x0 raw=01000000000000004155444f55540000bb00000000000000
+  AUD_IN task   file 0xA9B40 attr=3 tcb=0x11D3E58A0 prio=27 stack=0x3000
+  AUD_OUT task  file 0xA9BA8 attr=4 tcb=0x11D4F30E0 prio=56 stack=0x8000
+  rtos string b'AUDIN' at ['0xa8430']
+  rtos string b'AUDOUT' at ['0xa8458']
+  rtos string b'AUD_IN' at ['0xa9b40', '0xacef8']
+  rtos string b'AUD_OUT' at ['0xa9ba8', '0xacf00']

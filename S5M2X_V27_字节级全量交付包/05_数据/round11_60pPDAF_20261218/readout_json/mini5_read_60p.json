@@ -1,0 +1,522 @@
+{
+ "version": "v9.5-mini5",
+ "mode": "60p",
+ "probe_hash": "c4e948392ef1670ac31c1cc3849b9212ba12c78d73580fcfb687b4ed2429991d",
+ "timestamp": "2026-12-15T19:15:01",
+ "cave": {
+  "installed": true,
+  "cave_read": true
+ },
+ "ring_read": true,
+ "raw_hex": "330f0000c9000000c90000000000000000000000de02000007080000000000000000000000000000000000000000000000000000000000000000000000000000da10000000000000ea020000000000009090e00f0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000370600003606000000000000000000003a0600003a060000e60b000000000000f85be00f010000009892c61501000000000000000000000000000000000000009b0c00009b0c00006406000053060000f80900003a060000e60b000000000000f85be00f01000000000000000000000000000000000000000000000000000000f60400000000000057010000f60400002d0b00008705000087050000340b00000400000002000000f85be00f0100000000000000000000000000000000000000820400002b030000000000002d0b0000b82edd0f01000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+ "raw_sha256": "e75ebf09007ca020aaeaba0f7d1e74acde1d362e02ad2dbbe28c293da181e31e",
+ "fields": {
+  "m1_build_n": 3891,
+  "m1_live_pobj_rebuild_n": 201,
+  "m1_key_changed_n": 201,
+  "m1_same_as_prev_n": 0,
+  "m1_last_new_key": 734,
+  "m1_last_head": 7,
+  "m1_last_slot_idx": 8,
+  "m2_prep_n": 4314,
+  "m2_key_eq_snap_n": 0,
+  "m2_last_key": 746,
+  "m2_last_slot": 4561342608,
+  "m3_snap_n": 1591,
+  "m3_src8_changes_n": 1590,
+  "m3_src8_same_n": 0,
+  "m3_last_src8": 1594,
+  "m3_rec_ac": 1594,
+  "m3_rec_key": 3046,
+  "m3_rec_dst": 4561329144,
+  "m3_rec_src": 4660302488,
+  "m4_call_n": 3227,
+  "m4_att_n": 3227,
+  "m4_dedup_skip_n": 1636,
+  "m4_key_eq_snap_n": 1619,
+  "m4_pobj_eq_snapdst_n": 2552,
+  "m4_last_p_ac": 1594,
+  "m4_last_p_key": 3046,
+  "m4_last_pobj": 4561329144,
+  "m5_n": 1270,
+  "m5_key_eq_snap_n": 343,
+  "m5_pobj_eq_snapdst_n": 1270,
+  "m5_last_key": 2861,
+  "m5_last_p_ac": 1415,
+  "m5_last_dedup": 1415,
+  "m5_last_cam_cc0": 2868,
+  "m5_last_cam_cc4": 4,
+  "m5_last_head": 2,
+  "m5_last_cam_cdd": 0,
+  "m5_last_pobj": 4561329144,
+  "m6_hit_n": 1154,
+  "m6_invalid_n": 811,
+  "m6_other_valid_n": 0,
+  "m6_last_key": 2861,
+  "m6_last_slot": 4561120952,
+  "m6_last_head": 2,
+  "m6_last_slot0": 0
+ },
+ "analysis": {
+  "m1": {
+   "build_n": 3891,
+   "live_pobj_rebuild_n": 201,
+   "key_changed_n": 201,
+   "same_as_prev_n": 0,
+   "last_new_key": 734,
+   "last_head": 7,
+   "last_slot_idx": 8,
+   "same_as_prev_frac": 0.0,
+   "live_rebuild_frac": 0.051657671549730146,
+   "key_changed_frac": 1.0,
+   "head_idx_consistent": true
+  },
+  "m2": {
+   "prep_n": 4314,
+   "key_eq_snap_n": 0,
+   "last_key": 746,
+   "last_slot": 4561342608,
+   "key_eq_snap_frac": 0.0,
+   "last_slot_arr2_idx": 4
+  },
+  "m3": {
+   "snap_n": 1591,
+   "src8_changes_n": 1590,
+   "src8_same_n": 0,
+   "last_src8": 1594,
+   "rec_ac": 1594,
+   "rec_key": 3046,
+   "rec_dst": 4561329144,
+   "rec_src": 4660302488,
+   "rec_dst_arr2_idx": 3,
+   "rec_src_pdctx_idx": 5,
+   "src8_frozen": false,
+   "src8_advancing": true,
+   "src8_change_frac": 1.0
+  },
+  "m4": {
+   "call_n": 3227,
+   "att_n": 3227,
+   "dedup_skip_n": 1636,
+   "key_eq_snap_n": 1619,
+   "pobj_eq_snapdst_n": 2552,
+   "last_p_ac": 1594,
+   "last_p_key": 3046,
+   "last_pobj": 4561329144,
+   "pzero_n": 0,
+   "pass_n": 1591,
+   "ok_est_n": 1591,
+   "key_neq_snap_n": 1608,
+   "dedup_skip_frac": 0.5069724202045244,
+   "key_eq_snap_frac": 0.5017043693833282,
+   "key_neq_snap_frac": 0.4982956306166718,
+   "pobj_eq_snapdst_frac": 0.7908273938642703,
+   "last_pobj_arr2_idx": 3,
+   "last_p_key_eq_snap": true,
+   "last_pobj_eq_rec_dst": true
+  },
+  "m5": {
+   "n": 1270,
+   "key_eq_snap_n": 343,
+   "pobj_eq_snapdst_n": 1270,
+   "last_key": 2861,
+   "last_p_ac": 1415,
+   "last_dedup": 1415,
+   "last_cam_cc0": 2868,
+   "last_cam_cc4": 4,
+   "last_head": 2,
+   "last_cam_cdd": 0,
+   "last_pobj": 4561329144,
+   "key_neq_snap_n": 927,
+   "key_eq_snap_frac": 0.2700787401574803,
+   "key_neq_snap_frac": 0.7299212598425197,
+   "pobj_eq_snapdst_frac": 1.0,
+   "last_pobj_arr2_idx": 3,
+   "last_dedup_eq": true,
+   "last_key_eq_snap": false,
+   "last_pobj_eq_rec_dst": true,
+   "key_lag": 7
+  },
+  "m6": {
+   "hit_n": 1154,
+   "invalid_n": 811,
+   "other_valid_n": 0,
+   "last_key": 2861,
+   "last_slot": 4561120952,
+   "last_head": 2,
+   "last_slot0": 0,
+   "valid_n": 343,
+   "miss_n": 116,
+   "valid_frac": 0.2972270363951473,
+   "invalid_frac": 0.7027729636048526,
+   "miss_frac": 0.09133858267716535,
+   "other_valid_frac": 0.0,
+   "last_slot_idx": 12
+  },
+  "ring": {
+   "ok": true,
+   "head": 6,
+   "cur": 6,
+   "next": 0,
+   "head_slot": {
+    "index": 6,
+    "pa": "0x40fd9a668",
+    "byte0": 0,
+    "byte1": 6,
+    "key": 1405,
+    "fnum": 11407
+   },
+   "slots": [
+    {
+     "index": 0,
+     "pa": "0x40fd61e18",
+     "byte0": 0,
+     "byte1": 0,
+     "key": 1383,
+     "fnum": 11407
+    },
+    {
+     "index": 1,
+     "pa": "0x40fd6b4d0",
+     "byte0": 0,
+     "byte1": 1,
+     "key": 1384,
+     "fnum": 11407
+    },
+    {
+     "index": 2,
+     "pa": "0x40fd74b88",
+     "byte0": 0,
+     "byte1": 2,
+     "key": 1385,
+     "fnum": 11407
+    },
+    {
+     "index": 3,
+     "pa": "0x40fd7e240",
+     "byte0": 0,
+     "byte1": 3,
+     "key": 1386,
+     "fnum": 11407
+    },
+    {
+     "index": 4,
+     "pa": "0x40fd878f8",
+     "byte0": 0,
+     "byte1": 4,
+     "key": 1387,
+     "fnum": 11407
+    },
+    {
+     "index": 5,
+     "pa": "0x40fd90fb0",
+     "byte0": 0,
+     "byte1": 5,
+     "key": 1404,
+     "fnum": 11407
+    },
+    {
+     "index": 6,
+     "pa": "0x40fd9a668",
+     "byte0": 0,
+     "byte1": 6,
+     "key": 1405,
+     "fnum": 11407
+    },
+    {
+     "index": 7,
+     "pa": "0x40fda3d20",
+     "byte0": 0,
+     "byte1": 7,
+     "key": 1406,
+     "fnum": 11407
+    },
+    {
+     "index": 8,
+     "pa": "0x40fdad3d8",
+     "byte0": 0,
+     "byte1": 8,
+     "key": 1407,
+     "fnum": 11407
+    },
+    {
+     "index": 9,
+     "pa": "0x40fdb6a90",
+     "byte0": 0,
+     "byte1": 9,
+     "key": 1408,
+     "fnum": 11407
+    },
+    {
+     "index": 10,
+     "pa": "0x40fdc0148",
+     "byte0": 0,
+     "byte1": 10,
+     "key": 1409,
+     "fnum": 11407
+    },
+    {
+     "index": 11,
+     "pa": "0x40fdc9800",
+     "byte0": 0,
+     "byte1": 11,
+     "key": 1410,
+     "fnum": 11407
+    },
+    {
+     "index": 12,
+     "pa": "0x40fdd2eb8",
+     "byte0": 0,
+     "byte1": 12,
+     "key": 1411,
+     "fnum": 11407
+    },
+    {
+     "index": 13,
+     "pa": "0x40fddc570",
+     "byte0": 0,
+     "byte1": 13,
+     "key": 1428,
+     "fnum": 11407
+    },
+    {
+     "index": 14,
+     "pa": "0x40fde5c28",
+     "byte0": 0,
+     "byte1": 14,
+     "key": 1429,
+     "fnum": 11407
+    },
+    {
+     "index": 15,
+     "pa": "0x40fdef2e0",
+     "byte0": 0,
+     "byte1": 15,
+     "key": 1430,
+     "fnum": 11407
+    }
+   ],
+   "order": [
+    6,
+    5,
+    4,
+    3,
+    2,
+    1,
+    0,
+    15,
+    14,
+    13,
+    12,
+    11,
+    10,
+    9,
+    8,
+    7
+   ],
+   "scan_order_keys": [
+    1405,
+    1404,
+    1387,
+    1386,
+    1385,
+    1384,
+    1383,
+    1430,
+    1429,
+    1428,
+    1411,
+    1410,
+    1409,
+    1408,
+    1407,
+    1406
+   ],
+   "dup_keys": {},
+   "h3_pattern_keys": {},
+   "h3_pattern_n": 0,
+   "valid_slots": 0,
+   "invalid_slots": 16,
+   "unique_keys": 16,
+   "unused_slots": 0,
+   "by_key": {
+    "m5_last_key": {
+     "key": 2861,
+     "found": false
+    },
+    "m4_last_p_key": {
+     "key": 3046,
+     "found": false
+    },
+    "m3_rec_key": {
+     "key": 3046,
+     "found": false
+    },
+    "m2_last_key": {
+     "key": 746,
+     "found": false
+    },
+    "m1_last_new_key": {
+     "key": 734,
+     "found": false
+    }
+   }
+  },
+  "anchors": {
+   "punit_ptr": 4660009584,
+   "punit0": 0,
+   "punit8": 0,
+   "dedup": 4294967295,
+   "f40": 4294967295,
+   "cam_cc0": 1448,
+   "cam_cc4": 1,
+   "cam_cdd": 1,
+   "cam_cdc": 1,
+   "status_c0": 0
+  },
+  "any_hit": true,
+  "bar": {
+   "m1_build": 3891,
+   "m1_live_rebuild": 201,
+   "m1_key_changed": 201,
+   "m2_prep": 4314,
+   "m3_snap": 1591,
+   "m3_src8_changes": 1590,
+   "m4_call": 3227,
+   "m4_att": 3227,
+   "m4_dedup_skip": 1636,
+   "m4_pass": 1591,
+   "m5_n": 1270,
+   "m6_hit": 1154,
+   "m6_miss": 116,
+   "m6_valid": 343,
+   "m6_invalid": 811,
+   "m6_other_valid": 0
+  }
+ },
+ "warnings": [
+  "环 head=6 != M5 last_head=2（采样时刻不同/环已推进；正常现象，仅提示）"
+ ],
+ "verdict": {
+  "conclusion": "H5_POBJ_KEY_DRIFT",
+  "codes": [
+   "M1_BUILD_OK",
+   "LIVE_POBJ_REBUILD",
+   "LIVE_KEY_CHANGED",
+   "SRC8_ADVANCING",
+   "KEY_NEQ_SNAP_HIGH",
+   "SAME_DST_HIGH",
+   "INVALID_HIGH",
+   "OTHER_VALID_ABSENT",
+   "RING_NO_SAME_KEY_VALID"
+  ],
+  "reasons": [
+   "H5 P_obj 键漂移成立：M1 live_pobj_rebuild=201 key_changed=201（build=3891, same_as_prev=0）；M4 key_neq_snap=49.8%、M5 key_neq_snap=73.0%（same_dst M4=79.1%/M5=100.0%）；M6 other_valid=0（无更早同键有效槽），环 H3 结构=False ⇒ 键在 snapshot/commit/query 之间已变"
+  ],
+  "hypotheses": {
+   "H3": {
+    "desc": "同键新槽遮蔽：commit 之后同键新槽 byte0=0 遮蔽更早同键有效槽（M6 other_valid>0 或环直读 H3 结构）",
+    "status": "contradicted",
+    "evidence": {
+     "m1_build": 3891,
+     "m1_live_pobj_rebuild": 201,
+     "m1_key_changed": 201,
+     "m1_same_as_prev": 0,
+     "m2_prep": 4314,
+     "m2_key_eq_snap": 0,
+     "m3_snap": 1591,
+     "m3_src8_changes": 1590,
+     "m4_call": 3227,
+     "m4_att": 3227,
+     "m4_dedup_skip": 1636,
+     "m4_pass": 1591,
+     "m4_key_eq_snap": 1619,
+     "m4_key_neq_snap": 1608,
+     "m4_pobj_eq_snapdst": 2552,
+     "m5_n": 1270,
+     "m5_key_eq_snap": 343,
+     "m5_key_neq_snap": 927,
+     "m5_pobj_eq_snapdst": 1270,
+     "m5_last_key": 2861,
+     "m5_key_lag": 7,
+     "m6_hit": 1154,
+     "m6_valid": 343,
+     "m6_invalid": 811,
+     "m6_miss": 116,
+     "m6_other_valid": 0,
+     "ring_h3_pattern_n": 0,
+     "ring_dup_n": 0
+    }
+   },
+   "H5": {
+    "desc": "P_obj 键漂移：0x37D7F4 重建 live P_obj 槽 +0x6C，AC 不变而键变（M1 key_changed>0 且 M4/M5 neq_snap 高）",
+    "status": "supported",
+    "evidence": {
+     "m1_build": 3891,
+     "m1_live_pobj_rebuild": 201,
+     "m1_key_changed": 201,
+     "m1_same_as_prev": 0,
+     "m2_prep": 4314,
+     "m2_key_eq_snap": 0,
+     "m3_snap": 1591,
+     "m3_src8_changes": 1590,
+     "m4_call": 3227,
+     "m4_att": 3227,
+     "m4_dedup_skip": 1636,
+     "m4_pass": 1591,
+     "m4_key_eq_snap": 1619,
+     "m4_key_neq_snap": 1608,
+     "m4_pobj_eq_snapdst": 2552,
+     "m5_n": 1270,
+     "m5_key_eq_snap": 343,
+     "m5_key_neq_snap": 927,
+     "m5_pobj_eq_snapdst": 1270,
+     "m5_last_key": 2861,
+     "m5_key_lag": 7,
+     "m6_hit": 1154,
+     "m6_valid": 343,
+     "m6_invalid": 811,
+     "m6_miss": 116,
+     "m6_other_valid": 0,
+     "ring_h3_pattern_n": 0,
+     "ring_dup_n": 0
+    }
+   }
+  },
+  "next": "H5 坐实：P_obj 槽键漂移。修法方向 ②/②'（commit 追踪 key / 建槽时不覆盖 live P_obj 键 / 快照另存稳定 key 给 commit/query 用）；③（跳过 byte0==0）对 H5 无效。用 M1 live_pobj_rebuild/key_changed + M4/M5 key_neq_snap 定量漂移比例",
+  "ring_summary": {
+   "head": 6,
+   "cur": 6,
+   "next": 0,
+   "valid_slots": 0,
+   "invalid_slots": 16,
+   "unique_keys": 16,
+   "unused_slots": 0,
+   "dup_keys": {},
+   "h3_pattern_n": 0,
+   "h3_pattern_keys": {},
+   "by_key": {
+    "m5_last_key": {
+     "key": 2861,
+     "found": false
+    },
+    "m4_last_p_key": {
+     "key": 3046,
+     "found": false
+    },
+    "m3_rec_key": {
+     "key": 3046,
+     "found": false
+    },
+    "m2_last_key": {
+     "key": 746,
+     "found": false
+    },
+    "m1_last_new_key": {
+     "key": 734,
+     "found": false
+    }
+   }
+  }
+ }
+}

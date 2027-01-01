@@ -1,0 +1,982 @@
+rid,source_topic,stage,file_offset,register,meaning,confidence
+B2M-0295,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[0]；param-block field; register/bitfield mapping not established,◇
+B2M-0296,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[1]；param-block field; register/bitfield mapping not established,◇
+B2M-0297,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[2]；param-block field; register/bitfield mapping not established,◇
+B2M-0298,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[3]；param-block field; register/bitfield mapping not established,◇
+B2M-0299,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[4]；param-block field; register/bitfield mapping not established,◇
+B2M-0300,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[5]；param-block field; register/bitfield mapping not established,◇
+B2M-0301,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[6]；param-block field; register/bitfield mapping not established,◇
+B2M-0302,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[7]；param-block field; register/bitfield mapping not established,◇
+B2M-0303,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[8]；param-block field; register/bitfield mapping not established,◇
+B2M-0304,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[9]；param-block field; register/bitfield mapping not established,◇
+B2M-0305,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[10]；param-block field; register/bitfield mapping not established,◇
+B2M-0306,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[11]；param-block field; register/bitfield mapping not established,◇
+B2M-0307,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[12]；param-block field; register/bitfield mapping not established,◇
+B2M-0308,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[13]；param-block field; register/bitfield mapping not established,◇
+B2M-0309,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[14]；param-block field; register/bitfield mapping not established,◇
+B2M-0310,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[15]；param-block field; register/bitfield mapping not established,◇
+B2M-0311,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[16]；param-block field; register/bitfield mapping not established,◇
+B2M-0312,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[17]；param-block field; register/bitfield mapping not established,◇
+B2M-0313,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[18]；param-block field; register/bitfield mapping not established,◇
+B2M-0314,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[19]；param-block field; register/bitfield mapping not established,◇
+B2M-0315,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[20]；param-block field; register/bitfield mapping not established,◇
+B2M-0316,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[21]；param-block field; register/bitfield mapping not established,◇
+B2M-0317,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[22]；param-block field; register/bitfield mapping not established,◇
+B2M-0318,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[23]；param-block field; register/bitfield mapping not established,◇
+B2M-0319,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[24]；param-block field; register/bitfield mapping not established,◇
+B2M-0320,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[25]；param-block field; register/bitfield mapping not established,◇
+B2M-0321,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[26]；param-block field; register/bitfield mapping not established,◇
+B2M-0322,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[27]；param-block field; register/bitfield mapping not established,◇
+B2M-0323,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[28]；param-block field; register/bitfield mapping not established,◇
+B2M-0324,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[29]；param-block field; register/bitfield mapping not established,◇
+B2M-0325,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[30]；param-block field; register/bitfield mapping not established,◇
+B2M-0326,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[31]；param-block field; register/bitfield mapping not established,◇
+B2M-0327,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[32]；param-block field; register/bitfield mapping not established,◇
+B2M-0328,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[33]；param-block field; register/bitfield mapping not established,◇
+B2M-0329,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[34]；param-block field; register/bitfield mapping not established,◇
+B2M-0330,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[35]；param-block field; register/bitfield mapping not established,◇
+B2M-0331,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[36]；param-block field; register/bitfield mapping not established,◇
+B2M-0332,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[37]；param-block field; register/bitfield mapping not established,◇
+B2M-0333,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[38]；param-block field; register/bitfield mapping not established,◇
+B2M-0334,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[39]；param-block field; register/bitfield mapping not established,◇
+B2M-0335,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[40]；param-block field; register/bitfield mapping not established,◇
+B2M-0336,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[41]；param-block field; register/bitfield mapping not established,◇
+B2M-0337,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[42]；param-block field; register/bitfield mapping not established,◇
+B2M-0338,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[43]；param-block field; register/bitfield mapping not established,◇
+B2M-0339,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[44]；param-block field; register/bitfield mapping not established,◇
+B2M-0340,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[45]；param-block field; register/bitfield mapping not established,◇
+B2M-0341,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[46]；param-block field; register/bitfield mapping not established,◇
+B2M-0342,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[47]；param-block field; register/bitfield mapping not established,◇
+B2M-0343,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[48]；param-block field; register/bitfield mapping not established,◇
+B2M-0344,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[49]；param-block field; register/bitfield mapping not established,◇
+B2M-0345,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[50]；param-block field; register/bitfield mapping not established,◇
+B2M-0346,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[51]；param-block field; register/bitfield mapping not established,◇
+B2M-0347,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[52]；param-block field; register/bitfield mapping not established,◇
+B2M-0348,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[53]；param-block field; register/bitfield mapping not established,◇
+B2M-0349,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[54]；param-block field; register/bitfield mapping not established,◇
+B2M-0350,103-b2b-masks,B2B 位域反推,,,CFG_ALL：dword[55]；param-block field; register/bitfield mapping not established,◇
+B2RTOS-0001,83-b2b-rtos,B2B 写者更正,,0x1A5A00,RTOS.image：VA 0x1_0F926000 / PA 0x4_0F926000 / 1726976 B；file 长度 0x1A5A00；VA 基址 0x1_0F926000（file=low32(VA)-0x0F926000）,◆
+B2RTOS-0002,83-b2b-rtos,B2B 写者更正,,0x1A5A00,RTOS.scan.scope：431744 条指令；74721 个 data word；最后一条指令 file 0x1A5A00-4,◆
+B2RTOS-0003,83-b2b-rtos,B2B 写者更正,,0x148B6,RTOS.hit.0x16200000.1：file 0x148B6（VA 0x1_0F93A8B6）；offset%4=2 非字面量对齐；RTOS_LAYOUT §0.4 已证该表项全落 RTOS .bss,◆
+B2RTOS-0004,83-b2b-rtos,B2B 写者更正,,0xE73FE,RTOS.hit.0x16200000.2：file 0xE73FE（VA 0x1_0FA0D3FE）；0xE73F0 一带为 16B 记录表 {u64 ID; u64 handler}（ID 形如 0x410xx/0x416xx）；○ 语义,◆
+B2RTOS-0005,83-b2b-rtos,B2B 写者更正,,0xE761E,RTOS.hit.0x16200000.3：file 0xE761E（VA 0x1_0FA0D61E）；与 0xE73FE 同表另一段,◆
+B2RTOS-0006,83-b2b-rtos,B2B 写者更正,,0x109AA6,RTOS.hit.0x16200000.4：file 0x109AA6（VA 0x1_0FA2FAA6）；app 侧函数/对象指针表（不是 MMIO 基址）,◆
+B2RTOS-0007,83-b2b-rtos,B2B 写者更正,,0x16200800,RTOS.hit.0x16200800：0 命中；B2B ELF/WNR(+0x800) 在 RTOS 内无基址字面量,◆
+B2RTOS-0008,83-b2b-rtos,B2B 写者更正,,,RTOS.scan.adrp：0 命中；ADRP imm 按 PC 页+imm<<12 反算,◆
+B2RTOS-0009,83-b2b-rtos,B2B 写者更正,,,"RTOS.scan.movz：0 命中；排除 MOVZ #0x1620,lsl#16 写法",◆
+B2RTOS-0010,83-b2b-rtos,B2B 写者更正,,0x16000000,RTOS.scan.add200：0 命中；该写法是 app 侧从 0x16000000 构造 0x16200000 的唯一惯用法（见 APP.*）,◆
+B2RTOS-0011,83-b2b-rtos,B2B 写者更正,,0x16000000,RTOS.scan.literal1600：0 命中；⇒ RTOS 内不存在 base 0x16000000 + 0x200000 的版本,◆
+B2RTOS-0012,83-b2b-rtos,B2B 写者更正,,,RTOS.scan.literal_other：0 命中；RTOS 连 B2R/LTM/TDNR/R2Y/DISP 基址也无,◆
+B2RTOS-0013,83-b2b-rtos,B2B 写者更正,,,RTOS.B2B.writer：0 个；任务 2：rtos.bin 内无 B2B 写者、无初始化写序列,◆
+B2RTOS-0014,83-b2b-rtos,B2B 写者更正,,,RTOS.B2B.strings：26 条 B2B/B2R 名字；仅是对象/任务名册；45-roster §0 已证表不携带 MMIO 基址,◆
+B2RTOS-0015,83-b2b-rtos,B2B 写者更正,,,RTOS.Btable.B2B：8 条任务（B2B0M/B2B1M/B2B0I/B2B1I/B2B0VD/B2B1VD/B2B0HD/B2B1HD）；⇒ B2B 任务本身在 app，不在 rtos,◆
+B2RTOS-0016,83-b2b-rtos,B2B 写者更正,,0x9F7050,TASK.B2B0M：VA 0x1_1D42D050 = app file 0x9F7050；任务代码在 compress_pr；入口内无直接 B2B MMIO,◆
+B2RTOS-0017,83-b2b-rtos,B2B 写者更正,,0x9F72A0,TASK.B2B1M：VA 0x1_1D42D2A0 = app file 0x9F72A0；同上,◆
+B2RTOS-0018,83-b2b-rtos,B2B 写者更正,,,APP.image：VA 0x1_1CA36000 / 36160000 B,◆
+B2RTOS-0019,83-b2b-rtos,B2B 写者更正,,0x16200000,APP.literal.0x16200000：0 个真字面量；79/22 的 app 内 0 命中对“字面量 0x16200000”成立，但不等于 app 无 B2B 写者,◆
+B2RTOS-0020,83-b2b-rtos,B2B 写者更正,,0x16200800,APP.literal.0x16200800：0 命中；ELF/WNR 偏移由 +0x800 立即数折进访问式，不需要基址字面量,◆
+B2RTOS-0021,83-b2b-rtos,B2B 写者更正,,0x16000000,APP.literal.0x16000000：644 个 4B 对齐 u64；B2B 访问用的基址槽,◆
+B2RTOS-0022,83-b2b-rtos,B2B 写者更正,,0x16000000,APP.B2B.idiom：addr = [lit 0x16000000] + unit<<15 + 0x200000 + off；⇒ 0x16200000 = 0x16000000+0x200000；只找 0x16200000 常量在 app/rtos 都会漏,◆
+B2RTOS-0023,83-b2b-rtos,B2B 写者更正,,0x0E000000,"APP.add200.sites：470 条 add #0x200,lsl#12；其中 327 条在紧邻前 6 条内出现 unit<<15（= B2B 地址式）；其余用于别的块（如 0x0E000000+0x200000 的 DISP 族）",◆
+B2RTOS-0024,83-b2b-rtos,B2B 写者更正,,0x1083600,APP.writer.VHDINTFLG.11：file 0x1083600 / VA 0x1_1DAB9600；B2B+0x20=VHDINTENB / B2B+0x24=_VHDINTFLG（dumpmap：0x16200020/0x16200024）⇒ B2B VHD 中断标志 RMW 清位（mask 0x11）,◆
+B2RTOS-0025,83-b2b-rtos,B2B 写者更正,,0x10836B0,APP.writer.VHDINTFLG.1100：file 0x10836B0 / VA 0x1_1DAB96B0；B2B VHDINTFLG bit8/bit12 清位,◆
+B2RTOS-0026,83-b2b-rtos,B2B 写者更正,,0xE14B18,APP.reader.dumpB2B：51 个 dump_B2B_* 单元函数（file 0xE14B18 起；B2BTOP 入口 0xE14DF4）；读访问器，不是写序,◆
+B2RTOS-0027,83-b2b-rtos,B2B 写者更正,,0xE25E70,APP.reader.ELF：227 条 ELF/WNR 访问器（file 0xE25E70 起）；证明 ELF/WNR 也在 app 侧按 B2B 窗口读/配,◆
+B2RTOS-0028,83-b2b-rtos,B2B 写者更正,,,APP.msg.hypothesis：app 只发消息给 RTOS 的说法；“RTOS 独占 B2B”不成立,◆
+B2RTOS-0029,83-b2b-rtos,B2B 写者更正,,,EXCL.rtos：0 命中；rtos.bin 已排除（本任务）,◆
+B2RTOS-0030,83-b2b-rtos,B2B 写者更正,,0x16200000,EXCL.postboot1：8 处 u32 0x16200000（4B 对齐 1 处 file 0x3C7030）；不是已证的 MMIO 基址字面量；需后续判该表语义（可排除在“B2B 直接写者”之外，但保留候选）,○
+B2RTOS-0031,83-b2b-rtos,B2B 写者更正,,0x16200000,EXCL.postboot3：4 处 u32 0x16200000（4B 对齐 0）；跨条目字节,◆
+B2RTOS-0032,83-b2b-rtos,B2B 写者更正,,0x16200000,EXCL.postboot5：3 处 u32 0x16200000（4B 对齐 0）；跨条目字节,◆
+B2RTOS-0033,83-b2b-rtos,B2B 写者更正,,,EXCL.dsp：dsp_kizu_c/d、raw_kizu_c/d、dsp_eisldc* 0 命中；DSP 固件不含 B2B 基址字面量；MOVZ 级未扫（○）,◆
+B2RTOS-0034,83-b2b-rtos,B2B 写者更正,,0x16200800,EXCL.allcomp.0x16200800：0 命中；0x16200800 在任何组件都没有基址字面量,◆
+B2RTOS-0035,83-b2b-rtos,B2B 写者更正,,,CONCL.writer：B2B 直接 MMIO 写者 = compress_pr(app)；任务 3：非 RTOS 独占；任务 4 不需要“CE/DSP 才配”的假设（app 已直证写）,◆
+B2RTOS-0036,83-b2b-rtos,B2B 写者更正,,,CONCL.sequence：unit 0/1：读 B2B+0x20(mask) → 读 B2B+0x24(mask) → AND → 写 B2B+0x24；完整初始化写序（上电/每模式/每帧）本轮仍未定位 ○；现有证据只覆盖中断清位路径,◆
+B2RTOS-0037,83-b2b-rtos,B2B 写者更正,,,CONCL.confidence：◆ 扫描负结果 / ◆ app 直写 / ○ 完整 init 序；时间盒 30 min 内完成 rtos 负结果与 app 正结果；完整写序需下一个时间盒,◇
+BM2-0001,119-b2b-mask2,B2B 位域 RTOS,,,META.task：119-b2b-mask2 / tree-e0a4c592ab90b5c0；对象：rtos.bin(V2.7)+compress_pr_app.bin+v27 postboot1-5,◆
+BM2-0002,119-b2b-mask2,B2B 位域 RTOS,,0x16200000,META.scope：RTOS 写者复核 + postboot 扫描 + app 非 wrapper 直写 + 位域补齐；口径：B2B=0x16200000+unit*0x8000+off；app VA=0x1_1CA36000+file,◆
+BM2-0003,119-b2b-mask2,B2B 位域 RTOS,,,META.compliance：纯静态只读；只写 3 个目标文件,◆
+BM2-0004,119-b2b-mask2,B2B 位域 RTOS,,0x16000000,RTOS.scan.literal：0x16000000: u32=200/4B对齐=0；0x16200000: u32=4/4B对齐=0；0x16200800: 0；与 83 §3 一致；RTOS 无 B2B/母基址真常量,◆
+BM2-0005,119-b2b-mask2,B2B 位域 RTOS,,0x16200000,RTOS.scan.adrp：ADRP→0x16xxxxxx 页：4 条，均 0x1_16xxxxxx VA 页（0x1_1692C000/0x1_16B9A000/0x1_16B65000/0x1_164BA000），无一条落低 32 位 B2B 页 0x16200000；0x1_16... 不是 B2B 访问（app 的 B2B 指针是低 32 位 0x16xxxxxx）,◆
+BM2-0006,119-b2b-mask2,B2B 位域 RTOS,,,"RTOS.scan.add200：0 条 add #0x200,lsl#12；app 侧同口径 470 条；RTOS 0 条",◆
+BM2-0007,119-b2b-mask2,B2B 位域 RTOS,,,"RTOS.scan.unit15：0 条 ubfiz xN,*, #15,#32；0 条 lsl #15；排除""基址槽+unit<<15+add 立即数""写法",◆
+BM2-0008,119-b2b-mask2,B2B 位域 RTOS,,,RTOS.scan.folded：0 条 (unit+c)<<15 / (unit<<7+0x20xx)<<8 折叠式；RTOS 连折叠式也没有,◆
+BM2-0009,119-b2b-mask2,B2B 位域 RTOS,,0x1620,RTOS.scan.movz：MOVZ/MOVK 重建 0x1620xxxx / 0x16000000：0 条；四种常量构造途径全负,◆
+BM2-0010,119-b2b-mask2,B2B 位域 RTOS,,,RTOS.scan.svc：SVC 146 条；除非 app 把 B2B 指针当参数传入 RTOS 通用写服务——静态不可证；无此类服务证据，见 REPORT §5,◇
+BM2-0011,119-b2b-mask2,B2B 位域 RTOS,,0x18DD20,RTOS.names：B2B/B2R 名册 26 条 + dump_B2B_Config_All 56 WNR 名（rtos file 0x18DD20）；RTOS 只有名字/字符串，没有访问器,◆
+BM2-0012,119-b2b-mask2,B2B 位域 RTOS,,,"RTOS.writer：0 个 B2B 写者 / 0 条初始化写序；结论：RTOS 不写 B2B（任务 1/2 答""无""）",◆
+BM2-0013,119-b2b-mask2,B2B 位域 RTOS,,0x16200000,POSTBOOT.scope：8 个 v27 postboot 组件全扫；raw 4B word 扫：0x16200000/0x16000000/add200/ubfiz#15,◆
+BM2-0014,119-b2b-mask2,B2B 位域 RTOS,,0x16200000,POSTBOOT.postboot1：0x16200000 ×1 @file 0x3C7030；0x16000000 ×1 @0x2B86EC；add200=0；ubfiz15=0；postboot1 不是 B2B 写者；0x3C7030 表语义仍 ○,◆
+BM2-0015,119-b2b-mask2,B2B 位域 RTOS,,0x343F80,"POSTBOOT.postboot3：add #0x200,lsl#12 ×8（0x343F80/0x343FF8/0x345E68/0x3460A0/0x346430/0x36AC98/0x36AC9C/0x3FDC9C）；0x16000000 字面量=0；ubfiz15=0；postboot3 不写 B2B",◆
+BM2-0016,119-b2b-mask2,B2B 位域 RTOS,,,POSTBOOT.others：postboot2/4/5/12/13/14：四类模式全 0；postboot 整体 0 写者,◆
+BM2-0017,119-b2b-mask2,B2B 位域 RTOS,,,POSTBOOT.writer：0 个 B2B 写者；任务 3 分支：postboot 亦无,◆
+BM2-0018,119-b2b-mask2,B2B 位域 RTOS,,0x16000000,"APP.scan.refs：4,562 个代码引用 → u64 字面量 0x16000000（644 个 4B 对齐槽）；比 103 的 317 个 add200 地址式多一个量级：多数是 dump/printf 读块",◆
+BM2-0019,119-b2b-mask2,B2B 位域 RTOS,,0x200000,"APP.scan.model：expr=(base,unit,const)；Wn→Xn 归一；B2B 判定 base∧const≥0x200000∧off∈[0,0x8000)；抓 direct str 与 wrapper→helper 尾调；不含 bl 返回路径",◆
+BM2-0020,119-b2b-mask2,B2B 位域 RTOS,,0x1404,APP.scan.direct：13 个不同直写偏移：0x0/0x4/0x8/0x10/0x64/0xCE0/0x1404/0x2A20/0x2B20/0x2C20/0x2D20/0x3614/0x7814；12/13 已被 103 STORE 覆盖；唯一新偏移 0x0,◆
+BM2-0022,119-b2b-mask2,B2B 位域 RTOS,,0x200000,"APP.folded.addr：两种折叠 +0x200000 写法：①(unit+0x40)<<15 ②(unit<<7+0x202a)<<8 = unit*0x8000+0x200000+0x2A00；这是 103 只按 add #0x200,lsl#12 扫描会漏掉写者的原因（103 目前主要靠 helper 链补回）",◆
+BM2-0028,119-b2b-mask2,B2B 位域 RTOS,,,APP.ELF.0xCE0：ELF+0xCE0 <- 0x100；103 已有,◆
+BM2-0029,119-b2b-mask2,B2B 位域 RTOS,,,APP.elf.0x8：FIELD +0x08：bit4 w1；103 section §3 有 +0x08 行但 bm.csv FIELD 集合缺；本次补 CSV 缺口 + bit0 掩码事实,◆
+BM2-0030,119-b2b-mask2,B2B 位域 RTOS,,,APP.elf.0x10：FIELD +0x10：bit28 w1；103 section §3 有但 bm.csv FIELD 缺,◆
+BM2-0031,119-b2b-mask2,B2B 位域 RTOS,,0xFFFFFFFE,APP.field.facts：新增位事实 3 条：+0x08 bit4 w1 / +0x10 bit28 w1 / +0x08 bit0 RMW(mask 0x1/0xFFFFFFFE)；无 103 之外的新 bfi/bfxil 位位置源；其余为整字写或常量触发,◆
+BM2-0032,119-b2b-mask2,B2B 位域 RTOS,,0x1091,APP.block1600：另发现 0x1091xxx/0x1092xxx 一批直写，目标是 0x16000000+0x20..0xA4/+0x164/+0x228 等，不是 0x162xxxxx B2B；排除项：0x1600xxxx 是另一设备块（无 +0x200000），不能算 B2B 写者,◆
+BM2-0072,119-b2b-mask2,B2B 位域 RTOS,,,"SUMMARY.excluded：已排除写者范围：rtos.bin 全镜像（7 类）；postboot1-5+_r 全 8 个；app 4,562 个基址引用中符号可达的直写；未覆盖：bl 返回路径 / 运行期指针表 / 手册位定义",◆
+BM2-0073,119-b2b-mask2,B2B 位域 RTOS,,,SUMMARY.remain：剩余 819 寄存器无静态位域（○）；结论：只能靠手册/运行期 trace,○
+BM2-0074,119-b2b-mask2,B2B 位域 RTOS,,0x16200000,SUMMARY.next：下一步：①模拟器 MMIO trace 抓 0x16200000 写序；②手册对照 38 子块；③live 只读 dump 对照字段值反推位宽；静态已到头：RTOS/postboot 全负，app 位域只在 helper bfi/bfxil 处,○
+CBIND-0001,29-color-bind,色彩绑定,,0x827BD0,"LUT-00 12 组 LUT 指针表：file 0x827BD0 / VA 0x1_1D25DBD0；本任务仅复核, 未改动原表",◆
+CBIND-0002,29-color-bind,色彩绑定,,0x1E8F918,"LUT-01 LUT 名称字符串 11 项：file 0x1E8F918..0x1E8F970；不是 {id,name} 表, 只是字符串区; 11 项 + PhotoStyle 名 VLOG 候选 = 12",◆
+CBIND-0003,29-color-bind,色彩绑定,,0x807430,"LUT-02 名称指针原位：file 0x807430..0x807538 (VA 0x1_1D23D430..)；数组末尾 0x807538 指向 'LUT_3D_SIZE', 从 0x807540 起是日志格式串; 该数组被函数 0x1D23CB?? 以 ldr [x,#0x430..0x538] 直接读取",◆
+CBIND-0004,29-color-bind,色彩绑定,,0x1D23CB,"LUT-03 LUT 名 -> PhotoStyle enum 别名解析：函数体 0x1D23CB??..0x1D23D42C (调用者 0x1D23E1B4 → 0x1D23CBD0)；LUT 名与 PhotoStyle 名被同一解析器接受, 说明 LUT 名是 PhotoStyle 别名; 这是 name→enum 直证",◆
+CBIND-0005,29-color-bind,色彩绑定,,0x1D25E7C0,"LUT-04 第二 LUT 选择器 (enum 键)：'0x1D25E7C0..0x1D25E900 (R2Y 模块)','jump table file 0x1E90BB0 (s16)','base 0x1D25E904'；case 索引值域 0..34 且 7/8 为无效 PhotoStyle enum, 10/11=VLOG/VLOGL 同时映射到 LUT id7, 强烈指示索引 = PhotoStyle enum; 与 LUT-03 交叉后得到 enum→LUT id",◆
+CBIND-0006,29-color-bind,色彩绑定,,,"LUT-05 case→LUT id (enum→id) 全表：case 0→id0; 1→id1; 2→id2; 3→id0; 4→id0; 5→id3; 6→id4; 7/8=invalid; 9→id8; 10→id7; 11→id7; 12→id9; 13→id0; 14→id10; 15→id5; 16→id6; 17→id0; 18→id11; 19..29=invalid; 30→id0; 34→id9；该表与 R2Y 第一分发 (ctx+0x1ce 紧凑索引→id) 是两套索引空间, 不能混用",◆
+CBIND-0007,29-color-bind,色彩绑定,,0x1F30520,LUT-06 id7 = VLOG/VLOGL 家族：LUT id7 = plane0 file 0x1F30520; case 10/11 (VLOG/VLOGL enum) -> slot 0x9D8 = id7; R2Y 第一分发 style 7/15 -> id7; CC0 (id&~8)==7；唯一同时被两套分发与 CC0 三路命中的绑定,◆
+CBIND-0008,29-color-bind,色彩绑定,,,LUT-07 id5 = CINED2：enum15 CNED2 case15 -> slot 0xA10 = id5; 解析器 CNED2/CINED2→enum15；名称取 LUT 串 CINED2 (同 enum 的 PhotoStyle 展示名为 CNED2),◇
+CBIND-0009,29-color-bind,色彩绑定,,,LUT-08 id6 = CINEV2：enum16 CNEV2 case16 -> slot 0xA08 = id6; CNEV2/CINEV2→enum16；名称取 CINEV2,◇
+CBIND-0010,29-color-bind,色彩绑定,,,"LUT-09 id8 = 709LIKE / 709：enum9 709L case9 -> slot 0xA00 = id8; 709L/709LIKE/709→enum9；709LIKE 与 709 两个串映射同一 enum, 无法静态区分哪个是该 LUT 的正式名",◇
+CBIND-0011,29-color-bind,色彩绑定,,,"LUT-10 id11 = L.CLASN：enum18 LCLASN case18 -> slot 0xA30 = id11; LCLASN/L.CLASN→enum18；L.CLASN 为 LUT 名, LCLASN 为 PhotoStyle 展示名",◇
+CBIND-0012,29-color-bind,色彩绑定,,,"LUT-11 id9 = HLG / 2100HLGF 家族：case 12 (HLG) -> slot 0x9F0 = id9; case 34 (2100HLGF) -> slot 0x9F0 = id9; 名字候选 2100HLGFULL (→enum34) / HLG；两条 enum 映射同一 id; 具体正式名未定 (2100 HLG 的 48 超 case 值域, 走别的分支)",◇
+CBIND-0013,29-color-bind,色彩绑定,,,LUT-12 id10 = FLAT (名称缺失)：case 14 FLAT -> slot 0x9F8 = id10；LUT 名串列表中没有 FLAT; id10 名称无法给出,◇
+CBIND-0014,29-color-bind,色彩绑定,,,"LUT-13 id1/id2/id3/id4 对应 VIVD/NAT/LAND/PORT (名称缺失)：case 1→id1, 2→id2, 5→id3, 6→id4；四个 style 无对应 LUT 名串",◇
+CBIND-0015,29-color-bind,色彩绑定,,,LUT-14 id0 = 默认/无名：case 0/3/4/13/17/30→slot 0x9E0 = id0；8 个紧凑 style 共享; 名称不是 11 个 LUT 名之一,◆
+CBIND-0016,29-color-bind,色彩绑定,,0x1E8F918,"LUT-15 无 12 项 {id,name_ptr} 表 (负结果)：全 app/RTOS 未找到按 LUT id 排列的 12 项名称指针表; file 0x1E8F918 区只是字符串区, 0x807430 数组是解析器的名->enum 串表；无法给出完整 id0..id11 名称表; 只能给 LUT-06..LUT-14 的部分绑定",○
+CBIND-0017,29-color-bind,色彩绑定,,0x1D3C98A0,"CC0-W1 ctx+0x224 写入点 (调用点)：0x1D3C98A0 add x7,x28,#0x224; 0x1D3C98B8 w5=[sp+0xc8]; 0x1D3C98BC x4=[sp+0xd0]; 0x1D3C98C0 bl 0x1CE75E90；紧接着 0x1D3C98C4..0x1D3C98DC 又把回填的 4×u16 写到 ctx+0x21C/+0x21E/+0x220/+0x222, 与 +0x224 构成 5×u16 色彩参数块",◆
+CBIND-0018,29-color-bind,色彩绑定,,0x1CE76074,"CC0-W2 ctx+0x224 实际 store 指令：0x1CE76074 strh w0,[x26] (x26=x7=ctx+0x224, 0x1CE75EB8 mov x26,x7)；写入者 = 函数 0x1CE75E90 (file 0x43FE90, 属 0x1CE7xxxx 色彩模块), 不是 R2Y 模块自身",◆
+CBIND-0020,29-color-bind,色彩绑定,,0x1D3C8550,"CC0-W4 ctx 指针来源链：0x1D3C8550 add x0,sp,#0x80; bl 0x1D239A20 → 0x1D239BCC bl 0x1D260AC0 → 0x1D260B48 bl 0x1D259DF0; R2Y 侧 0x1D259E24 ldrh w0,[x0,#0x224]；本函数内 ctx 由 x28 表示; 同一 PQ 模块另一个入口把 sp+0x80 传给 0x1D239A20; 二者为同一 PQ 参数块的判断为 ◇",◆
+CBIND-0026,29-color-bind,色彩绑定,,,"G-X3 20 项 enum↔紧凑索引表 (负结果)：全 app 二进制；静态未找到 enum→DB 索引的 20 项表; 可能是 switch/运行时组合, 或存于未解组件",○
+CBIND-0027,29-color-bind,色彩绑定,,0x1D0B5D0,"G-X4 gamma 18 项映射：file 0x1D0B5D0: 9,9,9,18,10,16,18,11,12,13,13,18,18,14,15,16,18,18；值域 = 描述符 id 9..16, 20 个 PhotoStyle 的普通 gamma 族只能落在这 8 族; 但 index 由 ctx+0x10C/0x117/u16@0x1B4/0x1F9 + 结构体动态算出",◆
+CBIND-0028,29-color-bind,色彩绑定,,,"G-X5 gamma 选择器输入 (未解)：ctx+0x10C(w28), ctx+0x117(w20), u16@ctx+0x1B4(w4), ctx+0x1F9(w27), x4 结构；未找到这些 ctx 字段与 PhotoStyle enum/紧凑索引的静态绑定 → 20 个 style→gamma 无法静态一一映射",◇
+CBIND-0029,29-color-bind,色彩绑定,,,G-X6 style→gamma 静态结论：—；卡在: ①紧凑索引 enum→DB 转换表未找到; ②gamma 选择器动态输入 ctx+0x10C 等的语义未定位。不是数据缺失 (126 条曲线/18 项映射/8 族都在),○
+CBIND-0030,29-color-bind,色彩绑定,,,"G-X7 V-Log/V-Log L 的 DB 记录：DB 记录 7 与 15 全 0x424 逐字节相同; CC2 = 540,-39,11/-20,591,-59/32,-306,786; CC0 B 末 -8/偏移 B -16；V-Log 家族独有数据指纹; 与 (id&~8)==7、LUT 7/15→id7 三路一致 ⇒ 紧凑索引 7/15 = VLOG/VLOGL",◆
+CBIND-0031,29-color-bind,色彩绑定,,0x1D12A30,"G-X8 V-Log gamma 曲线 (继承)：descriptor id26 → gamma rec109 (Ymax 771, file 0x1D12A30); 记录 109..117 同 Y 哈希 ca7ef833；V-Log 49 点曲线 = rec109 为直证; 但 style→gamma id26 的静态路径未找到 (与 G-X6 同一缺口)",◇
+CBIND-0032,29-color-bind,色彩绑定,,0x1D0D1A0,"G-X9 HLG gamma 曲线 (继承)：descriptor id45 → rec1/rec0 (Ymax 1302, file 0x1D0D1A0/0x1D0D270)；HLG 曲线族直证; style 侧对应 2100HLG/2100HLGF/HLG, 但紧凑索引未定",◆
+CBIND-0033,29-color-bind,色彩绑定,,0x1D11920,G-X10 Std gamma 曲线候选：descriptor id0/6/7/8/24/25/27..34/39..44/69 → rec88 (file 0x1D11920)；无字符串把 rec88 绑到 Standard,◇
+CMAP-0001,81-cnr-map,CNR 34 字段映射,,,"input.x0.channel：0；OTF 单实例；pq 三个调用点均 mov w0,#0",◆
+CMAP-0002,81-cnr-map,CNR 34 字段映射,,,input.x1.param_ptr：0x94 B 参数块起始（CSPREN 处）；pq 路径 x1=R+0xEC；ce_imgpipe 路径 x1=sp+0x22C,◆
+CMAP-0003,81-cnr-map,CNR 34 字段映射,,0x801484,input.x2：无关（入口即被覆写）；0x801484/0x8016AC 未设 x2，证明 x2 不是输入,◆
+CMAP-0004,81-cnr-map,CNR 34 字段映射,,0x1052640,callee.0x1052640：IM_CNR_OTF_Ctrl_C；函数范围 0x1052640-0x1052968,◆
+CMAP-0005,81-cnr-map,CNR 34 字段映射,,0x16400000,base.slot.0x10529C0：0x16400000；+0x4000 → 0x16404000；寄存器 = base+0x4000+0x1000..0x1214,◆
+CMAP-0006,81-cnr-map,CNR 34 字段映射,,0x801484,"caller.0x801484：w0=0, x1=R+0xEC；0x8013A0 OTF 落地函数；R=x19",◆
+CMAP-0007,81-cnr-map,CNR 34 字段映射,,0x8016AC,"caller.0x8016AC：w0=0, x1=R+0xEC；0x8013A0 的错误/第二分支，参数同 0x801484",◆
+CMAP-0008,81-cnr-map,CNR 34 字段映射,,0xA0E7F8,"caller.0xA0E7F8：w0=0, x1=sp+0x22C；ce_imgpipe 调用点；独立 0x94B 栈结构，旁证块边界=0x94",◆
+CMAP-0009,81-cnr-map,CNR 34 字段映射,,0x11D2398B8,wrapper.0x803850 (OTF)：P=[0x11D2398B8]+idx*0x9A00+0x8FF8；idx=[workitem+8]，0..0x108；调用前检查 [P]!=0,◆
+CMAP-0010,81-cnr-map,CNR 34 字段映射,,0x11D2398C8,wrapper.x2：[0x11D2398C8]+0x128 = 0x116E3B700；原样透传；0x1052640 不消费,◆
+CMAP-0011,81-cnr-map,CNR 34 字段映射,,0x11D239948,wrapper.0x8038D0 (OFL)：P 同式；x2=[0x11D239948]+0x108；OFL 平行路径,◆
+CMAP-0012,81-cnr-map,CNR 34 字段映射,,0x16405000,OTF_CSPR.block：0x16405000-0x16405214；更正 75：不是止于 0x164051D4；0x16405210/0x214 = WHTEN/WHTMD,◆
+CMAP-0013,81-cnr-map,CNR 34 字段映射,,0x16406000,OFL_CSPR.block：0x16406000 + ch*0x1000；ch=w0=0..3；0x6000 偏移 = OFL_CSPR[0],◆
+CMAP-0014,81-cnr-map,CNR 34 字段映射,,0x11D239FC8,reader.output.R：[0x11D239FC8]+0x9E015FF8；[0x11D239FC8] 静态=0x110C83000；运行时值未证,◇
+CMAP-0015,81-cnr-map,CNR 34 字段映射,,,container.handoff：R+0xEC 与 P 同布局但地址不同；差约 2.6 GB；拷贝/同一运行时指针未定位 ○；pq 分派在调 reader 前已写 P[0]=1、P[4]=计数器,◇
+CMAP-0016,81-cnr-map,CNR 34 字段映射,,,vlog.switch：ctx[9]；两套 4KB 只改数值，不改输出结构,◆
+CMAP-0017,81-cnr-map,CNR 34 字段映射,,,vlog.destination：不切 OTF/OFL；V-Log 运行时实际激活哪个块 ID：○,◇
+CMAP-0018,81-cnr-map,CNR 34 字段映射,,0x16000,eep.aux.source：eep_base+0x16000+0x12DC..0x134E / +0x1880；与 53 的 0xD800 4KB 窗不是同一块；0x172DC 处直读为 0/1+系数记录,◆
+CMAP-0019,81-cnr-map,CNR 34 字段映射,,0x7FF730,reader.helper.0x7FF730：R+0x120/0x124/0x128/0x158/0x15C/0x160；6 个 SCL 使能位的 reader 写点,◆
+CMAP-0020,81-cnr-map,CNR 34 字段映射,,,selfcheck.str_count：34；与任务书 34 一致,◆
+CMAP-0021,81-cnr-map,CNR 34 字段映射,,0x16405000,"OTF_CSPR.CSPREN：0x16405000；P+0x00 = R+0xEC；reader 0x801C64 str w0(=1),[x19,#0xEC]",◆
+CMAP-0022,81-cnr-map,CNR 34 字段映射,,0x16405008,OTF_CSPR.CGDKEN：0x16405008；P+0x04 = R+0xF0；reader 0x801CD8/0x801CDC eep[0x16+0x12DC]→R+0xF0,◆
+CMAP-0023,81-cnr-map,CNR 34 字段映射,,0x16405020,OTF_CSPR.MCEN：0x16405020；P+0x08 = R+0xF4；reader 0x801D10/0x801D14 eep[0x16+0x12DE]→R+0xF4,◆
+CMAP-0024,81-cnr-map,CNR 34 字段映射,,0x16405028,OTF_CSPR.MCYTHH[0:1]：0x16405028；P+0x0C..0x12 = R+0xF8..0xFE；reader 0x801FA4 循环 strh（4×u16）,◆
+CMAP-0025,81-cnr-map,CNR 34 字段映射,,0x1640502C,OTF_CSPR.MCYTHH[2:3]：0x1640502C；名表只登记 0x28（64 位 MCYTHH）；0x2C 为高 dword,◆
+CMAP-0026,81-cnr-map,CNR 34 字段映射,,0x16405030,OTF_CSPR.MCYTHV[0:1]：0x16405030；P+0x14..0x1A = R+0x100..0x106；reader 0x801FA8,◆
+CMAP-0027,81-cnr-map,CNR 34 字段映射,,0x16405034,OTF_CSPR.MCYTHV[2:3]：0x16405034；同 64-bit 高 dword,◆
+CMAP-0028,81-cnr-map,CNR 34 字段映射,,0x16405038,OTF_CSPR.MCCTHH[0:1]：0x16405038；P+0x1C..0x22 = R+0x108..0x10E；reader 0x801FC4,◆
+CMAP-0029,81-cnr-map,CNR 34 字段映射,,0x1640503C,OTF_CSPR.MCCTHH[2:3]：0x1640503C；同 64-bit 高 dword,◆
+CMAP-0030,81-cnr-map,CNR 34 字段映射,,0x16405040,OTF_CSPR.MCCTHV[0:1]：0x16405040；P+0x24..0x2A = R+0x110..0x116；reader 0x801FC8,◆
+CMAP-0031,81-cnr-map,CNR 34 字段映射,,0x16405044,OTF_CSPR.MCCTHV[2:3]：0x16405044；同 64-bit 高 dword,◆
+CMAP-0032,81-cnr-map,CNR 34 字段映射,,0x1640504C,OTF_CSPR.MCYDYMDT：0x1640504C；P+0x2C/0x2E = R+0x118/0x11A；reader 0x802038/0x802054 strh（V-Log H 分支）,◆
+CMAP-0033,81-cnr-map,CNR 34 字段映射,,0x16405048,OTF_CSPR.MCYDYM：0x16405048；P+0x30 = R+0x11C；reader 0x801CE4 eep[0x16+0x12E0]→R+0x11C,◆
+CMAP-0034,81-cnr-map,CNR 34 字段映射,,0x16405054,OTF_CSPR.MCYSCL：0x16405054；P+0x34 = R+0x120；reader helper 0x7FF758 写 R+0x120←[src1+4]；写 16-bit 值、writer 只取 bit0，位宽口径不一致 ○,◇
+CMAP-0035,81-cnr-map,CNR 34 字段映射,,0x164050B0,OTF_CSPR.MCSSCL：0x164050B0；P+0x38 = R+0x124；reader helper 0x7FF790 写 R+0x124←[src1+0x1C],◇
+CMAP-0036,81-cnr-map,CNR 34 字段映射,,0x16405080,OTF_CSPR.MCCSCL：0x16405080；P+0x3C = R+0x128；reader helper 0x7FF774 写 R+0x128←[src1+0x10],◇
+CMAP-0037,81-cnr-map,CNR 34 字段映射,,0x16405100,OTF_CSPR.LCEN：0x16405100；P+0x40 = R+0x12C；reader 0x801D1C eep[0x16+0x1306]→R+0x12C,◆
+CMAP-0038,81-cnr-map,CNR 34 字段映射,,0x16405108,OTF_CSPR.LCYTHH[0:1]：0x16405108；P+0x44..0x4A = R+0x130..0x136；reader 0x801FE4,◆
+CMAP-0039,81-cnr-map,CNR 34 字段映射,,0x1640510C,OTF_CSPR.LCYTHH[2:3]：0x1640510C；同 64-bit 高 dword,◆
+CMAP-0040,81-cnr-map,CNR 34 字段映射,,0x16405110,OTF_CSPR.LCYTHV[0:1]：0x16405110；P+0x4C..0x52 = R+0x138..0x13E；reader 0x801FE8,◆
+CMAP-0041,81-cnr-map,CNR 34 字段映射,,0x16405114,OTF_CSPR.LCYTHV[2:3]：0x16405114；同 64-bit 高 dword,◆
+CMAP-0042,81-cnr-map,CNR 34 字段映射,,0x16405118,OTF_CSPR.LCCTHH[0:1]：0x16405118；P+0x54..0x5A = R+0x140..0x146；reader 0x802004；V-Log H 分支 0x8020D8 再覆盖 [x1]=R+0x108（MCCTHH）,◆
+CMAP-0043,81-cnr-map,CNR 34 字段映射,,0x1640511C,OTF_CSPR.LCCTHH[2:3]：0x1640511C；同 64-bit 高 dword,◆
+CMAP-0044,81-cnr-map,CNR 34 字段映射,,0x16405120,OTF_CSPR.LCCTHV[0:1]：0x16405120；P+0x5C..0x62 = R+0x148..0x14E；reader 0x802008,◆
+CMAP-0045,81-cnr-map,CNR 34 字段映射,,0x16405124,OTF_CSPR.LCCTHV[2:3]：0x16405124；同 64-bit 高 dword,◆
+CMAP-0046,81-cnr-map,CNR 34 字段映射,,0x1640512C,OTF_CSPR.LCYDYMDT：0x1640512C；P+0x64/0x66 = R+0x150/0x152；reader 0x802070/0x80208C strh,◆
+CMAP-0047,81-cnr-map,CNR 34 字段映射,,0x16405128,OTF_CSPR.LCYDYM：0x16405128；P+0x68 = R+0x154；reader 0x801CEC eep[0x16+0x1308]→R+0x154,◆
+CMAP-0048,81-cnr-map,CNR 34 字段映射,,0x16405134,OTF_CSPR.LCYSCL：0x16405134；P+0x6C = R+0x158；reader helper 0x7FF7AC 写 R+0x158←[src2+4],◇
+CMAP-0049,81-cnr-map,CNR 34 字段映射,,0x16405190,OTF_CSPR.LCCSCL：0x16405190；P+0x70 = R+0x15C；reader helper 0x7FF7E8 写 R+0x15C←[src2+0x1C],◇
+CMAP-0050,81-cnr-map,CNR 34 字段映射,,0x16405160,OTF_CSPR.LCSSCL：0x16405160；P+0x74 = R+0x160；reader helper 0x7FF7C8 写 R+0x160←[src2+0x10],◇
+CMAP-0051,81-cnr-map,CNR 34 字段映射,,0x16405210,OTF_CSPR.WHTEN：0x16405210；P+0x78 = R+0x164；reader 0x801D24 eep[0x16+0x134E]→R+0x164,◆
+CMAP-0052,81-cnr-map,CNR 34 字段映射,,0x16405214,OTF_CSPR.WHTMD：0x16405214；P+0x7C = R+0x168（0x801C88 strh）；P+0x80 = R+0x16C（0x801CA4 str w）,◆
+CMAP-0053,81-cnr-map,CNR 34 字段映射,,0x164051D0,OTF_CSPR.BLENDMD：0x164051D0；P+0x84 = R+0x170；reader 0x801CF4 eep[0x16+0x132E]→R+0x170,◆
+CMAP-0054,81-cnr-map,CNR 34 字段映射,,0x164051D4,OTF_CSPR.BLENDSET：0x164051D4；P+0x88/0x8C/0x90 = R+0x174/0x178/0x17C；reader 0x801CD4/0x801CFC/0x801D04 eep[0x16+0x1330/0x1332/0x1334],◆
+CNRI-0002,75-cnr-ipc,CNR setter 更正,,,meta.scope：纯静态只读 未模拟器 未上机 未改固件 未上传,◆
+CNRI-0003,75-cnr-ipc,CNR setter 更正,,,meta.timebox：2026-12-07 20:09-20:55；实际约 45 min 超时 10 min,◆
+CNRI-0051,75-cnr-ipc,CNR setter 更正,,,"answer.outputs：analysis/443-data/75-cnr-ipc/cnri.csv, section.md, work/cnr_ipc/REPORT.md",◆
+CNRM-0126,53-cnr-modes,CNR 9 模式表,,,"sel.interp：value = (w_lo*lo + w_hi*hi + 2^30)>>31；2^31 定点线性插值，两端夹紧；每项 = {key_ptr, fields_ptr}",◇
+CNRM-0160,53-cnr-modes,CNR 9 模式表,,,style.still.hypothesis：stills may use mode 0/8 9-node tables instead of 4 KB V-Log set；需要真机/模拟器单变量验证；不影响 9 张表解析,◇
+CNRM-0164,53-cnr-modes,CNR 9 模式表,,,iso.normal.mode_tables.flat：normal 8 mode tables + default: 7 nodes identical -> CNR independent of ISO；normal A–0x11/default 也钉死 512/384/256/128,◇
+CNRM-0167,53-cnr-modes,CNR 9 模式表,,,unknown.mode_names：ctx[0xA74] 0xA–0x11 的用户可见模式名未证；不要把 0xD/0xF 写成具体 6K/4K 模式名,◇
+CNRM-0168,53-cnr-modes,CNR 9 模式表,,,unknown.switch_fields：switch record 的逐字段名（CGDKEN/MCEN/...）来自 [外] pq_cnr 反编译；11 个半字中 field[10]=2 未定名,◇
+CNRS-0002,71-cnr-setter,CNR setter 负结果,,,meta.scope：纯静态只读 未连相机 未跑模拟器 未改固件 未上传,◆
+CNRS-0003,71-cnr-setter,CNR setter 负结果,,,scan.adrp：0 hits；app 不用 ADRP 物化 CNR 基址,◆
+CNRS-0004,71-cnr-setter,CNR setter 负结果,,,scan.adrp.r2y：0 hits；反证 app 的 MMIO 写者走全局指针而非 ADRP,◆
+CNRS-0005,71-cnr-setter,CNR setter 负结果,,0x4A6004,scan.movz_movk：2 hits file 0x4A6004 与 0x10C8408 均 imm16=0x1640 shift=0；只能拼 0x1640 不能拼 0x16400000 页基 与 CNR 写者无关,◆
+CNRS-0006,71-cnr-setter,CNR setter 负结果,,0x16405000,"scan.literal64：2101 个 qword 落在 [0x16405000,0x1640A000)；唯一例外 0x16405800 @0x10563B8 也是数据表 无代码引用",◆
+CNRS-0007,71-cnr-setter,CNR setter 负结果,,,scan.ldrlit：0 hits；名表地址不被代码直接加载,◆
+CNRS-0008,71-cnr-setter,CNR setter 负结果,,,scan.mmio：0 hits；ADRP+imm12/mem 窗口跟踪,◆
+CNRS-0009,71-cnr-setter,CNR setter 负结果,,,scan.imm7028：2 hits 均为 8-byte LDR 位于 0x1D4xxxx/0x1E1xxxx 数据区；无任何 STR/STP 以 0x7028 为偏移,◆
+CNRS-0010,71-cnr-setter,CNR setter 负结果,,,scan.add7000：0 hits；add #0x7000 后 8 条内出现 ST +0x28 = 0 排除 base+0x7000 变体,◆
+CNRS-0013,71-cnr-setter,CNR setter 负结果,,,reader.xref.bl：0 hits；app 内无直接调用者,◆
+DNRT-0001,54-dnr-trigger,3DNR 三套触发,,,eep_fix_ram_copy：0x1_0F870000；= 真机 eep_fix 的 app 内 RAM 副本 VA；与 AGENTS/129 的 0x4_0F870000 对应（VA→PA +0x3_00000000）,◆
+DNRT-0005,54-dnr-trigger,3DNR 三套触发,,,"interp_7node：0x1_1D2629B0；调用者统一先 mov w1,#7；本函数在 app 内约 180 个调用点，是 3DNR/CNR/WNR 共用工具",◆
+DNRT-0006,54-dnr-trigger,3DNR 三套触发,,,interp_helper2：0x1_1D262B60；具体公式未逐条读；按上下文推断处理段B（BLD/NORM）,◇
+DNRT-0012,54-dnr-trigger,3DNR 三套触发,,,"mode_values：{6,9,0xA,0xB,0xC,0xD,0xE,0xF,0x10,0x11} 有效；其余→default；mode 6（拍照）与 mode 9 共用同一张表；0x10/0x11 是两个更高描述符 id",◆
+DNRT-0013,54-dnr-trigger,3DNR 三套触发,,0x10850,"mode_to_table：{6,9}→0, A→1, B→2, C→3, D→4, E→5, F→6, 10→7, 11→8, default→9；与 44-nr-eep 的外部 pq_3dnr 模式→表映射完全一致（9→0xFD60…11→0x10850）",◆
+DNRT-0014,54-dnr-trigger,3DNR 三套触发,,0xFD60,select_vlog_set：ctx[9]!=0 → V-Log 套（0xFD60…/FMDEN 0x10B0C）；dest+0x0E = FMDEN 字节,◆
+DNRT-0015,54-dnr-trigger,3DNR 三套触发,,0x10D20,select_third_set：ctx[9]==0 && ctx[0xA]!=0 → 第三套（0x10D20…/FMDEN 0x11ACC）；写入点 0x1D22F1A8；随后 b 0x1D22DA00 共享其余字段,◆
+DNRT-0016,54-dnr-trigger,3DNR 三套触发,,0xEB40,select_normal_set：ctx[9]==0 && ctx[0xA]==0 → 普通套（0xEB40…/FMDEN 0xFB1C）；0xE000+0x1B1C=0xFB1C,◆
+DNRT-0030,54-dnr-trigger,3DNR 三套触发,,,"normal_extra_hw：普通记录开头多 4 个 hw（ISO640: 2,3,4,2；ISO51200: 28,36,20,12）；语义疑为运动检测/帧差门限组（○）；V-Log/HLG 记录不含这 4 个字段",◆
+DNRT-0036,54-dnr-trigger,3DNR 三套触发,,,field_spe0of：hw16–19(VLog)/hw20–23(普通)=SPE0OF[0..3]；SPNR 关闭时惰性（V-Log）,◆
+DNRT-0037,54-dnr-trigger,3DNR 三套触发,,,field_spnr_blend：hw20–23(VLog)/hw24–27(普通)=SPNR/BLD 末组,◆
+DNRT-0038,54-dnr-trigger,3DNR 三套触发,,0x11E8C1C,"pointer_array_shape：每个 (套,模式,段) 一张 7×2 指针数组：偶数槽=key 地址，奇数槽=key+2（值地址）；数组本身在 app rodata（0x11E8C1Cxx–0x11E8C4xxx），每槽 8 B 绝对 VA",◆
+DNRT-0039,54-dnr-trigger,3DNR 三套触发,,0x11E8C1E88,pointer_array_examples：0x11E8C1E88=3rd mode B 段A；0x11E8C22E8=普通 mode A 段A；= 表索引 2（mode B）与 1（mode A）,◆
+DNRT-0040,54-dnr-trigger,3DNR 三套触发,,0x10B0E,const_vlog_range：0x10B0E–0x10D10；rec0=0x40 B，其后 9×0x32；rec0 对应 mode 9，rec1..9 对应 A..11+default,◆
+DNRT-0041,54-dnr-trigger,3DNR 三套触发,,0x11ACE,const_third_range：0x11ACE–0x11CD0；同形状,◆
+DNRT-0042,54-dnr-trigger,3DNR 三套触发,,0xFB5A,const_normal_range：约 0xFB5A–0xFD5C；预块 0xFB1E–0xFB5A（60 B）；普通常量记录布局与 VLog/第三套不同，未逐字段解（○）,◇
+DNRT-0043,54-dnr-trigger,3DNR 三套触发,,,const_diff_vlog_third：仅 +0x0A（0x18→0x30）与 +0x14（0x00→0x01）不同；0x18 vs 0x30 疑为 EPBLD/POST 类常量；+0x14 即 SPNR0EN,◆
+DNRT-0044,54-dnr-trigger,3DNR 三套触发,,,spnr0en_vlog：const+0x14=0（SPNR0EN=0）；与 44-nr-eep §3.3“SPNR0EN=SPNR1EN=0”一致,◆
+DNRT-0045,54-dnr-trigger,3DNR 三套触发,,,spnr0en_third：const+0x14=1（SPNR0EN=1）；第三套内部空间 NR 是开着的——与 V-Log 的“纯时域”策略不同,◆
+DNRT-0046,54-dnr-trigger,3DNR 三套触发,,,epbld_vlog：const rec0 +0x00..0x09 全 0（EPBLD/BLDOF0..3=0）；V-Log 无每模式额外混合偏移,◇
+DNRT-0047,54-dnr-trigger,3DNR 三套触发,,,spnr_meaning：SPNR = 3DNR 单元内部的空间 NR；SPNR0EN=0 ⇒ 只做运动检测+时域混合，空间 NR 旁路；这解释了 V-Log 3DNR 弱且“几乎不混帧”的观感：时域混合窗口在 ISO640≈0，空间 NR 又关,◇
+DNRT-0048,54-dnr-trigger,3DNR 三套触发,,0x162C0000,dest_output_fields：dest+0x0E=FMDEN；dest+0x36/0x3E..0x51 来自常量记录；dest+0x37..0x98 由插值结果写入；dest 结构就是下发给 TDNR/3DNR 的寄存器块（外部语义：TDNR 0x162C0000 + stride 0x1000）,◇
+DNRT-0049,54-dnr-trigger,3DNR 三套触发,,0x11BE8,builder2_dest：builder #2 写 dest+0xAB 等（另一段寄存器）；段B/C 常量来自同套常量记录另一偏移（0x11BE8 等）,◇
+DNRT-0050,54-dnr-trigger,3DNR 三套触发,,,no_second_copy：三套 3DNR 表在 13 版 eep 中各只有一份，无重复副本；任何“触发条件”只可能是运行时 flag，不可能是换表,◆
+DNRT-0051,54-dnr-trigger,3DNR 三套触发,,0x1801A,real_vs_stock：真机 dump 与 stock 仅差 2 B：0x1801A、0x1C042；NR 区完全一致 ⇒ 以下所有偏移/数值对真机成立,◆
+DRCP-0001,62-drc-path,DRC 帧级链,,0x499E60,口径 (file = app 文件偏移; VA = 0x1_1CA36000 + file)：file 0x499E60 等；本表地址若未注明均为 file；VA 用 0x1_ 前缀,◆
+DRCP-0002,62-drc-path,DRC 帧级链,,,cam 全局（帧级写者上下文）：VA 0x1_172BC3E0；x21 = 0x1_1CED1000 页基址；[x21+0x648] 是 .data 绝对指针槽,◆
+DRCP-0003,62-drc-path,DRC 帧级链,,0x499E60,帧级写者函数范围：file 0x499E60–0x49A150（主函数）；DRC 子段 0x49A2E8–0x49A3D8；41 只给了 0x49A2E0–0x49A3D0 窗口；实际 DRC 子段起于 0x49A2E8、止于 0x49A3D8,◆
+DRCP-0004,62-drc-path,DRC 帧级链,,0x1808,配置块指针链：cam+0x1808 → 0x1_15CA5BD0；cam+0x1808 存的是指针，不是内联结构；指向 app 镜像之外的共享全局 0x1_15CA5BD0,◆
+DRCP-0005,62-drc-path,DRC 帧级链,,0x2EAC,配置块 +0x000：u32 → cam+0x2EAC；sub_1CEEC3D0 把它当 A 通道分母 S0,◆
+DRCP-0006,62-drc-path,DRC 帧级链,,0x2EB0,配置块 +0x004：u32 → cam+0x2EB0；sub_1CEEC3D0 把它当 B 通道分母 S1,◆
+DRCP-0007,62-drc-path,DRC 帧级链,,0x2EBC,配置块 +0x248：u16 → cam+0x2EBC；注意 0x49A314 的 x0 是配置块（0x49A30C 从 slot 0x49B6C8 装入 0x115CA5BD0）,◆
+DRCP-0008,62-drc-path,DRC 帧级链,,0x2EC0,配置块 +0x24A：u16 → cam+0x2EC0；cam+0x2EC0 偏移与 DRCCTL 相同；是否等同硬件 DRCCTL 见下,◆
+DRCP-0009,62-drc-path,DRC 帧级链,,0x3C7230,配置块填充函数 +0x248 公式：file 0x3C7230 (VA 0x1CDFD230): cfg[0x248]=u16[x1]+u16[x1+2]+u32[x0]；x3 = 全局 0x1_15CA5BD0（slot file 0x3C7278）,◆
+DRCP-0010,62-drc-path,DRC 帧级链,,,配置块填充函数 +0x24A 公式：cfg[0x24A]=u16[x1+4]+u16[x1+6]+u32[x0+4]；同函数还写 cfg[0x24C]=u16[x1+4],◆
+DRCP-0011,62-drc-path,DRC 帧级链,,0x840320,配置块填充调用点：file 0x840320；x19 = sub_1D2D52A0(x20) 的结果；x19+0x60 为 4×u16、x19+0x84 为 2×u32,◆
+DRCP-0012,62-drc-path,DRC 帧级链,,,配置块填充语义：矩形/尺寸导出值（◇）；cfg+0x248/+0x24A 由几何量累加而来，随帧/区域变化,◇
+DRCP-0013,62-drc-path,DRC 帧级链,,,配置块 +0x000/+0x004 初值来源：○ 未定位；推测由 0x1_15CA5BD0 所属模块（RTOS 侧共享 BSS/数据）初始化；下一轮应在 rtos 副本/初始化函数中找该地址,○
+DRCP-0014,62-drc-path,DRC 帧级链,,0x15CA5BD0,配置块 +0x348：指针（→ 子结构）；同一全局块在另一处被当参数表根；说明 0x15CA5BD0 是多用途共享参数块，不只服务 DRC,◇
+DRCP-0015,62-drc-path,DRC 帧级链,,0x17F8,ROI 列表指针：cam+0x17F8 → 0x1_172BC2B8；该结构 +0/+2 两个 u16 是 ROI 下限门限（0x49A284 用 w5=[x8]、0x49A298 用 [x8+2]）,◆
+DRCP-0016,62-drc-path,DRC 帧级链,,,"ROI 记录数组：base 0x1_172BED38, stride 0x18, 条数 cam+0xD1C；每帧只取第一条通过筛选的记录（命中后写 cam+0xEB4..0xEBA 并跳出）",◆
+DRCP-0017,62-drc-path,DRC 帧级链,,,"ROI 记录字段：A=u16[+0], B=u16[+4], C=u16[+8], D=u16[+C]；0x18 字节记录，实用 4 个 u16（间隔 4 字节）",◆
+DRCP-0018,62-drc-path,DRC 帧级链,,0xB262,ROI 记录筛选：跨度门限：(C-A)+(D-B) <= u16(eep+0xB262)=180；eep_fix 静态值：+0xB262 = 0x00B4 = 180,◆
+DRCP-0019,62-drc-path,DRC 帧级链,,,ROI 记录筛选：下限：A>=b1 且 C>=b1；B>=b2 且 D>=b2；b1/b2 属 cam+0x17F8 指向结构，运行时填,◆
+DRCP-0020,62-drc-path,DRC 帧级链,,,"ROI 中点/宽度：avg1=(C+A)>>1, avg2=(D+B)>>1, width1=C-A, width2=D-B；存 cam 影子（cam+0xEB4..0xEBA）",◆
+DRCP-0021,62-drc-path,DRC 帧级链,,0x2EAC,"0x20 B 影子拷贝：memcpy(sp+0x50, cam+0x2EAC, 0x20)；输入 5 段：cfg[0],cfg[4],avg1,avg2,width1,width2,cfg[0x248],cfg[0x24A]",◆
+DRCP-0022,62-drc-path,DRC 帧级链,,0xB23A,钳位 1（width1 下限）：if shadow[+0x0C] < u16(eep+0xB23A) then = 0x35 (53)；eep_fix 静态值 +0xB23A = 0x0035 = 53,◆
+DRCP-0023,62-drc-path,DRC 帧级链,,0xB23C,钳位 2（width2 下限）：if shadow[+0x0E] < u16(eep+0xB23C) then = 0x28 (40)；eep_fix 静态值 +0xB23C = 0x0028 = 40,◆
+DRCP-0024,62-drc-path,DRC 帧级链,,,钳位语义：对 ROI 两路宽度做下限，不钳中点/不钳分母；防止 DRC 在低对比/平坦区域把 clip 压到 0,◆
+DRCP-0025,62-drc-path,DRC 帧级链,,0x4B63D0,sub_1CEEC3D0 地址：file 0x4B63D0 (VA 0x1CEEC3D0)；41 的 sub_1ceec3d0 即此；函数首部带 0x2F3 行号 trace,◆
+DRCP-0026,62-drc-path,DRC 帧级链,,,"sub 输入字段：w1=[+0]=S0, w0=[+4]=S1, w4=u16[+8]=avg1, u16[+A]=avg2, u16[+C]=width1, u16[+E]=width2, w3=[+10]=N0, w2=[+14]=N1；[+0x10] = cfg+0x248；[+0x14] = cfg+0x24A",◆
+DRCP-0027,62-drc-path,DRC 帧级链,,,增益 A（Y 轴）：a = (N0 << 7) / S0；7 bit 定点（×128）,◆
+DRCP-0028,62-drc-path,DRC 帧级链,,,增益 B：b = (N1 << 7) / S1；N1 = cfg+0x24A,◆
+DRCP-0029,62-drc-path,DRC 帧级链,,,DRCYOFGA 低半：out18 = sxth(avg1 - (S0>>1)) * a >> 7；中点相对半量程的偏差 × 增益；结果 u16 截断,◆
+DRCP-0030,62-drc-path,DRC 帧级链,,,DRCYOFGA 高半：out1A = sxth(avg2 - (S1>>1)) * b >> 7；帧级写者把 32 bit [sp+0x68] 整字写 DRCYOFGA,◆
+DRCP-0031,62-drc-path,DRC 帧级链,,,DRCYCLP 低半：out1C = (width1 * a) >> 7；宽度 × 增益,◆
+DRCP-0032,62-drc-path,DRC 帧级链,,,DRCYCLP 高半：out1E = (width2 * b) >> 7；帧级写者把 32 bit [sp+0x6C] 整字写 DRCYCLP,◆
+DRCP-0033,62-drc-path,DRC 帧级链,,0x2EC4,DRCYOFGA 写入：cam+0x2EC4 ← [sp+0x68]；[sp+0x68]=shadow+0x18，即 out18|out1A<<16,◆
+DRCP-0034,62-drc-path,DRC 帧级链,,0x2EC8,DRCYCLP 写入：cam+0x2EC8 ← [sp+0x6C]；[sp+0x6C]=shadow+0x1C，即 out1C|out1E<<16,◆
+DRCP-0035,62-drc-path,DRC 帧级链,,0x2ECC,DRC 更新标志：cam+0x2ECC ← 1 (strb)；0x2ECC 不在名表（DRC 组止于 0x2EC8）→ 软件/影子标志；0x49B7B0 复位路径把它清 0,◆
+DRCP-0036,62-drc-path,DRC 帧级链,,0x2EF4,影子回写 0x2EF4/0x2EF8：cam+0x2EF4 ← cam+0x2EAC; cam+0x2EF8 ← cam+0x2EB0；把两份分母/scale 值复制到 0x2EF4/0x2EF8（下游/元数据读取点 0x49A0A8、0x31C17C）,◆
+DRCP-0037,62-drc-path,DRC 帧级链,,0x2EFC,"影子回写 0x2EFC–0x2F02：0x2EFC←avg1, 0x2EFE←avg2, 0x2F00←width1, 0x2F02←width2；0x2F00 偏移与 NRCTL 同名（○ 是否等同）；0x385F50 会把 0x2EFC/0x2F00 成对搬到另一结构",◆
+DRCP-0038,62-drc-path,DRC 帧级链,,0x2F18,"影子回写 0x2F18/0x2F1C：cam+0x2F18 ← avg1(u32); cam+0x2F1C ← avg2(u32)；偏移与 NRBD[0]/NRBD[1] 相同；复位函数 0x49B814 str d0,[x20,#0x2f18] 一次清两个",◆
+DRCP-0039,62-drc-path,DRC 帧级链,,0x49B7B0,复位/旁路函数：file 0x49B7B0–0x49B8xx；显式关闭 DRC/NR 影子的路径；说明 cam 0x2EAC–0x2F1C 是一整块可复位影子,◆
+DRCP-0040,62-drc-path,DRC 帧级链,,,分支：cam+0x24：cam+0x24 != 0 时改取 cam+0x4DA/cam+0x4DC；即另一套 DRCCTL/YOF 源；cam+0x24 语义 ○（模式/静态/视频标志）,◆
+DRCP-0041,62-drc-path,DRC 帧级链,,0x16302EC0,硬件 DRC 寄存器：R2Y[0] 0x16302EC0 / 0x16302EC4 / 0x16302EC8（R2Y[1] +0x80000）；名表只到 0x2EC8，之后 0x2ECC–0x2F02 非名表项,◆
+DRCP-0042,62-drc-path,DRC 帧级链,,0x10A8020,app 内唯一直接写 R2Y DRCYOFGA/YCLP 的 setter：file 0x10A8020（VA 0x1DAE0020）；R2Y base slot 0x10A80D0=0x16300000；这是真 MMIO 写者；41 §3.1 的 DRC setter 即此,◆
+DRCP-0043,62-drc-path,DRC 帧级链,,0x82818C,DRC setter 调用点：file 0x82818C（param=x26+0x16A4）、0x8283D0（param=x26+0x2754）；两处分支各喂一个 DRC 子块；param 块内 DRC 位域宽度 = 1/10/9/10/10,◆
+DRCP-0044,62-drc-path,DRC 帧级链,,0x81CF10,IQ 下发主派发不含 DRC：file 0x81CF10 的 13 个 bl 目标无 DRC；所以 DRC 的硬件写入走 0x82818C/0x8283D0 这两个独立调用点，不在主派发里,◆
+DRCP-0045,62-drc-path,DRC 帧级链,,0x16302EC0,帧级写者与硬件 MMIO 的关系：○ 未证直接写 0x16302EC0；两条链路：帧级写者 → cam 影子；IQ setter → 硬件。cam 影子何时/由谁 flush 到 R2Y 硬件未定位；可能由 RTOS 侧 apply 任务或 param 构建器读取,○
+DRCP-0046,62-drc-path,DRC 帧级链,,,是否与 PhotoStyle/ISO 相关：○ 无证据；DRC 不在 IQ 主派发；DRC 输入是帧级 ROI 记录 + 矩形导出值 + eep 静态钳位；与 style/ISO 的关系未发现（≠ 已证无关，只是没有静态路径）,○
+DRCP-0047,62-drc-path,DRC 帧级链,,0x172BED38,DRC 数据流（一句话）：ROI 记录(0x172BED38) → avg/width → eep 钳位(0xB23A/B23C=53/40) → sub_1CEEC3D0(用 cfg+0/cfg+4 与 cfg+0x248/0x24A) → cam 影子 0x2EC4/0x2EC8 → [flush ○] → R2Y DRCYOFGA/DRCYCLP；另有一条 IQ setter 旁路（0x82818C/0x8283D0 → 0x10A8020 → 真 MMIO）,◇
+DROP-0001,87-drop-ipu,DROP_IPU 条件,,0x12000,地址映射（file→VA）：VA = file + 0x1_1CA36000；全镜像单段线性映射；据此纠正 69/78 报告里 0x1_1D621398 的 0x12000 偏差,◆
+DROP-0002,87-drop-ipu,DROP_IPU 条件,,,★ 更正：13 份『路由指针表』不是选择表：13 份均为同一 73/74 项 prefab 名字指针数组的副本；78 报告把表内偏移 0x138（第 39 项）当成了表基址，因而误读为『表以 DROP_IPU 开头』,◆
+DROP-0003,87-drop-ipu,DROP_IPU 条件,,0xBFD398,真实主表（prefab 名表）：file 0xBFD398，73×char*，VA 0x1_1D633398；69/78 报告 VA 0x1_1D621398 应更正为 0x1_1D633398（差 0x12000）,◆
+DROP-0004,87-drop-ipu,DROP_IPU 条件,,0xC20088,副本 1：file 0xC20088，73 项；位于另一模块/桩区,◆
+DROP-0005,87-drop-ipu,DROP_IPU 条件,,0xC39AC0,副本 2：file 0xC39AC0，73 项,◆
+DROP-0006,87-drop-ipu,DROP_IPU 条件,,0xC761A0,副本 3：file 0xC761A0，73 项,◆
+DROP-0007,87-drop-ipu,DROP_IPU 条件,,0xC89CA0,副本 4：file 0xC89CA0，74 项,◆
+DROP-0008,87-drop-ipu,DROP_IPU 条件,,0xC949C0,副本 5：file 0xC949C0，74 项,◆
+DROP-0009,87-drop-ipu,DROP_IPU 条件,,0xCA96A8,副本 6：file 0xCA96A8，74 项,◆
+DROP-0010,87-drop-ipu,DROP_IPU 条件,,0xCC1730,副本 7：file 0xCC1730，74 项,◆
+DROP-0011,87-drop-ipu,DROP_IPU 条件,,0xCD2DD0,副本 8：file 0xCD2DD0，73 项,◆
+DROP-0012,87-drop-ipu,DROP_IPU 条件,,0xCD3E48,副本 9：file 0xCD3E48，73 项,◆
+DROP-0013,87-drop-ipu,DROP_IPU 条件,,0xCE9368,副本 10：file 0xCE9368，73 项,◆
+DROP-0014,87-drop-ipu,DROP_IPU 条件,,0xD0D660,副本 11：file 0xD0D660，73 项,◆
+DROP-0015,87-drop-ipu,DROP_IPU 条件,,0xDE68B0,副本 12：file 0xDE68B0，73 项,◆
+DROP-0016,87-drop-ipu,DROP_IPU 条件,,,『13 份表』无代码交叉引用：0 处；⇒ 它们是被别的模块/加载器引用的名字表，不是本镜像内的选路表；『选择在 pipeline 描述符层』的原始前提需修正为『选择=prefab_id 的选定』,◇
+DROP-0017,87-drop-ipu,DROP_IPU 条件,,,prefab ID 枚举（关键段）：36=STL_R2Y1 / 37=STL_R2Y1_TO_RSZ_1CORE / 38=…_2CORE / 39=…_1CORE_DROP_IPU / 40=…_2CORE_DROP_IPU / 41=STL_R2Y_TO_IPU1_Y / 42=STL_CNROFL_TO_IPU1_C / 43=STL_CNROFL / 44=STL_IPU1 / 45=STL_IPU_Y / 46=STL_IPU1_C / 47=STL_RSZ_1CORE / 48=…_2CORE / 49=…_3CORE / 50=STL_RSZ_ROTATE；DROP_IPU 只存在于 STL 族：39/40（1CORE/2CORE），无 3CORE/4CORE 变体,◆
+DROP-0018,87-drop-ipu,DROP_IPU 条件,,,prefab ID 枚举（movie 段）：51=MOV_R2Y1_TO_IPU1_CNRx1 / 52-55=MOV_IPU1_TO_RSZ_1..4CORE / 56-59=MOV_IPU0_TO_RSZ_1..4CORE / 60-63=MOV_R2Y1_TO_RSZ_1..4CORE / 64-67=MOV_R2Y0_TO_RSZ_1..4CORE / 68-71=MOV_RSZ_1..4CORE / 72=CMN_RSZ_1CORE；movie 的旁路族是 60-67（R2Y→RSZ），没有 *_DROP_IPU 命名 ⇒ 视频不靠 DROP 命名，而靠 skip 配置,◆
+DROP-0019,87-drop-ipu,DROP_IPU 条件,,0xD81174,prefab ID 是真实运行期概念：Isp_Front_raw_worker_GetPrefabId（file 0xD81174）按 raw_compress==4 选 prefab 0x18(DNG)/0x19(其它)；0x18=24=STL_DNG_RAW_ENCODE、0x19=25=STL_DNG_RAW_DECODE，与本表枚举完全吻合 ⇒ 枚举口径得到独立证实,◆
+DROP-0020,87-drop-ipu,DROP_IPU 条件,,0x218b1d8,movie 侧 skip 机制函数：isp_Back_mov_convert_param_SetSkipConfig(0x218b1d8) / JudgeIpuSkipConfig(0x218b208) / JudgeR2ySkipConfig(0x218b238) / JudgeCnrSkipConfig(0x218b268) / JudgeRszSkipConfig(0x218b298)；这就是『是否跳过 IPU』的判定层；每个 stage 各有一个 Judge*SkipConfig,◆
+DROP-0021,87-drop-ipu,DROP_IPU 条件,,0x218b2c8,movie 侧尺寸/几何判定：JudgeSkipSize(0x218b2c8) / JudgeMemSkipSize / JudgeIpuSkipSize(0x218b328) / JudgeR2ySkipSize / JudgeCnrSkipSize / JudgeRszSkipSize / JudgeIpuCalcStripInfo(0x218b420)；skip 判定与尺寸判定分离：先决定『跳不跳』，再决定『strip 几何』,◆
+DROP-0022,87-drop-ipu,DROP_IPU 条件,,,skip 配置的判据变量：[SetSkipConfig] unum:%d gid:0x%x force_off:%d；三个输入：usecase 号、group id、强制关闭标志,◆
+DROP-0023,87-drop-ipu,DROP_IPU 条件,,,skip 结果字段：skip:%d type:%s / skip:%d / type:%s unit:%d cid:%d no_skip:0x%08X；每 container 一个 skip 位；no_skip 是 32 位掩码；type 为 eContainerType,◆
+DROP-0024,87-drop-ipu,DROP_IPU 条件,,,IPU 配置冻结：[IPU]config_int cannot be changed.；config_int 一经设定不可改 ⇒ 是否含 IPU 在 usecase 建立时定死，不是逐帧判资源,◆
+DROP-0025,87-drop-ipu,DROP_IPU 条件,,0xC39F70,"movie SetIpuContainer 函数体候选：file 0xC39F70 起，prologue stp x19,x20,[sp,#-0x190]!；函数起点识别为强推断；未在本时间盒内解出条件分支（其 skip 判定调用点未逐条标注）",◇
+DROP-0026,87-drop-ipu,DROP_IPU 条件,,0x218d180,still 侧容器设置函数：Isp_Back_stl_convert_param_SetContainer(0x218d180) / SetR2yContainer(0x218d240) / SetCnrOflContainer(0x218d270) / SetIpuContainer(0x218d2a0) / SetRszContainer(0x218d2d0)；still 是逐 stage 的 Set*Container，没有 Judge*SkipConfig,◆
+DROP-0027,87-drop-ipu,DROP_IPU 条件,,,still 侧无 skip 机制（负结果）：整个镜像 stl_convert 标识符 27 个，无任何 JudgeIpuSkip*/SetSkipConfig；⇒ still 的『是否走 IPU』在 SetContainer 组表/用例层决定，不存在 movie 式运行期 skip 判定,◆
+DROP-0028,87-drop-ipu,DROP_IPU 条件,,0x218d770,still IPU worker 任务：Isp_Back_stl_convert_worker_task2_ipu(0x218d770) / isp_Back_stl_convert_worker_Ipu(0x218d808)；still IPU 是独立 worker task，DROP 时不实例化该 task（推断）,◆
+DROP-0029,87-drop-ipu,DROP_IPU 条件,,0x0FAB2970,仍未知的条件来源：○；下一步：查 RTOS iefw 侧 usecase 表或 0x1_0FAB2xxx 段（符号池里出现 0x0FAB2970/0x0FAB2918 等地址）,○
+DROP-0030,87-drop-ipu,DROP_IPU 条件,,,合规：未上机/未模拟器/未改固件/未上传；无密钥/序列号/公网 IP,◆
+DROP2-0001,113-drop2,DROP_IPU 用例判据,,,地址口径（app）：file = 0x1_1CA36000 + VA（主段）；另有 VA 0x1_178xxxxx 共享段，不在本文件线性映射内；35-ipu-wrap 的『多段』说法成立：compress_pr 至少含 0x1_1CA36000 主段与 0x1_178xxxxx 共享/字符串段；后者无 file↔VA 线性公式,◆
+DROP2-0002,113-drop2,DROP_IPU 用例判据,,,地址口径（rtos）：file = VA - 0x1_0F926000,◆
+DROP2-0003,113-drop2,DROP_IPU 用例判据,,0x18C810,0x1_0FAB2810 表：rtos file 0x18C810，4 × 0x38 B；4 个目标在 app file 0xBCFFF0/0xBD00E0/0xBD01D0/0xBD02C0，函数体有 mrs/msr DAIF、x0-x30 全保存 ⇒ 中断/异常回调表（◇）,◆
+DROP2-0004,113-drop2,DROP_IPU 用例判据,,0x18C8F0,0x1_0FAB28F0 表：rtos file 0x18C8F0..0x18C96F，15 × 16 B；命名脚本/日志用文件名表：0x0FAB2970 是该表内一个『源文件名』句柄（19_主ISP 已记『源文件名』）,◆
+DROP2-0005,113-drop2,DROP_IPU 用例判据,,0x18C970,0x1_0FAB2970：rtos file 0x18C970 起 u64 = 0x1_178B7D6C；⇒ 0x0FAB2908/10/18/20/70 是**源文件名句柄**，不是选路数据；本任务对『选路数据可能在 0x1_0FAB2xxx』的假设给出否定,◆
+DROP2-0006,113-drop2,DROP_IPU 用例判据,,0x18CC20,0x1_0FAB2C20 起：rtos file 0x18CC20；= IPU 块名/寄存器组名表（05-media『87 条 50 B 槽』、45-rtos-roster）；属 IPU 算子参数区，与 still 用例选择无关,◆
+DROP2-0007,113-drop2,DROP_IPU 用例判据,,0x18D008,0x1_0FAB3008 / 3D20：rtos file 0x18D008 / 0x18D320；同一 RTOS 参数/名字数据带；再次说明该 VA 段不是用例表,◆
+DROP2-0008,113-drop2,DROP_IPU 用例判据,,,结论：0x1_0FAB2xxx 身份：-；原假设『选路数据在 0x1_0FAB2xxx』**证伪**；该段是 RTOS 的调试名/IPU 块参数区,◆
+DROP2-0009,113-drop2,DROP_IPU 用例判据,,0xC72C50,still SetContainer 入口：file 0xC72C50，VA 0x1_1D6A8C50；Isp_Back_stl_convert_param_SetContainer 的实体（名串只是字符串，实体在 0xC72C50）,◆
+DROP2-0010,113-drop2,DROP_IPU 用例判据,,,用例参数结构：容器 id 表：[param+0x16 .. +0x20]，6 × int16，-1 结尾；决定 still 建哪些 container 的**唯一数据入口**；初值来自上游 usecase 描述符（○ 未定位静态模板）,◆
+DROP2-0011,113-drop2,DROP_IPU 用例判据,,0xAB67A0,容器 id → 容器块：0xAB67A0；base=[0xAB67C8]=0x1_17875938，stride 0x2D0，上限 0x140；与 E70『CE pipe base 0x117875938 stride 0x2D0』完全一致 ⇒ 同一容器/pipe 数组（共享 RAM，不是 rtos.bin）,◆
+DROP2-0012,113-drop2,DROP_IPU 用例判据,,0x3F007800,"容器类型白名单：mask 0x3F007800 = 允许 type ∈ {0xB,0xC,0xD,0xE,0x10,0x11,0x12,0x13,0x14,0x15}；still 链里只允许这 10 种容器类型；movie 用的容器/类型不在此路径",◆
+DROP2-0013,113-drop2,DROP_IPU 用例判据,,,容器块字段：+0x00 u32 type；+0x04 s16 prefab_id；+0x28 子配置指针；+4 当 prefab_id 为强推断（用于日志名与 prefab 名 switch）,◇
+DROP2-0014,113-drop2,DROP_IPU 用例判据,,0xC7410C,逐块分派：type=0x11..0x15 → stage 容器；0/1/0xB..0x10 → 内存/其它容器；type 0x11=slot0(usecase+0x798)，0x12→+0x7A0，0x13→+0x7A8，0x14→+0x7B0，0x15→+0x7B8（0xC7410C/0xC74280/0xC74880/0xC73AA4）,◆
+DROP2-0015,113-drop2,DROP_IPU 用例判据,,0xD0C880,类型→槽位映射表：0xD0C880：在 [0xD0C8C0]=0x1_178B554F8 的 4 项表中线性查 type，返回 0..3/0xFF；表在共享段 0x1_178B554F8（运行时初始化）⇒ 静态内容 ○；4 个 stage 槽=0..3,◆
+DROP2-0016,113-drop2,DROP_IPU 用例判据,,0xC74034,prefab_id 日志 switch：0xC74034 等：case 0..0x48/0x49（73 档），每档取 name 指针；0..0x49 与 73 项 prefab 名表长度一致 ⇒ 73 项名表=prefab 枚举，不是路由表（与 87 一致，本任务再证）,◆
+DROP2-0017,113-drop2,DROP_IPU 用例判据,,,37/38/39/40/41/42 均被接受：-；⇒ 37/38 与 39/40 的差别**不是**运行期资源判定，而是 usecase 描述符里选了哪个容器链/哪个 prefab_id,◆
+DROP2-0018,113-drop2,DROP_IPU 用例判据,,,决策：36 STL_R2Y1：仅 R2Y 级；上游仍用例才会选；单独出现 36 的用例 ○,◇
+DROP2-0019,113-drop2,DROP_IPU 用例判据,,,决策：37 STL_R2Y1_TO_RSZ_1CORE：1CORE、R2Y1→RSZ、无 IPU；与 38 差核数,◆
+DROP2-0020,113-drop2,DROP_IPU 用例判据,,,决策：38 STL_R2Y1_TO_RSZ_2CORE：2CORE、无 IPU,◆
+DROP2-0021,113-drop2,DROP_IPU 用例判据,,,决策：39 STL_R2Y1_TO_RSZ_1CORE_DROP_IPU：1CORE、旁路且标 DROP_IPU；与 37/38 的实质差异（是否额外释放/不建 IPU 资源）仍 ○；两者在 SetContainer 侧都走无 type=0x14 的链,◆
+DROP2-0022,113-drop2,DROP_IPU 用例判据,,,决策：40 STL_R2Y1_TO_RSZ_2CORE_DROP_IPU：2CORE、DROP_IPU,◆
+DROP2-0023,113-drop2,DROP_IPU 用例判据,,,决策：41/42 STL_R2Y_TO_IPU1_Y / STL_CNROFL_TO_IPU1_C：IPU 通路的 Y/C 两路输入；选 41/42 的链必然含 IPU 容器（type 0x14 一类，◇）,◆
+DROP2-0024,113-drop2,DROP_IPU 用例判据,,,决策：43-46 / 47-50：43 STL_CNROFL；44 STL_IPU1；45 STL_IPU_Y；46 STL_IPU1_C；47/48/49 STL_RSZ_1/2/3CORE；50 STL_RSZ_ROTATE；IPU 组=41+42→44/45/46→47-50；无 IPU 组=37/38 或 39/40→47-50,◆
+DROP2-0025,113-drop2,DROP_IPU 用例判据,,,用例→prefab 族的判据：○；下一步：对 4 个调用者向上追 param+0x16 的写入者，或在 app/RTOS 中搜 6×int16 + (-1) 模板,○
+DROP2-0026,113-drop2,DROP_IPU 用例判据,,,合规：纯静态只读；未上机/未模拟器/未改固件；无密钥/序列号/公网 IP,◆
+GM-0001,66-gm-gamma,GM gamma 结构,,,GM 组总量（R2Y 单 pipe）：381；375 条曲线 + 6 条控制/舍入；占 R2Y[0] 1439 条的 26.5%,◆
+GM-0002,66-gm-gamma,GM gamma 结构,,0x16302200,GM 地址范围（R2Y[0]）：0x16302200-0x16302D60；0x2200 控制区 6 条 + 0x2400 起 5 族×0x200,◆
+GM-0003,66-gm-gamma,GM gamma 结构,,0x80000,R2Y[1] 镜像：+0x80000（0x16382200 起）；本表只列 R2Y[0]；R2Y[1] 同构,◆
+GM-0004,66-gm-gamma,GM gamma 结构,,,曲线寄存器合计：375；5 族（GMAL/GMR/GMG/GMB/GMYB）×3 数组（X/Y/R）,◆
+GM-0005,66-gm-gamma,GM gamma 结构,,0x16302200,控制/舍入寄存器合计：6；0x16302200/0x16302210-1C/0x16302220,◆
+GM-0006,66-gm-gamma,GM gamma 结构,,0x16302200,GMRNDCTL：0x16302200；gamma 抖动/舍入控制,◆
+GM-0007,66-gm-gamma,GM gamma 结构,,,GMRNDCTL 位域：bits[2:0] ← param[0]；bits[6:4] ← param[1]；两字段语义（抖动幅度/模式）○,◆
+GM-0008,66-gm-gamma,GM gamma 结构,,0x16302210,GMRNDSD[0]：0x16302210；32 位随机种子,◆
+GM-0009,66-gm-gamma,GM gamma 结构,,0x16302214,GMRNDSD[1]：0x16302214；32 位随机种子,◆
+GM-0010,66-gm-gamma,GM gamma 结构,,0x16302218,GMRNDSD[2]：0x16302218；32 位随机种子,◆
+GM-0011,66-gm-gamma,GM gamma 结构,,0x1630221c,GMRNDSD[3]：0x1630221c；32 位随机种子,◆
+GM-0012,66-gm-gamma,GM gamma 结构,,0x5b2d305b,"GMRNDSD 固定种子值：0x5b2d305b, 0x9a1b2aba, 0x219c529b, 0x911e8a2b；0x81C6B0 应用到寄存器；外部同机型 live 读同值（引用结论）",◆
+GM-0013,66-gm-gamma,GM gamma 结构,,0x16302220,GMCTL：0x16302220；gamma 总控；live 0xD1（外部实机）,◆
+GM-0014,66-gm-gamma,GM gamma 结构,,,GMCTL bit0（enable/插值选择）：param[0] bit0；1=按 X/Y 线性插值；0=用 R 斜率数组（setter 恒写 1）,◇
+GM-0015,66-gm-gamma,GM gamma 结构,,,GMCTL bits[7:4]（小数位字段）：param[1][3:0] → bits[7:4]；setter 线性分支恒写 0xD=13；量纲（小数位/移位）○,◇
+GM-0027,66-gm-gamma,GM gamma 结构,,,第 25 寄存器（i=24）：仅低半字 = knot[48]；高半字写 0（GMALR 为 ldrsh 符号扩展，可能 0xFFFF）,◆
+GM-0028,66-gm-gamma,GM gamma 结构,,,R 数组元素宽度：s16（有符号）；setter 线性分支把 49 个 R 清零 ⇒ 斜率分支不可达,◆
+GM-0030,66-gm-gamma,GM gamma 结构,,0x10A6EA0,GMCTL 写者（IQ apply）：file 0x10A6EA0 (VA 0x1DADCEA0)；由 0x81C6B0 调用,◆
+GM-0031,66-gm-gamma,GM gamma 结构,,0x10A6F90,GMALX 写者（25 word 连续复制）：file 0x10A6F90 (VA 0x1DADCF90)；输入 = IQ 参数块 +0x12A（49×u16 X）,◆
+GM-0032,66-gm-gamma,GM gamma 结构,,0x10A7120,GMALY 写者：file 0x10A7120 (VA 0x1DADD120)；输入 = 参数块 +0x18C（49×u16 Y 原值，未截断）,◆
+GM-0033,66-gm-gamma,GM gamma 结构,,0x10A72B0,GMALR 写者：file 0x10A72B0 (VA 0x1DADD2B0)；输入 = 参数块 +0x1EE（49×s16 斜率）,◆
+GM-0035,66-gm-gamma,GM gamma 结构,,0x10A7920,GMYBY 写者：file 0x10A7920 (VA 0x1DADD920)；输入 = 参数块 +0x66；节点 &0x3FF（10 bit）,◆
+GM-0036,66-gm-gamma,GM gamma 结构,,0x10A7D40,GMYBR 写者：file 0x10A7D40 (VA 0x1DADDD40)；输入 = 参数块 +0xC8；原始 u16 斜率,◆
+GM-0037,66-gm-gamma,GM gamma 结构,,,GMR/GMG/GMB 写者：未找到（0 处）；推断为硬件从 GMAL 分发的可读镜像（外部同机型 live：写 GMAL 后 GMR/GMG/GMB 读回同值）,◇
+GM-0049,66-gm-gamma,GM gamma 结构,,,GMAL 语义：全通道 gamma 写别名（write-only）；强推断：GMAL 写入由硬件分发到 R/G/B(及 Yb),◇
+GM-0050,66-gm-gamma,GM gamma 结构,,,GMYB 语义：Yb（亮度）分支 gamma；bit12=0 时跟随 GMAL；bit12=1 时独立表（setter 提供 +0x04/+0x66/+0xC8）,◇
+GM-0051,66-gm-gamma,GM gamma 结构,,,GMR/GMG/GMB 语义：R/G/B 每通道 gamma 应用副本（可读）；是否可独立编程 ○（无固件写者）,◇
+GM-0052,66-gm-gamma,GM gamma 结构,,0x3FFF,Yb 分支 X 位宽：14 bit（写者 &0x3FFF）；节点 X 0..16383,◆
+GM-0055,66-gm-gamma,GM gamma 结构,,,gamma 斜率分支：不可达（setter 恒写 out[0]=1 并把 49×s16 R 清零）；GMCTL bit0=1 ⇒ 硬件用 X/Y 线性插值,◆
+GM-0056,66-gm-gamma,GM gamma 结构,,0x80000,GMAL 写者 pipe 步长：<<0x13 = 0x80000；与 R2Y[1]=+0x80000 一致,◆
+GM-0057,66-gm-gamma,GM gamma 结构,,0x20000,GMYB 写者 pipe 步长：<<0x11 = 0x20000；pipe=1 落到 0x16322C00，与名表 R2Y[1] 镜像 0x16382C00 不符；未解,○
+GM-0058,66-gm-gamma,GM gamma 结构,,0x10AF6B0,GMRND 写者：file 0x10AF6B0 (VA 0x1DAE56B0)；由 0x81C570 以参数块 +0x13CC 调用,◆
+GM-0059,66-gm-gamma,GM gamma 结构,,,apply 入口参数偏移：GMCTL +0；GMAL X +0x12A / Y +0x18C / R +0x1EE；Yb X +0x04 / Y +0x66 / R +0xC8；参数块由 setter 构建,◆
+GMYB-0001,74-gmyb,GMYB 路径,,0x80000,结论：GMYB 有效 pipe 步长：0x80000 字节（不是 0x20000）；0x20000 是“字索引”，store 的 lsl #2 把它还原成 0x80000 字节；66 的“冲突”是单位误读,◆
+GMYB-0002,74-gmyb,GMYB 路径,,0x16300000,GMYBX 写者基址常量：0x16300000（file 0x10A7910 的 u64）；与全部 GMAL/GMYB 写者同一基址,◆
+GMYB-0003,74-gmyb,GMYB 路径,,0x16300000,GMYBY 写者基址常量：0x16300000（file 0x10A7D30 的 u64）,◆
+GMYB-0004,74-gmyb,GMYB 路径,,0x16300000,GMYBR 写者基址常量：0x16300000（file 0x10A7FC8 的 u64）,◆
+GMYB-0005,74-gmyb,GMYB 路径,,0x16300000,GMALX 写者基址常量：0x16300000（file 0x10A7118 的 u64）,◆
+GMYB-0006,74-gmyb,GMYB 路径,,0x16300000,GMCTL 写者基址常量：0x16300000（file 0x10A6F80 的 u64）；GMCTL 写者 adrp 页是 0x1dadc000（非 0x1dadd000）,◆
+GMYB-0007,74-gmyb,GMYB 路径,,0x16300000,GMYBX 有效地址公式：0x16300000 + pipe*0x80000 + 0x2C00 + 4*i（i=0..24）；pipe 只允许 0/1,◆
+GMYB-0008,74-gmyb,GMYB 路径,,0x16300000,GMYBY 有效地址公式：0x16300000 + pipe*0x80000 + 0x2C80 + 4*i,◆
+GMYB-0009,74-gmyb,GMYB 路径,,0x16300000,GMYBR 有效地址公式：0x16300000 + pipe*0x80000 + 0x2D00 + 4*i,◆
+GMYB-0010,74-gmyb,GMYB 路径,,0x16300000,GMALX 有效地址公式：0x16300000 + pipe*0x80000 + 0x2400 + 4*i；对比：GMYB 用“word 索引+scale4”，GMAL 用“字节偏移”,◆
+GMYB-0011,74-gmyb,GMYB 路径,,0x16300000,GMALY 有效地址公式：0x16300000 + pipe*0x80000 + 0x2480 + 4*i,◆
+GMYB-0012,74-gmyb,GMYB 路径,,0x16300000,GMALR 有效地址公式：0x16300000 + pipe*0x80000 + 0x2500 + 4*i；每字由 2 个 s16 拼成：ldrsh + orr lsl #16,◆
+GMYB-0013,74-gmyb,GMYB 路径,,0x16382C00,名表 R2Y[1].GMYBX[0]：0x16382C00；与旧“0x16322C00”假设不符，说明旧假设把 word 索引当字节,◆
+GMYB-0014,74-gmyb,GMYB 路径,,0x16382C80,名表 R2Y[1].GMYBY[0]：0x16382C80,◆
+GMYB-0015,74-gmyb,GMYB 路径,,0x16382D00,名表 R2Y[1].GMYBR[0]：0x16382D00,◆
+GMYB-0016,74-gmyb,GMYB 路径,,0x16382400,名表 R2Y[1].GMALX[0]：0x16382400,◆
+GMYB-0017,74-gmyb,GMYB 路径,,0x16382480,名表 R2Y[1].GMALY[0]：0x16382480,◆
+GMYB-0018,74-gmyb,GMYB 路径,,0x16382500,名表 R2Y[1].GMALR[0]：0x16382500,◆
+GMYB-0019,74-gmyb,GMYB 路径,,0x16382220,名表 R2Y[1].GMCTL：0x16382220；R2Y[1] 基址 0x16380000 = R2Y[0]+0x80000,◆
+GMYB-0020,74-gmyb,GMYB 路径,,0x1DADD928,GMYB 写者 pipe 形参范围：0..1；GMYBY/GMYBR 同构（0x1DADD928/0x1DADDD48）,◆
+GMYB-0021,74-gmyb,GMYB 路径,,0x10A7500,GMYBX 写者函数范围：file 0x10A7500–0x10A7900（VA 0x1DADD500–0x1DADD900）,◆
+GMYB-0022,74-gmyb,GMYB 路径,,0x10A7920,GMYBY 写者函数范围：file 0x10A7920–0x10A7D18（VA 0x1DADD920–0x1DADDD18）,◆
+GMYB-0023,74-gmyb,GMYB 路径,,0x10A7D40,GMYBR 写者函数范围：file 0x10A7D40–0x10A807C（VA 0x1DADDD40–0x1DADE07C）,◆
+GMYB-0024,74-gmyb,GMYB 路径,,,GMYB 数据装配：49×u16 装入栈缓冲 sp+0x1C..0x7E，再按 25 word 写出；第 25 word 高半字来自清零后的 sp+0x7E，恒 0,◆
+GMYB-0025,74-gmyb,GMYB 路径,,0x3FFF,GMYBX X 位宽：14 bit（&0x3FFF）；与记录 X 0..16383 匹配,◆
+GMYB-0026,74-gmyb,GMYB 路径,,,GMYBY Y 位宽：10 bit（&0x3FF）；超 1023 的 Y 会在此被截,◆
+GMYB-0027,74-gmyb,GMYB 路径,,,GMYBR 位宽：原始 u16（无掩码）；斜率恒 0（setter 清零）,◆
+GMYB-0028,74-gmyb,GMYB 路径,,,GMALX 写入形态：24×word + 1×halfword（第 25 字只写低半字）；49 节点 = 24 整字 + 第 49 个半字,◆
+GMYB-0029,74-gmyb,GMYB 路径,,,GMALR 写入形态：25×（2×ldrsh + orr lsl #16 + str w）；s16 斜率；setter 恒清零 ⇒ 斜率分支不可达,◆
+GMYB-0030,74-gmyb,GMYB 路径,,,GMCTL 位组装：bit0=param[0]&1；[7:4]=param[1]&0xF；bit12=param[2]&1；bit12 与 GMYB 独立表写入同源（同一 param[2]）,◆
+GMYB-0031,74-gmyb,GMYB 路径,,0x81C6B0,GMCTL 写者调用点：apply 0x81C6B0 内 0x1D2526C8（唯一直接 BL）；其余 offset 命中均为数据/巧合，不构成第二条写路径,◆
+GMYB-0033,74-gmyb,GMYB 路径,,0x828128,apply 调用点：0x828128 / 0x8282E4（VA 0x1D25E128 / 0x1D25E2E4）；pipe 实参 = w21,◆
+GMYB-0034,74-gmyb,GMYB 路径,,,setter 写 param[0]/param[1]：param[0]=1、param[1]=0xD；GMCTL 结果 = 0xD1（bit12 另算）,◆
+GMYB-0043,74-gmyb,GMYB 路径,,,运行期 GMCTL 实测值：0xD1；与静态推导 0xD1 完全一致，交叉验证 bit12=0,◇
+GMYB-0050,74-gmyb,GMYB 路径,,,若 bit12=1 会怎样：HLG Y 被 setter 钳到 0x3FF=1023，再被 writer 掩到 10 bit；顶部 9 个节点全部压平 ⇒ 设计上 HLG 不能走独立 Yb 表,◇
+GMYB-0051,74-gmyb,GMYB 路径,,,bit12=0 时 GMYB 是 GMAL 的镜像：写 GMAL 后 GMYB 读回同一条曲线；静态无法观测硬件分发，只能引外部 live；本条支撑 HLG 1302 经 GMAL 抵达 Yb,◇
+GMYB-0052,74-gmyb,GMYB 路径,,,V-Log 对照：rec109 Ymax=771；771<1024，故 V-Log 在 10/16 bit 两条路径都无损；HLG 是唯一区分点,◆
+GMYB-0053,74-gmyb,GMYB 路径,,0x80000,对 66-gm-gamma 的更正：§1 第 65 行与 §5 未决 1 的 ○ 应升级为 ◆；GMYB 写者与名表 R2Y[1]=+0x80000 完全一致，无 0x4E000/0x60000 补偿,◆
+GMYB-0054,74-gmyb,GMYB 路径,,,未知：硬件 bit12=0 的分发细节：○；只读下一步：模拟器/真机读回 GMYB 与 GMAL（需授权，不在本任务）,○
+GMYB-0055,74-gmyb,GMYB 路径,,,未知：记录→setter 输入 +0x10A/+0x16C 的中间一步：○；HLG 结论不依赖该步：写入 GMAL Y 的值必来自被选记录（V-Log 771 已互证）,○
+GMYB-0056,74-gmyb,GMYB 路径,,,未知：V1.1.2/V1.2.3 的 setter 是否同构：○；本任务对象是 V2.7,○
+ISP2-0007,22-main-isp,主 ISP 块图,,0x16B00000,3D LUT：base 0x16B00000、pipe stride 0x80000；LUT RAM，无寄存器名表；17^3 平面偏移仍 ◇,◇
+ISP2-0009,22-main-isp,主 ISP 负结果,,未找到,app 内无 IO_IPU/IM_IPU/dump_IPU_*，无 IPU MMIO 候选基址；只有 ce_imgpipe_ipu_* 日志,○
+ISP2-0010,22-main-isp,主 ISP 负结果,,未找到,app 内 MCEIS/MCEI 0 命中；443 的 MCEIS0-23 是 RTOS 组件描述符，不是 app MMIO 基址,○
+MCA-0001,73-mc-axes,MC 色轴,,0x16301080,01_bank_addr_formula：MCK{idx}{L}{s}[c] = 0x16301080 + idx*0x600 + L*0x80 + s*0x14 + c*4；idx=0/1；L=A..L 步长 0x80；s=0..4 步长 0x14；c=0..4 步长 4；bank 实用 0x64 B，尾 0x1C 空,◆
+MCA-0002,73-mc-axes,MC 色轴,,0x16301080,02_bank_count：24 bank = 12 字母 × 2 index = 0x16301080..0x16301C60；共 120 个 3×3 子块（12×2×5）,◆
+MCA-0003,73-mc-axes,MC 色轴,,0x11D239828,03_slot_table_base：[0x11D239828] = 0x110C83000（256 位数据 @file 0x803828）；该槽表为运行时 PQ/LUT 工作缓冲；非 app 文件内静态数据,◆
+MCA-0004,73-mc-axes,MC 色轴,,0x9A00,04_slot_stride：0x9A00 B/slot；与报告 156/176 的 REAL TIME LUT 槽同基址同步长（0x110C83000+idx*0x9A00）,◆
+MCA-0005,73-mc-axes,MC 色轴,,,05_slot_index_range：idx = 0..0x108（264 槽）；idx 不是字母 A-L；字母/子组在槽内结构体里,◆
+MCA-0006,73-mc-axes,MC 色轴,,0x6898,06_param_struct_off：slot + 0x6898 = 参数结构体起点；0x8049CC 的槽 getter 同样返回 base+idx*0x9A00+0x6898 后尾调 0x82AA60,◆
+MCA-0007,73-mc-axes,MC 色轴,,0x6898,"07_mc_block_in_slot：MC block = slot + 0x6898 + 0x120 = slot + 0x69B8；另一分支 0x8282CC add x1,x25,#0x120",◆
+MCA-0008,73-mc-axes,MC 色轴,,0x8037B0,08_upstream_chain：0x8037B0/0x803820（槽 dispatcher）→ b 0x827D60（参数应用函数）→ bl 0x81CE10（wrapper）→ bl 0x10A07A0（MC setter）/ 0x10A63E0（第二子）；0x820930 不是 MC 调用者；实际调用体是 0x827D60（其 x26/x25 即参数块指针）,◆
+MCA-0009,73-mc-axes,MC 色轴,,0x11D239840,09_default_slot_ptr：x25 = [0x11D239840] = 0x111676898 = 0x110C83000 + 0x108*0x9A00 + 0x6898；x25 = 固定「当前/默认槽」(#0x108) 的参数结构体；x26 = 按 idx 选的槽,◆
+MCA-0010,73-mc-axes,MC 色轴,,0x82AAC0,10_second_builder：0x82AAC0（第二 MC 应用路径）由 file 0x803BCC 调用；对应 0x803A20 系列「PQ 参数生成/拷贝」路径；说明同一槽结构体有两个消费者,◆
+MCA-0011,73-mc-axes,MC 色轴,,0x10A07A0,11_mc_setter：file 0x10A07A0（主）/ 0x10A63E0（第二子）；写 0x16301000..0x16301CAC 共 626 条,◆
+MCA-0012,73-mc-axes,MC 色轴,,,12_sdk_names：IM_R2Y_Ctrl_Multi_Axis / IM_R2Y_Fr2y_Ctrl_Multi_Axis / IM_R2Y_Fr2y_Set_Multi_Axis_Color；MC = Multi Axis Color（多轴色彩）单元；SDK 函数名直证，但未给出轴名/枚举,◆
+MCA-0013,73-mc-axes,MC 色轴,,,13_register_names：MCYC[0..4] / MCB[0..7] / MCID[0..2] / MCK{0；◆,◇
+MCA-0014,73-mc-axes,MC 色轴,,0x16301000,14_MCYC：5 × u32 @0x16301000..0x16301010 = 9 × 9-bit = 1 个 3×3 矩阵；结构上是一个 3×3 矩阵；「YC 矩阵」候选 ◇（名字 MCYC 可拆 MC+YC，但无直接证据）,◆
+MCA-0015,73-mc-axes,MC 色轴,,0x16301040,15_MCID：3 × u32 @0x16301040/44/48 = 20 × 4-bit nibble；20 nibble 不是 24（12×2）也不是 120，故不是「每 bank 一个轴 ID」；候选：5 子组×4 个 4-bit 模式字段 / 10×2；具体编码 ○,◆
+MCA-0016,73-mc-axes,MC 色轴,,0x16301020,16_MCB：8 × u32 @0x16301020..0x1630103C = 16 × 14-bit；bias/offset 候选 ○；16 项可能是 2 组偏置向量或 4×4,◆
+MCA-0017,73-mc-axes,MC 色轴,,,17_letters_A-L：12 个硬件 bank 字母索引；语义（轴名/顺序）○；结构为「12 个色轴 × 2 组 × 5 子组」最自然；12 轴具体映射（RGB/CMY/12 色相等）无法静态确定,○
+MCA-0018,73-mc-axes,MC 色轴,,,18_index_0_1：idx 0/1 = 同一字母的两套 5×3×3 系数；语义 ○；候选：两级处理（前/后级）/ Cb-Cr 双平面 / 两种色域；无值可判,○
+MCA-0019,73-mc-axes,MC 色轴,,,19_subgroup_0_4：5 子组/组，每组 3×3；语义 ○；候选：5 个亮度/饱和度插值节点；无法静态确定,○
+MCA-0020,73-mc-axes,MC 色轴,,,20_matrix_math_type：120 个 3×3 线性变换；具体类型（单位/置换/色相旋转/饱和度）○；若取得默认值：单位阵→行和=Q；色相旋转→det=Q² 且 M+Mᵀ 对称；饱和度→M=Q·I+(1-Q)·灰度投影；本任务禁运行、静态无默认表，无法算角度,○
+MCA-0021,73-mc-axes,MC 色轴,,,21_static_default_block：未找到（3165 个 work 下 .bin/.dat >50 KB 全扫描）；⇒ 默认系数不是 app 内静态表；由运行时槽表填写（槽内容由 .cube/风格/PQ 参数子系统管理）,◆
+MCA-0022,73-mc-axes,MC 色轴,,0x8049CC,22_filler_identity：槽表填写者：运行时参数子系统（app 内槽 getter 0x8049CC → 0x82AA60；.cube 导入 0x804900/0x808170 写槽）；直接写 +0x120 MC 子块的具体函数未定位,◇
+MCA-0023,73-mc-axes,MC 色轴,,0x16301C88,23_MCY_MCCA：MCYBGA/MCYBBD/MCCABOF/MCCABGA/MCCABBD @0x16301C88..0x1CAC；名字直读：MCY 增益/边界、MCCA 偏移/增益/边界；Q 点与符号 ○,◇
+MCD-0001,89-mc-default,MC 默认值,,0x110C83000,slot_table_base_va：0x110C83000；PA=VA+0x3_00000000=0x4_10C83000（443/168 口径）；不以代码立即数出现，只以数据字面量出现,◆
+MCD-0002,89-mc-default,MC 默认值,,0x9A00,slot_stride：0x9A00；slot 总跨度 0x109*0x9A00=0xA02400（10.5 MB）,◆
+MCD-0003,89-mc-default,MC 默认值,,,slot_index_max：0x108；0x000-0x107 模式槽；0x108=当前/默认槽,◆
+MCD-0004,89-mc-default,MC 默认值,,0x6898,slot_struct_offset：0x6898；槽内参数结构体；有效字节就在 +0x6898,◆
+MCD-0005,89-mc-default,MC 默认值,,0x69B8,mc_block_offset：0x69B8；0x8DE B 块 = 24 bank×5 子组×9×u16 + 头（65/73）,◆
+MCD-0006,89-mc-default,MC 默认值,,0x111676898,default_slot_struct_ptr：0x111676898；'当前/默认槽' #0x108 的参数结构体绝对地址,◆
+MCD-0007,89-mc-default,MC 默认值,,0x827D60,mc_setter_wrapper：0x827D60；65 报告修正：真正调用者不是 0x820930,◆
+MCD-0008,89-mc-default,MC 默认值,,0x10A07A0,mc_setter：0x10A07A0；64/65 已证,◆
+MCD-0009,89-mc-default,MC 默认值,,0x11D239010,slot_ptr_globals_24：0x11D239010+；说明基址是链接期常量，不是 malloc 返回值,◆
+MCD-0010,89-mc-default,MC 默认值,,0x803A20,pq_dispatcher：0x803A20；每帧/模式切换的 PQ 参数生成入口（参数子系统主入口）,◆
+MCD-0011,89-mc-default,MC 默认值,,0x803FF0,pq_init_caller：0x803FF0；疑似 PQ 管理器初始化；未追到任务入口,◇
+MCD-0012,89-mc-default,MC 默认值,,0x11D23EC80,builder_1：0x11D23EC80；参数块构造子函数,◆
+MCD-0013,89-mc-default,MC 默认值,,0x11D23B650,builder_2：0x11D23B650,◆
+MCD-0014,89-mc-default,MC 默认值,,0x11D230BA0,builder_3：0x11D230BA0,◆
+MCD-0015,89-mc-default,MC 默认值,,0x11D262330,builder_4：0x11D262330,◆
+MCD-0016,89-mc-default,MC 默认值,,0x82AAC0,builder_5_mc_struct：0x82AAC0；填充 slot+0x6898 结构的头/尾（+0x8、+0xa8、+0x118、+0x2620..+0x2754），0x120..0x9EF 区间 0 次写；它在 0x82AB48 调 0x823DF0（见 mc_candidate_filler 行）,◆
+MCD-0017,89-mc-default,MC 默认值,,0x6898,mc_struct_valid_flag：slot+0x6898；有效标志；只在该子块生成后才置 1,◆
+MCD-0018,89-mc-default,MC 默认值,,0x6754,other_valid_flags：slot+0x6754 / +0x8FF8 / +0x6638；键 0x106/0x107/0x108 的容器标志/大小字段,◆
+MCD-0019,89-mc-default,MC 默认值,,0x4A2500,tlv_serializer：0x4A2500-0x4A27xx；TLV 形如 [u16 源偏移][u16 值]；0x8DE 是源结构体字节偏移，不是 MC 块长度、不是默认表,◆
+MCD-0020,89-mc-default,MC 默认值,,,tlv_id_semantics：id=byte offset；修正 73 的'字段 ID'表述：ID 数值=源参数结构体偏移（2B 字段）,◆
+MCD-0021,89-mc-default,MC 默认值,,0x8040C0,api_wrappers：0x8040C0 / 0x8040F0；参数 get/set API 的薄封装；0x7D2C90 语义未展开（○）,◇
+MCD-0022,89-mc-default,MC 默认值,,,external_components_scan：0 命中；⇒ 没有外部组件从静态代码侧引用/初始化槽区；默认值不是 postboot/rootfs/RTOS 直接写入,◆
+MCD-0023,89-mc-default,MC 默认值,,,lut_components_zero：lut_data/lut2_data 全 0；用户 LUT 槽不是 MC 默认值来源,◇
+MCD-0024,89-mc-default,MC 默认值,,,no_static_mc_blob：0 命中；⇒ 120 个矩阵无静态默认表,◇
+MCD-0025,89-mc-default,MC 默认值,,,default_source_conclusion：运行时生成/拷贝，非静态表；默认数值本体静态不可得；需运行期读槽（本轮禁运行）,◇
+MCD-0026,89-mc-default,MC 默认值,,,slot_region_mapper：○ 未定位；槽区=镜像外固定预分配 DRAM 窗口；由谁建映射/清零（loader/RTOS）静态未闭环，下轮查 loader1 页表/启动表,○
+MCD-0027,89-mc-default,MC 默认值,,0x896558,mc_wrapper_caller：0x896558；应用侧入口：ctx+0x238 为调用者参数块；wrapper 内不再用它写 MC 块,◆
+MCD-0028,89-mc-default,MC 默认值,,0x8039E0,slot_temp_container：0x8039E0；每 idx 的临时/源容器；MC wrapper 用其 +0x238 作参数,◆
+MCD-0029,89-mc-default,MC 默认值,,0x111676898,wrapper_default_slot：0x111676898；per-idx 槽优先，否则回退 #0x108 默认槽——默认值的实际消费者,◆
+MCD-0030,89-mc-default,MC 默认值,,0x823DF0,mc_candidate_filler：0x823DF0；MC 0x8DE 块填充的最强候选；是否覆盖全部 1080 个 12-bit 系数未逐条证（○）,◇
+MCD-0031,89-mc-default,MC 默认值,,,other_0x8de_contexts：log IDs；加强'0x8DE 非块长度'结论,◆
+MCS-0001,118-mc-src,MCK 生成逻辑,,,MCK 真实尺寸：1080 x u16 = 2160 B @ MC块+0x46..+0x8B5；修正任务书/65 的 600 x u16：600 是 24bank x 25reg 的寄存器数，不是 u16 数,◆
+MCS-0002,118-mc-src,MCK 生成逻辑,,0x110C83000,MCK 在结构体中的地址：struct+0x166 = MC块+0x46 = x25+0x86；struct=slot+0x6898，slot 基址 0x110C83000（89 报告）,◆
+MCS-0003,118-mc-src,MCK 生成逻辑,,0x823DF0,"MCK 写入者：file 0x823DF0（VA 0x11D259DF0）内 0x824384-0x824430 循环；循环退出条件 0x82442C cmp x16(x25+0x4d0),x14",◆
+MCS-0004,118-mc-src,MCK 生成逻辑,,,MCK 生成方式：2 路 Q31 线性插值（非循环写常量 0x400、非 memcpy）；无 0x400 立即数参与 MCK 写入,◆
+MCS-0005,118-mc-src,MCK 生成逻辑,,0x40000000,插值公式：v = (T1[i]*w7 + T2[i]*w5 + 0x40000000) >> 31；+0x40000000=2^31/2 舍入；结果 sxth 后落 Q10（1024=1.0）,◆
+MCS-0006,118-mc-src,MCK 生成逻辑,,,"两个半区：半区 A（矩阵 0..59）=lerp(T1,T2)；半区 B（60..119）=lerp(T3,T4)；T1/T2=style+0x8C/+0x164；T3/T4=style+0x23C/+0x314",◆
+MCS-0007,118-mc-src,MCK 生成逻辑,,,5 子组复制：每 bank 的 3x3 同时写到 5 个连续组（+0x12 x 0..4）；⇒ 每半区 60 个 3x3 只有 12 个不同；全块 120 个只有 24 个不同,◆
+MCS-0008,118-mc-src,MCK 生成逻辑,,0x82CE50,"权重 helper：file 0x82CE50（VA 0x11D262E50）；输入 ctx+0x224 的 u16，映射到 [0x100,0x200]",◆
+MCS-0009,118-mc-src,MCK 生成逻辑,,0x80000000,"权重性质：w=(0x80000000-q, q)，q=round((x-0x100)<<31/0x200)，端点 (0,0x80000000)/(0x80000000,0)；x<=0x100 取纯 T2；x>=0x200 取纯 T1",◆
+MCS-0010,118-mc-src,MCK 生成逻辑,,0x11D25DAF8,风格表基址：[0x11D25DAF8]=0x11E749800（file 0x1D13800）；VA 在 app 镜像内（0x11CA36000..0x11ECB2200）,◆
+MCS-0011,118-mc-src,MCK 生成逻辑,,0x1D13800,风格表条目：17 entries x 0x424 B（file 0x1D13800..0x1D17E64）；17 约等于 PhotoStyle 数；index=[ctx+0x1ce]&0xff 的确切语义 ○,◇
+MCS-0012,118-mc-src,MCK 生成逻辑,,,风格表 T1-T4：4 x 108 s16，全部 identity（1024 对角）；即 MCK 的生成源表全为单位阵,◆
+MCS-0013,118-mc-src,MCK 生成逻辑,,,MCYC：77 150 29 -43 -85 128 128 -107 -21 = BT.601 Q8；0.299/0.587/0.114 x256；与模拟器实测 BT.601 吻合,◆
+MCS-0014,118-mc-src,MCK 生成逻辑,,,MCB：6964 3738 1120 1120 6964 3738 2186 659 5194 2186 2186 2186 6964 5194 2998 2998；17/17 同值；与任务书 活动槽 MCB=PhotoStyle DB+0x44 一致,◆
+MCS-0015,118-mc-src,MCK 生成逻辑,,,MCID：0000010002000300030003000400050006000700；写到 block+0x32..+0x45（20 B）,◆
+MCS-0016,118-mc-src,MCK 生成逻辑,,,非平凡 MCK 静态值：无（0/17 entry 出现）；静态侧找不到任何非 0x400 对角的 MCK,◆
+MCS-0017,118-mc-src,MCK 生成逻辑,,,200 非零的解释：200 = 600/3；模拟器只读了 600 个系数（1200 B，= 2/3 块）；200 个非零与 identity 完全自洽，不需要 66 个矩阵,◆
+MCS-0018,118-mc-src,MCK 生成逻辑,,,66 矩阵解释：66.67 = 600/9 是算术伪影：600 是寄存器数而非系数数；所以 约 66 个矩阵 不存在，也从来不是 120 的某个真实子集,◆
+MCS-0019,118-mc-src,MCK 生成逻辑,,,identity 时全块非零数：360（=1080/3）；若模拟器读满 0x870 B 应看到 360 个 0x400,◆
+MCS-0020,118-mc-src,MCK 生成逻辑,,0x824288,"路径选择：0x824288 tbnz w1,#1,0x825BE8；w1=[ctx+0xc000+0x140]；bit1 置位走 备用表路径；bit1 物理语义 ○",◇
+MCS-0021,118-mc-src,MCK 生成逻辑,,0x10F87C456,备用路径表指针：0x10F87C456 / 2A6 / 37E / 1CE / 1A6 / 186 / 174；= eep_fix 运行期 VA 0x10F870000 + 0xC174..（223 报告）,◆
+MCS-0022,118-mc-src,MCK 生成逻辑,,,eep 0xC174 区内容：全 0（MCYC/MCB/MCID/T1-T4 全零）；若备用路径直接读 eep，则 MCK 应为 0 而非 0x400 ⇒ 必另有运行期填充 ○,◆
+MCS-0023,118-mc-src,MCK 生成逻辑,,,eep 全扫：无 BT.601 18B 模式；无 108-s16 identity 表；支持 eep 不是 MCK 默认值来源,◆
+MCS-0024,118-mc-src,MCK 生成逻辑,,,静态非平凡值结论：无（app 风格表 / eep / 组件均无）；仅 未发现，不排除运行期从别处（如 #0x108）注入,◇
+MCS-0025,118-mc-src,MCK 生成逻辑,,,65 报告修正：MCK = 1080 x u16（2160 B），不是 600 x u16；600 仅是 MCK 寄存器条数（24 x 25）,◆
+MCS-0026,118-mc-src,MCK 生成逻辑,,0x82AAC0,89 报告修正：0x82AAC0 自身不直接写 MC 块，但调用 0x823DF0 完成 MC 块（含 MCK）写入；89 的 0x82AAC0 对 +0x120..+0x9EF 零写 结论需补充这一点,◆
+MCS-0027,118-mc-src,MCK 生成逻辑,,,不确定项（○）：bit1 语义、#0x108 默认槽走哪条路径、备用表是否运行期填；默认槽实测 MCB=0 与静态风格表 MCB 非零矛盾，最可能走备用路径或另有清零,○
+MCS-0028,118-mc-src,MCK 生成逻辑,,,与模拟器实测的冲突：默认槽 #0x108 MCB=0 但静态风格表 MCB 非零（6964...）；若走备用路径则 MCB=0 与实测一致，但同一路径 MCK 表也为 0，与实测 0x400 不符 ⇒ 需运行期确认,○
+MCS-0029,118-mc-src,MCK 生成逻辑,,,组件扫描（108 files / 165.7 MB）：无 identity 216B 表；无 BT.601 18B 模式；补充 Q4：所有 v27 明文组件同样没有 MCK 表/矩阵,◆
+MISC-0104,09m-misc,LUT 槽,0x0,,"lut_data 2,228,224 B，全 0（本包不预置用户 LUT）",◆
+MISC-0105,09m-misc,LUT 槽,,,"lut_data 恰好容纳 10 个 215,632 B 槽（2,156,320 B），余 71,904 B",◆
+MISC-0106,09m-misc,LUT 槽,0x0,,"lut2_data 8,781,824 B，全 0；与 lut_data 物理相邻",◆
+MISC-0107,09m-misc,LUT 槽,,,"lut2_data 容纳 31 个 215,632 B 槽（6,684,592 B），余 2,097,232 B = 0x200050",◆
+MISC-0108,09m-misc,LUT 槽,,,两个 LUT 分区合计 41 槽（lut_data 10 + lut2_data 31）；10 个非空槽正好放进 lut_data 是唯一自然分配,◇
+MISC-0109,09m-misc,LUT 槽,,,"槽大小 215,632 B 的构成：33³ .cube 16-bit RGB（6 B/项，215,622 B）+4 B 头+2 B 尾=215,628 B，再 4 B 对齐到 215,632",◇
+MODE-0001,42-mode-table,24 模式矩阵,,0x20C44B0,desc_table_base：file 0x20C44B0 / VA 0x1_1EAFA4B0 / PA 0x4_1EAFA4B0；24 项 x 0x28=0x3C0 B；slot 序，不是 SDM id 序,◆
+MODE-0002,42-mode-table,24 模式矩阵,,0x11EAFBDD0,desc_field+0x00：u64 指针 -> 模式类块（23 项=0x11EAFBDD0，slot0=0x11EAFBE08）；类块唯一差异字段 +0x18(位深),◆
+MODE-0003,42-mode-table,24 模式矩阵,,,desc_field+0x08：u64 gate，静态 24/24 = 0；运行时由 package builder 写 0/1/3（331），静态恒 0,◆
+MODE-0004,42-mode-table,24 模式矩阵,,0x10FA680B0,desc_field+0x10：u64 bigcfg = 0x10FA680B0 + slot*0x530（DRAM 运行时块，非 file）；不可当 file 偏移 seek,◆
+MODE-0005,42-mode-table,24 模式矩阵,,0x11EAF3140,desc_field+0x18：u64 timing = 0x11EAF3140（24/24 相同）；共享时序头 0x70 B + 紧随 TG 记录,◆
+MODE-0006,42-mode-table,24 模式矩阵,,0x11EAF3120,desc_field+0x20：u64 area = 0x11EAF3120（24/24 相同，静态占位）；仅 LVDS 路径消费；type=1 下不执行,◆
+MODE-0007,42-mode-table,24 模式矩阵,,0x20C5DD0,class_block@0x20C5DD0 +0x00：u32 type = 1；1 -> 0x1010FF0 SLVS-EC init；0 -> 0x10100E0 LVDS,◆
+MODE-0008,42-mode-table,24 模式矩阵,,0x20C5DD0,class_block@0x20C5DD0 +0x04：u32 = 1（子类型/标志，语义○）；两版本均 1,◆
+MODE-0009,42-mode-table,24 模式矩阵,,0x1C20,class_block@0x20C5DD0 +0x08：u32 = 0x1C20 (7200)；与 6K 全幅 6084+blank 同量级；行总长候选,◆
+MODE-0010,42-mode-table,24 模式矩阵,,0x38400,class_block@0x20C5DD0 +0x0C：u32 = 0x38400 (230400 = 7200x32)；帧/缓冲尺寸候选；无静态代码引用,◆
+MODE-0011,42-mode-table,24 模式矩阵,,0x20C5DD0,"class_block@0x20C5DD0 +0x10..+0x14：u32 0, u32 2",◆
+MODE-0012,42-mode-table,24 模式矩阵,,0x20C5DD0,class_block@0x20C5DD0 +0x18：u32 = 12（slot0 的块 =14）；= 位深；与 SDM+0x44 (12/14) 一致,◆
+MODE-0013,42-mode-table,24 模式矩阵,,0x20C5D50,class_block@0x20C5DD0 +0x30：u64 指针 = 0x1_1EAFBD50 -> 小表 file 0x20C5D50 (0x80 B)；无 adrp+add 静态引用；疑似分模式时序小表,◆
+MODE-0014,42-mode-table,24 模式矩阵,,0x20C5DD0,"class_block_A vs B：A=0x20C5DD0(12-bit, 23 项)；B=0x20C5E08(14-bit, slot0)；24 个描述符只分 12-bit / 14-bit 两类",◆
+MODE-0015,42-mode-table,24 模式矩阵,,0x1013950,dispatcher_type_branch：0x1013950: type=1 -> 0x1010FF0(SLVS-EC init)；type=0 -> 0x10100E0(LVDS)；24/24 走 SLVS-EC；LVDS(含 area pos/size)是未执行路径,◆
+MODE-0016,42-mode-table,24 模式矩阵,,0x1010FF0,slvs_ec_init_channel_loop：0x1010FF0: cmd=0/gate=0 分支以 cfg+0x10(bigcfg) 为基，4 通道循环 stride 0x40，读 bigcfg+0x00+ch*0x40 与 bigcfg+0x20+ch*0x40；通道数与每通道字段在 bigcfg(DRAM 运行时)，静态 file 无值,◆
+MODE-0017,42-mode-table,24 模式矩阵,,,slvs_ec_lane_count：o；要运行时读 bigcfg 或模拟器断点,○
+MODE-0018,42-mode-table,24 模式矩阵,,,lvds_area_template：enable[4] u32@+0x00 / pos[4] u16@+0x10 / size[4] u16@+0x18，静态全 0（size=16）；type=1 下不经 LVDS init，故 24 模式此路径 enable=0,◆
+MODE-0019,42-mode-table,24 模式矩阵,,0x11EAFBE08,"mode[slot00]/SDM0：SDM id=0；class_ptr=0x11EAFBE08(14-bit)；bigcfg=0x10FA680B0；W=6064 H=4040 (Hact6064*h1, Vact4040*v1)；H_win=6084 V_win=4070；cls84=14；bits44=14；stride=3072；iface=SLVS-EC；候选格式：6K 3:2 14-bit（静态/RAW 读出；与 id1 同几何仅位深不同）；支持 fps：23.98/24/25/29.97/30(◇)",◆
+MODE-0020,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot01]/SDM1：SDM id=1；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA685E0；W=6064 H=4040 (Hact6064*h1, Vact4040*v1)；H_win=6084 V_win=4070；cls84=12；bits44=12；stride=3072；iface=SLVS-EC；候选格式：6K 5952x3968 30/24p；5.9K 5888x3312；C4K/4K 30p FULL；FHD30 FULL；支持 fps：23.98/24/25/29.97/30(◇)",◆
+MODE-0021,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot02]/SDM2：SDM id=2；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA68B10；W=4160 H=2160 (Hact4160*h1, Vact2160*v1)；H_win=4164 V_win=2190；cls84=12；bits44=12；stride=2112；iface=SLVS-EC；候选格式：APS-C 4160x2160 16:9（4K 档读出）；具体录制档未定；支持 fps：○",◆
+MODE-0022,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot03]/SDM3：SDM id=3；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA69040；W=4160 H=2160 (Hact4160*h1, Vact2160*v1)；H_win=4164 V_win=2190；cls84=11；bits44=12；stride=2112；iface=SLVS-EC；候选格式：APS-C 4160x2160 16:9（同 id2，SDM class 11 变体）；支持 fps：○",◆
+MODE-0023,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot04]/SDM23：SDM id=23；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA69570；W=6064 H=4026 (Hact6064*h1, Vact1342*v3)；H_win=6084 V_win=1352；cls84=12；bits44=12；stride=3072；iface=SLVS-EC；候选格式：全幅 6K 3:2 h=1/v=3（6064x4026）：6K 48/50/60p；支持 fps：47.95/48/50/59.94/60(◇)",◆
+MODE-0024,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot05]/SDM4：SDM id=4；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA69AA0；W=6060 H=4026 (Hact2020*h3, Vact1342*v3)；H_win=2028 V_win=1352；cls84=12；bits44=12；stride=1024；iface=SLVS-EC；候选格式：全幅 6K 3:2 强合并 h=3/v=3（6060x4026）；支持 fps：○",◆
+MODE-0025,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot06]/SDM15：SDM id=15；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA69FD0；W=6060 H=2856 (Hact2020*h3, Vact952*v3)；H_win=2028 V_win=960；cls84=11；bits44=12；stride=1024；iface=SLVS-EC；候选格式：全幅宽高比 2.12 读出（6060x2856）；使用档未定；支持 fps：○",◆
+MODE-0026,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot07]/SDM16：SDM id=16；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6A500；W=6060 H=3468 (Hact2020*h3, Vact1156*v3)；H_win=2028 V_win=1164；cls84=11；bits44=12；stride=1024；iface=SLVS-EC；候选格式：全幅 FHD 120p 读出（6060x3468，h=3/v=3）；支持 fps：119.88/100(◇)",◆
+MODE-0027,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot08]/SDM17：SDM id=17；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6AA30；W=6060 H=3414 (Hact2020*h3, Vact1138*v3)；H_win=2028 V_win=1146；cls84=11；bits44=12；stride=1024；iface=SLVS-EC；候选格式：全幅 FHD 120/100p 兄弟变体（6060x3414）；支持 fps：○",◆
+MODE-0028,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot09]/SDM5：SDM id=5；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6AF60；W=6060 H=4026 (Hact2020*h3, Vact1342*v3)；H_win=2028 V_win=1352；cls84=11；bits44=12；stride=1024；iface=SLVS-EC；候选格式：全幅 6K 3:2 强合并（同 id4，SDM class 11 变体）；支持 fps：○",◆
+MODE-0029,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot10]/SDM6：SDM id=6；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6B490；W=6060 H=4032 (Hact2020*h3, Vact672*v6)；H_win=2028 V_win=676；cls84=11；bits44=12；stride=1024；iface=SLVS-EC；候选格式：全幅 6K 3:2 更强垂直合并 h=3/v=6（6060x4032）；支持 fps：○",◆
+MODE-0030,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot11]/SDM18：SDM id=18；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6B9C0；W=6064 H=3416 (Hact3032*h2, Vact1708*v2)；H_win=3042 V_win=1718；cls84=12；bits44=12；stride=1536；iface=SLVS-EC；候选格式：全幅 16:9 2x2 合并（6064x3416）：标准 FHD59.94；4K60/5.4K 候选；支持 fps：59.94/50(◇)；29.97/25/24(◇)",◆
+MODE-0031,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot12]/SDM7：SDM id=7；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6BEF0；W=6064 H=4024 (Hact3032*h2, Vact2012*v2)；H_win=3042 V_win=2026；cls84=12；bits44=12；stride=1536；iface=SLVS-EC；候选格式：全幅 6K 3:2 2x2 合并（6064x4024）；FHD59.94 另一容器 / 4K60 候选；支持 fps：59.94/50(◇)",◆
+MODE-0032,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot13]/SDM19：SDM id=19；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6C420；W=6064 H=1904 (Hact3032*h2, Vact952*v2)；H_win=3042 V_win=962；cls84=11；bits44=12；stride=1536；iface=SLVS-EC；候选格式：全幅宽幅 3.18:1（6064x1904）；使用档未定；支持 fps：○",◆
+MODE-0033,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot14]/SDM20：SDM id=20；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6C950；W=6064 H=2304 (Hact3032*h2, Vact1152*v2)；H_win=3042 V_win=1162；cls84=11；bits44=12；stride=1536；iface=SLVS-EC；候选格式：全幅宽幅 2.63:1（6064x2304）；使用档未定；支持 fps：○",◆
+MODE-0034,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot15]/SDM21：SDM id=21；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6CE80；W=6064 H=2224 (Hact3032*h2, Vact1112*v2)；H_win=3042 V_win=1122；cls84=11；bits44=12；stride=1536；iface=SLVS-EC；候选格式：全幅宽幅 2.73:1（6064x2224）；使用档未定；支持 fps：○",◆
+MODE-0035,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot16]/SDM22：SDM id=22；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6D3B0；W=6064 H=2352 (Hact3032*h2, Vact1176*v2)；H_win=3042 V_win=1186；cls84=11；bits44=12；stride=1536；iface=SLVS-EC；候选格式：全幅宽幅 2.58:1（6064x2352）；189 记 APS-C FHD120→SDM22（与几何冲突，○）；支持 fps：○",◆
+MODE-0036,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot17]/SDM8：SDM id=8；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6D8E0；W=6064 H=4024 (Hact3032*h2, Vact2012*v2)；H_win=3042 V_win=2026；cls84=11；bits44=12；stride=1536；iface=SLVS-EC；候选格式：全幅 6K 3:2 2x2 合并（同 id7，SDM class 11 变体）；支持 fps：○",◆
+MODE-0037,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot18]/SDM9：SDM id=9；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6DE10；W=6060 H=4032 (Hact2020*h3, Vact336*v12)；H_win=2028 V_win=336；cls84=11；bits44=12；stride=1024；iface=SLVS-EC；候选格式：全幅 6K 3:2 极端合并 h=3/v=12（低带宽）；支持 fps：○",◆
+MODE-0038,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot19]/SDM10：SDM id=10；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6E340；W=6064 H=4040 (Hact6064*h1, Vact4040*v1)；H_win=6084 V_win=4070；cls84=11；bits44=12；stride=3072；iface=SLVS-EC；候选格式：全宽 4K/1080p h=1/v=1（6064x4040，12-bit）；支持 fps：○",◆
+MODE-0039,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot20]/SDM11：SDM id=11；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6E870；W=6064 H=2360 (Hact6064*h1, Vact2360*v1)；H_win=6084 V_win=2388；cls84=11；bits44=12；stride=3072；iface=SLVS-EC；候选格式：全幅 4K/C4K 60p 宽幅 h=1（6064x2360，AR2.57，4096x2160 裁切）；支持 fps：59.94/50/48/47.95(◇)",◆
+MODE-0040,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot21]/SDM12：SDM id=12；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6EDA0；W=4160 H=2772 (Hact4160*h1, Vact2772*v1)；H_win=4164 V_win=2800；cls84=12；bits44=12；stride=2112；iface=SLVS-EC；候选格式：APS-C 3.3K 3328x2496 48/30/24p（4160x2772）；支持 fps：23.98/24/25/29.97/30/47.95/48/50(◇)",◆
+MODE-0041,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot22]/SDM13：SDM id=13；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6F2D0；W=4160 H=2320 (Hact4160*h1, Vact2320*v1)；H_win=4164 V_win=2348；cls84=12；bits44=12；stride=2112；iface=SLVS-EC；候选格式：APS-C 16:9（4160x2320）：C4K/4K 60/48p；FHD60；支持 fps：59.94/50/48/47.95(◇)；23.98-30(◇)",◆
+MODE-0042,42-mode-table,24 模式矩阵,,0x11EAFBDD0,"mode[slot23]/SDM14：SDM id=14；class_ptr=0x11EAFBDD0(12-bit)；bigcfg=0x10FA6F800；W=4160 H=2772 (Hact4160*h1, Vact2772*v1)；H_win=4164 V_win=2800；cls84=11；bits44=12；stride=2112；iface=SLVS-EC；候选格式：APS-C 6K VFR（4160x2772，class11；未引用槽）；支持 fps：59.94/50/48/47.95(◇)",◆
+MODE-0043,42-mode-table,24 模式矩阵,,0x20C4668,"真机_1080p59.94_AVC：主候选 mode[slot11]/SDM18：desc 0x20C4668, bigcfg 0x10FA6B9C0, 6064x3416 h2v2, 12-bit, SLVS-EC；次候选 mode[slot12]/SDM7(6064x4024 h2v2, eSM46 容器)；AVC 1080p59.94 的读出=16:9 2x2 合并；具体容器走 18 或 7 需按菜单行区分",◆
+MODE-0044,42-mode-table,24 模式矩阵,,0x20C44D8,"真机_4K29.97_HEVC：主候选 mode[slot01]/SDM1：desc 0x20C44D8, bigcfg 0x10FA685E0, 6064x4040 h1v1, 12-bit；4K/C4K 30p 全幅共用 SDM1；HEVC 4K29.97 全幅读出=1:1 全宽 6064，输出裁 3840/4096",◆
+MODE-0045,42-mode-table,24 模式矩阵,,,真机_1080p_422_All-I：按帧率分派：29.97/25/24p -> SDM1(slot01)；59.94/50p -> SDM18(slot11)。All-I 是编码器档位，不改读出；4:2:2 10-bit 是 ISP/编码输出，不是传感器读出位深(12-bit),◇
+NC2-0001,108-node2,7 节点消费者,,0x995580,builder_entry：0x995580 (VA 0x1_1D3CB580)；full body 0x995580-0x998B40 (ret) + segment search 0x9994F0,◆
+NC2-0003,108-node2,7 节点消费者,,0x9955A8,builder_fixed_copy：0x9955A8-0x9960B8；copies 0x220+ B fixed block from eep+0xC582; skipped on S5M2X,◆
+NC2-0004,108-node2,7 节点消费者,,0x996094,builder_fixed_tail：0x996094-0x9960B8；same bytes as const block 0x20CB1D0 (0x40 0x05 0x00),◆
+NC2-0006,108-node2,7 节点消费者,,0x996158,builder_table_slots：0x996158 / 0x99615C；table_sel (input+2)==0 -> A ; else B,◆
+NC2-0009,108-node2,7 节点消费者,,0x99BF80,builder_interp_formula：0x99BF80 / 0x99BE40；unsigned 0x99BF80 ; signed 0x99BE40 ; same-offset record[k]->out[k],◆
+NC2-0010,108-node2,7 节点消费者,,,builder_field_count：297 fields (247 u16 + 50 u8) ; span 0x00..0x266；output block 0x268 B ; 0x178 misread (per-cmd stride),◆
+NC2-0011,108-node2,7 节点消费者,,0x8A5910,builder_out_layout：BLD@+0xAA (0x4B) ; RCG@+0xF6 (0x40) ; CG@+0x136 (0x2E)；0x178 is stride in 0x8A5910 madd,◆
+NC2-0012,108-node2,7 节点消费者,,0x20CB1D0,builder_const_block：[0x1_1D3CF518]=0x1_1EB011D0 (file 0x20CB1D0)；after table B end,◆
+NC2-0013,108-node2,7 节点消费者,,0x995180,builder_sub995180：0x995180；called from 0x998A78 (interp) and 0x996094 (fixed),◆
+NC2-0014,108-node2,7 节点消费者,,0x9982C8,builder_eep_17C00：0x9982C8；eep+0x17C00/0x17C02 are x bounds for 0x995180,◆
+NC2-0015,108-node2,7 节点消费者,,0x99BEE0,builder_3pt_lerp：0x99BEE0；signed rounding; distinct from 0x99BF80/0x99BE40,◆
+NC2-0016,108-node2,7 节点消费者,,0xC580,builder_verdict：builder eep loads: 0xC580..0xC7A6 and 0x17C00/0x17C02 only；never reads 0x17D22/0x17D30,◆
+NC2-0017,108-node2,7 节点消费者,,0x17D22,"eep_17D22_array：eep+0x17D22 = 0,178,203,228,76,25,3；task premise '4 nodes' = first 4 of 7",◆
+NC2-0018,108-node2,7 节点消费者,,0x17D30,"eep_17D30_array：eep+0x17D30 = 0,64,192,306,592,788,910；monotonic 7-point curve",◆
+NC2-0019,108-node2,7 节点消费者,,0x17D3E,"eep_17D3E_array：eep+0x17D3E = 113,129,145,48,16,2,0；second curve pair source",◆
+NC2-0020,108-node2,7 节点消费者,,0x17D4C,"eep_17D4C_array：eep+0x17D4C = 0,64,192,306,592,788,910；same as 0x17D30",◆
+NC2-0021,108-node2,7 节点消费者,,0x17D76,eep_17D76_78_7A：0x17D76=162 ; 0x17D78=102 ; 0x17D7A=4096；102/162 mode scale factors; 4096 read at 0x805B20,◆
+NC2-0022,108-node2,7 节点消费者,,0x804C80,consumer_804C80_entry：0x804C80；called from 0x805DE8 (inside 0x805650),◆
+NC2-0023,108-node2,7 节点消费者,,0x804CD0,consumer_804C80_ptrs：0x804CD0-0x804CE4；x5=0x17D22 ; x3=0x17D30 ; base x6=[VA 0x1_1D23A0D58],◆
+NC2-0024,108-node2,7 节点消费者,,0x804CE8,consumer_804C80_loop：0x804CE8-0x804D14；7 iterations ; first array scaled by w7/255,◆
+NC2-0025,108-node2,7 节点消费者,,0x804D24,consumer_804C80_modes：0x804D24 / 0x804D38 / 0x804D44；mode 0 invalid -> error log + w7=0,◆
+NC2-0026,108-node2,7 节点消费者,,0x804B90,consumer_804B90_entry：0x804B90；called from 0x805F3C and 0x806014,◆
+NC2-0027,108-node2,7 节点消费者,,0x804C2C,consumer_804B90_modes：0x804C2C / 0x804C38-0x804C5C；reads 0x17D76=162 divisor / 0x17D78=102 weight,◆
+NC2-0028,108-node2,7 节点消费者,,0x805F68,consumer_inline_805F68：0x805F68-0x805FAC；inside 0x805650 ; /255 scale via w3,◆
+NC2-0029,108-node2,7 节点消费者,,0x805FB4,consumer_inline_805FB4：0x805FB4-0x805FFC；inside 0x805650 ; /255 scale via w3,◆
+NC2-0030,108-node2,7 节点消费者,,0x805650,consumer_fn_805650：0x805650；LTM curve/param handler ; apply 0x8050E0 tail-called at 0x8035E0,◆
+NC2-0031,108-node2,7 节点消费者,,0x805CB4,consumer_12loop：0x805CB4-0x805D30；3 x 12 u16 at struct +0x00/+0x18/+0x30 = 36 = BLD 12 OF + 12 GA + 12 BD count,◆
+NC2-0032,108-node2,7 节点消费者,,,consumer_12loop_src：x25=sp+0x90 ; x26=sp+0xb0；remaining 5 of 12 sources unresolved (○) ; loop is table copy not arithmetic 7->12,◇
+NC2-0033,108-node2,7 节点消费者,,0x805B14,consumer_eep17D7A：0x805B14-0x805B20；eep+0x17D7A=4096 ; only other eep-base code site in app,◆
+NC2-0034,108-node2,7 节点消费者,,0x999510,eep_base_slots：0x999510 and 0x806078 both = 0x1_0F870000；no other code loads either slot,◆
+NC2-0035,108-node2,7 节点消费者,,,app_eep_ptr_db：4640 aligned u64 ptrs into eep range ; 2651 distinct offsets ; 1212 -> eep+0；app eep parameter DB,◆
+NC2-0036,108-node2,7 节点消费者,,0x20C7A38,app_eep_ptr_6：0x20C7A38..0x20C7A88；no code/data xref to this table,◆
+NC2-0037,108-node2,7 节点消费者,,0x17D20,app_no_17d_ptr：0 pointers to eep+0x17D20/22/24/30/3E/4C/68/76/78/7A；curves reached only via movz/movk absolute+offset code,◆
+NC2-0038,108-node2,7 节点消费者,,0x98B440,app_trace_stubs：0x98B440 and 0x98B460 are single ret stubs；trace/log calls in 0x805650/0x8050E0 are no-ops,◆
+NC2-0039,108-node2,7 节点消费者,,0x10F870000,rtos_no_eep_u64：0 hits: u64 0x10F870000 / 0x40F870000 / 0x0F870000 / 0x10F887D22 / 0x10F887D30 / 0x40F887D22 / 0x40F887D30；no eep base constant,◆
+NC2-0040,108-node2,7 节点消费者,,0x17D22,rtos_no_17d_const：0 hits: u32 0x17D22 / 0x17D30 / 0x7D22 / 0x7D30；no eep+0x17Dxx data reference,◆
+NC2-0041,108-node2,7 节点消费者,,,"rtos_no_node_seq：0 hits: 7-u16 0,64,192,306,592,788,910 ; 4-u16 0,178,203,228 ; partial probes；no curve tables in RTOS",◆
+NC2-0042,108-node2,7 节点消费者,,0x7D22,rtos_no_insn：0 hits: LDRH/LDRB imm 0xD22/0xD30 ; MOVZ/MOVK 0x7D22/0x7D30/0x17D2/0x17D3；no 0x17D22/0x17D30 access in RTOS,◆
+NC2-0043,108-node2,7 节点消费者,,0xA44E4,rtos_ltm_strings：LTMRBK@0xA44E4 ; LTMMAP@0xA450C ; LTMLTM@0xA4534 ; LTMAKIC@0xA455C ; LTM0INT/LTM1INT；T-Kernel peripheral descriptor DB ; names only,◆
+NC2-0044,108-node2,7 节点消费者,,,rtos_verdict：conversion is NOT in RTOS；LTM strings are hardware block names not drivers,◆
+NC2-0045,108-node2,7 节点消费者,,0xC580,prior_report_corrections：builder out 0x268 not 0x178 ; eep refs > 0xC580 ; 0x17D22 read as 7 ; 0x17Dxx 0-xref false；supersedes 102-node-conv on these points,◆
+NC2-0046,108-node2,7 节点消费者,,,open_7to12_formula：exact 7->12 arithmetic not established；needs emulator snapshot or deeper dataflow of remaining 5 entries,○
+NC2-0047,108-node2,7 节点消费者,,,open_cg_4to7：no 4->7 evidence；CG mapping not visible statically,○
+NC2-0048,108-node2,7 节点消费者,,,open_linux_side：Linux userland not byte-scanned；possible other consumer outside this evidence set,○
+NCONV-0001,102-node-conv,BLD/CG 节点转换,,0x107A2D0,BLD_setter：0x107A2D0 (VA 0x1_1DAB02D0)；w0=pipe(0..2); x1=input block; null/bad pipe->error 0x0B000001; 只有 2 个 BL 调用者: 0x8053E0(生产) 与 0xD7D40C(清零/bypass),◆
+NCONV-0002,102-node-conv,BLD/CG 节点转换,,,BLD_input_block_size：0x4B (75 B)；app 调用时 x1 = LTM 参数块+0xAA,◆
+NCONV-0003,102-node-conv,BLD/CG 节点转换,,,BLD_BLDYRT：+0x00 u8 -> BLDYRT@0xB48,◆
+NCONV-0004,102-node-conv,BLD/CG 节点转换,,,"BLD_OF：+0x02..+0x18 12×u16(13 bit) -> BLDOF[0..5]@0xB00-B14；bfxil #0,#0xd=13bit; 打包 2/u32: BLDOF[0]=v0|v1<<16 ...",◆
+NCONV-0005,102-node-conv,BLD/CG 节点转换,,,"BLD_GA：+0x1A..+0x30 12×u16(15 bit) -> BLDGA[0..5]@0xB18-B2C；bfxil #0,#0xf=15bit",◆
+NCONV-0006,102-node-conv,BLD/CG 节点转换,,,"BLD_BD：+0x32..+0x48 12×u16(12 bit) -> BLDBD[0..5]@0xB30-B44；bfxil #0,#0xc=12bit",◆
+NCONV-0007,102-node-conv,BLD/CG 节点转换,,,BLD_LTMMD：+0x4A u8 -> LTMMD@0xB50; RCGMD@0xA90=(LTMMD==1?0x10:0),◆
+NCONV-0008,102-node-conv,BLD/CG 节点转换,,0x107A8D0,CG_setter：0x107A8D0 (VA 0x1_1DAB08D0)；唯一生产调用 0x8053F4; 0x805518 是同一函数的失败重试路径,◆
+NCONV-0009,102-node-conv,BLD/CG 节点转换,,,CG_input_block_size：0x2E (46 B)；+0x136+0x2E=+0x164 自洽,◆
+NCONV-0010,102-node-conv,BLD/CG 节点转换,,,CG_OF：+0x00..+0x0E 8×u16(13 bit) -> CGOF[0..3]@0xB60-B6C；打包 2/u32,◆
+NCONV-0011,102-node-conv,BLD/CG 节点转换,,,CG_GA：+0x10..+0x1E 8×u16(13 bit) -> CGGA[0..3]@0xB70-B7C；打包 2/u32,◆
+NCONV-0012,102-node-conv,BLD/CG 节点转换,,,"CG_BD：+0x20..+0x2C 7×u16(12 bit) -> CGBD[0..3]@0xB80-B8C；只有 7 个值: 第一个 bfi #0x10,#0xc 写入 CGBD[0] 高 12 bit(bit16-27), CGBD[0] 低 12 bit=0; 第 8 槽未使用; 所以 CG 块是 8+8+7=23×u16 而非 24",◆
+NCONV-0013,102-node-conv,BLD/CG 节点转换,,0x107A6A0,"RCG_setter：0x107A6A0 (VA 0x1_1DAB06A0): 32×u16 -> RCGTBL[0..15]@0xAC0-0xAFC；16×u32, 2 值/u32; 参数块 +0xF6 起 0x40 B",◆
+NCONV-0014,102-node-conv,BLD/CG 节点转换,,0x107A100,"NLVTHOF_setter：0x107A100: 1×u16 -> NLVTHOF@0x9FC bits16-28 与 PLVTHOF@0xA3C bits16-28；同一值写两个寄存器; 输入块只 2 B(+0xA8..0xA9), 因此 +0xAA 起 BLD 自洽",◆
+NCONV-0015,102-node-conv,BLD/CG 节点转换,,,Param_block_total_size：0x178 (376 B)；块内偏移与两个 setter 输入布局完全自洽,◇
+NCONV-0016,102-node-conv,BLD/CG 节点转换,,,Param_block_layout：BLD@+0xAA(0x4B) RCG@+0xF6(0x40) CG@+0x136(0x2E) CLPEN/CLP@+0x164 YUVOFS@+0x16C sel@+0x170；+0xAA+0x4B=+0xF5(pad) -> +0xF6; +0xF6+0x40=+0x136; +0x136+0x2E=+0x164,◆
+NCONV-0017,102-node-conv,BLD/CG 节点转换,,,Block_layout_BLD：+0xAA u8 BLDYRT / +0xAB pad / +0xAC 12×u16 OF / +0xC4 12×u16 GA / +0xDC 12×u16 BD / +0xF4 u8 LTMMD / +0xF5 pad,◆
+NCONV-0018,102-node-conv,BLD/CG 节点转换,,,Block_layout_CG：+0x136 8×u16 OF / +0x146 8×u16 GA / +0x156 7×u16 BD (至 +0x163),◆
+NCONV-0019,102-node-conv,BLD/CG 节点转换,,0x8050E0,Apply_fn：0x8050E0 (VA 0x1_1D23B0E0)；x19 = 参数块基址,◆
+NCONV-0020,102-node-conv,BLD/CG 节点转换,,0x803580,Apply_dispatcher：0x803580-0x8035E0: w0=cmd(≤0x108); 对象 stride 0x9a00; 参数块=base+cmd*w1+0x64c0; tail b 0x8050E0；与 0x8050E0 里 [x1-0x64c0] 的用法吻合; 证明参数块嵌在 per-cmd 对象 +0x64c0,◇
+NCONV-0021,102-node-conv,BLD/CG 节点转换,,0x995580,"Block_writer_fn：0x995580 (VA 0x1_1D3CB580) 起(含 0x996150 续段), 调用者 0x8A58F8; 输出块 sp+0xa8；把 0x178 B 参数块填好后交给 0x8A4300(CE 提交); 是 +0xAA/+0x136 的唯一生产者候选",◇
+NCONV-0022,102-node-conv,BLD/CG 节点转换,,,"Block_writer_input：{s16 in_x@+0, u8 table_sel@+2, u16 @+4}",◆
+NCONV-0025,102-node-conv,BLD/CG 节点转换,,0x1D3CF500,"Builder_interp_path：descriptor [0x1_1D3CF500]/[0x1_1D3CF508] 二选一(table A/B)；sel==0 -> table A(0x1D3CF500), 否则 table B(0x1D3CF508)",◆
+NCONV-0028,102-node-conv,BLD/CG 节点转换,,0x99BF80,"Interp_unsigned：0x99BF80: y=ya+(yb-ya)*(x-xa)/(xb-xa) (四舍五入, 端点外取端点值, 返回 u16)；参数语义 (x, xa, xb, ya, yb); a>b 时内部交换",◆
+NCONV-0029,102-node-conv,BLD/CG 节点转换,,0x99BE40,"Interp_signed：0x99BE40: 同上但节点/值为 s16；builder 在字段 <=0xAE 用 signed 版, >=0xB0 用 unsigned 版",◆
+NCONV-0030,102-node-conv,BLD/CG 节点转换,,,"Keyframe_to_block_mapping：+0xAA/+0xAC..+0x154 等字段在 builder 内以 record 相同偏移逐字段插值；即 block[k] = lerp(recordA[k], recordB[k])",◆
+NCONV-0031,102-node-conv,BLD/CG 节点转换,,0x17D22,No_7node_xref_app：eep+0x17D22/0x17D30: app 内 0 条指令 xref; 也无指向 eep+0x17C00..0x17D80 的 u64 指针(除 0x17D00/02/04/06/08/0A)；负结果: u32 常量 0x17D22/0x17D30 0 命中; 7×u16 原序列 app 0 命中,◆
+NCONV-0032,102-node-conv,BLD/CG 节点转换,,0x17D22,No_7node_xref_rtos：rtos.bin: 0x17D22/0x17D30 立即数 0 命中; 7×u16/4×u16 原序列 0 命中; 仅见 eep+0x76000 区指针；rtos 的 eep 指针: 0x114EB0 区 -> eep+0x7600E..; 0x124E08/0x125230/0x125658 -> eep+0x76EFE/0x76F1E/0x76F3E,◆
+NCONV-0033,102-node-conv,BLD/CG 节点转换,,0x20C7A38,"eep_ptr_table_app：app file 0x20C7A38: 6 组 {u64 ptr, u64 mask} = eep+0x17D00/0x100, +0x17D02/0x200, +0x17D04/0x300, +0x17D06/0x400, +0x17D08/0x500, +0x17D0A/0x600；未找到代码 xref, 也未找到指向该表的指针; 可能是 LTM 参数 DB 的一部分但未证明",◇
+NCONV-0034,102-node-conv,BLD/CG 节点转换,,0x17D22,"eep_0x17D22_value4：0,178,203,228",◆
+NCONV-0035,102-node-conv,BLD/CG 节点转换,,0x17D30,"eep_0x17D30_value7：0,64,192,306,592,788,910；0x17D4C 与 0x17D68 还有两份相同 7 节点(行距 0x1C)",◆
+NCONV-0036,102-node-conv,BLD/CG 节点转换,,0x17D76,"eep_0x17D76_78：162,102；LTM 缩放常数候选; 本轮未定位消费者",◆
+NCONV-0037,102-node-conv,BLD/CG 节点转换,,0x17D7A,"eep_0x17D7A：4096；12-bit 满量程, 唯一被 app 读取的 0x17Dxx 字段",◆
+NCONV-0038,102-node-conv,BLD/CG 节点转换,,,No_conversion_7to12_4to8：未找到 7→12 / 4→8 重采样函数；结论: 静态可见的 LTM 路径里 BLD/CG 值不是由 eep 7/4 节点重采样得到; 12 个 OF 值是 12 个独立参数在 10-keyframe 表间插值,○
+NCONV-0039,102-node-conv,BLD/CG 节点转换,,,Structural_coincidence_12：BLD 12 = 6 段×2 端点(7 节点=6 段); CG 8 = 4×2(但 BD 只有 7 值)；仅数量巧合假说; 未找到按该结构拆分的代码,○
+NCONV-0040,102-node-conv,BLD/CG 节点转换,,0xD7D40C,Second_BLD_caller：0xD7D40C: 清零 0x4A B 后置 LTMMD=1 再调 BLD setter；非生产路径(reset/bypass),◆
+NCONV-0041,102-node-conv,BLD/CG 节点转换,,0x805518,CG_retry_caller：0x805518: BLD 失败日志后重调 CG setter (x1=block+0x136)；同 apply 函数内,◆
+NREEP-0044,44-nr-eep,CNR/3DNR/WNR eep,,0xFB1E,"3DNR.normal.const：0xFB1E–0xFD60, 578 B per-mode constant records (candidate 10 × 0x32 + pad)；per-mode EP/BLD/SPNR constants; exact record count not fully proven",◇
+NREEP-0055,44-nr-eep,CNR/3DNR/WNR eep,,0x10B0E,"3DNR.VLOG.const：0x10B0E–0x10D10, per-mode records (starts 0x10B0E,0x10B4E,0x10B80,0x10BB2,…,0x10CDE; 0x10D10–0x10D20 pad)；EPBLD/BLDOF0..3 all 0; SPNR0EN=SPNR1EN=0 in modes 9..0x11; POST at +0x30",◇
+NREEP-0060,44-nr-eep,CNR/3DNR/WNR eep,,0x162C0000,"3DNR.reader_unit：apply 0x1_1D2307E0 ; builders 0x1_1D22D6A0 / 0x1_1D230BA0 ; TDNR unit 0x162C0000, pipe stride 0x1000; setters +0x0E…+0x108；S5M2X addresses not re-disassembled in this pass; same firmware family",◇
+NREEP-0069,44-nr-eep,CNR/3DNR/WNR eep,,,WNR.reader：pq_pro_b2b.c interp calls 0x1_1D2478A4…0x1_1D24A17C read these tables; WNR disabled when level sum is 0；V-Log WNR levels are 0 at ISO640 and rise with gain,◇
+NREEP-0072,44-nr-eep,CNR/3DNR/WNR eep,,0x16405D00,"YSPR.meaning：CNR luma YSPR (luma spread NR), setter IM_CNR_OTF_Ctrl_Y, registers 0x16405D00 YSPREN/YSPRMODE；parameter block present but disabled; table zero ⇒ no luma CNR from this stage",◇
+NREEP-0088,44-nr-eep,CNR/3DNR/WNR eep,,,UNKNOWN.3DNR_blend_dir：BLDOF 255=current-frame vs 0=reference is an inference；affects how to describe 'strong/weak' but not offsets/counts,○
+NREEP-0089,44-nr-eep,CNR/3DNR/WNR eep,,,UNKNOWN.const_counts：3DNR per-mode constant record counts (10 vs 11) and exact field offsets +0x14/+0x30；tables themselves are exact; constant-block internal count needs one more pass,○
+NREEP-0091,44-nr-eep,CNR/3DNR/WNR eep,,,UNKNOWN.semantic_names：MCYTH/MCCTH/LCYTH/LCCTH/DYMDT/SCL names come from external pq_cnr decompile; not from S5M2X strings (eep_fix has no table names)；structure/value confidence is ◆; the acronym semantics is ◇,◇
+ORDER-0001,69-chain-order,ISP 链序裁决,,,chain.unique_order：SEN→SRO→B2B(+WNR/ELF)→B2R→[LTM]→TDNR(3DNR)→MEM→R2Y→CNR→[IPU]→RSZ→编码；[]=按模式/路径可旁路；MEM=DDR 帧缓冲（TDNR 读/写地址寄存器 TDNRR_ADDR/TDNRW_ADDR 实证是帧缓存级）,◆
+ORDER-0002,69-chain-order,ISP 链序裁决,,,chain.still：SEN→SRO→B2B→B2R→LTM→TDNR→MEM→R2Y→(Y→IPU_Y / C→CNR→CNROFL→IPU_C)→IPU→RSZ；still 另有 STL_R2Y1_TO_RSZ_*_DROP_IPU 旁路 IPU,◆
+ORDER-0003,69-chain-order,ISP 链序裁决,,,chain.movie：MOV_SEN→TDNR 或 MOV_SRO→HDR→TDNR；MOV_B2B→TDNR；movie 的 TDNR 入口可直达 SEN/SRO/HDR/B2B；出口仍走 MEM→R2Y,◇
+ORDER-0004,69-chain-order,ISP 链序裁决,,0xA93E70,SEN：SEN_TOP/VD/HD 创建 pri 8；entry file 0xA93E70/0xA94090/0xA94360；IMX410 RAW12/14 读出,◆
+ORDER-0005,69-chain-order,ISP 链序裁决,,0xAA94F0,SRO：SRO0/1M 创建 pri 24；SRO*I/VD/HD 创建 pri 8；entry file 0xAA94F0–0xAAB450；sensor read-out 级,◆
+ORDER-0006,69-chain-order,ISP 链序裁决,,0x16200000,B2B.base：0x16200000 + unit*0x8000（2 unit）；559 命名寄存器/unit；子块 B2BTOP/PG/PGAINP/PZSFTA/ELF/LGM/MTX/PRCH/AKICK；B2B=Bayer→Bayer（RAW 域）,◆
+ORDER-0007,69-chain-order,ISP 链序裁决,,0x11CE2,B2B.WNR_ELF：B2B ELF 子块 +0x800；串 dump_B2B_WNR0/1 unit（WNR0_/WNR1_），IM_PRO_B2B_ELF_Ctrl；PD4=B2B0(ELF)、PD8=B2B1(ELF)；WNR 是 B2B 的 ELF 子块 ⇒ RAW 域、B2R 之前；eep 0x11CE2–0x12BA0,◆
+ORDER-0008,69-chain-order,ISP 链序裁决,,,B2B.function：Bayer→Bayer：OB/黑电平、坏点、lens shading、RAW 域 NR（WNR/ELF）；不在 YUV 域,◆
+ORDER-0009,69-chain-order,ISP 链序裁决,,0x16220000,B2R.base：0x16220000 + pipe*0x1000（2 pipe）；176 命名寄存器/unit；子块 AKICK/F_B2R/YBRAX/B2RMODE/DIN*；B2R=Bayer→RGB（去马赛克）,◆
+ORDER-0010,69-chain-order,ISP 链序裁决,,,B2R.function：Bayer→RGB：去马赛克（硬件无参数）、WB 预增益、HFA 高频加回、RGB deknee；B2R→B2R 之后即 RGB 域,◇
+ORDER-0011,69-chain-order,ISP 链序裁决,,,B2B_TO_B2R：B2B→B2R 边；本链中唯一没有 iefw 逐字连接串的边,◇
+ORDER-0012,69-chain-order,ISP 链序裁决,,0x16240000,LTM.base：0x16240000 + pipe*0x2000（2 pipe）；217 命名寄存器/unit；三段 RBK +0x000 / MAP +0x400 / LTM +0x800；LTM 参数块 eep 0x17D22/0x17D30/0x17D76/0x17D78,◆
+ORDER-0013,69-chain-order,ISP 链序裁决,,,LTM.position：B2R 之后、TDNR 之前、R2Y 之前；无 R2Y→LTM 连接串；LTM 输入源是 B2R 而非 R2Y,◆
+ORDER-0014,69-chain-order,ISP 链序裁决,,,LTM.format：RGB 14-bit 处理：输入侧 deknee 12→14、7 节点曲线+YLOG/MAP、输出侧 knee 14→12；knee 与 R2Y 输入端 deknee 组成 12-bit 接口对（不互逆⇒暗部色带）；deknee 归属：21 树挂在 LTM 参数块，03/196 名为 'R2Y deknee'（R2Y 输入端）——两说都指向 'LTM/knee ↔ R2Y/deknee' 的 12-bit 接口，次序结论不受影响；逐模式启用 ○,◇
+ORDER-0015,69-chain-order,ISP 链序裁决,,0x162C0000,TDNR.base：0x162C0000；154 命名寄存器/unit；TDNRR_ADDR/TDNRW_ADDR（读/写帧地址）、FMDEN、TDNRFRM；TDNR=3DNR（时域降噪）；非 CNR 的色度 NR,◆
+ORDER-0016,69-chain-order,ISP 链序裁决,,,TDNR.position：RGB 域、LTM/B2R 之后、R2Y 之前；输出写 MEM；TDNR 有独立读/写 frame 地址 + 与 MEM 容器相连 ⇒ 帧缓存级,◆
+ORDER-0017,69-chain-order,ISP 链序裁决,,,TDNR.domain：输入源为 LTM 或 B2R（均为 RGB）；内部用 R2YCOEF/Y2RCOEF 做 Y 权重与回构；不能因 Y2R 名称判为 YUV 域；输入边决定域=RGB,◇
+ORDER-0018,69-chain-order,ISP 链序裁决,,,MEM.between_TDNR_R2Y：TDNR→MEM→R2Y（R2Y 自身是 MEM-R2Y-MEM 连接）；R2Y 从 DDR 读、处理后再写 DDR；这解释 TDNR 为何有 TDNRR/TDNRW_ADDR,◆
+ORDER-0019,69-chain-order,ISP 链序裁决,,0x16300000,R2Y.base：0x16300000（pipe0）/0x16380000（pipe1），stride 0x80000；1439 命名寄存器/pipe；R2Y=RGB→YUV 主色链,◆
+ORDER-0020,69-chain-order,ISP 链序裁决,,,R2Y.internal：WB/CC0→TDL 3D LUT→MC/WGT→TC→CC1→GM gamma→CC2→YC→YBLEND→DRC→NR(Ynr)→EG(H/M/L)→EG-DT→EG-CMP/CRV→SKG→SLPF→CLPF→CSY；CC2/gamma/DRC 都在 R2Y 内，故必在 R2Y 输出前；03/CANON 把它们列在 R2Y 之后是口径错误,◆
+ORDER-0021,69-chain-order,ISP 链序裁决,,,R2Y.position：CNR 之前、TDNR/MEM 之后；R2Y 输出分 Y/C 两路,◆
+ORDER-0022,69-chain-order,ISP 链序裁决,,0x16400000,CNR.base：0x16400000（IO_CNR；2124 命名寄存器，0x16400000–0x16409D58）；OTF_CSPR 0x16405000、OFL_CSPR[0..3] 0x16406000–0x16409000；YSPR 0x16406D00（V2.7 全关）,◆
+ORDER-0023,69-chain-order,ISP 链序裁决,,,CNR.position：R2Y 之后、IPU 之前；只插在 C（色度）支路；Y 支路不经 CNR；CNR=色度 NR,◆
+ORDER-0024,69-chain-order,ISP 链序裁决,,,CNR.input：R2Y 的 C（YCbCr 色度）；无逐字 'R2Y-CNROFL' 连接串，属强推断,◇
+ORDER-0025,69-chain-order,ISP 链序裁决,,,CNR.output_route：CNROFL → IPU1_C；与 STL_R2Y_TO_IPU1_Y 成对,◆
+ORDER-0026,69-chain-order,ISP 链序裁决,,,IPU.position：R2Y/CNR 之后、RSZ 之前（Y/C 两路汇入）；still 可 DROP_IPU 旁路；IPU 是可选级；movie 用 MOV_IPU1_TO_RSZ，still 有直连 RSZ/DROP_IPU,◆
+ORDER-0027,69-chain-order,ISP 链序裁决,,0x1668C000,IPU.base：0x1668C000（IO_IPU YUV）；本任务不重开 IPU base 取证；以 lead 的已证归属为准,◇
+ORDER-0028,69-chain-order,ISP 链序裁决,,0x16420000,RSZ.base：0x16420000（单实例，2035 命名寄存器）；IPU/CNROFL 之后,◆
+ORDER-0029,69-chain-order,ISP 链序裁决,,,encoder：RSZ→VCL(postboot3)→RCM/MCE/JPEGC(rtos.bin)→ustream→文件；编码不在 ISP 主链物理次序争议内,◇
+ORDER-0030,69-chain-order,ISP 链序裁决,,0x1E0A830,B2L.absent：无 B2L 块：全 app 仅 1 处 4 字节标签 '.B2L4'（file 0x1E0A830，数据表内），无名表/基址/驱动/路由串；负结果：B2L 不是 ISP 块；题述 B2L 可能是 B2B/B2B-ELF 或 B2R 的笔误,◆
+ORDER-0031,69-chain-order,ISP 链序裁决,,,"PD.groups：PD3=LTM1,TDNR1；PD4=B2B0(ELF)；PD5=SRO1,B2B1,B2R1；PD8=B2B1(ELF)；PD10=IPU_DCE0/1；PD12=R2Y1；PD14=RAW；PD15=HDR；PD16=Bayer-Comp.Decomp；结构证据：LTM/TDNR 同域相邻，B2B/B2R 同域相邻，R2Y 独立域 ⇒ 支持 B2B/B2R→LTM/TDNR→R2Y",◆
+ORDER-0032,69-chain-order,ISP 链序裁决,,0xBFD398,route_name_table：73 项 char* 表 @file 0xBFD398（VA 0x1_1D621398）；串体 file 0x2187690–0x2187CC0（VA 0x1_1EBBD690–0x1_1EBBDCC0）；iefw 日志 'called setContainer: prefab_id = %s' 用同名串；命名即 still/movie 链路端点,◆
+ORDER-0033,69-chain-order,ISP 链序裁决,,0x20EF2B8,conn_strings：ce_imgpipe_mem.c 连接判据：B2R-LTM-XXX（0x20EF2B8）、LTM/B2R-TDNR-MEM（0x20EF310）、SEN-SRO（0x20EF370）、MEM-R2Y-MEM（0x20EF3C8）、B2R/IPU/RSZ container（0x20EF1C8–0x20EF268）；这是本任务次序结论的主证据：连接串按 'pre→stage→post' 命名,◆
+ORDER-0034,69-chain-order,ISP 链序裁决,,,task.priority：流水线级任务创建 pri 8 / 运行时 pri 12；模块主控 M 创建 24 / 运行时 23；IPCU 60/47；pri 8 只能证 '同级'，不能定次序；不要用优先级排链序,◆
+ORDER-0035,69-chain-order,ISP 链序裁决,,,task.creation_order：B 表创建序：SEN(3–14)→B2B(15–22)→B2R(23–26)→R2Y(27–32)→CNOFL(33–40)→CNOTF(41–42)→IPU(43–50)→RSZ(51–55)→HDR(56–57)→LTM(58–69)→TDNR(70–73)→IMTOP(74)→JPEG(75)；创建序是按驱动注册/模块编译排的，不是数据流；LTM/TDNR 反而排在 RSZ/IPU 之后 ⇒ 不能拿它定链序,◇
+ORDER-0036,69-chain-order,ISP 链序裁决,,,task.notify：127 任务表只给 name/entry/itskpri/stack/TID，无等待/通知目标字段；本时间盒未逐函数反汇编各 task 的 tk_* 通知边；'谁等谁'只能由 iefw 连接串与 CE container 框架给出，不能由 51 表直接给出,○
+ORDER-0037,69-chain-order,ISP 链序裁决,,,adjudication.taskbook：任务书：RAW→B2B/B2R→LTM→R2Y→3DNR/WNR→CNR→RSZ；裁决：LTM 在 R2Y 前 = 对；3DNR 在 CNR 前 = 对；但 WNR 不在 YUV 后段（在 B2B RAW 内），TDNR 也不在 R2Y 后（在 R2Y 前）⇒ 部分对,◇
+ORDER-0038,69-chain-order,ISP 链序裁决,,,adjudication.canon：CANON §4：B2B→B2R→R2Y→CNR→3DNR/WNR→LTM→CC2→gamma→RSZ→JPEGC；裁决：错。R2Y→CNR 对；CNR→3DNR 反了（TDNR 在 R2Y 前）；LTM 在 R2Y 后错；CC2/gamma 在 R2Y 之后错（都在 R2Y 内）,◆
+ORDER-0039,69-chain-order,ISP 链序裁决,,,adjudication.03：03 §9：R2Y(...DRC)→CNR→3DNR→WNR/IPU→LTM→JPEGC/VCL；裁决：错。CNR→3DNR 反了（TDNR 在 R2Y 前）；LTM 在 3DNR 后错（LTM 在 TDNR 前）；WNR 在 YUV 后段错（B2B ELF/RAW）；IPU 位置也错（03 把 IPU 排 LTM 前；实际 IPU 在 R2Y/CNR 后、RSZ 前）,◆
+ORDER-0040,69-chain-order,ISP 链序裁决,,,adjudication.44：44 §4：WNR/ELF 是 RAW 域、候选 PRO_B2B（B2B ELF 区）；裁决：对（且从候选升为直证）：WNR 在 B2B ELF 子块、RAW 域、B2R 前,◆
+ORDER-0041,69-chain-order,ISP 链序裁决,,,uncertainty：○ 项：LTM 逐模式启用策略；TDNR 内部是否恒为 RGB；MEM 具体为哪一缓冲（TDNR 写/读或 LTM MAP MEM）；CNR 精确输入来自 R2Y 哪个输出面；IPU 在视频链是否恒在；V-Log 下是否有不同的旁路组合；不影响 'LTM 在 R2Y 前、TDNR 在 R2Y 前、WNR 在 RAW、3DNR 在 CNR 前' 四个裁决,○
+PIPE-0001,100-pipe,pipe 语义,,0x16300000,R2Y 实例数：2（R2Y[0]=0x16300000，R2Y[1]=0x16380000）；R2Y[1]=R2Y[0]+0x80000；名表 2878 条同构镜像,◆
+PIPE-0002,100-pipe,pipe 语义,,0x16300000,R2Y pipe 步长算式：addr = 0x16300000 + (pipe<<19) + off；pipe=0/1；任一 setter 都以该算式落到对应实例,◆
+PIPE-0003,100-pipe,pipe 语义,,0x16240000,LTM 实例数/步长：0x16240000 + pipe*0x2000；pipe1=0x16242000；2 pipe；pipe1 地址为按步长推得（80 §5 #8 标 ◇），但步长本身 ◆,◆
+PIPE-0004,100-pipe,pipe 语义,,0x162C0000,TDNR 实例数/步长：0x162C0000 + unit*0x1000；unit1=0x162C1000；2 unit；unit1 地址按步长推得（80 §5 #8 ◇）,◆
+PIPE-0005,100-pipe,pipe 语义,,0x16220000,B2R/B2B 实例数：B2R 0x16220000+pipe*0x1000（2 pipe）；B2B 0x16200000+unit*0x8000（2 unit）；前段每级都有 2 套；B2B 的 2 unit 与 B2R 的 2 pipe 同域（PD5）,◆
+PIPE-0006,100-pipe,pipe 语义,,0x16300000,"CE unit 与 R2Y pipe 的同一性：CE 主处理写 0x16300000+(unit<<19)+0x8000+{0x1100,0x1200}；unit<<19 与 R2Y pipe<<19 同式 ⇒ CE unit 即 R2Y pipe；两个实例各有自己的 AKICK 门",◆
+PIPE-0007,100-pipe,pipe 语义,,0x117875938,"CE per-unit 结构：pipe base 0x117875938，stride 0x2D0；pipe+0x7C 门只接受 4/5；每个 pipe 一个 CE 上下文；notify_msg(msg_id, unit) 的 unit 即 pipe",◆
+PIPE-0008,100-pipe,pipe 语义,,,pipe 数是否由 24 模式描述符决定：否：24×40B 描述符无 pipe 字段（5×u64：类块/gate/bigcfg/timing/area）；模式描述符只给几何/位深/接口；pipe 档位不在静态描述符里,◆
+PIPE-0009,100-pipe,pipe 语义,,,pipe 数是否由分辨率或 h·v 合并因子直接决定：否（或至少不是一一对应）：still/movie 各有 1PIPE 与 2PIPE 两类 prefab；1PIPE/2PIPE 与 SRO/B2B/前段绑定，未与单一 h/v 值绑定,◆
+PIPE-0010,100-pipe,pipe 语义,,,1PIPE/2PIPE prefab 全集（SRO/B2B/SEN→TDNR 段）：STL_SRO_1PIPE[.W_MAP][.RBK_STRIP]、STL_SRO_2PIPE、STL_SRO_TO_B2B_1PIPE[.RBK_STRIP]、_2PIPE、STL_B2B_1PIPE、STL_B2B_2PIPE；MOV_SEN_TO_B2B_1PIPE/2PIPE、MOV_SEN_TO_TDNR_1PIPE/2PIPE、MOV_SRO_TO_B2B_1PIPE/2PIPE、MOV_SRO_TO_TDNR_1PIPE/2PIPE；2PIPE 是 usecase/链配置的第一等维度；STL 与 MOV 都有 ⇒ 不是视频专属,◆
+PIPE-0011,100-pipe,pipe 语义,,,谁在运行时选 1PIPE/2PIPE：bigcfg / package builder（每模式 0x530 B 的 DRAM 运行时块）；静态看不到选档；需只读宽读 bigcfg 或抓运行时写序才能把 2PIPE 钉到具体格式（下一步 1）,○
+PIPE-0012,100-pipe,pipe 语义,,,pipe 实例是否常驻：两套任务都在上电时创建：R2Y0M/R2Y1M、R2Y0/R2Y1、R2Y0AKI/R2Y1AKI；LTM0/1M、TDNRM0/1 等；硬件/任务常驻 ≠ 每模式都出图；是否用 pipe0 由容器链决定,◆
+PIPE-0013,100-pipe,pipe 语义,,,单 pipe 主路径用哪个实例：实例 1（pipe/unit=1）；电源域按实例分组且默认域只含 1 号实例；强推断固件主链用 pipe1,◇
+PIPE-0014,100-pipe,pipe 语义,,,still 输出 prefab 只出现 R2Y1：STL_R2Y1 / STL_R2Y1_TO_RSZ_1CORE/2CORE[_DROP_IPU]；无 STL_R2Y0*；单 pipe still 的输出源头是 R2Y1；R2Y0 不出现在 still 输出 prefab（→ pipe0 在单 pipe 模式不参与出图）；名表直证，语义为推断（◇）,◆
+PIPE-0015,100-pipe,pipe 语义,,,movie 两路 R2Y 输出：MOV_R2Y0_TO_RSZ_1CORE..4CORE 与 MOV_R2Y1_TO_RSZ_1CORE..4CORE 并存；movie 可由 R2Y0/R2Y1 分别送 RSZ；与 2PIPE 的两个完整实例一致,◆
+PIPE-0016,100-pipe,pipe 语义,,,BACK worker 名：BACK_R2Y1_WORKER（未见 BACK_R2Y0_WORKER）；输出后端 worker 只给 R2Y1 命名，旁证单 pipe 主路径=实例 1；串直证，语义为推断（◇）,◆
+PIPE-0017,100-pipe,pipe 语义,,0x827D60,"R2Y IQ apply wrapper ABI：file 0x827D60 f(x0=ctx, w1=slot 选择, x2=固定槽结构 #0x108, x3=按 idx 槽结构, x4, x5)；w1 只决定参数来源（0=按 idx 槽 x26 / 非0=默认槽 #0x108 x25），不直接进 setter",◆
+PIPE-0018,100-pipe,pipe 语义,,,真正写哪个 R2Y 实例的 pipe 号来源：w0 = [ctx+8]（0/1），由 wrapper 的 w21 传给 13 个 setter；修正 82-report 的 ABI 标注（其写 w1=pipe）；写 R2Y 实例的是 ctx+8,◆
+PIPE-0019,100-pipe,pipe 语义,,0x10A6540,"同一 setter 写两 pipe 的证据（WGT）：0x10A6540/0x10A6590：cmp pipe<=1；add x2,R2Ybase,pipe<<19；str [x2,#0x2000..]；同一函数体对 pipe0/pipe1 都成立（仅地址不同）",◆
+PIPE-0020,100-pipe,pipe 语义,,0x81D320,"同一 setter 写两 pipe 的证据（GM）：0x81D320 f(pipe,param)：and w20,w0,#0xff 后转 0x10A00D0/0x10A01C0；GM 控制字/曲线由 wrapper 以同一调用序列写到 pipe 指定实例",◆
+PIPE-0021,100-pipe,pipe 语义,,0x81CE10,同一 setter 写两 pipe 的证据（MC）：0x81CE10 → 0x10A07A0；输入参数结构体 +0x120；MC 的 626 条寄存器由同一 setter 按 pipe 基址写；逐 bank 语义仍 ○（64 §5）,◇
+PIPE-0022,100-pipe,pipe 语义,,0x1100,pipe1 的运行期帧级入口：R2Y[1] 的 AKICK/YYR/YYW 全套寄存器与 pipe0 同构；CE 按 unit 写 +0x1100/+0x1200 门；pipe1 不是只读镜像：它有独立的 kick 队列与 R/W DMA 地址寄存器,◆
+PIPE-0023,100-pipe,pipe 语义,,,2 pipe 是否 Y/C 分路：否；若为 Y/C 分路，C 路不需要独立 LTM/TDNR/B2B；与链路结构矛盾,◇
+PIPE-0024,100-pipe,pipe 语义,,,2 pipe 是否 HDR 双曝光：不是（HDR 是独立容器路径）；HDR 有专用 container（HDRM/HDRI），2PIPE prefab 不带 HDR 前缀,◇
+PIPE-0025,100-pipe,pipe 语义,,,2 pipe 是否 录制+监看 双流：○ 无直接证据支持；不能完全排除 pipe0 供第二路（监看/HDMI）用；但现有命名不支持其为 2PIPE 的主目的,○
+PIPE-0026,100-pipe,pipe 语义,,,2 pipe 最可能用途：传感器读出/前端的吞吐并行：SRO/B2B（及 SEN→TDNR）分 2 pipe，两套完整实例并行处理，后级汇合；具体是左右半帧、行交织还是 2 条读通道，静态未闭环（○）；汇合点候选 RSZ BLEND/IPU,◇
+PIPE-0027,100-pipe,pipe 语义,,,2PIPE 与 still 的关系：still 也有 2PIPE 前端变体，但输出仍只有 R2Y1 一路 ⇒ 前端 2 pipe 可能在后级合并为单 R2Y；候选：2PIPE 仍 = 读出并行，R2Y0 不参与 still 输出；具体合并级 ○,◇
+PIPE-0028,100-pipe,pipe 语义,,0x10FA680B0,每模式 pipe 分配（24 模式）：静态不能在 24 条上分配：描述符无字段，bigcfg 运行时；需只读 0x10FA680B0+slot*0x530 的 pipe/container 字段（真机/模拟器宽读）,○
+PIPE-0029,100-pipe,pipe 语义,,0xBFD000,模式→prefab 索引映射：未定位静态表；prefab 串由 0xBFD000 区 stub 从 0x11D633398 指针表取，供 setContainer 日志；选择由运行时容器配置给；下一步：反查 0xBFB86C/0xBFC1C8 的调用者与 setContainer 的 usecase_num 来源,○
+PIPE-0030,100-pipe,pipe 语义,,,pipe 数上限（SDK 检查）：绝大多数 R2Y/LTM/B2R/TDNR API 检查 pipe_no>PIPE1 / PIPE01；少数（GammaRand/SkinGet/SkinLpf/FgrEnable）检查 PIPE2；PIPE1 常量=1（有效 0..1，即 2 pipe）；PIPE2 只出现在少量允许 2 号的 API，含义 ○；串直证，语义为推断（◇）,◆
+PIPE-0031,100-pipe,pipe 语义,,,"pipe 资源的物理独立性：每实例独立电源域/时钟：PD3= LTM1,TDNR1；PD5=SRO1,B2B1,B2R1；PD12=R2Y1；B2B/B2R/SRO 另有 0 号域；独立电源域 ⇒ pipe0 可按需关断；支持'单 pipe 主链+2PIPE 扩容'的模型",◆
+PS-0004,43-photostyle,PhotoStyle DB,,0x823F6C,"DB.access_pattern：mov x2,#0x424; mul x0,x0,x2; ldr [base+x0+off]；索引 = ctx+0x1CE（ldrb w11,[x19,#0x1ce] @0x823F6C）",◆
+PS-0030,43-photostyle,PhotoStyle DB,,,PARAM.cc0_semantic：色调/饱和度/对比 = CC0 矩阵 A/B + 偏置 A/B（逐 style 变）；CC0 是唯一随 style 变的“色调/饱和度”载体,◆
+PS-0032,43-photostyle,PhotoStyle DB,,,NEG.EG：PhotoStyle DB 内不存在 EG（High/Medium/Low Edge）字段；41 的 EG 值链止于“IQ 默认 → r2y param 块”，静态常量表仍未定位（41 §5 未决 1）,◆
+PS-0033,43-photostyle,PhotoStyle DB,,0x49A2E0,NEG.DRC：DB 内不存在 DRC 字段；DRC 帧级写者 file 0x49A2E0–0x49A3D0,◆
+PS-0034,43-photostyle,PhotoStyle DB,,,NEG.NR：DB 内不存在 NR（Ynr/3DNR/CNR）字段；NR 参数来源为 IQ 默认/运行期,◆
+PS-0035,43-photostyle,PhotoStyle DB,,,NEG.sharp_clarity：DB 内不存在 sharpness/clarity 字段；结论：本 DB 是纯色彩矩阵 DB，不承载画质锐度/降噪,◆
+PS-0036,43-photostyle,PhotoStyle DB,,,NEG.gamma：DB 内无 gamma 曲线索引（23 已证）；gamma 选择走 per-mode 记录/运行时字段（36 §5）,◆
+PS-0037,43-photostyle,PhotoStyle DB,,,BITWIDTH.crosscheck：EG/DRC 位宽 1/10/9/10/10b、1/12/7b、1/1/10/10b、1/1/2/13b；本 DB 字段为 s16/u16 矩阵与索引，无 1/7/9/10/12/13 bit 位域打包 ⇒ 与 EG/DRC 形态不匹配,◆
+PS-0038,43-photostyle,PhotoStyle DB,,0x1D3ACA4,XMODEL.g9m2：同构 20×0x424 表 @ G9M2 file 0x1D3ACA4；模板常量 +0x44/+0x64/+0x78/+0x3EC/四组 1024 单位阵与 S5M2X 逐字节相同；但 G9M2 的 +0x32..+0x5F、+0x3F6..+0x3F9 逐 style 变；表明该槽位布局“可承载逐 style 值”；但 G9M2 对齐/语义未独立验证，不作为 S5M2X EG 位置的证据,◇
+PS-0039,43-photostyle,PhotoStyle DB,,,OPEN.eg_real_location：EG/DRC/NR 的真正静态载体仍未定位；本轮时间盒内未完成,○
+R2YIQ-0003,50-r2y-iq,R2Y IQ 参数源,,,"name_xref_negative：全镜像 36,160,000 B 扫描: 无任何 adrp+add 指向这 9 个函数名串；名字只经 literal pool 间接引用，见下两条；⇒ 不能用名字串直接反查函数入口。",◆
+R2YIQ-0038,50-r2y-iq,R2Y IQ 参数源,,,prior_reports：155 / 160 已先期给出 eep 增益表与 V2 结构；本轮为**复核+接线**（把 155/160 的 eep 表接到 R2Y IQ 下发链上），不是首次发现。,◆
+R2YIQ-0049,50-r2y-iq,R2Y IQ 参数源,,,open_next：下一步: 追 0x1_0F870000 全局设置块的写者 / 查 rtos/postboot 组件 / 运行期只读验证；纯静态只读，未上机未上传。,○
+R2YTAB-0059,58-r2y-tables,49 张 eep 表,,0x820930,builder_820930：file 0x820930; 13 表 pool file 0x8208C0-0x820928; caller 0x8256D8；出参 x25+0x166C；内写 x19+0x478/0x488/0x4B4/0x4C2,◆
+R2YTAB-0060,58-r2y-tables,49 张 eep 表,,0x823DF0,builder_823DF0：file 0x823DF0; 25 表 pool file 0x823D20-0x823DE8; caller 0x82AB48；含 +0x14 V1 表 0x1E8C75C8；含 +0x02 表 0x1E8C7978,◆
+R2YTAB-0061,58-r2y-tables,49 张 eep 表,,0x81EA20,loader_81EA20：file 0x81EA20 (VA 0x1_1D254A20)；w3=0→A n=5；w3≠0→C n=7；输出 2×128B u8 曲线,◆
+R2YTAB-0062,58-r2y-tables,49 张 eep 表,,0x820028,loader_caller：file 0x820028 (VA 0x1_1D256028)；out+0x53（A 曲线）+ out+0xD3（C 曲线）,◆
+R2YTAB-0063,58-r2y-tables,49 张 eep 表,,0x801C10,reader_801C10：file 0x801C10 (VA 0x1_1D237C10) = pq_cnr 读者，非 R2Y；读 eep+0x16000 页 0x17330 等 CNR 表；任务书入口需更正,◆
+R2YTAB-0064,58-r2y-tables,49 张 eep 表,,,interp_1D2629B0：VA 0x1_1D2629B0；2^31 定点线性插值、两端夹紧,◆
+R2YTAB-0065,58-r2y-tables,49 张 eep 表,,0x81CF10,dispatch_81CF10：file 0x81CF10 (VA 0x1_1D252F10)；13 次 bl 到 setter 库；不读 eep,◆
+R2YTAB-0066,58-r2y-tables,49 张 eep 表,,0x81EA20,map_A：A → 0x81EA20(w3=0) → 128B 曲线 out+0x53 → pq_r2y 装配；最终子块（NR/CLPF）○,◆
+R2YTAB-0067,58-r2y-tables,49 张 eep 表,,0x81F658,map_B：B → 槽 0x81F658 的另一调用者；与 C 成对（双通道/双 pipe）,○
+R2YTAB-0068,58-r2y-tables,49 张 eep 表,,0x81EA20,map_C：C → 0x81EA20(w3=1) → 128B 曲线 out+0xD3 → pq_r2y 装配；最终子块（CLPF 候选）○,◆
+R2YTAB-0069,58-r2y-tables,49 张 eep 表,,0x820930,map_G2-G7：G2-G7 → 字段表（+0x02/+0x06/+0x14/…）→ 0x820930/0x823DF0 → EG 子块候选；组→子块一对一分派 ○,◆
+R2YTAB-0070,58-r2y-tables,49 张 eep 表,,0x10AAB80,subblock_CLPF：IQ+0x000 → setter 0x10AAB80 → 0x3400 CLPF*；11 寄存器,◆
+R2YTAB-0071,58-r2y-tables,49 张 eep 表,,0x10A8890,subblock_NR：IQ+0x026 → setter 0x10A8890 → 0x2F00 NR*；7 寄存器,◆
+R2YTAB-0072,58-r2y-tables,49 张 eep 表,,0x10AF8D0,subblock_SLPF：IQ+0x048 → setter 0x10AF8D0 → 0x3300 SLPF*；25 寄存器（Skin LPF 候选）,◆
+R2YTAB-0073,58-r2y-tables,49 张 eep 表,,0x10A8FD0,subblock_EGHW：IQ+0x0B8 → setter 0x10A8FD0 → 0x2F80 EG-HW*；22 寄存器,◆
+R2YTAB-0074,58-r2y-tables,49 张 eep 表,,0x10A97E0,subblock_EGMW：IQ+0x514 → setter 0x10A97E0 → 0x3000 EG-MW*；22 寄存器,◆
+R2YTAB-0075,58-r2y-tables,49 张 eep 表,,0x10AA010,subblock_EGLW：IQ+0x970 → setter 0x10AA010 → 0x3080 EG-LW*；22 寄存器,◆
+R2YTAB-0076,58-r2y-tables,49 张 eep 表,,0x10AA360,subblock_EGDT：IQ+0xDD4 → setter 0x10AA360 → 0x3100 EG-DT*；5 寄存器,◆
+R2YTAB-0077,58-r2y-tables,49 张 eep 表,,0x10AA4A0,subblock_EGCMP：IQ+0xEA0 → setter 0x10AA4A0 → 0x3180 EG-CMP*；14 寄存器,◆
+R2YTAB-0078,58-r2y-tables,49 张 eep 表,,0x10AA710,subblock_EGCRV：IQ+0xED4/+0xEEC → setter 0x10AA710/0x10AA870 → 0x3200/0x3214 EG-CRV*；33 寄存器,◆
+R2YTAB-0079,58-r2y-tables,49 张 eep 表,,0x10A8A00,subblock_EGSM：IQ+0xF42 → setter 0x10A8A00 → 0x2F40 EG-SM*；2 寄存器,◆
+R2YTAB-0080,58-r2y-tables,49 张 eep 表,,,axis：增益键 s16 @ ctx+0x1FA；无 PhotoStyle 轴；PhotoStyle 只进 0x424 色链,◆
+RR-0043,14-realread,服务模式只读,,IRQ 表 idx 0..39 +0x30,真机读到 0..2=0x11DB02800/10/20、**idx 3..33 全为 0（含 MCE 单元 3–15）**、34+ 起 0x11DB02830 步长 0x10 ⇒ **MCE 单元 3–15 在运行期也没有回调**；INTID 33–45 的 trampoline 查表取 0 后只做 EOI，MCE 中断在本固件不是有效事件源,◆
+RR-0048,14-realread,服务模式只读,,0x1EC00000 IPU wrapper,真机 IPU wrapper：+0x00=0x300、+0x04=0x200（768×512 域）、+0x10=0x00010000、+0x30=0x00010780、**+0x40=0x0FE00000、+0x44=0x0FEF0000**（与静态 SetWrapper 常量逐字一致）,◆
+RR-0060,14-realread,服务模式只读,,0x16484000/0x16485000 DISP ch1,真机 DISP ch1 复核：+0x200 LIDT=0x203、+0x208 LISIZE=0x028003C0（960×640）、+0x250/+0x254 L0Y/L0C HGA=0x600、+0x270 FHSIZE0=0x400；+0x1328 OVSIZE=0x280(640)、+0x132C OHSIZE=0x3C0(960)；DISP ch0 全 0（服务模式只用 ch1）,◆
+RR-0061,14-realread,服务模式只读,,0x4_17CE8688 DES D,真机服务模式 D 描述符（0x4_17CE8688）几乎全 0（仅首 qword 0x1_00000000）⇒ 菜单态没有 live 预览描述符，**VIF crop w 仍需取景 live 才能采**（与 RR-0011 一致）,◆
+RR-0063,14-realread,服务模式只读,,0x14C0A000 / 0x14C0C000 / 0x140FB000,**NoC 段不可读（第二次实证）**：服务模式下 `page 0x14C0A000` 立即失败并把相机踢回普通模式（0x2382，addr 41→44），后续 0x14C0C000/0x140FB000 全部 not found ⇒ 0x140xxxxx/0x14C0xxxxx 整段不在可读窗口内，NoC range/bank 放弃（两次尝试：0x14023000 与本轮 0x14C0A000）,◆
+RR-0064,14-realread,服务模式只读,,0x16302C00 GMYB 49 节点,"真机 GMYB 曲线（pipe0 当前 gamma）完整 49 点：0,32,64,96,128,160,192,224,256,320,384,448,…,12288,13003,14336,15360,16383；单调递增，末段 13003→16383 非线性 ⇒ 服务模式默认曲线（近线性 gamma，14-bit 0..16383）",◆
+RR-0065,14-realread,服务模式只读,,0x4_1116769B8,**MC 参数槽在服务模式不可读（定性）**：先读已知可读的 `0x4_17D2A850` 成功（会话正常），紧接着读 MC 槽 `0x4_1116769B8` 16 B → 相机**整机从 USB 消失**，数秒后以普通模式 `0x2382`(addr 48) 重新枚举 ⇒ app 运行期槽区 `0x110C83000`（PA `0x4_1116xxxxx`）在服务模式**未映射**，一读即 fault,◆
+RR-0066,14-realread,服务模式只读,,服务模式可读窗口地图,实测可读：MMIO `0x16000000/0x16000400/0x16003000/0x16003800/0x16200000/0x16220000/0x16240000/0x162C0000/0x16300000/0x16302000/0x16302400/0x16302C00/0x16380000/0x16382000/0x16382C00/0x16400000/0x16405000/0x16407000/0x16420000/0x16480000/0x16484000/0x16485000/0x16489000/0x1668C000/0x1EC00000`；DRAM `0x4_17D2A850/0x4_17D2CA98/0x4_17CE8688`。**不可读（一读即掉模式或断 USB）**：`0x14023000/0x14C0A000/0x14C0C000/0x140FB000`（NoC 段）、`0x4_1116769B8`（app 槽区）,◆
+RR-0067,14-realread,模拟器只读,,PA 0x4_116769B8 MC 块,**MC 参数块真实地址 = PA `0x4_116769B8`**（VA `0x1_116769B8` = `0x110C83000 + 0x108*0x9A00 + 0x6898 + 0x120`）。模拟器读到 **389 非零字节** ⇒ 地址正确。**之前真机读 `0x4_1116769B8` 多写了一个 1（0x1116… vs 0x1167…），所以 fault——真机需用 `0x4_116769B8` 重试**,◆
+RR-0068,14-realread,模拟器只读,,MCYC @+0x000,"MCYC（RGB→YC 3×3）实测：默认槽 = 0x4D,0x96,0x1D,0x1D5,0x1AB,0x80,0x80,0x195,0x1EB ⇒ 加 −512 偏置后 = **77,150,29 / −43,−85,128 / 128,−107,−21**（BT.601 系数 ×256）；活动槽 #0 存的是**有符号原值** 0xFFD5/0xFFAB/0xFF95/0xFFEB（=−43/−85/−107/−21）",◆
+RR-0069,14-realread,模拟器只读,,MCB @+0x012,"MCB（16 个 14-bit）实测：默认槽全 0；活动槽 #0 = 0x1B34,0x0E9A,0x0460,0x0460,0x1B34,0x0E9A,0x088A,0x0293,0x144A,0x088A,… ⇒ 十进制 **6964,3738,1120,1120,6964,3738,2186,659,5194,2186**，与 PhotoStyle DB `+0x44` 那 16 个常量**逐字相同** ⇒ MCB 来源 = PhotoStyle 常量块",◆
+RR-0070,14-realread,模拟器只读,,MCK @+0x046,MCK 实测：600 个 u16 中 **200 个非零，全部 = 0x0400（1024）**，按每 9 字一组、非零位于组内 0/4/8（对角）⇒ 约 66–67 个矩阵是**单位阵（Q10 的 1.0=1024）**，其余全 0；说明相机 UI 默认态只启用对角矩阵（multi-axis 未着色）,◇
+RR-0071,14-realread,模拟器只读,,MC 尾块 @+0x8B6,"MC 尾块实测：0x0FFF×4、0x3FFF×4（10/14-bit 上限）为默认槽内容；活动槽 #0 另有 0x1000,0x1000,0x016C,0x0120,0x03F0,**0x5A82**（=23170 ≈ 0.7071×32768，Q15 的 cos45°）",◇
+RR-0072,14-realread,模拟器只读,,槽位占用扫描,扫描 idx 0–8 与 0x100–0x108 的 MCK 窗口：**idx 0–7 与 0x108 有数据（各 43 非零字节），idx 8 与 0x101–0x107 为 0** ⇒ app 启动后实际初始化 8 个 per-purpose 槽 + 1 个默认槽 #0x108,◆
+RR-0073,14-realread,模拟器只读,,模拟器 S5M2X 启动,S5M2X V2.7 x27 模拟器（`/home/<user>/emufirst/boot_ui.py` + `run3.raw` + `06_compress_pr.v27x.bin`）**40 s 到 camera UI**；IRQ 表 `0x40FAAC6F0` 读回 `id=0x100000000 / flags=0x20001 / handler=0x11D5EBFB0`，与静态/真机一致 ⇒ 模拟器跑的确实是 S5M2X V2.7,◆
+SEN-0018,03-sensor-isp,R2Y 基址,0x16300000,,色彩主体：WB→CC0→TDL 3D LUT→MC/WGT→TC→CC1→GM gamma→CC2→YC→YBLEND→DRC,◆
+SEN3-0001,03-sensor-isp,WB,,R2Y WB,白平衡增益；R2Y 输入级,◇
+SEN3-0002,03-sensor-isp,CC0,,R2Y CC0,色彩校正矩阵 0,◇
+SEN3-0003,03-sensor-isp,TDL 3D LUT,,0x16300000+TDL,3D LUT/TDL 使能与参数集 A/B,◆
+SEN3-0004,03-sensor-isp,MC/WGT,,,矩阵系数/权重,◇
+SEN3-0005,03-sensor-isp,TC,,0x16302100,TC 变换；表 RAM +0x54000/+0x54800,◆
+SEN3-0006,03-sensor-isp,CC1,,,色彩校正矩阵 1,◇
+SEN3-0007,03-sensor-isp,YC,,0x16309104,RGB→YC 转换,◆
+SG-0001,36-style-gamma,style→gamma/LUT,,0x1D3C89B0,"cfg_style_byte.abs：0x1_16098408；4 writers (#1/#3/#4/#5) directly proven to land here; #2 same B block (base chain only to [x0,#0xB40], weak); 32-bit read at 0x1D3C89B0 uses low byte",◆
+SG-0002,36-style-gamma,style→gamma/LUT,,0x1D018E50,writer_strb_1：0x1D018E50；settings-apply task,◆
+SG-0003,36-style-gamma,style→gamma/LUT,,0x1D020C38,writer_strb_2：0x1D020C38；base not fully traced in timebox; same 0xAE8 byte,◇
+SG-0004,36-style-gamma,style→gamma/LUT,,0x1D02642C,writer_strb_3：0x1D02642C；argument is the style setting value (masked 0xFF),◆
+SG-0005,36-style-gamma,style→gamma/LUT,,0x1D026F3C,writer_strb_4：0x1D026F3C；writes constant 1 (force default),◆
+SG-0006,36-style-gamma,style→gamma/LUT,,0x1D028728,writer_strb_5：0x1D028728；state-gated write,◇
+SG-0007,36-style-gamma,style→gamma/LUT,,0x1D026400,setter_func：0x1D026400；primary 'display PhotoStyle' setter,◆
+SG-0008,36-style-gamma,style→gamma/LUT,,0x1CBEBBBC,"setter_callers：0x1CBEBBBC;0x1CC2D4EC;0x1CC88958；value comes from a settings slot, low byte stored",◆
+SG-0009,36-style-gamma,style→gamma/LUT,,0x1CEED9B0,writer_strw_lutcompose_A：0x1CEED9B0；LUT-composition producer path,◆
+SG-0010,36-style-gamma,style→gamma/LUT,,0x1CEEDAC8,writer_strw_lutcompose_B：0x1CEEDAC8；same function alternate exit,◆
+SG-0011,36-style-gamma,style→gamma/LUT,,0x1D3C8D84,"writer_strw_other1：0x1D3C8D84；different structure: output ctx length/percent field, NOT style",◆
+SG-0012,36-style-gamma,style→gamma/LUT,,0x1CD90A28,writer_strw_other2：0x1CD90A28；zeroes a different zoom/area struct,◆
+SG-0013,36-style-gamma,style→gamma/LUT,,0x1CEED920,compose_func：0x1CEED920；callers 0x1CEEE998 / 0x1CEED60; writes aux +0xAF4/+0xAF8/+0xAFA/+0xAFC,◆
+SG-0015,36-style-gamma,style→gamma/LUT,,0x1D19288,compose_jumptable：file 0x1D19288；decoded in REPORT,◆
+SG-0017,36-style-gamma,style→gamma/LUT,,,"compose_case_to_compact：cases 1..36；extracted from case blocks' str w?,[sp,#0x80]",◆
+SG-0018,36-style-gamma,style→gamma/LUT,,,luttype_to_compact：types 1..34；composition of the two tables above; key deliverable,◇
+SG-0021,36-style-gamma,style→gamma/LUT,,0x1D3C9F10,builder_caller_A：0x1D3C9F10 / bl 0x1D3C9F70；style slot = S+0x320,◆
+SG-0022,36-style-gamma,style→gamma/LUT,,0x1CDFC71C,builder_caller_A_up：0x1CDFC71C；S is a runtime PQ/camera context (DRAM); S+0x320 style slot,◆
+SG-0023,36-style-gamma,style→gamma/LUT,,,enum_to_compact_main：see notes；derived by equating this table with R2Y compact->LUT-id table (all 12 unique ids line up),◇
+SG-0024,36-style-gamma,style→gamma/LUT,,,"enum_to_compact_missing：enum 0,3,4,13,17,30,48；full 20-entry permutation table NOT in app",○
+SG-0025,36-style-gamma,style→gamma/LUT,,,no_20entry_array：scan app u8/u16/u32；negative result; conversion likely in UI/PTP layer or code switch,○
+SG-0026,36-style-gamma,style→gamma/LUT,,0x1D3C7790,gamma_selector：0x1D3C7790；full disasm in REPORT,◆
+SG-0027,36-style-gamma,style→gamma/LUT,,0x1D0B5D0,gamma_18table：file 0x1D0B5D0；value >=0x12 means invalid (18),◆
+SG-0028,36-style-gamma,style→gamma/LUT,,,gamma_family_counts：desc ids 9..16；from R23,◆
+SG-0029,36-style-gamma,style→gamma/LUT,,,gamma_w27_buckets：[x19+0x1F9]；family group selector,◆
+SG-0030,36-style-gamma,style→gamma/LUT,,,gamma_w4_buckets：u16 [x19+0x1B4]；second group selector,◆
+SG-0031,36-style-gamma,style→gamma/LUT,,0x1D3C9338,gamma_static_path：0x1D3C9338..0x1D3C9C34；small-id gamma path (ids 1..5),◆
+SG-0032,36-style-gamma,style→gamma/LUT,,0x1D3C9364,gamma_dynamic_path：0x1D3C9364..0x1D3C9380；actual PhotoStyle/LUT look path,◆
+SG-0033,36-style-gamma,style→gamma/LUT,,0x1D2DA300,"gamma_input_copy：0x1D2DA300；gamma inputs are per-mode record fields, not PhotoStyle enum",◆
+SG-0034,36-style-gamma,style→gamma/LUT,,0x1D3CB580,gamma_record_source：0x1D3CB580 / 0x1D2DB760；runtime mode record; no 20-style static table,◇
+SG-0038,36-style-gamma,style→gamma/LUT,,,gamma_20style_status：20 styles；blocker: gamma inputs are runtime mode-record fields,○
+SG-0042,36-style-gamma,style→gamma/LUT,,,lut_dispatch_second_table：enum:0..34；R29 table; case index=PhotoStyle enum (strong but not proven),◇
+SG-0051,36-style-gamma,style→gamma/LUT,,,lut_id1：id1 = compact1；no VIVD LUT string,◇
+SG-0052,36-style-gamma,style→gamma/LUT,,,lut_id2：id2 = compact2；no NAT LUT string,◇
+SG-0053,36-style-gamma,style→gamma/LUT,,,lut_id3：id3 = compact3；no LAND LUT string,◇
+SG-0054,36-style-gamma,style→gamma/LUT,,,lut_id4：id4 = compact4；no PORT LUT string,◇
+SG-0055,36-style-gamma,style→gamma/LUT,,,lut_id0：id0 = default；shared/neutral LUT; no single name,◆
+SG-0056,36-style-gamma,style→gamma/LUT,,,no_lut_id_name_table：scan app；id->name must be reconstructed indirectly,○
+VLOG-0002,63-vlog-chain,V-Log 端到端,,,chain.requested.order：RAW -> B2B/B2R -> LTM -> R2Y -> 3DNR/WNR -> CNR -> RSZ -> encode；与 CANON §4 / 03 §9 的 LTM/CNR 次序不一致；见 gap.order；回填(69-chain-order)：唯一链序 SEN→SRO→B2B(RAW+WNR)→B2R→LTM→TDNR→MEM→R2Y→CNR(C)→IPU→RSZ,◆
+VLOG-0003,63-vlog-chain,V-Log 端到端,,,chain.canonical.order：B2B -> B2R -> R2Y -> CNR -> 3DNR/WNR -> LTM -> RSZ -> JPEGC/VCL；块归属可证（各块独立 MMIO/eep 表）；链路次序为多报告综合，LTM 位置三份报告不一致,◇
+VLOG-0004,63-vlog-chain,V-Log 端到端,,0x16300000,chain.r2y.internal.order：R2Y: WB/CC0 -> TDL 3D LUT -> MC/WGT -> TC -> CC1 -> GM gamma -> CC2 -> YC -> YBLEND -> DRC；CC2/gamma/DRC 都是 R2Y(0x16300000) 内寄存器，必在 R2Y 输出前,◆
+VLOG-0005,63-vlog-chain,V-Log 端到端,,,chain.shared.hw：B2B/B2R/LTM/R2Y/CNR/3DNR/WNR/RSZ 为全风格共享块；V-Log 差异只由 eep_fix 表 + ctx flag 选表实现；未发现 V-Log 专属硬件块,◆
+VLOG-0006,63-vlog-chain,V-Log 端到端,,,raw.sensor：IMX410 定制版 RAW12/14；V-Log 不改变 RAW 读出；差异从 R2Y/eep 选表开始,◆
+VLOG-0007,63-vlog-chain,V-Log 端到端,,,raw.vlog.diff：未找到 B2B/B2R 按 V-Log 选择的静态参数；B2B/B2R 为 RAW/Bayer 域，预期 style 无关，但未逐参数核 flag,○
+VLOG-0008,63-vlog-chain,V-Log 端到端,,0x16200000,b2b.base：0x16200000 + unit*0x8000（2 unit）；B2BTOP/PG/PGAINP/ELF/LGM/MTX/PRCH/AKICK；559 命名寄存器/unit,◆
+VLOG-0009,63-vlog-chain,V-Log 端到端,,,b2b.vlog.params：无 V-Log 专属值（与标准风格共用）；待模拟器切 V-Log 做寄存器 diff,○
+VLOG-0010,63-vlog-chain,V-Log 端到端,,0x16220000,b2r.base：0x16220000 + pipe*0x1000（2 pipe）；AKICK/F_B2R/B2RMODE/LUTL/LUTE/LUTT；176 命名寄存器/unit,◆
+VLOG-0011,63-vlog-chain,V-Log 端到端,,,b2r.vlog.params：无 V-Log 专属值；B2R LUTL/LUTE/LUTT 与 R2Y TDL 3D LUT 不是同一单元；勿把 id7 V-Log 3D LUT 误归 B2R,◇
+VLOG-0023,63-vlog-chain,V-Log 端到端,,0x16240000,ltm.vlog.diff：未找到 LTM 表的 V-Log 专属版本；LTM 表 13 版冻结；需在模拟器/只读 live 对比 V-Log/标准风格下 LTM 0x16240000 寄存器,○
+VLOG-0034,63-vlog-chain,V-Log 端到端,,0x54000,r2y.tc.vlog：V-Log 下 TC 曲线 A=B 恒等；报告只给结论，未给反汇编；需读 +0x54000/+0x54800 或追 builder 确认,◇
+VLOG-0073,63-vlog-chain,V-Log 端到端,,,cnr.effect：ISO640: 细色结构约 0.40 (-8.0 dB)、色度时域噪声 -6.9 dB、亮度 0 dB；外部同机型真机 A/B；本机参数一致性已复核,◇
+VLOG-0091,63-vlog-chain,V-Log 端到端,,,dnr.vlog.consts：EPBLD/BLDOF0..3 = 0; POST at record +0x30；每模式常量记录 10 条（rec0=0x40B，其后 9x0x32）,◇
+VLOG-0092,63-vlog-chain,V-Log 端到端,,0xFD60,"dnr.trigger：ctx[9]=1 -> V-Log 0xFD60; else ctx[0xA]!=0 (HLG {12,19,25,34}) -> 0x10D20; else normal 0xEB40；V-Log 分支优先级高于 HLG；位掩码 0x4_0208_1000",◆
+VLOG-0096,63-vlog-chain,V-Log 端到端,,,dnr.normal.spnr：普通套常量区布局与 SPNR 位未逐字段解；普通套 SPNR0EN 是否=1 未知,○
+VLOG-0097,63-vlog-chain,V-Log 端到端,,0x162C0000,dnr.tdnr.base：TDNR 块 0x162C0000（154 命名寄存器/unit）；3DNR 时域单元；与 B2B 0x16200000 区分；TDNR 0x162C0000 不要混作 B2B,◆
+VLOG-0104,63-vlog-chain,V-Log 端到端,,0x125A2,wnr.aux：0x125A2-0x127A0 = PRO_B2B 候选（11x0x2E）; 0x129F8-0x12BA0 = 第二套键/因子（HLG 族）；字段语义未证,○
+VLOG-0108,63-vlog-chain,V-Log 端到端,,0x16420000,rsz.base：0x16420000 单实例; TOPCTL +0x0000; INCH 0x16421000; OUTCH 0x16422000; CORE_RSZ 0x16423000; CUBIC 0x16424000; CONV 0x16425000; BLEND 0x1642C000; AKICK 0x16431000/0x16432000；2035 命名寄存器,◆
+VLOG-0109,63-vlog-chain,V-Log 端到端,,,rsz.vlog.diff：未找到 V-Log 专属 RSZ 参数；RSZ 在 R2Y 之后；V-Log 的 log 编码不改变缩放几何,○
+VLOG-0110,63-vlog-chain,V-Log 端到端,,0x11F416000,enc.vcl.base：postboot3 VA = 0x11F416000 + file; VCL_* 1855 命中; 入口 0x11F9F5518；文本止于 file 0x5DF518,◆
+VLOG-0111,63-vlog-chain,V-Log 端到端,,,enc.no.mmio：postboot3 内无 0x16xxxxxx/0x1Fxxxxxx 编码器 MMIO 常量; RCM/MCE/JPEGC 名在 rtos.bin；码流经 VclRingBuffer/StcRingbuffer + ustream 包传递（§5）,◆
+VLOG-0112,63-vlog-chain,V-Log 端到端,,,enc.terminals：4K29.97 HEVC Main10 4:2:0 10-bit (143.4 Mbps); 1080p59.94 AVC High 4:2:2 All-I (187.6 Mbps); 1080p59.94 AVC High 4.2 (27.3 Mbps); 4x mono LPCM 24-bit/48k；文件终端直证；均未标注 V-Log,◆
+VLOG-0113,63-vlog-chain,V-Log 端到端,,,enc.vlog.terminal：未找到 V-Log 实拍文件终端；09f-io 0 处 V-Log 命中；缺口：需一段 V-Log 文件的元数据/画面或 EXIF/colr 证据,○
+VLOG-0114,63-vlog-chain,V-Log 端到端,,,"hist.s5m2：S5M2 V1.1 (2023-03-28) CNR=148 各向同性; V2.0 (2023-06-13) CNR=(1023,128) 强各向异性; 之后 26 版未改；S5M2X V2.1 起已是重的 4 KB（窗口在 0xDA00）",◆
+VLOG-0115,63-vlog-chain,V-Log 端到端,,,hist.s5m2x：S5M2X V2.1-V2.7 CNR V-Log 窗口逐字节相同；V2.1->V2.2 只整体 +0x200 平移；b0b59c52... 13/13,◆
+VLOG-0116,63-vlog-chain,V-Log 端到端,,0xC200,hist.freeze：0xC200-0x12C40（CNR/3DNR/WNR/YSPR）13/13 版冻结；只有 R2Y 0x12C40-0x14B94 在 V2.1->V2.2 变（30B->34B 记录）；V-Log 的 NR 参数史是“一次改重后永久冻结”,◆
+VLOG-0131,63-vlog-chain,V-Log 端到端,,,diff.ids：V-Log enum 10/11; compact 15/7; DB style id 15/7；三套索引空间不要混用,◆
+VLOG-0132,63-vlog-chain,V-Log 端到端,,,diff.tc：V-Log TC 曲线 A=B 恒等 vs 普通 A/B 两曲线；仅报告结论，未反汇编,◇
+VLOG-0134,63-vlog-chain,V-Log 端到端,,,diff.wnr：V-Log 有独立 keys/因子；ISO640 关闭，随 ISO 起来；标准风格 WNR 数值未并列，故只给机制差异,◇
+VLOG-0135,63-vlog-chain,V-Log 端到端,,,gap.order：LTM 与 R2Y/CNR/3DNR 的物理次序未统一：任务书 LTM->R2Y->3DNR->CNR；CANON 与 03 §9 为 R2Y->CNR->3DNR/WNR->LTM；三份来源互相矛盾；需一次模拟器/live trace 或寄存器写序实测,○
+VLOG-0136,63-vlog-chain,V-Log 端到端,,0x16200000,gap.wnr.position：WNR/ELF 位置冲突：44 将其归为 RAW 域（PRO_B2B/B2B ELF 候选），03 §9 列为 3DNR 之后的 WNR/IPU；任务书把 WNR 放在 3DNR 后 CNR 前；决定 WNR 在 B2B(0x16200000) 还是后端；需追 0x1_1D248624 的调用点/写寄存器,○
+VLOG-0139,63-vlog-chain,V-Log 端到端,,0x13E0,gap.r2y.vlog.const：R2Y 参数块 +0x13E0/+0x14CC/+0x14DC 的 1023/2/1024 对应哪一级未定；可能落到 NR/EG/CLPF/TC；需 IQ 块偏移->setter 逐字段,○
+VLOG-0140,63-vlog-chain,V-Log 端到端,,,gap.r2y.iq.table：49 张 R2Y gain table 逐表->EG/NR/CLPF 寄存器组未映射；V-Log 用 C 表未静态闭合；50 报告列为第一优先级,○
+VLOG-0141,63-vlog-chain,V-Log 端到端,,,gap.dnr.fields：FDWEIGHT/MVDET/BLDOF/BLDBD3/WGHTGOF/SPE0OF 名来自外部 pq_3dnr；BLDOF 方向、hw4/5、常量+0x14 逐字段未单变量验证；V-Log 记录 24 hw，表中只列 22 个,○
+VLOG-0142,63-vlog-chain,V-Log 端到端,,,gap.mode.names：ctx[0xA74] 的 6/9/0xA..0x11 对应用户可见模式名未闭合；外部也自述 unknown；不要写成 6K/4K 具体模式,○
+VLOG-0143,63-vlog-chain,V-Log 端到端,,,gap.stills：静态照片是否走 mode 0/8（绕过 4 KB V-Log CNR）未证；代码路径可能；需照片+视频单变量,○
+VLOG-0145,63-vlog-chain,V-Log 端到端,,,gap.vlog.formula：49-knot V-Log 表未拟合标准 V-Log 传输函数 y=0.241514*log10(5.6x+0.0523)+0.598206；仅用该公式做码-档换算，未做表级拟合,○
+VLOG-0146,63-vlog-chain,V-Log 端到端,,,gap.b2b.b2r：B2B/B2R 是否读 ctx[9] 未核；RAW 域预期无关,○
+VLOG-0147,63-vlog-chain,V-Log 端到端,,,gap.ltm.vlog：LTM 是否有 V-Log 专属曲线/参数未证；LTM 表 13 版冻结不代表无 style 分支,○
+VLOG-0148,63-vlog-chain,V-Log 端到端,,,gap.slider：PhotoStyle NR 滑杆是否改 CNR 4 KB 未证；静态只见 reader 读 ctx[0x1FA]/[0xA74]/[9]；菜单 NR 走 postboot1/MakeYC 路径（R353 §7.2）,○
+WGT-0001,82-r2y-wgt,R2Y WGT/TOP,,0x16300000,TOP.CNTL：0x16300000；TOP 顶层控制；语义与写者均未定位。FGRCTL/SECCTL 用同一'单比特 RMW'模式，CNTL 疑同类，但静态未见其访问器,○
+WGT-0012,82-r2y-wgt,R2Y WGT/TOP,,,WGT.W2D_prefix：W2D* = 2D Weight（2D 权重图生成）候选；替代解释：W2D = Write-2D（2D 写回/DMA 描述符）。无静态默认值可判（WGT 参数来自运行时槽结构体，见 73）,◇
+WGT-0013,82-r2y-wgt,R2Y WGT/TOP,,,WGT.semantics：WGT = 2D 权重图生成/混合（weight map / blend），不是像素 DMA、不是系数表；DMA 写回描述符为次选解释（HNUM×BPIT 可解释为 2D 传输块）；无运行期值，无法在静态内二选一，故 ◇,◇
+WGT-0014,82-r2y-wgt,R2Y WGT/TOP,,0x827D60,"R2YAPPLY.role：0x827D60 是 R2Y 参数 apply 调度器：自身不直接写任何 MMIO；ABI：x0=ctx,w1=pipe,x2=x25(固定槽#0x108结构体),x3=x26(idx槽结构体),x4=x22,x5=x20。两条路径按 pipe/槽有效标志分支",◆
+WGT-0015,82-r2y-wgt,R2Y WGT/TOP,,0x16301000,R2YAPPLY.mc：0x16301000-0x16301CAC；MC 参数块 = 结构体 +0x120 = 槽 +0x69B8（0x8DE B），与 73 报告一致,◆
+WGT-0016,82-r2y-wgt,R2Y WGT/TOP,,0x16302000,R2YAPPLY.wgt：0x16302000-0x1630201C；WGT 参数块 = 结构体 +0x9FC（x25 分支）；x26 分支未见 0x81C490 调用 ⇒ WGT 只在固定槽#0x108 路径下发,◆
+WGT-0017,82-r2y-wgt,R2Y WGT/TOP,,0x16300110,R2YAPPLY.tdl：0x16300110-0x1630011C；TDLCNTL0/1 + TDLOFST/TDLGAIN 组（4 条，0x110-0x11C 全部覆盖）,◆
+WGT-0018,82-r2y-wgt,R2Y WGT/TOP,,0x163000D8,R2YAPPLY.cc0_d8：0x163000D8；0xD8 位于 CC0 区（0x80-0x10C）；具体为 CC0K 的哪个字/影子字 ○,◇
+WGT-0019,82-r2y-wgt,R2Y WGT/TOP,,0x16300040,R2YAPPLY.wb：0x16300040-0x1630004C；落在 WB 组地址（OFST/WBGA 候选）；64 报 WB 写者=0xE892D0（镜像块冲刷），两条写入路径并存，谁最终生效 ○,◇
+WGT-0020,82-r2y-wgt,R2Y WGT/TOP,,0x16302200,R2YAPPLY.gm：0x16302200-0x1630251x；地址落 GM 曲线区（0x2200 起，15 组步长 0x80）；但 64 报 GM 主写者=0x81D6F0，本条疑为 GM 子集/第二条 apply 路径,◇
+WGT-0021,82-r2y-wgt,R2Y WGT/TOP,,0x16302E00,R2YAPPLY.cc2：0x16302E00-0x16302E48；CC2 9 条全覆盖,◆
+WGT-0022,82-r2y-wgt,R2Y WGT/TOP,,0x16302E80,R2YAPPLY.yc：0x16302E80-0x16302EA0；YC/YBLEND 6 条全覆盖,◆
+WGT-0023,82-r2y-wgt,R2Y WGT/TOP,,0x16302EC0,R2YAPPLY.drc_ocd：0x16302EC0-0x16302EC8 / 0x16303140-0x16303160；DRC 3 条 + EG-OCD 8 条,◆
+WGT-0024,82-r2y-wgt,R2Y WGT/TOP,,0x16303480,R2YAPPLY.csy：0x16303480-0x163034C8；CSY 14 条；参数结构体 +0x14 是 CSY 使能门,◆
+WGT-0025,82-r2y-wgt,R2Y WGT/TOP,,0x16302F00,R2YAPPLY.nr_eg：0x16302F00-0x16302F1C / 0x16302F40-0x163034C8；NR 0x2F00-0x2F1C + EG-SM/HW/MW/LW/DT/CMP/CRV/SLPF/CLPF 全簇；与 50/67 报一致,◆
+WGT-0026,82-r2y-wgt,R2Y WGT/TOP,,0x16301300,R2YAPPLY.unknown_mc：0x16301300 / 0x16301320 / 0x16301328；0x1300/0x1320/0x1328 落在 MCK bank 区（MCK0F 邻域）但与 73 的 MC setter 写集不同；0x117D20330 为 DRAM 参数块；语义与必要性 ○,○
+WGT-0027,82-r2y-wgt,R2Y WGT/TOP,,0x6898,R2YAPPLY.param：x26+0x000 = 槽+0x6898（参数结构体起点）；+0x008..+0xA8 被 memcpy 0xA0 到 x22；+0x0D 标志；+0x14 门；+0x48/+0x49/+0x4A；+0x58..+0x6A；+0x68/+0x69；+0x104；+0x108/+0x109；+0x110；+0x120（MC 0x8DE）；+0x125C；+0x166C；+0x1670；+0x1690；+0x16A4；+0x16B0；+0x19BC/+0x1BC0/+0x1E18（u16）；+0x25F8；+0x261C；+0x2628（0xA0 memcpy）；+0x2668；+0x26C8；+0x2700；+0x2728；+0x2730；+0x2740；+0x2754；x26 = 0x110C83000 + idx*0x9A00 + 0x6898；x25 = 固定槽 #0x108 = 0x111676898；MC 参数块 = +0x120 = 槽+0x69B8；WGT 参数块 = +0x9FC = 槽+0x7294,◆
+WNR-0022,72-wnr,WNR/ELF 结构,,0x13E00,WNR 相关曲线数组 A：eep+0x13E00..0x13E28（20 u16）；与 3DNR builder1 读取的 0x13E2A..0x13E52 相邻；语义=增益/权重斜坡（○）,◇
+WNR-0024,72-wnr,WNR/ELF 结构,,0x8114F0,WNR/ELF reader 函数：VA 0x1_1D2474F0 / file 0x8114F0（app 基址 0x1_1CA36000）；单个巨大 per-frame builder；本任务新定位（54 只解 3DNR builder）,◆
+WNR-0025,72-wnr,WNR/ELF 结构,,,reader 参数：x0=ctx（PQ 每帧参数）、x1=dest（ISP 参数块基址）、x2=out flags,◆
+WNR-0026,72-wnr,WNR/ELF 结构,,0x1D24A468,eep 基址全局：rodata 0x1D24A468 = 0x10F870000（eep 映射基址）,◆
+WNR-0027,72-wnr,WNR/ELF 结构,,0x1D24A5C0,"套/模式描述符表：rodata 0x1D24A5C0..0x1D24A618（6 组 16 B）；每 16 B = (key-array 描述符指针, eep 因子/辅助区指针) 对",◆
+WNR-0031,72-wnr,WNR/ELF 结构,,0x1D23ED70,段应用 helper：0x1D23ED70 / 0x1D23EE70 / 0x1D23EFD0；分别对应 check/apply/scale 三个变体（细分工○）,◆
+WNR-0032,72-wnr,WNR/ELF 结构,,0x1D2629B0,插值器：0x1D2629B0；与 3DNR 共用,◆
+WNR-0033,72-wnr,WNR/ELF 结构,,,"套选择：ctx[9]=VLog, ctx[0xA]=HLG；style∈{15,16} 增益键-0x100",◆
+WNR-0034,72-wnr,WNR/ELF 结构,,,WNR 失效门：ctx[0xA70]!=0 或 ctx[0xA71]!=0 → 跳过；ctx[0x10]>0x14 走另一支；0xA70/0xA71 语义未证（○）,◇
+WNR-0035,72-wnr,WNR/ELF 结构,,0x1D248578,全局因子应用点：0x1D248578..0x1D2485F0；12 个值 = hw0-5 + hw7-11 + hw14,◆
+WNR-0036,72-wnr,WNR/ELF 结构,,0x1D248624,"level 全 0 关闭：0x1D248624: str wzr,[x20,#0x34]；44 记 0x1D248624 的“level 和=0 时关闭”即此处",◆
+WNR-0037,72-wnr,WNR/ELF 结构,,,WNR 写入块基址：dest+0x768（dest = 每帧 ISP 参数缓冲，函数第二参数）；同一函数还写 dest+0x900/0x12E8 等其他子块（ELF/IPU 等，○）,◆
+WNR-0038,72-wnr,WNR/ELF 结构,,,WNR 块 +0x34：4 B（level 关闭时清零）；= 使能/控制字（低 1~2 B）,◇
+WNR-0039,72-wnr,WNR/ELF 结构,,0x125D0,WNR 块 +0x7C..+0x9C：17×u16，来自 eep+0x125D0..0x125E0；辅助块每模式常量尾（语义○）,◆
+WNR-0040,72-wnr,WNR/ELF 结构,,,WNR 块 +0x9E..+0xBC：12×u16 系数 = 成对 level 乘积/夹紧；由 12 个 level 生成 WNR 的“协方差/矩阵”系数（具体数学○）,◆
+WNR-0041,72-wnr,WNR/ELF 结构,,,WNR 相关 ELF 子块：dest+0x900..0x938（另一子块）；同一函数先建 ELF 块；与 WNR 块相邻，间接支持“WNR/ELF 共享记录”,◇
+WNR-0042,72-wnr,WNR/ELF 结构,,0x1620,WNR 无直接 MMIO：builder 内无 ldr/str 到 0x1620_xxxx 等寄存器区；⇒ WNR 参数先落入 per-frame 参数块，由后续 task 搬到 IPU/ISP；消费者未在时间盒内定位,◆
+WNR-0043,72-wnr,WNR/ELF 结构,,,WNR 域归属：○ 未定；倾向 RAW（ELF/B2B）；必须找到 dest+0x768 的消费者（寄存器写循环）才能定 RAW/YUV；当前只有间接证据,○
+WNR-0044,72-wnr,WNR/ELF 结构,,0x7FABA0,3DNR builder #2 地址：VA 0x1_1D230BA0 / file 0x7FABA0（不是 0x7F7BA0）；任务书的 file 0x7F7BA0 是笔误；0x7FABA0 = 0x1D230BA0-0x1CA36000,◆
+WNR-0045,72-wnr,WNR/ELF 结构,,0x1D22D6A0,"builder2 入口动作：strb wzr,[x1,#9]; bl 0x1D22D6A0（builder #1）；builder2 每帧先调 builder1 填公共部分",◆
+WNR-0046,72-wnr,WNR/ELF 结构,,,builder2 输入：x0=ctx、x1=dest、x2=scratch；读 ctx[9]/[0xA]/[0x1FA]/[8]/[0xA74]；与 builder1 同一 ctx 结构,◆
+WNR-0047,72-wnr,WNR/ELF 结构,,,"builder2 模式分发：mode=ctx[0xA74] ∈ {6,9,A..F,10,11}，每模式走独立分支；与 54 的 mode→表一致",◆
+WNR-0048,72-wnr,WNR/ELF 结构,,0x10B0E,dest+0xAB 写入：u8 = low byte( eep[per-mode const +0x12] )；const = 0xFB5A/0x10B0E/0x11ACE 等每模式常量记录（rec0 长 0x40，其后 0x32 步长）,◆
+WNR-0049,72-wnr,WNR/ELF 结构,,,"dest+0xAB 取值：9 个模式 {6,9,A..F,10,11} → 0x38；default 模式 → 0x00；0x38=56 是每模式常量记录里的固定字段（+0x12），不是拍照/视频区分；语义疑为 POST/EPBLD 类常量（○）",◆
+WNR-0050,72-wnr,WNR/ELF 结构,,,段 B（第一轮）输出：dest+0xB2..0xB4、0xB5..0xB7、0xB8..0xBA（各 3 个相同 u8）；8-bit 系数三元组；来自 B 段 4 hw 的插值（与 54 段B hw12-15 对应）,◆
+WNR-0051,72-wnr,WNR/ELF 结构,,0xF000,段 B 辅助 u16：dest+0xAC..0xB1（3×u16，默认 0xF000）；疑为 B 段 3 个 16-bit 偏移,◇
+WNR-0052,72-wnr,WNR/ELF 结构,,,dest+0xAA：恒 0；使能/状态字节（○）,◇
+WNR-0053,72-wnr,WNR/ELF 结构,,0x1D2311D8,段 C（第二轮）：dest+0xBC..0xF4；由 C 段 8 hw 插值生成；中间有斜率/差分计算（0x1D2311D8 起）,◆
+WNR-0054,72-wnr,WNR/ELF 结构,,,dest+0xF0：u16=0（部分模式）,◇
+WNR-0055,72-wnr,WNR/ELF 结构,,,dest+0x108：u8 = eep const+0x16 的字节（部分模式）,◇
+WNR-0056,72-wnr,WNR/ELF 结构,,0xCA6B1B0B,dest+0x10C..0x118：4×u32 常量（0xCA6B1B0B/0x4AF0F22A/0x45D58DFA/0x88B6…）；疑为 ISP 参数块校验 magic/版本戳；语义未证,○
+WNR-0057,72-wnr,WNR/ELF 结构,,,builder1 写入范围：dest+0x0E(FMDEN)、0x22–0x31、0x36–0x42、0x44–0x5D、0x64、0x68–0x98、0xA0–0xA3；= 选套/增益/段A/常量头/FMDEN,◆
+WNR-0058,72-wnr,WNR/ELF 结构,,,builder2 写入范围：dest+0xAA、0xAB、0xAC–0xBA、0xBC–0xF4、0x108–0x118；= 段B/C + 每模式常量,◆
+WNR-0059,72-wnr,WNR/ELF 结构,,,分工结论：builder1 = 套选择(普通/VLog/HLG)+FMDEN+段A+常量头；builder2 = 段B/C+dest+0xAB+每模式字节,◆
+WNR-0063,72-wnr,WNR/ELF 结构,,,前置块解释：普通套 photo(mode 6/9) 常量记录的“前段/尾段”：+0x30..+0x38 是 builder1 直接拷贝的字段；更保守说法：0xFB1E 是普通套第一常量记录之前的 60 B 固定头，只有末尾 10 B 被 mode6/9 直接读；其余字段读者○,◇
+WNR-0065,72-wnr,WNR/ELF 结构,,,"普通记录头字段：rec+0x00(u16)→dest+0x36；rec+0x02..+0x08(7B)→dest+0x3E..0x41,0x4F..0x51；字段名 ○（EPBLD/BLDOF0..3/SPNR 的候选，54 §5）",◆
+WNR-0070,72-wnr,WNR/ELF 结构,,0xFB1E,与 44 的差异：44 记“0xFB1E–0xFB5A 60 B 前置块、常量约从 0xFB5A 起”；旧记录不再悬空,◆
+XCOL-0002,106-cross-color,跨机型色彩对照,,,meta|method：byte-exact search of reference tables in each decompressed app + component SHA-256 + capstone mnemonic homology；no emulator; no camera; no firmware write,◆
+XCOL-0003,106-cross-color,跨机型色彩对照,,0x1CA36000,meta|address_convention：file = offset inside decompressed app; S5M2X VA = file + 0x1CA36000；all addresses in this CSV are app file offsets unless labelled sha,◆
+XCOL-0004,106-cross-color,跨机型色彩对照,,,meta|readonly：static only；no upload; no changes to master_rows.csv or existing files,◆
+XCOL-0005,106-cross-color,跨机型色彩对照,,,meta|date：2026-12-07,◆
+XCOL-0020,106-cross-color,跨机型色彩对照,,,"LUT|resource_lut2：8,781,824 B; sha256[:16]=6217bc4155fa384f；identical in S5M2X/S5M2 V3.1+/G9M2/S1R2/S9; S5M2 V1.1-V2.3 does not ship this file (component list change)",◆
+XCOL-0021,106-cross-color,跨机型色彩对照,,,"LUT|resource_lut：2,228,224 B; sha256[:16]=7b15c3f99be0c5f9；identical in S5M2X/S5M2 V3.1+/G9M2/S1R2/S9",◆
+MISC-0110,09m-misc,LUT 解析器,0x1E8F978,,"app 内 "".cube"" 解析字符串 ""LUT_3D_SIZE"" @0x1E8F978；同段还有 DOMAIN_MIN/DOMAIN_MAX 与 ""%*15s %4u""/""%4u %4u"" 解析格式",◆
+MISC-0111,09m-misc,LUT 解析器,0x14E7ED8,,"app 内 ""#LUMIXPHOTOSTYLE"" 与 ""LUT_3D_SIZE"" 出现在同一块 @0x14E7ED8：支持 LUMIX Photo Style 与 3D LUT 的导入/导出文本格式",◆
+MISC-0112,09m-misc,LUT 解析器,0x1CA8203,,"app 内 ""3D-LUT is not Enable!"" 日志 @0x1CA8203：LUT 使能位检查在 app 的 ISP/色彩调试路径",◆
+MISC-0113,09m-misc,LUT 硬件,0x1CA8368,,app 内相邻字符串 LUTL/LUTE/LUTT @0x1CA8368：显示/ISP 侧 LUT 硬件单元名（B2R 段）,◇
+MISC-0114,09m-misc,LUT 消费者,,,未定位：把 lut_data/lut2_data 槽读进 LUT 硬件/解析 .cube 的具体函数；字符串与槽容量已证明实现存在于 app，但加密边界已打开后的函数级 xref 尚未完成；审计注记：维持 ○：lut_data/lut2_data → LUT 硬件的函数级 xref 未完成，是真实 gap 行,○
+SEN-0019,03-sensor-isp,CCYC 权重,0x163000D8,,77/150/29 = 0x4D/0x96/0x1D,◆
+SEN-0020,03-sensor-isp,R2YMODE,0x16309054,,TDL 模式/位置；bit4/5 控件,◆
+SEN-0021,03-sensor-isp,TCCTL,0x16302100,,TC 控制；表 RAM +0x54000/+0x54800；builder 0x1_1D3C71D0,◆
+SEN-0022,03-sensor-isp,GMCTL,0x16302220,,"live 0xD1=(en=1,field=13,Yb 独立表=0)",◆
+SEN-0023,03-sensor-isp,GMAL X/Y,0x16302480,,gamma X/Y 表；GMYB Y @0x16302C80；setter 0x1_1D2536F0,◆
+SEN-0024,03-sensor-isp,CC2CTL,0x16302E00,,CC2 控制（2 bit DP=0）；CC2K @+0x04；writer 0x1_1DADE440,◆
+SEN-0025,03-sensor-isp,YBLEND,0x16302EA0,,Yb 混合；eep_fix+0x144AC=32,◆
+SEN-0026,03-sensor-isp,DRCCTL,0x16302EC0,,动态范围压缩控制；setter 0x1_1DADDFD0,◆
+SEN3-0008,03-sensor-isp,CNR 亮度,,,"亮度色度降噪；CNR=(1023,128)",◆
+SEN3-0009,03-sensor-isp,3DNR,,,时域降噪；参数 eep_fix 0xC200–0x13200,◆
+SEN3-0010,03-sensor-isp,WNR,,,原始域降噪/ELF；参数同块,◆
+SEN-0027,03-sensor-isp,LTM 基址,0x16240000,,局部色调映射外围块；RBK/MAP/LTM calc 0x1_1D23B650/0x1_1D23B0E0,◆
+SEN-0028,03-sensor-isp,LTM 表,0x135860,,LTM 输出 knee 257×u16 @rtos+0x135860（VA 0x1_0FA5B860）；R2Y deknee @+0x135230（VA 0x1_0FA5B230）；LTM YLOG 512×u32 @+0x135A90（VA 0x1_0FA5BA90，副本 +0x1362A0/VA 0x1_0FA5C2A0）；MAP YLOG A/B @+0x136AB0/+0x136EC0（VA 0x1_0FA5CAB0/0x1_0FA5CEC0；不是 +0x135AB0/+0x135EC0）,◆
+SEN3-0011,03-sensor-isp,RSZ,,,重采样/缩放,◇
+SEN3-0012,03-sensor-isp,IPU,,,图像处理单元（合成/几何）,◇
+SEN3-0013,03-sensor-isp,JPEGC,,,JPEG 编码器；RAW 预览也走它,◆
+SEN-0034,03-sensor-isp,B2B/B2R,,,Bayer→Bayer（B2B0/1）、Bayer→RGB（B2R0/1）；任务入口 0x11D42D050/0x11D4385D0,◆
+SEN-0035,03-sensor-isp,JPEGC,,,JPEG 编解码任务入口 0x11D4ECAE0 pri13；RAW 时仍走 JPEG 生成内嵌预览,◆
+SEN4-0252,09o-sensor,ISP 分级寄存器,,R2Y_BASE,R2Y 色彩处理块基址 0x16300000：WB→CC0→TDL 3D LUT→MC/WGT→TC→CC1→GM gamma→CC2→YC→YBLEND→DRC 全部在此窗口；isp 侧逐级寄存器见下 12 行,◆
+SEN4-0253,09o-sensor,ISP 分级寄存器,,CCYC 0x163000D8,YC 矩阵权重：Yb=77/150/29·RGB（9-bit halves 54/184/18 /256 的另一组表述）；WB/CC0 之后的亮度分量入口,◆
+SEN4-0254,09o-sensor,ISP 分级寄存器,,R2YMODE 0x16309054,R2Y 模式寄存器：bit[9:8] 由 eep_fix+0x17B28=2 选择 TDL 位置；bit4/5 控 MC/WGT（当前 0=关）,◆
+SEN4-0255,09o-sensor,ISP 分级寄存器,,TCCTL 0x16302100,TC（tone control）：A/B 两条 1024 节点记录合成 T=B⁻¹∘A；V-Log 下 A=B ⇒ 恒等；表 RAM 在 +0x54000/+0x54800,◆
+SEN4-0256,09o-sensor,ISP 分级寄存器,,GMCTL 0x16302220,GM gamma 控制：en=1、field=13、Yb 独立表=0；49 节点 X/Y 表在 0x16302480/0x16302C80，节点间纯线性插值,◆
+SEN4-0257,09o-sensor,ISP 分级寄存器,,GMAL（X/Y） 0x16302480,gamma 曲线表：X[49] 在 GMAL、Y[49] 在 GMYB；setter 0x1_1D2536F0 读 X/Y 写斜率；V-Log 记录 0x1_1E748A30（file 0x1D12A30）,◆
+SEN4-0258,09o-sensor,ISP 分级寄存器,,CC2CTL 0x16302E00,CC2（10-bit 色彩矩阵）：9 组 s16×9 /512，行和 512；CC2 没有使能位，CC2CTL 只是小数点，所以 V-Log id7 矩阵永在,◆
+SEN4-0259,09o-sensor,ISP 分级寄存器,,YBLEND 0x16302EA0,YBLEND：Yb 分量混合权重；live 0x2000 表示 Y 记录 100% 走 Yb 支路；eep_fix+0x144AC=32（直读复核）,◆
+SEN4-0260,09o-sensor,ISP 分级寄存器,,DRCCTL 0x16302EC0,"DRC（动态范围压缩）：三档 Luminance Level 参数 (0,0x100,0x3FF)/(0x40,0xDC,0x3AC)/(0x40,0xF0,0x3FF)；与 LTM 配合压暗部/高光",◆
+SEN4-0261,09o-sensor,ISP 分级寄存器,,LTM_BASE 0x16240000,LTM（局部色调映射）块基址 0x16240000：用 7 节点曲线 + YLOG/MAP 表做局部压缩；i.Dynamic 改 eep_fix+0x17D22/0x17D30 的曲线,◆
+SEN4-0262,09o-sensor,ISP 分级寄存器,0x135230,R2Y deknee（RTOS）,R2Y deknee 表：RTOS program 内 +0x135230（VA 0x1_0FA5B230 = RTOS 基址 0x1_0F926000 + 偏移），257×u16，12-bit→14-bit 展开；与 LTM knee 不互逆是暗部色带来源,◆
+SEN4-0263,09o-sensor,ISP 分级寄存器,0x135860,LTM 输出 knee（RTOS）,LTM 输出 knee 表：+0x135860 / VA 0x1_0FA5B860，257×u16，14-bit→12-bit 压缩；与 R2Y deknee 不是精确互逆（色带来源之一，152/190）,◆
+SEN4-0264,09o-sensor,ISP 分级寄存器,0x135A90,LTM YLOG（RTOS）,LTM YLOG 表：512×u32 对数映射（binary 直读 0/17984/23200/…/68112，与 5678·log2(i+0.124)+17030 吻合）；program 里有两份同内容副本（+0x135A90 与 +0x1362A0，236-g §4.2/§8.2 各写一份，导致其偏移与 VA 列不一致）；MAP YLOG A/B @file 0x136AB0/0x136EC0 = VA 0x1_0FA5CAB0/0x1_0FA5CEC0,◆
+SEN4-0265,09o-sensor,ISP 降噪与 LUT,0xD800,CNR_WINDOW,CNR（色度降噪）4 KB 参数窗口：eep_fix 0xD800–0xE800；主表 7 条×0x8E、per-mode 9 张×7 条×0x2C、固定记录 52 半字、H 系数 k@0xE71E、9 条开关@0xE720（190 分区）,◆
+SEN4-0266,09o-sensor,ISP 降噪与 LUT,0xE71E,CNR_H_COEF,CNR 的 H 系数 k=eep_fix[0xE71E]=128：主表 MCCTHV 1023/768/512/256 → H 侧 128/96/64/32；LCCTHV 1023/480/120/60 → 128/60/15/8；V2.0 起强各向异性（1.02 时 k=1024 各向同性）,◆
+SEN4-0267,09o-sensor,ISP 降噪与 LUT,0xD800,CNR main record,CNR 主记录（V-Log，直读复核）：增益键 683；中频亮度/色度阈值 1023/768/512/256；低频亮度/色度阈值 1023/480/120/60；与普通风格（512 384 256 128 / 400 160 40 20）差 2.0–3.0 倍,◆
+SEN4-0268,09o-sensor,ISP 降噪与 LUT,0x801C10,CNR reader 0x1_1D237C10,CNR 唯一读者 0x1_1D237C10（954 条指令）：按增益键/模式/V-Log flag 选表、插值，把 10-bit 阈值写进 ISP；所有 11 个表基址都只被它引用一次,◆
+SEN4-0269,09o-sensor,ISP 降噪与 LUT,0x10A0680,,原 register 字段实为 file 0x10A0680；TDL（3D LUT）setter 0x1_1DAD6680：写 TDLCNTL0/OFST/GAIN；TDL enable=eep_fix+0x17B20=1，参数集 A=0x1000/0x3C/0x4445、B=0x0000/0x40/0x4000，模式位 +0x17B28=2（直读复核）,◆
+SEN4-0270,09o-sensor,ISP 降噪与 LUT,0x827BD0,3D_LUT_PTR_TABLE,3D LUT 指针表 file 0x827BD0 / VA 0x1_1D25DBD0：36×u64 = 12 组内置 17³ LUT×3 平面（156 勘误；236-g 正文的 0x827C40/18 组是错的）；id7=V-Log，三平面首地址 0x11E966520,◆
+SEN4-0271,09o-sensor,ISP 降噪与 LUT,0x1F30520,VLOG_3D_LUT,V-Log 3D LUT（id7）三平面：每平面 4913×4=0x4CC4 B、值域 0..2²¹−1；S5M2X V2.1/V2.6/V2.7 逐字节相同（152）,◆
+SEN4-0272,09o-sensor,ISP 降噪与 LUT,0x1D12A30,VLOG_GAMMA_RECORD,V-Log gamma 记录（0xD0 B）：X[49] 自 0 到 16383、Y[49] 自 0 到 771；节点间纯线性（GMCTL bit0=1、斜率 R=0）；三版本逐字节相同（sha 前缀 f36a5875）,◆
+SEN4-0273,09o-sensor,ISP 降噪与 LUT,0x1D13800,PHOTO_STYLE_RECORDS,Photo Style 记录：20 条×0x424 B；+0x00 CC0、+0x400/+0x412 两组 CC2 矩阵（s16×9、行和 512）；id7/id15 V-Log 矩阵直读复核；三版本相同（sha 前缀 10d92ac4）,◆
+SEN4-0274,09o-sensor,ISP 降噪与 LUT,,ISP_STAGE_TASKS,ISP 分级与 RTOS 任务映射：黑电平/坏点 SEN/B2B；去马赛克 B2R；色彩 R2Y；色度降噪 CNR；时域 TDNR；亮度/锐化 IPU；局部映射 LTM；编码 JPEGC/VCL——每级参数来源不同（eep_fix/RTOS 表/app 表）,◆
+SEN4-0275,09o-sensor,ISP 降噪与 LUT,,版本冻结,核心影像管线 13 版逐字节冻结（CNR/3DNR/WNR/YSPR/LUT/CC2/knee/RCG/V-Log）；只有三处动过；eep_fix 0xC200–0x13200 是 ISP 降噪参数块，2.1→2.6 平移 +0x200、2.6→2.7 未动,◆
+ISP-8030,443-deep-data/04-isp,B2B 子块,,LGM,LGM 子块：105 reg = TRG/CTL+SEED[4]+BX[25]+BY[25]+BR[49]（BR 49=7×7 增益，BX/BY 5×5 坐标）,◇
+ISP-8031,443-deep-data/04-isp,B2B 子块,,MTX,MTX 子块：4×4=16 个 32-bit 系数 + 64-bit clip；定点格式未证,◇
+ISP-8032,443-deep-data/04-isp,B2B 子块,,PWCH,PWCH 每通道 21 reg，含 8×u64 写地址（4A+4B）与 PWLSIZE/PWDW,◆
+ISP-8043,443-deep-data/04-isp,R2Y MC,0x823DF0,0x16301080,MCK 由 0x823DF0 用 Q31 双路插值 v=(T1·w7+T2·w5+0x40000000)>>31 生成，落 600 个 32-bit 寄存器（24 bank×25）,◆
+ISP-8044,443-deep-data/04-isp,R2Y MC,,MC 626=26+600,MC 组 626 reg = 26 个 header（MCRC 等）+600 MCK；24 bank=12 字母×2 idx,◆
+ISP-8045,443-deep-data/04-isp,R2Y MC 边界,,非平凡系数 0,边界：静态表全单位阵、eep/12 份 dump 无 12-bit 非平凡系数 ⇒ “非平凡 MC 系数不存在于静态工件”；运行期 120 矩阵在 DRAM 槽未读,◆
+ISP-8050,443-deep-data/04-isp,R2Y 色彩,0x20C,0x03020100,ISP 0x16000024 与 DISP ch0+0x20C 同值 0x03020100 的硬连线常量（DISP 72 槽研究结论；ISP 侧为 SENTOP 旁证）,◇
+ISP-8090,443-deep-data/04-isp,LTM 曲线,0x107AF00,0x16A48000,LTM de-knee 257×u16 表由 Set_Deknee_Table(0x107AF00) CPU 直写 0x16A40000+pipe*0x10000+0x8000+bank*0x400，写前后 hold LSRAMEN bit12,◆
+ISP-8091,443-deep-data/04-isp,LTM 曲线,0x107B170,0x16A49000,LTM knee 表由 Set_Knee_Table(0x107B170) 写 0x16A40000+...+0x9000+bank*0x400，hold LSRAMEN bit13,◆
+ISP-8094,443-deep-data/04-isp,LTM 曲线,,0x17D22/0x17D30,边界：eep 7/4 节点→BLD/CG(12/8 knot) 重采样函数在 app/rtos/postboot 全 0 命中 ⇒ 落点 ○,◆
+ISP-8095,443-deep-data/04-isp,LTM 曲线,,BLD/CG,LTM 曲线型寄存器：BLD 三段(BLDOF/BLDGA/BLDBD[0..5]) 12 knot、CG(CGOF/CGGA/CGBD[0..3]) 8 knot；每 reg 打包 2×13bit,◇
+ISP-8100,443-deep-data/04-isp,RSZ,,2035,IO_RSZ 2035 reg；INCH 18/ch、OUTCH 20/ch、CORE 14/ch、CUBIC 67/ch、CONV 230/ch、BLEND 295、AKICK 15/ch,◆
+ISP-8101,443-deep-data/04-isp,RSZ,0x10B3FB4,0x1642xxxx,"RSZ 访问器写点实例：ldr w0,[x21,x20] → orr #1 → str（单比特 RMW）",◆
+ISP-8102,443-deep-data/04-isp,TDNR,,0x162C0000,TDNR base 0x162C0000（E22）；154 reg = 帧缓存 15 + 混合 48 + 其余；app 直接 MMIO 写 0 条,◇
+ISP-8103,443-deep-data/04-isp,ISP 链序,,唯一链序,SEN→SRO→B2B→B2R→LTM→TDNR→MEM→R2Y→CNR→[IPU]→RSZ→编码（E69）,◇
+ISP-8104,443-deep-data/04-isp,pipe 选择,,1PIPE/2PIPE,pipe 数由 prefab usecase 档决定，只落 SRO→B2B / SEN→TDNR 前段；单 pipe 主链用实例 1,◇

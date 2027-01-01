@@ -1,0 +1,5 @@
+app_svc_insn_count=5 sites=[(28363708, 3744), (29552944, 3744), (31408920, 3808), (33886816, 48415), (33945308, 32344)]
+app_BL_into_rtos_targets=0 sites=0
+app_BL_total_sites=243142 unique_targets=38809
+app_BL_to_DD_PMU_On=0xaf38b0
+note: SVC #6 站全部在 RTOS 镜像内；app 任务通过 rtos 内的 T-Kernel API 桩调用

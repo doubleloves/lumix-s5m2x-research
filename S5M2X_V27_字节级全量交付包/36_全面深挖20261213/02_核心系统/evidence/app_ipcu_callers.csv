@@ -1,0 +1,4 @@
+api,func_file,site_file,site_va
+DD_IPCU_Ctrl,0xaf2a80,0xab69b4,0x11d4ec9b4
+DD_IPCU_Start,0xaf2e40,0xab69c0,0x11d4ec9c0
+DD_IPCU_Recv_Ack,0xaf3240,0xab68c0,0x11d4ec8c0

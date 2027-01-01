@@ -1,0 +1,352 @@
+# e5: network services (init chain / lighttpd / cam.fcgi / certs / wifi / dhcp / rtsp / dlna)
+## S10-ifup / netstart key lines
+work/unpacked/rootfs0/tree/etc/init.d/S10-ifup:8:# activate "nwa" process
+work/unpacked/rootfs0/tree/etc/init.d/S10-ifup:9:./nwa&
+work/unpacked/rootfs0/tree/etc/init.d/netstart:6:mount -t squashfs -n -r /dev/mtdblock1 /mnt/rfs2
+work/unpacked/rootfs0/tree/etc/init.d/netstart:9:/etc/init.d/wlan_setting
+work/unpacked/rootfs0/tree/etc/init.d/netstart:12:/etc/init.d/bt_setting
+work/unpacked/rootfs0/tree/etc/init.d/netstart:23:./net&
+
+## nwa strings: services it starts
+101:/etc/init.d/netstart
+102:/etc/init.d/usbdevstart
+104:/etc/init.d/usbhostinit
+106:modprobe pvc_eepromdrv
+108:/etc/init.d/mediastart
+109:/dev/exmem
+110:echo freeze > /sys/power/state
+114:usbd
+115:/etc/init.d/usbhostterm
+116:btproperty
+117:echo -n mem > /sys/power/state
+121:/etc/init.d/wifidonglestart %s
+124:/etc/init.d/mfgdevstop
+125:/etc/init.d/wifidonglestop %s
+
+## libnetutil config endpoints + http/rtsp port files
+51:NETUTIL_GetHttpdPort
+52:NETUTIL_SetRtspPort
+55:NETUTIL_SetInitStreamType
+56:NETUTIL_GetInitStreamType
+57:NETUTIL_GetString_wifidevstart
+113:NETUTIL_SetLvClientType
+114:NETUTIL_GetLvClientType
+163:/tmp/NETUTIL_Config_ModelInfo
+164:/tmp/NETUTIL_Config_UseLan
+165:/tmp/NETUTIL_Config_UseWifi
+166:/tmp/NETUTIL_Config_Version
+167:/tmp/NETUTIL_Config_Destination
+168:/tmp/NETUTIL_Config_ServiceMode
+169:/tmp/NETUTIL_Config_RSSI_LVL0
+170:/tmp/NETUTIL_Config_RSSI_LVL1
+171:/tmp/NETUTIL_Config_RSSI_LVL2
+172:/tmp/NETUTIL_Config_RSSI_LVL3
+173:/tmp/NETUTIL_Config_RSSI_LVL4
+174:/tmp/NETUTIL_Config_VideoSystem
+175:/tmp/NETUTIL_Config_ModelNumber
+181:/tmp/NETUTIL_Config_MediaKind
+183:/tmp/NETUTIL_Config_UseWifiDongle
+273:/var/lighttpd_port.conf
+274:/tmp/NETUTIL_Config_RtspdPort
+275:/tmp/NETUTIL_Config_InitStreamType
+276:/etc/init.d/wifidevstart
+282:/etc/init.d/netdevstart %s %s %s %s %d %d
+299:/tmp/NETUTIL_USB_Tethering_Is_Connected
+346:echo 0 > /dev/wmtWifi
+347:echo 1 > /dev/wmtWifi
+348:echo STA > /dev/wmtWifi
+349:echo AP > /dev/wmtWifi
+351:/etc/init.d/wait_if_up wlan0
+354:openssl x509 -fingerprint -sha256 -noout -in %s > /tmp/pem_info.txt
+355:/tmp/pem_info.txt
+357:/tmp/NETUTIL_Config_LvClientType
+
+## lighttpd plain conf: port/docroot/cam.cgi (lines)
+14:server.modules              = (
+40:#server.document-root        = "/srv/www/htdocs/"
+41:server.document-root        = "/etc/www/"
+48:cgi.assign = ( ".cgi" => "", "aw_cam" => "", "aw_ptz" => "" )
+125:server.tag                 = "Panasonic"
+150:#server.port                = 81
+160:server.pid-file            = "/var/run/lighttpd.pid"
+224:fastcgi.server = (
+225:    "/cam.cgi" => (
+227:            "socket" => "/tmp/cam.fcgi.socket",
+229:            "bin-path" => "/etc/www/cam.fcgi",
+238:#cgi.assign                 = ( ".pl"  => "/usr/bin/perl",
+339:$HTTP["request-method"] == "OPTIONS"{
+
+## lighttpd_ssl.conf: 443 + pem + TLS/cipher
+227:            "socket" => "/tmp/cam.fcgi.socket",
+244:#ssl.pemfile                = "/etc/ssl/private/lighttpd.pem"
+246:server.modules += ("mod_openssl")
+247:$SERVER["socket"] == ":443" {
+249:    ssl.pemfile                 = "/tmp/server.pem"
+250:    ssl.use-tlsv1="disable"
+251:    ssl.use-tlsv1.1="disable"
+252:    ssl.use-sslv2="disable"
+253:    ssl.use-sslv3="disable"
+254:    ssl.cipher-list = "ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-GCM-SHA384:DHE-RSA-AES128-GCM-SHA256:DHE-DSS-AES128-GCM-SHA256:kEDH+AESGCM:ECDHE-RSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA256:ECDHE-ECDSA-AES128-SHA:ECDHE-RSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-ECDSA-AES256-SHA:DHE-RSA-AES128-SHA256:DHE-DSS-AES128-SHA256:DHE-RSA-AES256-SHA256:DHE-DSS-AES256-SHA:!aNULL:!eNULL:!EXPORT:!DES:!RC4:!3DES:!MD5:!PSK"
+255:    ssl.honor-cipher-order="enable"
+
+## lighttpd_json_ssl.conf: endpoint count + 443 + stream
+44:#alias.url += ( "/root/" => "/")
+224:fastcgi.server = (
+225:     "/auth" => (
+227:            "socket" => "/tmp/cam.fcgi.socket",
+235:     "/media/gallery/current-sd" => (
+237:            "socket" => "/tmp/cam.fcgi.socket",
+245:     "/media/gallery/count" => (
+247:            "socket" => "/tmp/cam.fcgi.socket",
+255:     "/media/gallery/info" => (
+257:            "socket" => "/tmp/cam.fcgi.socket",
+265:     "/media/burst/info" => (
+267:            "socket" => "/tmp/cam.fcgi.socket",
+275:     "/media/gallery/thumbnail" => (
+277:            "socket" => "/tmp/cam.fcgi.socket",
+285:     "/media/image" => (
+287:            "socket" => "/tmp/cam.fcgi.socket",
+295:     "/lut/info" => (
+297:            "socket" => "/tmp/cam.fcgi.socket",
+305:     "/lut/file" => (
+307:            "socket" => "/tmp/cam.fcgi.socket",
+json_ssl endpoint strings count: 497
+json_ssl root paths:
+"/asdhas/"
+"/auth"
+"/auto-transfer/get-content-info"
+"/buggy/"
+"/etc/www/"
+"/firmware/abort-send"
+"/firmware/send"
+"/firmware/send-prepare"
+"/flow/assist/setSwitch"
+"/flow/device/number"
+"/flow/lens/information"
+"/flow/playback/ctrl"
+"/flow/playback/position"
+"/flow/playback/ready"
+"/flow/playback/start"
+"/flow/record/info"
+"/flow/sdCard/status"
+"/flow/status/setValue"
+"/flow/xml/control"
+"/flow/xml/send"
+"/flow/xml/start"
+"/frame/ctrl-edit"
+"/frame/start-edit"
+"/htdocs/"
+"/lut/abort-send"
+"/lut/delete"
+"/lut/file"
+"/lut/info"
+"/lut/rearrange"
+"/lut/rename"
+"/lut/send"
+"/lut/send-prepare"
+"/media/burst/info"
+"/media/gallery/count"
+"/media/gallery/current-sd"
+"/media/gallery/info"
+"/media/gallery/thumbnail"
+"/media/image"
+"/media/transfer/count"
+"/media/transfer/info"
+"/media/transfer/notify"
+"/preview/get-preview-state"
+"/preview/pause"
+"/preview/resume"
+"/preview/scene-setting"
+"/preview/seek"
+"/preview/start"
+"/preview/stop"
+"/remote/camcmd"
+"/remote/camctrl"
+"/remote/get-lvport"
+"/remote/get-setting"
+"/remote/get-state"
+"/remote/set-setting"
+"/remote/start-stream"
+"/remote/stop-stream"
+"/root/"
+"/server-config"
+"/server-status"
+"/srv/www/errors/status-"
+
+## cam.fcgi: socket/locks/exmem/headers/paths
+54:SERVER_NAME
+55:SERVER_PORT
+56:HTTP_REFERER
+70:/tmp/unix_sockstream_psm_cgi
+71:X-Frame-Options: deny
+72:X-XSS-Protection: 1; mode=block
+73:X-Content-Type-Options: nosniff
+74:Content-Type: xml
+75:X-LIGHTTPD-send-file: %s
+76:/tmp/camcgi1.lock
+77:/tmp/camcgi2.lock
+78:/dev/exmem
+88:Content-Type: text/xml
+90:<camrply><result>err_critical</result></camrply>
+91:<camrply><result>err_param</result></camrply>
+92:<camrply><result>err_busy</result></camrply>
+93:{"Header":{"ResponseCode":400, "Messages":"err_critical"}}
+94:{"Header":{"ResponseCode":400, "Messages":"err_param"}}
+95:{"Header":{"ResponseCode":400, "Messages":"err_busy"}}
+96:Content-Type: application/json
+101:HTTP_X_SESSION_ID
+102:HTTP_AUTHORIZATION
+103:HTTP_RANGE
+
+## make_cert_root / server: openssl flow
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:9:	echo "  make_cert_root.sh -p [password] -d [expire days] -c [Country Name] -s [State or Province Name] -o [Organization Name] -l [Locality Name] -n [Common Name]"
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:16:    "p" ) password=$OPTARG ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:17:    "d" ) days="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:18:    "c" ) subj+="/C="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:19:    "s" ) subj+="/ST="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:20:    "o" ) subj+="/O="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:21:    "l" ) subj+="/L="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:22:    "n" ) subj+="/CN="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:26:[ -z "${password}" -o -z "${days}" -o -z "${subj}" ] && usage
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:37:openssl req -subj "${subj}" -passout pass:${password} -new -keyout demoCA/private/rca.key -out demoCA/rca.csr &> /dev/null
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:39:openssl ca -passin pass:${password} -create_serial -out demoCA/rca.crt -days ${days} -batch -keyfile demoCA/private/rca.key -selfsign -extensions v3_ca -infiles demoCA/rca.csr &> /dev/null
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:41:openssl x509 -outform pem -in demoCA/rca.crt -out rca.pem &> /dev/null
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:43:mv rca.pem ${RCA_OUT_DIR}/.
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:44:mv demoCA/private/rca.key ${RCA_OUT_DIR}/.
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:46:if [ -e ${RCA_OUT_DIR}/rca.pem ] && [ -e ${RCA_OUT_DIR}/rca.key ]; then
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:47:	echo "SUCCESS: ${RCA_OUT_DIR}/rca.pem and ${RCA_OUT_DIR}/rca.key created."
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:48:	cat ${RCA_OUT_DIR}/rca.key ${RCA_OUT_DIR}/rca.pem  > root.pem
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:49:	mv root.pem ${ROOT_OUT_DIR}
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_root:51:	echo "ERROR: ${RCA_OUT_DIR}/rca.pem and ${RCA_OUT_DIR}/rca.key create failure."
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:4:RCA_KEY=/tmp/lighttpd/RCA/rca.key
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:5:RCA_PEM=/tmp/lighttpd/RCA/rca.pem
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:11:	echo "  make_cert_server.sh -p [password] -d [expire days] -c [Country Name] -s [State or Province Name] -o [Organization Name] -l [Locality Name] -n [Common Name] -a [Subject Alternative Name]"
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:19:    "p" ) password=$OPTARG ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:20:    "d" ) days="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:21:    "c" ) subj+="/C="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:22:    "s" ) subj+="/ST="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:23:    "o" ) subj+="/O="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:24:    "l" ) subj+="/L="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:25:    "n" ) subj+="/CN="; subj+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:26:    "a" ) subjAlt="subjectAltName = "; subjAlt+="$OPTARG" ;;
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:30:[ -z "${password}" -o -z "${days}" -o -z "${subj}" ] && usage
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:33:if [ -e rca.key -a -e rca.pem ]; then
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:35:cat rca.key rca.pem > root.pem
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:38:mv rca.key ${RCA_OUT_DIR}
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:39:mv rca.pem ${RCA_OUT_DIR}
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:48:openssl genrsa -passout pass:${password} -aes256 2048 > server.key |&> /dev/null
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:50:openssl rsa -passin pass:${password} -in server.key -out server.key
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:52:openssl req -new -key server.key -out server.csr -subj "${subj}" -passin pass:${password}
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:54:if [ -z "${subjAlt}" ]; then
+work/unpacked/rootfs0/tree/etc/init.d/make_cert_server:55:	openssl x509 -req -in server.csr -CA ${RCA_PEM} -CAkey ${RCA_KEY} -CAcreateserial -days ${days} -out server.crt -passin pass:${password} &> /dev/null
+
+## psm cert/http/rtsp/dhcp/firewall strings
+1123:/etc/init.d/lighttpd
+3884:pkill rtp
+3885:pkill rtsp
+3912:iptables -%s INPUT -p tcp --dport %d -j DROP
+6644:/usr/pvc/etc/ssl/certs/root_certs.cer
+6645:/tmp/root_certs.cer
+6646:openssl x509 -text -noout -fingerprint -in /tmp/root_certs.cer > /tmp/cert_info.txt
+6675:/tmp/lighttpd/RCA/rca.pem
+6678:/tmp/lighttpd/RCA/rca.key
+6681:3650
+6682:12345678
+6683:/etc/init.d/make_cert_root
+6684:%s -p %s -d %s -n "LUMIX %s %s" -c %s -s %s -o "%s"
+6695:/tmp/rca.pem
+6696:/tmp/rca.key
+6703:openssl x509 -text -noout -in /tmp/rca.pem > /tmp/rca_info.txt
+6704:/tmp/server.pem
+6706:.lumix.local
+6707:/etc/init.d/make_cert_server
+6709:%s start_ssl
+6710:%s start
+6711:%s start_json
+6749:pkill -f dhcpd
+6751:/var/lib/dhcp/dhcpd.conf
+6762:/var/lib/dhcp/dhcpd.leases
+6764:/usr/sbin/dhcpd
+6766:PSM:%08u %s execlp successfull, dhcpd_pid[%d]
+6770:/usr/sbin/dhcpcd
+
+## hostapd/wpa/dhcp configs
+interface=uap0
+logger_syslog=-1
+logger_syslog_level=2
+logger_stdout=-1
+logger_stdout_level=2
+ctrl_interface=/var/run/hostapd
+ctrl_interface_group=0
+ssid=AP_SC2006
+hw_mode=g
+channel=1
+beacon_int=100
+dtim_period=2
+ctrl_interface=/var/run/wpa_supplicant
+ctrl_interface_group=0
+update_config=1
+network={
+        key_mgmt=NONE
+}
+
+## rtsp config + dlna ports
+work/unpacked/rootfs0/tree/etc/rtsp/rtsp_uri_audio: stream/trackID=2
+work/unpacked/rootfs0/tree/etc/rtsp/rtsp_uri_video: stream
+1499:urn:schemas-upnp-org:device:MediaServer:1
+1500:urn:schemas-upnp-org:device:MediaRenderer:1
+1502:urn:schemas-upnp-org:device:WANConnectionDevice:1
+1503:urn:schemas-upnp-org:service:ContentDirectory:1
+1504:urn:schemas-upnp-org:service:ConnectionManager:1
+1505:urn:schemas-upnp-org:service:ScheduledRecording:1
+1508:urn:schemas-upnp-org:device:MediaServer:
+1509:urn:schemas-upnp-org:device:MediaRenderer:
+1511:urn:schemas-upnp-org:device:WANConnectionDevice
+1512:urn:schemas-upnp-org:service:AVTransport:1
+
+## wifi driver identity (wlan.ko build path / fw)
+12863:ath_hif_sdio_probe
+12864:ath_hif_sdio_probe
+12918:ol_download_firmware
+12919:qwlan11.bin
+12926:qwlan13.bin
+12933:qwlan20.bin
+12940:qwlan30.bin
+12941:qwlan30i.bin
+12948:qwlan.bin
+13003:/home/v10.<build-user>/linux_branch/Linux_MC8223/pvcpf/root/usr/src/DevelopSoft/qualcomm/QCA9377/AIO/build/../drivers/qcacld-new/CORE/HDD/src/wlan_hdd_assoc.c
+total 2024
+drwx------   8 yp  staff     256 Jan 22  2026 .
+drwx------  16 yp  staff     512 Jan 22  2026 ..
+drwx------   4 yp  staff     128 Dec  9 09:00 ar3k
+-rwx------   1 yp  staff    8124 Dec  9 09:00 bdwlan30.bin
+-rwx------   1 yp  staff   25057 Dec  9 09:00 otp30.bin
+-rwx------   1 yp  staff  620996 Dec  9 09:00 qwlan30.bin
+-rwx------   1 yp  staff  376820 Dec  9 09:00 utf30.bin
+drwx------   5 yp  staff     160 Dec  9 09:00 wlan_org
+
+## netdevstart args/flow (sdio branch)
+55:	wlan_ini_name="qcom_cfg.ini"
+57:	wlan_ini_acs_disable="qcom_cfg.ini_ACS_DISABLE"
+58:	wlan_ini_acs_enable_ch1to11="qcom_cfg.ini_ACS_ENABLE_CH1to11"
+59:	wlan_ini_acs_enable_ch1to13="qcom_cfg.ini_ACS_ENABLE_CH1to13"
+62:	echo "### country $1"
+63:	result=`iw reg get | grep "country $1:"`
+65:		iw reg set $1
+71:	echo "### ACS $2"
+72:	if [ "$2" == "ACS_DISABLE" ]; then
+76:		if [ "$3" == "WIDTH_24GHZ_CH1to11" ]; then
+96:	module_name_wlan="wlan"
+98:	if [ "$2" == "pcie" ]; then
+99:		module_name_wlan_io_dev="pvc_pci_power_wifi RST_L=$3 CLKREQ_L=17459"
+101:		module_name_wlan_io_dev="sdhci_milbeaut"
+105:#		rmmod_function $module_name_wlan_io_dev
+106:		rmmod_function $module_name_wlan
+109:	echo "### modprobe $module_name_wlan_io_dev"
+110:	rtn=`modprobe_function $module_name_wlan_io_dev`
+112:		if [ "$2" == "pcie" ]; then
+119:			result=`ls /sys/devices/platform/soc/$pci_dbi_addr.pcie/ | grep -c pci0001:00`
+
+## lighttpd_json_ssl.conf exact fastcgi endpoint keys (recomputed; 52 real, 4 are commented examples)
+real endpoint count = 52
+/auth, /media/gallery/current-sd, /media/gallery/count, /media/gallery/info, /media/burst/info, /media/gallery/thumbnail, /media/image, /lut/info, /lut/file, /lut/send-prepare, /lut/send, /lut/abort-send, /lut/rename, /lut/delete, /lut/rearrange, /auto-transfer/get-content-info, /preview/scene-setting, /preview/start, /preview/stop, /preview/pause, /preview/resume, /preview/seek, /preview/get-preview-state, /firmware/send-prepare, /firmware/send, /firmware/abort-send, /remote/get-setting, /remote/set-setting, /remote/get-state, /remote/camcmd, /remote/camctrl, /remote/get-lvport, /remote/start-stream, /remote/stop-stream, /media/transfer/count, /media/transfer/info, /media/transfer/notify, /flow/assist/setSwitch, /flow/sdCard/status, /flow/device/number, /flow/lens/information, /flow/record/info, /flow/status/setValue, /flow/xml/start, /flow/xml/control, /flow/xml/send, /flow/playback/ready, /flow/playback/start, /flow/playback/ctrl, /flow/playback/position, /frame/start-edit, /frame/ctrl-edit

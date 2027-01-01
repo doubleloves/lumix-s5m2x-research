@@ -1,0 +1,12 @@
+item,value,detail
+rows,20063,"20,063 canonical rows"
+source_rows,20072,"140 份源 rows.csv 共 20,072 行；9 个 FDLG rid 重复，去重后 20,063；master 与源码 rid 集合完全一致"
+bad_lane,12230,lane 值不在 schema 枚举；主要为 host/layer
+bad_layer,12330,layer 值不在 schema 枚举；static/live/real/emu 等把证据来源塞进层级字段
+flow_rows,3151,QA 文档仍写 729；实际 tags 含 flow 的行数
+both_writer_reader,66,"同时提到写者/读者的行；远低于 20,063"
+writer_mentions,1728,meaning/evidence 提到写者
+reader_mentions,86,meaning/evidence 提到读者
+confidence_open,761,README 旧文写 548；实际 761
+evidence_refs_resolved,7593,evidence 中可解析到工作区文件的引用
+evidence_refs_unresolved,421,主要是复合文本/行号/中文标点；不等于证据无效，但无法机器核验

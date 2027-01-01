@@ -1,0 +1,1233 @@
+{
+ "schema": "v95nx_pair_fix_summary_v1",
+ "date": "2026-12-16",
+ "rounds": [
+  {
+   "name": "nx_read_60p_rec",
+   "label": "nx 22:16",
+   "source": "work/round11/nx_read_60p_rec.json",
+   "corrected": "work/round11/v95nx_corrected/nx_read_60p_rec_corrected.json",
+   "source_json_sha256": "8726acef89f0b25bbfff36b4bf4ee822069b85209cea0ded4c593701e66b6e66",
+   "raw_sha256": "c935ceee4e736fef2e0884cce90c5194f7ff3abfa741511e7be1221a4913c29f",
+   "raw_sha256_match": true,
+   "old_conclusion": "NX_MIXED",
+   "new_conclusion": "NX_G3_DOM",
+   "old_codes": [
+    "NX_MIXED",
+    "V6_ZERO_MAJOR",
+    "NB7C_RARE",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_BUCKET_MISMATCH"
+   ],
+   "new_codes": [
+    "NX_G3_DOM",
+    "V6_ZERO_MAJOR",
+    "NB7C_RARE",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_PASS_BUCKETS_OK"
+   ],
+   "n_checks": 74,
+   "n_fail": 0,
+   "ok": true,
+   "failed": [],
+   "old_new": {
+    "gate_total": {
+     "w27p": {
+      "old": 834118,
+      "new": 834118
+     },
+     "g3p": {
+      "old": 208898,
+      "new": 122774
+     },
+     "vap": {
+      "old": 203979,
+      "new": 119910
+     },
+     "vcp": {
+      "old": 199948,
+      "new": 117485
+     },
+     "dfail": {
+      "old": 97721,
+      "new": 58356
+     },
+     "v6e": {
+      "old": 199274,
+      "new": 116939
+     },
+     "patb": {
+      "old": 674,
+      "new": 546
+     },
+     "nb7c": {
+      "old": 198,
+      "new": 101
+     },
+     "g3fail": {
+      "old": 625220,
+      "new": 711344
+     },
+     "vafail": {
+      "old": 4919,
+      "new": 2864
+     },
+     "vcfail": {
+      "old": 4031,
+      "new": 2425
+     },
+     "nbcond": {
+      "old": 102227,
+      "new": 59129
+     },
+     "tfail": {
+      "old": 101553,
+      "new": 58583
+     },
+     "v6fail": {
+      "old": 199076,
+      "new": 116838
+     },
+     "nbb8": {
+      "old": 833246,
+      "new": 833471
+     },
+     "check_nbb8": {
+      "old": 833246,
+      "new": 833471
+     }
+    },
+    "hist": {
+     "total_low": {
+      "old": 582642,
+      "new": 385841
+     },
+     "total_inrange": {
+      "old": 854452,
+      "new": 590649
+     },
+     "total_delta": {
+      "old": 272511,
+      "new": 188921
+     },
+     "total_high": {
+      "old": 554106,
+      "new": 361110
+     }
+    },
+    "u32": {
+     "hist": [
+      2,
+      2,
+      6
+     ],
+     "invalid": 311590,
+     "n": 311600,
+     "valid": 10,
+     "invalid_frac": 0.9999679075738126
+    },
+    "nelem": {
+     "old": 1991200,
+     "new": 1337600
+    },
+    "v6_hist_total": {
+     "old": [
+      1041607,
+      439487,
+      510106,
+      0
+     ],
+     "new": [
+      703111,
+      302118,
+      332371,
+      0
+     ]
+    },
+    "w16_hist_total": {
+     "old": [
+      0,
+      1018869,
+      77244,
+      80187,
+      53766
+     ],
+     "new": [
+      0,
+      709980,
+      45212,
+      47369,
+      31557
+     ]
+    },
+    "verdict": {
+     "old": "NX_MIXED",
+     "new": "NX_G3_DOM",
+     "old_codes": [
+      "NX_MIXED",
+      "V6_ZERO_MAJOR",
+      "NB7C_RARE",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_BUCKET_MISMATCH"
+     ],
+     "new_codes": [
+      "NX_G3_DOM",
+      "V6_ZERO_MAJOR",
+      "NB7C_RARE",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_PASS_BUCKETS_OK"
+     ]
+    },
+    "warnings": {
+     "old": [
+      "w16 直方图合计 1230066 != w27pass 834118（w16 桶应在 w27pass 入口计）"
+     ],
+     "new": []
+    },
+    "shares_w27p": {
+     "g3fail": 0.8528097942976893,
+     "vafail": 0.0034335669533567194,
+     "vcfail": 0.0029072625216096525,
+     "v6fail": 0.14007370659786744
+    },
+    "shares_nbb8": {
+     "g3fail": 0.8534718064575733,
+     "vafail": 0.003436232334418354,
+     "vcfail": 0.002909519347403809,
+     "v6fail": 0.14018244186060463
+    }
+   }
+  },
+  {
+   "name": "eep_v6_nx_read_60p_rec",
+   "label": "eep_v6 22:32",
+   "source": "work/round11/eep_v6_nx_read_60p_rec.json",
+   "corrected": "work/round11/v95nx_corrected/eep_v6_nx_read_60p_rec_corrected.json",
+   "source_json_sha256": "c900576edff3cb8f6295547176c9278e71d386307446b9b199b13ff218ecd176",
+   "raw_sha256": "42afe82d9018569f0a69a8254626268a489a7b4d328095461a6112b62771169c",
+   "raw_sha256_match": true,
+   "old_conclusion": "NX_G3_DOM",
+   "new_conclusion": "NX_G3_DOM",
+   "old_codes": [
+    "NX_G3_DOM",
+    "V6_NONZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_BUCKET_MISMATCH"
+   ],
+   "new_codes": [
+    "NX_G3_DOM",
+    "V6_NONZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_PASS_BUCKETS_OK"
+   ],
+   "n_checks": 74,
+   "n_fail": 0,
+   "ok": true,
+   "failed": [],
+   "old_new": {
+    "gate_total": {
+     "w27p": {
+      "old": 564311,
+      "new": 564311
+     },
+     "g3p": {
+      "old": 73324,
+      "new": 41405
+     },
+     "vap": {
+      "old": 71749,
+      "new": 40514
+     },
+     "vcp": {
+      "old": 70223,
+      "new": 39664
+     },
+     "dfail": {
+      "old": 39993,
+      "new": 22162
+     },
+     "v6e": {
+      "old": 70206,
+      "new": 39649
+     },
+     "patb": {
+      "old": 17,
+      "new": 15
+     },
+     "nb7c": {
+      "old": 1340,
+      "new": 676
+     },
+     "g3fail": {
+      "old": 490987,
+      "new": 522906
+     },
+     "vafail": {
+      "old": 1575,
+      "new": 891
+     },
+     "vcfail": {
+      "old": 1526,
+      "new": 850
+     },
+     "nbcond": {
+      "old": 30230,
+      "new": 17502
+     },
+     "tfail": {
+      "old": 30213,
+      "new": 17487
+     },
+     "v6fail": {
+      "old": 68866,
+      "new": 38973
+     },
+     "nbb8": {
+      "old": 562954,
+      "new": 563620
+     },
+     "check_nbb8": {
+      "old": 562954,
+      "new": 563620
+     }
+    },
+    "hist": {
+     "total_low": {
+      "old": 721149,
+      "new": 474647
+     },
+     "total_inrange": {
+      "old": 776567,
+      "new": 537284
+     },
+     "total_delta": {
+      "old": 246221,
+      "new": 170631
+     },
+     "total_high": {
+      "old": 543264,
+      "new": 359109
+     }
+    },
+    "u32": {
+     "hist": [
+      5,
+      82,
+      54
+     ],
+     "invalid": 319249,
+     "n": 319390,
+     "valid": 141,
+     "invalid_frac": 0.9995585334543975
+    },
+    "nelem": {
+     "old": 2040980,
+     "new": 1371040
+    },
+    "v6_hist_total": {
+     "old": [
+      967111,
+      424142,
+      649727,
+      0
+     ],
+     "new": [
+      665940,
+      292146,
+      412954,
+      0
+     ]
+    },
+    "w16_hist_total": {
+     "old": [
+      0,
+      742741,
+      28286,
+      25134,
+      21019
+     ],
+     "new": [
+      0,
+      522258,
+      16448,
+      14227,
+      11378
+     ]
+    },
+    "verdict": {
+     "old": "NX_G3_DOM",
+     "new": "NX_G3_DOM",
+     "old_codes": [
+      "NX_G3_DOM",
+      "V6_NONZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_BUCKET_MISMATCH"
+     ],
+     "new_codes": [
+      "NX_G3_DOM",
+      "V6_NONZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_PASS_BUCKETS_OK"
+     ]
+    },
+    "warnings": {
+     "old": [
+      "w16 直方图合计 817180 != w27pass 564311（w16 桶应在 w27pass 入口计）"
+     ],
+     "new": []
+    },
+    "shares_w27p": {
+     "g3fail": 0.9266273384711622,
+     "vafail": 0.0015789165903198768,
+     "vcfail": 0.0015062616181502754,
+     "v6fail": 0.0690629812284361
+    },
+    "shares_nbb8": {
+     "g3fail": 0.9277633866789681,
+     "vafail": 0.0015808523473262127,
+     "vcfail": 0.0015081082999183848,
+     "v6fail": 0.06914765267378731
+    }
+   }
+  },
+  {
+   "name": "nx_read_60p_highcontrast",
+   "label": "高对比 22:47",
+   "source": "work/round11/nx_read_60p_highcontrast.json",
+   "corrected": "work/round11/v95nx_corrected/nx_read_60p_highcontrast_corrected.json",
+   "source_json_sha256": "7ce6e7ecb53839affa6b00898fc4de048c88eceb0a9d9386eac9eef7fd9c4f0e",
+   "raw_sha256": "26a72cd1e69ff8d22eea0161e8c30437680c5eca0093def212194b509c774d61",
+   "raw_sha256_match": true,
+   "old_conclusion": "NX_G3_DOM",
+   "new_conclusion": "NX_G3_DOM",
+   "old_codes": [
+    "NX_G3_DOM",
+    "V6_NONZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_BUCKET_MISMATCH"
+   ],
+   "new_codes": [
+    "NX_G3_DOM",
+    "V6_NONZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_PASS_BUCKETS_OK"
+   ],
+   "n_checks": 74,
+   "n_fail": 0,
+   "ok": true,
+   "failed": [],
+   "old_new": {
+    "gate_total": {
+     "w27p": {
+      "old": 1196777,
+      "new": 1196777
+     },
+     "g3p": {
+      "old": 97064,
+      "new": 54191
+     },
+     "vap": {
+      "old": 94654,
+      "new": 52827
+     },
+     "vcp": {
+      "old": 91014,
+      "new": 50736
+     },
+     "dfail": {
+      "old": 45280,
+      "new": 24947
+     },
+     "v6e": {
+      "old": 90983,
+      "new": 50714
+     },
+     "patb": {
+      "old": 31,
+      "new": 22
+     },
+     "nb7c": {
+      "old": 5650,
+      "new": 2898
+     },
+     "g3fail": {
+      "old": 1099713,
+      "new": 1142586
+     },
+     "vafail": {
+      "old": 2410,
+      "new": 1364
+     },
+     "vcfail": {
+      "old": 3640,
+      "new": 2091
+     },
+     "nbcond": {
+      "old": 45734,
+      "new": 25789
+     },
+     "tfail": {
+      "old": 45703,
+      "new": 25767
+     },
+     "v6fail": {
+      "old": 85333,
+      "new": 47816
+     },
+     "nbb8": {
+      "old": 1191096,
+      "new": 1193857
+     },
+     "check_nbb8": {
+      "old": 1191096,
+      "new": 1193857
+     }
+    },
+    "hist": {
+     "total_low": {
+      "old": 1631258,
+      "new": 1075085
+     },
+     "total_inrange": {
+      "old": 1779128,
+      "new": 1226400
+     },
+     "total_delta": {
+      "old": 565195,
+      "new": 389592
+     },
+     "total_high": {
+      "old": 1258978,
+      "new": 835187
+     }
+    },
+    "u32": {
+     "hist": [
+      311,
+      287,
+      129
+     ],
+     "invalid": 729975,
+     "n": 730702,
+     "valid": 727,
+     "invalid_frac": 0.9990050663608421
+    },
+    "nelem": {
+     "old": 4669364,
+     "new": 3136672
+    },
+    "v6_hist_total": {
+     "old": [
+      2225291,
+      965444,
+      1478629,
+      0
+     ],
+     "new": [
+      1529508,
+      663296,
+      943868,
+      0
+     ]
+    },
+    "w16_hist_total": {
+     "old": [
+      0,
+      1630863,
+      44874,
+      30608,
+      23566
+     ],
+     "new": [
+      0,
+      1141471,
+      25369,
+      17177,
+      12760
+     ]
+    },
+    "verdict": {
+     "old": "NX_G3_DOM",
+     "new": "NX_G3_DOM",
+     "old_codes": [
+      "NX_G3_DOM",
+      "V6_NONZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_BUCKET_MISMATCH"
+     ],
+     "new_codes": [
+      "NX_G3_DOM",
+      "V6_NONZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_PASS_BUCKETS_OK"
+     ]
+    },
+    "warnings": {
+     "old": [
+      "w16 直方图合计 1729911 != w27pass 1196777（w16 桶应在 w27pass 入口计）"
+     ],
+     "new": []
+    },
+    "shares_w27p": {
+     "g3fail": 0.9547192166961764,
+     "vafail": 0.001139727785544007,
+     "vcfail": 0.001747192668308298,
+     "v6fail": 0.03995397638824944
+    },
+    "shares_nbb8": {
+     "g3fail": 0.9570543205760824,
+     "vafail": 0.0011425153933846347,
+     "vcfail": 0.0017514660466035714,
+     "v6fail": 0.0400516979839294
+    }
+   }
+  },
+  {
+   "name": "v6gate_skip_read_60p_rec",
+   "label": "v6gate 23:00",
+   "source": "work/round11/v6gate_skip_read_60p_rec.json",
+   "corrected": "work/round11/v95nx_corrected/v6gate_skip_read_60p_rec_corrected.json",
+   "source_json_sha256": "ee7cb0642c33139ba048c9e23f6e3db9cd56b46b74c1defd92addb30cc5d839c",
+   "raw_sha256": "e59eb83d63c5b97ec55817673237a42e73772921098c180e2a66bca9ec07c181",
+   "raw_sha256_match": true,
+   "old_conclusion": "NX_G3_DOM",
+   "new_conclusion": "NX_G3_DOM",
+   "old_codes": [
+    "NX_G3_DOM",
+    "V6_NONZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_BUCKET_MISMATCH"
+   ],
+   "new_codes": [
+    "NX_G3_DOM",
+    "V6_NONZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_PASS_BUCKETS_OK"
+   ],
+   "n_checks": 74,
+   "n_fail": 0,
+   "ok": true,
+   "failed": [],
+   "old_new": {
+    "gate_total": {
+     "w27p": {
+      "old": 495684,
+      "new": 495684
+     },
+     "g3p": {
+      "old": 87361,
+      "new": 51603
+     },
+     "vap": {
+      "old": 85958,
+      "new": 50793
+     },
+     "vcp": {
+      "old": 84515,
+      "new": 49954
+     },
+     "dfail": {
+      "old": 59570,
+      "new": 33821
+     },
+     "v6e": {
+      "old": 84363,
+      "new": 49815
+     },
+     "patb": {
+      "old": 152,
+      "new": 139
+     },
+     "nb7c": {
+      "old": 4683,
+      "new": 2537
+     },
+     "g3fail": {
+      "old": 408323,
+      "new": 444081
+     },
+     "vafail": {
+      "old": 1403,
+      "new": 810
+     },
+     "vcfail": {
+      "old": 1443,
+      "new": 839
+     },
+     "nbcond": {
+      "old": 24945,
+      "new": 16133
+     },
+     "tfail": {
+      "old": 24793,
+      "new": 15994
+     },
+     "v6fail": {
+      "old": 79680,
+      "new": 47278
+     },
+     "nbb8": {
+      "old": 490849,
+      "new": 493008
+     },
+     "check_nbb8": {
+      "old": 490849,
+      "new": 493008
+     }
+    },
+    "hist": {
+     "total_low": {
+      "old": 539404,
+      "new": 358457
+     },
+     "total_inrange": {
+      "old": 634763,
+      "new": 434007
+     },
+     "total_delta": {
+      "old": 202505,
+      "new": 137676
+     },
+     "total_high": {
+      "old": 438705,
+      "new": 290992
+     }
+    },
+    "u32": {
+     "hist": [
+      136,
+      427,
+      170
+     ],
+     "invalid": 251663,
+     "n": 252396,
+     "valid": 733,
+     "invalid_frac": 0.9970958335314347
+    },
+    "nelem": {
+     "old": 1612872,
+     "new": 1083456
+    },
+    "v6_hist_total": {
+     "old": [
+      784271,
+      338131,
+      490470,
+      0
+     ],
+     "new": [
+      536940,
+      231928,
+      314588,
+      0
+     ]
+    },
+    "w16_hist_total": {
+     "old": [
+      0,
+      633314,
+      27939,
+      36107,
+      24380
+     ],
+     "new": [
+      0,
+      443354,
+      18689,
+      20549,
+      13092
+     ]
+    },
+    "verdict": {
+     "old": "NX_G3_DOM",
+     "new": "NX_G3_DOM",
+     "old_codes": [
+      "NX_G3_DOM",
+      "V6_NONZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_BUCKET_MISMATCH"
+     ],
+     "new_codes": [
+      "NX_G3_DOM",
+      "V6_NONZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_PASS_BUCKETS_OK"
+     ]
+    },
+    "warnings": {
+     "old": [
+      "w16 直方图合计 721740 != w27pass 495684（w16 桶应在 w27pass 入口计）"
+     ],
+     "new": []
+    },
+    "shares_w27p": {
+     "g3fail": 0.895895368823686,
+     "vafail": 0.0016341055995351878,
+     "vcfail": 0.0016926106148271883,
+     "v6fail": 0.0953793142405242
+    },
+    "shares_nbb8": {
+     "g3fail": 0.9007582027066497,
+     "vafail": 0.0016429753675396748,
+     "vcfail": 0.0017017979424268977,
+     "v6fail": 0.09589702398338364
+    }
+   }
+  },
+  {
+   "name": "g3thr100_read_60p_rec",
+   "label": "g3thr100 23:33",
+   "source": "work/round11/g3thr100_read_60p_rec.json",
+   "corrected": "work/round11/v95nx_corrected/g3thr100_read_60p_rec_corrected.json",
+   "source_json_sha256": "515a70fbda60bee96b9dce27e5a6523d8d95723e9633d43ccccf277e610007c0",
+   "raw_sha256": "3f0b2e5fb2a38cc4060210c7fd742857e27ad31646184232c13d07163d6f71be",
+   "raw_sha256_match": true,
+   "old_conclusion": "NX_V6_DOM",
+   "new_conclusion": "NX_V6_DOM",
+   "old_codes": [
+    "NX_V6_DOM",
+    "V6_NONZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_BUCKET_MISMATCH"
+   ],
+   "new_codes": [
+    "NX_V6_DOM",
+    "V6_ZERO_MAJOR",
+    "NB7C_COMMON",
+    "U32_INVALID_DOM",
+    "SA4_A10_MATCH",
+    "W16_PASS_BUCKETS_OK"
+   ],
+   "n_checks": 74,
+   "n_fail": 0,
+   "ok": true,
+   "failed": [],
+   "old_new": {
+    "gate_total": {
+     "w27p": {
+      "old": 275300,
+      "new": 275300
+     },
+     "g3p": {
+      "old": 417158,
+      "new": 275073
+     },
+     "vap": {
+      "old": 376931,
+      "new": 248354
+     },
+     "vcp": {
+      "old": 342907,
+      "new": 225736
+     },
+     "dfail": {
+      "old": 134272,
+      "new": 84597
+     },
+     "v6e": {
+      "old": 260040,
+      "new": 166930
+     },
+     "patb": {
+      "old": 82867,
+      "new": 58806
+     },
+     "nb7c": {
+      "old": 107725,
+      "new": 70414
+     },
+     "g3fail": {
+      "old": -141858,
+      "new": 227
+     },
+     "vafail": {
+      "old": 40227,
+      "new": 26719
+     },
+     "vcfail": {
+      "old": 34024,
+      "new": 22618
+     },
+     "nbcond": {
+      "old": 208635,
+      "new": 141139
+     },
+     "tfail": {
+      "old": 125768,
+      "new": 82333
+     },
+     "v6fail": {
+      "old": 152315,
+      "new": 96516
+     },
+     "nbb8": {
+      "old": 84708,
+      "new": 146080
+     },
+     "check_nbb8": {
+      "old": 84708,
+      "new": 146080
+     }
+    },
+    "hist": {
+     "total_low": {
+      "old": 207813,
+      "new": 142839
+     },
+     "total_inrange": {
+      "old": 382794,
+      "new": 250443
+     },
+     "total_delta": {
+      "old": 145537,
+      "new": 91654
+     },
+     "total_high": {
+      "old": 156093,
+      "new": 108318
+     }
+    },
+    "u32": {
+     "hist": [
+      158,
+      454,
+      31230
+     ],
+     "invalid": 85008,
+     "n": 116850,
+     "valid": 31842,
+     "invalid_frac": 0.7274967907573813
+    },
+    "nelem": {
+     "old": 746700,
+     "new": 501600
+    },
+    "v6_hist_total": {
+     "old": [
+      370239,
+      170613,
+      205848,
+      0
+     ],
+     "new": [
+      252424,
+      115775,
+      133401,
+      0
+     ]
+    },
+    "w16_hist_total": {
+     "old": [
+      0,
+      363544,
+      28477,
+      16069,
+      9515
+     ],
+     "new": [
+      0,
+      245385,
+      15674,
+      9147,
+      5094
+     ]
+    },
+    "verdict": {
+     "old": "NX_V6_DOM",
+     "new": "NX_V6_DOM",
+     "old_codes": [
+      "NX_V6_DOM",
+      "V6_NONZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_BUCKET_MISMATCH"
+     ],
+     "new_codes": [
+      "NX_V6_DOM",
+      "V6_ZERO_MAJOR",
+      "NB7C_COMMON",
+      "U32_INVALID_DOM",
+      "SA4_A10_MATCH",
+      "W16_PASS_BUCKETS_OK"
+     ]
+    },
+    "warnings": {
+     "old": [
+      "face0 g3fail<0 (-142078)：计数不一致/丢更新",
+      "w16 直方图合计 417605 != w27pass 275300（w16 桶应在 w27pass 入口计）"
+     ],
+     "new": []
+    },
+    "shares_w27p": {
+     "g3fail": 0.0008245550308754086,
+     "vafail": 0.09705412277515438,
+     "vcfail": 0.08215764620414094,
+     "v6fail": 0.3505848165637486
+    },
+    "shares_nbb8": {
+     "g3fail": 0.0015539430449069004,
+     "vafail": 0.1829066265060241,
+     "vcfail": 0.15483296823658269,
+     "v6fail": 0.6607064622124863
+    }
+   }
+  }
+ ],
+ "all_ok": true,
+ "g3thr_loss_budget": [
+  {
+   "item": "v6fail",
+   "n": 96516,
+   "pct_w27p": 35.058481656374866,
+   "pct_nbb8": 66.07064622124864
+  },
+  {
+   "item": "pathB (patb)",
+   "n": 58806,
+   "pct_w27p": 21.36069742099528,
+   "pct_nbb8": 40.256024096385545
+  },
+  {
+   "item": "nb7c",
+   "n": 70414,
+   "pct_w27p": 25.577188521612786,
+   "pct_nbb8": 48.202354874041625
+  },
+  {
+   "item": "vafail",
+   "n": 26719,
+   "pct_w27p": 9.705412277515437,
+   "pct_nbb8": 18.29066265060241
+  },
+  {
+   "item": "vcfail",
+   "n": 22618,
+   "pct_w27p": 8.215764620414093,
+   "pct_nbb8": 15.48329682365827
+  },
+  {
+   "item": "g3fail",
+   "n": 227,
+   "pct_w27p": 0.08245550308754086,
+   "pct_nbb8": 0.15539430449069003
+  }
+ ],
+ "g3thr_loss_budget_total": {
+  "n": 275300,
+  "w27p": 275300,
+  "ok": true
+ },
+ "unified": [
+  {
+   "name": "nx_read_60p_rec",
+   "label": "nx 22:16",
+   "w27p": 834118,
+   "g3p": 122774,
+   "g3fail": 711344,
+   "vap": 119910,
+   "vcp": 117485,
+   "dfail": 58356,
+   "nbcond": 59129,
+   "v6e": 116939,
+   "patb": 546,
+   "nb7c": 101,
+   "v6fail": 116838,
+   "nbb8": 833471,
+   "vafail": 2864,
+   "vcfail": 2425,
+   "tfail": 58583,
+   "nelem": 1337600,
+   "v6zero_pct": 52.56511662679426,
+   "w16": [
+    0,
+    709980,
+    45212,
+    47369,
+    31557
+   ],
+   "u32_hist": [
+    2,
+    2,
+    6
+   ],
+   "invalid": 311590,
+   "invalid_pct": 99.99679075738126,
+   "concl": "NX_G3_DOM"
+  },
+  {
+   "name": "eep_v6_nx_read_60p_rec",
+   "label": "eep_v6 22:32",
+   "w27p": 564311,
+   "g3p": 41405,
+   "g3fail": 522906,
+   "vap": 40514,
+   "vcp": 39664,
+   "dfail": 22162,
+   "nbcond": 17502,
+   "v6e": 39649,
+   "patb": 15,
+   "nb7c": 676,
+   "v6fail": 38973,
+   "nbb8": 563620,
+   "vafail": 891,
+   "vcfail": 850,
+   "tfail": 17487,
+   "nelem": 1371040,
+   "v6zero_pct": 48.571887034659824,
+   "w16": [
+    0,
+    522258,
+    16448,
+    14227,
+    11378
+   ],
+   "u32_hist": [
+    5,
+    82,
+    54
+   ],
+   "invalid": 319249,
+   "invalid_pct": 99.95585334543975,
+   "concl": "NX_G3_DOM"
+  },
+  {
+   "name": "nx_read_60p_highcontrast",
+   "label": "高对比 22:47",
+   "w27p": 1196777,
+   "g3p": 54191,
+   "g3fail": 1142586,
+   "vap": 52827,
+   "vcp": 50736,
+   "dfail": 24947,
+   "nbcond": 25789,
+   "v6e": 50714,
+   "patb": 22,
+   "nb7c": 2898,
+   "v6fail": 47816,
+   "nbb8": 1193857,
+   "vafail": 1364,
+   "vcfail": 2091,
+   "tfail": 25767,
+   "nelem": 3136672,
+   "v6zero_pct": 48.76212750329011,
+   "w16": [
+    0,
+    1141471,
+    25369,
+    17177,
+    12760
+   ],
+   "u32_hist": [
+    311,
+    287,
+    129
+   ],
+   "invalid": 729975,
+   "invalid_pct": 99.9005066360842,
+   "concl": "NX_G3_DOM"
+  },
+  {
+   "name": "v6gate_skip_read_60p_rec",
+   "label": "v6gate 23:00",
+   "w27p": 495684,
+   "g3p": 51603,
+   "g3fail": 444081,
+   "vap": 50793,
+   "vcp": 49954,
+   "dfail": 33821,
+   "nbcond": 16133,
+   "v6e": 49815,
+   "patb": 139,
+   "nb7c": 2537,
+   "v6fail": 47278,
+   "nbb8": 493008,
+   "vafail": 810,
+   "vcfail": 839,
+   "tfail": 15994,
+   "nelem": 1083456,
+   "v6zero_pct": 49.55808080808081,
+   "w16": [
+    0,
+    443354,
+    18689,
+    20549,
+    13092
+   ],
+   "u32_hist": [
+    136,
+    427,
+    170
+   ],
+   "invalid": 251663,
+   "invalid_pct": 99.70958335314347,
+   "concl": "NX_G3_DOM"
+  },
+  {
+   "name": "g3thr100_read_60p_rec",
+   "label": "g3thr100 23:33",
+   "w27p": 275300,
+   "g3p": 275073,
+   "g3fail": 227,
+   "vap": 248354,
+   "vcp": 225736,
+   "dfail": 84597,
+   "nbcond": 141139,
+   "v6e": 166930,
+   "patb": 58806,
+   "nb7c": 70414,
+   "v6fail": 96516,
+   "nbb8": 146080,
+   "vafail": 26719,
+   "vcfail": 22618,
+   "tfail": 82333,
+   "nelem": 501600,
+   "v6zero_pct": 50.323763955342905,
+   "w16": [
+    0,
+    245385,
+    15674,
+    9147,
+    5094
+   ],
+   "u32_hist": [
+    158,
+    454,
+    31230
+   ],
+   "invalid": 85008,
+   "invalid_pct": 72.74967907573813,
+   "concl": "NX_V6_DOM"
+  }
+ ]
+}

@@ -1,0 +1,555 @@
+
+===== B2B unit 地址式（dump 站点）  file=0xe14b18 VA=0x11d84ab18 ubfiz unit<<15 + add #0x200,lsl#12 + ldr slot 0x16000000 =====
+0x11d84ab18  ubfiz    x0, x19, #0xf, #0x20
+0x11d84ab1c  add      x0, x0, #0x200, lsl #12
+0x11d84ab20  adrp     x1, #0xe15000
+0x11d84ab24  ldr      x4, [x1, #0x1b8]
+    ;; literal @file 0xe151b8 -> 0x16000000
+0x11d84ab28  add      x4, x4, x0
+0x11d84ab2c  adrp     x0, #0xe15000
+0x11d84ab30  ldr      x3, [x0, #0x1c0]
+    ;; literal @file 0xe151c0 -> 0x11ebe0b60
+0x11d84ab34  mov      w2, w19
+0x11d84ab38  adrp     x0, #0xe15000
+0x11d84ab3c  ldr      x1, [x0, #0x1c8]
+    ;; literal @file 0xe151c8 -> 0x11ebe0b78
+0x11d84ab40  adrp     x0, #0xe15000
+0x11d84ab44  ldr      x0, [x0, #0x1d0]
+    ;; literal @file 0xe151d0 -> 0x11ebe0b88
+0x11d84ab48  ldr      w5, [x20]
+0x11d84ab4c  ldr      w6, [x20]
+0x11d84ab50  blr      x7
+0x11d84ab54  ldr      x0, [x22]
+0x11d84ab58  ldrh     w0, [x0]
+0x11d84ab5c  and      w0, w0, #2
+0x11d84ab60  cbz      w0, #0xe15180
+0x11d84ab64  bl       #0x8dc
+0x11d84ab68  mov      x7, x0
+0x11d84ab6c  cbz      x0, #0xe14bb0
+0x11d84ab70  ubfiz    x0, x19, #0xf, #0x20
+0x11d84ab74  add      x0, x0, #0x200, lsl #12
+0x11d84ab78  add      x0, x0, #4
+0x11d84ab7c  adrp     x1, #0xe15000
+0x11d84ab80  ldr      x4, [x1, #0x1b8]
+    ;; literal @file 0xe151b8 -> 0x16000000
+0x11d84ab84  add      x4, x4, x0
+0x11d84ab88  adrp     x0, #0xe15000
+0x11d84ab8c  ldr      x3, [x0, #0x1d8]
+    ;; literal @file 0xe151d8 -> 0x11ebe0ba8
+
+===== B2B 直接写点（启动/停止）  file=0x107ef60 VA=0x11dab4f60 B2BTOP.SR；site 0x107EF7C =====
+0x11dab4f60  cmp      w0, #2
+0x11dab4f64  b.hi     #0x107ef98
+0x11dab4f68  adrp     x1, #0x107e000
+0x11dab4f6c  ldr      x2, [x1, #0xfa8]
+    ;; literal @file 0x107efa8 -> 0x16000000
+0x11dab4f70  mov      w0, w0
+0x11dab4f74  add      x1, x0, #0x40
+0x11dab4f78  lsl      x1, x1, #0xf
+0x11dab4f7c  str      wzr, [x2, x1]
+0x11dab4f80  add      x0, x2, x0, lsl #15
+0x11dab4f84  add      x0, x0, #0x200, lsl #12
+0x11dab4f88  mov      w1, #0x100
+0x11dab4f8c  str      w1, [x0, #0xce0]
+0x11dab4f90  mov      w0, #0
+0x11dab4f94  ret      
+0x11dab4f98  mov      w0, #1
+0x11dab4f9c  movk     w0, #0xe00, lsl #16
+0x11dab4fa0  ret      
+0x11dab4fa4  nop      
+0x11dab4fa8  b        #0xfffffffff907efa8
+0x11dab4fac  udf      #0
+0x11dab4fb0  cmp      w0, #2
+0x11dab4fb4  b.hi     #0x107f0ac
+0x11dab4fb8  cmp      w1, #1
+0x11dab4fbc  b.eq     #0x107eff0
+0x11dab4fc0  adrp     x1, #0x107f000
+0x11dab4fc4  ldr      x2, [x1, #0xb8]
+    ;; literal @file 0x107f0b8 -> 0x16000000
+0x11dab4fc8  mov      w0, w0
+0x11dab4fcc  add      x1, x0, #0x40
+0x11dab4fd0  lsl      x1, x1, #0xf
+0x11dab4fd4  str      wzr, [x2, x1]
+
+===== B2B 直接写点（PWCH 触发）  file=0x107f000 VA=0x11dab5000 PWCH[0..3]+0x10 loop；site 0x107F004 =====
+0x11dab5000  lsl      x2, x2, #0xf
+0x11dab5004  str      w1, [x4, x2]
+0x11dab5008  lsl      x8, x7, #7
+0x11dab500c  mov      x2, #0x202a
+0x11dab5010  add      x2, x8, x2
+0x11dab5014  lsl      x2, x2, #8
+0x11dab5018  add      x4, x2, x4
+0x11dab501c  mov      w5, #0
+0x11dab5020  cbz      x4, #0x107f038
+0x11dab5024  ldr      x9, [x6, #0xb8]
+0x11dab5028  add      x3, x8, w5, uxtw
+0x11dab502c  add      x3, x9, x3, lsl #8
+0x11dab5030  add      x3, x3, #0x200, lsl #12
+0x11dab5034  str      w1, [x3, #0x2a10]
+0x11dab5038  add      w5, w5, #1
+0x11dab503c  add      x4, x4, #0x100
+0x11dab5040  cmp      w5, #4
+0x11dab5044  b.ne     #0x107f020
+0x11dab5048  mov      w8, #3
+0x11dab504c  cmp      w0, #0
+0x11dab5050  cset     w3, ne
+0x11dab5054  add      x1, x2, #0xc00
+0x11dab5058  ldr      x0, [x6, #0xb8]
+0x11dab505c  add      x1, x1, x0
+0x11dab5060  mov      w0, #0
+0x11dab5064  lsl      x7, x7, #7
+
+===== B2R pipe 地址式  file=0xe352b4 VA=0x11d86b2b4 ubfiz pipe<<12 + 0x16220000 =====
+0x11d86b2b4  ubfiz    x0, x20, #0xc, #0x20
+0x11d86b2b8  add      x0, x0, #0x99c
+0x11d86b2bc  adrp     x1, #0xe35000
+0x11d86b2c0  ldr      x4, [x1, #0x5a0]
+    ;; literal @file 0xe355a0 -> 0x16220000
+0x11d86b2c4  add      x4, x4, x0
+0x11d86b2c8  adrp     x0, #0xe35000
+0x11d86b2cc  ldr      x3, [x0, #0x748]
+    ;; literal @file 0xe35748 -> 0x11ebe7458
+0x11d86b2d0  mov      w2, w20
+0x11d86b2d4  adrp     x0, #0xe35000
+0x11d86b2d8  ldr      x1, [x0, #0x5b0]
+    ;; literal @file 0xe355b0 -> 0x11ebe6c88
+0x11d86b2dc  adrp     x0, #0xe35000
+0x11d86b2e0  ldr      x0, [x0, #0x5b8]
+    ;; literal @file 0xe355b8 -> 0x11ebe0b88
+0x11d86b2e4  ldr      w5, [x19, #0x99c]
+0x11d86b2e8  ldr      w6, [x19, #0x99c]
+0x11d86b2ec  blr      x7
+0x11d86b2f0  ldr      x0, [x22]
+0x11d86b2f4  ldrh     w0, [x0]
+0x11d86b2f8  and      w0, w0, #2
+0x11d86b2fc  cbz      w0, #0xe35568
+0x11d86b300  bl       #0x8dc
+0x11d86b304  mov      x7, x0
+0x11d86b308  cbz      x0, #0xe35348
+
+===== LTM pipe 地址式  file=0xe764e0 VA=0x11d8ac4e0 ubfiz pipe<<13 + 0x16240000 =====
+0x11d8ac4e0  stp      x19, x20, [sp, #-0x20]!
+0x11d8ac4e4  stp      x21, x30, [sp, #0x10]
+0x11d8ac4e8  mov      w21, w0
+0x11d8ac4ec  mov      x20, x1
+0x11d8ac4f0  adrp     x19, #0xe76000
+0x11d8ac4f4  ldr      x0, [x19, #0x600]
+    ;; literal @file 0xe76600 -> 0x10fab2970
+0x11d8ac4f8  ldr      x0, [x0]
+0x11d8ac4fc  ldrh     w0, [x0]
+0x11d8ac500  tbnz     w0, #1, #0xe76524
+0x11d8ac504  cbz      x20, #0xe76518
+0x11d8ac508  ldr      x0, [x19, #0x600]
+0x11d8ac50c  ldr      x0, [x0]
+0x11d8ac510  ldrh     w0, [x0]
+0x11d8ac514  tbnz     w0, #1, #0xe76554
+0x11d8ac518  ldp      x21, x30, [sp, #0x10]
+0x11d8ac51c  ldp      x19, x20, [sp], #0x20
+0x11d8ac520  ret      
+0x11d8ac524  bl       #0x8dc
+0x11d8ac528  mov      x4, x0
+0x11d8ac52c  cbz      x0, #0xe76504
+0x11d8ac530  adrp     x0, #0xe76000
+0x11d8ac534  ldr      x3, [x0, #0x608]
+    ;; literal @file 0xe76608 -> 0x11ec334c8
+0x11d8ac538  mov      w2, w21
+0x11d8ac53c  adrp     x0, #0xe76000
+0x11d8ac540  ldr      x1, [x0, #0x610]
+    ;; literal @file 0xe76610 -> 0x11ebfb338
+0x11d8ac544  adrp     x0, #0xe76000
+
+===== R2Y pipe + RAMAEN 写点  file=0x109cb50 VA=0x11dad2b50 ubfiz pipe<<19 + 0x16300000；str #0x1058 =====
+0x11dad2b50  ubfiz    x2, x0, #0x13, #8
+0x11dad2b54  adrp     x0, #0x109c000
+0x11dad2b58  ldr      x0, [x0, #0xb78]
+    ;; literal @file 0x109cb78 -> 0x16300000
+0x11dad2b5c  add      x0, x0, x2
+0x11dad2b60  add      x0, x0, #8, lsl #12
+0x11dad2b64  ldr      w2, [x0, #0x1058]
+0x11dad2b68  bfxil    w2, w1, #0, #1
+0x11dad2b6c  str      w2, [x0, #0x1058]
+0x11dad2b70  ret      
+0x11dad2b74  nop      
+0x11dad2b78  b        #0xfffffffff9c9cb78
+0x11dad2b7c  udf      #0
+0x11dad2b80  ubfiz    x2, x0, #0x13, #8
+0x11dad2b84  adrp     x0, #0x109c000
+0x11dad2b88  ldr      x0, [x0, #0xba8]
+    ;; literal @file 0x109cba8 -> 0x16300000
+0x11dad2b8c  add      x0, x0, x2
+0x11dad2b90  add      x0, x0, #8, lsl #12
+0x11dad2b94  ldr      w2, [x0, #0x1058]
+0x11dad2b98  bfi      w2, w1, #4, #1
+0x11dad2b9c  str      w2, [x0, #0x1058]
+0x11dad2ba0  ret      
+0x11dad2ba4  nop      
+0x11dad2ba8  b        #0xfffffffff9c9cba8
+0x11dad2bac  udf      #0
+0x11dad2bb0  ubfiz    x2, x0, #0x13, #8
+0x11dad2bb4  adrp     x0, #0x109c000
+0x11dad2bb8  ldr      x0, [x0, #0xbd0]
+    ;; literal @file 0x109cbd0 -> 0x16300000
+0x11dad2bbc  add      x0, x0, x2
+0x11dad2bc0  ldr      w2, [x0, #0x110]
+0x11dad2bc4  bfi      w2, w1, #4, #1
+0x11dad2bc8  str      w2, [x0, #0x110]
+0x11dad2bcc  ret      
+0x11dad2bd0  b        #0xfffffffff9c9cbd0
+0x11dad2bd4  udf      #0
+
+===== RSZ 访问器写点  file=0x10b3f00 VA=0x11dae9f00 str w0,[x21,x20] =====
+0x11dae9f00  cbz      x0, #0x10b3f20
+0x11dae9f04  mov      w3, w19
+0x11dae9f08  adrp     x0, #0x10b4000
+0x11dae9f0c  ldr      x2, [x0]
+    ;; literal @file 0x10b4000 -> 0x11ec992f8
+0x11dae9f10  mov      w1, #0xf2
+0x11dae9f14  adrp     x0, #0x10b4000
+0x11dae9f18  ldr      x0, [x0, #8]
+    ;; literal @file 0x10b4008 -> 0x11ec99320
+0x11dae9f1c  blr      x4
+0x11dae9f20  mov      w0, #1
+0x11dae9f24  movk     w0, #0x1200, lsl #16
+0x11dae9f28  ldr      x30, [sp, #0x20]
+0x11dae9f2c  ldp      x19, x20, [sp], #0x30
+0x11dae9f30  ret      
+0x11dae9f34  stp      x21, x22, [sp, #0x10]
+0x11dae9f38  adrp     x0, #0x10b4000
+0x11dae9f3c  ldr      x21, [x0, #0x10]
+    ;; literal @file 0x10b4010 -> 0x16420000
+0x11dae9f40  sxtw     x22, w19
+0x11dae9f44  add      x20, x22, #0x10
+0x11dae9f48  lsl      x20, x20, #8
+0x11dae9f4c  add      x0, x21, x20
+0x11dae9f50  ldr      w0, [x0, #4]
+0x11dae9f54  and      w0, w0, #3
+0x11dae9f58  cmp      w0, #2
+0x11dae9f5c  b.eq     #0x10b3fb4
+0x11dae9f60  adrp     x0, #0x10b3000
+0x11dae9f64  ldr      x0, [x0, #0xff8]
+    ;; literal @file 0x10b3ff8 -> 0x10fab2970
+0x11dae9f68  ldr      x0, [x0]
+0x11dae9f6c  ldrh     w0, [x0]
+0x11dae9f70  tbz      w0, #2, #0x10b3f9c
+0x11dae9f74  bl       #0x8dc
+0x11dae9f78  mov      x4, x0
+0x11dae9f7c  cbz      x0, #0x10b3f9c
+0x11dae9f80  mov      w3, w19
+0x11dae9f84  adrp     x0, #0x10b4000
+0x11dae9f88  ldr      x2, [x0]
+    ;; literal @file 0x10b4000 -> 0x11ec992f8
+0x11dae9f8c  mov      w1, #0xff
+0x11dae9f90  adrp     x0, #0x10b4000
+0x11dae9f94  ldr      x0, [x0, #0x18]
+    ;; literal @file 0x10b4018 -> 0x11ec99360
+0x11dae9f98  blr      x4
+0x11dae9f9c  mov      w0, #5
+0x11dae9fa0  movk     w0, #0x1200, lsl #16
+0x11dae9fa4  ldp      x21, x22, [sp, #0x10]
+0x11dae9fa8  ldr      x30, [sp, #0x20]
+0x11dae9fac  ldp      x19, x20, [sp], #0x30
+
+===== CNR OTF setter 头  file=0x1052640 VA=0x11da88640 基址槽 0x10529C0=0x16400000 =====
+0x11da88640  stp      x19, x30, [sp, #-0x10]!
+0x11da88644  ands     w19, w0, #0xff
+0x11da88648  b.eq     #0x105268c
+0x11da8864c  adrp     x0, #0x1052000
+0x11da88650  ldr      x0, [x0, #0x9a8]
+    ;; literal @file 0x10529a8 -> 0x10fab2970
+0x11da88654  ldr      x0, [x0]
+0x11da88658  ldrh     w0, [x0]
+0x11da8865c  tbz      w0, #3, #0x105267c
+0x11da88660  bl       #0x8dc
+0x11da88664  mov      x2, x0
+0x11da88668  cbz      x0, #0x105267c
+0x11da8866c  mov      w1, w19
+0x11da88670  adrp     x0, #0x1052000
+0x11da88674  ldr      x0, [x0, #0x9b0]
+    ;; literal @file 0x10529b0 -> 0x11ec85350
+0x11da88678  blr      x2
+0x11da8867c  mov      w0, #1
+0x11da88680  movk     w0, #0x400, lsl #16
+0x11da88684  ldp      x19, x30, [sp], #0x10
+0x11da88688  ret      
+0x11da8868c  cbz      x1, #0x105296c
+0x11da88690  mov      w2, #0
+0x11da88694  ldr      w0, [x1]
+0x11da88698  bfxil    w2, w0, #0, #1
+0x11da8869c  adrp     x0, #0x1052000
+0x11da886a0  ldr      x0, [x0, #0x9c0]
+    ;; literal @file 0x10529c0 -> 0x16400000
+0x11da886a4  add      x0, x0, #4, lsl #12
+0x11da886a8  str      w2, [x0, #0x1000]
+0x11da886ac  mov      w2, #0
+0x11da886b0  ldr      w3, [x1, #4]
+0x11da886b4  bfxil    w2, w3, #0, #1
+0x11da886b8  str      w2, [x0, #0x1008]
+0x11da886bc  mov      w2, #0
+0x11da886c0  ldr      w3, [x1, #8]
+0x11da886c4  bfxil    w2, w3, #0, #1
+
+===== CNR OFL setter 头  file=0x1051940 VA=0x11da87940 OFL_REG[ch]+0x80..0xF0 =====
+0x11da87940  stp      x19, x30, [sp, #-0x10]!
+0x11da87944  and      x19, x0, #0xff
+0x11da87948  cmp      w19, #3
+0x11da8794c  b.ls     #0x1051990
+0x11da87950  adrp     x0, #0x1051000
+0x11da87954  ldr      x0, [x0, #0xb10]
+    ;; literal @file 0x1051b10 -> 0x10fab2970
+0x11da87958  ldr      x0, [x0]
+0x11da8795c  ldrh     w0, [x0]
+0x11da87960  tbz      w0, #3, #0x1051980
+0x11da87964  bl       #0x8dc
+0x11da87968  mov      x2, x0
+0x11da8796c  cbz      x0, #0x1051980
+0x11da87970  mov      w1, w19
+0x11da87974  adrp     x0, #0x1051000
+0x11da87978  ldr      x0, [x0, #0xb18]
+    ;; literal @file 0x1051b18 -> 0x11ec84668
+0x11da8797c  blr      x2
+0x11da87980  mov      w0, #1
+0x11da87984  movk     w0, #0x400, lsl #16
+0x11da87988  ldp      x19, x30, [sp], #0x10
+0x11da8798c  ret      
+0x11da87990  cbz      x1, #0x1051ad4
+0x11da87994  mov      w2, #0
+0x11da87998  ldr      w0, [x1]
+0x11da8799c  bfxil    w2, w0, #0, #3
+0x11da879a0  ldr      w0, [x1, #4]
+0x11da879a4  bfi      w2, w0, #4, #4
+0x11da879a8  adrp     x0, #0x1051000
+0x11da879ac  ldr      x0, [x0, #0xb28]
+    ;; literal @file 0x1051b28 -> 0x16400000
+0x11da879b0  add      x0, x0, x19, lsl #12
+0x11da879b4  str      w2, [x0, #0x1080]
+0x11da879b8  mov      w2, #0
+0x11da879bc  ldrh     w3, [x1, #8]
+0x11da879c0  bfxil    w2, w3, #0, #0xf
+0x11da879c4  str      w2, [x0, #0x1084]
+
+===== LTM 表 RAM 别名（de-knee）  file=0x107af00 VA=0x11dab0f00 0x16A40000+pipe*0x10000+0x8000 =====
+0x11dab0f00  stp      x19, x20, [sp, #-0x50]!
+0x11dab0f04  str      x30, [sp, #0x30]
+0x11dab0f08  str      xzr, [sp, #0x48]
+0x11dab0f0c  cbz      x2, #0x107b054
+0x11dab0f10  and      w0, w0, #0xff
+0x11dab0f14  cmp      w0, #2
+0x11dab0f18  b.hi     #0x107b014
+0x11dab0f1c  stp      x21, x22, [sp, #0x10]
+0x11dab0f20  stp      x23, x24, [sp, #0x20]
+0x11dab0f24  and      w1, w1, #0xff
+0x11dab0f28  mov      x20, x2
+0x11dab0f2c  cbz      w0, #0x107b0d0
+0x11dab0f30  mov      w21, #1
+0x11dab0f34  cmp      w0, #1
+0x11dab0f38  b.eq     #0x107b0a8
+0x11dab0f3c  mov      w23, #0
+0x11dab0f40  mov      w3, w23
+0x11dab0f44  adrp     x24, #0x107b000
+0x11dab0f48  add      x22, sp, #0x48
+0x11dab0f4c  ldr      x6, [x24, #0x158]
+    ;; literal @file 0x107b158 -> 0x16240000
+0x11dab0f50  sxtw     x5, w3
+0x11dab0f54  add      x4, x6, x5, lsl #13
+0x11dab0f58  add      w3, w3, #1
+0x11dab0f5c  cmp      w21, w3, uxtb
+0x11dab0f60  ldr      w2, [x4, #0x804]
+0x11dab0f64  str      w2, [x22, x5, lsl #2]
+0x11dab0f68  orr      w2, w2, #0x1000
+0x11dab0f6c  str      w2, [x4, #0x804]
+0x11dab0f70  b.hs     #0x107af50
+0x11dab0f74  cmp      w1, #1
+0x11dab0f78  b.eq     #0x107b120
+0x11dab0f7c  cbz      w1, #0x107b108
+0x11dab0f80  cmp      w1, #2
+0x11dab0f84  b.eq     #0x107b0b4
+0x11dab0f88  cmp      w1, #3
+0x11dab0f8c  b.ne     #0x107b0f4
+0x11dab0f90  ubfiz    x19, x0, #0x10, #8
+0x11dab0f94  mov      x0, #0x8c00
+0x11dab0f98  add      x19, x19, x0
+0x11dab0f9c  adrp     x0, #0x107b000
+
+===== LTM 表 RAM 别名（knee）  file=0x107b170 VA=0x11dab1170 0x16A40000+pipe*0x10000+0x9000 =====
+0x11dab1170  stp      x19, x20, [sp, #-0x50]!
+0x11dab1174  str      x30, [sp, #0x30]
+0x11dab1178  str      xzr, [sp, #0x48]
+0x11dab117c  cbz      x2, #0x107b2c4
+0x11dab1180  and      w0, w0, #0xff
+0x11dab1184  cmp      w0, #2
+0x11dab1188  b.hi     #0x107b284
+0x11dab118c  stp      x21, x22, [sp, #0x10]
+0x11dab1190  stp      x23, x24, [sp, #0x20]
+0x11dab1194  and      w1, w1, #0xff
+0x11dab1198  mov      x20, x2
+0x11dab119c  cbz      w0, #0x107b340
+0x11dab11a0  mov      w21, #1
+0x11dab11a4  cmp      w0, #1
+0x11dab11a8  b.eq     #0x107b318
+0x11dab11ac  mov      w23, #0
+0x11dab11b0  mov      w3, w23
+0x11dab11b4  adrp     x24, #0x107b000
+0x11dab11b8  add      x22, sp, #0x48
+0x11dab11bc  ldr      x6, [x24, #0x3c8]
+    ;; literal @file 0x107b3c8 -> 0x16240000
+0x11dab11c0  sxtw     x5, w3
+0x11dab11c4  add      x4, x6, x5, lsl #13
+0x11dab11c8  add      w3, w3, #1
+0x11dab11cc  cmp      w21, w3, uxtb
+0x11dab11d0  ldr      w2, [x4, #0x804]
+0x11dab11d4  str      w2, [x22, x5, lsl #2]
+0x11dab11d8  orr      w2, w2, #0x2000
+0x11dab11dc  str      w2, [x4, #0x804]
+0x11dab11e0  b.hs     #0x107b1c0
+0x11dab11e4  cmp      w1, #1
+0x11dab11e8  b.eq     #0x107b390
+0x11dab11ec  cbz      w1, #0x107b378
+0x11dab11f0  cmp      w1, #2
+0x11dab11f4  b.eq     #0x107b324
+0x11dab11f8  cmp      w1, #3
+0x11dab11fc  b.ne     #0x107b364
+0x11dab1200  ubfiz    x19, x0, #0x10, #8
+0x11dab1204  mov      x0, #0x9c00
+0x11dab1208  add      x19, x19, x0
+0x11dab120c  adrp     x0, #0x107b000
+
+===== 3D LUT 装载器  file=0x10ad550 VA=0x11dae3550 pipe<<19 + 0x16B00000 + 0x6A000 =====
+0x11dae3550  bl       #0x10ac270
+0x11dae3554  cbnz     w0, #0x10ad5b8
+0x11dae3558  ubfiz    x0, x20, #0x13, #8
+0x11dae355c  cmp      w21, #1
+0x11dae3560  b.eq     #0x10ad5d8
+0x11dae3564  cmp      w21, #2
+0x11dae3568  b.eq     #0x10ad5c0
+0x11dae356c  add      x0, x0, #0x6a, lsl #12
+0x11dae3570  adrp     x1, #0x10ad000
+0x11dae3574  ldr      x21, [x1, #0x628]
+    ;; literal @file 0x10ad628 -> 0x16b00000
+0x11dae3578  add      x21, x0, x21
+0x11dae357c  mov      x0, #0
+0x11dae3580  tst      x21, #0xf
+0x11dae3584  b.eq     #0x10ad5f0
+0x11dae3588  ldrh     w1, [x19, x0]
+0x11dae358c  strh     w1, [x21, x0]
+0x11dae3590  add      x0, x0, #2
+0x11dae3594  cmp      x0, #0x202
+0x11dae3598  b.ne     #0x10ad588
+0x11dae359c  mov      w2, #0
+0x11dae35a0  mov      w1, #0
+0x11dae35a4  mov      w0, w20
+0x11dae35a8  ldr      x21, [sp, #0x10]
+0x11dae35ac  ldr      x30, [sp, #0x18]
+0x11dae35b0  ldp      x19, x20, [sp], #0x20
+0x11dae35b4  b        #0x10ac270
+0x11dae35b8  ldr      x21, [sp, #0x10]
+0x11dae35bc  b        #0x10ad52c
+0x11dae35c0  add      x0, x0, #0x6a, lsl #12
+0x11dae35c4  add      x0, x0, #0x800
+0x11dae35c8  adrp     x1, #0x10ad000
+0x11dae35cc  ldr      x21, [x1, #0x628]
+    ;; literal @file 0x10ad628 -> 0x16b00000
+0x11dae35d0  add      x21, x0, x21
+0x11dae35d4  b        #0x10ad57c
+
+===== MCK 构建器（Q31 插值）  file=0x824384 VA=0x11d25a384 v=(T1*w7+T2*w5+0x40000000)>>31 =====
+0x11d25a384  add      x14, x25, #0x98
+0x11d25a388  add      x16, x25, #0x4d0
+0x11d25a38c  mov      x15, #0
+0x11d25a390  mov      x4, #0x40000000
+0x11d25a394  ldp      w7, w5, [sp, #0x80]
+0x11d25a398  sub      x2, x14, #0x12
+0x11d25a39c  mov      x9, x15
+0x11d25a3a0  add      x8, x2, #6
+0x11d25a3a4  mov      x3, x9
+0x11d25a3a8  ldrsh    x1, [x11, x3]
+0x11d25a3ac  ldrsh    x0, [x12, x3]
+0x11d25a3b0  mul      x0, x0, x5
+0x11d25a3b4  madd     x1, x1, x7, x0
+0x11d25a3b8  add      x1, x1, x4
+0x11d25a3bc  asr      x1, x1, #0x1f
+0x11d25a3c0  sxth     w1, w1
+0x11d25a3c4  strh     w1, [x2]
+0x11d25a3c8  ldrsh    x0, [x13, x3]
+0x11d25a3cc  ldrsh    x17, [x10, x3]
+0x11d25a3d0  mul      x17, x17, x5
+0x11d25a3d4  madd     x0, x0, x7, x17
+0x11d25a3d8  add      x0, x0, x4
+0x11d25a3dc  asr      x0, x0, #0x1f
+0x11d25a3e0  sxth     w0, w0
+0x11d25a3e4  strh     w0, [x2, #0x438]
+0x11d25a3e8  strh     w1, [x2, #0x12]
+0x11d25a3ec  strh     w1, [x2, #0x24]
+0x11d25a3f0  strh     w1, [x2, #0x36]
+0x11d25a3f4  strh     w1, [x2, #0x48]
+0x11d25a3f8  strh     w0, [x2, #0x44a]
+0x11d25a3fc  strh     w0, [x2, #0x45c]
+0x11d25a400  strh     w0, [x2, #0x46e]
+0x11d25a404  strh     w0, [x2, #0x480]
+0x11d25a408  add      x2, x2, #2
+0x11d25a40c  add      x3, x3, #2
+0x11d25a410  cmp      x8, x2
+0x11d25a414  b.ne     #0x8243a8
+0x11d25a418  add      x9, x9, #6
+0x11d25a41c  cmp      x14, x8
+0x11d25a420  b.ne     #0x8243a0
+
+===== GMALX 写者（25 字）  file=0x10a6f90 VA=0x11dadcf90 GMAL X 49 节点两两打包 =====
+0x11dadcf90  str      x30, [sp, #-0x10]!
+0x11dadcf94  cbz      x1, #0x10a70c4
+0x11dadcf98  and      w0, w0, #0xff
+0x11dadcf9c  cmp      w0, #1
+0x11dadcfa0  b.ls     #0x10a6fe0
+0x11dadcfa4  adrp     x0, #0x10a7000
+0x11dadcfa8  ldr      x0, [x0, #0x100]
+    ;; literal @file 0x10a7100 -> 0x10fab2970
+0x11dadcfac  ldr      x0, [x0]
+0x11dadcfb0  ldrh     w0, [x0]
+0x11dadcfb4  tbz      w0, #3, #0x10a70f0
+0x11dadcfb8  bl       #0x8dc
+0x11dadcfbc  mov      x1, x0
+0x11dadcfc0  cbz      x0, #0x10a70f0
+0x11dadcfc4  adrp     x0, #0x10a7000
+0x11dadcfc8  ldr      x0, [x0, #0x110]
+    ;; literal @file 0x10a7110 -> 0x11ec95f00
+0x11dadcfcc  blr      x1
+0x11dadcfd0  mov      w0, #1
+0x11dadcfd4  movk     w0, #0xf00, lsl #16
+0x11dadcfd8  ldr      x30, [sp], #0x10
+0x11dadcfdc  ret      
+0x11dadcfe0  ubfiz    x2, x0, #0x13, #8
+0x11dadcfe4  adrp     x0, #0x10a7000
+0x11dadcfe8  ldr      x0, [x0, #0x118]
+    ;; literal @file 0x10a7118 -> 0x16300000
+0x11dadcfec  add      x0, x0, x2
+0x11dadcff0  ldr      w3, [x1]
+0x11dadcff4  str      w3, [x0, #0x2400]
+0x11dadcff8  ldr      w2, [x1, #4]
+0x11dadcffc  str      w2, [x0, #0x2404]
+0x11dadd000  ldr      w2, [x1, #8]
+0x11dadd004  str      w2, [x0, #0x2408]
+0x11dadd008  ldr      w2, [x1, #0xc]
+0x11dadd00c  str      w2, [x0, #0x240c]
+0x11dadd010  ldr      w2, [x1, #0x10]
+0x11dadd014  str      w2, [x0, #0x2410]
+0x11dadd018  ldr      w2, [x1, #0x14]
+0x11dadd01c  str      w2, [x0, #0x2414]
+0x11dadd020  ldr      w2, [x1, #0x18]
+0x11dadd024  str      w2, [x0, #0x2418]
+0x11dadd028  ldr      w2, [x1, #0x1c]
+0x11dadd02c  str      w2, [x0, #0x241c]
+0x11dadd030  ldr      w2, [x1, #0x20]
+0x11dadd034  str      w2, [x0, #0x2420]
+0x11dadd038  ldr      w2, [x1, #0x24]
+0x11dadd03c  str      w2, [x0, #0x2424]
+0x11dadd040  ldr      w2, [x1, #0x28]
+0x11dadd044  str      w2, [x0, #0x2428]
+
+===== 字面量池核验 =====
+B2B dump base slot file=0xe151b8 val=0x16000000
+B2R base slot file=0xe352c0 val=0x8b000084f942d024
+LTM base slot file=0xe764e8 val=0xaa0103f42a0003f5
+R2Y base slot file=0x109cb48 val=0x16000000
+CNR base slot file=0x10529c0 val=0x16400000
+RSZ 表 RAM 相关槽 file=0x10b3f90 val=0xf9400c00b0000000
+LTM RAM base file=0x107aef0 val=0x16a40000
+3D LUT base file=0x10ad628 val=0x16b00000

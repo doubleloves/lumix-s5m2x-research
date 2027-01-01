@@ -1,0 +1,157 @@
+﻿WF10 total 698
+02-hw|HW-0002|0x16481100||DISP0-DCORE1：DISP0 DCORE1 窗口 0x16481100..0x164815DC（vout 表 A #1）；+0x1440..+0x147F 落在此窗口|◆
+02-hw|HW-0004|0x16485100||DISP1-DCORE1：DISP1 DCORE1 窗口 0x16485100..0x164855DC；ch1 +0x1440（0x16485440）落在此|◆
+02-hw|HW-0006|0x16480200||LIDT[0]：输入数据传送 LIDT 低字；IM_DISP_Set_Input_Data_Transfer 原样写 arg[0]。语义 ◇：386 说调用方传位域描述符，412 模拟器读 0/0 并称“输入格式，不是描|◆
+02-hw|HW-0007|0x16480204||LIDT[1]：LIDT 高字；同一函数原样写 arg[1]；语义同上（◇）；与 +0x200 成对；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480204|◆
+02-hw|HW-0008|0x16480208||LISIZE：输入层尺寸。ch1 实测 0x028003C0=960×640（快门瞬间）、0x021C03C0=960×540（静止）；字段拼装 0x105D0D4 bfxil / 0x105D0DC bfi；同一条写指|◆
+02-hw|HW-0010|0x16480210||Y_ADDR_LO：Y 平面 64 位地址 [31:0]（bank=0）。真机 64 位值 0x0C_9F2F6D00（高半在 +0x214）；IM_DISP_Set_Addr：str x4,[x3,x0,lsl#3]，|◆
+02-hw|HW-0026|0x16480250||L0YHGA：Y 全局/行尺寸（y_global_size）；ch1 实测 0x600=1536，与 960 宽同量级（◇ 单位未钉死）；ch1 读数见 385/386；同一条写指令对 ch0/ch1 通用（ch*0x4|◆
+02-hw|HW-0027|0x16480254||L0CHGA：C 全局/行尺寸（c_global_size）；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480254|◆
+02-hw|HW-0034|0x16480270||FHSIZE0：full_h_size；32 对齐；bfxil #0,#0x10；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16480270|◆
+02-hw|HW-0054|0x164802C0||THSIZE | TVSIZE：h_area_size / v_area_size；ch1 实测 960/640；拼装 0x105D10C bfxil + 0x105D114 bfi #0x10,#0xe；同一条写指令对|◆
+02-hw|HW-0070|0x16481440||—：输出时序块第 0 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481440|○
+02-hw|HW-0071|0x16481444||—：输出时序块第 1 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481444|○
+02-hw|HW-0072|0x16481448||—：输出时序块第 2 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481448|○
+02-hw|HW-0073|0x1648144C||—：输出时序块第 3 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x1648144C|○
+02-hw|HW-0074|0x16481450||—：输出时序块第 4 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481450|○
+02-hw|HW-0075|0x16481454||—：输出时序块第 5 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481454|○
+02-hw|HW-0076|0x16481458||—：输出时序块第 6 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481458|○
+02-hw|HW-0077|0x1648145C||—：输出时序块第 7 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x1648145C|○
+02-hw|HW-0078|0x16481460||—：输出时序块第 8 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481460|○
+02-hw|HW-0079|0x16481464||—：输出时序块第 9 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481464|○
+02-hw|HW-0080|0x16481468||—：输出时序块第 10 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481468|○
+02-hw|HW-0081|0x1648146C||HDLY / VDLY / HBLK：输出时序块第 11 字；字段身份 ◇（386 口径）；循环 str w5,[x6,x3,lsl#2]；x3=(ch*0x1000+0x510+i)；同一条写指令对 ch0/ch1 通|◆
+02-hw|HW-0082|0x16481470||OVSIZE / OHSIZE：输出时序块第 12 字；字段身份 ◇（386 口径）。可用 OHSIZE≈面板分辨率反认 LCD 通道；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x1|◆
+02-hw|HW-0083|0x16481474||—：输出时序块第 13 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481474|○
+02-hw|HW-0084|0x16481478||—：输出时序块第 14 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x16481478|○
+02-hw|HW-0085|0x1648147C||—：输出时序块第 15 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch0 绝对地址 0x1648147C|○
+02-hw|HW-0086|0x16484200||LIDT[0]：输入数据传送 LIDT 低字；IM_DISP_Set_Input_Data_Transfer 原样写 arg[0]。语义 ◇：386 说调用方传位域描述符，412 模拟器读 0/0 并称“输入格式，不是描|◆
+02-hw|HW-0087|0x16484204||LIDT[1]：LIDT 高字；同一函数原样写 arg[1]；语义同上（◇）；与 +0x200 成对；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484204|◆
+02-hw|HW-0088|0x16484208||LISIZE：输入层尺寸。ch1 实测 0x028003C0=960×640（快门瞬间）、0x021C03C0=960×540（静止）；字段拼装 0x105D0D4 bfxil / 0x105D0DC bfi；同一条写指|◆
+02-hw|HW-0090|0x16484210||Y_ADDR_LO：Y 平面 64 位地址 [31:0]（bank=0）。真机 64 位值 0x0C_9F2F6D00（高半在 +0x214）；IM_DISP_Set_Addr：str x4,[x3,x0,lsl#3]，|◆
+02-hw|HW-0106|0x16484250||L0YHGA：Y 全局/行尺寸（y_global_size）；ch1 实测 0x600=1536，与 960 宽同量级（◇ 单位未钉死）；ch1 读数见 385/386；同一条写指令对 ch0/ch1 通用（ch*0x4|◆
+02-hw|HW-0107|0x16484254||L0CHGA：C 全局/行尺寸（c_global_size）；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484254|◆
+02-hw|HW-0114|0x16484270||FHSIZE0：full_h_size；32 对齐；bfxil #0,#0x10；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16484270|◆
+02-hw|HW-0134|0x164842C0||THSIZE | TVSIZE：h_area_size / v_area_size；ch1 实测 960/640；拼装 0x105D10C bfxil + 0x105D114 bfi #0x10,#0xe；同一条写指令对|◆
+02-hw|HW-0150|0x16485440||—：输出时序块第 0 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485440|○
+02-hw|HW-0151|0x16485444||—：输出时序块第 1 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485444|○
+02-hw|HW-0152|0x16485448||—：输出时序块第 2 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485448|○
+02-hw|HW-0153|0x1648544C||—：输出时序块第 3 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x1648544C|○
+02-hw|HW-0154|0x16485450||—：输出时序块第 4 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485450|○
+02-hw|HW-0155|0x16485454||—：输出时序块第 5 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485454|○
+02-hw|HW-0156|0x16485458||—：输出时序块第 6 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485458|○
+02-hw|HW-0157|0x1648545C||—：输出时序块第 7 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x1648545C|○
+02-hw|HW-0158|0x16485460||—：输出时序块第 8 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485460|○
+02-hw|HW-0159|0x16485464||—：输出时序块第 9 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485464|○
+02-hw|HW-0160|0x16485468||—：输出时序块第 10 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485468|○
+02-hw|HW-0161|0x1648546C||HDLY / VDLY / HBLK：输出时序块第 11 字；字段身份 ◇（386 口径）；循环 str w5,[x6,x3,lsl#2]；x3=(ch*0x1000+0x510+i)；同一条写指令对 ch0/ch1 通|◆
+02-hw|HW-0162|0x16485470||OVSIZE / OHSIZE：输出时序块第 12 字；字段身份 ◇（386 口径）。可用 OHSIZE≈面板分辨率反认 LCD 通道；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x1|◆
+02-hw|HW-0163|0x16485474||—：输出时序块第 13 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485474|○
+02-hw|HW-0164|0x16485478||—：输出时序块第 14 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x16485478|○
+02-hw|HW-0165|0x1648547C||—：输出时序块第 15 字（16 字由 ctrl+0x20 顺序拷入 +0x1440..+0x147C）；字段未解；同一条写指令对 ch0/ch1 通用（ch*0x4000），ch1 绝对地址 0x1648547C|○
+02-hw|HW-0642|||vout 表 A：14 条块级窗口 + 全零终止（0x114A280）：寄存器窗口表：记录 24 B = {u64 name_va, u64 start_pa, u64 end_pa}；全零终止记录紧随其后；vout 表|◆
+02-hw|HW-0643|0x16480000||DISP0-MAIN：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A130；name_va 0x11E6E2858|◆
+02-hw|HW-0644|0x16481100||DISP0-DCORE1：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A148；name_va 0x11E6E2868|◆
+02-hw|HW-0645|0x16481C00||DISP1-DCORE2：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A160；name_va 0x11E6E2878|◆
+02-hw|HW-0646|0x16680000||DECOMP-DISP0：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A178；name_va 0x11E6E2888|◆
+02-hw|HW-0647|0x16681000||DECOMP-DISP0[0]：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A190；name_va 0x11E6E2898|◆
+02-hw|HW-0648|0x16681400||DECOMP-DISP0[1]：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A1A8；name_va 0x11E6E28A8|◆
+02-hw|HW-0649|0x16682000||DECOMP-DISP1：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A1C0；name_va 0x11E6E28B8|◆
+02-hw|HW-0650|0x16683000||DECOMP-DISP1[0]：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A1D8；name_va 0x11E6E28C8|◆
+02-hw|HW-0651|0x16683400||DECOMP-DISP1[1]：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A1F0；name_va 0x11E6E28D8|◆
+02-hw|HW-0652|0x1648F000||HDMI-IP：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A208；name_va 0x11E6E28E8|◆
+02-hw|HW-0653|0x16496000||HDMI-TX1：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A220；name_va 0x11E6E28F0|◆
+02-hw|HW-0654|0x16497000||HDMI-TX2：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A238；name_va 0x11E6E2900|◆
+02-hw|HW-0655|0x16498000||HDMI-CEC：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A250；name_va 0x11E6E2910|◆
+02-hw|HW-0656|0xD152000||CLOCK：vout 驱动会碰的块级窗口（◇：表语义=驱动窗口，不等于完整 VOU 地址图）；记录 file 0x114A268；name_va 0x11E6E2920|◆
+02-hw|HW-0658|0x16680000||DECOMP-DISP0-RST：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A298；name_va 0x11E6E2588|◆
+02-hw|HW-0659|0x16680010||DECOMP-DISP0-CLK：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A2B0；name_va 0x11E6E25A0|◆
+02-hw|HW-0660|0x16680020||DECOMP-DISP0-INT：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A2C8；name_va 0x11E6E25B8|◆
+02-hw|HW-0661|0x16681000||DECOMP-DISP0-BR0：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A2E0；name_va 0x11E6E25D0|◆
+02-hw|HW-0662|0x16681400||DECOMP-DISP0-BR1：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A2F8；name_va 0x11E6E25E8|◆
+02-hw|HW-0663|0x16682000||DECOMP-DISP1-RST：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A310；name_va 0x11E6E2600|◆
+02-hw|HW-0664|0x16682010||DECOMP-DISP1-CLK：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A328；name_va 0x11E6E2618|◆
+02-hw|HW-0665|0x16682020||DECOMP-DISP1-INT：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A340；name_va 0x11E6E2630|◆
+02-hw|HW-0666|0x16683000||DECOMP-DISP1-BR0：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A358；name_va 0x11E6E2648|◆
+02-hw|HW-0667|0x16683400||DECOMP-DISP1-BR1：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A370；name_va 0x11E6E2660|◆
+02-hw|HW-0668|0x16684000||DECOMP-DISP2-RST：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A388；name_va 0x11E6E2678|◆
+02-hw|HW-0669|0x16684010||DECOMP-DISP2-CLK：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A3A0；name_va 0x11E6E2690|◆
+02-hw|HW-0670|0x16684020||DECOMP-DISP2-INT：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A3B8；name_va 0x11E6E26A8|◆
+02-hw|HW-0671|0x16685000||DECOMP-DISP2-BR0：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A3D0；name_va 0x11E6E26C0|◆
+02-hw|HW-0672|0x16685400||DECOMP-DISP2-BR1：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A3E8；name_va 0x11E6E26D8|◆
+02-hw|HW-0673|0x16686000||DECOMP-DISP3-RST：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A400；name_va 0x11E6E26F0|◆
+02-hw|HW-0674|0x16686010||DECOMP-DISP3-CLK：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A418；name_va 0x11E6E2708|◆
+02-hw|HW-0675|0x16686020||DECOMP-DISP3-INT：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A430；name_va 0x11E6E2720|◆
+02-hw|HW-0676|0x16687000||DECOMP-DISP3-BR0：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A448；name_va 0x11E6E2738|◆
+02-hw|HW-0677|0x16687400||DECOMP-DISP3-BR1：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A460；name_va 0x11E6E2750|◆
+02-hw|HW-0678|0x16692000||DECOMP-Cent2-RST：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A478；name_va 0x11E6E2768|◆
+02-hw|HW-0679|0x16692010||DECOMP-Cent2-CLK：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A490；name_va 0x11E6E2780|◆
+02-hw|HW-0680|0x16692020||DECOMP-Cent2-INT：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A4A8；name_va 0x11E6E2798|◆
+02-hw|HW-0681|0x16693000||DECOMP-Cent2-BR0：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A4C0；name_va 0x11E6E27B0|◆
+02-hw|HW-0682|0x16693400||DECOMP-Cent2-BR1：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A4D8；name_va 0x11E6E27C8|◆
+02-hw|HW-0683|0x16694000||DECOMP-Cent3-RST：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A4F0；name_va 0x11E6E27E0|◆
+02-hw|HW-0684|0x16694010||DECOMP-Cent3-CLK：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A508；name_va 0x11E6E27F8|◆
+02-hw|HW-0685|0x16694020||DECOMP-Cent3-INT：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A520；name_va 0x11E6E2810|◆
+02-hw|HW-0686|0x16695000||DECOMP-Cent3-BR0：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A538；name_va 0x11E6E2828|◆
+02-hw|HW-0687|0x16695400||DECOMP-Cent3-BR1：DECOMP 子窗口（RST/CLK/INT/BR0/BR1）；记录 file 0x114A550；name_va 0x11E6E2840|◆
+02-hw|HW-0689|0xD152000||CLOCK：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149D70；name_va 0x11E6E2920|◆
+02-hw|HW-0690|0xD156000||SSG：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149D88；name_va 0x11E6E2928|◆
+02-hw|HW-0691|0x16484000||DISP1-MAIN：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149DA0；name_va 0x11E6E29E0|◆
+02-hw|HW-0692|0x16485100||DISP1-DCORE1：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149DB8；name_va 0x11E6E29F0|◆
+02-hw|HW-0693|0x16485C00||DISP1-DCORE2：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149DD0；name_va 0x11E6E2878|◆
+02-hw|HW-0694|0x16684020||DECOMP-DISP2：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149DE8；name_va 0x11E6E2A00|◆
+02-hw|HW-0695|0x16686020||DECOMP-DISP3：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149E00；name_va 0x11E6E2A10|◆
+02-hw|HW-0696|0x16492000||SubLVDS0：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149E18；name_va 0x11E6E2A20|◆
+02-hw|HW-0697|0x16492100||SubLVDS1：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149E30；name_va 0x11E6E2A30|◆
+02-hw|HW-0698|0x16492200||SubLVDS2：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149E48；name_va 0x11E6E2A40|◆
+02-hw|HW-0699|0x16492300||SubLVDS3：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149E60；name_va 0x11E6E2A50|◆
+02-hw|HW-0700|0x16492400||SubLVDS4：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149E78；name_va 0x11E6E2A60|◆
+02-hw|HW-0701|0xD150100||MISC0：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149E90；name_va 0x11E6E29A8|◆
+02-hw|HW-0702|0xD150804||MISC1：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149EA8；name_va 0x11E6E29B0|◆
+02-hw|HW-0703|0xD151010||GPIO0：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149EC0；name_va 0x11E6E29B8|◆
+02-hw|HW-0704|0xD151110||GPIO1：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149ED8；name_va 0x11E6E29C0|◆
+02-hw|HW-0705|0xD151210||GPIO2：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149EF0；name_va 0x11E6E29C8|◆
+02-hw|HW-0706|0xD151310||GPIO3：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149F08；name_va 0x11E6E29D0|◆
+02-hw|HW-0707|0xD151410||GPIO4：DISP1 每块窗口（CLK/SSG/SubLVDS/GPIO 与 DISP1 MAIN/DCORE）；记录 file 0x1149F20；name_va 0x11E6E29D8|◆
+02-hw|HW-0709|0xD152000||CLOCK：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149F50；name_va 0x11E6E2920|◆
+02-hw|HW-0710|0xD156000||SSG：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149F68；name_va 0x11E6E2928|◆
+02-hw|HW-0711|0x16488000||DISP2-MAIN：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149F80；name_va 0x11E6E2930|◆
+02-hw|HW-0712|0x16489100||DISP2-DCORE1：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149F98；name_va 0x11E6E2940|◆
+02-hw|HW-0713|0x16489C00||DISP2-DCORE2：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149FB0；name_va 0x11E6E2950|◆
+02-hw|HW-0714|0x16692020||DECOMP-Cent2：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149FC8；name_va 0x11E6E2960|◆
+02-hw|HW-0715|0x16694020||DECOMP-Cent3：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149FE0；name_va 0x11E6E2970|◆
+02-hw|HW-0716|0x16491000||LVDS0：DISP2 每块窗口（与表 C 同构）；记录 file 0x1149FF8；name_va 0x11E6E2980|◆
+02-hw|HW-0717|0x16491100||LVDS1：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A010；name_va 0x11E6E2988|◆
+02-hw|HW-0718|0x16491200||LVDS2：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A028；name_va 0x11E6E2990|◆
+02-hw|HW-0719|0x16491300||LVDS3：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A040；name_va 0x11E6E2998|◆
+02-hw|HW-0720|0x16491400||LVDS4：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A058；name_va 0x11E6E29A0|◆
+02-hw|HW-0721|0xD150100||MISC0：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A070；name_va 0x11E6E29A8|◆
+02-hw|HW-0722|0xD150804||MISC1：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A088；name_va 0x11E6E29B0|◆
+02-hw|HW-0723|0xD151010||GPIO0：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A0A0；name_va 0x11E6E29B8|◆
+02-hw|HW-0724|0xD151110||GPIO1：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A0B8；name_va 0x11E6E29C0|◆
+02-hw|HW-0725|0xD151210||GPIO2：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A0D0；name_va 0x11E6E29C8|◆
+02-hw|HW-0726|0xD151310||GPIO3：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A0E8；name_va 0x11E6E29D0|◆
+02-hw|HW-0727|0xD151410||GPIO4：DISP2 每块窗口（与表 C 同构）；记录 file 0x114A100；name_va 0x11E6E29D8|◆
+02-hw|HW-0737|||DISP Set_Input_Size：写 +0x208/+0x250/+0x254/+0x270/+0x274/+0x2C0/+0x2C4（0x105D0C8..0x105D130）；入口 file 0x105CC00|◆
+02-hw|HW-0740|||DISP IM_DISP_Ctrl_Output：16 字拷到 +0x1440..+0x147C（helper 0x105ECA0）；入口 file 0x1060970|◆
+05-media|MED-0021|||主通道窗口 0x16480000–0x16480B00；LIDT +0x200、LISIZE +0x208、地址 +0x210|◆
+12-format-disp|FMT-0001|L0YHGA [31:0]|cfg+0xC|层写入路径把配置结构 +0xC 写入 DISP +0x250（L0YHGA/Y 字节行 pitch）；ch1=0x600=1536|◆
+12-format-disp|FMT-0002|L0CHGA [31:0]|cfg+0x10|配置结构 +0x10 写入 DISP +0x254（L0CHGA/色度行 pitch），与 L0YHGA 同源同值候选|◆
+12-format-disp|FMT-0003|LISIZE [29:0]|cfg+0x4 low16 | (cfg+0x8&0x3FFF)<<16|+0x208 = H[15:0] | V[29:16]；960×540 即 0x021C03C0|◆
+12-format-disp|FMT-0004|FHSIZE0 [15:0]|cfg+0x0 low16|+0x270 = FHSIZE0；live 1024（32 像素对齐），是 960 有效宽 +64 pad 的行宽|◆
+12-format-disp|FMT-0006|THSIZE/TVSIZE|cfg+0x18 low16 | (cfg+0x1C&0x3FFF)<<16|+0x2C0 = 960/640（面板 THSIZE/TVSIZE）|◆
+12-format-disp|FMT-0009|+0x800|D[0]|把 D[0]（X|Y<<16）写到 DISP +0x800 + ch*0x4000；ch1=0x16484800；P 不参与|◆
+12-format-disp|FMT-0010|IM_DISP_Set_Color_Bar|-|0x105ECA0 是 IM_DISP_Set_Color_Bar；把 16 个 u32 写到 +0x1440..+0x147C；不是输出 timing|◆
+12-format-disp|FMT-0011|+0x1470|CLBDT[12]|+0x1470 = CLBDT[12]（Color Bar 第 12 字），来源 CE 控制块 +0x34..+0x73；不是 OVSIZE|◆
+12-format-disp|FMT-0012|+0x1474|CLBDT[13]|+0x1474 = CLBDT[13]；与 +0x1470 同为 Color Bar 数据，不是 OHSIZE|◆
+12-format-disp|FMT-0013|+0x1328|out+0x30|+0x1328 = OVSIZE（垂直尺寸）；0x1060BA0 把 out+0x30 的 u16 写入；不是 +0x1470|◆
+12-format-disp|FMT-0014|+0x132C|out+0x32|+0x132C = OHSIZE（水平尺寸）；0x1060BA8 把 out+0x32 的 u16 写入；判 480/3042 的关键寄存器|◆
+12-format-disp|FMT-0015|LIDT [4:0]|0x203 -> code3|格式在 D+0x00/+0x04：LIDT 低 5 位 = format code；live LIDT=0x203 → code3 → D0=1、D4≠0；P010/P012 需 1920 已排除|◆
+12-format-disp|FMT-0017|L0YHGA/FHSIZE0|1024×12/8=1536|0x600=1536 B/行；FHSIZE0=1024（32 像素对齐），1024×12/8=1536 ⇒ 最合理是 12-bit/px packed，1024 像素行（960 有效 +64 pad）；10-bit 仅 |◇
+12-format-disp|FMT-0018|L0YHGA|ceil32(3042/2)=1536|3042/2=1521 按 32 对齐也是 1536；该数值巧合仍保留，但 1024×12-bit 解释更贴合 FHSIZE0=1024，优先度高于半宽假设|◇
+12-format-disp|FMT-0019|+0x132C|960 or 480|读 DISP ch1 +0x132C：0x3C0=960 → 输出窗口满宽；0x1E0=480 → H3′ 输出窗口半幅；同时采 D+0x58..+0x67 的 w|◆
+12-format-disp|FMT-0021|0x16484800|0|模拟器 camera-ui 首屏读 ch1 +0x800/+0x250/+0x1328/+0x132C 均为 0；完整 DISP 未配置；双 UART 已拿到 ttyUSI1 uid=0 shell|◆
+12-format-disp|FMT-0022|D+0x50/+0x54|960×540|真机 VIF 过滤环 8 条：ch0 bank1、W=960 H=540、stride=0x600、Y/C 非零 ⇒ H3“描述符半宽”排除；缓冲右半非全 0|◆
+12-format-disp|FMT-0024|-|未定|静态已排除格式=P010/描述符半宽/缓冲右半全 0；0x600 指向 1024×12-bit packed；剩余只差一次 live 的 OHSIZE/crop 宽度|○
+12-format-disp|FMT-0025|table+0x3C/+0x40|0x280/0x3C0|模拟器 live 读 0x4_17CE42F0 表：前 4 条记录 +0x3C=0x280(640)、+0x40=0x3C0(960)，不是 480/3042；该表是 app 外 DRAM 模式表，需真机服务模式同址确认|◇
+12-format-disp|FMT-0026|+0x1328/+0x132C|0x280/0x3C0|模拟器 camera-ui live 读 ch1 +0x1328=0x280(640)、+0x132C=0x3C0(960)：OVSIZE=640、OHSIZE=960；输出窗口 960×640，不是 480/3042，|◆

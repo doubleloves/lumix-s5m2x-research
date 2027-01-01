@@ -1,0 +1,1282 @@
+rid,test,result,detail,source
+AF-0002,28×u16 与 65536 个编码核算,吻合,"table=0x11DF2ADF0，F×100=100,110,120,140,160,180,200,220,250,280,320,350,400,450,500,560,630,710,800,900,1000,1100,1300,1400,1600,1800,2000,2200。实际覆盖下标0..27","work/compress_pr_app.bin@0x374450,0x374688,0x14F4DF0"
+AF-0003,A64 指令与控制流复核,限定,0x388114 bl #0x374450。门非零早退。0x388144..15C 可跳 0x3882D0，不要求所有通过者都读图,work/compress_pr_app.bin@0x388114
+AF-0004,EEP 原始值与实采比较,限定,+5C26 静态800，存档1800。+5C40、+5C7E 均1800。未比较跨机型或实际 AF 通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C26 + work/realread/20261207/af_thresholds.txt
+AF-0005,EEP 原始值与实采比较,限定,+5C26 静态800，存档1800。+5C40、+5C7E 均1800。未比较跨机型或实际 AF 通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C26 + work/realread/20261207/af_thresholds.txt
+AF-0006,解字面量指针,差异,0x3744B0 读 0x374688 指向 VA 0x11DF2ADF0，主表 VA 0x11CDB9E00 对应 file 0x383E00 首值 19，非100,"work/compress_pr_app.bin@0x374450,0x374688,0x14F4DF0"
+AF-0015,对照 24 项与光圈门和路径 B,限定,h=1 有10项而 +8E 仅4项，+8C 另判。0x374450 和 0x379430 属不同条件，不能单由 h、光圈推出 AF 结果,"work/compress_pr_app.bin@0x374450,0x379430,0x983630"
+AF-0720,27 项双指针回溯及 Q16 换算,吻合,K=1800..11500。27/27 mired16=round(65536000000/K)，A/B 指针到连续半字对,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF-0721,首项定点数值,限定,1800K，mired16=0x22B8E39，实际555.55556，若保留两位四舍五入为555.56,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF-0722,27 项边界,吻合,"首地址加648=0x1CB8620，其后首两字 0x30000,0xA0007",work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF-0723,27 对温度数据单调性,吻合,A 1158→2602，B 799→2294，均严格递增。+300..36B，108B,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF-0724,末项小端方向,差异,2294=0x08F6，低字节在+36A，+36B为高字节08，原行低字节说法颠倒,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF-0725,5000K 对应值,限定,第12项+32C A=2060 B=2054。固定参考用途未由表独立证明,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF3-0001,28×u16 与 65536 个编码核算,吻合,"table=0x11DF2ADF0，F×100=100,110,120,140,160,180,200,220,250,280,320,350,400,450,500,560,630,710,800,900,1000,1100,1300,1400,1600,1800,2000,2200。实际覆盖下标0..27","work/compress_pr_app.bin@0x374450,0x374688,0x14F4DF0"
+AF3-0002,全部重复键分组,限定,五对从 ISO12800 至204800，整数码相差1且 frac 相同。双增益含义未由重复键证明,work/compress_pr_app.bin@0x14F3E30
+AF3-0003,对称性与边界检查,限定,160 B 仅 80 个 s16，最后一组中途截断。追加 0x14F40F0..F7 的 1280/−1920/1920/0 后正好12组×7半字=168 B，紧邻 ae_rec.c。逻辑总长需消费者确认,"work/compress_pr_app.bin@0x14F4050,0x14F40F0"
+AF3-0004,字符串锚点复核,限定,ae_main.c 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x14F3DF0
+AF3-0005,字符串锚点复核,限定,ae_mon.c 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x14F3FE8
+AF3-0006,字符串锚点复核,限定,ae_rec.c 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x14F40F8
+AF3-0007,字符串锚点复核,限定,CE_STAT_AEAWB_Ctrl 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x216F6B0
+AF3-0008,字符串锚点复核,限定,Set_Draw_Window 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x216FA30
+AF3-0009,字符串锚点复核,限定,Set_Evaluate_Line_Info 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x216FB30
+AF3-0010,字符串锚点复核,限定,Set_HL_Light_Window 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x216FBD0
+AF3-0011,字符串锚点复核,限定,Set_Y_param 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x216FF58
+AF3-0012,字符串锚点复核,限定,Set_LevelGate 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x2170210
+AF3-0013,比较完整名称,差异,0x2192FA0 对应 Isp_common_calcStatAeAwb。0x2192FA0 为 calcStatAeAwb，0x2192FC0 为 StatAeAwb，两行互换,work/compress_pr_app.bin@0x2192FA0
+AF3-0014,比较完整名称,差异,0x2192FC0 对应 Isp_common_StatAeAwb。0x2192FA0 为 calcStatAeAwb，0x2192FC0 为 StatAeAwb，两行互换,work/compress_pr_app.bin@0x2192FC0
+AF3-0015,字符串锚点复核,限定,StatAeAwbCb 在所列偏移字符串中出现。仅核名称,work/compress_pr_app.bin@0x21A2C20
+AF3-0018,带符号半格舍入,限定,0x3881B0..1D4 对差值 d 用 (d+(d>0)) ASR 1，即半格向远离0取整。41×19 仅图分支,work/compress_pr_app.bin@0x388180
+AF3-0019,A64 指令与控制流复核,差异,"0xA13784 mov x19, x2。0xA13C94 取 x19+24/+28 两个 u32，源是请求 payload。SDM +24/+26 是相邻 u16，不能直接认作同一结构","work/compress_pr_app.bin@0xA13784,0xA13C94,0x8A5C20"
+AF3-0020,两次拷贝复核,吻合,23条。+AEAC→+B0 拷0x30D8，+DF86→+3188 拷0x30B，目的区前后相邻,work/compress_pr_app.bin@0x37DC50
+AF3-0021,帧环字节预算,限定,16×0x96B8=617344 B 是运行期容量，0x38A620 函数本身只有64 B,"work/compress_pr_app.bin@0x37DE40,0x38A620"
+AF3-0022,判区写值路径,限定,0x388118 初存0/1/2，0x38828C/274 可设3/4，0只证本判据通过。录像路径可跳过图,work/compress_pr_app.bin@0x388100
+AF4-0013,核对 h 与 v,限定,SDM13=1/1，SDM18=2/2。+26 对应 Vact 乘数 v，独立第二组 h2/v2 位于+28/+2A,"work/compress_pr_app.bin@0x20C41A0,0x20C3960,0x8AE488"
+AF4-0014,核对 h 与 v,限定,SDM13=1/1，SDM18=2/2。+26 对应 Vact 乘数 v，独立第二组 h2/v2 位于+28/+2A,"work/compress_pr_app.bin@0x20C41A0,0x20C3960,0x8AE488"
+AF4-0015,SDM13 窗和有效区,吻合,4164/2348/4160/2320,work/compress_pr_app.bin@0x20C41A0
+AF4-0016,SDM18 窗和有效区,吻合,3042/1718/3032/1708,work/compress_pr_app.bin@0x20C3960
+AF4-0017,A64 指令与控制流复核,差异,"0xA13784 mov x19, x2。0xA13C94 取 x19+24/+28 两个 u32，源是请求 payload。SDM +24/+26 是相邻 u16，不能直接认作同一结构","work/compress_pr_app.bin@0xA13784,0xA13C94,0x8A5C20"
+AF4-0018,eSM→SDM→标志,限定,eSM42→18，h=2，+8C/+8E=1/0，不直接证明实际相位输出,"work/compress_pr_app.bin@0x209E8B8,0x20C3960"
+AF4-0019,eSM→SDM→标志,限定,eSM30→13，h=1，+8C/+8E=1/1，不直接证明实际相位输出,"work/compress_pr_app.bin@0x209E888,0x20C41A0"
+AF4-0020,eSM→SDM→标志,限定,eSM66→13，h=1，+8C/+8E=1/1，不直接证明实际相位输出,"work/compress_pr_app.bin@0x209E918,0x20C41A0"
+AF4-0021,A64 指令与控制流复核,差异,"0x5CC67C strb w0, [x1, #0xb64]。写入低字节，未见限制为 bit0，2 与1不可按 bit0 推断。见 §119.36.1",work/compress_pr_app.bin@0x5CC67C
+AF4-0022,比对 H3 顶部更正与新章,差异,旧 +E64 说法已撤销，4 项候选偏移 +C98/CA4/CB0/CBC，不能用状态值替代统计输出证据,HANDOVER/H3-取景监视.md L5，443 §119
+AF4-0024,A64 指令与控制流复核,吻合,"0x5CC688 strb w0, [x1, #0x998]。同路径先在 0x5CC67C 写 +B64，再写 +998",work/compress_pr_app.bin@0x5CC688
+AF4-0025,A64 指令与控制流复核,吻合,"0x205808 ldrh w0, [x20, #0xbda]。后续 0x20580C 调 0x5CC650。只证读点和调用",work/compress_pr_app.bin@0x205808
+AF4-0026,核对错误串及条件范围,限定,lrsb/ldivhmix on 字符串存在，不证明每一模式实走该分支,work/compress_pr_app.bin@0x20E8760
+AF4-0027,核对错误串及条件范围,限定,lrsb on 字符串存在，不证明每一模式实走该分支,work/compress_pr_app.bin@0x20E87B0
+AF4-0028,入口地址,差异,原行给 0xA13774，漏掉入口 0xA13770 空值判断,"work/compress_pr_app.bin@0xA13770,0xA1E020"
+AF4-0029,函数伪代码与原始指令互证,限定,确认主分支 +20..34 六个 u32，+38 有 strb 清零证据，不能合计为七个同宽几何值,work/compress_pr_app.bin@0xa23b40 + work/check443_1215/native/app/0xA23B40.c
+AF4-0031,A64 指令与控制流复核,限定,"0x83CC40 ldrh w0, [x0, x1, lsl #1]。0x83CCA0 非空参数跳转 83CC20，+1C 选 u16 T4，未复点调用数量",work/compress_pr_app.bin@0x83CC40
+AF4-0032,A64 指令与控制流复核,限定,"0x83CD04 ldr w0, [x0, w1, uxtw #2]。+1C 索引 T0。0x34D870 经 83EC90 间接到此，不能从直接调用数推断 AF 不读模式",work/compress_pr_app.bin@0x83CD04
+AF4-0034,两次拷贝复核,吻合,23条。+AEAC→+B0 拷0x30D8，+DF86→+3188 拷0x30B，目的区前后相邻,work/compress_pr_app.bin@0x37DC50
+AF4-0035,复算字节预算,差异,0x30B0=779×16，0x30D8=779×16+40。若两面每格各16，需24968 B，已超拷贝数12504。两面组织须区分每面步长与单次快照,"work/compress_pr_app.bin@0x37DC60,0x37D3DC"
+AF4-0036,A64 指令与控制流复核,吻合,"0x37DC74 mov x2, #0x30b。0x30B=779，第二段 +DF86→+3188",work/compress_pr_app.bin@0x37DC74
+AF4-0037,A64 指令与控制流复核,限定,"0x37DC90 ldrh w0, [x0, #0x1f84]。+C000+1F84→+A8，+8→+AC。具体时序语义留待运行证据",work/compress_pr_app.bin@0x37DC90
+AF4-0038,复算字节预算,差异,0x30B0=779×16，0x30D8=779×16+40。若两面每格各16，需24968 B，已超拷贝数12504。两面组织须区分每面步长与单次快照,"work/compress_pr_app.bin@0x37DC60,0x37D3DC"
+AF4-0040,A64 指令与控制流复核,限定,0x38A628 bl #0x1a4c。0x38A65C 尾转 37DCD0，实际入槽由下游处理,work/compress_pr_app.bin@0x38A628
+AF4-0041,A64 指令与控制流复核,差异,"0x37DE44 mov x5, #0x96b8。按当前游标逆向扫最多16槽，负下标+16。比较槽+4 与输入+6C，相等再判有效字节。原文 frame&15 无此指令",work/compress_pr_app.bin@0x37DE44
+AF4-0041,函数伪代码与原始指令互证,差异,从当前游标倒查16项，遇同帧无效槽即返回空，不继续找同号旧帧,work/compress_pr_app.bin@0x37de40 + work/check443_1215/native/app/0x37DE40.c
+AF4-0043,A64 指令与控制流复核,限定,"0x37D3DC mov x0, #0x30b0。0x30B0 即单面 779×16。0x37D3FC 比较0x30B。两面在初始化层的布局不能套用单次快照",work/compress_pr_app.bin@0x37D3DC
+AF4-0045,A64 指令与控制流复核,吻合,"0x37C570 ldrh w0, [x0, #0x1c20]。+4000+1C20=5C20，48 参与乘法后右移5",work/compress_pr_app.bin@0x37C570
+AF4-0052,A64 指令与控制流复核,差异,"0x374458 ldrb w2, [x0, #0x706]。+706 bit2=0 时 0x37453C 读同一 ctx+720，主表写成 lens+720",work/compress_pr_app.bin@0x374458
+AF4-0053,A64 指令与控制流复核,吻合,"0x374468 ldrb w3, [x0, #0xde4]。cam+DE4 bit0=1 跳到 0x374524",work/compress_pr_app.bin@0x374468
+AF4-0054,A64 指令与控制流复核,限定,"0x374524 ldrb w3, [x0, #0xcd5]。须先 DE4.bit0=1，CD5/CDB 非零才形成候选1，仍受末门限制",work/compress_pr_app.bin@0x374524
+AF4-0055,A64 指令与控制流复核,吻合,"0x374474 ldr x3, [x0, #0x3070]。cam+3070 指针取 +28/+2C/+2A",work/compress_pr_app.bin@0x374474
+AF4-0056,A64 指令与控制流复核,吻合,"0x374478 ldrsh w0, [x3, #0x28]。s16 编码加42，负数走首项",work/compress_pr_app.bin@0x374478
+AF4-0057,A64 指令与控制流复核,吻合,"0x374484 cmp w0, #0x900。偏置后 x>2304 取 +36 即下标27",work/compress_pr_app.bin@0x374484
+AF4-0058,A64 指令与控制流复核,吻合,"0x374490 mov w5, #0xc0c1。C0C1 与高半 C0C0，umull 后 lsr 38",work/compress_pr_app.bin@0x374490
+AF4-0059,A64 指令与控制流复核,吻合,"0x3744A4 add w0, w0, w0, lsl #1。idx=3×(x>>8)+floor((x&255)/85)，非整段 x/85",work/compress_pr_app.bin@0x3744A4
+AF4-0060,A64 指令与控制流复核,吻合,"0x3744B4 ldrh w4, [x4, w0, sxtw #1]。按 sxtw #1 读取半字，表地址由 374688 解出",work/compress_pr_app.bin@0x3744B4
+AF4-0061,A64 指令与控制流复核,吻合,"0x3744C8 cmp w2, #0x101。cam+14F8==257 且 BA4>0x401F 进入特殊分支",work/compress_pr_app.bin@0x3744C8
+AF4-0062,A64 指令与控制流复核,限定,"0x3744D0 ldrh w3, [x0, #0xba4]。0x3744DC b.ls 走默认，特殊分支另需 14F8==257",work/compress_pr_app.bin@0x3744D0
+AF4-0063,A64 指令与控制流复核,限定,"0x3745A8 ldrh w3, [x0, #0x1c26]。默认800，存档1800。0x3745B4 b.hi，等号不过界",work/compress_pr_app.bin@0x3745A8
+AF4-0064,A64 指令与控制流复核,限定,"0x37451C ldrh w3, [x0, #0x1c40]。5C40 为特殊分支的兜底，值1800，具体条件见特殊分支更正",work/compress_pr_app.bin@0x37451C
+AF4-0065,A64 指令与控制流复核,差异,"0x374654 ldrh w3, [x0, #0x1c7e]。5C7E 的独立分支是 10A=1 且 D19≠0 且 1E2=0。另有 CA8=5 或 111=2 且(10A=1 或2A4=1)，原文布尔条件反向",work/compress_pr_app.bin@0x374654
+AF4-0066,A64 指令与控制流复核,吻合,"0x3745C0 ldrsh w3, [x2, #0x1c42]。s16 门限1835，0x3745C8 b.lt 在 w5>1835 时形成候选2",work/compress_pr_app.bin@0x3745C0
+AF4-0067,A64 指令与控制流复核,吻合,"0x3745CC ldrsh w0, [x2, #0x1c46]。s16 门限0，0x3745D4 cset gt 在 w6<0 时形成候选2",work/compress_pr_app.bin@0x3745CC
+AF4-0068,A64 指令与控制流复核,差异,"0x3745E4 ldrb w1, [x1]。先 ldr x1,[ctx,+818] 再读 *x1。csel w0,w0,wzr,eq 在 bit4=1 时强制0，原文反向并漏解引用",work/compress_pr_app.bin@0x3745E4
+AF4-0068,函数伪代码与原始指令互证,差异,伪代码末门双重解引用，位4为1时清候选返回值，和0x3745EC csel一致,work/compress_pr_app.bin@0x374450 + work/check443_1215/native/app/0x374450.c
+AF4-0069,三路门限及最终返回,限定,中间0/1/2，末端 (*ptr818 &16)非零强制0。0 只表示此门放行，2还可来自有符号曝光检查,"work/compress_pr_app.bin@0x374450,0x3745EC"
+AF4-0070,A64 指令与控制流复核,吻合,0x3746A4 bl #0x374450。包装6条，0x3746AC cset ne，为非0时返回真,work/compress_pr_app.bin@0x3746A4
+AF4-0071,A64 指令与控制流复核,吻合,0x388114 bl #0x374450。门值写到独立的 x2+9C,work/compress_pr_app.bin@0x388114
+AF4-0072,A64 指令与控制流复核,吻合,"0x38811C cbz w0, #0x388130。门!=0 返回1",work/compress_pr_app.bin@0x38811C
+AF4-0073,A64 指令与控制流复核,吻合,"0x388130 ldrb w8, [x20, #0x56]。区数/模式/形态分别 +56/+B8/+58",work/compress_pr_app.bin@0x388130
+AF4-0074,A64 指令与控制流复核,吻合,"0x38813C cmp w1, #0xf。0xF 在正常模式比较前即分流",work/compress_pr_app.bin@0x38813C
+AF4-0075,A64 指令与控制流复核,吻合,"0x388144 cmp w0, #6。mode6 或 cam+AA0=8→3882D0",work/compress_pr_app.bin@0x388144
+AF4-0076,A64 指令与控制流复核,吻合,"0x388180 mov w9, #0x29。网格步幅41",work/compress_pr_app.bin@0x388180
+AF4-0077,A64 指令与控制流复核,吻合,"0x3881A4 sub w3, w3, #0x29。坐标减41/19",work/compress_pr_app.bin@0x3881A4
+AF4-0078,A64 指令与控制流复核,吻合,"0x3881E0 add w3, w3, #9。坐标加9/20",work/compress_pr_app.bin@0x3881E0
+AF4-0079,A64 指令与控制流复核,限定,"0x3881E8 madd w3, w3, w9, w2。row×41+col，条件分支适用",work/compress_pr_app.bin@0x3881E8
+AF4-0080,A64 指令与控制流复核,差异,"0x3881EC ldrb w2, [x21, w3, sxtw]。x21 从第二参 x1 得，图基址为 x1+3188。status 来自第三参 x2，二者不可混用",work/compress_pr_app.bin@0x3881EC
+AF4-0081,A64 指令与控制流复核,限定,"0x38828C mov w0, #3。有有效矩形但无命中才会记3",work/compress_pr_app.bin@0x38828C
+AF4-0082,A64 指令与控制流复核,吻合,"0x388274 mov w0, #4。码4来自形态或区尺寸不合",work/compress_pr_app.bin@0x388274
+AF4-0083,A64 指令与控制流复核,差异,"0x38824C ldrb w0, [x20, #0x47]。0x38824C 分支首区有效即通过，首区无效且多区时可由第二区通过。原文任一为零即失败不成立",work/compress_pr_app.bin@0x38824C
+AF4-0084,A64 指令与控制流复核,限定,"0x388204 cmp w1, #1。shape≤1 时已进入检查的区宽、高须有效，count>1 还查第二组。count=0 的录像支路可放行",work/compress_pr_app.bin@0x388204
+AF4-0085,A64 指令与控制流复核,限定,"0x388118 str w0, [x19, #0x9c]。码0仅表示资格，无区也能过。未证明帧产生了 PD",work/compress_pr_app.bin@0x388118
+AF4-0086,A64 指令与控制流复核,限定,"0x38A020 stp x19, x20, [sp, #-0x30]!。先查环再调用 3746A0。门非零即返回0",work/compress_pr_app.bin@0x38A020
+AF4-0087,A64 指令与控制流复核,吻合,"0x38A038 sub w1, w0, #1。mode 在1..6 才索引表，越界令 w22=0",work/compress_pr_app.bin@0x38A038
+AF4-0088,A64 指令与控制流复核,吻合,"0x38A05C str w0, [x19, #0xb8]。x20 取自全局对象，37DE40 返回写 status+C0，空则失败",work/compress_pr_app.bin@0x38A05C
+AF4-0089,A64 指令与控制流复核,吻合,"0x38A080 cmp w0, #5。mode≠5 则走 0x38A0C8→3768D0",work/compress_pr_app.bin@0x38A080
+AF4-0090,A64 指令与控制流复核,吻合,"0x38A0A0 eor w0, w0, #1。两臂均 and 255 后 eor 1",work/compress_pr_app.bin@0x38A0A0
+AF4-0142,函数代码长度,吻合,0x374450..0x374670 含末条，137 条，共548 B,"work/compress_pr_app.bin@0x374450,0x374688,0x14F4DF0"
+AF4-0143,A64 指令与控制流复核,吻合,0x3746A4 bl #0x374450。包装6条，0x3746AC cset ne，为非0时返回真,work/compress_pr_app.bin@0x3746A4
+AF4-0151,A64 指令与控制流复核,吻合,0x3882F0 b #0x388124。入口到此125条，包括空区支路,work/compress_pr_app.bin@0x3882F0
+AF4-0152,A64 指令与控制流复核,限定,0x38A064 bl #0x37de40。先查帧环，再调光圈包装，然后两路 388100 并取反。该函数不负责生成相位,work/compress_pr_app.bin@0x38A064
+AF4-0153,两次拷贝复核,吻合,23条。+AEAC→+B0 拷0x30D8，+DF86→+3188 拷0x30B，目的区前后相邻,work/compress_pr_app.bin@0x37DC50
+AF4-0154,A64 指令与控制流复核,差异,0x38A65C b #0x37dcd0。入口至尾转共 0x40 B=16 条，非 98 条,work/compress_pr_app.bin@0x38A65C
+AF4-0175,入口地址,差异,原行给 0xA13774，漏掉入口 0xA13770 空值判断,"work/compress_pr_app.bin@0xA13770,0xA1E020"
+AF4-0182,按 8 B 遍历 ISO 布局,吻合,"52 个 HhI，从 (2,-256,50) 到 (80,2816,204800)，47 个不同 ISO，416 B",work/compress_pr_app.bin@0x14F3E30
+AF4-0183,按 8 B 遍历 ISO 布局,吻合,"52 个 HhI，从 (2,-256,50) 到 (80,2816,204800)，47 个不同 ISO，416 B",work/compress_pr_app.bin@0x14F3E30
+AF4-0184,8 B 记录 HhI 解码,吻合,ISO=50;code=2;frac=-256,work/compress_pr_app.bin@0x14F3E30
+AF4-0185,8 B 记录 HhI 解码,吻合,ISO=64;code=4;frac=-171,work/compress_pr_app.bin@0x14F3E38
+AF4-0186,8 B 记录 HhI 解码,吻合,ISO=70;code=5;frac=-128,work/compress_pr_app.bin@0x14F3E40
+AF4-0187,8 B 记录 HhI 解码,吻合,ISO=80;code=6;frac=-85,work/compress_pr_app.bin@0x14F3E48
+AF4-0188,8 B 记录 HhI 解码,吻合,ISO=100;code=8;frac=0,work/compress_pr_app.bin@0x14F3E50
+AF4-0189,8 B 记录 HhI 解码,吻合,ISO=125;code=10;frac=85,work/compress_pr_app.bin@0x14F3E58
+AF4-0190,8 B 记录 HhI 解码,吻合,ISO=140;code=11;frac=128,work/compress_pr_app.bin@0x14F3E60
+AF4-0191,8 B 记录 HhI 解码,吻合,ISO=160;code=12;frac=171,work/compress_pr_app.bin@0x14F3E68
+AF4-0192,8 B 记录 HhI 解码,吻合,ISO=200;code=14;frac=256,work/compress_pr_app.bin@0x14F3E70
+AF4-0193,8 B 记录 HhI 解码,吻合,ISO=250;code=16;frac=341,work/compress_pr_app.bin@0x14F3E78
+AF4-0194,8 B 记录 HhI 解码,吻合,ISO=280;code=17;frac=384,work/compress_pr_app.bin@0x14F3E80
+AF4-0195,8 B 记录 HhI 解码,吻合,ISO=320;code=18;frac=427,work/compress_pr_app.bin@0x14F3E88
+AF4-0196,8 B 记录 HhI 解码,吻合,ISO=400;code=20;frac=512,work/compress_pr_app.bin@0x14F3E90
+AF4-0197,8 B 记录 HhI 解码,吻合,ISO=500;code=22;frac=597,work/compress_pr_app.bin@0x14F3E98
+AF4-0198,8 B 记录 HhI 解码,吻合,ISO=560;code=23;frac=640,work/compress_pr_app.bin@0x14F3EA0
+AF4-0199,8 B 记录 HhI 解码,吻合,ISO=640;code=24;frac=683,work/compress_pr_app.bin@0x14F3EA8
+AF4-0200,8 B 记录 HhI 解码,吻合,ISO=800;code=26;frac=768,work/compress_pr_app.bin@0x14F3EB0
+AF4-0201,8 B 记录 HhI 解码,吻合,ISO=1000;code=28;frac=853,work/compress_pr_app.bin@0x14F3EB8
+AF4-0202,8 B 记录 HhI 解码,吻合,ISO=1100;code=29;frac=896,work/compress_pr_app.bin@0x14F3EC0
+AF4-0203,8 B 记录 HhI 解码,吻合,ISO=1250;code=30;frac=939,work/compress_pr_app.bin@0x14F3EC8
+AF4-0204,8 B 记录 HhI 解码,吻合,ISO=1600;code=32;frac=1024,work/compress_pr_app.bin@0x14F3ED0
+AF4-0205,8 B 记录 HhI 解码,吻合,ISO=2000;code=34;frac=1109,work/compress_pr_app.bin@0x14F3ED8
+AF4-0206,8 B 记录 HhI 解码,吻合,ISO=2200;code=35;frac=1152,work/compress_pr_app.bin@0x14F3EE0
+AF4-0207,8 B 记录 HhI 解码,吻合,ISO=2500;code=36;frac=1195,work/compress_pr_app.bin@0x14F3EE8
+AF4-0208,8 B 记录 HhI 解码,吻合,ISO=3200;code=38;frac=1280,work/compress_pr_app.bin@0x14F3EF0
+AF4-0209,8 B 记录 HhI 解码,吻合,ISO=4000;code=40;frac=1365,work/compress_pr_app.bin@0x14F3EF8
+AF4-0210,8 B 记录 HhI 解码,吻合,ISO=4500;code=41;frac=1408,work/compress_pr_app.bin@0x14F3F00
+AF4-0211,8 B 记录 HhI 解码,吻合,ISO=5000;code=42;frac=1451,work/compress_pr_app.bin@0x14F3F08
+AF4-0212,8 B 记录 HhI 解码,吻合,ISO=6400;code=44;frac=1536,work/compress_pr_app.bin@0x14F3F10
+AF4-0213,8 B 记录 HhI 解码,吻合,ISO=8000;code=46;frac=1621,work/compress_pr_app.bin@0x14F3F18
+AF4-0214,8 B 记录 HhI 解码,吻合,ISO=9000;code=48;frac=1664,work/compress_pr_app.bin@0x14F3F20
+AF4-0215,8 B 记录 HhI 解码,吻合,ISO=10000;code=49;frac=1707,work/compress_pr_app.bin@0x14F3F28
+AF4-0216,8 B 记录 HhI 解码,吻合,ISO=12800;code=51;frac=1792,work/compress_pr_app.bin@0x14F3F30
+AF4-0217,8 B 记录 HhI 解码,吻合,ISO=12800;code=52;frac=1792,work/compress_pr_app.bin@0x14F3F38
+AF4-0218,8 B 记录 HhI 解码,吻合,ISO=16000;code=54;frac=1877,work/compress_pr_app.bin@0x14F3F40
+AF4-0219,8 B 记录 HhI 解码,吻合,ISO=18000;code=55;frac=1920,work/compress_pr_app.bin@0x14F3F48
+AF4-0220,8 B 记录 HhI 解码,吻合,ISO=20000;code=56;frac=1963,work/compress_pr_app.bin@0x14F3F50
+AF4-0221,8 B 记录 HhI 解码,吻合,ISO=25600;code=58;frac=2048,work/compress_pr_app.bin@0x14F3F58
+AF4-0222,8 B 记录 HhI 解码,吻合,ISO=25600;code=59;frac=2048,work/compress_pr_app.bin@0x14F3F60
+AF4-0223,8 B 记录 HhI 解码,吻合,ISO=32000;code=61;frac=2133,work/compress_pr_app.bin@0x14F3F68
+AF4-0224,8 B 记录 HhI 解码,吻合,ISO=36000;code=62;frac=2176,work/compress_pr_app.bin@0x14F3F70
+AF4-0225,8 B 记录 HhI 解码,吻合,ISO=40000;code=63;frac=2219,work/compress_pr_app.bin@0x14F3F78
+AF4-0226,8 B 记录 HhI 解码,吻合,ISO=51200;code=65;frac=2304,work/compress_pr_app.bin@0x14F3F80
+AF4-0227,8 B 记录 HhI 解码,吻合,ISO=51200;code=66;frac=2304,work/compress_pr_app.bin@0x14F3F88
+AF4-0228,8 B 记录 HhI 解码,吻合,ISO=64000;code=70;frac=2389,work/compress_pr_app.bin@0x14F3F90
+AF4-0229,8 B 记录 HhI 解码,吻合,ISO=80000;code=71;frac=2475,work/compress_pr_app.bin@0x14F3F98
+AF4-0230,8 B 记录 HhI 解码,吻合,ISO=102400;code=72;frac=2560,work/compress_pr_app.bin@0x14F3FA0
+AF4-0231,8 B 记录 HhI 解码,吻合,ISO=102400;code=73;frac=2560,work/compress_pr_app.bin@0x14F3FA8
+AF4-0232,8 B 记录 HhI 解码,吻合,ISO=128000;code=75;frac=2645,work/compress_pr_app.bin@0x14F3FB0
+AF4-0233,8 B 记录 HhI 解码,吻合,ISO=160000;code=77;frac=2731,work/compress_pr_app.bin@0x14F3FB8
+AF4-0234,8 B 记录 HhI 解码,吻合,ISO=204800;code=79;frac=2816,work/compress_pr_app.bin@0x14F3FC0
+AF4-0235,8 B 记录 HhI 解码,吻合,ISO=204800;code=80;frac=2816,work/compress_pr_app.bin@0x14F3FC8
+AF4-0236,全部重复键分组,限定,五对从 ISO12800 至204800，整数码相差1且 frac 相同。双增益含义未由重复键证明,work/compress_pr_app.bin@0x14F3E30
+AF4-0237,对称性与边界检查,限定,160 B 仅 80 个 s16，最后一组中途截断。追加 0x14F40F0..F7 的 1280/−1920/1920/0 后正好12组×7半字=168 B，紧邻 ae_rec.c。逻辑总长需消费者确认,"work/compress_pr_app.bin@0x14F4050,0x14F40F0"
+AF4-0238,28×u16 与 65536 个编码核算,吻合,"table=0x11DF2ADF0，F×100=100,110,120,140,160,180,200,220,250,280,320,350,400,450,500,560,630,710,800,900,1000,1100,1300,1400,1600,1800,2000,2200。实际覆盖下标0..27","work/compress_pr_app.bin@0x374450,0x374688,0x14F4DF0"
+AF4-0239,27 项双指针回溯及 Q16 换算,吻合,K=1800..11500。27/27 mired16=round(65536000000/K)，A/B 指针到连续半字对,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF4-0240,27 对温度数据单调性,吻合,A 1158→2602，B 799→2294，均严格递增。+300..36B，108B,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF4-0241,mired Q16与EEP指针对查,吻合,K=1800;mired=555.56;A=1158;B=799,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF4-0242,mired Q16与EEP指针对查,吻合,K=2000;mired=500.00;A=1258;B=987,work/compress_pr_app.bin@0x1CB83B0 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x304
+AF4-0243,mired Q16与EEP指针对查,吻合,K=2500;mired=400.00;A=1442;B=1351,work/compress_pr_app.bin@0x1CB83C8 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x308
+AF4-0244,mired Q16与EEP指针对查,吻合,K=2800;mired=357.14;A=1538;B=1500,work/compress_pr_app.bin@0x1CB83E0 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x30C
+AF4-0245,mired Q16与EEP指针对查,吻合,K=3000;mired=333.33;A=1594;B=1584,work/compress_pr_app.bin@0x1CB83F8 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x310
+AF4-0246,mired Q16与EEP指针对查,吻合,K=3200;mired=312.50;A=1651;B=1684,work/compress_pr_app.bin@0x1CB8410 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x314
+AF4-0247,mired Q16与EEP指针对查,吻合,K=3400;mired=294.12;A=1704;B=1776,work/compress_pr_app.bin@0x1CB8428 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x318
+AF4-0248,mired Q16与EEP指针对查,吻合,K=3500;mired=285.71;A=1728;B=1798,work/compress_pr_app.bin@0x1CB8440 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x31C
+AF4-0249,mired Q16与EEP指针对查,吻合,K=3600;mired=277.78;A=1752;B=1820,work/compress_pr_app.bin@0x1CB8458 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x320
+AF4-0250,mired Q16与EEP指针对查,吻合,K=4000;mired=250.00;A=1866;B=1907,work/compress_pr_app.bin@0x1CB8470 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x324
+AF4-0251,mired Q16与EEP指针对查,吻合,K=4500;mired=222.22;A=1978;B=1992,work/compress_pr_app.bin@0x1CB8488 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x328
+AF4-0252,mired Q16与EEP指针对查,吻合,K=5000;mired=200.00;A=2060;B=2054,work/compress_pr_app.bin@0x1CB84A0 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x32C
+AF4-0253,mired Q16与EEP指针对查,吻合,K=5500;mired=181.82;A=2136;B=2095,work/compress_pr_app.bin@0x1CB84B8 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x330
+AF4-0254,mired Q16与EEP指针对查,吻合,K=6000;mired=166.67;A=2194;B=2126,work/compress_pr_app.bin@0x1CB84D0 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x334
+AF4-0255,mired Q16与EEP指针对查,吻合,K=6300;mired=158.73;A=2227;B=2142,work/compress_pr_app.bin@0x1CB84E8 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x338
+AF4-0256,mired Q16与EEP指针对查,吻合,K=6500;mired=153.85;A=2246;B=2149,work/compress_pr_app.bin@0x1CB8500 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x33C
+AF4-0257,mired Q16与EEP指针对查,吻合,K=7000;mired=142.86;A=2290;B=2164,work/compress_pr_app.bin@0x1CB8518 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x340
+AF4-0258,mired Q16与EEP指针对查,吻合,K=7300;mired=136.99;A=2314;B=2176,work/compress_pr_app.bin@0x1CB8530 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x344
+AF4-0259,mired Q16与EEP指针对查,吻合,K=7500;mired=133.33;A=2333;B=2183,work/compress_pr_app.bin@0x1CB8548 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x348
+AF4-0260,mired Q16与EEP指针对查,吻合,K=8000;mired=125.00;A=2376;B=2200,work/compress_pr_app.bin@0x1CB8560 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x34C
+AF4-0261,mired Q16与EEP指针对查,吻合,K=8500;mired=117.65;A=2418;B=2216,work/compress_pr_app.bin@0x1CB8578 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x350
+AF4-0262,mired Q16与EEP指针对查,吻合,K=9000;mired=111.11;A=2456;B=2232,work/compress_pr_app.bin@0x1CB8590 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x354
+AF4-0263,mired Q16与EEP指针对查,吻合,K=9500;mired=105.26;A=2492;B=2246,work/compress_pr_app.bin@0x1CB85A8 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x358
+AF4-0264,mired Q16与EEP指针对查,吻合,K=10000;mired=100.00;A=2522;B=2259,work/compress_pr_app.bin@0x1CB85C0 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x35C
+AF4-0265,mired Q16与EEP指针对查,吻合,K=10500;mired=95.24;A=2552;B=2271,work/compress_pr_app.bin@0x1CB85D8 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x360
+AF4-0266,mired Q16与EEP指针对查,吻合,K=11000;mired=90.91;A=2578;B=2284,work/compress_pr_app.bin@0x1CB85F0 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x364
+AF4-0267,mired Q16与EEP指针对查,吻合,K=11500;mired=86.96;A=2602;B=2294,work/compress_pr_app.bin@0x1CB8608 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x368
+AF4-0291,完整帧解析,吻合,146 份均13个头+4832 B 载荷=4936，首项 tag 0x1000011，长4,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0292,完整帧解析,吻合,146 份均13个头+4832 B 载荷=4936，首项 tag 0x1000011，长4,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0293,146 份 TLV 长度与值分布,吻合,"tag 0x1000011 头 0x0，payload 0x8 长4，非零 50/146，0x0×96,0xFFFE×24,0xFFFF×26",work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0294,146 份 TLV 长度与值分布,限定,tag 0x1000012 头 0xC，payload 0x14 长1264，非零 96/146，2 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0295,146 份 TLV 长度与值分布,限定,tag 0x1000013 头 0x504，payload 0x50C 长350，非零 146/146，2 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0296,146 份 TLV 长度与值分布,吻合,tag 0x1000014 头 0x66A，payload 0x672 长16，非零 0/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0297,146 份 TLV 长度与值分布,吻合,tag 0x1000015 头 0x682，payload 0x68A 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0298,146 份 TLV 长度与值分布,吻合,tag 0x1000016 头 0x68C，payload 0x694 长2，非零 146/146，0xFF×146,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0299,146 份 TLV 长度与值分布,限定,tag 0x1000017 头 0x696，payload 0x69E 长64，非零 146/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0300,146 份 TLV 长度与值分布,吻合,"tag 0x1000018 头 0x6DE，payload 0x6E6 长2，非零 129/146，0x0×17,0x1×129",work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0301,146 份 TLV 长度与值分布,吻合,tag 0x1000019 头 0x6E8，payload 0x6F0 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0302,146 份 TLV 长度与值分布,吻合,tag 0x100001A 头 0x6F2，payload 0x6FA 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0303,146 份 TLV 长度与值分布,限定,tag 0x100001B 头 0x6FC，payload 0x704 长3120，非零 0/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0304,146 份 TLV 长度与值分布,吻合,tag 0x100001C 头 0x1334，payload 0x133C 长2，非零 146/146，0x150F×146,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0305,146 份 TLV 长度与值分布,限定,tag 0x100001D 头 0x133E，payload 0x1346 长2，非零 146/146，0x2911×146。本组无 0x0531，旧样本独立,work/pdaf_verify + work/rmread 4936 B .bin
+AF4-0314,EEP 小端原值与相邻项,吻合,0x5C20 u16=48。0x37C570 读出后相乘再右移5,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C20
+AF4-0315,EEP 小端原值与相邻项,限定,0x5C22 u16=800。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C22
+AF4-0316,EEP 小端原值与相邻项,限定,0x5C24 u16=20。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C24
+AF4-0317,EEP 小端原值与相邻项,限定,0x5C26 u16=800。历史存档1800，800仅静态,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C26
+AF4-0318,EEP 小端原值与相邻项,限定,0x5C2A u16=2000。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C2A
+AF4-0319,EEP 小端原值与相邻项,限定,0x5C2E u16=80。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C2E
+AF4-0320,EEP 小端原值与相邻项,限定,0x5C30 u16=65476。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C30
+AF4-0321,EEP 小端原值与相邻项,吻合,0x5C40 u16=1800,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C40
+AF4-0322,EEP 小端原值与相邻项,限定,0x5C42 u16=1835。ldrsh 和 s16 对比有据，直接命名 F18.35 缺缩放证据,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C42
+AF4-0323,EEP 小端原值与相邻项,吻合,0x5C46 u16=0,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C46
+AF4-0324,EEP 小端原值与相邻项,吻合,0x5C7E u16=1800,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C7E
+AF4-0325,EEP 小端原值与相邻项,限定,0x5C60 u16=500。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C60
+AF4-0326,EEP 小端原值与相邻项,限定,0x5C62 u16=1500。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C62
+AF4-0327,EEP 小端原值与相邻项,限定,0x5C64 u16=2500。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C64
+AF4-0328,EEP 小端原值与相邻项,限定,"0x5C66 u16=32,32,32。仅核静态值与范围，语义不升级",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C66
+AF4-0329,EEP 小端原值与相邻项,限定,"0x5CE4 u16=320,480,640。仅核静态值与范围，语义不升级",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5CE4
+AF4-0330,EEP 小端原值与相邻项,限定,"0x5D90 u16=18,24,48,72,96,192,384,384。仅核静态值与范围，语义不升级",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5D90
+AF4-0331,EEP 小端原值与相邻项,限定,"0x5DAE u16=20,20,20。仅核静态值与范围，语义不升级",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5DAE
+AF4-0332,EEP 小端原值与相邻项,限定,0x5DB8 u16=100。仅核静态值与范围，语义不升级,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5DB8
+AF4-0333,EEP 小端原值与相邻项,限定,0x56A0 u16=80。若居中线性宽高保留80%，面积为64%，未验实际画面,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x56A0
+AF5-0003,三路门限及最终返回,限定,中间0/1/2，末端 (*ptr818 &16)非零强制0。0 只表示此门放行，2还可来自有符号曝光检查,"work/compress_pr_app.bin@0x374450,0x3745EC"
+AF5-0004,指令常数与穷举,吻合,0xC0C0C0C1×lo8 右移38，0..255 每项等于 floor(lo8/85)。movk 在 0x374494,work/compress_pr_app.bin@0x374490
+AF5-0005,经代码指针重读 28 项,吻合,"100,110,120,140,160,180,200,220,250,280,320,350,400,450,500,560,630,710,800,900,1000,1100,1300,1400,1600,1800,2000,2200","work/compress_pr_app.bin@0x374450,0x374688,0x14F4DF0"
+AF5-0006,静态与96 B存档逐半字对齐,吻合,48个 u16 中仅 +5C26 不同，静态800、存档1800。存档含 0x0708 共三次,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C26 + work/realread/20261207/af_thresholds.txt
+AF5-0007,特殊门组分别对照原厂及存档,吻合,+5C40/42/46/7E=1800/1835/0/1800，48项对齐中各项相等,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x5C26 + work/realread/20261207/af_thresholds.txt
+AF5-0008,三路门限及最终返回,限定,中间0/1/2，末端 (*ptr818 &16)非零强制0。0 只表示此门放行，2还可来自有符号曝光检查,"work/compress_pr_app.bin@0x374450,0x3745EC"
+AF5-0009,A64 指令与控制流复核,限定,0x388114 bl #0x374450。门非零早退。0x388144..15C 可跳 0x3882D0，不要求所有通过者都读图,work/compress_pr_app.bin@0x388114
+AF5-0010,带符号半格舍入,限定,0x3881B0..1D4 对差值 d 用 (d+(d>0)) ASR 1，即半格向远离0取整。41×19 仅图分支,work/compress_pr_app.bin@0x388180
+AF5-0011,判区写值路径,限定,0x388118 初存0/1/2，0x38828C/274 可设3/4，0只证本判据通过。录像路径可跳过图,work/compress_pr_app.bin@0x388100
+AF5-0012,复算字节预算,差异,0x30B0=779×16，0x30D8=779×16+40。若两面每格各16，需24968 B，已超拷贝数12504。两面组织须区分每面步长与单次快照,"work/compress_pr_app.bin@0x37DC60,0x37D3DC"
+AF5-0013,A64 指令与控制流复核,差异,"0x37DE44 mov x5, #0x96b8。按当前游标逆向扫最多16槽，负下标+16。比较槽+4 与输入+6C，相等再判有效字节。原文 frame&15 无此指令",work/compress_pr_app.bin@0x37DE44
+AF5-0014,A64 指令与控制流复核,限定,0x38A064 bl #0x37de40。先查帧环，再调光圈包装，然后两路 388100 并取反。该函数不负责生成相位,work/compress_pr_app.bin@0x38A064
+AF5-0019,按 8 B 遍历 ISO 布局,吻合,"52 个 HhI，从 (2,-256,50) 到 (80,2816,204800)，47 个不同 ISO，416 B",work/compress_pr_app.bin@0x14F3E30
+AF5-0020,27 项双指针回溯及 Q16 换算,吻合,K=1800..11500。27/27 mired16=round(65536000000/K)，A/B 指针到连续半字对,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AF5-0021,对称性与边界检查,限定,160 B 仅 80 个 s16，最后一组中途截断。追加 0x14F40F0..F7 的 1280/−1920/1920/0 后正好12组×7半字=168 B，紧邻 ae_rec.c。逻辑总长需消费者确认,"work/compress_pr_app.bin@0x14F4050,0x14F40F0"
+AF5-0025,完整帧解析,吻合,146 份均13个头+4832 B 载荷=4936，首项 tag 0x1000011，长4,work/pdaf_verify + work/rmread 4936 B .bin
+AF5-0026,固件 schema 组头和成员,吻合,组头 0xB4228 count13，首成员 0xB4240，步长24，全部 tag 与存档一致,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin
+AF5-0027,检查三组帧文件内容集合,吻合,frames/frames_APSC/frames_FF 各 41 份，三组均相同的3种内容，1A/1B 均全0，无法证明运行期状态,work/pdaf_verify + work/rmread 4936 B .bin
+AF5-0028,比较 350 B 载荷,限定,146 份中 129 份 +4=3、14个非零字节，17份 +4=0、13个非零字节。+18 字节以后均0，不含可核实坐标,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0001,完整帧解析,吻合,146 份均13个头+4832 B 载荷=4936，首项 tag 0x1000011，长4,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0002,146 份 TLV 链式步进并比对 schema,吻合,"tag 0x1000011 头 0x0，payload 0x8 长4，非零 50/146，0x0×96,0xFFFE×24,0xFFFF×26",work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4240
+AFTLV-0003,146 份 TLV 链式步进并比对 schema,吻合,tag 0x1000012 头 0xC，payload 0x14 长1264，非零 96/146，2 种内容,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4258
+AFTLV-0004,146 份 TLV 链式步进并比对 schema,吻合,tag 0x1000013 头 0x504，payload 0x50C 长350，非零 146/146，2 种内容,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4270
+AFTLV-0005,146 份 TLV 链式步进并比对 schema,吻合,tag 0x1000014 头 0x66A，payload 0x672 长16，非零 0/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4288
+AFTLV-0006,146 份 TLV 链式步进并比对 schema,吻合,tag 0x1000015 头 0x682，payload 0x68A 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42A0
+AFTLV-0007,146 份 TLV 链式步进并比对 schema,吻合,tag 0x1000016 头 0x68C，payload 0x694 长2，非零 146/146，0xFF×146,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42B8
+AFTLV-0008,146 份 TLV 链式步进并比对 schema,吻合,tag 0x1000017 头 0x696，payload 0x69E 长64，非零 146/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42D0
+AFTLV-0009,146 份 TLV 链式步进并比对 schema,吻合,"tag 0x1000018 头 0x6DE，payload 0x6E6 长2，非零 129/146，0x0×17,0x1×129",work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42E8
+AFTLV-0010,146 份 TLV 链式步进并比对 schema,吻合,tag 0x1000019 头 0x6E8，payload 0x6F0 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4300
+AFTLV-0011,146 份 TLV 链式步进并比对 schema,吻合,tag 0x100001A 头 0x6F2，payload 0x6FA 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4318
+AFTLV-0012,146 份 TLV 链式步进并比对 schema,吻合,tag 0x100001B 头 0x6FC，payload 0x704 长3120，非零 0/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4330
+AFTLV-0013,146 份 TLV 链式步进并比对 schema,吻合,tag 0x100001C 头 0x1334，payload 0x133C 长2，非零 146/146，0x150F×146,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4348
+AFTLV-0014,146 份 TLV 链式步进并比对 schema,吻合,tag 0x100001D 头 0x133E，payload 0x1346 长2，非零 146/146，0x2911×146,work/pdaf_verify + work/rmread 4936 B .bin + work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4360
+AFTLV-0015,按标签统计，语义不外推,限定,"tag 0x1000011 头 0x0，payload 0x8 长4，非零 50/146，0x0×96,0xFFFE×24,0xFFFF×26",work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0016,按标签统计，语义不外推,限定,tag 0x1000012 头 0xC，payload 0x14 长1264，非零 96/146，2 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0017,按标签统计，语义不外推,限定,tag 0x1000013 头 0x504，payload 0x50C 长350，非零 146/146，2 种内容。+4 取3共129，取0共17，+18字节至末均0,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0018,按标签统计，语义不外推,限定,tag 0x1000014 头 0x66A，payload 0x672 长16，非零 0/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0019,按标签统计，语义不外推,限定,tag 0x1000015 头 0x682，payload 0x68A 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0020,按标签统计，语义不外推,限定,tag 0x1000016 头 0x68C，payload 0x694 长2，非零 146/146，0xFF×146,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0021,按标签统计，语义不外推,限定,tag 0x1000017 头 0x696，payload 0x69E 长64，非零 146/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0022,按标签统计，语义不外推,限定,"tag 0x1000018 头 0x6DE，payload 0x6E6 长2，非零 129/146，0x0×17,0x1×129",work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0023,按标签统计，语义不外推,限定,tag 0x1000019 头 0x6E8，payload 0x6F0 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0024,按标签统计，语义不外推,限定,tag 0x100001A 头 0x6F2，payload 0x6FA 长2，非零 0/146，0x0×146,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0025,按标签统计，语义不外推,限定,tag 0x100001B 头 0x6FC，payload 0x704 长3120，非零 0/146，1 种内容,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0026,按标签统计，语义不外推,限定,tag 0x100001C 头 0x1334，payload 0x133C 长2，非零 146/146，0x150F×146,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0027,按标签统计，语义不外推,限定,tag 0x100001D 头 0x133E，payload 0x1346 长2，非零 146/146，0x2911×146,work/pdaf_verify + work/rmread 4936 B .bin
+AFTLV-0028,核组件归属,差异,组头位于 14_postboot5_r_2.bin，0xB4228 count13。主表 component 为 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin
+AFTLV-0029,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000011 type=1 kind=6 size=4 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4240
+AFTLV-0030,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000012 type=2 kind=6 size=2 count=2 ptr=0x122368090。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4258
+AFTLV-0031,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000013 type=4 kind=6 size=4 count=7 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4270
+AFTLV-0032,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000014 type=7 kind=6 size=4 count=3 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4288
+AFTLV-0033,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000015 type=8 kind=6 size=2 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42A0
+AFTLV-0034,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000016 type=9 kind=6 size=2 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42B8
+AFTLV-0035,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000017 type=6 kind=6 size=4 count=2 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42D0
+AFTLV-0036,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000018 type=5 kind=6 size=2 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB42E8
+AFTLV-0037,postboot5 逐成员解 IIHHIQ,差异,tag=0x1000019 type=10 kind=6 size=2 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4300
+AFTLV-0038,postboot5 逐成员解 IIHHIQ,差异,tag=0x100001A type=12 kind=6 size=2 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4318
+AFTLV-0039,postboot5 逐成员解 IIHHIQ,差异,tag=0x100001B type=3 kind=6 size=2 count=2 ptr=0x1223680A8。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4330
+AFTLV-0040,postboot5 逐成员解 IIHHIQ,差异,tag=0x100001C type=11 kind=6 size=2 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4348
+AFTLV-0041,postboot5 逐成员解 IIHHIQ,差异,tag=0x100001D type=14 kind=6 size=2 count=1 ptr=0x0。数据在 postboot5，component 标作 app,work/upd_tools/out/v27_plain/14_postboot5_r_2.bin@0xB4360
+AWB2-0001,27 对温度数据单调性,吻合,A 1158→2602，B 799→2294，均严格递增。+300..36B，108B,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AWB2-0002,27 项双指针回溯及 Q16 换算,吻合,K=1800..11500。27/27 mired16=round(65536000000/K)，A/B 指针到连续半字对,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+AWB2-0012,A−B 对照,吻合,4500K 为 −14，5000K 为 +6，符号改变发生于两点间,work/compress_pr_app.bin@0x1CB8398 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300
+HW-0258,通道名表及跨度,吻合,ch0 首址 0x16000C00，通道跨度512，每路95项。最后地址 0x16000D7C,work/compress_pr_app.bin@0xF14380
+HW-0259,首两项实参复核,差异,0x16000C00 LVDSTRG，0x16000C04 LVDSPAEN。+0/+4 均有名称,"work/compress_pr_app.bin@0xF14380,0xF14388,0xF14398,0xF143A0"
+HW-0260,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSPAEN.word 实为 0x16000C04，原表 0x16000C08 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12BF4,0xF12BFC,0xF12C08,0xF14398,0xF143A0"
+HW-0261,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTENB[0].word 实为 0x16000C08，原表 0x16000C0C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12C34,0xF12C3C,0xF12C48,0xF143A8,0xF143B0"
+HW-0262,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTENB[1].word 实为 0x16000C0C，原表 0x16000C10 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12C74,0xF12C7C,0xF12C88,0xF143B8,0xF143C0"
+HW-0263,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTENB[2].word 实为 0x16000C10，原表 0x16000C14 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12CB4,0xF12CBC,0xF12CC8,0xF143C8,0xF143D0"
+HW-0264,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTENB[3].word 实为 0x16000C14，原表 0x16000C18 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12CF4,0xF12CFC,0xF12D08,0xF143D8,0xF143E0"
+HW-0265,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0]._LVDSINTFLG[0].word 实为 0x16000C18，原表 0x16000C1C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12D34,0xF12D3C,0xF12D48,0xF143E8,0xF143F0"
+HW-0266,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0]._LVDSINTFLG[1].word 实为 0x16000C1C，原表 0x16000C20 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12D74,0xF12D7C,0xF12D88,0xF143F8,0xF14400"
+HW-0267,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0]._LVDSINTFLG[2].word 实为 0x16000C20，原表 0x16000C24 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12DB4,0xF12DBC,0xF12DC8,0xF14408,0xF14410"
+HW-0268,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0]._LVDSINTFLG[3].word 实为 0x16000C24，原表 0x16000C28 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12DF4,0xF12DFC,0xF12E08,0xF14418,0xF14420"
+HW-0269,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTADR[0].word 实为 0x16000C28，原表 0x16000C2C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12E34,0xF12E3C,0xF12E48,0xF14428,0xF14430"
+HW-0270,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTADR[1].word 实为 0x16000C2C，原表 0x16000C30 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12E74,0xF12E7C,0xF12E88,0xF14438,0xF14440"
+HW-0271,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTADR[2].word 实为 0x16000C30，原表 0x16000C34 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12EB4,0xF12EBC,0xF12EC8,0xF14448,0xF14450"
+HW-0272,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTADR[3].word 实为 0x16000C34，原表 0x16000C38 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12EF4,0xF12EFC,0xF12F08,0xF14458,0xF14460"
+HW-0273,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTSET[0].word 实为 0x16000C38，原表 0x16000C3C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12F34,0xF12F3C,0xF12F48,0xF14468,0xF14470"
+HW-0274,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTSET[1].word 实为 0x16000C3C，原表 0x16000C40 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12F74,0xF12F7C,0xF12F88,0xF14478,0xF14480"
+HW-0275,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTSET[2].word 实为 0x16000C40，原表 0x16000C44 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12FB4,0xF12FBC,0xF12FC8,0xF14488,0xF14490"
+HW-0276,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSINTSET[3].word 实为 0x16000C44，原表 0x16000C48 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF12FF4,0xF12FFC,0xF13008,0xF14498,0xF144A0"
+HW-0277,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSCTL1.word 实为 0x16000C48，原表 0x16000C4C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13034,0xF1303C,0xF13048,0xF144A8,0xF144B0"
+HW-0278,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSCTL2.word 实为 0x16000C4C，原表 0x16000C50 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13074,0xF1307C,0xF13088,0xF144B8,0xF144C0"
+HW-0279,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LVDSDATS.word 实为 0x16000C50，原表 0x16000C54 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF130B4,0xF130BC,0xF130C8,0xF144C8,0xF144D0"
+HW-0280,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LHSADD.word 实为 0x16000C54，原表 0x16000C58 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF130F4,0xF130FC,0xF13108,0xF144D8,0xF144E0"
+HW-0281,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].LHSIZE.word 实为 0x16000C58，原表 0x16000C60 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13134,0xF1313C,0xF13148,0xF144E8,0xF144F0"
+HW-0282,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[0].word[0] 实为 0x16000C60，原表 0x16000C64 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13174,0xF1317C,0xF13188,0xF144F8,0xF14500"
+HW-0283,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[0].word[1] 实为 0x16000C64，原表 0x16000C68 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF131B4,0xF131BC,0xF131C8,0xF14508,0xF14510"
+HW-0284,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[1].word[0] 实为 0x16000C68，原表 0x16000C6C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF131F4,0xF131FC,0xF13208,0xF14518,0xF14520"
+HW-0285,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[1].word[1] 实为 0x16000C6C，原表 0x16000C70 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13234,0xF1323C,0xF13248,0xF14528,0xF14530"
+HW-0286,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[2].word[0] 实为 0x16000C70，原表 0x16000C74 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13274,0xF1327C,0xF13288,0xF14538,0xF14540"
+HW-0287,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[2].word[1] 实为 0x16000C74，原表 0x16000C78 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF132B4,0xF132BC,0xF132C8,0xF14548,0xF14550"
+HW-0288,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[3].word[0] 实为 0x16000C78，原表 0x16000C7C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF132F4,0xF132FC,0xF13308,0xF14558,0xF14560"
+HW-0289,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAV[3].word[1] 实为 0x16000C7C，原表 0x16000C80 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13334,0xF1333C,0xF13348,0xF14568,0xF14570"
+HW-0290,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[0].word[0] 实为 0x16000C80，原表 0x16000C84 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13374,0xF1337C,0xF13388,0xF14578,0xF14580"
+HW-0291,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[0].word[1] 实为 0x16000C84，原表 0x16000C88 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF133B4,0xF133BC,0xF133C8,0xF14588,0xF14590"
+HW-0292,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[1].word[0] 实为 0x16000C88，原表 0x16000C8C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF133F4,0xF133FC,0xF13408,0xF14598,0xF145A0"
+HW-0293,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[1].word[1] 实为 0x16000C8C，原表 0x16000C90 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13434,0xF1343C,0xF13448,0xF145A8,0xF145B0"
+HW-0294,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[2].word[0] 实为 0x16000C90，原表 0x16000C94 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13474,0xF1347C,0xF13488,0xF145B8,0xF145C0"
+HW-0295,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[2].word[1] 实为 0x16000C94，原表 0x16000C98 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF134B4,0xF134BC,0xF134C8,0xF145C8,0xF145D0"
+HW-0296,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[3].word[0] 实为 0x16000C98，原表 0x16000C9C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF134F4,0xF134FC,0xF13508,0xF145D8,0xF145E0"
+HW-0297,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAV[3].word[1] 实为 0x16000C9C，原表 0x16000CA0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13534,0xF1353C,0xF13548,0xF145E8,0xF145F0"
+HW-0298,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[0].word[0] 实为 0x16000CA0，原表 0x16000CA4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13574,0xF1357C,0xF13588,0xF145F8,0xF14600"
+HW-0299,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[0].word[1] 实为 0x16000CA4，原表 0x16000CA8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF135B4,0xF135BC,0xF135C8,0xF14608,0xF14610"
+HW-0300,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[1].word[0] 实为 0x16000CA8，原表 0x16000CAC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF135F4,0xF135FC,0xF13608,0xF14618,0xF14620"
+HW-0301,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[1].word[1] 实为 0x16000CAC，原表 0x16000CB0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13634,0xF1363C,0xF13648,0xF14628,0xF14630"
+HW-0302,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[2].word[0] 实为 0x16000CB0，原表 0x16000CB4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13674,0xF1367C,0xF13688,0xF14638,0xF14640"
+HW-0303,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[2].word[1] 实为 0x16000CB4，原表 0x16000CB8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF136B4,0xF136BC,0xF136C8,0xF14648,0xF14650"
+HW-0304,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[3].word[0] 实为 0x16000CB8，原表 0x16000CBC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF136F4,0xF136FC,0xF13708,0xF14658,0xF14660"
+HW-0305,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAB[3].word[1] 实为 0x16000CBC，原表 0x16000CC0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13734,0xF1373C,0xF13748,0xF14668,0xF14670"
+HW-0306,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[0].word[0] 实为 0x16000CC0，原表 0x16000CC4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13774,0xF1377C,0xF13788,0xF14678,0xF14680"
+HW-0307,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[0].word[1] 实为 0x16000CC4，原表 0x16000CC8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF137B4,0xF137BC,0xF137C8,0xF14688,0xF14690"
+HW-0308,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[1].word[0] 实为 0x16000CC8，原表 0x16000CCC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF137F4,0xF137FC,0xF13808,0xF14698,0xF146A0"
+HW-0309,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[1].word[1] 实为 0x16000CCC，原表 0x16000CD0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13834,0xF1383C,0xF13848,0xF146A8,0xF146B0"
+HW-0310,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[2].word[0] 实为 0x16000CD0，原表 0x16000CD4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13874,0xF1387C,0xF13888,0xF146B8,0xF146C0"
+HW-0311,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[2].word[1] 实为 0x16000CD4，原表 0x16000CD8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF138B4,0xF138BC,0xF138C8,0xF146C8,0xF146D0"
+HW-0312,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[3].word[0] 实为 0x16000CD8，原表 0x16000CDC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF138F4,0xF138FC,0xF13908,0xF146D8,0xF146E0"
+HW-0313,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAB[3].word[1] 实为 0x16000CDC，原表 0x16000CE0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13934,0xF1393C,0xF13948,0xF146E8,0xF146F0"
+HW-0314,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MSAV.word[0] 实为 0x16000CE0，原表 0x16000CE4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13974,0xF1397C,0xF13988,0xF146F8,0xF14700"
+HW-0315,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MSAV.word[1] 实为 0x16000CE4，原表 0x16000CE8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF139B4,0xF139BC,0xF139C8,0xF14708,0xF14710"
+HW-0316,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MEAV.word[0] 实为 0x16000CE8，原表 0x16000CEC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF139F4,0xF139FC,0xF13A08,0xF14718,0xF14720"
+HW-0317,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MEAV.word[1] 实为 0x16000CEC，原表 0x16000CF0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13A34,0xF13A3C,0xF13A48,0xF14728,0xF14730"
+HW-0318,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MSAB.word[0] 实为 0x16000CF0，原表 0x16000CF4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13A74,0xF13A7C,0xF13A88,0xF14738,0xF14740"
+HW-0319,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MSAB.word[1] 实为 0x16000CF4，原表 0x16000CF8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13AB4,0xF13ABC,0xF13AC8,0xF14748,0xF14750"
+HW-0320,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MEAB.word[0] 实为 0x16000CF8，原表 0x16000CFC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13AF4,0xF13AFC,0xF13B08,0xF14758,0xF14760"
+HW-0321,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].MEAB.word[1] 实为 0x16000CFC，原表 0x16000D00 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13B34,0xF13B3C,0xF13B48,0xF14768,0xF14770"
+HW-0322,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[0].word[0] 实为 0x16000D00，原表 0x16000D04 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13B74,0xF13B7C,0xF13B88,0xF14778,0xF14780"
+HW-0323,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[0].word[1] 实为 0x16000D04，原表 0x16000D08 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13BB4,0xF13BBC,0xF13BC8,0xF14788,0xF14790"
+HW-0324,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[1].word[0] 实为 0x16000D08，原表 0x16000D0C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13BF4,0xF13BFC,0xF13C08,0xF14798,0xF147A0"
+HW-0325,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[1].word[1] 实为 0x16000D0C，原表 0x16000D10 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13C34,0xF13C3C,0xF13C48,0xF147A8,0xF147B0"
+HW-0326,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[2].word[0] 实为 0x16000D10，原表 0x16000D14 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13C74,0xF13C7C,0xF13C88,0xF147B8,0xF147C0"
+HW-0327,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[2].word[1] 实为 0x16000D14，原表 0x16000D18 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13CB4,0xF13CBC,0xF13CC8,0xF147C8,0xF147D0"
+HW-0328,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[3].word[0] 实为 0x16000D18，原表 0x16000D1C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13CF4,0xF13CFC,0xF13D08,0xF147D8,0xF147E0"
+HW-0329,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SAVO[3].word[1] 实为 0x16000D1C，原表 0x16000D20 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13D34,0xF13D3C,0xF13D48,0xF147E8,0xF147F0"
+HW-0330,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[0].word[0] 实为 0x16000D20，原表 0x16000D24 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13D74,0xF13D7C,0xF13D88,0xF147F8,0xF14800"
+HW-0331,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[0].word[1] 实为 0x16000D24，原表 0x16000D28 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13DB4,0xF13DBC,0xF13DC8,0xF14808,0xF14810"
+HW-0332,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[1].word[0] 实为 0x16000D28，原表 0x16000D2C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13DF4,0xF13DFC,0xF13E08,0xF14818,0xF14820"
+HW-0333,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[1].word[1] 实为 0x16000D2C，原表 0x16000D30 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13E34,0xF13E3C,0xF13E48,0xF14828,0xF14830"
+HW-0334,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[2].word[0] 实为 0x16000D30，原表 0x16000D34 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13E74,0xF13E7C,0xF13E88,0xF14838,0xF14840"
+HW-0335,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[2].word[1] 实为 0x16000D34，原表 0x16000D38 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13EB4,0xF13EBC,0xF13EC8,0xF14848,0xF14850"
+HW-0336,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[3].word[0] 实为 0x16000D38，原表 0x16000D3C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13EF4,0xF13EFC,0xF13F08,0xF14858,0xF14860"
+HW-0337,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EAVO[3].word[1] 实为 0x16000D3C，原表 0x16000D40 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13F34,0xF13F3C,0xF13F48,0xF14868,0xF14870"
+HW-0338,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[0].word[0] 实为 0x16000D40，原表 0x16000D44 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13F74,0xF13F7C,0xF13F88,0xF14878,0xF14880"
+HW-0339,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[0].word[1] 实为 0x16000D44，原表 0x16000D48 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13FB4,0xF13FBC,0xF13FC8,0xF14888,0xF14890"
+HW-0340,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[1].word[0] 实为 0x16000D48，原表 0x16000D4C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF13FF4,0xF13FFC,0xF14008,0xF14898,0xF148A0"
+HW-0341,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[1].word[1] 实为 0x16000D4C，原表 0x16000D50 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF14034,0xF1403C,0xF14048,0xF148A8,0xF148B0"
+HW-0342,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[2].word[0] 实为 0x16000D50，原表 0x16000D54 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF14074,0xF1407C,0xF14088,0xF148B8,0xF148C0"
+HW-0343,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[2].word[1] 实为 0x16000D54，原表 0x16000D58 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF140B4,0xF140BC,0xF140C8,0xF148C8,0xF148D0"
+HW-0344,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[3].word[0] 实为 0x16000D58，原表 0x16000D5C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF140F4,0xF140FC,0xF14108,0xF148D8,0xF148E0"
+HW-0345,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].SABO[3].word[1] 实为 0x16000D5C，原表 0x16000D60 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF14134,0xF1413C,0xF14148,0xF148E8,0xF148F0"
+HW-0346,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EABO[0].word[0] 实为 0x16000D60，原表 0x16000D64 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF14174,0xF1417C,0xF14188,0xF148F8,0xF14900"
+HW-0347,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EABO[0].word[1] 实为 0x16000D64，原表 0x16000D68 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF141B4,0xF141BC,0xF141C8,0xF14908,0xF14910"
+HW-0348,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EABO[1].word[0] 实为 0x16000D68，原表 0x16000D6C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF141F4,0xF141FC,0xF14208,0xF14918,0xF14920"
+HW-0349,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EABO[1].word[1] 实为 0x16000D6C，原表 0x16000D70 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF14234,0xF1423C,0xF14248,0xF14928,0xF14930"
+HW-0350,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EABO[2].word[0] 实为 0x16000D70，原表 0x16000D74 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF14274,0xF1427C,0xF14288,0xF14938,0xF14940"
+HW-0351,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EABO[2].word[1] 实为 0x16000D74，原表 0x16000D78 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF142B4,0xF142BC,0xF142C8,0xF14948,0xF14950"
+HW-0352,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[0].EABO[3].word[0] 实为 0x16000D78，原表 0x16000D7C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF142F4,0xF142FC,0xF14308,0xF14958,0xF14960"
+HW-0353,末项边界复核,限定,末项 EABO[3].word[1] 位于 0x16000D7C，+180 后无本段名称，保留语义未证,work/compress_pr_app.bin@0xF14970
+HW-0354,通道名表及跨度,吻合,ch1 首址 0x16000E00，通道跨度512，每路95项。最后地址 0x16000F7C,work/compress_pr_app.bin@0xF171C0
+HW-0355,首两项实参复核,差异,0x16000E00 LVDSTRG，0x16000E04 LVDSPAEN。+0/+4 均有名称,"work/compress_pr_app.bin@0xF171C0,0xF171C8,0xF171D8,0xF171E0"
+HW-0356,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSPAEN.word 实为 0x16000E04，原表 0x16000E08 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15A34,0xF15A3C,0xF15A48,0xF171D8,0xF171E0"
+HW-0357,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTENB[0].word 实为 0x16000E08，原表 0x16000E0C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15A74,0xF15A7C,0xF15A88,0xF171E8,0xF171F0"
+HW-0358,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTENB[1].word 实为 0x16000E0C，原表 0x16000E10 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15AB4,0xF15ABC,0xF15AC8,0xF171F8,0xF17200"
+HW-0359,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTENB[2].word 实为 0x16000E10，原表 0x16000E14 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15AF4,0xF15AFC,0xF15B08,0xF17208,0xF17210"
+HW-0360,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTENB[3].word 实为 0x16000E14，原表 0x16000E18 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15B34,0xF15B3C,0xF15B48,0xF17218,0xF17220"
+HW-0361,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1]._LVDSINTFLG[0].word 实为 0x16000E18，原表 0x16000E1C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15B74,0xF15B7C,0xF15B88,0xF17228,0xF17230"
+HW-0362,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1]._LVDSINTFLG[1].word 实为 0x16000E1C，原表 0x16000E20 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15BB4,0xF15BBC,0xF15BC8,0xF17238,0xF17240"
+HW-0363,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1]._LVDSINTFLG[2].word 实为 0x16000E20，原表 0x16000E24 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15BF4,0xF15BFC,0xF15C08,0xF17248,0xF17250"
+HW-0364,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1]._LVDSINTFLG[3].word 实为 0x16000E24，原表 0x16000E28 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15C34,0xF15C3C,0xF15C48,0xF17258,0xF17260"
+HW-0365,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTADR[0].word 实为 0x16000E28，原表 0x16000E2C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15C74,0xF15C7C,0xF15C88,0xF17268,0xF17270"
+HW-0366,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTADR[1].word 实为 0x16000E2C，原表 0x16000E30 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15CB4,0xF15CBC,0xF15CC8,0xF17278,0xF17280"
+HW-0367,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTADR[2].word 实为 0x16000E30，原表 0x16000E34 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15CF4,0xF15CFC,0xF15D08,0xF17288,0xF17290"
+HW-0368,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTADR[3].word 实为 0x16000E34，原表 0x16000E38 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15D34,0xF15D3C,0xF15D48,0xF17298,0xF172A0"
+HW-0369,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTSET[0].word 实为 0x16000E38，原表 0x16000E3C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15D74,0xF15D7C,0xF15D88,0xF172A8,0xF172B0"
+HW-0370,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTSET[1].word 实为 0x16000E3C，原表 0x16000E40 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15DB4,0xF15DBC,0xF15DC8,0xF172B8,0xF172C0"
+HW-0371,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTSET[2].word 实为 0x16000E40，原表 0x16000E44 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15DF4,0xF15DFC,0xF15E08,0xF172C8,0xF172D0"
+HW-0372,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSINTSET[3].word 实为 0x16000E44，原表 0x16000E48 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15E34,0xF15E3C,0xF15E48,0xF172D8,0xF172E0"
+HW-0373,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSCTL1.word 实为 0x16000E48，原表 0x16000E4C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15E74,0xF15E7C,0xF15E88,0xF172E8,0xF172F0"
+HW-0374,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSCTL2.word 实为 0x16000E4C，原表 0x16000E50 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15EB4,0xF15EBC,0xF15EC8,0xF172F8,0xF17300"
+HW-0375,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LVDSDATS.word 实为 0x16000E50，原表 0x16000E54 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15EF4,0xF15EFC,0xF15F08,0xF17308,0xF17310"
+HW-0376,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LHSADD.word 实为 0x16000E54，原表 0x16000E58 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15F34,0xF15F3C,0xF15F48,0xF17318,0xF17320"
+HW-0377,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].LHSIZE.word 实为 0x16000E58，原表 0x16000E60 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15F74,0xF15F7C,0xF15F88,0xF17328,0xF17330"
+HW-0378,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[0].word[0] 实为 0x16000E60，原表 0x16000E64 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15FB4,0xF15FBC,0xF15FC8,0xF17338,0xF17340"
+HW-0379,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[0].word[1] 实为 0x16000E64，原表 0x16000E68 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF15FF4,0xF15FFC,0xF16008,0xF17348,0xF17350"
+HW-0380,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[1].word[0] 实为 0x16000E68，原表 0x16000E6C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16034,0xF1603C,0xF16048,0xF17358,0xF17360"
+HW-0381,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[1].word[1] 实为 0x16000E6C，原表 0x16000E70 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16074,0xF1607C,0xF16088,0xF17368,0xF17370"
+HW-0382,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[2].word[0] 实为 0x16000E70，原表 0x16000E74 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF160B4,0xF160BC,0xF160C8,0xF17378,0xF17380"
+HW-0383,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[2].word[1] 实为 0x16000E74，原表 0x16000E78 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF160F4,0xF160FC,0xF16108,0xF17388,0xF17390"
+HW-0384,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[3].word[0] 实为 0x16000E78，原表 0x16000E7C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16134,0xF1613C,0xF16148,0xF17398,0xF173A0"
+HW-0385,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAV[3].word[1] 实为 0x16000E7C，原表 0x16000E80 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16174,0xF1617C,0xF16188,0xF173A8,0xF173B0"
+HW-0386,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[0].word[0] 实为 0x16000E80，原表 0x16000E84 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF161B4,0xF161BC,0xF161C8,0xF173B8,0xF173C0"
+HW-0387,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[0].word[1] 实为 0x16000E84，原表 0x16000E88 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF161F4,0xF161FC,0xF16208,0xF173C8,0xF173D0"
+HW-0388,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[1].word[0] 实为 0x16000E88，原表 0x16000E8C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16234,0xF1623C,0xF16248,0xF173D8,0xF173E0"
+HW-0389,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[1].word[1] 实为 0x16000E8C，原表 0x16000E90 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16274,0xF1627C,0xF16288,0xF173E8,0xF173F0"
+HW-0390,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[2].word[0] 实为 0x16000E90，原表 0x16000E94 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF162B4,0xF162BC,0xF162C8,0xF173F8,0xF17400"
+HW-0391,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[2].word[1] 实为 0x16000E94，原表 0x16000E98 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF162F4,0xF162FC,0xF16308,0xF17408,0xF17410"
+HW-0392,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[3].word[0] 实为 0x16000E98，原表 0x16000E9C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16334,0xF1633C,0xF16348,0xF17418,0xF17420"
+HW-0393,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAV[3].word[1] 实为 0x16000E9C，原表 0x16000EA0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16374,0xF1637C,0xF16388,0xF17428,0xF17430"
+HW-0394,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[0].word[0] 实为 0x16000EA0，原表 0x16000EA4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF163B4,0xF163BC,0xF163C8,0xF17438,0xF17440"
+HW-0395,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[0].word[1] 实为 0x16000EA4，原表 0x16000EA8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF163F4,0xF163FC,0xF16408,0xF17448,0xF17450"
+HW-0396,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[1].word[0] 实为 0x16000EA8，原表 0x16000EAC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16434,0xF1643C,0xF16448,0xF17458,0xF17460"
+HW-0397,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[1].word[1] 实为 0x16000EAC，原表 0x16000EB0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16474,0xF1647C,0xF16488,0xF17468,0xF17470"
+HW-0398,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[2].word[0] 实为 0x16000EB0，原表 0x16000EB4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF164B4,0xF164BC,0xF164C8,0xF17478,0xF17480"
+HW-0399,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[2].word[1] 实为 0x16000EB4，原表 0x16000EB8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF164F4,0xF164FC,0xF16508,0xF17488,0xF17490"
+HW-0400,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[3].word[0] 实为 0x16000EB8，原表 0x16000EBC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16534,0xF1653C,0xF16548,0xF17498,0xF174A0"
+HW-0401,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAB[3].word[1] 实为 0x16000EBC，原表 0x16000EC0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16574,0xF1657C,0xF16588,0xF174A8,0xF174B0"
+HW-0402,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[0].word[0] 实为 0x16000EC0，原表 0x16000EC4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF165B4,0xF165BC,0xF165C8,0xF174B8,0xF174C0"
+HW-0403,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[0].word[1] 实为 0x16000EC4，原表 0x16000EC8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF165F4,0xF165FC,0xF16608,0xF174C8,0xF174D0"
+HW-0404,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[1].word[0] 实为 0x16000EC8，原表 0x16000ECC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16634,0xF1663C,0xF16648,0xF174D8,0xF174E0"
+HW-0405,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[1].word[1] 实为 0x16000ECC，原表 0x16000ED0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16674,0xF1667C,0xF16688,0xF174E8,0xF174F0"
+HW-0406,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[2].word[0] 实为 0x16000ED0，原表 0x16000ED4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF166B4,0xF166BC,0xF166C8,0xF174F8,0xF17500"
+HW-0407,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[2].word[1] 实为 0x16000ED4，原表 0x16000ED8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF166F4,0xF166FC,0xF16708,0xF17508,0xF17510"
+HW-0408,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[3].word[0] 实为 0x16000ED8，原表 0x16000EDC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16734,0xF1673C,0xF16748,0xF17518,0xF17520"
+HW-0409,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAB[3].word[1] 实为 0x16000EDC，原表 0x16000EE0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16774,0xF1677C,0xF16788,0xF17528,0xF17530"
+HW-0410,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MSAV.word[0] 实为 0x16000EE0，原表 0x16000EE4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF167B4,0xF167BC,0xF167C8,0xF17538,0xF17540"
+HW-0411,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MSAV.word[1] 实为 0x16000EE4，原表 0x16000EE8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF167F4,0xF167FC,0xF16808,0xF17548,0xF17550"
+HW-0412,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MEAV.word[0] 实为 0x16000EE8，原表 0x16000EEC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16834,0xF1683C,0xF16848,0xF17558,0xF17560"
+HW-0413,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MEAV.word[1] 实为 0x16000EEC，原表 0x16000EF0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16874,0xF1687C,0xF16888,0xF17568,0xF17570"
+HW-0414,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MSAB.word[0] 实为 0x16000EF0，原表 0x16000EF4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF168B4,0xF168BC,0xF168C8,0xF17578,0xF17580"
+HW-0415,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MSAB.word[1] 实为 0x16000EF4，原表 0x16000EF8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF168F4,0xF168FC,0xF16908,0xF17588,0xF17590"
+HW-0416,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MEAB.word[0] 实为 0x16000EF8，原表 0x16000EFC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16934,0xF1693C,0xF16948,0xF17598,0xF175A0"
+HW-0417,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].MEAB.word[1] 实为 0x16000EFC，原表 0x16000F00 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16974,0xF1697C,0xF16988,0xF175A8,0xF175B0"
+HW-0418,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[0].word[0] 实为 0x16000F00，原表 0x16000F04 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF169B4,0xF169BC,0xF169C8,0xF175B8,0xF175C0"
+HW-0419,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[0].word[1] 实为 0x16000F04，原表 0x16000F08 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF169F4,0xF169FC,0xF16A08,0xF175C8,0xF175D0"
+HW-0420,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[1].word[0] 实为 0x16000F08，原表 0x16000F0C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16A34,0xF16A3C,0xF16A48,0xF175D8,0xF175E0"
+HW-0421,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[1].word[1] 实为 0x16000F0C，原表 0x16000F10 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16A74,0xF16A7C,0xF16A88,0xF175E8,0xF175F0"
+HW-0422,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[2].word[0] 实为 0x16000F10，原表 0x16000F14 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16AB4,0xF16ABC,0xF16AC8,0xF175F8,0xF17600"
+HW-0423,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[2].word[1] 实为 0x16000F14，原表 0x16000F18 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16AF4,0xF16AFC,0xF16B08,0xF17608,0xF17610"
+HW-0424,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[3].word[0] 实为 0x16000F18，原表 0x16000F1C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16B34,0xF16B3C,0xF16B48,0xF17618,0xF17620"
+HW-0425,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SAVO[3].word[1] 实为 0x16000F1C，原表 0x16000F20 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16B74,0xF16B7C,0xF16B88,0xF17628,0xF17630"
+HW-0426,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[0].word[0] 实为 0x16000F20，原表 0x16000F24 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16BB4,0xF16BBC,0xF16BC8,0xF17638,0xF17640"
+HW-0427,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[0].word[1] 实为 0x16000F24，原表 0x16000F28 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16BF4,0xF16BFC,0xF16C08,0xF17648,0xF17650"
+HW-0428,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[1].word[0] 实为 0x16000F28，原表 0x16000F2C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16C34,0xF16C3C,0xF16C48,0xF17658,0xF17660"
+HW-0429,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[1].word[1] 实为 0x16000F2C，原表 0x16000F30 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16C74,0xF16C7C,0xF16C88,0xF17668,0xF17670"
+HW-0430,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[2].word[0] 实为 0x16000F30，原表 0x16000F34 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16CB4,0xF16CBC,0xF16CC8,0xF17678,0xF17680"
+HW-0431,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[2].word[1] 实为 0x16000F34，原表 0x16000F38 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16CF4,0xF16CFC,0xF16D08,0xF17688,0xF17690"
+HW-0432,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[3].word[0] 实为 0x16000F38，原表 0x16000F3C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16D34,0xF16D3C,0xF16D48,0xF17698,0xF176A0"
+HW-0433,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EAVO[3].word[1] 实为 0x16000F3C，原表 0x16000F40 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16D74,0xF16D7C,0xF16D88,0xF176A8,0xF176B0"
+HW-0434,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[0].word[0] 实为 0x16000F40，原表 0x16000F44 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16DB4,0xF16DBC,0xF16DC8,0xF176B8,0xF176C0"
+HW-0435,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[0].word[1] 实为 0x16000F44，原表 0x16000F48 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16DF4,0xF16DFC,0xF16E08,0xF176C8,0xF176D0"
+HW-0436,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[1].word[0] 实为 0x16000F48，原表 0x16000F4C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16E34,0xF16E3C,0xF16E48,0xF176D8,0xF176E0"
+HW-0437,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[1].word[1] 实为 0x16000F4C，原表 0x16000F50 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16E74,0xF16E7C,0xF16E88,0xF176E8,0xF176F0"
+HW-0438,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[2].word[0] 实为 0x16000F50，原表 0x16000F54 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16EB4,0xF16EBC,0xF16EC8,0xF176F8,0xF17700"
+HW-0439,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[2].word[1] 实为 0x16000F54，原表 0x16000F58 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16EF4,0xF16EFC,0xF16F08,0xF17708,0xF17710"
+HW-0440,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[3].word[0] 实为 0x16000F58，原表 0x16000F5C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16F34,0xF16F3C,0xF16F48,0xF17718,0xF17720"
+HW-0441,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].SABO[3].word[1] 实为 0x16000F5C，原表 0x16000F60 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16F74,0xF16F7C,0xF16F88,0xF17728,0xF17730"
+HW-0442,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EABO[0].word[0] 实为 0x16000F60，原表 0x16000F64 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16FB4,0xF16FBC,0xF16FC8,0xF17738,0xF17740"
+HW-0443,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EABO[0].word[1] 实为 0x16000F64，原表 0x16000F68 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF16FF4,0xF16FFC,0xF17008,0xF17748,0xF17750"
+HW-0444,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EABO[1].word[0] 实为 0x16000F68，原表 0x16000F6C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF17034,0xF1703C,0xF17048,0xF17758,0xF17760"
+HW-0445,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EABO[1].word[1] 实为 0x16000F6C，原表 0x16000F70 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF17074,0xF1707C,0xF17088,0xF17768,0xF17770"
+HW-0446,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EABO[2].word[0] 实为 0x16000F70，原表 0x16000F74 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF170B4,0xF170BC,0xF170C8,0xF17778,0xF17780"
+HW-0447,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EABO[2].word[1] 实为 0x16000F74，原表 0x16000F78 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF170F4,0xF170FC,0xF17108,0xF17788,0xF17790"
+HW-0448,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[1].EABO[3].word[0] 实为 0x16000F78，原表 0x16000F7C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF17134,0xF1713C,0xF17148,0xF17798,0xF177A0"
+HW-0449,末项边界复核,限定,末项 EABO[3].word[1] 位于 0x16000F7C，+180 后无本段名称，保留语义未证,work/compress_pr_app.bin@0xF177B0
+HW-0450,通道名表及跨度,吻合,ch2 首址 0x16001000，通道跨度512，每路95项。最后地址 0x1600117C,work/compress_pr_app.bin@0xF1A000
+HW-0451,首两项实参复核,差异,0x16001000 LVDSTRG，0x16001004 LVDSPAEN。+0/+4 均有名称,"work/compress_pr_app.bin@0xF1A000,0xF1A008,0xF1A018,0xF1A020"
+HW-0452,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSPAEN.word 实为 0x16001004，原表 0x16001008 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18874,0xF1887C,0xF18888,0xF1A018,0xF1A020"
+HW-0453,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTENB[0].word 实为 0x16001008，原表 0x1600100C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF188B4,0xF188BC,0xF188C8,0xF1A028,0xF1A030"
+HW-0454,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTENB[1].word 实为 0x1600100C，原表 0x16001010 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF188F4,0xF188FC,0xF18908,0xF1A038,0xF1A040"
+HW-0455,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTENB[2].word 实为 0x16001010，原表 0x16001014 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18934,0xF1893C,0xF18948,0xF1A048,0xF1A050"
+HW-0456,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTENB[3].word 实为 0x16001014，原表 0x16001018 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18974,0xF1897C,0xF18988,0xF1A058,0xF1A060"
+HW-0457,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2]._LVDSINTFLG[0].word 实为 0x16001018，原表 0x1600101C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF189B4,0xF189BC,0xF189C8,0xF1A068,0xF1A070"
+HW-0458,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2]._LVDSINTFLG[1].word 实为 0x1600101C，原表 0x16001020 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF189F4,0xF189FC,0xF18A08,0xF1A078,0xF1A080"
+HW-0459,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2]._LVDSINTFLG[2].word 实为 0x16001020，原表 0x16001024 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18A34,0xF18A3C,0xF18A48,0xF1A088,0xF1A090"
+HW-0460,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2]._LVDSINTFLG[3].word 实为 0x16001024，原表 0x16001028 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18A74,0xF18A7C,0xF18A88,0xF1A098,0xF1A0A0"
+HW-0461,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTADR[0].word 实为 0x16001028，原表 0x1600102C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18AB4,0xF18ABC,0xF18AC8,0xF1A0A8,0xF1A0B0"
+HW-0462,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTADR[1].word 实为 0x1600102C，原表 0x16001030 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18AF4,0xF18AFC,0xF18B08,0xF1A0B8,0xF1A0C0"
+HW-0463,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTADR[2].word 实为 0x16001030，原表 0x16001034 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18B34,0xF18B3C,0xF18B48,0xF1A0C8,0xF1A0D0"
+HW-0464,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTADR[3].word 实为 0x16001034，原表 0x16001038 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18B74,0xF18B7C,0xF18B88,0xF1A0D8,0xF1A0E0"
+HW-0465,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTSET[0].word 实为 0x16001038，原表 0x1600103C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18BB4,0xF18BBC,0xF18BC8,0xF1A0E8,0xF1A0F0"
+HW-0466,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTSET[1].word 实为 0x1600103C，原表 0x16001040 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18BF4,0xF18BFC,0xF18C08,0xF1A0F8,0xF1A100"
+HW-0467,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTSET[2].word 实为 0x16001040，原表 0x16001044 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18C34,0xF18C3C,0xF18C48,0xF1A108,0xF1A110"
+HW-0468,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSINTSET[3].word 实为 0x16001044，原表 0x16001048 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18C74,0xF18C7C,0xF18C88,0xF1A118,0xF1A120"
+HW-0469,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSCTL1.word 实为 0x16001048，原表 0x1600104C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18CB4,0xF18CBC,0xF18CC8,0xF1A128,0xF1A130"
+HW-0470,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSCTL2.word 实为 0x1600104C，原表 0x16001050 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18CF4,0xF18CFC,0xF18D08,0xF1A138,0xF1A140"
+HW-0471,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LVDSDATS.word 实为 0x16001050，原表 0x16001054 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18D34,0xF18D3C,0xF18D48,0xF1A148,0xF1A150"
+HW-0472,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LHSADD.word 实为 0x16001054，原表 0x16001058 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18D74,0xF18D7C,0xF18D88,0xF1A158,0xF1A160"
+HW-0473,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].LHSIZE.word 实为 0x16001058，原表 0x16001060 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18DB4,0xF18DBC,0xF18DC8,0xF1A168,0xF1A170"
+HW-0474,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[0].word[0] 实为 0x16001060，原表 0x16001064 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18DF4,0xF18DFC,0xF18E08,0xF1A178,0xF1A180"
+HW-0475,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[0].word[1] 实为 0x16001064，原表 0x16001068 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18E34,0xF18E3C,0xF18E48,0xF1A188,0xF1A190"
+HW-0476,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[1].word[0] 实为 0x16001068，原表 0x1600106C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18E74,0xF18E7C,0xF18E88,0xF1A198,0xF1A1A0"
+HW-0477,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[1].word[1] 实为 0x1600106C，原表 0x16001070 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18EB4,0xF18EBC,0xF18EC8,0xF1A1A8,0xF1A1B0"
+HW-0478,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[2].word[0] 实为 0x16001070，原表 0x16001074 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18EF4,0xF18EFC,0xF18F08,0xF1A1B8,0xF1A1C0"
+HW-0479,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[2].word[1] 实为 0x16001074，原表 0x16001078 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18F34,0xF18F3C,0xF18F48,0xF1A1C8,0xF1A1D0"
+HW-0480,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[3].word[0] 实为 0x16001078，原表 0x1600107C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18F74,0xF18F7C,0xF18F88,0xF1A1D8,0xF1A1E0"
+HW-0481,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAV[3].word[1] 实为 0x1600107C，原表 0x16001080 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18FB4,0xF18FBC,0xF18FC8,0xF1A1E8,0xF1A1F0"
+HW-0482,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[0].word[0] 实为 0x16001080，原表 0x16001084 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF18FF4,0xF18FFC,0xF19008,0xF1A1F8,0xF1A200"
+HW-0483,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[0].word[1] 实为 0x16001084，原表 0x16001088 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19034,0xF1903C,0xF19048,0xF1A208,0xF1A210"
+HW-0484,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[1].word[0] 实为 0x16001088，原表 0x1600108C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19074,0xF1907C,0xF19088,0xF1A218,0xF1A220"
+HW-0485,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[1].word[1] 实为 0x1600108C，原表 0x16001090 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF190B4,0xF190BC,0xF190C8,0xF1A228,0xF1A230"
+HW-0486,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[2].word[0] 实为 0x16001090，原表 0x16001094 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF190F4,0xF190FC,0xF19108,0xF1A238,0xF1A240"
+HW-0487,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[2].word[1] 实为 0x16001094，原表 0x16001098 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19134,0xF1913C,0xF19148,0xF1A248,0xF1A250"
+HW-0488,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[3].word[0] 实为 0x16001098，原表 0x1600109C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19174,0xF1917C,0xF19188,0xF1A258,0xF1A260"
+HW-0489,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAV[3].word[1] 实为 0x1600109C，原表 0x160010A0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF191B4,0xF191BC,0xF191C8,0xF1A268,0xF1A270"
+HW-0490,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[0].word[0] 实为 0x160010A0，原表 0x160010A4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF191F4,0xF191FC,0xF19208,0xF1A278,0xF1A280"
+HW-0491,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[0].word[1] 实为 0x160010A4，原表 0x160010A8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19234,0xF1923C,0xF19248,0xF1A288,0xF1A290"
+HW-0492,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[1].word[0] 实为 0x160010A8，原表 0x160010AC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19274,0xF1927C,0xF19288,0xF1A298,0xF1A2A0"
+HW-0493,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[1].word[1] 实为 0x160010AC，原表 0x160010B0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF192B4,0xF192BC,0xF192C8,0xF1A2A8,0xF1A2B0"
+HW-0494,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[2].word[0] 实为 0x160010B0，原表 0x160010B4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF192F4,0xF192FC,0xF19308,0xF1A2B8,0xF1A2C0"
+HW-0495,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[2].word[1] 实为 0x160010B4，原表 0x160010B8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19334,0xF1933C,0xF19348,0xF1A2C8,0xF1A2D0"
+HW-0496,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[3].word[0] 实为 0x160010B8，原表 0x160010BC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19374,0xF1937C,0xF19388,0xF1A2D8,0xF1A2E0"
+HW-0497,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAB[3].word[1] 实为 0x160010BC，原表 0x160010C0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF193B4,0xF193BC,0xF193C8,0xF1A2E8,0xF1A2F0"
+HW-0498,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[0].word[0] 实为 0x160010C0，原表 0x160010C4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF193F4,0xF193FC,0xF19408,0xF1A2F8,0xF1A300"
+HW-0499,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[0].word[1] 实为 0x160010C4，原表 0x160010C8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19434,0xF1943C,0xF19448,0xF1A308,0xF1A310"
+HW-0500,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[1].word[0] 实为 0x160010C8，原表 0x160010CC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19474,0xF1947C,0xF19488,0xF1A318,0xF1A320"
+HW-0501,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[1].word[1] 实为 0x160010CC，原表 0x160010D0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF194B4,0xF194BC,0xF194C8,0xF1A328,0xF1A330"
+HW-0502,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[2].word[0] 实为 0x160010D0，原表 0x160010D4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF194F4,0xF194FC,0xF19508,0xF1A338,0xF1A340"
+HW-0503,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[2].word[1] 实为 0x160010D4，原表 0x160010D8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19534,0xF1953C,0xF19548,0xF1A348,0xF1A350"
+HW-0504,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[3].word[0] 实为 0x160010D8，原表 0x160010DC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19574,0xF1957C,0xF19588,0xF1A358,0xF1A360"
+HW-0505,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAB[3].word[1] 实为 0x160010DC，原表 0x160010E0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF195B4,0xF195BC,0xF195C8,0xF1A368,0xF1A370"
+HW-0506,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MSAV.word[0] 实为 0x160010E0，原表 0x160010E4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF195F4,0xF195FC,0xF19608,0xF1A378,0xF1A380"
+HW-0507,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MSAV.word[1] 实为 0x160010E4，原表 0x160010E8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19634,0xF1963C,0xF19648,0xF1A388,0xF1A390"
+HW-0508,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MEAV.word[0] 实为 0x160010E8，原表 0x160010EC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19674,0xF1967C,0xF19688,0xF1A398,0xF1A3A0"
+HW-0509,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MEAV.word[1] 实为 0x160010EC，原表 0x160010F0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF196B4,0xF196BC,0xF196C8,0xF1A3A8,0xF1A3B0"
+HW-0510,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MSAB.word[0] 实为 0x160010F0，原表 0x160010F4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF196F4,0xF196FC,0xF19708,0xF1A3B8,0xF1A3C0"
+HW-0511,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MSAB.word[1] 实为 0x160010F4，原表 0x160010F8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19734,0xF1973C,0xF19748,0xF1A3C8,0xF1A3D0"
+HW-0512,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MEAB.word[0] 实为 0x160010F8，原表 0x160010FC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19774,0xF1977C,0xF19788,0xF1A3D8,0xF1A3E0"
+HW-0513,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].MEAB.word[1] 实为 0x160010FC，原表 0x16001100 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF197B4,0xF197BC,0xF197C8,0xF1A3E8,0xF1A3F0"
+HW-0514,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[0].word[0] 实为 0x16001100，原表 0x16001104 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF197F4,0xF197FC,0xF19808,0xF1A3F8,0xF1A400"
+HW-0515,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[0].word[1] 实为 0x16001104，原表 0x16001108 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19834,0xF1983C,0xF19848,0xF1A408,0xF1A410"
+HW-0516,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[1].word[0] 实为 0x16001108，原表 0x1600110C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19874,0xF1987C,0xF19888,0xF1A418,0xF1A420"
+HW-0517,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[1].word[1] 实为 0x1600110C，原表 0x16001110 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF198B4,0xF198BC,0xF198C8,0xF1A428,0xF1A430"
+HW-0518,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[2].word[0] 实为 0x16001110，原表 0x16001114 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF198F4,0xF198FC,0xF19908,0xF1A438,0xF1A440"
+HW-0519,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[2].word[1] 实为 0x16001114，原表 0x16001118 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19934,0xF1993C,0xF19948,0xF1A448,0xF1A450"
+HW-0520,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[3].word[0] 实为 0x16001118，原表 0x1600111C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19974,0xF1997C,0xF19988,0xF1A458,0xF1A460"
+HW-0521,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SAVO[3].word[1] 实为 0x1600111C，原表 0x16001120 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF199B4,0xF199BC,0xF199C8,0xF1A468,0xF1A470"
+HW-0522,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[0].word[0] 实为 0x16001120，原表 0x16001124 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF199F4,0xF199FC,0xF19A08,0xF1A478,0xF1A480"
+HW-0523,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[0].word[1] 实为 0x16001124，原表 0x16001128 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19A34,0xF19A3C,0xF19A48,0xF1A488,0xF1A490"
+HW-0524,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[1].word[0] 实为 0x16001128，原表 0x1600112C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19A74,0xF19A7C,0xF19A88,0xF1A498,0xF1A4A0"
+HW-0525,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[1].word[1] 实为 0x1600112C，原表 0x16001130 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19AB4,0xF19ABC,0xF19AC8,0xF1A4A8,0xF1A4B0"
+HW-0526,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[2].word[0] 实为 0x16001130，原表 0x16001134 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19AF4,0xF19AFC,0xF19B08,0xF1A4B8,0xF1A4C0"
+HW-0527,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[2].word[1] 实为 0x16001134，原表 0x16001138 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19B34,0xF19B3C,0xF19B48,0xF1A4C8,0xF1A4D0"
+HW-0528,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[3].word[0] 实为 0x16001138，原表 0x1600113C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19B74,0xF19B7C,0xF19B88,0xF1A4D8,0xF1A4E0"
+HW-0529,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EAVO[3].word[1] 实为 0x1600113C，原表 0x16001140 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19BB4,0xF19BBC,0xF19BC8,0xF1A4E8,0xF1A4F0"
+HW-0530,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[0].word[0] 实为 0x16001140，原表 0x16001144 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19BF4,0xF19BFC,0xF19C08,0xF1A4F8,0xF1A500"
+HW-0531,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[0].word[1] 实为 0x16001144，原表 0x16001148 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19C34,0xF19C3C,0xF19C48,0xF1A508,0xF1A510"
+HW-0532,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[1].word[0] 实为 0x16001148，原表 0x1600114C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19C74,0xF19C7C,0xF19C88,0xF1A518,0xF1A520"
+HW-0533,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[1].word[1] 实为 0x1600114C，原表 0x16001150 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19CB4,0xF19CBC,0xF19CC8,0xF1A528,0xF1A530"
+HW-0534,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[2].word[0] 实为 0x16001150，原表 0x16001154 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19CF4,0xF19CFC,0xF19D08,0xF1A538,0xF1A540"
+HW-0535,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[2].word[1] 实为 0x16001154，原表 0x16001158 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19D34,0xF19D3C,0xF19D48,0xF1A548,0xF1A550"
+HW-0536,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[3].word[0] 实为 0x16001158，原表 0x1600115C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19D74,0xF19D7C,0xF19D88,0xF1A558,0xF1A560"
+HW-0537,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].SABO[3].word[1] 实为 0x1600115C，原表 0x16001160 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19DB4,0xF19DBC,0xF19DC8,0xF1A568,0xF1A570"
+HW-0538,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EABO[0].word[0] 实为 0x16001160，原表 0x16001164 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19DF4,0xF19DFC,0xF19E08,0xF1A578,0xF1A580"
+HW-0539,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EABO[0].word[1] 实为 0x16001164，原表 0x16001168 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19E34,0xF19E3C,0xF19E48,0xF1A588,0xF1A590"
+HW-0540,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EABO[1].word[0] 实为 0x16001168，原表 0x1600116C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19E74,0xF19E7C,0xF19E88,0xF1A598,0xF1A5A0"
+HW-0541,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EABO[1].word[1] 实为 0x1600116C，原表 0x16001170 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19EB4,0xF19EBC,0xF19EC8,0xF1A5A8,0xF1A5B0"
+HW-0542,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EABO[2].word[0] 实为 0x16001170，原表 0x16001174 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19EF4,0xF19EFC,0xF19F08,0xF1A5B8,0xF1A5C0"
+HW-0543,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EABO[2].word[1] 实为 0x16001174，原表 0x16001178 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19F34,0xF19F3C,0xF19F48,0xF1A5C8,0xF1A5D0"
+HW-0544,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[2].EABO[3].word[0] 实为 0x16001178，原表 0x1600117C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF19F74,0xF19F7C,0xF19F88,0xF1A5D8,0xF1A5E0"
+HW-0545,末项边界复核,限定,末项 EABO[3].word[1] 位于 0x1600117C，+180 后无本段名称，保留语义未证,work/compress_pr_app.bin@0xF1A5F0
+HW-0546,通道名表及跨度,吻合,ch3 首址 0x16001200，通道跨度512，每路95项。最后地址 0x1600137C,work/compress_pr_app.bin@0xF1CE40
+HW-0547,首两项实参复核,差异,0x16001200 LVDSTRG，0x16001204 LVDSPAEN。+0/+4 均有名称,"work/compress_pr_app.bin@0xF1CE40,0xF1CE48,0xF1CE58,0xF1CE60"
+HW-0548,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSPAEN.word 实为 0x16001204，原表 0x16001208 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B6B4,0xF1B6BC,0xF1B6C8,0xF1CE58,0xF1CE60"
+HW-0549,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTENB[0].word 实为 0x16001208，原表 0x1600120C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B6F4,0xF1B6FC,0xF1B708,0xF1CE68,0xF1CE70"
+HW-0550,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTENB[1].word 实为 0x1600120C，原表 0x16001210 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B734,0xF1B73C,0xF1B748,0xF1CE78,0xF1CE80"
+HW-0551,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTENB[2].word 实为 0x16001210，原表 0x16001214 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B774,0xF1B77C,0xF1B788,0xF1CE88,0xF1CE90"
+HW-0552,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTENB[3].word 实为 0x16001214，原表 0x16001218 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B7B4,0xF1B7BC,0xF1B7C8,0xF1CE98,0xF1CEA0"
+HW-0553,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3]._LVDSINTFLG[0].word 实为 0x16001218，原表 0x1600121C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B7F4,0xF1B7FC,0xF1B808,0xF1CEA8,0xF1CEB0"
+HW-0554,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3]._LVDSINTFLG[1].word 实为 0x1600121C，原表 0x16001220 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B834,0xF1B83C,0xF1B848,0xF1CEB8,0xF1CEC0"
+HW-0555,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3]._LVDSINTFLG[2].word 实为 0x16001220，原表 0x16001224 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B874,0xF1B87C,0xF1B888,0xF1CEC8,0xF1CED0"
+HW-0556,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3]._LVDSINTFLG[3].word 实为 0x16001224，原表 0x16001228 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B8B4,0xF1B8BC,0xF1B8C8,0xF1CED8,0xF1CEE0"
+HW-0557,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTADR[0].word 实为 0x16001228，原表 0x1600122C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B8F4,0xF1B8FC,0xF1B908,0xF1CEE8,0xF1CEF0"
+HW-0558,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTADR[1].word 实为 0x1600122C，原表 0x16001230 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B934,0xF1B93C,0xF1B948,0xF1CEF8,0xF1CF00"
+HW-0559,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTADR[2].word 实为 0x16001230，原表 0x16001234 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B974,0xF1B97C,0xF1B988,0xF1CF08,0xF1CF10"
+HW-0560,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTADR[3].word 实为 0x16001234，原表 0x16001238 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B9B4,0xF1B9BC,0xF1B9C8,0xF1CF18,0xF1CF20"
+HW-0561,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTSET[0].word 实为 0x16001238，原表 0x1600123C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1B9F4,0xF1B9FC,0xF1BA08,0xF1CF28,0xF1CF30"
+HW-0562,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTSET[1].word 实为 0x1600123C，原表 0x16001240 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BA34,0xF1BA3C,0xF1BA48,0xF1CF38,0xF1CF40"
+HW-0563,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTSET[2].word 实为 0x16001240，原表 0x16001244 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BA74,0xF1BA7C,0xF1BA88,0xF1CF48,0xF1CF50"
+HW-0564,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSINTSET[3].word 实为 0x16001244，原表 0x16001248 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BAB4,0xF1BABC,0xF1BAC8,0xF1CF58,0xF1CF60"
+HW-0565,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSCTL1.word 实为 0x16001248，原表 0x1600124C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BAF4,0xF1BAFC,0xF1BB08,0xF1CF68,0xF1CF70"
+HW-0566,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSCTL2.word 实为 0x1600124C，原表 0x16001250 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BB34,0xF1BB3C,0xF1BB48,0xF1CF78,0xF1CF80"
+HW-0567,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LVDSDATS.word 实为 0x16001250，原表 0x16001254 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BB74,0xF1BB7C,0xF1BB88,0xF1CF88,0xF1CF90"
+HW-0568,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LHSADD.word 实为 0x16001254，原表 0x16001258 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BBB4,0xF1BBBC,0xF1BBC8,0xF1CF98,0xF1CFA0"
+HW-0569,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].LHSIZE.word 实为 0x16001258，原表 0x16001260 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BBF4,0xF1BBFC,0xF1BC08,0xF1CFA8,0xF1CFB0"
+HW-0570,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[0].word[0] 实为 0x16001260，原表 0x16001264 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BC34,0xF1BC3C,0xF1BC48,0xF1CFB8,0xF1CFC0"
+HW-0571,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[0].word[1] 实为 0x16001264，原表 0x16001268 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BC74,0xF1BC7C,0xF1BC88,0xF1CFC8,0xF1CFD0"
+HW-0572,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[1].word[0] 实为 0x16001268，原表 0x1600126C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BCB4,0xF1BCBC,0xF1BCC8,0xF1CFD8,0xF1CFE0"
+HW-0573,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[1].word[1] 实为 0x1600126C，原表 0x16001270 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BCF4,0xF1BCFC,0xF1BD08,0xF1CFE8,0xF1CFF0"
+HW-0574,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[2].word[0] 实为 0x16001270，原表 0x16001274 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BD34,0xF1BD3C,0xF1BD48,0xF1CFF8,0xF1D000"
+HW-0575,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[2].word[1] 实为 0x16001274，原表 0x16001278 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BD74,0xF1BD7C,0xF1BD88,0xF1D008,0xF1D010"
+HW-0576,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[3].word[0] 实为 0x16001278，原表 0x1600127C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BDB4,0xF1BDBC,0xF1BDC8,0xF1D018,0xF1D020"
+HW-0577,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAV[3].word[1] 实为 0x1600127C，原表 0x16001280 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BDF4,0xF1BDFC,0xF1BE08,0xF1D028,0xF1D030"
+HW-0578,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[0].word[0] 实为 0x16001280，原表 0x16001284 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BE34,0xF1BE3C,0xF1BE48,0xF1D038,0xF1D040"
+HW-0579,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[0].word[1] 实为 0x16001284，原表 0x16001288 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BE74,0xF1BE7C,0xF1BE88,0xF1D048,0xF1D050"
+HW-0580,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[1].word[0] 实为 0x16001288，原表 0x1600128C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BEB4,0xF1BEBC,0xF1BEC8,0xF1D058,0xF1D060"
+HW-0581,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[1].word[1] 实为 0x1600128C，原表 0x16001290 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BEF4,0xF1BEFC,0xF1BF08,0xF1D068,0xF1D070"
+HW-0582,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[2].word[0] 实为 0x16001290，原表 0x16001294 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BF34,0xF1BF3C,0xF1BF48,0xF1D078,0xF1D080"
+HW-0583,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[2].word[1] 实为 0x16001294，原表 0x16001298 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BF74,0xF1BF7C,0xF1BF88,0xF1D088,0xF1D090"
+HW-0584,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[3].word[0] 实为 0x16001298，原表 0x1600129C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BFB4,0xF1BFBC,0xF1BFC8,0xF1D098,0xF1D0A0"
+HW-0585,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAV[3].word[1] 实为 0x1600129C，原表 0x160012A0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1BFF4,0xF1BFFC,0xF1C008,0xF1D0A8,0xF1D0B0"
+HW-0586,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[0].word[0] 实为 0x160012A0，原表 0x160012A4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C034,0xF1C03C,0xF1C048,0xF1D0B8,0xF1D0C0"
+HW-0587,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[0].word[1] 实为 0x160012A4，原表 0x160012A8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C074,0xF1C07C,0xF1C088,0xF1D0C8,0xF1D0D0"
+HW-0588,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[1].word[0] 实为 0x160012A8，原表 0x160012AC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C0B4,0xF1C0BC,0xF1C0C8,0xF1D0D8,0xF1D0E0"
+HW-0589,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[1].word[1] 实为 0x160012AC，原表 0x160012B0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C0F4,0xF1C0FC,0xF1C108,0xF1D0E8,0xF1D0F0"
+HW-0590,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[2].word[0] 实为 0x160012B0，原表 0x160012B4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C134,0xF1C13C,0xF1C148,0xF1D0F8,0xF1D100"
+HW-0591,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[2].word[1] 实为 0x160012B4，原表 0x160012B8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C174,0xF1C17C,0xF1C188,0xF1D108,0xF1D110"
+HW-0592,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[3].word[0] 实为 0x160012B8，原表 0x160012BC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C1B4,0xF1C1BC,0xF1C1C8,0xF1D118,0xF1D120"
+HW-0593,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAB[3].word[1] 实为 0x160012BC，原表 0x160012C0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C1F4,0xF1C1FC,0xF1C208,0xF1D128,0xF1D130"
+HW-0594,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[0].word[0] 实为 0x160012C0，原表 0x160012C4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C234,0xF1C23C,0xF1C248,0xF1D138,0xF1D140"
+HW-0595,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[0].word[1] 实为 0x160012C4，原表 0x160012C8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C274,0xF1C27C,0xF1C288,0xF1D148,0xF1D150"
+HW-0596,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[1].word[0] 实为 0x160012C8，原表 0x160012CC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C2B4,0xF1C2BC,0xF1C2C8,0xF1D158,0xF1D160"
+HW-0597,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[1].word[1] 实为 0x160012CC，原表 0x160012D0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C2F4,0xF1C2FC,0xF1C308,0xF1D168,0xF1D170"
+HW-0598,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[2].word[0] 实为 0x160012D0，原表 0x160012D4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C334,0xF1C33C,0xF1C348,0xF1D178,0xF1D180"
+HW-0599,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[2].word[1] 实为 0x160012D4，原表 0x160012D8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C374,0xF1C37C,0xF1C388,0xF1D188,0xF1D190"
+HW-0600,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[3].word[0] 实为 0x160012D8，原表 0x160012DC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C3B4,0xF1C3BC,0xF1C3C8,0xF1D198,0xF1D1A0"
+HW-0601,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAB[3].word[1] 实为 0x160012DC，原表 0x160012E0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C3F4,0xF1C3FC,0xF1C408,0xF1D1A8,0xF1D1B0"
+HW-0602,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MSAV.word[0] 实为 0x160012E0，原表 0x160012E4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C434,0xF1C43C,0xF1C448,0xF1D1B8,0xF1D1C0"
+HW-0603,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MSAV.word[1] 实为 0x160012E4，原表 0x160012E8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C474,0xF1C47C,0xF1C488,0xF1D1C8,0xF1D1D0"
+HW-0604,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MEAV.word[0] 实为 0x160012E8，原表 0x160012EC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C4B4,0xF1C4BC,0xF1C4C8,0xF1D1D8,0xF1D1E0"
+HW-0605,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MEAV.word[1] 实为 0x160012EC，原表 0x160012F0 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C4F4,0xF1C4FC,0xF1C508,0xF1D1E8,0xF1D1F0"
+HW-0606,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MSAB.word[0] 实为 0x160012F0，原表 0x160012F4 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C534,0xF1C53C,0xF1C548,0xF1D1F8,0xF1D200"
+HW-0607,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MSAB.word[1] 实为 0x160012F4，原表 0x160012F8 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C574,0xF1C57C,0xF1C588,0xF1D208,0xF1D210"
+HW-0608,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MEAB.word[0] 实为 0x160012F8，原表 0x160012FC 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C5B4,0xF1C5BC,0xF1C5C8,0xF1D218,0xF1D220"
+HW-0609,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].MEAB.word[1] 实为 0x160012FC，原表 0x16001300 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C5F4,0xF1C5FC,0xF1C608,0xF1D228,0xF1D230"
+HW-0610,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[0].word[0] 实为 0x16001300，原表 0x16001304 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C634,0xF1C63C,0xF1C648,0xF1D238,0xF1D240"
+HW-0611,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[0].word[1] 实为 0x16001304，原表 0x16001308 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C674,0xF1C67C,0xF1C688,0xF1D248,0xF1D250"
+HW-0612,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[1].word[0] 实为 0x16001308，原表 0x1600130C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C6B4,0xF1C6BC,0xF1C6C8,0xF1D258,0xF1D260"
+HW-0613,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[1].word[1] 实为 0x1600130C，原表 0x16001310 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C6F4,0xF1C6FC,0xF1C708,0xF1D268,0xF1D270"
+HW-0614,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[2].word[0] 实为 0x16001310，原表 0x16001314 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C734,0xF1C73C,0xF1C748,0xF1D278,0xF1D280"
+HW-0615,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[2].word[1] 实为 0x16001314，原表 0x16001318 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C774,0xF1C77C,0xF1C788,0xF1D288,0xF1D290"
+HW-0616,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[3].word[0] 实为 0x16001318，原表 0x1600131C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C7B4,0xF1C7BC,0xF1C7C8,0xF1D298,0xF1D2A0"
+HW-0617,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SAVO[3].word[1] 实为 0x1600131C，原表 0x16001320 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C7F4,0xF1C7FC,0xF1C808,0xF1D2A8,0xF1D2B0"
+HW-0618,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[0].word[0] 实为 0x16001320，原表 0x16001324 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C834,0xF1C83C,0xF1C848,0xF1D2B8,0xF1D2C0"
+HW-0619,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[0].word[1] 实为 0x16001324，原表 0x16001328 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C874,0xF1C87C,0xF1C888,0xF1D2C8,0xF1D2D0"
+HW-0620,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[1].word[0] 实为 0x16001328，原表 0x1600132C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C8B4,0xF1C8BC,0xF1C8C8,0xF1D2D8,0xF1D2E0"
+HW-0621,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[1].word[1] 实为 0x1600132C，原表 0x16001330 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C8F4,0xF1C8FC,0xF1C908,0xF1D2E8,0xF1D2F0"
+HW-0622,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[2].word[0] 实为 0x16001330，原表 0x16001334 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C934,0xF1C93C,0xF1C948,0xF1D2F8,0xF1D300"
+HW-0623,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[2].word[1] 实为 0x16001334，原表 0x16001338 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C974,0xF1C97C,0xF1C988,0xF1D308,0xF1D310"
+HW-0624,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[3].word[0] 实为 0x16001338，原表 0x1600133C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C9B4,0xF1C9BC,0xF1C9C8,0xF1D318,0xF1D320"
+HW-0625,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EAVO[3].word[1] 实为 0x1600133C，原表 0x16001340 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1C9F4,0xF1C9FC,0xF1CA08,0xF1D328,0xF1D330"
+HW-0626,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[0].word[0] 实为 0x16001340，原表 0x16001344 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CA34,0xF1CA3C,0xF1CA48,0xF1D338,0xF1D340"
+HW-0627,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[0].word[1] 实为 0x16001344，原表 0x16001348 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CA74,0xF1CA7C,0xF1CA88,0xF1D348,0xF1D350"
+HW-0628,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[1].word[0] 实为 0x16001348，原表 0x1600134C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CAB4,0xF1CABC,0xF1CAC8,0xF1D358,0xF1D360"
+HW-0629,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[1].word[1] 实为 0x1600134C，原表 0x16001350 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CAF4,0xF1CAFC,0xF1CB08,0xF1D368,0xF1D370"
+HW-0630,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[2].word[0] 实为 0x16001350，原表 0x16001354 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CB34,0xF1CB3C,0xF1CB48,0xF1D378,0xF1D380"
+HW-0631,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[2].word[1] 实为 0x16001354，原表 0x16001358 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CB74,0xF1CB7C,0xF1CB88,0xF1D388,0xF1D390"
+HW-0632,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[3].word[0] 实为 0x16001358，原表 0x1600135C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CBB4,0xF1CBBC,0xF1CBC8,0xF1D398,0xF1D3A0"
+HW-0633,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].SABO[3].word[1] 实为 0x1600135C，原表 0x16001360 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CBF4,0xF1CBFC,0xF1CC08,0xF1D3A8,0xF1D3B0"
+HW-0634,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EABO[0].word[0] 实为 0x16001360，原表 0x16001364 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CC34,0xF1CC3C,0xF1CC48,0xF1D3B8,0xF1D3C0"
+HW-0635,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EABO[0].word[1] 实为 0x16001364，原表 0x16001368 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CC74,0xF1CC7C,0xF1CC88,0xF1D3C8,0xF1D3D0"
+HW-0636,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EABO[1].word[0] 实为 0x16001368，原表 0x1600136C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CCB4,0xF1CCBC,0xF1CCC8,0xF1D3D8,0xF1D3E0"
+HW-0637,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EABO[1].word[1] 实为 0x1600136C，原表 0x16001370 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CCF4,0xF1CCFC,0xF1CD08,0xF1D3E8,0xF1D3F0"
+HW-0638,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EABO[2].word[0] 实为 0x16001370，原表 0x16001374 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CD34,0xF1CD3C,0xF1CD48,0xF1D3F8,0xF1D400"
+HW-0639,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EABO[2].word[1] 实为 0x16001374，原表 0x16001378 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CD74,0xF1CD7C,0xF1CD88,0xF1D408,0xF1D410"
+HW-0640,从打印 x2/x1 和 x19 取值地址三方配对,差异,IO_PRO.SEN.LVDS[3].EABO[3].word[0] 实为 0x16001378，原表 0x1600137C 是后一名称的地址。x2 文件字面量位于名字前8B,"work/compress_pr_app.bin@0xF1CDB4,0xF1CDBC,0xF1CDC8,0xF1D418,0xF1D420"
+HW-0641,末项边界复核,限定,末项 EABO[3].word[1] 位于 0x1600137C，+180 后无本段名称，保留语义未证,work/compress_pr_app.bin@0xF1D430
+HW-0732,A64 指令与控制流复核,吻合,"0x1087958 bfxil w4, w1, #0, #0xe。0x1087958/5C 插入低14位并写 +54/+58，分别为 LHSADD、LHSIZE",work/compress_pr_app.bin@0x1087958
+HW-0733,A64 指令与控制流复核,吻合,0x10931C8 b #0x1087950。ch≤3，参数裁为16位。0x10931D8 读出基址0x16000000，加0xC00+ch×512 后尾转,work/compress_pr_app.bin@0x10931C8
+HW-0734,A64 指令与控制流复核,吻合,0xAC16BC bl #0x10931a0。0xAC1574/15E4/1654 比较3、0x3000、0x3FFF,work/compress_pr_app.bin@0xAC16BC
+HW-0735,A64 指令与控制流复核,限定,"0x10100E4 ldr w0, [x1, #8]。首参数与配置+8 都为0才进入主体。未测运行期 gate",work/compress_pr_app.bin@0x10100E4
+HW-0736,A64 指令与控制流复核,限定,"0x108BD08 str w1, [x0, #0xc0]。两次循环各写15个32位字，源 +14..8A，另取 +10 写 +C0。0xC4 为输出占用范围，输入 x1 的类型须另证",work/compress_pr_app.bin@0x108BD08
+RR-0030,UTF-16 hex 解码，按 u16 LE 重读,差异,"前4值 0x708,0x3232,0x7D0,0x6414，第4项为0x6414，原表0x0550",work/realread/20261207/af_thresholds.txt
+SEN-0001,指针还原模式体区域,吻合,24 个不重复的 192 B 结构从 0x20C3120 到 0x20C4320 前一字节，共 4608 B,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN-0002,逐条解 IIQ,吻合,"id=下标，pad=0，24 项 id→slot=0,1,2,3,5,9,10,12,17,18,19,20,21,22,23,6,7,8,11,13,14,15,16,4","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN-0003,检查结构 +8 指针,吻合,24/24 指向 0x20C44B0+40×slot，5 个 64 位字段逐项核对,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN-0004,复读两个回调,限定,原始 SDM10 +68/+70 均 0x11D3B7EB0。文中其它地址不作原值,work/compress_pr_app.bin@0x20C3FC8
+SEN-0005,按 slot 检查 bigcfg 指针,限定,24 项从 0x10FA680B0 起步进 0x530。镜像不能复原运行期内容,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN-0006,96 个 u32 全解,吻合,"T0[42..49]=18,18,18,18,7,7,7,7，未引用模式 0,2,3,8,9,10,14,17,21",work/compress_pr_app.bin@0x209E810
+SEN-0007,索引边界与终止项,限定,"79 个物理项含 idx78=(24,0)，78 个正规模式项。主表末端紧邻 VFR[0]","work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN-0008,收集 79 个 p 及 103 个 p1,吻合,指向 78 个不同文件地址，步长40，解出78个不同字段组，主表78条+VFR103条=181条非终止记录,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN-0009,分清 map 与主体,限定,0x20BADC8 为 24 B 跳转偏移，主表从 0x1DB7500 起。14 实现、12 日志分支，13×181+130=2483,"work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN-0010,取四个字面量及 str 目标,限定,0x83E830/928/984/990 分别写地址 0x116E602C8/C4/C4/C0。原主表多处是基本块起点，未复验失败时序,work/compress_pr_app.bin@0x83E828..0x83E9B0
+SEN-0011,SDM11 + TG 联查,吻合,6084×2388，h1v1，索引 38=5994。+8C=1、+8E=0,"work/compress_pr_app.bin@0x20C4020,0x20C4AD0"
+SEN-0012,交付高度及 TG 主索引联查,限定,交付 6064×4026。主表 74..77 存在 5994/5000/4795/4800，不能由未见录制行推断无 TG,"work/compress_pr_app.bin@0x20C3420,0x20C4D10"
+SEN-0013,h/v 与标志交叉,限定,"h∈{1,2,3}，v∈{1,2,3,6,12}。h=1 有10项，+8E=1 仅4项，不能仅据几何认定相位及分条实际生效","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN-0015,A64 指令与控制流复核,吻合,0xAC16BC bl #0x10931a0。0xAC1574/15E4/1654 比较3、0x3000、0x3FFF,work/compress_pr_app.bin@0xAC16BC
+SEN-0016,函数伪代码与原始指令互证,限定,0x1010FF0 首参区分0、1、其它，配置第三个指针供后级。类块首字=1不能直接证明实机接口选择,work/compress_pr_app.bin@0x1010ff0 + work/check443_1215/native/app/0x1010FF0.c
+SEN-0017,函数伪代码与原始指令互证,限定,输出+4/38/3C/40/44/48为32位，+50为64位，未见此函数写+0,work/compress_pr_app.bin@0x1089190 + work/check443_1215/native/app/0x1089190.c
+SEN2-0001,逐键复算几何、类别及步长,吻合,"id=0,class=14,H_win=6084,H_start=20,V_start=30,V_win=4070,H_total=6104,h=1,v=1,V_total=4082,Hact=6064,Vact=4040,H_act_half=3078,W=6064,H=4040,x50=739,x5c=556,stride88=3072",work/compress_pr_app.bin@0x20C3120
+SEN2-0002,id0 slot0，从结构基址+0x14 解 u16 H_win,吻合,6084,work/compress_pr_app.bin@0x20C3134
+SEN2-0003,id0 slot0，从结构基址+0x1A 解 u16 V_win,吻合,4070,work/compress_pr_app.bin@0x20C313A
+SEN2-0004,id0 slot0，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C3144
+SEN2-0005,id0 slot0，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C3146
+SEN2-0006,id0 slot0，从结构基址+0x3E 解 u16 Hact,吻合,6064,work/compress_pr_app.bin@0x20C315E
+SEN2-0007,id0 slot0，从结构基址+0x40 解 u16 Vact,吻合,4040,work/compress_pr_app.bin@0x20C3160
+SEN2-0008,逐键复算几何、类别及步长,吻合,"id=1,class=12,H_win=6084,H_start=20,V_start=30,V_win=4070,H_total=6104,h=1,v=1,V_total=4082,Hact=6064,Vact=4040,H_act_half=3078,W=6064,H=4040,x50=519,x5c=556,stride88=3072",work/compress_pr_app.bin@0x20C31E0
+SEN2-0009,id1 slot1，从结构基址+0x14 解 u16 H_win,吻合,6084,work/compress_pr_app.bin@0x20C31F4
+SEN2-0010,id1 slot1，从结构基址+0x1A 解 u16 V_win,吻合,4070,work/compress_pr_app.bin@0x20C31FA
+SEN2-0011,id1 slot1，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C3204
+SEN2-0012,id1 slot1，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C3206
+SEN2-0013,id1 slot1，从结构基址+0x3E 解 u16 Hact,吻合,6064,work/compress_pr_app.bin@0x20C321E
+SEN2-0014,id1 slot1，从结构基址+0x40 解 u16 Vact,吻合,4040,work/compress_pr_app.bin@0x20C3220
+SEN2-0015,逐键复算几何、类别及步长,吻合,"id=2,class=12,H_win=4164,H_start=20,V_start=30,V_win=2190,H_total=4184,h=1,v=1,V_total=2202,Hact=4160,Vact=2160,H_act_half=2118,W=4160,H=2160,x50=519,x5c=519,stride88=2112",work/compress_pr_app.bin@0x20C32A0
+SEN2-0016,id2 slot2，从结构基址+0x14 解 u16 H_win,吻合,4164,work/compress_pr_app.bin@0x20C32B4
+SEN2-0017,id2 slot2，从结构基址+0x1A 解 u16 V_win,吻合,2190,work/compress_pr_app.bin@0x20C32BA
+SEN2-0018,id2 slot2，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C32C4
+SEN2-0019,id2 slot2，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C32C6
+SEN2-0020,id2 slot2，从结构基址+0x3E 解 u16 Hact,吻合,4160,work/compress_pr_app.bin@0x20C32DE
+SEN2-0021,id2 slot2，从结构基址+0x40 解 u16 Vact,吻合,2160,work/compress_pr_app.bin@0x20C32E0
+SEN2-0022,逐键复算几何、类别及步长,吻合,"id=3,class=11,H_win=4164,H_start=20,V_start=30,V_win=2190,H_total=4184,h=1,v=1,V_total=2202,Hact=4160,Vact=2160,H_act_half=2118,W=4160,H=2160,x50=350,x5c=350,stride88=2112",work/compress_pr_app.bin@0x20C3360
+SEN2-0023,id3 slot3，从结构基址+0x14 解 u16 H_win,吻合,4164,work/compress_pr_app.bin@0x20C3374
+SEN2-0024,id3 slot3，从结构基址+0x1A 解 u16 V_win,吻合,2190,work/compress_pr_app.bin@0x20C337A
+SEN2-0025,id3 slot3，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C3384
+SEN2-0026,id3 slot3，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C3386
+SEN2-0027,id3 slot3，从结构基址+0x3E 解 u16 Hact,吻合,4160,work/compress_pr_app.bin@0x20C339E
+SEN2-0028,id3 slot3，从结构基址+0x40 解 u16 Vact,吻合,2160,work/compress_pr_app.bin@0x20C33A0
+SEN2-0029,逐键复算几何、类别及步长,吻合,"id=4,class=12,H_win=2028,H_start=6,V_start=24,V_win=1352,H_total=2036,h=3,v=3,V_total=1358,Hact=2020,Vact=1342,H_act_half=1030,W=6060,H=4026,x50=519,x5c=519,stride88=1024",work/compress_pr_app.bin@0x20C34E0
+SEN2-0030,id4 slot5，从结构基址+0x14 解 u16 H_win,吻合,2028,work/compress_pr_app.bin@0x20C34F4
+SEN2-0031,id4 slot5，从结构基址+0x1A 解 u16 V_win,吻合,1352,work/compress_pr_app.bin@0x20C34FA
+SEN2-0032,id4 slot5，从结构基址+0x24 解 u16 h,吻合,3,work/compress_pr_app.bin@0x20C3504
+SEN2-0033,id4 slot5，从结构基址+0x26 解 u16 v,吻合,3,work/compress_pr_app.bin@0x20C3506
+SEN2-0034,id4 slot5，从结构基址+0x3E 解 u16 Hact,吻合,2020,work/compress_pr_app.bin@0x20C351E
+SEN2-0035,id4 slot5，从结构基址+0x40 解 u16 Vact,吻合,1342,work/compress_pr_app.bin@0x20C3520
+SEN2-0036,逐键复算几何、类别及步长,吻合,"id=5,class=11,H_win=2028,H_start=6,V_start=24,V_win=1352,H_total=2036,h=3,v=3,V_total=1358,Hact=2020,Vact=1342,H_act_half=1030,W=6060,H=4026,x50=350,x5c=350,stride88=1024",work/compress_pr_app.bin@0x20C37E0
+SEN2-0037,id5 slot9，从结构基址+0x14 解 u16 H_win,吻合,2028,work/compress_pr_app.bin@0x20C37F4
+SEN2-0038,id5 slot9，从结构基址+0x1A 解 u16 V_win,吻合,1352,work/compress_pr_app.bin@0x20C37FA
+SEN2-0039,id5 slot9，从结构基址+0x24 解 u16 h,吻合,3,work/compress_pr_app.bin@0x20C3804
+SEN2-0040,id5 slot9，从结构基址+0x26 解 u16 v,吻合,3,work/compress_pr_app.bin@0x20C3806
+SEN2-0041,id5 slot9，从结构基址+0x3E 解 u16 Hact,吻合,2020,work/compress_pr_app.bin@0x20C381E
+SEN2-0042,id5 slot9，从结构基址+0x40 解 u16 Vact,吻合,1342,work/compress_pr_app.bin@0x20C3820
+SEN2-0043,逐键复算几何、类别及步长,吻合,"id=6,class=11,H_win=2028,H_start=6,V_start=22,V_win=676,H_total=2036,h=3,v=6,V_total=680,Hact=2020,Vact=672,H_act_half=1030,W=6060,H=4032,x50=350,x5c=350,stride88=1024",work/compress_pr_app.bin@0x20C38A0
+SEN2-0044,id6 slot10，从结构基址+0x14 解 u16 H_win,吻合,2028,work/compress_pr_app.bin@0x20C38B4
+SEN2-0045,id6 slot10，从结构基址+0x1A 解 u16 V_win,吻合,676,work/compress_pr_app.bin@0x20C38BA
+SEN2-0046,id6 slot10，从结构基址+0x24 解 u16 h,吻合,3,work/compress_pr_app.bin@0x20C38C4
+SEN2-0047,id6 slot10，从结构基址+0x26 解 u16 v,吻合,6,work/compress_pr_app.bin@0x20C38C6
+SEN2-0048,id6 slot10，从结构基址+0x3E 解 u16 Hact,吻合,2020,work/compress_pr_app.bin@0x20C38DE
+SEN2-0049,id6 slot10，从结构基址+0x40 解 u16 Vact,吻合,672,work/compress_pr_app.bin@0x20C38E0
+SEN2-0050,逐键复算几何、类别及步长,吻合,"id=7,class=12,H_win=3042,H_start=10,V_start=26,V_win=2026,H_total=3052,h=2,v=2,V_total=2034,Hact=3032,Vact=2012,H_act_half=1542,W=6064,H=4024,x50=519,x5c=519,stride88=1536",work/compress_pr_app.bin@0x20C3A20
+SEN2-0051,id7 slot12，从结构基址+0x14 解 u16 H_win,吻合,3042,work/compress_pr_app.bin@0x20C3A34
+SEN2-0052,id7 slot12，从结构基址+0x1A 解 u16 V_win,吻合,2026,work/compress_pr_app.bin@0x20C3A3A
+SEN2-0053,id7 slot12，从结构基址+0x24 解 u16 h,吻合,2,work/compress_pr_app.bin@0x20C3A44
+SEN2-0054,id7 slot12，从结构基址+0x26 解 u16 v,吻合,2,work/compress_pr_app.bin@0x20C3A46
+SEN2-0055,id7 slot12，从结构基址+0x3E 解 u16 Hact,吻合,3032,work/compress_pr_app.bin@0x20C3A5E
+SEN2-0056,id7 slot12，从结构基址+0x40 解 u16 Vact,吻合,2012,work/compress_pr_app.bin@0x20C3A60
+SEN2-0057,逐键复算几何、类别及步长,吻合,"id=8,class=11,H_win=3042,H_start=10,V_start=26,V_win=2026,H_total=3052,h=2,v=2,V_total=2034,Hact=3032,Vact=2012,H_act_half=1542,W=6064,H=4024,x50=350,x5c=350,stride88=1536",work/compress_pr_app.bin@0x20C3DE0
+SEN2-0058,id8 slot17，从结构基址+0x14 解 u16 H_win,吻合,3042,work/compress_pr_app.bin@0x20C3DF4
+SEN2-0059,id8 slot17，从结构基址+0x1A 解 u16 V_win,吻合,2026,work/compress_pr_app.bin@0x20C3DFA
+SEN2-0060,id8 slot17，从结构基址+0x24 解 u16 h,吻合,2,work/compress_pr_app.bin@0x20C3E04
+SEN2-0061,id8 slot17，从结构基址+0x26 解 u16 v,吻合,2,work/compress_pr_app.bin@0x20C3E06
+SEN2-0062,id8 slot17，从结构基址+0x3E 解 u16 Hact,吻合,3032,work/compress_pr_app.bin@0x20C3E1E
+SEN2-0063,id8 slot17，从结构基址+0x40 解 u16 Vact,吻合,2012,work/compress_pr_app.bin@0x20C3E20
+SEN2-0064,逐键复算几何、类别及步长,吻合,"id=9,class=11,H_win=2028,H_start=6,V_start=22,V_win=336,H_total=2036,h=3,v=12,V_total=340,Hact=2020,Vact=336,H_act_half=1024,W=6060,H=4032,x50=350,x5c=350,stride88=1024",work/compress_pr_app.bin@0x20C3EA0
+SEN2-0065,id9 slot18，从结构基址+0x14 解 u16 H_win,吻合,2028,work/compress_pr_app.bin@0x20C3EB4
+SEN2-0066,id9 slot18，从结构基址+0x1A 解 u16 V_win,吻合,336,work/compress_pr_app.bin@0x20C3EBA
+SEN2-0067,id9 slot18，从结构基址+0x24 解 u16 h,吻合,3,work/compress_pr_app.bin@0x20C3EC4
+SEN2-0068,id9 slot18，从结构基址+0x26 解 u16 v,吻合,12,work/compress_pr_app.bin@0x20C3EC6
+SEN2-0069,id9 slot18，从结构基址+0x3E 解 u16 Hact,吻合,2020,work/compress_pr_app.bin@0x20C3EDE
+SEN2-0070,id9 slot18，从结构基址+0x40 解 u16 Vact,吻合,336,work/compress_pr_app.bin@0x20C3EE0
+SEN2-0071,逐键复算几何、类别及步长,吻合,"id=10,class=11,H_win=6084,H_start=20,V_start=30,V_win=4070,H_total=6104,h=1,v=1,V_total=4082,Hact=6064,Vact=4040,H_act_half=3078,W=6064,H=4040,x50=350,x5c=350,stride88=3072",work/compress_pr_app.bin@0x20C3F60
+SEN2-0072,id10 slot19，从结构基址+0x14 解 u16 H_win,吻合,6084,work/compress_pr_app.bin@0x20C3F74
+SEN2-0073,id10 slot19，从结构基址+0x1A 解 u16 V_win,吻合,4070,work/compress_pr_app.bin@0x20C3F7A
+SEN2-0074,id10 slot19，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C3F84
+SEN2-0075,id10 slot19，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C3F86
+SEN2-0076,id10 slot19，从结构基址+0x3E 解 u16 Hact,吻合,6064,work/compress_pr_app.bin@0x20C3F9E
+SEN2-0077,id10 slot19，从结构基址+0x40 解 u16 Vact,吻合,4040,work/compress_pr_app.bin@0x20C3FA0
+SEN2-0078,逐键复算几何、类别及步长,吻合,"id=11,class=11,H_win=6084,H_start=20,V_start=30,V_win=2388,H_total=6104,h=1,v=1,V_total=2402,Hact=6064,Vact=2360,H_act_half=3078,W=6064,H=2360,x50=350,x5c=350,stride88=3072",work/compress_pr_app.bin@0x20C4020
+SEN2-0079,id11 slot20，从结构基址+0x14 解 u16 H_win,吻合,6084,work/compress_pr_app.bin@0x20C4034
+SEN2-0080,id11 slot20，从结构基址+0x1A 解 u16 V_win,吻合,2388,work/compress_pr_app.bin@0x20C403A
+SEN2-0081,id11 slot20，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C4044
+SEN2-0082,id11 slot20，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C4046
+SEN2-0083,id11 slot20，从结构基址+0x3E 解 u16 Hact,吻合,6064,work/compress_pr_app.bin@0x20C405E
+SEN2-0084,id11 slot20，从结构基址+0x40 解 u16 Vact,吻合,2360,work/compress_pr_app.bin@0x20C4060
+SEN2-0085,逐键复算几何、类别及步长,吻合,"id=12,class=12,H_win=4164,H_start=20,V_start=30,V_win=2800,H_total=4184,h=1,v=1,V_total=2814,Hact=4160,Vact=2772,H_act_half=2118,W=4160,H=2772,x50=519,x5c=519,stride88=2112",work/compress_pr_app.bin@0x20C40E0
+SEN2-0086,id12 slot21，从结构基址+0x14 解 u16 H_win,吻合,4164,work/compress_pr_app.bin@0x20C40F4
+SEN2-0087,id12 slot21，从结构基址+0x1A 解 u16 V_win,吻合,2800,work/compress_pr_app.bin@0x20C40FA
+SEN2-0088,id12 slot21，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C4104
+SEN2-0089,id12 slot21，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C4106
+SEN2-0090,id12 slot21，从结构基址+0x3E 解 u16 Hact,吻合,4160,work/compress_pr_app.bin@0x20C411E
+SEN2-0091,id12 slot21，从结构基址+0x40 解 u16 Vact,吻合,2772,work/compress_pr_app.bin@0x20C4120
+SEN2-0092,逐键复算几何、类别及步长,吻合,"id=13,class=12,H_win=4164,H_start=20,V_start=30,V_win=2348,H_total=4184,h=1,v=1,V_total=2362,Hact=4160,Vact=2320,H_act_half=2118,W=4160,H=2320,x50=519,x5c=519,stride88=2112",work/compress_pr_app.bin@0x20C41A0
+SEN2-0093,id13 slot22，从结构基址+0x14 解 u16 H_win,吻合,4164,work/compress_pr_app.bin@0x20C41B4
+SEN2-0094,id13 slot22，从结构基址+0x1A 解 u16 V_win,吻合,2348,work/compress_pr_app.bin@0x20C41BA
+SEN2-0095,id13 slot22，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C41C4
+SEN2-0096,id13 slot22，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C41C6
+SEN2-0097,id13 slot22，从结构基址+0x3E 解 u16 Hact,吻合,4160,work/compress_pr_app.bin@0x20C41DE
+SEN2-0098,id13 slot22，从结构基址+0x40 解 u16 Vact,吻合,2320,work/compress_pr_app.bin@0x20C41E0
+SEN2-0099,逐键复算几何、类别及步长,吻合,"id=14,class=11,H_win=4164,H_start=20,V_start=30,V_win=2800,H_total=4184,h=1,v=1,V_total=2814,Hact=4160,Vact=2772,H_act_half=2118,W=4160,H=2772,x50=350,x5c=350,stride88=2112",work/compress_pr_app.bin@0x20C4260
+SEN2-0100,id14 slot23，从结构基址+0x14 解 u16 H_win,吻合,4164,work/compress_pr_app.bin@0x20C4274
+SEN2-0101,id14 slot23，从结构基址+0x1A 解 u16 V_win,吻合,2800,work/compress_pr_app.bin@0x20C427A
+SEN2-0102,id14 slot23，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C4284
+SEN2-0103,id14 slot23，从结构基址+0x26 解 u16 v,吻合,1,work/compress_pr_app.bin@0x20C4286
+SEN2-0104,id14 slot23，从结构基址+0x3E 解 u16 Hact,吻合,4160,work/compress_pr_app.bin@0x20C429E
+SEN2-0105,id14 slot23，从结构基址+0x40 解 u16 Vact,吻合,2772,work/compress_pr_app.bin@0x20C42A0
+SEN2-0106,逐键复算几何、类别及步长,吻合,"id=15,class=11,H_win=2028,H_start=6,V_start=24,V_win=960,H_total=2036,h=3,v=3,V_total=968,Hact=2020,Vact=952,H_act_half=1030,W=6060,H=2856,x50=350,x5c=350,stride88=1024",work/compress_pr_app.bin@0x20C35A0
+SEN2-0107,id15 slot6，从结构基址+0x14 解 u16 H_win,吻合,2028,work/compress_pr_app.bin@0x20C35B4
+SEN2-0108,id15 slot6，从结构基址+0x1A 解 u16 V_win,吻合,960,work/compress_pr_app.bin@0x20C35BA
+SEN2-0109,id15 slot6，从结构基址+0x24 解 u16 h,吻合,3,work/compress_pr_app.bin@0x20C35C4
+SEN2-0110,id15 slot6，从结构基址+0x26 解 u16 v,吻合,3,work/compress_pr_app.bin@0x20C35C6
+SEN2-0111,id15 slot6，从结构基址+0x3E 解 u16 Hact,吻合,2020,work/compress_pr_app.bin@0x20C35DE
+SEN2-0112,id15 slot6，从结构基址+0x40 解 u16 Vact,吻合,952,work/compress_pr_app.bin@0x20C35E0
+SEN2-0113,逐键复算几何、类别及步长,吻合,"id=16,class=11,H_win=2028,H_start=6,V_start=24,V_win=1164,H_total=2036,h=3,v=3,V_total=1172,Hact=2020,Vact=1156,H_act_half=1030,W=6060,H=3468,x50=350,x5c=350,stride88=1024",work/compress_pr_app.bin@0x20C3660
+SEN2-0114,id16 slot7，从结构基址+0x14 解 u16 H_win,吻合,2028,work/compress_pr_app.bin@0x20C3674
+SEN2-0115,id16 slot7，从结构基址+0x1A 解 u16 V_win,吻合,1164,work/compress_pr_app.bin@0x20C367A
+SEN2-0116,id16 slot7，从结构基址+0x24 解 u16 h,吻合,3,work/compress_pr_app.bin@0x20C3684
+SEN2-0117,id16 slot7，从结构基址+0x26 解 u16 v,吻合,3,work/compress_pr_app.bin@0x20C3686
+SEN2-0118,id16 slot7，从结构基址+0x3E 解 u16 Hact,吻合,2020,work/compress_pr_app.bin@0x20C369E
+SEN2-0119,id16 slot7，从结构基址+0x40 解 u16 Vact,吻合,1156,work/compress_pr_app.bin@0x20C36A0
+SEN2-0120,逐键复算几何、类别及步长,吻合,"id=17,class=11,H_win=2028,H_start=6,V_start=24,V_win=1146,H_total=2036,h=3,v=3,V_total=1154,Hact=2020,Vact=1138,H_act_half=1030,W=6060,H=3414,x50=350,x5c=350,stride88=1024",work/compress_pr_app.bin@0x20C3720
+SEN2-0121,id17 slot8，从结构基址+0x14 解 u16 H_win,吻合,2028,work/compress_pr_app.bin@0x20C3734
+SEN2-0122,id17 slot8，从结构基址+0x1A 解 u16 V_win,吻合,1146,work/compress_pr_app.bin@0x20C373A
+SEN2-0123,id17 slot8，从结构基址+0x24 解 u16 h,吻合,3,work/compress_pr_app.bin@0x20C3744
+SEN2-0124,id17 slot8，从结构基址+0x26 解 u16 v,吻合,3,work/compress_pr_app.bin@0x20C3746
+SEN2-0125,id17 slot8，从结构基址+0x3E 解 u16 Hact,吻合,2020,work/compress_pr_app.bin@0x20C375E
+SEN2-0126,id17 slot8，从结构基址+0x40 解 u16 Vact,吻合,1138,work/compress_pr_app.bin@0x20C3760
+SEN2-0127,逐键复算几何、类别及步长,吻合,"id=18,class=12,H_win=3042,H_start=10,V_start=26,V_win=1718,H_total=3052,h=2,v=2,V_total=1730,Hact=3032,Vact=1708,H_act_half=1542,W=6064,H=3416,x50=519,x5c=519,stride88=1536",work/compress_pr_app.bin@0x20C3960
+SEN2-0128,id18 slot11，从结构基址+0x14 解 u16 H_win,吻合,3042,work/compress_pr_app.bin@0x20C3974
+SEN2-0129,id18 slot11，从结构基址+0x1A 解 u16 V_win,吻合,1718,work/compress_pr_app.bin@0x20C397A
+SEN2-0130,id18 slot11，从结构基址+0x24 解 u16 h,吻合,2,work/compress_pr_app.bin@0x20C3984
+SEN2-0131,id18 slot11，从结构基址+0x26 解 u16 v,吻合,2,work/compress_pr_app.bin@0x20C3986
+SEN2-0132,id18 slot11，从结构基址+0x3E 解 u16 Hact,吻合,3032,work/compress_pr_app.bin@0x20C399E
+SEN2-0133,id18 slot11，从结构基址+0x40 解 u16 Vact,吻合,1708,work/compress_pr_app.bin@0x20C39A0
+SEN2-0134,逐键复算几何、类别及步长,吻合,"id=19,class=11,H_win=3042,H_start=10,V_start=26,V_win=962,H_total=3052,h=2,v=2,V_total=974,Hact=3032,Vact=952,H_act_half=1542,W=6064,H=1904,x50=350,x5c=350,stride88=1536",work/compress_pr_app.bin@0x20C3AE0
+SEN2-0135,id19 slot13，从结构基址+0x14 解 u16 H_win,吻合,3042,work/compress_pr_app.bin@0x20C3AF4
+SEN2-0136,id19 slot13，从结构基址+0x1A 解 u16 V_win,吻合,962,work/compress_pr_app.bin@0x20C3AFA
+SEN2-0137,id19 slot13，从结构基址+0x24 解 u16 h,吻合,2,work/compress_pr_app.bin@0x20C3B04
+SEN2-0138,id19 slot13，从结构基址+0x26 解 u16 v,吻合,2,work/compress_pr_app.bin@0x20C3B06
+SEN2-0139,id19 slot13，从结构基址+0x3E 解 u16 Hact,吻合,3032,work/compress_pr_app.bin@0x20C3B1E
+SEN2-0140,id19 slot13，从结构基址+0x40 解 u16 Vact,吻合,952,work/compress_pr_app.bin@0x20C3B20
+SEN2-0141,逐键复算几何、类别及步长,吻合,"id=20,class=11,H_win=3042,H_start=10,V_start=26,V_win=1162,H_total=3052,h=2,v=2,V_total=1174,Hact=3032,Vact=1152,H_act_half=1542,W=6064,H=2304,x50=350,x5c=350,stride88=1536",work/compress_pr_app.bin@0x20C3BA0
+SEN2-0142,id20 slot14，从结构基址+0x14 解 u16 H_win,吻合,3042,work/compress_pr_app.bin@0x20C3BB4
+SEN2-0143,id20 slot14，从结构基址+0x1A 解 u16 V_win,吻合,1162,work/compress_pr_app.bin@0x20C3BBA
+SEN2-0144,id20 slot14，从结构基址+0x24 解 u16 h,吻合,2,work/compress_pr_app.bin@0x20C3BC4
+SEN2-0145,id20 slot14，从结构基址+0x26 解 u16 v,吻合,2,work/compress_pr_app.bin@0x20C3BC6
+SEN2-0146,id20 slot14，从结构基址+0x3E 解 u16 Hact,吻合,3032,work/compress_pr_app.bin@0x20C3BDE
+SEN2-0147,id20 slot14，从结构基址+0x40 解 u16 Vact,吻合,1152,work/compress_pr_app.bin@0x20C3BE0
+SEN2-0148,逐键复算几何、类别及步长,吻合,"id=21,class=11,H_win=3042,H_start=10,V_start=26,V_win=1122,H_total=3052,h=2,v=2,V_total=1134,Hact=3032,Vact=1112,H_act_half=1542,W=6064,H=2224,x50=350,x5c=350,stride88=1536",work/compress_pr_app.bin@0x20C3C60
+SEN2-0149,id21 slot15，从结构基址+0x14 解 u16 H_win,吻合,3042,work/compress_pr_app.bin@0x20C3C74
+SEN2-0150,id21 slot15，从结构基址+0x1A 解 u16 V_win,吻合,1122,work/compress_pr_app.bin@0x20C3C7A
+SEN2-0151,id21 slot15，从结构基址+0x24 解 u16 h,吻合,2,work/compress_pr_app.bin@0x20C3C84
+SEN2-0152,id21 slot15，从结构基址+0x26 解 u16 v,吻合,2,work/compress_pr_app.bin@0x20C3C86
+SEN2-0153,id21 slot15，从结构基址+0x3E 解 u16 Hact,吻合,3032,work/compress_pr_app.bin@0x20C3C9E
+SEN2-0154,id21 slot15，从结构基址+0x40 解 u16 Vact,吻合,1112,work/compress_pr_app.bin@0x20C3CA0
+SEN2-0155,逐键复算几何、类别及步长,吻合,"id=22,class=11,H_win=3042,H_start=10,V_start=26,V_win=1186,H_total=3052,h=2,v=2,V_total=1198,Hact=3032,Vact=1176,H_act_half=1542,W=6064,H=2352,x50=350,x5c=350,stride88=1536",work/compress_pr_app.bin@0x20C3D20
+SEN2-0156,id22 slot16，从结构基址+0x14 解 u16 H_win,吻合,3042,work/compress_pr_app.bin@0x20C3D34
+SEN2-0157,id22 slot16，从结构基址+0x1A 解 u16 V_win,吻合,1186,work/compress_pr_app.bin@0x20C3D3A
+SEN2-0158,id22 slot16，从结构基址+0x24 解 u16 h,吻合,2,work/compress_pr_app.bin@0x20C3D44
+SEN2-0159,id22 slot16，从结构基址+0x26 解 u16 v,吻合,2,work/compress_pr_app.bin@0x20C3D46
+SEN2-0160,id22 slot16，从结构基址+0x3E 解 u16 Hact,吻合,3032,work/compress_pr_app.bin@0x20C3D5E
+SEN2-0161,id22 slot16，从结构基址+0x40 解 u16 Vact,吻合,1176,work/compress_pr_app.bin@0x20C3D60
+SEN2-0162,逐键复算几何、类别及步长,吻合,"id=23,class=12,H_win=6084,H_start=20,V_start=24,V_win=1352,H_total=6104,h=1,v=3,V_total=1358,Hact=6064,Vact=1342,H_act_half=3078,W=6064,H=4026,x50=350,x5c=350,stride88=3072",work/compress_pr_app.bin@0x20C3420
+SEN2-0163,id23 slot4，从结构基址+0x14 解 u16 H_win,吻合,6084,work/compress_pr_app.bin@0x20C3434
+SEN2-0164,id23 slot4，从结构基址+0x1A 解 u16 V_win,吻合,1352,work/compress_pr_app.bin@0x20C343A
+SEN2-0165,id23 slot4，从结构基址+0x24 解 u16 h,吻合,1,work/compress_pr_app.bin@0x20C3444
+SEN2-0166,id23 slot4，从结构基址+0x26 解 u16 v,吻合,3,work/compress_pr_app.bin@0x20C3446
+SEN2-0167,id23 slot4，从结构基址+0x3E 解 u16 Hact,吻合,6064,work/compress_pr_app.bin@0x20C345E
+SEN2-0168,id23 slot4，从结构基址+0x40 解 u16 Vact,吻合,1342,work/compress_pr_app.bin@0x20C3460
+SEN2-0169,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(0, 0, 5994, 34329048)","work/compress_pr_app.bin@0x20C4870,0x20BD1D8"
+SEN2-0170,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(1, 0, 0, 34329008)","work/compress_pr_app.bin@0x20C4880,0x20BD1B0"
+SEN2-0171,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(2, 0, 999, 34329088)","work/compress_pr_app.bin@0x20C4890,0x20BD200"
+SEN2-0172,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(3, 1, 5994, 34329328)","work/compress_pr_app.bin@0x20C48A0,0x20BD2F0"
+SEN2-0173,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(4, 1, 0, 34329288)","work/compress_pr_app.bin@0x20C48B0,0x20BD2C8"
+SEN2-0174,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(5, 1, 999, 34329368)","work/compress_pr_app.bin@0x20C48C0,0x20BD318"
+SEN2-0175,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(6, 1, 2997, 34329248)","work/compress_pr_app.bin@0x20C48D0,0x20BD2A0"
+SEN2-0176,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(7, 1, 2500, 34329208)","work/compress_pr_app.bin@0x20C48E0,0x20BD278"
+SEN2-0177,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(8, 1, 2398, 34329128)","work/compress_pr_app.bin@0x20C48F0,0x20BD228"
+SEN2-0178,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(9, 1, 2400, 34329168)","work/compress_pr_app.bin@0x20C4900,0x20BD250"
+SEN2-0179,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(10, 2, 5994, 34329528)","work/compress_pr_app.bin@0x20C4910,0x20BD3B8"
+SEN2-0180,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(11, 2, 5000, 34329488)","work/compress_pr_app.bin@0x20C4920,0x20BD390"
+SEN2-0181,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(12, 2, 4795, 34329408)","work/compress_pr_app.bin@0x20C4930,0x20BD340"
+SEN2-0182,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(13, 2, 4800, 34329448)","work/compress_pr_app.bin@0x20C4940,0x20BD368"
+SEN2-0183,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(14, 3, 5994, 34329688)","work/compress_pr_app.bin@0x20C4950,0x20BD458"
+SEN2-0184,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(15, 3, 5000, 34329648)","work/compress_pr_app.bin@0x20C4960,0x20BD430"
+SEN2-0185,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(16, 3, 4795, 34329568)","work/compress_pr_app.bin@0x20C4970,0x20BD3E0"
+SEN2-0186,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(17, 3, 4800, 34329608)","work/compress_pr_app.bin@0x20C4980,0x20BD408"
+SEN2-0187,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(18, 4, 5994, 34329928)","work/compress_pr_app.bin@0x20C4990,0x20BD548"
+SEN2-0188,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(19, 4, 5000, 34329888)","work/compress_pr_app.bin@0x20C49A0,0x20BD520"
+SEN2-0189,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(20, 5, 5994, 34330288)","work/compress_pr_app.bin@0x20C49B0,0x20BD6B0"
+SEN2-0190,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(21, 6, 23977, 34330368)","work/compress_pr_app.bin@0x20C49C0,0x20BD700"
+SEN2-0191,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(22, 6, 11988, 34330328)","work/compress_pr_app.bin@0x20C49D0,0x20BD6D8"
+SEN2-0192,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(23, 6, 5994, 34330408)","work/compress_pr_app.bin@0x20C49E0,0x20BD728"
+SEN2-0193,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(24, 7, 5994, 34330728)","work/compress_pr_app.bin@0x20C49F0,0x20BD868"
+SEN2-0194,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(25, 7, 5000, 34330688)","work/compress_pr_app.bin@0x20C4A00,0x20BD840"
+SEN2-0195,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(26, 7, 4795, 34330608)","work/compress_pr_app.bin@0x20C4A10,0x20BD7F0"
+SEN2-0196,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(27, 7, 4800, 34330648)","work/compress_pr_app.bin@0x20C4A20,0x20BD818"
+SEN2-0197,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(28, 8, 5994, 34331288)","work/compress_pr_app.bin@0x20C4A30,0x20BDA98"
+SEN2-0198,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(29, 8, 11988, 34331088)","work/compress_pr_app.bin@0x20C4A40,0x20BD9D0"
+SEN2-0199,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(30, 8, 11909, 34331128)","work/compress_pr_app.bin@0x20C4A50,0x20BD9F8"
+SEN2-0200,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(31, 8, 5000, 34331248)","work/compress_pr_app.bin@0x20C4A60,0x20BDA70"
+SEN2-0201,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(32, 8, 4795, 34331168)","work/compress_pr_app.bin@0x20C4A70,0x20BDA20"
+SEN2-0202,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(33, 8, 4800, 34331208)","work/compress_pr_app.bin@0x20C4A80,0x20BDA48"
+SEN2-0203,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(34, 9, 47952, 34331328)","work/compress_pr_app.bin@0x20C4A90,0x20BDAC0"
+SEN2-0204,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(35, 10, 2997, 34331368)","work/compress_pr_app.bin@0x20C4AA0,0x20BDAE8"
+SEN2-0205,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(36, 10, 5994, 34331448)","work/compress_pr_app.bin@0x20C4AB0,0x20BDB38"
+SEN2-0206,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(37, 10, 3467, 34331408)","work/compress_pr_app.bin@0x20C4AC0,0x20BDB10"
+SEN2-0207,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(38, 11, 5994, 34331608)","work/compress_pr_app.bin@0x20C4AD0,0x20BDBD8"
+SEN2-0208,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(39, 11, 5000, 34331568)","work/compress_pr_app.bin@0x20C4AE0,0x20BDBB0"
+SEN2-0209,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(40, 11, 4795, 34331488)","work/compress_pr_app.bin@0x20C4AF0,0x20BDB60"
+SEN2-0210,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(41, 11, 4800, 34331528)","work/compress_pr_app.bin@0x20C4B00,0x20BDB88"
+SEN2-0211,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(42, 12, 2997, 34331648)","work/compress_pr_app.bin@0x20C4B10,0x20BDC00"
+SEN2-0212,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(43, 12, 5000, 34331768)","work/compress_pr_app.bin@0x20C4B20,0x20BDC78"
+SEN2-0213,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(44, 12, 4795, 34331688)","work/compress_pr_app.bin@0x20C4B30,0x20BDC28"
+SEN2-0214,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(45, 12, 4800, 34331728)","work/compress_pr_app.bin@0x20C4B40,0x20BDC50"
+SEN2-0215,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(46, 13, 5994, 34331928)","work/compress_pr_app.bin@0x20C4B50,0x20BDD18"
+SEN2-0216,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(47, 13, 5000, 34331888)","work/compress_pr_app.bin@0x20C4B60,0x20BDCF0"
+SEN2-0217,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(48, 13, 4795, 34331808)","work/compress_pr_app.bin@0x20C4B70,0x20BDCA0"
+SEN2-0218,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(49, 13, 4800, 34331848)","work/compress_pr_app.bin@0x20C4B80,0x20BDCC8"
+SEN2-0219,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(50, 14, 5994, 34332088)","work/compress_pr_app.bin@0x20C4B90,0x20BDDB8"
+SEN2-0220,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(51, 14, 5000, 34332048)","work/compress_pr_app.bin@0x20C4BA0,0x20BDD90"
+SEN2-0221,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(52, 14, 4795, 34331968)","work/compress_pr_app.bin@0x20C4BB0,0x20BDD40"
+SEN2-0222,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(53, 14, 4800, 34332008)","work/compress_pr_app.bin@0x20C4BC0,0x20BDD68"
+SEN2-0223,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(54, 5, 11988, 34330248)","work/compress_pr_app.bin@0x20C4BD0,0x20BD688"
+SEN2-0224,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(55, 17, 11988, 34330208)","work/compress_pr_app.bin@0x20C4BE0,0x20BD660"
+SEN2-0225,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(56, 15, 17982, 34330008)","work/compress_pr_app.bin@0x20C4BF0,0x20BD598"
+SEN2-0226,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(57, 15, 15000, 34329968)","work/compress_pr_app.bin@0x20C4C00,0x20BD570"
+SEN2-0227,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(58, 16, 11988, 34330088)","work/compress_pr_app.bin@0x20C4C10,0x20BD5E8"
+SEN2-0228,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(59, 16, 10000, 34330048)","work/compress_pr_app.bin@0x20C4C20,0x20BD5C0"
+SEN2-0229,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(60, 16, 14985, 34330168)","work/compress_pr_app.bin@0x20C4C30,0x20BD638"
+SEN2-0230,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(61, 16, 12500, 34330128)","work/compress_pr_app.bin@0x20C4C40,0x20BD610"
+SEN2-0231,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(62, 18, 5994, 34330568)","work/compress_pr_app.bin@0x20C4C50,0x20BD7C8"
+SEN2-0232,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(63, 18, 5000, 34330528)","work/compress_pr_app.bin@0x20C4C60,0x20BD7A0"
+SEN2-0233,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(64, 18, 4795, 34330448)","work/compress_pr_app.bin@0x20C4C70,0x20BD750"
+SEN2-0234,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(65, 18, 4800, 34330488)","work/compress_pr_app.bin@0x20C4C80,0x20BD778"
+SEN2-0235,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(66, 19, 17982, 34330808)","work/compress_pr_app.bin@0x20C4C90,0x20BD8B8"
+SEN2-0236,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(67, 19, 15000, 34330768)","work/compress_pr_app.bin@0x20C4CA0,0x20BD890"
+SEN2-0237,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(68, 20, 14985, 34330888)","work/compress_pr_app.bin@0x20C4CB0,0x20BD908"
+SEN2-0238,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(69, 20, 12500, 34330848)","work/compress_pr_app.bin@0x20C4CC0,0x20BD8E0"
+SEN2-0239,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(70, 21, 14985, 34330968)","work/compress_pr_app.bin@0x20C4CD0,0x20BD958"
+SEN2-0240,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(71, 21, 12500, 34330928)","work/compress_pr_app.bin@0x20C4CE0,0x20BD930"
+SEN2-0241,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(72, 22, 11988, 34331048)","work/compress_pr_app.bin@0x20C4CF0,0x20BD9A8"
+SEN2-0242,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(73, 22, 10000, 34331008)","work/compress_pr_app.bin@0x20C4D00,0x20BD980"
+SEN2-0243,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(74, 23, 5994, 34329848)","work/compress_pr_app.bin@0x20C4D10,0x20BD4F8"
+SEN2-0244,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(75, 23, 5000, 34329808)","work/compress_pr_app.bin@0x20C4D20,0x20BD4D0"
+SEN2-0245,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(76, 23, 4795, 34329728)","work/compress_pr_app.bin@0x20C4D30,0x20BD480"
+SEN2-0246,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(77, 23, 4800, 34329768)","work/compress_pr_app.bin@0x20C4D40,0x20BD4A8"
+SEN2-0247,索引序号、mode、fps×100、指针反算文件十进制偏移,吻合,"(78, 24, 0, 34329928)","work/compress_pr_app.bin@0x20C4D50,0x20BD548"
+SEN4-0001,指针还原模式体区域,吻合,24 个不重复的 192 B 结构从 0x20C3120 到 0x20C4320 前一字节，共 4608 B,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0002,逐条解 IIQ,吻合,"id=下标，pad=0，24 项 id→slot=0,1,2,3,5,9,10,12,17,18,19,20,21,22,23,6,7,8,11,13,14,15,16,4","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0003,按物理位置排序,吻合,"slot→id=0,1,2,3,23,4,15,16,17,5,6,18,7,19,20,21,22,8,9,10,11,12,13,14","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0004,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=0,slot=0, H×V=6084×4070, h/v=1/1, 交付=6064×4040, SHA前缀=e8ee8cdd5b941b1d",work/compress_pr_app.bin@0x20C3120
+SEN4-0005,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=1,slot=1, H×V=6084×4070, h/v=1/1, 交付=6064×4040, SHA前缀=fbb62469537889c1",work/compress_pr_app.bin@0x20C31E0
+SEN4-0006,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=2,slot=2, H×V=4164×2190, h/v=1/1, 交付=4160×2160, SHA前缀=e745b9911006cea1",work/compress_pr_app.bin@0x20C32A0
+SEN4-0007,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=3,slot=3, H×V=4164×2190, h/v=1/1, 交付=4160×2160, SHA前缀=9716fc14a3193534",work/compress_pr_app.bin@0x20C3360
+SEN4-0008,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=4,slot=5, H×V=2028×1352, h/v=3/3, 交付=6060×4026, SHA前缀=f55558b3d50ec596",work/compress_pr_app.bin@0x20C34E0
+SEN4-0009,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=5,slot=9, H×V=2028×1352, h/v=3/3, 交付=6060×4026, SHA前缀=9757463af917c256",work/compress_pr_app.bin@0x20C37E0
+SEN4-0010,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=6,slot=10, H×V=2028×676, h/v=3/6, 交付=6060×4032, SHA前缀=7d423e654dadff96",work/compress_pr_app.bin@0x20C38A0
+SEN4-0011,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=7,slot=12, H×V=3042×2026, h/v=2/2, 交付=6064×4024, SHA前缀=ad5d96236d1f8688",work/compress_pr_app.bin@0x20C3A20
+SEN4-0012,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=8,slot=17, H×V=3042×2026, h/v=2/2, 交付=6064×4024, SHA前缀=1f8bd9663d290e6e",work/compress_pr_app.bin@0x20C3DE0
+SEN4-0013,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=9,slot=18, H×V=2028×336, h/v=3/12, 交付=6060×4032, SHA前缀=957e1895eda5378e",work/compress_pr_app.bin@0x20C3EA0
+SEN4-0014,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=10,slot=19, H×V=6084×4070, h/v=1/1, 交付=6064×4040, SHA前缀=bb5e99f6fe9da1a5",work/compress_pr_app.bin@0x20C3F60
+SEN4-0015,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=11,slot=20, H×V=6084×2388, h/v=1/1, 交付=6064×2360, SHA前缀=eb5607efb8f23ed8",work/compress_pr_app.bin@0x20C4020
+SEN4-0016,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=12,slot=21, H×V=4164×2800, h/v=1/1, 交付=4160×2772, SHA前缀=a65411a3596bd090",work/compress_pr_app.bin@0x20C40E0
+SEN4-0017,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=13,slot=22, H×V=4164×2348, h/v=1/1, 交付=4160×2320, SHA前缀=8dbbede9dbf6bd35",work/compress_pr_app.bin@0x20C41A0
+SEN4-0018,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=14,slot=23, H×V=4164×2800, h/v=1/1, 交付=4160×2772, SHA前缀=77867fb1f41ea444",work/compress_pr_app.bin@0x20C4260
+SEN4-0019,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=15,slot=6, H×V=2028×960, h/v=3/3, 交付=6060×2856, SHA前缀=7c01e17a107f4184",work/compress_pr_app.bin@0x20C35A0
+SEN4-0020,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=16,slot=7, H×V=2028×1164, h/v=3/3, 交付=6060×3468, SHA前缀=79a87a06f48a300c",work/compress_pr_app.bin@0x20C3660
+SEN4-0021,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=17,slot=8, H×V=2028×1146, h/v=3/3, 交付=6060×3414, SHA前缀=1337f260e06d3553",work/compress_pr_app.bin@0x20C3720
+SEN4-0022,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=18,slot=11, H×V=3042×1718, h/v=2/2, 交付=6064×3416, SHA前缀=9e1590d26aea2d22",work/compress_pr_app.bin@0x20C3960
+SEN4-0023,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=19,slot=13, H×V=3042×962, h/v=2/2, 交付=6064×1904, SHA前缀=f602493072750f23",work/compress_pr_app.bin@0x20C3AE0
+SEN4-0024,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=20,slot=14, H×V=3042×1162, h/v=2/2, 交付=6064×2304, SHA前缀=5e6a8e983a7c9998",work/compress_pr_app.bin@0x20C3BA0
+SEN4-0025,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=21,slot=15, H×V=3042×1122, h/v=2/2, 交付=6064×2224, SHA前缀=301a929d48abb8c9",work/compress_pr_app.bin@0x20C3C60
+SEN4-0026,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=22,slot=16, H×V=3042×1186, h/v=2/2, 交付=6064×2352, SHA前缀=6f9e910367586992",work/compress_pr_app.bin@0x20C3D20
+SEN4-0027,24×192 B 全量比对，另解 20 个标签、slot 与坐标,吻合,"id=23,slot=4, H×V=6084×1352, h/v=1/3, 交付=6064×4026, SHA前缀=88c282736f81ea45",work/compress_pr_app.bin@0x20C3420
+SEN4-0028,检查结构 +8 指针,吻合,24/24 指向 0x20C44B0+40×slot，5 个 64 位字段逐项核对,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0029,跨 24 槽提取描述符,吻合,class_ptr 23×0x11EAFBDD0，1×0x11EAFBE08,work/compress_pr_app.bin@0x20C44B0
+SEN4-0030,跨 24 槽提取描述符,限定,静态 gate=0，运行态无由此直接推定,work/compress_pr_app.bin@0x20C44B8
+SEN4-0031,跨 24 槽提取描述符,吻合,bigcfg 首地址 0x10FA680B0，差 0x530 共 24 项,work/compress_pr_app.bin@0x20C44C0
+SEN4-0032,跨 24 槽提取描述符,吻合,timing_ptr=0x11EAF3140，+0x70 首记录,work/compress_pr_app.bin@0x20C44C8
+SEN4-0033,跨 24 槽提取描述符,吻合,area_ptr=0x11EAF3120，+0x18 四个 16,work/compress_pr_app.bin@0x20C44D0
+SEN4-0034,逐项读类块,吻合,"0x1,0x1,0x1c20,0x38400,0x0,0x2,0xc,0x0,0x0,0x0,0x0,0x0,0x11eafbd50",work/compress_pr_app.bin@0x20C5DD0
+SEN4-0035,56 B 双块逐字节比较,差异,唯一差异 +0x18=12/14，+0x00 同为 1，原文额外列 +0x00,"work/compress_pr_app.bin@0x20C5DD0,0x20C5E08"
+SEN4-0036,16×u32 小表,吻合,"(0, 0, 0, 0, 444, 507, 348, 507, 444, 509, 510, 509, 503, 412, 476, 380)",work/compress_pr_app.bin@0x20C5D50
+SEN4-0037,A64 指令与控制流复核,限定,"0x8AE47C mul w0, w0, w1。0x8AE474..4A4 以 +3E×24、+40×26 写交付宽高。表列 40 B 仅覆盖前导，未覆盖乘法",work/compress_pr_app.bin@0x8AE47C
+SEN4-0038,宽度乘相数,吻合,交付宽 4160/6060/6064，窗口×h=4164/6084，24/24,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0039,按 64 向上对齐,吻合,stride=ceil(Hact/128)×64，24/24,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0040,双回调地址归族,限定,48 个指针落在 8 个回调。按历史除数标签核对 h/v 全同，未动态执行,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0041,双回调地址归族,限定,48 个指针落在 8 个回调。按历史除数标签核对 h/v 全同，未动态执行,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0042,A64 指令与控制流复核,限定,"0x982D70 ldp x10, x9, [x1, #0x68]。批读 +68/+70 作为比较输入，未证唯一性",work/compress_pr_app.bin@0x982D70
+SEN4-0043,两组边界比较,限定,+A0..BB 非零 id 1/12/13/23。0x9839B0 实取 +9E/+AC 各14 B，少看首字、多看 +BA 会错列。共现不证独立使能,"work/compress_pr_app.bin@0x9839D4,0x9839E4,0x20C3420"
+SEN4-0043,函数伪代码与原始指令互证,限定,按两个源首址各拷14 B，旧 A0..BB 把首字换成位于末尾的+BA,work/compress_pr_app.bin@0x9839b0 + work/check443_1215/native/app/0x9839B0.c
+SEN4-0044,SDM23 全字段比对,吻合,6084×1352，Vst24，Htot6104，Vtot1358，6064×1342，h1v3，class12，stride3072，+62=65535，conv70=0x11D3B8340,work/compress_pr_app.bin@0x20C3420
+SEN4-0045,A64 指令与控制流复核,限定,"0x97B3D0 lsr w19, w19, #1。11..22 各支路常量分布见 0x97B3C4..5F8，读取 +40 右移1。原列代码跨度256不足以覆盖全部",work/compress_pr_app.bin@0x97B3D0
+SEN4-0046,96 个 u32 全解,吻合,"T0[42..49]=18,18,18,18,7,7,7,7，未引用模式 0,2,3,8,9,10,14,17,21",work/compress_pr_app.bin@0x209E810
+SEN4-0047,取四个字面量及 str 目标,限定,0x83E830/928/984/990 分别写地址 0x116E602C8/C4/C4/C0。原主表多处是基本块起点，未复验失败时序,work/compress_pr_app.bin@0x83E828..0x83E9B0
+SEN4-0048,索引边界与终止项,限定,"79 个物理项含 idx78=(24,0)，78 个正规模式项。主表末端紧邻 VFR[0]","work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0049,读主表首条,吻合,mode=0 fps=5994 param=0x20BD1D8，0x98242C 取 fps 低16位,"work/compress_pr_app.bin@0x20C4870,0x98242C"
+SEN4-0050,收集 79 个 p 及 103 个 p1,吻合,指向 78 个不同文件地址，步长40，解出78个不同字段组，主表78条+VFR103条=181条非终止记录,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0051,时钟复算,吻合,78/78 u32 clock=96000，按 kHz 推算,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0052,按主表 mode 归并 flagA,差异,FFFC0000 在 mode23。FFFE0000 在 5/15/16，7/19/21 的 flagA=0,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0053,计算主池 HD 极值,差异,448..1232。索引 60/68/70 都是 448，原下界455过高,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0054,对比 HD 与 HD2,吻合,75/78 相等。idx30=457/460，56、66=488/483,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0055,计算主池 VD 极值,吻合,440..15038，idx34/5,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0056,主池 linebase 完整值域,差异,"58,62,78,94,120,140,160,190,200,220,230,250,260,280,300,320,340。原列仅 8 值","work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0057,ext_ptr 归一化,吻合,24 个非空地址覆盖连续 24×0x378，从 0x20BDDE0 起,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0058,flagB 取值,吻合,"0x0,0xFFFC0000,0xFFFE0000,0xFFFF0000","work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0059,逐块查锚点及单调性,差异,+14=7FFF，+18/+20 均零。+1C=10010 有19块，+28=2A 有12块，+44=210D07 有10块。+C4..12C 非增仅0/24，+CC..12C 非增24/24,work/compress_pr_app.bin@0x20BDDE0
+SEN4-0060,"只对原始 SDM10 与 TG(10,5994) 复算",限定,idx36 rec61 616/616/2600，linebase=320。base=20+320+42=382，end=4421。未验证历史变体,"work/compress_pr_app.bin@0x20BDB38,0x20C3F60"
+SEN4-0061,查 VFR 物理/逻辑键,吻合,"103 个非终止项，99 个不同(mode,fps)与99个p2。+8/+10 为 p1/p2 指针，HD 等来自 p2","work/compress_pr_app.bin@0x20C4D60,0x982B28"
+SEN4-0062,VFR[0] 解两个指针,吻合,0x20C4D60 与主表假想第80条重合。18/3200，p1=0x20BD778，p2=0x20C58A0，600/600/5000/180,"work/compress_pr_app.bin@0x20C4D60,0x20C58A0"
+SEN4-0063,VFR[0] 解两个指针,吻合,0x20C4D60 与主表假想第80条重合。18/3200，p1=0x20BD778，p2=0x20C58A0，600/600/5000/180,"work/compress_pr_app.bin@0x20C4D60,0x20C58A0"
+SEN4-0064,遍历 p2 取最小值,吻合,"min=0x20C5720，VFR94 指向 0x20C5720 覆盖 (500, 500, 1280, 0, 220, 0)","work/compress_pr_app.bin@0x20C5630,0x20C5720"
+SEN4-0065,两个终止项与 TGi18 同指针,吻合,两项 mode24/fps0，p1 均指 rec23=0x20BD548。idx18 mode4/5994=800/800/2002/120。VFR 终止项 p2 为运行期地址,"work/compress_pr_app.bin@0x20C5708,0x20C4D50,0x20BD548"
+SEN4-0066,A64 指令与控制流复核,限定,"0x982434 b.ne #0x9823f0。匹配先于停止。若直接查询(24,0)，两表均可返回成功和末索引，SDM resolver 仍返错。未匹配才走 0x9824A8","work/compress_pr_app.bin@0x9823D0,0x9829A0"
+SEN4-0066,函数伪代码与原始指令互证,限定,先比较键再判断 mode24。常规未命中时也写回终止下标，必须同时判返回码,work/compress_pr_app.bin@0x9823d0 + work/check443_1215/native/app/0x9823D0.c
+SEN4-0067,A64 指令与控制流复核,差异,"0x982B00 strb wzr, [x19, #0x28]。另写 +28 清零，至少触及 41 B。+1A/B 未见写入，主/VFR 合成输出见 tg_synth","work/compress_pr_app.bin@0x9823D0,0x9829A0"
+SEN4-0067,函数伪代码与原始指令互证,差异,末端单字节写参数以半字寻址 +0x14 即字节偏移+0x28，印证输出40 B口径不足,work/compress_pr_app.bin@0x9829a0 + work/check443_1215/native/app/0x9829A0.c
+SEN4-0068,"只对原始 SDM10 与 TG(10,5994) 复算",限定,idx36 rec61 616/616/2600，linebase=320。base=20+320+42=382，end=4421。未验证历史变体,"work/compress_pr_app.bin@0x20BDB38,0x20C3F60"
+SEN4-0069,96 MHz/(HD×VD) 估计正标称记录,吻合,179 个正值中 178 个相对误差<1%。主 idx37 存 34.67，算 35.0211586，偏差 1.01286%,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0070,表长核算,吻合,主79含末项，VFR104含末项，物理183，非末项181，正标称179,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0071,SDM 与 TG 输入区分,限定,TG 的 40 B 参数不能单推宽高和 h/v。例如 mode7/23 的 5994 同 HD/VD，h=2/1,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN4-0072,两个终止项与 TGi18 同指针,吻合,两项 mode24/fps0，p1 均指 rec23=0x20BD548。idx18 mode4/5994=800/800/2002/120。VFR 终止项 p2 为运行期地址,"work/compress_pr_app.bin@0x20C5708,0x20C4D50,0x20BD548"
+SEN4-0073,VFR[0] 解两个指针,吻合,0x20C4D60 与主表假想第80条重合。18/3200，p1=0x20BD778，p2=0x20C58A0，600/600/5000/180,"work/compress_pr_app.bin@0x20C4D60,0x20C58A0"
+SEN4-0074,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=3200 HD=600 HD2=600 VD=5000 linebase=180 p1=0x20BD778 p2=0x20C58A0,"work/compress_pr_app.bin@0x20C4D60,0x20BD778,0x20C58A0"
+SEN4-0075,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=3400 HD=642 HD2=655 VD=4398 linebase=200 p1=0x20BD778 p2=0x20C58B0,"work/compress_pr_app.bin@0x20C4D78,0x20BD778,0x20C58B0"
+SEN4-0076,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=3600 HD=667 HD2=668 VD=3998 linebase=180 p1=0x20BD778 p2=0x20C58C0,"work/compress_pr_app.bin@0x20C4D90,0x20BD778,0x20C58C0"
+SEN4-0077,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=3700 HD=616 HD2=619 VD=4212 linebase=160 p1=0x20BD778 p2=0x20C58D0,"work/compress_pr_app.bin@0x20C4DA8,0x20BD778,0x20C58D0"
+SEN4-0078,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=4200 HD=666 HD2=668 VD=3432 linebase=170 p1=0x20BD778 p2=0x20C58E0,"work/compress_pr_app.bin@0x20C4DC0,0x20BD778,0x20C58E0"
+SEN4-0079,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=4400 HD=666 HD2=668 VD=3276 linebase=170 p1=0x20BD778 p2=0x20C58F0,"work/compress_pr_app.bin@0x20C4DD8,0x20BD778,0x20C58F0"
+SEN4-0080,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=4500 HD=604 HD2=609 VD=3532 linebase=200 p1=0x20BD778 p2=0x20C5900,"work/compress_pr_app.bin@0x20C4DF0,0x20BD778,0x20C5900"
+SEN4-0081,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=4600 HD=639 HD2=622 VD=3266 linebase=200 p1=0x20BD778 p2=0x20C5910,"work/compress_pr_app.bin@0x20C4E08,0x20BD778,0x20C5910"
+SEN4-0082,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=5200 HD=666 HD2=668 VD=2772 linebase=200 p1=0x20BD778 p2=0x20C5920,"work/compress_pr_app.bin@0x20C4E20,0x20BD778,0x20C5920"
+SEN4-0083,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=5400 HD=616 HD2=618 VD=2886 linebase=180 p1=0x20BD778 p2=0x20C5930,"work/compress_pr_app.bin@0x20C4E38,0x20BD778,0x20C5930"
+SEN4-0084,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=5600 HD=666 HD2=668 VD=2574 linebase=180 p1=0x20BD778 p2=0x20C5940,"work/compress_pr_app.bin@0x20C4E50,0x20BD778,0x20C5940"
+SEN4-0085,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=18 fps=5800 HD=772 HD2=776 VD=2144 linebase=200 p1=0x20BD778 p2=0x20C5950,"work/compress_pr_app.bin@0x20C4E68,0x20BD778,0x20C5950"
+SEN4-0086,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=6200 HD=508 HD2=511 VD=3048 linebase=160 p1=0x20BD610 p2=0x20C5820,"work/compress_pr_app.bin@0x20C4E80,0x20BD610,0x20C5820"
+SEN4-0087,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=6400 HD=500 HD2=500 VD=3000 linebase=160 p1=0x20BD610 p2=0x20C5830,"work/compress_pr_app.bin@0x20C4E98,0x20BD610,0x20C5830"
+SEN4-0088,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=7200 HD=462 HD2=463 VD=2886 linebase=220 p1=0x20BD610 p2=0x20C5840,"work/compress_pr_app.bin@0x20C4EB0,0x20BD610,0x20C5840"
+SEN4-0089,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=7500 HD=500 HD2=500 VD=2560 linebase=220 p1=0x20BD610 p2=0x20C5850,"work/compress_pr_app.bin@0x20C4EC8,0x20BD610,0x20C5850"
+SEN4-0090,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=8400 HD=468 HD2=469 VD=2442 linebase=200 p1=0x20BD610 p2=0x20C5860,"work/compress_pr_app.bin@0x20C4EE0,0x20BD610,0x20C5860"
+SEN4-0091,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=8700 HD=520 HD2=528 VD=2122 linebase=260 p1=0x20BD610 p2=0x20C5870,"work/compress_pr_app.bin@0x20C4EF8,0x20BD610,0x20C5870"
+SEN4-0092,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=9000 HD=492 HD2=503 VD=2168 linebase=260 p1=0x20BD610 p2=0x20C5880,"work/compress_pr_app.bin@0x20C4F10,0x20BD610,0x20C5880"
+SEN4-0093,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=9600 HD=500 HD2=500 VD=2000 linebase=280 p1=0x20BD610 p2=0x20C5890,"work/compress_pr_app.bin@0x20C4F28,0x20BD610,0x20C5890"
+SEN4-0094,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=10000 HD=480 HD2=480 VD=2000 linebase=260 p1=0x20BD610 p2=0x20C5780,"work/compress_pr_app.bin@0x20C4F40,0x20BD610,0x20C5780"
+SEN4-0095,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=10500 HD=466 HD2=460 VD=1962 linebase=280 p1=0x20BD610 p2=0x20C5790,"work/compress_pr_app.bin@0x20C4F58,0x20BD610,0x20C5790"
+SEN4-0096,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=10800 HD=462 HD2=463 VD=1924 linebase=280 p1=0x20BD610 p2=0x20C57A0,"work/compress_pr_app.bin@0x20C4F70,0x20BD610,0x20C57A0"
+SEN4-0097,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=11988 HD=455 HD2=455 VD=1760 linebase=280 p1=0x20BD610 p2=0x20C57B0,"work/compress_pr_app.bin@0x20C4F88,0x20BD610,0x20C57B0"
+SEN4-0098,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=12500 HD=480 HD2=480 VD=1600 linebase=220 p1=0x20BD610 p2=0x20C57C0,"work/compress_pr_app.bin@0x20C4FA0,0x20BD610,0x20C57C0"
+SEN4-0099,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=13200 HD=481 HD2=482 VD=1512 linebase=280 p1=0x20BD610 p2=0x20C57D0,"work/compress_pr_app.bin@0x20C4FB8,0x20BD610,0x20C57D0"
+SEN4-0100,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=13500 HD=445 HD2=446 VD=1598 linebase=280 p1=0x20BD610 p2=0x20C57E0,"work/compress_pr_app.bin@0x20C4FD0,0x20BD610,0x20C57E0"
+SEN4-0101,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=14400 HD=456 HD2=451 VD=1462 linebase=240 p1=0x20BD610 p2=0x20C57F0,"work/compress_pr_app.bin@0x20C4FE8,0x20BD610,0x20C57F0"
+SEN4-0102,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=15000 HD=451 HD2=458 VD=1420 linebase=220 p1=0x20BD610 p2=0x20C5810,"work/compress_pr_app.bin@0x20C5000,0x20BD610,0x20C5810"
+SEN4-0103,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=15 fps=15600 HD=444 HD2=445 VD=1386 linebase=300 p1=0x20BD570 p2=0x20C5730,"work/compress_pr_app.bin@0x20C5018,0x20BD570,0x20C5730"
+SEN4-0104,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=15 fps=16500 HD=499 HD2=483 VD=1166 linebase=180 p1=0x20BD570 p2=0x20C5740,"work/compress_pr_app.bin@0x20C5030,0x20BD570,0x20C5740"
+SEN4-0105,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=15 fps=16800 HD=477 HD2=460 VD=1198 linebase=180 p1=0x20BD570 p2=0x20C5750,"work/compress_pr_app.bin@0x20C5048,0x20BD570,0x20C5750"
+SEN4-0106,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=15 fps=17500 HD=446 HD2=437 VD=1230 linebase=180 p1=0x20BD570 p2=0x20C5760,"work/compress_pr_app.bin@0x20C5060,0x20BD570,0x20C5760"
+SEN4-0107,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=15 fps=17982 HD=488 HD2=483 VD=1094 linebase=94 p1=0x20BD570 p2=0x20C5770,"work/compress_pr_app.bin@0x20C5078,0x20BD570,0x20C5770"
+SEN4-0108,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=1998 HD=600 HD2=600 VD=8008 linebase=200 p1=0x20BDC50 p2=0x20C5B00,"work/compress_pr_app.bin@0x20C5090,0x20BDC50,0x20C5B00"
+SEN4-0109,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=2600 HD=616 HD2=620 VD=5994 linebase=200 p1=0x20BDC50 p2=0x20C5B10,"work/compress_pr_app.bin@0x20C50A8,0x20BDC50,0x20C5B10"
+SEN4-0110,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=2700 HD=616 HD2=620 VD=5772 linebase=200 p1=0x20BDC50 p2=0x20C5B20,"work/compress_pr_app.bin@0x20C50C0,0x20BDC50,0x20C5B20"
+SEN4-0111,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=2800 HD=614 HD2=609 VD=5583 linebase=200 p1=0x20BDC50 p2=0x20C5B30,"work/compress_pr_app.bin@0x20C50D8,0x20BDC50,0x20C5B30"
+SEN4-0112,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=2997 HD=616 HD2=616 VD=5200 linebase=200 p1=0x20BDC50 p2=0x20C5B40,"work/compress_pr_app.bin@0x20C50F0,0x20BDC50,0x20C5B40"
+SEN4-0113,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=3200 HD=600 HD2=600 VD=5000 linebase=200 p1=0x20BDC50 p2=0x20C5B50,"work/compress_pr_app.bin@0x20C5108,0x20BDC50,0x20C5B50"
+SEN4-0114,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=3400 HD=642 HD2=655 VD=4398 linebase=200 p1=0x20BDC50 p2=0x20C5B60,"work/compress_pr_app.bin@0x20C5120,0x20BDC50,0x20C5B60"
+SEN4-0115,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=3600 HD=667 HD2=668 VD=3998 linebase=180 p1=0x20BDC50 p2=0x20C5B70,"work/compress_pr_app.bin@0x20C5138,0x20BDC50,0x20C5B70"
+SEN4-0116,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=3700 HD=616 HD2=619 VD=4212 linebase=180 p1=0x20BDC50 p2=0x20C5B80,"work/compress_pr_app.bin@0x20C5150,0x20BDC50,0x20C5B80"
+SEN4-0117,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=4200 HD=666 HD2=668 VD=3432 linebase=170 p1=0x20BDC50 p2=0x20C5B90,"work/compress_pr_app.bin@0x20C5168,0x20BDC50,0x20C5B90"
+SEN4-0118,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=4400 HD=666 HD2=668 VD=3276 linebase=170 p1=0x20BDC50 p2=0x20C5BA0,"work/compress_pr_app.bin@0x20C5180,0x20BDC50,0x20C5BA0"
+SEN4-0119,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=4500 HD=604 HD2=609 VD=3532 linebase=200 p1=0x20BDC50 p2=0x20C5BB0,"work/compress_pr_app.bin@0x20C5198,0x20BDC50,0x20C5BB0"
+SEN4-0120,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=12 fps=4600 HD=639 HD2=622 VD=3266 linebase=200 p1=0x20BDC50 p2=0x20C5BC0,"work/compress_pr_app.bin@0x20C51B0,0x20BDC50,0x20C5BC0"
+SEN4-0121,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=3200 HD=600 HD2=600 VD=5000 linebase=200 p1=0x20BDCC8 p2=0x20C5BD0,"work/compress_pr_app.bin@0x20C51C8,0x20BDCC8,0x20C5BD0"
+SEN4-0122,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=3400 HD=642 HD2=655 VD=4398 linebase=200 p1=0x20BDCC8 p2=0x20C5BE0,"work/compress_pr_app.bin@0x20C51E0,0x20BDCC8,0x20C5BE0"
+SEN4-0123,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=3600 HD=667 HD2=668 VD=3998 linebase=180 p1=0x20BDCC8 p2=0x20C5BF0,"work/compress_pr_app.bin@0x20C51F8,0x20BDCC8,0x20C5BF0"
+SEN4-0124,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=3700 HD=616 HD2=619 VD=4212 linebase=180 p1=0x20BDCC8 p2=0x20C5C00,"work/compress_pr_app.bin@0x20C5210,0x20BDCC8,0x20C5C00"
+SEN4-0125,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=4200 HD=666 HD2=668 VD=3432 linebase=170 p1=0x20BDCC8 p2=0x20C5C10,"work/compress_pr_app.bin@0x20C5228,0x20BDCC8,0x20C5C10"
+SEN4-0126,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=4400 HD=666 HD2=668 VD=3276 linebase=170 p1=0x20BDCC8 p2=0x20C5C20,"work/compress_pr_app.bin@0x20C5240,0x20BDCC8,0x20C5C20"
+SEN4-0127,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=4500 HD=604 HD2=609 VD=3532 linebase=200 p1=0x20BDCC8 p2=0x20C5C30,"work/compress_pr_app.bin@0x20C5258,0x20BDCC8,0x20C5C30"
+SEN4-0128,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=4600 HD=639 HD2=622 VD=3266 linebase=200 p1=0x20BDCC8 p2=0x20C5C40,"work/compress_pr_app.bin@0x20C5270,0x20BDCC8,0x20C5C40"
+SEN4-0129,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=5200 HD=666 HD2=668 VD=2772 linebase=200 p1=0x20BDCC8 p2=0x20C5C50,"work/compress_pr_app.bin@0x20C5288,0x20BDCC8,0x20C5C50"
+SEN4-0130,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=5400 HD=616 HD2=618 VD=2886 linebase=200 p1=0x20BDCC8 p2=0x20C5C60,"work/compress_pr_app.bin@0x20C52A0,0x20BDCC8,0x20C5C60"
+SEN4-0131,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=5600 HD=666 HD2=668 VD=2574 linebase=200 p1=0x20BDCC8 p2=0x20C5C70,"work/compress_pr_app.bin@0x20C52B8,0x20BDCC8,0x20C5C70"
+SEN4-0132,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=13 fps=5800 HD=772 HD2=776 VD=2144 linebase=200 p1=0x20BDCC8 p2=0x20C5C80,"work/compress_pr_app.bin@0x20C52D0,0x20BDCC8,0x20C5C80"
+SEN4-0133,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=3200 HD=480 HD2=480 VD=6250 linebase=280 p1=0x20BDD68 p2=0x20C5C90,"work/compress_pr_app.bin@0x20C52E8,0x20BDD68,0x20C5C90"
+SEN4-0134,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=3400 HD=560 HD2=569 VD=5042 linebase=280 p1=0x20BDD68 p2=0x20C5CA0,"work/compress_pr_app.bin@0x20C5300,0x20BDD68,0x20C5CA0"
+SEN4-0135,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=3600 HD=462 HD2=465 VD=5772 linebase=280 p1=0x20BDD68 p2=0x20C5CB0,"work/compress_pr_app.bin@0x20C5318,0x20BDD68,0x20C5CB0"
+SEN4-0136,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=3700 HD=462 HD2=465 VD=5616 linebase=280 p1=0x20BDD68 p2=0x20C5CC0,"work/compress_pr_app.bin@0x20C5330,0x20BDD68,0x20C5CC0"
+SEN4-0137,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=4200 HD=468 HD2=470 VD=4884 linebase=280 p1=0x20BDD68 p2=0x20C5CD0,"work/compress_pr_app.bin@0x20C5348,0x20BDD68,0x20C5CD0"
+SEN4-0138,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=4400 HD=468 HD2=470 VD=4662 linebase=280 p1=0x20BDD68 p2=0x20C5CE0,"work/compress_pr_app.bin@0x20C5360,0x20BDD68,0x20C5CE0"
+SEN4-0139,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=4500 HD=482 HD2=483 VD=4426 linebase=280 p1=0x20BDD68 p2=0x20C5CF0,"work/compress_pr_app.bin@0x20C5378,0x20BDD68,0x20C5CF0"
+SEN4-0140,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=4600 HD=449 HD2=454 VD=4648 linebase=280 p1=0x20BDD68 p2=0x20C5D00,"work/compress_pr_app.bin@0x20C5390,0x20BDD68,0x20C5D00"
+SEN4-0141,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=5200 HD=462 HD2=464 VD=3996 linebase=280 p1=0x20BDD68 p2=0x20C5D10,"work/compress_pr_app.bin@0x20C53A8,0x20BDD68,0x20C5D10"
+SEN4-0142,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=5400 HD=462 HD2=464 VD=3848 linebase=280 p1=0x20BDD68 p2=0x20C5D20,"work/compress_pr_app.bin@0x20C53C0,0x20BDD68,0x20C5D20"
+SEN4-0143,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=5600 HD=481 HD2=483 VD=3564 linebase=280 p1=0x20BDD68 p2=0x20C5D30,"work/compress_pr_app.bin@0x20C53D8,0x20BDD68,0x20C5D30"
+SEN4-0144,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=14 fps=5800 HD=451 HD2=453 VD=3670 linebase=280 p1=0x20BDD68 p2=0x20C5D40,"work/compress_pr_app.bin@0x20C53F0,0x20BDD68,0x20C5D40"
+SEN4-0145,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=6200 HD=508 HD2=511 VD=3048 linebase=250 p1=0x20BD8E0 p2=0x20C5A60,"work/compress_pr_app.bin@0x20C5408,0x20BD8E0,0x20C5A60"
+SEN4-0146,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=6400 HD=500 HD2=500 VD=3000 linebase=200 p1=0x20BD8E0 p2=0x20C5A70,"work/compress_pr_app.bin@0x20C5420,0x20BD8E0,0x20C5A70"
+SEN4-0147,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=7200 HD=462 HD2=463 VD=2886 linebase=220 p1=0x20BD8E0 p2=0x20C5A80,"work/compress_pr_app.bin@0x20C5438,0x20BD8E0,0x20C5A80"
+SEN4-0148,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=7500 HD=500 HD2=500 VD=2560 linebase=240 p1=0x20BD8E0 p2=0x20C5A90,"work/compress_pr_app.bin@0x20C5450,0x20BD8E0,0x20C5A90"
+SEN4-0149,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=8400 HD=468 HD2=469 VD=2442 linebase=260 p1=0x20BD8E0 p2=0x20C5AA0,"work/compress_pr_app.bin@0x20C5468,0x20BD8E0,0x20C5AA0"
+SEN4-0150,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=8700 HD=520 HD2=528 VD=2122 linebase=280 p1=0x20BD8E0 p2=0x20C5AB0,"work/compress_pr_app.bin@0x20C5480,0x20BD8E0,0x20C5AB0"
+SEN4-0151,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=9000 HD=492 HD2=503 VD=2168 linebase=280 p1=0x20BD8E0 p2=0x20C5AC0,"work/compress_pr_app.bin@0x20C5498,0x20BD8E0,0x20C5AC0"
+SEN4-0152,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=9600 HD=500 HD2=500 VD=2000 linebase=280 p1=0x20BD8E0 p2=0x20C5AD0,"work/compress_pr_app.bin@0x20C54B0,0x20BD8E0,0x20C5AD0"
+SEN4-0153,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=10000 HD=480 HD2=480 VD=2000 linebase=260 p1=0x20BD8E0 p2=0x20C59C0,"work/compress_pr_app.bin@0x20C54C8,0x20BD8E0,0x20C59C0"
+SEN4-0154,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=10500 HD=466 HD2=460 VD=1962 linebase=280 p1=0x20BD8E0 p2=0x20C59D0,"work/compress_pr_app.bin@0x20C54E0,0x20BD8E0,0x20C59D0"
+SEN4-0155,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=10800 HD=462 HD2=463 VD=1924 linebase=280 p1=0x20BD8E0 p2=0x20C59E0,"work/compress_pr_app.bin@0x20C54F8,0x20BD8E0,0x20C59E0"
+SEN4-0156,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=11988 HD=455 HD2=455 VD=1760 linebase=280 p1=0x20BD8E0 p2=0x20C59F0,"work/compress_pr_app.bin@0x20C5510,0x20BD8E0,0x20C59F0"
+SEN4-0157,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=12500 HD=480 HD2=480 VD=1600 linebase=220 p1=0x20BD8E0 p2=0x20C5A00,"work/compress_pr_app.bin@0x20C5528,0x20BD8E0,0x20C5A00"
+SEN4-0158,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=13200 HD=481 HD2=482 VD=1512 linebase=280 p1=0x20BD8E0 p2=0x20C5A10,"work/compress_pr_app.bin@0x20C5540,0x20BD8E0,0x20C5A10"
+SEN4-0159,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=13500 HD=445 HD2=446 VD=1598 linebase=280 p1=0x20BD8E0 p2=0x20C5A20,"work/compress_pr_app.bin@0x20C5558,0x20BD8E0,0x20C5A20"
+SEN4-0160,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=14400 HD=456 HD2=451 VD=1462 linebase=240 p1=0x20BD8E0 p2=0x20C5A30,"work/compress_pr_app.bin@0x20C5570,0x20BD8E0,0x20C5A30"
+SEN4-0161,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=15000 HD=451 HD2=458 VD=1420 linebase=220 p1=0x20BD8E0 p2=0x20C5A50,"work/compress_pr_app.bin@0x20C5588,0x20BD8E0,0x20C5A50"
+SEN4-0162,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=19 fps=15600 HD=444 HD2=445 VD=1386 linebase=280 p1=0x20BD890 p2=0x20C5970,"work/compress_pr_app.bin@0x20C55A0,0x20BD890,0x20C5970"
+SEN4-0163,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=19 fps=16500 HD=499 HD2=483 VD=1166 linebase=166 p1=0x20BD890 p2=0x20C5980,"work/compress_pr_app.bin@0x20C55B8,0x20BD890,0x20C5980"
+SEN4-0164,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=19 fps=16800 HD=481 HD2=482 VD=1188 linebase=188 p1=0x20BD890 p2=0x20C5990,"work/compress_pr_app.bin@0x20C55D0,0x20BD890,0x20C5990"
+SEN4-0165,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=19 fps=17500 HD=461 HD2=442 VD=1190 linebase=190 p1=0x20BD890 p2=0x20C59A0,"work/compress_pr_app.bin@0x20C55E8,0x20BD890,0x20C59A0"
+SEN4-0166,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=19 fps=17982 HD=488 HD2=483 VD=1094 linebase=94 p1=0x20BD890 p2=0x20C59B0,"work/compress_pr_app.bin@0x20C5600,0x20BD890,0x20C59B0"
+SEN4-0167,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=15 fps=17982 HD=488 HD2=483 VD=1094 linebase=94 p1=0x20BD598 p2=0x20C5770,"work/compress_pr_app.bin@0x20C5618,0x20BD598,0x20C5770"
+SEN4-0168,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=15 fps=15000 HD=500 HD2=500 VD=1280 linebase=220 p1=0x20BD570 p2=0x20C5720,"work/compress_pr_app.bin@0x20C5630,0x20BD570,0x20C5720"
+SEN4-0169,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=14985 HD=448 HD2=448 VD=1430 linebase=220 p1=0x20BD638 p2=0x20C5800,"work/compress_pr_app.bin@0x20C5648,0x20BD638,0x20C5800"
+SEN4-0170,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=16 fps=12500 HD=480 HD2=480 VD=1600 linebase=220 p1=0x20BD610 p2=0x20C57C0,"work/compress_pr_app.bin@0x20C5660,0x20BD610,0x20C57C0"
+SEN4-0171,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=19 fps=17982 HD=488 HD2=483 VD=1094 linebase=94 p1=0x20BD8B8 p2=0x20C59B0,"work/compress_pr_app.bin@0x20C5678,0x20BD8B8,0x20C59B0"
+SEN4-0172,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=19 fps=15000 HD=500 HD2=500 VD=1280 linebase=220 p1=0x20BD890 p2=0x20C5960,"work/compress_pr_app.bin@0x20C5690,0x20BD890,0x20C5960"
+SEN4-0173,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=14985 HD=448 HD2=448 VD=1430 linebase=220 p1=0x20BD908 p2=0x20C5A40,"work/compress_pr_app.bin@0x20C56A8,0x20BD908,0x20C5A40"
+SEN4-0174,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=20 fps=12500 HD=480 HD2=480 VD=1600 linebase=220 p1=0x20BD8E0 p2=0x20C5A00,"work/compress_pr_app.bin@0x20C56C0,0x20BD8E0,0x20C5A00"
+SEN4-0175,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=21 fps=14985 HD=448 HD2=448 VD=1430 linebase=220 p1=0x20BD958 p2=0x20C5AF0,"work/compress_pr_app.bin@0x20C56D8,0x20BD958,0x20C5AF0"
+SEN4-0176,VFR 双指针回溯，覆盖参数逐值比较,吻合,mode=21 fps=12500 HD=480 HD2=480 VD=1600 linebase=220 p1=0x20BD930 p2=0x20C5AE0,"work/compress_pr_app.bin@0x20C56F0,0x20BD930,0x20C5AE0"
+SEN4-0177,24 字节 map 逐项复核,吻合,06 08 0B 0E 11 14 17 1A 1D 20 23 23 26 26 00 14 14 14 1A 1D 1D 1D 1D 03,work/compress_pr_app.bin@0x20BADC8
+SEN4-0178,map10→handler→描述符,吻合,0x23→0x97A528→preset2→MDSEL42，原厂值,"work/compress_pr_app.bin@0x20BADD2,0x97A528"
+SEN4-0179,统计跳转目标及长度,差异,14 个不同 handler，13×12+8=164 B。preset0 仅 str wzr 和 ret。原文 15×12 不成立,"work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN4-0180,26 个 s16 分支位移,吻合,139 132 125 160 153 112 105 179 172 186 119 166 99 92 86 73 67 80 61 54 47 41 35 29 23 146,work/compress_pr_app.bin@0x1DB73C0
+SEN4-0181,连续描述符界限核查,限定,最大连续相同结构 32 项=9 前+14 主+9 后。22/26 项描述均截断，末项在 0x1DB9EA0，count=3、ptr 指向 file 0x1DB9CA0。未证32项同属一个数组,"work/compress_pr_app.bin@0x1DB9CB0,0x1DB9EA0"
+SEN4-0182,按 count 汇总，不含填充,吻合,2483×4=9932 B，峰值240，preset19/20 的 reg72A；无 ≥256,"work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN4-0183,按 preset25 逐项查数值,限定,181 项，最大238，最小0，28个零值。邻接寄存器合并后 246/247=6080、24E/24F=6104、250/251=6104，不能以单值范围排除宽度编码,work/compress_pr_app.bin@0x1DB8060
+SEN4-0184,分派两臂目标追踪,限定,0x73CA20 为非零臂，另有零臂至 0x73BFE0，均指同一描述符。未验证后级发送,"work/compress_pr_app.bin@0x73CF50,0x73D05C"
+SEN4-0185,分派两臂目标追踪,差异,14/14 非零臂调用 0x73CA20、零臂调用 0x73BFE0，引用同描述符。以 preset25 为例 0x73CF54 零臂到 0x73D05C，不能概括为 flag4=0 跳过装表,"work/compress_pr_app.bin@0x73CF50,0x73D05C"
+SEN4-0186,函数伪代码与原始指令互证,吻合,每对 u16 组帧 81、地址高、地址低、值低字节，按4字节累积。0x73DC0C 调用，0x11DA3B370 收口,work/compress_pr_app.bin@0x73d560 + work/check443_1215/native/app/0x73D560.c
+SEN4-0187,preset25 条目0，核 reg 和 val,吻合,"(1, 47)",work/compress_pr_app.bin@0x1DB8060
+SEN4-0188,preset25 条目161，核 reg 和 val,吻合,"(1844, 3)",work/compress_pr_app.bin@0x1DB82E4
+SEN4-0189,preset25 条目162，核 reg 和 val,吻合,"(1845, 1)",work/compress_pr_app.bin@0x1DB82E8
+SEN4-0190,preset25 条目163，核 reg 和 val,吻合,"(1846, 16)",work/compress_pr_app.bin@0x1DB82EC
+SEN4-0191,preset25 条目164，核 reg 和 val,吻合,"(1847, 0)",work/compress_pr_app.bin@0x1DB82F0
+SEN4-0192,preset25 条目165，核 reg 和 val,吻合,"(1848, 0)",work/compress_pr_app.bin@0x1DB82F4
+SEN4-0193,preset25 条目166，核 reg 和 val,吻合,"(1849, 4)",work/compress_pr_app.bin@0x1DB82F8
+SEN4-0194,preset25 条目167，核 reg 和 val,吻合,"(1850, 4)",work/compress_pr_app.bin@0x1DB82FC
+SEN4-0195,preset25 条目38，核 reg 和 val,吻合,"(577, 5)",work/compress_pr_app.bin@0x1DB80F8
+SEN4-0196,preset25 条目39，核 reg 和 val,吻合,"(578, 1)",work/compress_pr_app.bin@0x1DB80FC
+SEN4-0197,preset25 条目41，核 reg 和 val,吻合,"(582, 192)",work/compress_pr_app.bin@0x1DB8104
+SEN4-0198,preset25 条目42，核 reg 和 val,吻合,"(583, 23)",work/compress_pr_app.bin@0x1DB8108
+SEN4-0199,preset25 条目45，核 reg 和 val,吻合,"(590, 216)",work/compress_pr_app.bin@0x1DB8114
+SEN4-0200,preset25 条目46，核 reg 和 val,吻合,"(591, 23)",work/compress_pr_app.bin@0x1DB8118
+SEN4-0201,preset25 条目47，核 reg 和 val,吻合,"(592, 216)",work/compress_pr_app.bin@0x1DB811C
+SEN4-0202,preset25 条目48，核 reg 和 val,吻合,"(593, 23)",work/compress_pr_app.bin@0x1DB8120
+SEN4-0203,preset25 条目2，核 reg 和 val,吻合,"(5, 2)",work/compress_pr_app.bin@0x1DB8068
+SEN4-0204,preset25 条目3，核 reg 和 val,吻合,"(22, 7)",work/compress_pr_app.bin@0x1DB806C
+SEN4-0205,preset25 条目4，核 reg 和 val,吻合,"(28, 2)",work/compress_pr_app.bin@0x1DB8070
+SEN4-0206,preset25 条目133，核 reg 和 val,吻合,"(1543, 3)",work/compress_pr_app.bin@0x1DB8274
+SEN4-0207,preset25 条目134，核 reg 和 val,吻合,"(1734, 60)",work/compress_pr_app.bin@0x1DB8278
+SEN4-0208,preset25 条目79，核 reg 和 val,吻合,"(1232, 44)",work/compress_pr_app.bin@0x1DB819C
+SEN4-0209,preset25 条目80，核 reg 和 val,吻合,"(1236, 105)",work/compress_pr_app.bin@0x1DB81A0
+SEN4-0210,preset25 条目169，核 reg 和 val,吻合,"(1936, 1)",work/compress_pr_app.bin@0x1DB8304
+SEN4-0211,preset25 条目170，核 reg 和 val,吻合,"(1938, 48)",work/compress_pr_app.bin@0x1DB8308
+SEN4-0212,preset25 条目171，核 reg 和 val,吻合,"(1939, 3)",work/compress_pr_app.bin@0x1DB830C
+SEN4-0213,preset25 条目172，核 reg 和 val,吻合,"(1940, 1)",work/compress_pr_app.bin@0x1DB8310
+SEN4-0214,按 preset 聚合寄存器,吻合,"preset19 MDSEL=57，734..73A=5,5,0,2,2,2,2","work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN4-0215,按 preset 聚合寄存器,吻合,"preset8 MDSEL=47，734..73A=3,1,0,2,2,4,4","work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN4-0216,遍历 18 组 Q+Q,吻合,"共516行，按组累计行数 14,113,70,51,36,36,36,36,22,22,10,10,10,10,10,10,10,10",work/compress_pr_app.bin@0x209EBB8
+SEN4-0217,影片组指针与行数,吻合,ptr=0x11EAD4CD8（file 0x209ECD8）count=14,work/compress_pr_app.bin@0x209EBB8
+SEN4-0218,影片组指针与行数,吻合,ptr=0x11EAD5A70（file 0x209FA70）count=113,work/compress_pr_app.bin@0x209EBC8
+SEN4-0219,影片组指针与行数,吻合,ptr=0x11EAD6508（file 0x20A0508）count=70,work/compress_pr_app.bin@0x209EBD8
+SEN4-0220,影片组指针与行数,吻合,ptr=0x11EAD51E8（file 0x209F1E8）count=51,work/compress_pr_app.bin@0x209EBE8
+SEN4-0221,影片组指针与行数,吻合,ptr=0x11EAD6B98（file 0x20A0B98）count=36,work/compress_pr_app.bin@0x209EBF8
+SEN4-0222,影片组指针与行数,吻合,ptr=0x11EAD6EF8（file 0x20A0EF8）count=36,work/compress_pr_app.bin@0x209EC08
+SEN4-0223,影片组指针与行数,吻合,ptr=0x11EAD7258（file 0x20A1258）count=36,work/compress_pr_app.bin@0x209EC18
+SEN4-0224,影片组指针与行数,吻合,ptr=0x11EAD75B8（file 0x20A15B8）count=36,work/compress_pr_app.bin@0x209EC28
+SEN4-0225,影片组指针与行数,吻合,ptr=0x11EAD7918（file 0x20A1918）count=22,work/compress_pr_app.bin@0x209EC38
+SEN4-0226,影片组指针与行数,吻合,ptr=0x11EAD7B28（file 0x20A1B28）count=22,work/compress_pr_app.bin@0x209EC48
+SEN4-0227,影片组指针与行数,吻合,ptr=0x11EAD5890（file 0x209F890）count=10,work/compress_pr_app.bin@0x209EC58
+SEN4-0228,影片组指针与行数,吻合,ptr=0x11EAD5980（file 0x209F980）count=10,work/compress_pr_app.bin@0x209EC68
+SEN4-0229,影片组指针与行数,吻合,ptr=0x11EAD57A0（file 0x209F7A0）count=10,work/compress_pr_app.bin@0x209EC78
+SEN4-0230,影片组指针与行数,吻合,ptr=0x11EAD56B0（file 0x209F6B0）count=10,work/compress_pr_app.bin@0x209EC88
+SEN4-0231,影片组指针与行数,吻合,ptr=0x11EAD5008（file 0x209F008）count=10,work/compress_pr_app.bin@0x209EC98
+SEN4-0232,影片组指针与行数,吻合,ptr=0x11EAD50F8（file 0x209F0F8）count=10,work/compress_pr_app.bin@0x209ECA8
+SEN4-0233,影片组指针与行数,吻合,ptr=0x11EAD4F18（file 0x209EF18）count=10,work/compress_pr_app.bin@0x209ECB8
+SEN4-0234,影片组指针与行数,吻合,ptr=0x11EAD4E28（file 0x209EE28）count=10,work/compress_pr_app.bin@0x209ECC8
+SEN4-0235,影片行 4I+Q，联查 T0=7,吻合,key=114 f4=14 eSM=46 fps=60 res=0x11EAD38F8,"work/compress_pr_app.bin@0x20A04A8,0x209E8C8"
+SEN4-0236,影片行 4I+Q，联查 T0=18,吻合,key=0 f4=13 eSM=42 fps=60 res=0x11EAD3B78,"work/compress_pr_app.bin@0x20A00A0,0x209E8B8"
+SEN4-0237,A64 指令与控制流复核,限定,"0x83B2C4 ldr w0, [x19, #8]。从 +8 取 eSM。T0 消费者 83CCF0 从上下文 +1C 索引",work/compress_pr_app.bin@0x83B2C4
+SEN4-0238,按 slot 检查 bigcfg 指针,限定,24 项从 0x10FA680B0 起步进 0x530。镜像不能复原运行期内容,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN4-0239,按描述符算运行期字段地址,限定,id18 slot11，bigcfg+0xA=0x10FA6B9CA。SDM18 H_total=3052，非现场内存读回,"work/compress_pr_app.bin@0x20C4678,0x20C397E"
+SEN4-0240,按描述符算运行期字段地址,限定,id18 slot11，bigcfg+0x2A=0x10FA6B9EA。SDM18 H_total=3052，非现场内存读回,"work/compress_pr_app.bin@0x20C4678,0x20C397E"
+SEN4-0241,A64 指令与控制流复核,限定,"0x1010100 ldr x23, [x1, #0x10]。+10 得 bigcfg，复核 +160/180/278/28C/2A4/2BC/2EC/304/352/384..398 的 add/ldr 操作数。完整语义未证",work/compress_pr_app.bin@0x1010100
+SEN4-0242,A64 指令与控制流复核,吻合,"0x1087958 bfxil w4, w1, #0, #0xe。0x1087958/5C 插入低14位并写 +54/+58，分别为 LHSADD、LHSIZE",work/compress_pr_app.bin@0x1087958
+SEN4-0243,A64 指令与控制流复核,吻合,"0x1087958 bfxil w4, w1, #0, #0xe。0x1087958/5C 插入低14位并写 +54/+58，分别为 LHSADD、LHSIZE",work/compress_pr_app.bin@0x1087958
+SEN4-0244,24 项 area 常量一致,吻合,+00 四个 u32 零，+10 四个 u16 零，+18 四个 u16 16,"work/compress_pr_app.bin@0x20BD120,0x20C44B0"
+SEN4-0245,24 项 area 常量一致,吻合,+00 四个 u32 零，+10 四个 u16 零，+18 四个 u16 16,"work/compress_pr_app.bin@0x20BD120,0x20C44B0"
+SEN4-0246,A64 指令与控制流复核,限定,"0x108BD08 str w1, [x0, #0xc0]。两次循环各写15个32位字，源 +14..8A，另取 +10 写 +C0。0xC4 为输出占用范围，输入 x1 的类型须另证",work/compress_pr_app.bin@0x108BD08
+SEN4-0247,A64 指令与控制流复核,吻合,0x10931C8 b #0x1087950。ch≤3，参数裁为16位。0x10931D8 读出基址0x16000000，加0xC00+ch×512 后尾转,work/compress_pr_app.bin@0x10931C8
+SEN4-0248,A64 指令与控制流复核,限定,"0x10100E4 ldr w0, [x1, #8]。首参数与配置+8 都为0才进入主体。未测运行期 gate",work/compress_pr_app.bin@0x10100E4
+SEN4-0249,全 24 项反算,吻合,+C/10/14/18=窗口宽、水平起点−2、垂直起点、窗口高−2。+24 等于 SDM+20，原厂也等于 +18,work/compress_pr_app.bin@0x20BB280
+SEN4-0250,A64 指令与控制流复核,限定,"0x97E258 ldr w1, [x25, #0x14]。key 源 +14，0x97E26C/270 步长44、界限24，0x97E294..2CC 读取含 +1C/+20/+24/+28 的 8 个半字，非仅四项",work/compress_pr_app.bin@0x97E258
+SEN4-0251,VdOut[10] 原值,吻合,"10,0,0,6084,18,30,4068,0,6104,30,26",work/compress_pr_app.bin@0x20BB438
+SEN5-0001,指针还原模式体区域,吻合,24 个不重复的 192 B 结构从 0x20C3120 到 0x20C4320 前一字节，共 4608 B,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0002,逐条解 IIQ,吻合,"id=下标，pad=0，24 项 id→slot=0,1,2,3,5,9,10,12,17,18,19,20,21,22,23,6,7,8,11,13,14,15,16,4","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0003,对置换求逆,差异,"value 误标方向。所列为 slot→id。id→slot 应为 0,1,2,3,5,9,10,12,17,18,19,20,21,22,23,6,7,8,11,13,14,15,16,4，例如 id4→5、id23→4","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0004,检查结构 +8 指针,吻合,24/24 指向 0x20C44B0+40×slot，5 个 64 位字段逐项核对,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0005,h/v 与标志交叉,限定,"h∈{1,2,3}，v∈{1,2,3,6,12}。h=1 有10项，+8E=1 仅4项，不能仅据几何认定相位及分条实际生效","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0006,h/v 与标志交叉,限定,"h∈{1,2,3}，v∈{1,2,3,6,12}。h=1 有10项，+8E=1 仅4项，不能仅据几何认定相位及分条实际生效","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0007,A64 指令与控制流复核,限定,"0x34D890 ldrb w0, [sp, #0x17]。sp+17 为五字节 getter 输出 sp+13 的第5字节 +8E。0x37947C 通过前置条件后返回它，说明 +8E 有 pathB 判据用途","work/compress_pr_app.bin@0x379430,0x34D870,0x983630"
+SEN5-0007,函数伪代码与原始指令互证,限定,五次独立字节拷贝，索引2/4 取+8C/+8E，后者另被0x34D870取用,work/compress_pr_app.bin@0x983630 + work/check443_1215/native/app/0x983630.c
+SEN5-0007,对照字节 getter 与请求门,限定,"+8E=1 见 [1, 12, 13, 23]。0x98365C 读 u8，首条请求依赖 +8C，后者为 1 的 id 为 [0, 1, 7, 8, 11, 12, 13, 18, 19, 20, 22, 23]，+8E 不能单独证明输出","work/compress_pr_app.bin@0x983630,0x896E84,0x8A5B94"
+SEN5-0008,+24 取值过滤,吻合,"h=1 共 10 项 [0, 1, 2, 3, 10, 11, 12, 13, 14, 23]","work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0009,对照字节 getter 与请求门,限定,"+8E=1 见 [1, 12, 13, 23]。0x98365C 读 u8，首条请求依赖 +8C，后者为 1 的 id 为 [0, 1, 7, 8, 11, 12, 13, 18, 19, 20, 22, 23]，+8E 不能单独证明输出","work/compress_pr_app.bin@0x983630,0x896E84,0x8A5B94"
+SEN5-0010,两组边界比较,限定,+A0..BB 非零 id 1/12/13/23。0x9839B0 实取 +9E/+AC 各14 B，少看首字、多看 +BA 会错列。共现不证独立使能,"work/compress_pr_app.bin@0x9839D4,0x9839E4,0x20C3420"
+SEN5-0011,复核旧 tail 值及 file/length,差异,"14 值吻合。file=0x20C31E0 是基址，列长 28 B 在该处取不到 tail，首字实际位于 0x20C3280。R1=15,81,4,12,0,6055,3997，R2=13,81,4,12,0,6055,3997",work/compress_pr_app.bin@0x20C3280
+SEN5-0012,复核旧 tail 值及 file/length,差异,"14 值吻合。file=0x20C40E0 是基址，列长 28 B 在该处取不到 tail，首字实际位于 0x20C4180。R1=15,83,4,12,0,0,0，R2=13,83,4,12,0,0,0",work/compress_pr_app.bin@0x20C4180
+SEN5-0013,复核旧 tail 值及 file/length,差异,"14 值吻合。file=0x20C41A0 是基址，列长 28 B 在该处取不到 tail，首字实际位于 0x20C4240。R1=15,85,4,12,0,0,0，R2=13,85,4,12,0,0,0",work/compress_pr_app.bin@0x20C4240
+SEN5-0014,复核旧 tail 值及 file/length,差异,"14 值吻合。file=0x20C3420 是基址，列长 28 B 在该处取不到 tail，首字实际位于 0x20C34C0。R1=15,37,4,4,0,6055,1333，R2=13,37,4,4,0,6055,1333",work/compress_pr_app.bin@0x20C34C0
+SEN5-0015,逐项取 +8A,限定,24/24 字节均为 0。未比较其它机型,"work/compress_pr_app.bin@0x20C4320,0x20C3120,0x20C44B0"
+SEN5-0016,窗口、有效区、标志复算,限定,"id13 4164×2348，有效 4160×2320，h1v1，class12，+8C/+8D/+8E=1,1,1。静态值不能单证相位产出或只差一个字段",work/compress_pr_app.bin@0x20C41A0
+SEN5-0017,SDM23 全字段比对,吻合,6084×1352，Vst24，Htot6104，Vtot1358，6064×1342，h1v3，class12，stride3072，+62=65535，conv70=0x11D3B8340,work/compress_pr_app.bin@0x20C3420
+SEN5-0018,窗口、有效区、标志复算,限定,"id7 3042×2026，有效 3032×2012，h2v2，class12，+8C/+8D/+8E=1,1,0。静态值不能单证相位产出或只差一个字段",work/compress_pr_app.bin@0x20C3A20
+SEN5-0019,窗口、有效区、标志复算,限定,"id18 3042×1718，有效 3032×1708，h2v2，class12，+8C/+8D/+8E=1,1,0。静态值不能单证相位产出或只差一个字段",work/compress_pr_app.bin@0x20C3960
+SEN5-0020,窗口、有效区、标志复算,限定,"id11 6084×2388，有效 6064×2360，h1v1，class11，+8C/+8D/+8E=1,1,0。静态值不能单证相位产出或只差一个字段",work/compress_pr_app.bin@0x20C4020
+SEN5-0021,索引边界与终止项,限定,"79 个物理项含 idx78=(24,0)，78 个正规模式项。主表末端紧邻 VFR[0]","work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN5-0022,收集 79 个 p 及 103 个 p1,吻合,指向 78 个不同文件地址，步长40，解出78个不同字段组，主表78条+VFR103条=181条非终止记录,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN5-0023,两个终止项与 TGi18 同指针,吻合,两项 mode24/fps0，p1 均指 rec23=0x20BD548。idx18 mode4/5994=800/800/2002/120。VFR 终止项 p2 为运行期地址,"work/compress_pr_app.bin@0x20C5708,0x20C4D50,0x20BD548"
+SEN5-0024,按 5994 查索引再取 40 B,吻合,"mode23 idx74 rec21 616,616,2600 linebase=200 ext=0x11EAF4BC0 A/B=0xFFFC0000/0xFFFC0000 sha16=4832e2d115ede709","work/compress_pr_app.bin@0x20C4D10,0x20BD4F8"
+SEN5-0025,按 5994 查索引再取 40 B,吻合,"mode7 idx24 rec43 616,616,2600 linebase=200 ext=0x11EAF71E8 A/B=0x0/0xFFFE0000 sha16=6b7fd8169b46ed54","work/compress_pr_app.bin@0x20C49F0,0x20BD868"
+SEN5-0026,异或定位 40 B 差异,吻合,"差 5 B，偏移 0x6,0x7,0x18,0x19,0x22","work/compress_pr_app.bin@0x20BD868,0x20BD4F8"
+SEN5-0027,flagA/B 按模式分别核对,限定,双 FFFC0000 确属 rec18..21。4/7 的 FFFE0000 在 B 且 A=0，15/16 才有 FFFE0000/FFFF0000 组合,"work/compress_pr_app.bin@0x20C4870,0x20C4D60,0x20BD1B0"
+SEN5-0028,查 VFR 物理/逻辑键,吻合,"103 个非终止项，99 个不同(mode,fps)与99个p2。+8/+10 为 p1/p2 指针，HD 等来自 p2","work/compress_pr_app.bin@0x20C4D60,0x982B28"
+SEN5-0029,按 5994 查索引再取 40 B,吻合,"mode13 idx46 rec73 616,616,2600 linebase=190 ext=0x11EAF8DA8 A/B=0x0/0x0 sha16=3f2545310beec584","work/compress_pr_app.bin@0x20C4B50,0x20BDD18"
+SEN5-0030,按 5994 查索引再取 40 B,吻合,"mode11 idx38 rec65 616,616,2600 linebase=160 ext=0x0 A/B=0x0/0x0 sha16=dc433e2e7b2f2b51","work/compress_pr_app.bin@0x20C4AD0,0x20BDBD8"
+SEN5-0031,按 5994 查索引再取 40 B,吻合,"mode18 idx62 rec39 616,616,2600 linebase=200 ext=0x11EAF6408 A/B=0x0/0x0 sha16=73ac1e26507c3ebc","work/compress_pr_app.bin@0x20C4C50,0x20BD7C8"
+SEN5-0032,按 5994 查索引再取 40 B,吻合,"mode10 idx36 rec61 616,616,2600 linebase=320 ext=0x0 A/B=0x0/0x0 sha16=1579fea585da1009","work/compress_pr_app.bin@0x20C4AB0,0x20BDB38"
+SEN5-0033,比较 VdOut 对应字段,差异,"id9 +8=1。+20=Htotal 只在 h=1 的 10 项成立，其余 14 项为 512。+28=max(0,SDM+22−2) 满足24/24",work/compress_pr_app.bin@0x20BB280
+SEN5-0034,按 id×44 比地址和全部11值,吻合,"id7 表列 0x20BB3B4，实址 0x20BB3B4，记录=7,0,0,3042,8,26,2024,2530,512,26,8",work/compress_pr_app.bin@0x20BB3B4
+SEN5-0035,按 id×44 比地址和全部11值,吻合,"id18 表列 0x20BB598，实址 0x20BB598，记录=18,0,0,3042,8,26,1716,2536,512,26,8",work/compress_pr_app.bin@0x20BB598
+SEN5-0036,按 id×44 比地址和全部11值,差异,"id23 表列 0x20BB6AC，实址 0x20BB674，记录=23,0,0,6084,18,24,1350,0,6104,24,6",work/compress_pr_app.bin@0x20BB674
+SEN5-0037,按 id×44 比地址和全部11值,吻合,"id10 表列 0x20BB438，实址 0x20BB438，记录=10,0,0,6084,18,30,4068,0,6104,30,26",work/compress_pr_app.bin@0x20BB438
+SEN5-0038,按 id×44 比地址和全部11值,吻合,"id9 表列 0x20BB40C，实址 0x20BB40C，记录=9,0,1,2028,4,22,334,1516,512,22,0",work/compress_pr_app.bin@0x20BB40C
+SEN5-0039,A64 指令与控制流复核,限定,"0x97E258 ldr w1, [x25, #0x14]。key 源 +14，0x97E26C/270 步长44、界限24，0x97E294..2CC 读取含 +1C/+20/+24/+28 的 8 个半字，非仅四项",work/compress_pr_app.bin@0x97E258
+SEN5-0040,24 字节 map 逐项复核,吻合,06 08 0B 0E 11 14 17 1A 1D 20 23 23 26 26 00 14 14 14 1A 1D 1D 1D 1D 03,work/compress_pr_app.bin@0x20BADC8
+SEN5-0041,A64 指令与控制流复核,差异,"0x97A478 mov w0, #0xffff。越界写入 u32 0x0000FFFF=65535，非 u32 -1，未把状态码作为返回值",work/compress_pr_app.bin@0x97A478
+SEN5-0042,24 次 map 和 26 次分派交叉检查,吻合,"id→preset=0,1,4,6,8,9,13,19,20,15,2,2,5,5,7,9,9,9,19,20,20,20,20,25","work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN5-0043,连续描述符界限核查,限定,最大连续相同结构 32 项=9 前+14 主+9 后。22/26 项描述均截断，末项在 0x1DB9EA0，count=3、ptr 指向 file 0x1DB9CA0。未证32项同属一个数组,"work/compress_pr_app.bin@0x1DB9CB0,0x1DB9EA0"
+SEN5-0044,按主表逐对统计,差异,有效9932 B，含表间对齐跨度0x26FC=9980 B，列长2900不覆盖全表。全局峰值240，仅 preset25 峰值238,"work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN5-0045,按寄存器键查 preset25,吻合,"001/734/735/736/739/73A=47,3,1,16,4,4","work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN5-0046,全模式分层,限定,preset19/20 的 734/735=5/5。h1 的 3/1 只在 id23，其余九项为1/1。h3 也有3/1,"work/compress_pr_app.bin@0x20BADC8,0x97A49C,0x1DB73C0,0x1DB9D40"
+SEN5-0047,A64 指令与控制流复核,限定,"0x73CA48 cmp w6, #0x3ff。0x73CA3C/+54 取 count/ptr，检查累计数 0x3FF。静态不证装表发生",work/compress_pr_app.bin@0x73CA48
+SEN5-0048,96 个 u32 全解,吻合,"T0[42..49]=18,18,18,18,7,7,7,7，未引用模式 0,2,3,8,9,10,14,17,21",work/compress_pr_app.bin@0x209E810
+SEN5-0049,按 96 项并行解表,吻合,"T1[42..49]=0x40000005,0x40000006,0x40000008,0x40000008,0x1000000E,0x1000000F,0x10000011,0x10000010",work/compress_pr_app.bin@0x209E990
+SEN5-0050,按 96 项并行解表,吻合,"T2[42..49]=0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF",work/compress_pr_app.bin@0x20A1DB0
+SEN5-0051,按 96 项并行解表,吻合,"T3[42..49]=5994,5000,4795,4800,5994,5000,4795,4800",work/compress_pr_app.bin@0x20A2050
+SEN5-0052,按 96 项并行解表,吻合,"T4[42..49]=60,50,48,48,60,50,48,48",work/compress_pr_app.bin@0x20A2130
+SEN5-0053,查 T0,吻合,eSM42→SDM18，slot11，T3=5994,work/compress_pr_app.bin@0x209E8B8
+SEN5-0054,查 T0,吻合,eSM46→SDM7，slot12，T3=5994,work/compress_pr_app.bin@0x209E8C8
+SEN5-0055,A64 指令与控制流复核,限定,"0x108BD08 str w1, [x0, #0xc0]。两次循环各写15个32位字，源 +14..8A，另取 +10 写 +C0。0xC4 为输出占用范围，输入 x1 的类型须另证",work/compress_pr_app.bin@0x108BD08
+SEN5-0056,面积模板解 16 个半字,吻合,前 24 B=0，+0x18 四个 u16 均为 16,work/compress_pr_app.bin@0x20BD120
+SEN5-0057,逐页解四个 u32,吻合,+10/+64/+80/+A0 为3050/3042/3004/2052 与2032/2028/2008/1376,443交付包 17_ISP页、11_真机服务模式/page_16003000.bin
+SEN5-0058,跨层尺寸勾稽,限定,3042+8=3050、2028+4=2032。两档为h2/h3，未得h1实测。垂直合计2052/1376未唯一定位到某单一模式,443交付包 17_ISP页、11_真机服务模式/page_16003000.bin
+SEN5-0059,存档页 +224,限定,两份 u32 都是1，可排除此位单独区分两种已采状态。h1无对照,443交付包 17_ISP页、11_真机服务模式/page_16000000.bin
+SEN5-0060,核查已保存页的覆盖域,未决,两批均无 1600E000 页，AFPB 区 +800 不能从这些页复核，缺页不等于寄存器零,443交付包 17_ISP页、11_真机服务模式
+SEN5-0061,存档覆盖和地址算术,未决,0x16024004−0x16022004=0x2000，两批未含两页，真实字段值不明,443交付包 17_ISP页、11_真机服务模式
+SEN5-0062,A64 指令与控制流复核,吻合,"0x8A5B8C ldrb w0, [x3, #1]。x3=record+C4，+1=C5，0x8A5B94 为0返回。SDM +8C 经 0x98364C、0x896E84、0x8CDEC0 的条件写入，与 +8E 分离","work/compress_pr_app.bin@0x98364C,0x896E84,0x8CDEC0,0x8A5B8C"
+SEN5-0063,A64 指令与控制流复核,限定,"0xA1DE3C tbz w0, #0, #0xa1deb0。bit0=0 进 0xA1DEB0，+18 与 64 比较。仅核校验路径与入口，未把后续函数计入本体",work/compress_pr_app.bin@0xA1DE3C
+SEN5-0064,A64 指令与控制流复核,限定,"0xA13770 cbz x2, #0xa138f0。0xA1E020 和 0xA1E0D0 的目标为 0xA13770。0xA13774 是第二条。此处仅验入口",work/compress_pr_app.bin@0xA13770
+SEN5-0065,A64 指令与控制流复核,吻合,"0xA13798 ldp w22, w21, [x2, #0x18]。payload +18/+1C 与 +20 分别读 3 个 u32，SDM +94/+96/+98 为 u16","work/compress_pr_app.bin@0x983808,0xA13798"
+SEN5-0065,函数伪代码与原始指令互证,限定,0x9838D0 第二组只取+90..96四个半字。0x9837E0 才取五个。+4BC0 静态0，条件覆盖未观测,work/compress_pr_app.bin@0x9838d0 + work/check443_1215/native/app/0x9838D0.c
+SEN5-0066,A64 指令与控制流复核,吻合,"0xA13C94 ldp w5, w6, [x19, #0x24]。x19 源自 x2，0x8A5C20 计算 x3+4。此层不能直接称为 SDM 读取",work/compress_pr_app.bin@0xA13C94
+SEN5-0067,函数伪代码与原始指令互证,限定,0xA13978/9C 两次 udiv 后 madd。仅部分分支使用 payload[9]/[10] 相减，且受半尺度与边界处理影响,work/compress_pr_app.bin@0xa13770 + work/check443_1215/native/app/0xA13770.c
+SEN5-0068,核对错误串及条件范围,限定,ActiveH(%d) > IntervalH 字符串存在，不证明每一模式实走该分支,work/compress_pr_app.bin@0x20E6388
+SEN5-0069,核对错误串及条件范围,限定,lrsb/ldivhmix on 字符串存在，不证明每一模式实走该分支,work/compress_pr_app.bin@0x20E8760
+SEN5-0070,函数伪代码与原始指令互证,吻合,周期大于64返回2。周期非零且第4参非零时按低16位位置余数移位并合并，正常写回64位,work/compress_pr_app.bin@0xa9fd50 + work/check443_1215/native/app/0xA9FD50.c
+SEN5-0071,函数伪代码与原始指令互证,限定,确认主分支 +20..34 六个 u32，+38 有 strb 清零证据，不能合计为七个同宽几何值,work/compress_pr_app.bin@0xa23b40 + work/check443_1215/native/app/0xA23B40.c
+SEN5-0072,A64 指令与控制流复核,限定,"0x8A5D5C ldrb w0, [x3]。第二路 x3=record+F8，读 [x3]，与第一路 [x3+1] 偏移不同",work/compress_pr_app.bin@0x8A5D5C
+SEN5-0074,A64 指令与控制流复核,差异,"0x5CC67C strb w0, [x1, #0xb64]。写入低字节，未见限制为 bit0，2 与1不可按 bit0 推断。见 §119.36.1",work/compress_pr_app.bin@0x5CC67C
+SEN5-0075,A64 指令与控制流复核,吻合,"0x205808 ldrh w0, [x20, #0xbda]。后续 0x20580C 调 0x5CC650。只证读点和调用",work/compress_pr_app.bin@0x205808
+SEN5-0076,A64 指令与控制流复核,限定,"0x204DF4 cmp w0, #0x5e。分支比较 0x5E。事件源由其它链路决定",work/compress_pr_app.bin@0x204DF4
+SEN5-0077,A64 指令与控制流复核,限定,"0x1589B8 ldrh w0, [x0]。字面量 1589C0 指向 0x10FA3A1AA，仅证读取宽度与地址",work/compress_pr_app.bin@0x1589B8
+SEN5-0078,A64 指令与控制流复核,吻合,"0x8A5B8C ldrb w0, [x3, #1]。x3=record+C4，+1=C5，0x8A5B94 为0返回。SDM +8C 经 0x98364C、0x896E84、0x8CDEC0 的条件写入，与 +8E 分离","work/compress_pr_app.bin@0x98364C,0x896E84,0x8CDEC0,0x8A5B8C"
+SEN5-0078,函数伪代码与原始指令互证,限定,除常规8个区域，5/6/7/0xF/0x12 可经 0x4FCD40 条件分流。静态+188DE=0x0480，其bit7为1，该条件支路不放行,work/compress_pr_app.bin@0x8cdec0 + work/check443_1215/native/app/0x8CDEC0.c
+SEN5-0079,A64 指令与控制流复核,吻合,"0x982948 cmp w2, #0x18。resolver 24项，0x97A470 以23为末 id，0x97E270 扫24项",work/compress_pr_app.bin@0x982948
+SEN5-0080,核查已保存页的覆盖域,未决,两批均无 1600E000 页，AFPB 区 +800 不能从这些页复核，缺页不等于寄存器零,443交付包 17_ISP页、11_真机服务模式

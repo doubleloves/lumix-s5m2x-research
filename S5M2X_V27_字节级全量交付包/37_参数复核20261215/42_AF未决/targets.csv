@@ -1,0 +1,73 @@
+﻿rid,module,offset,topic
+AFLENS-0035,app,0x749230,镜头 ID 读取：0x1886/0x2A5/0x2AB/0x2A3，仅写 attached/有效位
+AFLENS-0035,app,0x749284,"mov w0,#0x1886；0x2A5 后 tbnz bit1 才读 0x2AB"
+AFLENS-0035,app,0x7A32F0,请求注册：0x28 B 步长表按数据 ID 分派，0xFFFF 哨兵
+AFLENS-0035,app,0x7A7FF0,vReadAvData：0x100、[mgr+0x10]、+0xA0/+0xA4
+AFLENS-0035,dram,0x1_11D17F448,attached/有效位、ID 输出（运行期）
+LENS-0073,app,0x7A32F0,23 条 vRead/readOIS 统一请求 API（VA 0x11D1D92F0）
+LENS-0073,app,0x7A7FF0,"vRead 样本：无 mov w2,#imm，ldp w2,w3,[x1,#0xa0]"
+LENS-0073,app,0x7AA400,vReadDefocusData：ID 0x11A，[mgr+0x18]+0x44/+0x48
+LENS-0073,app,0x7AA6B0,vReadFkDefocusPerStepData：ID 0x601，[mgr+0x18]+[mgr+0x180]+0x04/+0x08
+LENS-0073,dram,0x1_16D2F6F0,镜头管理器全局对象；23 条 literal 槽指向它
+LENS-0074,app,0x374690,file qword = 0x1172bf620，lens_info 静态基址证据
+LENS-0074,app,0x7A8088,file qword = 0x116d2f6f0，镜头管理器字面量
+LENS-0074,app,0x7A800C,"vReadAvData 的 ldr x1,[x19,#0x10] 取 lens_info"
+LENS-0074,dram,0x1_172BF620,lens_info 运行期基址（PA 0x4_172BF620）
+LENS-0074,dram,0x1_172BFB48,lens_info+0x528（P1），119.36.2 实际读取点
+AWB2-0047,app,0x43B6C0,AWB→共享上下文 WB setter，写 P+0x2C..+0x48
+AWB2-0047,app,0x43B868,字面量槽 = 0x115d04aa8（P）
+AWB2-0047,app,0x43C01C,0x43B6C0 直接 BL 调用点
+AWB2-0047,app,0x43C128,0x43B6C0 直接 BL 调用点
+AWB2-0047,app,0x587B00,R2Y 侧 WBGA 双 16 位增益装载
+AWB2-0047,dram,0x1_15D04AA8,共享相机上下文 P（P+0x34/+0x38 增益、P+0x48 wb mode）
+AF2-0006,pb5,0xB4240,AF Info 模式表/13 TLV schema；AFFrameDisplay/PDAFFrame
+AF2-0006,sample,146x4936B,AFFrameDisplay 1264=4+315×4；PDAFFrame 3120=4+779×4
+AF2-0006,report,09e §14,PTP 0x9416 AF 点坐标下发记录
+AF2-0006,app,0x41A4C0,AF 显示槽/坐标相关点（34 复核）
+AF2-0007,app,0x385CE0,AF 区域/网格列表（待菜单绑定）
+AF2-0007,app,0x38A9A0,AF 区域/模式相关列表（待菜单绑定）
+AF2-0007,app,0x388100,PD 区资格：region/模式/覆盖图（0x29/0x13 常量）
+AF-0013,app,0xACDFB0,CE 统计控制/驱动（已核统计窗口落点）
+AF-0013,app,0x14F3DF0,ae_main.c 源名串
+AF-0013,app,0x14F3FE8,ae_mon.c 源名串
+AF-0013,app,0x14F40F8,ae_rec.c 源名串
+AF-0013,app,0x14F3E30,ISO→增益表 52×8 B（非曝光组合表）
+AWB2-0063,pb1,0x3E8B18,ucFlickerRd 名字串（仅 0/1 状态位）
+AWB2-0063,pb1,0x35FA40,FLICKER FREQ OVER ERROR 文案
+AWB2-0063,pb1,0x35FA58,FLICKER FREQ UNDER ERROR 文案
+AWB2-0063,pb1,0x1A82C0,ucFlickerRd setter（34/09k 复核）
+AF-0772,app,0x1D2CC90,sDriveInfo.eFlicker 唯一 'flick' 串
+AF-0772,app,0x4FDCD0,DriveInfo 打印函数，消费 eFlicker
+AF-0772,rtos,0x0,rtos_from_program：flick/AWB 全 0 命中
+AF-0776,app,0x4FDCD0,eFlicker 唯一静态消费点（打印链）
+AF-0776,pb1,0x3E8B18,ucFlickerRd 状态导出 0xBB9
+AF-0776,pb1,0x35FA40,FLICKER FREQ OVER/UNDER 错误显示
+AF2-0014,app,0xACDFB0,CE 统计驱动；多模式权重表未定位
+AF2-0015,app,0x14F3E30,52×8 B ISO→增益表（非快门/ISO/光圈组合）
+AF2-0015,app,0x14F4050,16-bit 分数步表起点（至 0x14F40F0）
+AF2-0017,pb1,0x3E8B18,ucFlickerRd 字段；无 50/60 数值
+AF2-0017,pb1,0x35FA40,频率越界错误文案（非算法）
+AF3-0017,report,379 ②,"PTP 0x020000B1 四值 [1,2,0,3]；菜单映射 ○"
+AF4-0287,report,226 §6.3,MICON ADC[1] 三值 0x2E2/0x800/0x96A；0x800 OSD MF（模拟器历史）
+AF4-0334,app,0x38A020,PD 模式包装：写 status+0xB8（模式 1..6）
+AF4-0334,app,0x937050,AF 菜单/模式与状态处理；含 +0xD3C/+0xD40/+0xD64
+AF4-0334,csv,15_对焦显示/PD模式.csv,PD 模式表 7 项×20 B（含模式 0）
+AF4-0335,app,0x937050,多路菜单/状态处理，未单点定位 AFS/AFC/MF 字节
+AF4-0335,report,119.44.1,D38 命令链：TBL[3]/0x936A80、0x7DD3B0 event 0x11、0x937540
+AF4-0335,dram,0x1_172BD11C,D3C 命令字段（119.44 交接）
+AF4-0335,dram,0x1_172BD120,D40 命令字段（119.44 交接）
+AF4-0335,dram,0x1_172BC264,H1 byte 锁陷阱（119.44 交接，r5 不可用）
+AF4-0336,app,0x749230,仅 ID/attached；0x2AB 不构成 AF 能力表
+AF4-0336,app,0x7A32F0,23 个 vRead 按数据 ID 分派
+AF5-0015,app,0x37BF50,相位→散焦：4b−a²、+8>>4、sqrt(0xE9EF8)、udiv；c==0 返回 0x7FFFFFFF/0x80000000
+AF5-0015,app,0x389390,AF 主驱动：w20 判定链、F_382CF0 调用、查环
+AF5-0015,app,0x388100,L3 PD 相位应用：先 0x374450 光圈门，写 status+0x9C/+0x6D
+AF5-0015,app,0x388310,0x388100 调用者；保存 6D 并写 status+0x78=5
+AF5-0016,app,0x382CF0,镜头驱动：+0xD9/+0xDA 方向、+0xDB 到位、回差 9、稳定 ±3
+AF5-0016,app,0x7AA400,vReadDefocusData：每步散焦量（ID 0x11A）
+AF5-0016,app,0x7AA6B0,vReadFkDefocusPerStepData（ID 0x601）
+AF5-0030,app,0x389390,pathA 入口：6F0==2、706.bit2==0、w24==3；E4 仅 2 次调用
+AF5-0030,app,0x389010,98 状态机（3/4/5 给 w20=1）
+AF5-0030,app,0x374450,光圈门；0x388100 首调
+AF5-0030,report,119.41–44,E4 fentry=611/fail=0/gate_ent=0；bit1 极性更正；r5 ANOMALY
+AWB2-0063,pb1,0x1A9714,"ucFlickerRd 导出读点：ldrb w0,[x20,#0x5b]"

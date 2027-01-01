@@ -1,0 +1,381 @@
+{
+  "tool": "af_read.py",
+  "version": "1.5",
+  "timestamp": "2026-12-15T11:24:56",
+  "mode": "apply",
+  "read_group": "U78:pdctx",
+  "groups_selected": [
+    "pdctx"
+  ],
+  "read_only": true,
+  "protocol": "0x48 physical read (4 bytes/frame); no 0x9C/0x4A/0x5C writes; no probe/stub",
+  "objects": {
+    "ldiv": {
+      "base_mmio": "0x16003000",
+      "ch_stride": "0x200",
+      "ch0_offsets": {
+        "trg": "0x00",
+        "paen": "0x04",
+        "ctl": "0x08",
+        "iv": "0x0C",
+        "ihw": "0x10",
+        "oh0": "0x60",
+        "oh1": "0x64",
+        "oh4": "0x70",
+        "oh5": "0x74",
+        "oh6": "0x78",
+        "ohw0": "0x80",
+        "ovw": "0xA0",
+        "oh2": "0xAC",
+        "ohw2": "0xB0",
+        "b4": "0xB4"
+      },
+      "lrsb_base_mmio": "0x1600FE00",
+      "sm_begin_in": "0x4_0F820000",
+      "c_calc_in": "0x4_15D5FEF0",
+      "live_ptr": "0x417cdb428",
+      "begin_in_offsets": {
+        "+0xB30": "ldiv_input_point",
+        "+0xB34": "ldiv_hmix_mode",
+        "+0xB38": "strip_num"
+      },
+      "begin_res": "calc_in+0xD20；+0x08=ldiv_hmix_enable/+0x09=lrsb_enable/+0x0C=ldiv_start_v",
+      "pipe_base": "0x417875938",
+      "pipe_stride": "0x2D0",
+      "pipe_ctx_off": "0x28",
+      "pipe_lrsb_off": "0x2CC",
+      "pipe_hmix_off": "0x430",
+      "mode_record": {
+        "base": "0x41186fc70",
+        "stride": "0x1B88",
+        "mri": 0,
+        "idx_range": "0..0x43"
+      }
+    },
+    "pdctx": {
+      "base": "0x415c22500",
+      "stride": "0xE2B8",
+      "count": 7,
+      "idx_src": "0x415c8706d",
+      "offsets": {
+        "tag": "0x0",
+        "frame": "0x8",
+        "hdr32": "0xAEAC",
+        "df84": "0xDF84",
+        "df86": "0xDF86",
+        "begin_res": "0xD30",
+        "ldiv_start_v": "0xD34"
+      },
+      "target_pd": {
+        "targets": [
+          3
+        ],
+        "targets_src": "--pdctx-idx",
+        "idx_src": 5,
+        "cur_idx": 5
+      }
+    },
+    "afpb": {
+      "afpb_base": "0x1600E800",
+      "afpb_stride": "0x100",
+      "pas_base": "0x16030000",
+      "pas_unit_stride": "0x1000",
+      "units": "0..7",
+      "pwsaa0_low": [
+        "0x60EA1B00",
+        "0x60F1EF00",
+        "0x60EA2100",
+        "0x60F1F500",
+        "0x60F9C300",
+        "0x60FC5F00",
+        "0x60F9C500",
+        "0x60FC6100"
+      ],
+      "pwsaa0_full": [
+        "0x460EA1B00",
+        "0x460F1EF00",
+        "0x460EA2100",
+        "0x460F1F500",
+        "0x460F9C300",
+        "0x460FC5F00",
+        "0x460F9C500",
+        "0x460FC6100"
+      ],
+      "spt_unit0": "0x16030400",
+      "sentop_pdw": "0x16000224",
+      "domain_20b4": "0x0D1520B4",
+      "stat_lbuf0_trg": "0x16020100"
+    }
+  },
+  "budget": {
+    "planned_fixed_words": 22,
+    "planned_conditional_words": 0,
+    "planned_total_upper_bound": 22,
+    "n48_used": 22,
+    "cap48": 150,
+    "max_reads": 150,
+    "detail": {
+      "pdctx": {
+        "targets": 1,
+        "fixed_words": 22,
+        "conditional_words_max": 0,
+        "upper_bound": 22
+      }
+    }
+  },
+  "groups": [
+    {
+      "id": "pdctx",
+      "name": "PD_CTX（u73/u75）",
+      "items": [
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_idx_src",
+          "name": "idx 源 0x4_15C8706D（u8；回调索引/status[0]）",
+          "pa": 17545326701,
+          "width": "u8",
+          "value": 5,
+          "value_str": "0x05 (5)",
+          "expected": "0..6（当前候选 idx = 值 mod 7；u73：0x37AF10 输入 u16[0]）",
+          "note": "0x37B650 取 *0x4_15C8706D mod 7；实际 PD_CTX idx 由 0x37AF10 的 u16[0] 决定，本字节作候选；不一致时用 --pdctx-idx N",
+          "verdict": "OK",
+          "explain": "回调索引/status[0]=5（当前候选 idx=5；实际以 0x37AF10 u16[0] 为准）",
+          "obj": null,
+          "off": null
+        },
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_3_base0",
+          "name": "PD_CTX[idx=3]+0x00 (tag)",
+          "pa": 17545088296,
+          "width": "u32",
+          "value": 1,
+          "value_str": "0x01 (1)",
+          "expected": "参考：热路径写 *x1+0x100（0x37AF10）；0=未写",
+          "note": "PD_CTX=0x4_15C22500+idx*0xE2B8（7 槽）",
+          "verdict": "INFO",
+          "explain": "tag=0x1（热路径 *x1+0x100）",
+          "obj": null,
+          "off": null
+        },
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_3_frame",
+          "name": "PD_CTX[idx=3]+0x08 (帧号/dedup key)",
+          "pa": 17545088304,
+          "width": "u32",
+          "value": 17,
+          "value_str": "0x11 (17)",
+          "expected": "非 0（→0x37DC50 写 P+0xAC）；0=未更新",
+          "note": "u73/u75：+8 帧号；0x37DC50 ldr w0,[x19,#8]→P+0xAC",
+          "verdict": "OK",
+          "explain": "帧号/dedup key=17（→P+0xAC；非 0）",
+          "obj": null,
+          "off": null
+        },
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_3_hdr32",
+          "name": "PD_CTX[idx=3]+0xAEAC 起 32B（面0头+首格）",
+          "pa": 17545133012,
+          "width": "bytes(32B)",
+          "value": "000000000000002913007202c1010000ff7fff7fff7fff7fff7fff7fff7fff7f",
+          "value_str": "hex=000000000000002913007202c1010000ff7fff7fff7fff7fff7fff7fff7fff7f nz=22/32 pat=data",
+          "expected": "块+7=宽≤41、+8=高≤19；41×19（u61 静态预期）；全 0/全 F=未产数",
+          "note": "0x37DC50 memcpy(P+0xB0, PD_CTX+0xAEAC, 0x30D8)；2×0x186C=2×(0x14头+779×8)；u74 更正：宽=payload+0xAEAB、高=payload+0xAEAC → entry+0xAEB3/AEB4",
+          "verdict": "OK",
+          "explain": "头 W=41 H=19（u61 静态 41×19；0x37DC50→P+0xB0）",
+          "obj": null,
+          "off": null
+        },
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_3_df84",
+          "name": "PD_CTX[idx=3]+0xDF84 (u16→P+0xA8)",
+          "pa": 17545145516,
+          "width": "u16",
+          "value": 180,
+          "value_str": "0xB4 (180)",
+          "expected": "参考：帧头 u16（→P+0xA8）；0=未写",
+          "note": "0x37DC50：ldrh [PD_CTX+0xDF84]→P+0xA8",
+          "verdict": "OK",
+          "explain": "df84=0x00B4（→P+0xA8）",
+          "obj": null,
+          "off": null
+        },
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_3_df86",
+          "name": "PD_CTX[idx=3]+0xDF86 起 32B",
+          "pa": 17545145518,
+          "width": "bytes(32B)",
+          "value": "0101010101010101010101010101010101010101010101010101010101010101",
+          "value_str": "hex=0101010101010101010101010101010101010101010101010101010101010101 nz=32/32 pat=const",
+          "expected": "非 0 不规则=疑似覆盖图/数据（→P+0x3188 0x30B）；全 0=未产数",
+          "note": "0x37DC50 memcpy(P+0x3188, PD_CTX+0xDF86, 0x30B)；+0xDF86 非 4B 对齐，对齐读从 +0xDF84 起 9 字取切片",
+          "verdict": "OK",
+          "explain": "0xDF86 起 32B=const/nz=32（→P+0x3188 0x30B；疑似产数）",
+          "obj": null,
+          "off": null
+        },
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_3_br_flag",
+          "name": "PD_CTX[idx=3]+0xD30 ＝ begin_res+0x08/+0x09",
+          "pa": 17545091672,
+          "width": "u32",
+          "value": 2147450879,
+          "value_str": "0x7FFF7FFF [hmix=255 lrsb=127]",
+          "expected": "byte0=ldiv_hmix_enable=0；byte1=lrsb_enable=0",
+          "note": "payload=entry+8（calc_in 拷贝）⇒ begin_res=payload+0xD20=entry+0xD28；begin_res+0x08=entry+0xD30",
+          "verdict": "WARN",
+          "explain": "begin_res flags（payload+0xD28=entry+0xD30）：hmix=255、lrsb=127 → 同时=1 → 0xD51830 互斥 ret3 风险",
+          "obj": null,
+          "off": null
+        },
+        {
+          "group": "pdctx",
+          "group_id": "pdctx",
+          "key": "pdctx_3_ldiv_start_v",
+          "name": "PD_CTX[idx=3]+0xD34 ＝ begin_res+0x0C",
+          "pa": 17545091676,
+          "width": "u32",
+          "value": 2147450879,
+          "value_str": "0x7FFF7FFF",
+          "expected": "参考（ldiv_start_v）",
+          "note": "payload+0xD2C = begin_res+0x0C",
+          "verdict": "INFO",
+          "explain": "ldiv_start_v=0x7FFF7FFF（begin_res+0x0C；参考）",
+          "obj": null,
+          "off": null
+        }
+      ]
+    }
+  ],
+  "derived": {
+    "groups": [
+      "pdctx"
+    ],
+    "pdctx": {
+      "idx_src": 5,
+      "cur_idx": 5,
+      "targets": [
+        3
+      ],
+      "targets_src": "--pdctx-idx",
+      "entries": [
+        {
+          "idx": 3,
+          "entry_pa": 17545088296,
+          "tag": 1,
+          "frame": 17,
+          "hdr": {
+            "pattern": "data",
+            "nz": 22,
+            "hex": "000000000000002913007202c1010000ff7fff7fff7fff7fff7fff7fff7fff7f",
+            "width": 41,
+            "height": 19,
+            "u32": 0,
+            "u16a": 626,
+            "u16b": 449
+          },
+          "header_ok": true,
+          "height13": false,
+          "header_zero": false,
+          "df84": 180,
+          "df86": {
+            "pattern": "const",
+            "nz": 32,
+            "hex": "0101010101010101010101010101010101010101010101010101010101010101"
+          },
+          "begin_res": {
+            "word": 2147450879,
+            "ldiv_hmix_enable": 255,
+            "lrsb_enable": 127,
+            "byte2": 255,
+            "byte3": 127
+          },
+          "ldiv_start_v": 2147450879,
+          "data_nonzero": true
+        }
+      ],
+      "frames_nonzero": [
+        3
+      ],
+      "header_ok": [
+        3
+      ],
+      "height13": [],
+      "header_zero": [],
+      "data_nonzero": [
+        3
+      ],
+      "df86_data": [
+        3
+      ],
+      "hmix_on": [
+        3
+      ],
+      "lrsb_on": [
+        3
+      ],
+      "mutual_exclusion": [
+        3
+      ],
+      "overall": "DATA"
+    }
+  },
+  "verdicts": [
+    {
+      "id": "pdctx_idx",
+      "level": "INFO",
+      "text": "PD_CTX=0x4_15C22500+idx*0xE2B8（7 槽）；idx 源 0x4_15C8706D=5（候选 cur=5）；本次读 idx=[3]（--pdctx-idx）；实际 idx 以 0x37AF10 u16[0] 为准，可用 --pdctx-idx N"
+    },
+    {
+      "id": "pdctx_header",
+      "level": "OK",
+      "text": "头 41×19（idx=[3]；u61 静态预期；宽=payload+0xAEAB/高=+0xAEAC = entry+0xAEB3/AEB4；0x37DC50 从 +0xAEAC 起 0x30D8→P+0xB0）"
+    },
+    {
+      "id": "pdctx_data",
+      "level": "OK",
+      "text": "PD_CTX 有非 0 数据（idx=[3]；面0/DF86/帧号；疑似产数）；仍需 +0x740 PWSAA[0] 与 --buf ring 槽非零交叉"
+    },
+    {
+      "id": "pdctx_flags",
+      "level": "WARN",
+      "text": "PD_CTX begin_res flags（+0xD30）：idx=[3] hmix=1 且 lrsb=1 → 0xD51830 ret3 互斥"
+    },
+    {
+      "id": "pdctx_summary",
+      "level": "INFO",
+      "text": "配置完整≠有产出：PD_CTX 非 0 只证 0x37AF10/回调/0x37DC50 路径/CE 数据已写入；L0-raw 产出需 +0x740 PWSAA[0] 指向 ring 槽且 --buf 槽内非零不规则（再与 --ring head 对照）；单快照不能证递增/时序（R4）。u74 更正：宽=payload+0xAEAB/高=+0xAEAC（entry+0xAEB3/AEB4），勿沿用 +0xAEA7/A8"
+    }
+  ],
+  "false_positive_reminders": [
+    "有效产出判据不是配置/使能：CE 配置完整（L0 四件套+AFPB+PWSAA[0] 匹配）≠ CE 已有 PAS 输出；L0-raw 产出证据 = --buf 槽内非零不规则 + PWSAA[0] 指向 ring 槽 + --ring head/ctx+0x238 对照",
+    "0x740 PWSAA[0] 的 address_lsi=0 也能过 StatPas 32B 对齐检查，但 CE 会写飞；0 不能当有效地址",
+    "u77 top10 期望写 0x60EA1B00 等（低 32）；完整 PA 应带高 0x4_（0x4_60EA1B00…），低 32 匹配而高 32≠0x4 时按 WARN 记录并复核宽/端序",
+    "LDIV/LRSB/ldivhmix：报错点 0xA13770 不在 PAS 入口；H=2 特例下 hmix on 不报 0x20E8760 但相位被合并；lrsb on + ldivhmix on → 0xD51830 ret3；44B 真门 +0xC5/+0xF8=0（u81 更正：+0xC4/+0xF4=0 不拦）→ 请求到不了 0xA13770；req+0x0C bit0 应为 0",
+    "begin_in 候选三处（SM=0x4_0F820000 / live=[[ctx+0x318]] / C=0x4_15D5FEF0）可能不是同一对象；u76 caveat：活跃 begin_in 可能为 SM/live/C 三者之一；本组并列读、不硬断；不一致→WARN",
+    "begin_res=calc_in+0xD20 已静态核对（0x4D7020→0x4CF180），但“活跃 calc_in 是 C 还是 live 还是 pipe ctx”未闭环；本组读 C 与 live 候选（+0xD28/+0xD2C），pipe 只读 A13770 实际读点（+0x2CC/+0x430）",
+    "modeRecord 是 68 项×0x1B88 数组，运行时按 [event+0xC] 索引；本组默认只读 rec#0（--ldiv-mri N 可选）；若当前模式 rec≠0，rec#0 的启用字节/请求参数不能直接代表当前模式",
+    "PD_CTX idx 实际来自 0x37AF10 输入 u16[0]（0..6）；本组默认读 idx0+候选 cur（0x4_15C8706D mod 7）；0x4_15C8706D 是回调索引/status[0]，未必等于 PD_CTX idx；不一致时用 --pdctx-idx N",
+    "u74 头更正：PD_CTX 面0 宽=payload+0xAEAB（entry+0xAEB3）、高=payload+0xAEAC（entry+0xAEB4）；0x37DC50 从 entry+0xAEAC 起 memcpy 0x30D8→P+0xB0；+0xDF86 起 0x30B→P+0x3188",
+    "AFPB/CE_STAT_PAS/SPT/SENTOP 是 MMIO；上机单偶写 0x4_1600xxxx / 0x4_0D1520B4 是 DRAM 地址，不是这些寄存器页（直读 0x1600xxxx / 0x1603xxxx / 0x0D1520B4）",
+    "MMIO 只读清单点，不扫整页；443/812 有服务模式 0x48 读 0x1600xxxx/0x1603xxxx 页先例；若发生掉线/连续失败，按 Reader 中止门退出并保留部分 JSON",
+    "默认 --apply 仍 115 项/unit0..3（预算不变）；--afpb 才覆盖 unit4..7 的 L0+address_lsi；u4..7 的 P2M/PWCH 细项与 SPT unit1..7 未纳入本轮预算",
+    "服务模式单快照不能证明录制期时序/递增/触发；动态量需录制期探针（v9.4a/b）；本组只读不写"
+  ],
+  "r4_caveat": "R4：LDIV/LRSB 为 MMIO 快照，begin_in/begin_res/pipe/modeRecord/PD_CTX/AFPB/PAS/SPT 为共享 RAM/MMIO；服务模式直读只取快照，不能凭一次快照否定录制期曾运行或断言产数/时序。LDIV ch/hmix/LRSB/44B 请求参数需在 FF60p/APS-C60p/30p 档位分别对照；PD_CTX idx 与活跃记录需现场核对；0x4_15C8706D/0x37AF10 索引关系、begin_in/calc_in 实例归属仍未闭环；AFPB/PAS 配置完整≠有产出，产出仍需 --buf 槽内容 + v9.4a/b 录制期探针。",
+  "read_errors": [],
+  "aborted": null,
+  "saved_path": "work/round11/e1_pdctx_idx3.json"
+}

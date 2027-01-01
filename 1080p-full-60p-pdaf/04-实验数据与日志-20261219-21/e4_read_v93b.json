@@ -1,0 +1,459 @@
+{
+ "version": "v9.3b",
+ "mode": "60p",
+ "probe_hash_b1": "ff7255e883f7da0dc6f8c10a65a78de968888ee1c790fc0f2b8127f83be4cc71",
+ "probe_hash_b2": "489ac8b321fddde6d47988313f712457fbb7c50fa615b3efad04b9e70cd16eae",
+ "b1": {
+  "version": "v9.3b-1",
+  "mode": "60p",
+  "probe_hash": "ff7255e883f7da0dc6f8c10a65a78de968888ee1c790fc0f2b8127f83be4cc71",
+  "read_range": [
+   94976,
+   95360
+  ],
+  "raw_hex": "d1f90000630200006302000000000000b882b71700000000000000000000000000000000b882b717000000000000000000000000000000000000000000000000d2f90000630200006302000063020000b882b717040000000800000004000000080000000000000063020000b882b71704000000080000000400000008000000d3f9000063020000000000000000000000000000b882b71738bfe5169088b717385987170000000000000000000000000000000000000000000000000000000000000000630200000000000063020000630200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000d5f900006302000001010101000000000101010101010000b20e0000000000000000000000000000000000000000000000000000000000000000000000000000d6f900008c0900008c090000000000000000000000e0140000c908610400000000e0140000004000030000000000000000000000000000000000000000000000",
+  "cave": {
+   "installed": true,
+   "live_len": 880
+  },
+  "analysis": {
+   "fields": {
+    "magic0": 63953,
+    "c1_pre_total": 611,
+    "c1_prod_nz_n": 611,
+    "c1_last_w0": 0,
+    "c1_product_lo": 397902520,
+    "c1_a": 0,
+    "c1_b": 0,
+    "c1_c": 0,
+    "c1_d": 0,
+    "c1_post_product_lo": 397902520,
+    "c1_post_a": 0,
+    "c1_post_b": 0,
+    "c1_post_c": 0,
+    "c1_post_d": 0,
+    "magic1": 63954,
+    "c2_pre_total": 611,
+    "c2_prod_nz_n": 611,
+    "c2_zero_nz_n": 611,
+    "c2_product_lo": 397902520,
+    "c2_a": 4,
+    "c2_b": 8,
+    "c2_c": 4,
+    "c2_d": 8,
+    "c2_last_w0": 0,
+    "c2_zero_n": 611,
+    "c2_post_prod_lo": 397902520,
+    "c2_post_a": 4,
+    "c2_post_b": 8,
+    "c2_post_c": 4,
+    "c2_post_d": 8,
+    "magic2": 63955,
+    "ng_total": 611,
+    "ng_fail": 0,
+    "ng_null_any_n": 0,
+    "ng_p114_nz_n": 0,
+    "ng_prod_lo": 397902520,
+    "ng_3e8_lo": 384155448,
+    "ng_468_lo": 397904016,
+    "ng_900_lo": 394746168,
+    "ng_p114_last": 0,
+    "ng_3e8_zero_n": 0,
+    "ng_468_zero_n": 0,
+    "ng_900_zero_n": 0,
+    "_pad3": 0,
+    "ce1_total": 611,
+    "ce1_last": 0,
+    "ce2_total": 611,
+    "ce2_zero_n": 611,
+    "ce2_last": 0,
+    "magic4": 63957,
+    "fentry_target_total": 611,
+    "fentry_flags_u32": 16843009,
+    "fentry_product_lo": 0,
+    "fentry_ctx40_u64": 1103823438081,
+    "call80b_total": 3762,
+    "magic5": 63958,
+    "pas_pre_n": 2444,
+    "pas_pass_n": 2444,
+    "pas_fail_n": 0,
+    "pas_ff_seen": 0,
+    "pas_last_pass_w26": 1368064,
+    "pas_ff_addr": 18807834880,
+    "pas_ff_w26": 1368064,
+    "pas_ff_size": 4194304,
+    "pas_ff_flagidx": 3
+   },
+   "magic_bad": [],
+   "cave_installed": true,
+   "call1": {
+    "pre_total": 611,
+    "prod_nz_n": 611,
+    "last_w0": 0,
+    "product_lo": 397902520,
+    "args": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "post_product_lo": 397902520,
+    "post_args": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "post_present": true,
+    "args_changed": false,
+    "product_same": true,
+    "fail_reason": "pass_zero",
+    "post_fail_reason": "pass_zero"
+   },
+   "call2": {
+    "pre_total": 611,
+    "prod_nz_n": 611,
+    "zero_nz_n": 611,
+    "product_lo": 397902520,
+    "args": [
+     4,
+     8,
+     4,
+     8
+    ],
+    "last_w0": 0,
+    "zero_n": 611,
+    "post_product_lo": 397902520,
+    "post_args": [
+     4,
+     8,
+     4,
+     8
+    ],
+    "post_present": true,
+    "args_changed": false,
+    "product_same": true,
+    "fail_reason": "pass_pairs_eq",
+    "post_fail_reason": "pass_pairs_eq"
+   },
+   "nullgate": {
+    "total": 611,
+    "fail": 0,
+    "null_any": 0,
+    "p114_nz": 0,
+    "last_prod": 397902520,
+    "last_3e8": 384155448,
+    "last_468": 397904016,
+    "last_900": 394746168,
+    "last_p114": 0,
+    "zero_3e8": 0,
+    "zero_468": 0,
+    "zero_900": 0,
+    "zero": {
+     "prod": null,
+     "c3e8": 0,
+     "c468": 0,
+     "c900": 0
+    },
+    "nz_3e8": 611,
+    "nz_468": 611,
+    "nz_900": 611,
+    "pass_est": 611,
+    "null_fields_zero": [],
+    "dominant_zero": null
+   },
+   "cee6c0": {
+    "ce1_total": 611,
+    "ce1_last": 0,
+    "ce2_total": 611,
+    "ce2_zero_n": 611,
+    "ce2_last": 0
+   },
+   "fentry_split": {
+    "fentry": 611,
+    "call80b": 3762,
+    "fentry_flags_u32": 16843009,
+    "fentry_product_lo": 0,
+    "fentry_ctx40_u64": 1103823438081,
+    "fentry_ctx40_bytes": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0
+    ],
+    "frames_est": 4373,
+    "fentry_frac": 0.13972101532128972
+   },
+   "pas": {
+    "pre_n": 2444,
+    "pass_n": 2444,
+    "fail_n": 0,
+    "ff_seen": false,
+    "last_pass_w26": 1368064,
+    "ff_addr": 18807834880,
+    "ff_w26": 1368064,
+    "ff_size": 4194304,
+    "ff_flagidx": 3,
+    "ff_w26_hex": "0x14e000",
+    "ff_w26_pred": "通过值 4096*334 (1,368,064)",
+    "last_pass_w26_hex": "0x14e000",
+    "ff_reason": "unknown",
+    "pass_frames_est_w2_4": 611,
+    "fail_frames_est_w2_4": 0,
+    "active": true
+   },
+   "codes": [
+    "A0_EFFECTIVE",
+    "PAS_PASS",
+    "CALL2_PASS_ON_PRODUCT",
+    "NULLGATE_PASS"
+   ],
+   "notes": {
+    "A0_EFFECTIVE": "fentry=611（≈893 区间）→ A0 后 846 帧过 PAS 门",
+    "PAS_PASS": "PAS 门 2444 次全 pass；last_pass_w26=0x14e000",
+    "CALL2_PASS_ON_PRODUCT": "c2_zero_nz_n=611/c2_prod_nz_n=611",
+    "NULLGATE_PASS": "null 门全过（ng_total=611）"
+   },
+   "first_unreached": "CHAIN_CEE6C0_PASSED",
+   "all_zero": false
+  },
+  "verdict": {
+   "codes": [
+    "A0_EFFECTIVE",
+    "PAS_PASS",
+    "CALL2_PASS_ON_PRODUCT",
+    "NULLGATE_PASS"
+   ],
+   "notes": {
+    "A0_EFFECTIVE": "fentry=611（≈893 区间）→ A0 后 846 帧过 PAS 门",
+    "PAS_PASS": "PAS 门 2444 次全 pass；last_pass_w26=0x14e000",
+    "CALL2_PASS_ON_PRODUCT": "c2_zero_nz_n=611/c2_prod_nz_n=611",
+    "NULLGATE_PASS": "null 门全过（ng_total=611）"
+   },
+   "first_unreached": "CHAIN_CEE6C0_PASSED"
+  }
+ },
+ "b2": {
+  "version": "v9.3b-2",
+  "mode": "60p",
+  "probe_hash": "489ac8b321fddde6d47988313f712457fbb7c50fa615b3efad04b9e70cd16eae",
+  "read_range": [
+   95360,
+   95616
+  ],
+  "raw_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "cave": {
+   "installed": false,
+   "live_len": 376
+  },
+  "analysis": {
+   "fields": {
+    "magic0": 0,
+    "sdm_total": 0,
+    "sdm_ptr_lo": 0,
+    "sdm_esm": 0,
+    "sdm_id": 0,
+    "sdm_8a": 0,
+    "sdm_8e": 0,
+    "sdm_win_w": 0,
+    "sdm_win_h": 0,
+    "sdm_out1_5": 0,
+    "sdm_out1_6": 0,
+    "sdm_out2_6": 0,
+    "sdm23_n": 0,
+    "sdm10_n": 0,
+    "magic1": 0,
+    "pblm_cons_total": 0,
+    "pblm_cons_zero_n": 0,
+    "pblm_cons_mismatch_n": 0,
+    "pblm_range_n": 0,
+    "pblm_range_w26": 0,
+    "pblm_range_w22": 0,
+    "pblm_range_w23": 0,
+    "pblm_range_w28": 0
+   },
+   "magic_bad": [],
+   "cave_installed": false,
+   "sdm": {
+    "total": 0,
+    "ptr": 0,
+    "ptr_lo": 0,
+    "esm": 0,
+    "id_last": 0,
+    "id_from_ptr": null,
+    "id_consistent": null,
+    "b8a": 0,
+    "b8e": 0,
+    "win_w": 0,
+    "win_h": 0,
+    "window_wh": [
+     0,
+     0
+    ],
+    "out1_5": 0,
+    "out1_6": 0,
+    "out2_6": 0,
+    "out_tuple": [
+     0,
+     0,
+     0
+    ],
+    "out_profile": "other",
+    "sdm23_n": 0,
+    "sdm10_n": 0,
+    "other_n": 0,
+    "window_expected_h": null,
+    "window_h_ok": null
+   },
+   "pblm": {
+    "cons_total": 0,
+    "cons_zero_n": 0,
+    "cons_mismatch_n": 0,
+    "cons_pass_n": 0,
+    "range": {
+     "n": 0,
+     "w26": 0,
+     "w22": 0,
+     "w23": 0,
+     "w28": 0,
+     "a0_expected": {
+      "w26": 1516,
+      "w22": 505,
+      "w23": 334,
+      "w28": 167
+     },
+     "t0_stock_expected": {
+      "w23": 6064,
+      "w28": 3032
+     },
+     "matches_a0_exp": false,
+     "matches_t0_stock_exp": false
+    }
+   },
+   "codes": [
+    "PROBE_BLIND"
+   ],
+   "notes": {
+    "PROBE_BLIND": "cave 未安装或 magic 不符：[]"
+   },
+   "all_zero": true
+  },
+  "verdict": {
+   "codes": [
+    "PROBE_BLIND"
+   ],
+   "notes": {
+    "PROBE_BLIND": "cave 未安装或 magic 不符：[]"
+   }
+  }
+ },
+ "verdict": {
+  "questions": {
+   "q1_fentry_893": {
+    "fentry": 611,
+    "call80b": 3762,
+    "frames_est": 4373,
+    "a0_effective": true,
+    "answer": "是：fentry=611≈893（A0 生效）"
+   },
+   "q2_first_fail": {
+    "pre_n": 2444,
+    "pass_n": 2444,
+    "fail_n": 0,
+    "ff_w26": 1368064,
+    "ff_w26_hex": "0x14e000",
+    "ff_addr": 18807834880,
+    "ff_size": 4194304,
+    "ff_flagidx": 3,
+    "ff_reason": "unknown",
+    "ff_w26_pred": "通过值 4096*334 (1,368,064)",
+    "last_pass_w26": 1368064,
+    "active": true,
+    "answer": "无首败：2444 次全 pass；last_pass_w26=0x14e000"
+   },
+   "q3_sdm_frames": {
+    "total": 0,
+    "sdm23_n": 0,
+    "sdm10_n": 0,
+    "other_n": 0,
+    "id_last": 0,
+    "id_from_ptr": null,
+    "esm": 0,
+    "b8a": 0,
+    "b8e": 0,
+    "window_wh": [
+     0,
+     0
+    ],
+    "window_h_ok": null,
+    "out_tuple": [
+     0,
+     0,
+     0
+    ],
+    "out_profile": "other",
+    "answer": "未采到 SDM（sdm_total=0）"
+   },
+   "q4_pblm_range": {
+    "cons_total": 0,
+    "cons_pass_n": 0,
+    "cons_zero_n": 0,
+    "cons_mismatch_n": 0,
+    "range_n": 0,
+    "range_w26": 0,
+    "range_w22": 0,
+    "range_w23": 0,
+    "range_w28": 0,
+    "matches_a0_exp": false,
+    "matches_t0_stock_exp": false,
+    "answer": "否：range 0x10A 未出现；一致性门 total=0 pass=0 zero=0 mismatch=0",
+    "sdm10_n": 0,
+    "on_846_frames_est": false
+   },
+   "q5_a0_not_effective": {
+    "answer": "A0 生效：fentry=611≈893；无需定位未生效项"
+   }
+  },
+  "codes": [
+   "B2_NOT_INSTALLED",
+   "A0_EFFECTIVE",
+   "PAS_PASS",
+   "CALL2_PASS_ON_PRODUCT",
+   "NULLGATE_PASS"
+  ],
+  "notes": {
+   "A0_EFFECTIVE": "fentry=611（≈893 区间）→ A0 后 846 帧过 PAS 门",
+   "PAS_PASS": "PAS 门 2444 次全 pass；last_pass_w26=0x14e000",
+   "CALL2_PASS_ON_PRODUCT": "c2_zero_nz_n=611/c2_prod_nz_n=611",
+   "NULLGATE_PASS": "null 门全过（ng_total=611）"
+  },
+  "first_unreached": "CHAIN_CEE6C0_PASSED"
+ },
+ "hooks": {
+  "b1": {
+   "0x89e864": "0x17dd8ee7",
+   "0x89e8dc": "0x17dd8ed2",
+   "0xcef050": "0x17cc4d06",
+   "0xcef058": "0x17cc4d19",
+   "0xcef07c": "0x17cc4d1e",
+   "0xcef084": "0x17cc4d30",
+   "0xcef134": "0x17cc4d1b",
+   "0xcef18c": "0x17cc4d3a",
+   "0xcef1bc": "0x17cc4d38",
+   "0x89d340": "0x91010260",
+   "0x89ed30": "0x17dd8e69"
+  },
+  "b2": {
+   "0x89b73c": "0xf940da79",
+   "0x7f1bf8": "0x794173e0",
+   "0x7f1c3c": "0x528015e2",
+   "0x7f1c24": "0x528016e2",
+   "0x7f1d08": "0x52802142"
+  }
+ },
+ "timestamp": "2026-12-15T11:33:13"
+}

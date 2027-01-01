@@ -1,0 +1,150 @@
+{
+ "file": "P1074915.MP4",
+ "size": 45444871,
+ "ftyp": {
+  "major": "mp42",
+  "minor": 1,
+  "compatible": [
+   "mp42",
+   "avc1"
+  ]
+ },
+ "mvhd": {
+  "timescale": 180000,
+  "duration": 2252250,
+  "seconds": 12.512
+ },
+ "tracks": [
+  {
+   "tkhd": {
+    "track_id": 1,
+    "width": 1920.0,
+    "height": 1080.0
+   },
+   "mdhd": {
+    "timescale": 180000,
+    "duration": 2252250,
+    "seconds": 12.512,
+    "language": "und"
+   },
+   "hdlr": {
+    "handler": "vide",
+    "name": ""
+   },
+   "stsd": [
+    {
+     "format": "avc1",
+     "size": 313,
+     "width": 1920,
+     "height": 1080,
+     "depth": 24,
+     "avcC": {
+      "configurationVersion": 1,
+      "profile": 100,
+      "compat": 0,
+      "level": 42,
+      "lengthSize": 4,
+      "numSPS": 1
+     },
+     "colr": "6e636c7800010001000100"
+    }
+   ],
+   "stts": {
+    "entries": [
+     [
+      750,
+      3003
+     ]
+    ],
+    "sample_count": 750
+   },
+   "stsz": {
+    "sample_size": 0,
+    "count": 750,
+    "total_bytes": 42757883,
+    "min": 948,
+    "max": 316690
+   },
+   "stco": {
+    "chunks": 25,
+    "first": [
+     2490880,
+     3512716,
+     5161910
+    ],
+    "last": [
+     43751204
+    ]
+   },
+   "stss": {
+    "sync_samples": 25
+   }
+  },
+  {
+   "tkhd": {
+    "track_id": 2,
+    "width": 0.0,
+    "height": 0.0
+   },
+   "mdhd": {
+    "timescale": 48000,
+    "duration": 603136,
+    "seconds": 12.565,
+    "language": "und"
+   },
+   "hdlr": {
+    "handler": "soun",
+    "name": ""
+   },
+   "stsd": [
+    {
+     "format": "mp4a",
+     "size": 75,
+     "channels": 2,
+     "sample_size": 16,
+     "sample_rate": 48000,
+     "esds": {
+      "es_id": 0,
+      "objectTypeIndication": 64,
+      "streamType": 5,
+      "bufferSize": 1536,
+      "maxBitrate": 128000,
+      "avgBitrate": 128000,
+      "AudioSpecificConfig": "1190",
+      "AOT": 2,
+      "freq_index": 3,
+      "channels": 2
+     }
+    }
+   ],
+   "stts": {
+    "entries": [
+     [
+      589,
+      1024
+     ]
+    ],
+    "sample_count": 589
+   },
+   "stsz": {
+    "sample_size": 0,
+    "count": 589,
+    "total_bytes": 196108,
+    "min": 265,
+    "max": 458
+   },
+   "stco": {
+    "chunks": 25,
+    "first": [
+     3505420,
+     5154308,
+     6983097
+    ],
+    "last": [
+     45436501
+    ]
+   },
+   "stss": null
+  }
+ ]
+}

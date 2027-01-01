@@ -1,0 +1,258 @@
+rid,module,offset,topic
+VAV-0004,pb3,0x12f020,VclAVInputManager.ctor
+VAV-0005,pb3,0x132f10,VclAVInputManager.D1
+VAV-0006,pb3,0x132fa0,VclAVInputManager.D0
+VAV-0007,pb3,0x3cc1c0,VclAVInputManager.slot16
+VAV-0008,pb3,0x3cc200,VclAVInputManager.slot17
+VAV-0009,pb3,0x3cc240,VclAVInputManager.slot18
+VAV-0010,pb3,0x3cc280,VclAVInputManager.slot19
+VAV-0013,pb3,0x133360,VclAVInputManagerRec.ctor
+VAV-0014,pb3,0x133020,VclAVInputManagerRec.D0
+VAV-0016,pb3,0x1359d0,VclAVInputManagerTranscode.ctor
+VAV-0017,pb3,0x136c80,VclAVInputManagerTranscode.D0
+VAV-0019,pb3,0x137210,VclAVInputManagerTransmit.ctor
+VAV-0020,pb3,0x136ec0,VclAVInputManagerTransmit.D0
+VAV-0026,pb3,0x3cc2c0,candidateA.slot4
+VAV-0029,pb3,0x3cc370,candidateB.slot4
+VAV-0032,pb3,0x12fd20,factory.main
+VAV-0033,pb3,0x130260,factory.backup
+VAV-0034,pb3,0x1355b0,factory.9instances
+VAV-0035,pb3,0x135540,reported_factory_0x11F54B540
+VAV-0038,pb3,0x3cf3a0,VclDirector.slot75
+VAV-0039,pb3,0x3cf1d0,VclDirector.slot76
+VAV-0040,pb3,0x3cf280,VclDirector.slot77
+VAV-0041,pb3,0x3cf540,VclDirector.slot78
+VAV-0042,pb3,0x3cf4a0,VclDirector.slot79
+VAV-0043,pb3,0x3cf410,VclDirector.slot80
+VAV-0046,pb3,0x15dd40,VclDirectorDecMov.slot75
+VAV-0047,pb3,0x15dd50,VclDirectorDecMov.slot76
+VAV-0048,pb3,0x15dd90,VclDirectorDecMov.slot77
+VAV-0049,pb3,0x15dd60,VclDirectorDecMov.slot78
+VAV-0050,pb3,0x15ddb0,VclDirectorDecMov.slot79
+VAV-0051,pb3,0x15dd70,VclDirectorDecMov.slot80
+VAV-0052,pb3,0x15aa40,VclDirector.noop_helpers
+VAV-0052,pb3,0x15aa50,VclDirector.noop_helpers
+VCL2-0005,pb3,0x225fa0,FUNC_StcRingBufferManager.ctor
+VCL2-0006,pb3,0x226110,FUNC_StcRingBufferManager.ctor#2
+VCL2-0008,pb3,0x3d43d0,VT_StcRingBufferManager#slot00
+VCL2-0009,pb3,0x225f40,VT_StcRingBufferManager#slot01
+VCL2-0010,pb3,0x225f80,VT_StcRingBufferManager#slot02
+VCL2-0011,pb3,0x24ff20,VT_StcRingBufferManager#slot03
+VCL2-0012,pb3,0x24ff90,VT_StcRingBufferManager#slot04
+VCL2-0013,pb3,0x250000,VT_StcRingBufferManager#slot05
+VCL2-0014,pb3,0x250070,VT_StcRingBufferManager#slot06
+VCL2-0015,pb3,0x24fdf0,VT_StcRingBufferManager#slot07
+VCL2-0016,pb3,0x2500e0,VT_StcRingBufferManager#slot08
+VCL2-0017,pb3,0x250130,VT_StcRingBufferManager#slot09
+VCL2-0018,pb3,0x24fd90,VT_StcRingBufferManager#slot10
+VCL2-0019,pb3,0x24fda0,VT_StcRingBufferManager#slot11
+VCL2-0020,pb3,0x24fdb0,VT_StcRingBufferManager#slot12
+VCL2-0021,pb3,0x24fdc0,VT_StcRingBufferManager#slot13
+VCL2-0022,pb3,0x24fdd0,VT_StcRingBufferManager#slot14
+VCL2-0023,pb3,0x250180,VT_StcRingBufferManager#slot15
+VCL2-0024,pb3,0x2501d0,VT_StcRingBufferManager#slot16
+VCL2-0025,pb3,0x250240,VT_StcRingBufferManager#slot17
+VCL2-0026,pb3,0x2502b0,VT_StcRingBufferManager#slot18
+VCL2-0030,pb3,0x18f570,FUNC_VclVideoEncodeManager.ctor
+VCL2-0031,pb3,0x18f6d0,VT_VclVideoEncodeManager#slot0
+VCL2-0032,pb3,0x18f740,VT_VclVideoEncodeManager#slot1
+VCL2-0034,pb3,0x15b560,FUNC_VclDirector.ctor
+VCL2-0036,pb3,0x15b900,VT_VclDirector#slot00
+VCL2-0037,pb3,0x15b940,VT_VclDirector#slot01
+VCL2-0038,pb3,0x3cf000,VT_VclDirector#slot02
+VCL2-0039,pb3,0x3cf3b0,VT_VclDirector#slot03
+VCL2-0040,pb3,0x3cf5d0,VT_VclDirector#slot04
+VCL2-0041,pb3,0x3cd4c0,VT_VclDirector#slot05
+VCL2-0042,pb3,0x3cf150,VT_VclDirector#slot08
+VCL2-0043,pb3,0x3cf6a0,VT_VclDirector#slot09
+VCL2-0044,pb3,0x3ceee0,VT_VclDirector#slot10
+VCL2-0045,pb3,0x3cd2b0,VT_VclDirector#slot18
+VCL2-0046,pb3,0x3cd430,VT_VclDirector#slot19
+VCL2-0047,pb3,0x3cef60,VT_VclDirector#slot20
+VCL2-0048,pb3,0x3cd330,VT_VclDirector#slot21
+VCL2-0049,pb3,0x3cf320,VT_VclDirector#slot22
+VCL2-0050,pb3,0x3cd3b0,VT_VclDirector#slot24
+VCL2-0051,pb3,0x3cdb50,VT_VclDirector#slot73
+VCL2-0052,pb3,0x3ce450,VT_VclDirector#slot74
+VCL2-0053,pb3,0x3cf3a0,VT_VclDirector#slot75..80
+VCL2-0053,pb3,0x3cf1d0,VT_VclDirector#slot75..80
+VCL2-0053,pb3,0x3cf280,VT_VclDirector#slot75..80
+VCL2-0053,pb3,0x3cf540,VT_VclDirector#slot75..80
+VCL2-0053,pb3,0x3cf4a0,VT_VclDirector#slot75..80
+VCL2-0053,pb3,0x3cf410,VT_VclDirector#slot75..80
+VCL2-0065,pb3,0x3cc460,VT_VclAVInputManager#slot examples
+VCL2-0065,pb3,0x3cc0f0,VT_VclAVInputManager#slot examples
+VCL2-0065,pb3,0x3cc2c0,VT_VclAVInputManager#slot examples
+VCLVT-0024,pb3,0x180530,BRIEF_ADDR_VclRingBuffer.ctor
+VCLVT-0030,pb3,0x1804f0,VT_VclRingBuffer#slot0
+VCLVT-0031,pb3,0x180500,VT_VclRingBuffer#slot1
+VCLVT-0040,pb3,0x163350,CORE:VclDirectorDecMov#slot02
+VCLVT-0042,pb3,0x1cdd50,CORE:StcCodecIfDecMovVcl#slot03
+VCLVT-0043,pb3,0x1ccb80,CORE:StcCodecIfDecMovVcl#slot07
+VCLVT-0045,pb3,0x1d5890,CORE:StcCodecIfEncMovVcl#slot03
+MF4-0027,app,0x54f950,quality code→RecMode
+MF4-0028,app,0x54f950,quality code→RecMode
+MF4-0035,app,0x54f950,quality code→RecMode
+MF4-0036,app,0x54f950,quality code→RecMode
+MF4-0043,app,0x54f950,quality code→RecMode
+MF4-0044,app,0x54f950,quality code→RecMode
+DEEP-05-0017,app,0x83bcc0,查容器和行key
+MF4-0001,app,0x83bcc0,查容器和行key
+MF4-0008,app,0x83bcc0,查容器和行key
+MF4-0009,app,0x83bcc0,查容器和行key
+MF4-0010,app,0x83bcc0,查容器和行key
+MED-0035,app,0x83bcc0,查容器和行key
+MED-0036,app,0x83bcc0,查容器和行key
+DEEP-05-0018,app,0x83ccf0,T0 getter及默认值
+MED-0035,app,0x83ccf0,T0 getter及默认值
+MF4-0037,app,0x83ccf0,T0 getter及默认值
+MF4-0038,app,0x83ccf0,T0 getter及默认值
+DEEP-05-0012,app,0x83cd20,T1 getter候选
+DEEP-05-0019,app,0x83cf10,T1b字段索引位置
+DEEP-05-0014,app,0x83cf10,T1b字段索引位置
+DEEP-05-0015,app,0x83c560,辅助表
+DEEP-05-0015,app,0x83cb54,辅助表2
+DEEP-05-0013,app,0x83cc34,T4
+DEEP-05-0013,app,0x83cccc,T3
+DEEP-05-0013,app,0x83cf28,T2
+MF4-0025,app,0x149fc0,RCP名字消费者
+MF4-0044,app,0x149fc0,RCP名字消费者
+VID-0004,app,0x149fc0,RCP名字消费者
+VID-0011,app,0x141050,参数分派
+VID2-0017,app,0x141050,参数分派
+VID-0017,app,0x141000,ABC物化
+VID2-0015,app,0x141000,ABC物化
+VID-0032,app,0x151270,码率预算
+VID-0035,app,0x151270,码率预算
+VID2-0074,app,0x151270,码率预算
+VID2-0082,app,0x151270,码率预算
+VID2-0075,app,0x151390,参数校验
+VID2-0068,app,0x150aa0,编码上下文
+VID2-0071,app,0x1519c0,预算来源
+VID2-0072,app,0x151a70,flag来源
+VID-0044,app,0xfd68fc,RCM 快照输出
+VID-0049,app,0xfd68fc,RCM 快照输出
+MED-0075,app,0x97e190,裁剪结构读者
+MED-0076,app,0x97e190,裁剪结构读者
+MED-0077,app,0x98b440,几何提交候选
+FMT-0015,app,0x101d5e0,VIF格式构造
+FMT-0016,app,0x101d5e0,VIF格式构造
+FMT-0023,app,0x101d5e0,VIF格式构造
+FMT-0024,app,0x101d5e0,VIF格式构造
+FMT-0016,app,0x105d2f0,矩形寄存器
+MED-0061,app,0x105e0b0,显示位置
+FMT-0008,app,0x105e0b0,显示位置
+FMT-0017,app,0x105cc00,输入几何与行跨度
+FMT-0018,app,0x105cc00,输入几何与行跨度
+MED-0078,app,0x1067410,层扩展字段
+MED-0078,app,0x105cb00,层数据格式
+AUDMAP-0070,app,0x3d7e20,AVIO 控制寄存器打印
+AUDMAP-0070,app,0x3d7848,AVIO 读取
+MED-0101,app,0x3dbe20,AVIO通道
+AUD2-0007,app,0x3dbe20,AVIO通道
+AUD2-0008,app,0x3dbe20,AVIO通道
+AAC-0054,app,0x3dbe20,AVIO通道
+AAC-0056,app,0x9abdd0,AUD_IN任务入口
+MED-0026,app,0x9abdd0,AUD_IN任务入口
+MED-0117,app,0x9abdd0,AUD_IN任务入口
+MED-0027,app,0x9af8a0,AUD_OUT任务入口
+MED-0117,app,0x9af8a0,AUD_OUT任务入口
+AAC-0035,app,0x3dff00,Codec初始化两档分支
+AAC-0047,app,0x3dff00,Codec初始化两档分支
+CPLL-0009,app,0x3dff00,Codec初始化两档分支
+CPLL-0016,app,0x3dff00,Codec初始化两档分支
+AUDMAP-0051,app,0x3dff00,Codec初始化两档分支
+CODEC-0213,app,0x3dff00,Codec初始化两档分支
+MED-1004,app,0x3e21fc,Codec寄存器读回层
+MED-1056,app,0x3e21fc,Codec寄存器读回层
+CODEC-0209,app,0x3e21fc,Codec寄存器读回层
+CODEC-0210,app,0x3e21fc,Codec寄存器读回层
+MED-1051,app,0x3e0170,EQ初始化
+AUD2-0232,app,0x3e0170,EQ初始化
+MED-1052,app,0x3e1120,ROUTE1写入
+MED-1053,app,0x3e0620,0x400寄存器组
+MED-1054,app,0x748cf0,音量输出
+MED4-0012,app,0x748cf0,音量输出
+MED-1055,app,0x3e1820,模拟音量与DRC
+MED-0105,app,0x748540,音频芯片控制帧
+AUDMAP-0041,app,0x748540,音频芯片控制帧
+MED-0105,app,0x7486b0,音频芯片读取
+AUDMAP-0043,app,0x7f3d50,IOS音频传输
+AUDMAP-0043,app,0x1005370,IOS设备选择
+HW-0728,app,0x100dff0,MONI builder
+HW-0729,app,0x1089190,MONI HAL Set_Area
+HW-0730,app,0x1094260,MONI Set_Area wrapper
+HW-0731,app,0xac54e0,MONI Set_MONI_Area
+HW-0737,app,0x105cc00,DISP Set_Input_Size
+HW-0738,app,0x105cb00,DISP Set_Input_Data_Transfer
+HW-0739,app,0x105d250,DISP IM_DISP_Set_Addr
+HW-0740,app,0x1060970,DISP IM_DISP_Ctrl_Output（0x1060970）
+HW-0741,app,0x105eca0,IM_DISP_Set_Color_Bar（0x105ECA0）
+MED5-0011,app,0x3ccb60,vAUDIO_init
+MED5-0012,app,0x3d10f8,AUDIO_HeadPhoneChange(use_h_phone:%d)
+MED5-0013,app,0x3d11cc,AUDIO_HeadPhoneSetVolume(volume:%d)
+MED5-0014,app,0x3d0e10,AUDIO_MicSocket_Set(type:%d)
+MED5-0016,app,0x3d0d50,AVIO_AUDIO_SetAutoGainControl(enable:%d)
+MED5-0017,app,0x3d0e10,AVIO_AUDIO_SetExtMicType(type:%d)
+MED5-0018,app,0x3d0650,AVIO_AUDIO_SetHFRMovieControl(enable:%d)
+MED5-0019,app,0x3d07e0,AVIO_AUDIO_SetHdmiAudioOut(fs:%d bit:%d ch:%d)
+MED5-0020,app,0x3d0850,AVIO_AUDIO_SetHdmiSoundOutput(on:%d)
+MED5-0021,app,0x3d0650,AVIO_AUDIO_SetInputfromDMS(enable:%d)
+MED5-0022,app,0x3d0600,AVIO_AUDIO_SetInputfromXLR(enable:%d)
+MED5-0023,app,0x3d05c0,AVIO_AUDIO_SetLensNoiseCancelEnable(enable:%d)
+MED5-0024,app,0x3d154c,AVIO_AUDIO_SetMicButtonLED
+MED5-0025,app,0x3d0960,AVIO_AUDIO_SetNoSoundHdmi(on:%d)
+MED5-0028,app,0x3d09d0,AVIO_AUDIO_SetSoundOnRecEnable(enable:%d)
+MED5-0029,app,0x3d0f00,AVIO_AUDIO_SetWindCutMode(use_ext_mic:%d windcut:%d)
+MED5-0030,app,0x3d0c80,AVIO_AUDIO_SetRec4ch
+MED5-0031,app,0x3d0a90,AVIO_AUDIO_SetHeadphone_out
+MED5-0032,app,0x3d11cc,AVIO_AUDIO_SuspendRecMuteOff
+MED5-0033,app,0x3e4e70,"AVIO_AUDIO_SetMicLevel(type:%d,level:%d)"
+MED5-0034,app,0x3e5bbc,AVIO_AUDIO_MicLevel_Set_MonType(mon_type:%d)
+MED5-0035,app,0x3e70b0,"AVIO_AUDIO_mon_out_start(SampleFreq:%d, BitDepth:%d, out_ch_"
+AUD2-0236,app,0x3d07e0,"AVIO_AUDIO_GetInputDataByte(sample,bitdepth)"
+AUD2-0237,app,0x3d0850,"AVIO_AUDIO_SetHdmiAudioOut(fs,bit,ch)"
+AUD2-0238,app,0x3e76e0,"AVIO_AUDIO_Rec_Init(SampleFreq,BitDepth,FilMode,FadeIn) 是录音链"
+AUD2-0239,app,0x3e795c,AVIO_AUDIO_Play_Init 经 0x11CE20690→0x11CE22660 进入回放路径
+AAC-0005,pb3,0x14b070,输入帧长度
+AAC-0008,pb3,0x14b070,输入帧长度
+AUDMAP-0062,pb3,0x14b070,输入帧长度
+AAC-0010,pb3,0x14b180,输出帧长度
+AAC-0011,pb3,0x14b180,输出帧长度
+AAC-0012,pb3,0x14b180,输出帧长度
+MED-0112,pb3,0x14b180,输出帧长度
+AAC-0018,pb3,0x14b260,音频编码间隔
+AAC-0049,pb3,0x14ad10,音频码率
+AAC-0050,pb3,0x14ad10,音频码率
+AAC-0051,pb3,0x14af30,音频采样率
+AAC-0051,pb3,0x14afe0,音频采样率包装
+AAC-0055,pb3,0x148180,音频初始化结构赋值
+AAC-0024,pb3,0x148180,音频初始化结构赋值
+AAC-0033,pb3,0x147a20,音频PTS
+AAC-0021,pb3,0x147a20,音频PTS
+AAC-0014,pb3,0x1877e8,帧长调用点
+AAC-0015,pb3,0x1877e8,帧长调用点
+AAC-0013,pb3,0x1336f4,输入长度调用点
+VID-0068,pb3,0x1e6970,逐帧头消费
+VID2-0135,pb3,0x1e6970,逐帧头消费
+VID-0059,pb3,0x180530,码流环构造
+VCLF-0009,pb3,0x180530,码流环构造
+VID-0061,pb3,0x180580,读指针
+VCLF-0009,pb3,0x180580,读指针
+VID-0060,pb3,0x1805f0,写指针
+VCLF-0009,pb3,0x1805f0,写指针
+VID-0062,pb3,0x176680,三个环形缓冲
+VID-0070,pb3,0x176680,三个环形缓冲
+VCLF-0013,pb3,0x1e1270,逐帧头
+VID-0067,pb3,0x1e1270,逐帧头
+VCLF-0006,pb3,0x3cd2b0,changeRate
+VCLF-0007,pb3,0x3cef60,insertIDR
+VID2-0133,pb3,0x1862b0,封装参数
+MISC-0064,pb1,0x1c590,字体消费者
+MISC-0066,pb1,0x1c660,字体消费者
+MED-0119,rtos,0x12320,任务迭代点
+AUD2-0014,rtos,0x12320,任务迭代点
+AUD2-0015,rtos,0x12320,任务迭代点
+AAC-0055,pb3,0x14b480,声道枚举
+AAC-0055,pb3,0x14b500,量化位数
+AAC-0055,pb3,0x14b2f0,编码格式

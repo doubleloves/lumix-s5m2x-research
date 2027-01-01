@@ -1,0 +1,167 @@
+rid,test,result,detail,source
+FDLD-0018,按反编译逻辑复核字段,差异,LE24 实物与指令拼装顺序一致。c2 13171 项，tpl 2412 项，分别含 1 项哨兵。无需假设运行期字节反转。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLD-0019,按反编译逻辑复核字段,限定,0x101 的 flags 从记录首字节取，bit0/1 各占 4 B 度量。高字节 flags 属于另一种索引格式。,work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLD-0020,按反编译逻辑复核字段,差异,+0x1C 为 u16 上界，+0x1E 起 6 个 LE32 可直接用于磁盘容器，九套全部成立。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLD-0021,按反编译逻辑复核字段,吻合,0x288230 根据模式选游标，按 FA/FC/FD/FF 分支和普通模板分派。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLD-0022,按反编译逻辑复核字段,差异,0x2882C0..D4 及反编译均显示 0x102 时步长 3，否则 2。旧表条件颠倒，字节序应为 LE。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLD-0026,按反编译逻辑复核字段,限定,旧负测试所用 0x19E62 起是 FC 表而非模板体，不能由其直读结果判断编码。真实模板体从 0x2D8F4 起。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLD-0027,按反编译逻辑复核字段,限定,旧负测试所用 0x19E62 起是 FC 表而非模板体，不能由其直读结果判断编码。真实模板体从 0x2D8F4 起。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLD-0028,按头偏移核对实际表界,差异,0x19E62 是宏块表起点，432 个模板的偏移并非全偶，末项 0x7BD3 即为奇数。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLD-0029,按头偏移核对实际表界,差异,把连续 LE24 宏块偏移表按 LE16 模板长度切片，自然产生 0/1/2 字节相位差。该现象无法证明字形位打包。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLD-0032,按反编译逻辑复核字段,限定,0x49714 在 +0 首字非零时跳 0x49934，随后传递数据指针。该判断不能识别 FDL 魔数。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLF-0001,按反编译逻辑复核字段,差异,顶层 0x64/68、嵌套 0x7C/80，两者读取双字节都采用 LE16。,work/check443_1215/native/pb1/0x2881A0.c L10–29
+FDLF-0002,按反编译逻辑复核字段,吻合,0x288230 根据模式选游标，按 FA/FC/FD/FF 分支和普通模板分派。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0003,按反编译逻辑复核字段,吻合,FA 读取 v、可选数据与 LE16 程序长度。顶层游标推进该长度，实际首个非空样例 r=74。,work/check443_1215/native/pb1/0x288230.c L63–433 + work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLF-0004,按反编译逻辑复核字段,差异,FC 索引之后的偏移表采用 LE24。减去 4 字节子块头才得到嵌套可用长度。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0005,按反编译逻辑复核字段,吻合,子块首 4 字节扩展为两组边界，系数默认 0x80，位 0/1/2 分别覆盖对应字段。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0006,按反编译逻辑复核字段,吻合,FD 后读取 LE16 n，顶层剩余量减 n，位置加 n。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0007,按反编译逻辑复核字段,吻合,FF 后再次调用双字节读取器，取得扩展令牌。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0008,按反编译逻辑复核字段,吻合,0x101 使用 2 B 小端模板索引，0x102 使用 3 B。c2 和 tpl 末项为 31699 和 6241。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0009,按反编译逻辑复核字段,限定,令牌超出模板数量时转入共享路径。可见沿用点数，具体重复笔画用途留待验证。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0010,按反编译逻辑复核字段,吻合,模板首字节高低半字节给出点数和附加长度，第 2 字节为掩码，VM 长度为相邻差减 2。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0011,按反编译逻辑复核字段,吻合,第 0 点及第 5 点以后读完整坐标。第 1..4 点每点以 2 位分别控制两个坐标是否复制。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0012,按反编译逻辑复核字段,吻合,第 0 点及第 5 点以后读完整坐标。第 1..4 点每点以 2 位分别控制两个坐标是否复制。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0017,按反编译逻辑复核字段,差异,0x288D80 以每条 4 B 的 code/start 对遍历，下一项的 start 当本项 end。原表把 4 个 u16 都写进同一条 4 B 记录。,work/check443_1215/native/pb1/0x288D80.c L20–91
+FDLF-0019,按反编译逻辑复核字段,吻合,绘图调用以 face+0x88 传参，返回非零时提前退出，逐笔画累计 +0x878。,work/check443_1215/native/pb1/0x288230.c L63–433
+FDLF-0020,按反编译逻辑复核字段,吻合,头 +0x18/1A/1C 各 LE16，+0x1E..32 每 4 B 取 6 个 LE32，+0x36/38 为 4/0x101。,work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLF-0021,按反编译逻辑复核字段,吻合,c2 模板数 432、宏块数 6242，六个相对偏移 0x40/13E34/3A2/1BA07/4CCB/600F1。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLF-0022,按反编译逻辑复核字段,吻合,pb1 0x2B85D0 模板数 103、宏块数 106，上界 0xFFE7。6 个相对偏移 0x4C/234F/11C/3BB0/25D/466E。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLF-0023,按反编译逻辑复核字段,吻合,fmt 0x101 的目录首 u32 回填码位上界，下一 u32 加目录偏移为字形索引。tpl 为 0x25D+0x4AE=0x70B。,work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLF-0024,按反编译逻辑复核字段,吻合,版本 0 每段 6 B，三个 LE16 分别为首码、尾码、索引基值。c2 3711 段，tpl 196 段，均逐项连续编索引。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0025,按反编译逻辑复核字段,吻合,版本 0 每段 6 B，三个 LE16 分别为首码、尾码、索引基值。c2 3711 段，tpl 196 段，均逐项连续编索引。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0026,按反编译逻辑复核字段,差异,LE24 实物与指令拼装顺序一致。c2 13171 项，tpl 2412 项，分别含 1 项哨兵。无需假设运行期字节反转。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0027,按反编译逻辑复核字段,差异,flags 非零时度量之后还要读 2 B 长度。tpl ASCII 的非空记录均从 +7 开始 FA，起点前的 00 为长度高字节。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0028,按反编译逻辑复核字段,限定,本批目录版本均为 0。另一分支以版本 1 初始化 shift 和 mask。+0x36 的 4 是另一头字段。,work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0029,按反编译逻辑复核字段,差异,0x100/102 索引步长 4，低 3 字节是 LE24，相邻高字节为 flags。原行还混入独立 decoder_A 文本。,work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0032,按反编译逻辑复核字段,限定,blob 变化重读头。desc 索引 1 的非零值会进入检查分支，之后仍可到达 fetch。,work/check443_1215/native/pb1/0x288D80.c L20–91
+FDLF-0034,按反编译逻辑复核字段,差异,分派表 256 项，65 个空槽，191 个有效槽，54 个唯一非空入口。旧 55 计入了空指针。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0 + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLF-0036,逐项解引用 VM 函数表,限定,0x20→file 0x28B640。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0037,逐项解引用 VM 函数表,限定,0x28→file 0x28B5D0。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0038,逐项解引用 VM 函数表,限定,0x32→file 0x2895C0。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0039,逐项解引用 VM 函数表,限定,0x33→file 0x2895E0。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0040,逐项解引用 VM 函数表,限定,0x30→file 0x289600，0x31→file 0x289670。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0041,逐项解引用 VM 函数表,限定,0x58→file 0x28B000。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0042,逐项解引用 VM 函数表,限定,0x68→file 0x28AF40。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0043,逐项解引用 VM 函数表,差异,0x70→file 0x28ADE0，0x71→file 0x28ADC0。分别返回 0x8004、0x8003，入口不同。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0044,逐项解引用 VM 函数表,限定,0x80→file 0x28A370。仅核表项地址，不扩展至绘制语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin@0x5555D0
+FDLF-0045,按反编译逻辑复核字段,差异,LE24 实物与指令拼装顺序一致。c2 13171 项，tpl 2412 项，分别含 1 项哨兵。无需假设运行期字节反转。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0046,按反编译逻辑复核字段,差异,c2 实测终点 +0xC334F，距下一标记 1 B。宏块表为 LE24，原 BE24 错。实际占比 100×0xC334F/0xC3350=99.999875%。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLF-0047,按反编译逻辑复核字段,差异,tpl 末偏移 0x466E+338981=0x57293，已等于 info A。按原文再加 0x40 会重复计头。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLF-0048,按反编译逻辑复核字段,差异,按 LE24 和实际前导重新定位，95/95 ASCII 记录长度自洽，未发现须载入转换的依据。未验证最终像素。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0049,按反编译逻辑复核字段,差异,按 LE24 和实际前导重新定位，95/95 ASCII 记录长度自洽，未发现须载入转换的依据。未验证最终像素。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0050,按反编译逻辑复核字段,差异,pb1 模板笔画模板有 103 个，字符映射覆盖 2411 个字形索引。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLF-0051,按反编译逻辑复核字段,差异,flags 非零时度量之后还要读 2 B 长度。tpl ASCII 的非空记录均从 +7 开始 FA，起点前的 00 为长度高字节。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLF-0052,按反编译逻辑复核字段,差异,flags 非零时度量之后还要读 2 B 长度。tpl ASCII 的非空记录均从 +7 开始 FA，起点前的 00 为长度高字节。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLG-0001,按反编译逻辑复核字段,差异,pb1 file 0x28BF88 已存 qword 0x121176888，槽 VA 0x11F041F88。旧文目标多一位。镜像已有指针，未证明由运行期另填。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLG-0002,按反编译逻辑复核字段,吻合,既有 64 B 快照按 LE32 读得 1000/393216/1/3000/400/1/1/147456/256/0 及连续六个 10。仅核快照内容。,work/realread/20261208/fdl_scale.bin
+FDLG-0003,按反编译逻辑复核字段,限定,+4=393216=768×512。乘积无法证明属于 IPU。,work/realread/20261208/fdl_scale.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLG-0004,按反编译逻辑复核字段,限定,+0x1C=147456，满足 384²、768×192、512×288。尺寸解释不唯一。,work/realread/20261208/fdl_scale.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLG-0005,按反编译逻辑复核字段,限定,+0/+0xC/+0x10 是 1000/3000/400。VM 取首字段，零点路径初始跨度为 999。,work/realread/20261208/fdl_scale.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLG-0006,按反编译逻辑复核字段,限定,+8/+0x14/+0x18 各 1，语义待证。,work/realread/20261208/fdl_scale.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLG-0007,按反编译逻辑复核字段,限定,+0x20 为 256。仅凭值不能指定 Q8 分母。,work/realread/20261208/fdl_scale.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLG-0008,按反编译逻辑复核字段,限定,+0x28 起 6 个 LE32 均为 10，未定每档意义。,work/realread/20261208/fdl_scale.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLG-0009,按反编译逻辑复核字段,限定,静态指针值与 64 B 快照分别核对。按旧映射换算目标 0x421176888。快照自身无法确定采集场景。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/realread/20261208/fdl_scale.bin
+FDLG-0010,按头偏移核对实际表界,差异,c8 的 +0x18=454 是模板数，实际 6957 个字形索引。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLG-0011,按头偏移核对实际表界,限定,A=0x8FFFB，0x2DF360+A=0x36F35B 是字形体末端。到 0x36F3C0 的差为 101 B，不能由 0x4C 进一步确认载荷长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0012,按头偏移核对实际表界,限定,0x2DF3AC 的 455 项是模板偏移，末值 0x82D5。c8 字形表有 6958 项。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0013,按头偏移核对实际表界,差异,0x2DF73A 为宏块偏移表，c8 的宏块数为 0。模板正文由头 +0x22 指向 0x2EA9C7。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0014,按头偏移核对实际表界,差异,"旧尾址 0x2E7A0F 落在 6958 项 LE24 字形表 [0x2E583D,0x2EA9C7) 内，表中保存相对字形体的字节偏移。",work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0015,按反编译逻辑复核字段,限定,第二个标记 0x2B85D0 是可解析模板。+0x1C 为 0xFFE7 上界，+0x1E 为 0x4C 偏移，旧字号说法不成立。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0016,按反编译逻辑复核字段,差异,pb1 模板笔画模板有 103 个，字符映射覆盖 2411 个字形索引。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0017,按反编译逻辑复核字段,限定,模板偏移表在 0x2B861C，104 项，末值 0x1861。info A/B 分别 0x57293 和 0x5A。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0018,按反编译逻辑复核字段,差异,0x2B86EC 是 FC 宏块偏移表。模板体实际 0x2BA91F。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0019,按反编译逻辑复核字段,差异,"旧 0x2B9E7D 及 0x2B9F4D 均在字形偏移表 [0x2B8CDB,0x2BA91F) 内。模板体末端在 0x2BC180。",work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0020,按反编译逻辑复核字段,吻合,0x2AC560 为 FDL Font 字符串，0x1C638 存其指针。0x2AC590 为 DCW_FDLA。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0021,按反编译逻辑复核字段,限定,0x49714 在 +0 首字非零时跳 0x49934，随后传递数据指针。该判断不能识别 FDL 魔数。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0022,按反编译逻辑复核字段,差异,令 S 为两个字之和，0x49ADC 用原 S 减 360×商。结果为 S%360，非 (S>>3)%360。0..65535 全验。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0023,按反编译逻辑复核字段,吻合,0x49958 起取 +0x5C 的偏移加基址，目的 +0x10。+0x34 减该偏移后填 +0x40。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0024,按反编译逻辑复核字段,限定,0x726CC 读取两个半字，目标 +0x248/24A，未证明是字库原头。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0025,按反编译逻辑复核字段,限定,0x4B618 读取两个半字，目标栈 +0x154/156，未证明来源语义。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0026,按反编译逻辑复核字段,限定,0x49AFC 调 0x68160，0x49B04 存返回值至 +0x240。未证明是字形索引数组。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLG-0027,按头偏移核对实际表界,限定,432 个模板长度为 28..220 B，419 个偶长。旧说 148 B 上限不符。不能用 FC 表中的抽样判定字形编码。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0028,重算基址并逐字节比对历史切片,差异,模板 0 正确位置 0x2D8F4，长 28 B。旧取数位置 0x19E62 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0029,重算基址并逐字节比对历史切片,差异,模板 0 正确位置 0x2D8F4，长 28 B。旧取数位置 0x19E62 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0030,按头偏移核对实际表界,限定,模板 0 的 LE16 相邻差 28−0=28 B。不能作为码位 0 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0031,重算基址并逐字节比对历史切片,差异,模板 1 正确位置 0x2D910，长 28 B。旧取数位置 0x19E7E 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0032,重算基址并逐字节比对历史切片,差异,模板 1 正确位置 0x2D910，长 28 B。旧取数位置 0x19E7E 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0033,按头偏移核对实际表界,限定,模板 1 的 LE16 相邻差 56−28=28 B。不能作为码位 1 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0034,重算基址并逐字节比对历史切片,差异,模板 2 正确位置 0x2D92C，长 104 B。旧取数位置 0x19E9A 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0035,重算基址并逐字节比对历史切片,差异,模板 2 正确位置 0x2D92C，长 104 B。旧取数位置 0x19E9A 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0036,按头偏移核对实际表界,限定,模板 2 的 LE16 相邻差 160−56=104 B。不能作为码位 2 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0037,重算基址并逐字节比对历史切片,差异,模板 3 正确位置 0x2D994，长 40 B。旧取数位置 0x19F02 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0038,重算基址并逐字节比对历史切片,差异,模板 3 正确位置 0x2D994，长 40 B。旧取数位置 0x19F02 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0039,按头偏移核对实际表界,限定,模板 3 的 LE16 相邻差 200−160=40 B。不能作为码位 3 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0040,重算基址并逐字节比对历史切片,差异,模板 4 正确位置 0x2D9BC，长 96 B。旧取数位置 0x19F2A 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0041,重算基址并逐字节比对历史切片,差异,模板 4 正确位置 0x2D9BC，长 96 B。旧取数位置 0x19F2A 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0042,按头偏移核对实际表界,限定,模板 4 的 LE16 相邻差 296−200=96 B。不能作为码位 4 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0043,重算基址并逐字节比对历史切片,差异,模板 5 正确位置 0x2DA1C，长 40 B。旧取数位置 0x19F8A 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0044,重算基址并逐字节比对历史切片,差异,模板 5 正确位置 0x2DA1C，长 40 B。旧取数位置 0x19F8A 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0045,按头偏移核对实际表界,限定,模板 5 的 LE16 相邻差 336−296=40 B。不能作为码位 5 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0046,重算基址并逐字节比对历史切片,差异,模板 6 正确位置 0x2DA44，长 38 B。旧取数位置 0x19FB2 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0047,重算基址并逐字节比对历史切片,差异,模板 6 正确位置 0x2DA44，长 38 B。旧取数位置 0x19FB2 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0048,按头偏移核对实际表界,限定,模板 6 的 LE16 相邻差 374−336=38 B。不能作为码位 6 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0049,重算基址并逐字节比对历史切片,差异,模板 7 正确位置 0x2DA6A，长 38 B。旧取数位置 0x19FD8 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0050,重算基址并逐字节比对历史切片,差异,模板 7 正确位置 0x2DA6A，长 38 B。旧取数位置 0x19FD8 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0051,按头偏移核对实际表界,限定,模板 7 的 LE16 相邻差 412−374=38 B。不能作为码位 7 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0052,重算基址并逐字节比对历史切片,差异,模板 8 正确位置 0x2DA90，长 30 B。旧取数位置 0x19FFE 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0053,重算基址并逐字节比对历史切片,差异,模板 8 正确位置 0x2DA90，长 30 B。旧取数位置 0x19FFE 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0054,按头偏移核对实际表界,限定,模板 8 的 LE16 相邻差 442−412=30 B。不能作为码位 8 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLG-0055,重算基址并逐字节比对历史切片,差异,模板 9 正确位置 0x2DAAE，长 58 B。旧取数位置 0x1A01C 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0056,重算基址并逐字节比对历史切片,差异,模板 9 正确位置 0x2DAAE，长 58 B。旧取数位置 0x1A01C 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLG-0057,按头偏移核对实际表界,限定,模板 9 的 LE16 相邻差 500−442=58 B。不能作为码位 9 的字形长度。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLL-0001,按反编译逻辑复核字段,限定,当前载入路径在 blob 改变时重读头，取字与解释器直接使用原字节。未见该路径原地重排。,work/check443_1215/native/pb1/0x288D80.c L20–91
+FDLL-0003,按反编译逻辑复核字段,吻合,头 +0x18/1A/1C 各 LE16，+0x1E..32 每 4 B 取 6 个 LE32，+0x36/38 为 4/0x101。,work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLL-0004,按反编译逻辑复核字段,吻合,pb1 0x2B85D0 模板数 103、宏块数 106，上界 0xFFE7。6 个相对偏移 0x4C/234F/11C/3BB0/25D/466E。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLL-0005,按反编译逻辑复核字段,吻合,fmt 0x101 的目录首 u32 回填码位上界，下一 u32 加目录偏移为字形索引。tpl 为 0x25D+0x4AE=0x70B。,work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLL-0006,按反编译逻辑复核字段,吻合,两个游标模式均为 LE16。0x288208 的第二字节左移 8 位并入首字节。,work/check443_1215/native/pb1/0x2881A0.c L10–29
+FDLL-0007,按反编译逻辑复核字段,吻合,0x288018/20 两次左移得到 b0+(b1<<8)+(b2<<16)。九套 LE24 均严格递增，BE24 全部出现下降。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLL-0008,按反编译逻辑复核字段,吻合,0x28870C/714 同样拼为 LE24。c2 宏块表 6243 项，最后一项 280298 恰为宏块体长度。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLL-0009,按反编译逻辑复核字段,吻合,0x101 使用 2 B 小端模板索引，0x102 使用 3 B。c2 和 tpl 末项为 31699 和 6241。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLL-0010,按反编译逻辑复核字段,限定,记录头规则与 63233 项相符。旧证据的 0x288E90 应为 0x287E90，0x287EA0 拼装 LE16。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLL-0011,按反编译逻辑复核字段,限定,tpl 非空 ASCII 94 项均为 FA、v=0、LE16 长度 r，4+r 等于载荷字节数。0x288828..830 对正奇数 v 也加 1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLL-0012,按反编译逻辑复核字段,吻合,7 个样例 VM 长度 36/74/86/52/70/212/102。FA 前的 00 属于上一 LE16 长度高字节。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x287CB0.c L23–214
+FDLL-0013,按反编译逻辑复核字段,限定,漏读 2 B 长度可触发错位。94 个非空 ASCII 均使用 FA，无法用这组样本检验 FC 分支。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLL-0014,逐项重算码位、记录区间和内外长度,吻合,码位 0x20..0x7E 含空格 1、非空 94，全部按记录及 FA 子长度精确消费，95/95。未执行 VM。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLL-0015,按反编译逻辑复核字段,吻合,复核原 5 套并扩到 9 套。tpl 末项 338981，c2 末项 406110。LE24 全部满足连续表界约束。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLL-0016,按反编译逻辑复核字段,吻合,复核原 5 套并扩到 9 套。tpl 末项 338981，c2 末项 406110。LE24 全部满足连续表界约束。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLL-0018,按反编译逻辑复核字段,限定,0x70 调用 0x28A9F0 后返回 0x8004，0x71 则返回 0x8003。仅核调度和终止条件。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/check443_1215/native/pb1/0x28BCC0.c L23–134
+FDLL-0021,按反编译逻辑复核字段,限定,0x28BF88 确有目标地址 0x121176888。目标结构本体超出 pb1 文件，现有独立快照首值为 1000。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/realread/20261208/fdl_scale.bin
+FDLR-0003,按反编译逻辑复核字段,吻合,0x2AC560 为 FDL Font 字符串，0x1C638 存其指针。0x2AC590 为 DCW_FDLA。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0029,按反编译逻辑复核字段,限定,0x49714 在 +0 首字非零时跳 0x49934，随后传递数据指针。该判断不能识别 FDL 魔数。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0031,按反编译逻辑复核字段,差异,0x49948 比 2，CSET EQ 后加 3。所以相等取 4，否则 3，原表写反。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0032,按反编译逻辑复核字段,吻合,0x49958 起取 +0x5C 的偏移加基址，目的 +0x10。+0x34 减该偏移后填 +0x40。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0033,按反编译逻辑复核字段,吻合,0x49958 起取 +0x5C 的偏移加基址，目的 +0x10。+0x34 减该偏移后填 +0x40。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0038,按反编译逻辑复核字段,差异,令 S 为两个字之和，0x49ADC 用原 S 减 360×商。结果为 S%360，非 (S>>3)%360。0..65535 全验。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0040,按反编译逻辑复核字段,限定,0x49AFC 调 0x68160，0x49B04 存返回值至 +0x240。未证明是字形索引数组。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0053,逐字节搜索并检验前缀,吻合,"全文 8 个 FDL Font 标记，偏移 0x0, 0x19AC0, 0xDCE10, 0x123B80, 0x12B500, 0x228FF0, 0x2A6130, 0x2DF360，均 16 B 对齐。",work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLR-0054,按头偏移核对实际表界,差异,0x19AD8 的 LE16=432 是笔画模板数。cmap 实际 3711 段覆盖 13170 个字形索引。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLR-0055,按头偏移核对实际表界,限定,+0x1A 是 FC 宏块数。c2/c5/c6/c7 为 6242/9184/3672/1795，tpl 106，均满足表跨度=3×(计数+1)。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+FDLR-0056,对照相邻指令和所有目录上限,差异,0x19ADC 跨字段 LE32=0x0040FA0E，机械除 65536 得 64.976776。旧补项证据 0x0040FC67 则得 64.985947。实际 +0x1C 为 u16 码位上界 0xFA0E，+0x1E 为 u32 表偏移 0x40，无字号依据。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLR-0057,按头偏移核对实际表界,差异,0x19B00+433×2=0x19E62 对应 FC 宏块偏移表起点。模板正文位于 0x2D8F4。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLR-0058,按头偏移核对实际表界,限定,c3 和 c8 的 info A 为 0x2915C 和 0x8FFFB，分别等于以容器头为基址的字形流末偏移。未核实 B 的物理含义。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLR-0059,按头偏移核对实际表界,限定,432 个模板长度为 28..220 B，419 个偶长。旧说 148 B 上限不符。不能用 FC 表中的抽样判定字形编码。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLR-0060,按头偏移核对实际表界,差异,把连续 LE24 宏块偏移表按 LE16 模板长度切片，自然产生 0/1/2 字节相位差。该现象无法证明字形位打包。,work/sdlogic/upd_v27_plain/26_osdover.bin
+FDLR-0061,按反编译逻辑复核字段,限定,旧负测试所用 0x19E62 起是 FC 表而非模板体，不能由其直读结果判断编码。真实模板体从 0x2D8F4 起。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+FDLR-0062,按反编译逻辑复核字段,差异,"旧 0x2B9E7D 及 0x2B9F4D 均在字形偏移表 [0x2B8CDB,0x2BA91F) 内。模板体末端在 0x2BC180。",work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0063,按反编译逻辑复核字段,差异,"旧 0x2B9E7D 及 0x2B9F4D 均在字形偏移表 [0x2B8CDB,0x2BA91F) 内。模板体末端在 0x2BC180。",work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+FDLR-0064,按头偏移核对实际表界,差异,"旧尾址 0x2E7A0F 落在 6958 项 LE24 字形表 [0x2E583D,0x2EA9C7) 内，表中保存相对字形体的字节偏移。",work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0001,逐字节搜索并检验前缀,吻合,"全文 8 个 FDL Font 标记，偏移 0x0, 0x19AC0, 0xDCE10, 0x123B80, 0x12B500, 0x228FF0, 0x2A6130, 0x2DF360，均 16 B 对齐。",work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0002,逐字节搜索并检验前缀,吻合,"全文 8 个 FDL Font 标记，偏移 0x0, 0x19AC0, 0xDCE10, 0x123B80, 0x12B500, 0x228FF0, 0x2A6130, 0x2DF360，均 16 B 对齐。",work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0003,按头偏移核对实际表界,吻合,8+1 个容器中，带 info 的 c3、c8 和 tpl 表偏移 0x4C，其余 0x40。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0004,按头偏移核对实际表界,差异,+0x10..+0x17 共 8 B 全零。+0x18 起是模板和宏块数量，c2 实测 432、6242。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0005,按头偏移核对实际表界,差异,+0x18 的八个值为 0/432/0/0/444/416/25/454。它们计笔画模板。c1 模板数为零但有 699 个字形。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+OSD-0006,按头偏移核对实际表界,限定,+0x1A 是 FC 宏块数。c2/c5/c6/c7 为 6242/9184/3672/1795，tpl 106，均满足表跨度=3×(计数+1)。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+OSD-0007,对照相邻指令和所有目录上限,差异,0x19ADC 跨字段 LE32=0x0040FA0E，机械除 65536 得 64.976776。旧补项证据 0x0040FC67 则得 64.985947。实际 +0x1C 为 u16 码位上界 0xFA0E，+0x1E 为 u32 表偏移 0x40，无字号依据。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+OSD-0008,按头偏移核对实际表界,限定,+0x20 位于 +0x1E 的四字节字段内部。按 +0x1E 起连续 6 个 LE32 解出模板表、模板体、宏块表、宏块体、目录及字形体。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+OSD-0009,按头偏移核对实际表界,吻合,9 个容器 +0x38 均为 0x101，子格式 +0x36 均为 4。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0011,按头偏移核对实际表界,吻合,8 个容器的 +0x3E 均为 u16 零。,work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0012,按头偏移核对实际表界,限定,c3 和 c8 的 info A 为 0x2915C 和 0x8FFFB，分别等于以容器头为基址的字形流末偏移。未核实 B 的物理含义。,work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0013,按头偏移核对实际表界,限定,0x19B00 起 433 项 LE16，首项 0、末项 0x7BD3。索引 432 个模板，字形偏移另在相对 0xA3DB。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+OSD-0014,按头偏移核对实际表界,限定,c5 模板偏移表在 0x12B540，445 项，尾后地址 0x12B8BA。字形数 21107。,work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0015,按头偏移核对实际表界,限定,c6 模板偏移表在 0x229030，417 项，尾后地址 0x229372。字形数 6713。,work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0016,按头偏移核对实际表界,限定,c7 模板偏移表在 0x2A6170，26 项，尾后地址 0x2A61A4。字形数 11267。,work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0017,按头偏移核对实际表界,限定,c8 模板偏移表在 0x2DF3AC，455 项，尾后地址 0x2DF73A。字形数 6957。,work/sdlogic/upd_v27_plain/26_osdover.bin
+OSD-0018,重算基址并逐字节比对历史切片,差异,模板 0 正确位置 0x2D8F4，长 28 B。旧取数位置 0x19E62 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+OSD-0019,重算基址并逐字节比对历史切片,差异,模板 1 正确位置 0x2D910，长 28 B。旧取数位置 0x19E7E 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+OSD-0020,重算基址并逐字节比对历史切片,差异,模板 2 正确位置 0x2D92C，长 104 B。旧取数位置 0x19E9A 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+OSD-0021,重算基址并逐字节比对历史切片,差异,模板 3 正确位置 0x2D994，长 40 B。旧取数位置 0x19F02 落在 FC 表，原前缀可复现但归属错误。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433

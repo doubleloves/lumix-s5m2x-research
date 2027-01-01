@@ -1,0 +1,9 @@
+#!/bin/sh
+# wlan setting script
+
+mkdir /tmp/wlan_org
+cp -f /lib/firmware/wlan_org/regulatory.db* /tmp/wlan_org
+cp -fr /lib/firmware/wlan_org/wlan /tmp
+
+modprobe cfg80211
+modprobe mac80211

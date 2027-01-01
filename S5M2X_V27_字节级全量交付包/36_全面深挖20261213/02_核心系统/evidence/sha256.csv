@@ -1,0 +1,5 @@
+kind,path,sha256,size
+sha,work/compress_pr_app.bin,75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333,36160000
+sha,work/unpacked/rtos/rtos.bin,d5560d157761dd322b341dc41fae26e665b4c1d46fe3f81077273eb2f5d843d7,1726976
+sha,work/sdlogic/upd_v27_plain/01_loader1.bin,f2fd6cd3d04f30e4aa55068a76197068e06d6487853df872a63fb0b65522a7ad,131072
+sha,work/unpacked/dtb/devicetree.dtb,d7d5db723a62833f3335158bde8651d579be50b54cd7ba3604a549d909803410,26624

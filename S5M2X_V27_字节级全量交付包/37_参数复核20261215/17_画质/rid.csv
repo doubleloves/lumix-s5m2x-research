@@ -1,0 +1,554 @@
+rid,test,result,detail,source
+CNRS-0001,组件长度和指纹,吻合,36160000 B sha16=75a4946f2b762f0b,work/compress_pr_app.bin
+CNRS-0011,A64 定点反汇编,限定,"复核函数入口、模式、标志偏移。0x801C10 stp x19, x20, [sp, #-0xa0]!,0x801C30 ldr w0, [x0, #0xa74],0x801D08 ldrb w1, [x22, #0xa71]","work/compress_pr_app.bin@0x801C10,0x801C30,0x801D08"
+CNRS-0012,A64 定点反汇编,限定,尾跳到0x801C10。0x803C24 b #0x801c10,work/compress_pr_app.bin@0x803C24
+CNRS-0014,按目标基寄存器统计,限定,0x801C10..0x802AF8 目标为x19/x21的存储共93条，单独核算不含sp,work/compress_pr_app.bin@0x801C10
+CNRS-0015,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x801C64 str w0, [x19, #0xec],0x801C58 mov w0, #1","work/compress_pr_app.bin@0x801C64,0x801C58"
+CNRS-0016,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x801C68 ldrh w1, [x5, #0x7c],0x801C88 strh w1, [x19, #0x168]","work/compress_pr_app.bin@0x801C68,0x801C88"
+CNRS-0017,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x801C8C ldrh w1, [x5, #0x7e],0x801CA4 str w1, [x19, #0x16c]","work/compress_pr_app.bin@0x801C8C,0x801CA4"
+CNRS-0018,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x801CA8 ldrh w5, [x5, #0x80],0x801CC0 str w0, [x19, #0x688]","work/compress_pr_app.bin@0x801CA8,0x801CC0"
+CNRS-0019,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x172DC 值1，旧行只列指令内位移。0x801CD8 ldrh w1, [x0, #0x12dc],0x801CDC str w1, [x19, #0xf0]","work/compress_pr_app.bin@0x801CD8,0x801CDC"
+CNRS-0020,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x172E0 值1，旧行只列指令内位移。0x801CE0 ldrh w1, [x0, #0x12e0],0x801CE4 str w1, [x19, #0x11c]","work/compress_pr_app.bin@0x801CE0,0x801CE4"
+CNRS-0021,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x17308 值1，旧行只列指令内位移。0x801CE8 ldrh w1, [x0, #0x1308],0x801CEC str w1, [x19, #0x154]","work/compress_pr_app.bin@0x801CE8,0x801CEC"
+CNRS-0022,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x1732E 值1，旧行只列指令内位移。0x801CF0 ldrh w1, [x0, #0x132e],0x801CF4 str w1, [x19, #0x170]","work/compress_pr_app.bin@0x801CF0,0x801CF4"
+CNRS-0023,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x17330 值0，旧行只列指令内位移。0x801CD0 ldrh w1, [x0, #0x1330],0x801CD4 strh w1, [x19, #0x174]","work/compress_pr_app.bin@0x801CD0,0x801CD4"
+CNRS-0024,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x17332 值0，旧行只列指令内位移。0x801CF8 ldrh w1, [x0, #0x1332],0x801CFC str w1, [x19, #0x178]","work/compress_pr_app.bin@0x801CF8,0x801CFC"
+CNRS-0025,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x17334 值0，旧行只列指令内位移。0x801D00 ldrh w1, [x0, #0x1334],0x801D04 str w1, [x19, #0x17c]","work/compress_pr_app.bin@0x801D00,0x801D04"
+CNRS-0026,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x1734E 值0，旧行只列指令内位移。0x801D20 ldrh w0, [x0, #0x134e],0x801D24 str w0, [x19, #0x164]","work/compress_pr_app.bin@0x801D20,0x801D24"
+CNRS-0027,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x172DE 值1，旧行只列指令内位移。0x801D10 ldrh w1, [x0, #0x12de],0x801D14 str w1, [x19, #0xf4]","work/compress_pr_app.bin@0x801D10,0x801D14"
+CNRS-0028,A64 定点反汇编,差异,"基址在0x801CCC另加0x16000。实际静态偏移 0x17306 值1，旧行只列指令内位移。0x801D18 ldrh w1, [x0, #0x1306],0x801D1C str w1, [x19, #0x12c]","work/compress_pr_app.bin@0x801D18,0x801D1C"
+CNRS-0029,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x802038 strh w0, [x19, #0x118]",work/compress_pr_app.bin@0x802038
+CNRS-0030,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x802054 strh w0, [x19, #0x11a]",work/compress_pr_app.bin@0x802054
+CNRS-0031,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x802070 strh w0, [x19, #0x150]",work/compress_pr_app.bin@0x802070
+CNRS-0032,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x80208C strh w3, [x19, #0x152]",work/compress_pr_app.bin@0x80208C
+CNRS-0033,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x802134 mov w1, #-0x200,0x802138 strh w1, [x19, #0x19c],0x802198 strh w1, [x19, #0x1c6],0x802180 mov x2, #0x48","work/compress_pr_app.bin@0x802134,0x802138,0x802198,0x802180"
+CNRS-0034,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x802180 mov x2, #0x48,0x80219C add x1, x19, #0x198,0x8021A0 bl #0x10a4","work/compress_pr_app.bin@0x802180,0x80219C,0x8021A0"
+CNRS-0035,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x801DD8 strh w1, [x19, #0x228],0x8026D8 strh w1, [x19, #0x228],0x802918 strh w1, [x19, #0x228],0x802934 strh w1, [x19, #0x228]","work/compress_pr_app.bin@0x801DD8,0x8026D8,0x802918,0x802934"
+CNRS-0036,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x8021A4 mov x2, #0x400,0x8021A8 mov w1, #0,0x8021AC add x0, x19, #0x286","work/compress_pr_app.bin@0x8021A4,0x8021A8,0x8021AC"
+CNRS-0037,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x801DA4 str w0, [x19, #0x180],0x802684 str w0, [x19, #0x180]","work/compress_pr_app.bin@0x801DA4,0x802684"
+CNRS-0038,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x802100 strb wzr, [x19, #8]",work/compress_pr_app.bin@0x802100
+CNRS-0039,A64 定点反汇编,限定,"核实指令及输入输出，未把结构偏移解释成寄存器。0x802874 str w1, [x19, #0xec],0x8028D0 str w0, [x19, #0x16c]","work/compress_pr_app.bin@0x802874,0x8028D0"
+CNRS-0040,按名称划组重计,差异,CNR 共2199笔，CSPR共2100，OTF及OFL0..3均420。REG共有99笔。OFL步长0x1000,work/compress_pr_app.bin，reg.csv
+CNRS-0041,逐条回读名称及地址槽,吻合,OTF_REG 15笔，最小地址0x16400000,work/compress_pr_app.bin，reg.csv
+CNRS-0042,逐条回读名称及地址槽,差异,"OFL_REG[0] 21笔，最小地址0x16401000,OFL_REG[1] 21笔，最小地址0x16402000,OFL_REG[2] 21笔，最小地址0x16403000,OFL_REG[3] 21笔，最小地址0x16404000",work/compress_pr_app.bin，reg.csv
+CNRS-0043,逐条回读名称及地址槽,差异,OTF_CSPR 420笔，最小地址0x16405000,work/compress_pr_app.bin，reg.csv
+CNRS-0044,逐条回读名称及地址槽,差异,OFL_CSPR[0] 420笔，最小地址0x16406000,work/compress_pr_app.bin，reg.csv
+CNRS-0045,逐条回读名称及地址槽,吻合,OFL_CSPR[1] 420笔，最小地址0x16407000,work/compress_pr_app.bin，reg.csv
+CNRS-0046,逐条回读名称及地址槽,吻合,OFL_CSPR[2] 420笔，最小地址0x16408000,work/compress_pr_app.bin，reg.csv
+CNRS-0047,逐条回读名称及地址槽,吻合,OFL_CSPR[3] 420笔，最小地址0x16409000,work/compress_pr_app.bin，reg.csv
+CNRS-0048,按名称划组重计,差异,CNR 共2199笔，CSPR共2100，OTF及OFL0..3均420。REG共有99笔。OFL步长0x1000,work/compress_pr_app.bin，reg.csv
+CNRS-0049,指定物理地址回溯名称槽,吻合,0x16407000→IO_CNR.OFL_CSPR[1].CSPREN,work/compress_pr_app.bin，reg.csv
+CNRS-0050,指定物理地址回溯名称槽,吻合,0x16407008→IO_CNR.OFL_CSPR[1].CGDKEN,work/compress_pr_app.bin，reg.csv
+CNRS-0051,指定物理地址回溯名称槽,吻合,0x16407020→IO_CNR.OFL_CSPR[1].MCEN,work/compress_pr_app.bin，reg.csv
+CNRS-0052,指定物理地址回溯名称槽,吻合,0x16407028→IO_CNR.OFL_CSPR[1].MCYTHH[0],work/compress_pr_app.bin，reg.csv
+CNRS-0053,指定物理地址回溯名称槽,吻合,0x1640702C→IO_CNR.OFL_CSPR[1].MCYTHH[1],work/compress_pr_app.bin，reg.csv
+CNRS-0054,指定物理地址回溯名称槽,吻合,0x16407030→IO_CNR.OFL_CSPR[1].MCYTHV[0],work/compress_pr_app.bin，reg.csv
+CNRS-0055,指定物理地址回溯名称槽,吻合,0x16407034→IO_CNR.OFL_CSPR[1].MCYTHV[1],work/compress_pr_app.bin，reg.csv
+CNRS-0056,指定物理地址回溯名称槽,吻合,0x16407038→IO_CNR.OFL_CSPR[1].MCCTHH[0],work/compress_pr_app.bin，reg.csv
+CNRS-0057,指定物理地址回溯名称槽,吻合,0x1640703C→IO_CNR.OFL_CSPR[1].MCCTHH[1],work/compress_pr_app.bin，reg.csv
+CNRS-0058,指定物理地址回溯名称槽,吻合,0x16407040→IO_CNR.OFL_CSPR[1].MCCTHV[0],work/compress_pr_app.bin，reg.csv
+CNRS-0059,指定物理地址回溯名称槽,吻合,0x16407044→IO_CNR.OFL_CSPR[1].MCCTHV[1],work/compress_pr_app.bin，reg.csv
+CNRS-0060,指定物理地址回溯名称槽,吻合,0x1640704C→IO_CNR.OFL_CSPR[1].MCYDYMDT,work/compress_pr_app.bin，reg.csv
+CNRS-0061,指定物理地址回溯名称槽,吻合,0x16407054→IO_CNR.OFL_CSPR[1].MCYSCL,work/compress_pr_app.bin，reg.csv
+CNRS-0062,指定物理地址回溯名称槽,吻合,0x16407100→IO_CNR.OFL_CSPR[1].LCEN,work/compress_pr_app.bin，reg.csv
+CNRS-0063,指定物理地址回溯名称槽,吻合,0x16407108→IO_CNR.OFL_CSPR[1].LCYTHH[0],work/compress_pr_app.bin，reg.csv
+CNRS-0064,指定物理地址回溯名称槽,吻合,0x1640710C→IO_CNR.OFL_CSPR[1].LCYTHH[1],work/compress_pr_app.bin，reg.csv
+CNRS-0065,指定物理地址回溯名称槽,吻合,0x16407110→IO_CNR.OFL_CSPR[1].LCYTHV[0],work/compress_pr_app.bin，reg.csv
+CNRS-0066,指定物理地址回溯名称槽,吻合,0x16407114→IO_CNR.OFL_CSPR[1].LCYTHV[1],work/compress_pr_app.bin，reg.csv
+CNRS-0067,指定物理地址回溯名称槽,吻合,0x16407118→IO_CNR.OFL_CSPR[1].LCCTHH[0],work/compress_pr_app.bin，reg.csv
+CNRS-0068,指定物理地址回溯名称槽,吻合,0x1640711C→IO_CNR.OFL_CSPR[1].LCCTHH[1],work/compress_pr_app.bin，reg.csv
+CNRS-0069,指定物理地址回溯名称槽,吻合,0x16407120→IO_CNR.OFL_CSPR[1].LCCTHV[0],work/compress_pr_app.bin，reg.csv
+CNRS-0070,指定物理地址回溯名称槽,吻合,0x16407124→IO_CNR.OFL_CSPR[1].LCCTHV[1],work/compress_pr_app.bin，reg.csv
+CNRS-0071,指定物理地址回溯名称槽,吻合,0x1640712C→IO_CNR.OFL_CSPR[1].LCYDYMDT,work/compress_pr_app.bin，reg.csv
+CNRS-0072,指定物理地址回溯名称槽,吻合,0x164071D0→IO_CNR.OFL_CSPR[1].BLENDMD,work/compress_pr_app.bin，reg.csv
+CNRS-0073,指定物理地址回溯名称槽,吻合,0x164071D4→IO_CNR.OFL_CSPR[1].BLENDSET,work/compress_pr_app.bin，reg.csv
+CNRS-0074,指定物理地址回溯名称槽,吻合,0x16407400→IO_CNR.OFL_CSPR[1].PFCMD,work/compress_pr_app.bin，reg.csv
+CNRS-0075,指定物理地址回溯名称槽,吻合,0x16407C00→IO_CNR.OFL_CSPR[1].SPRS,work/compress_pr_app.bin，reg.csv
+CNRS-0076,指定物理地址回溯名称槽,吻合,0x16407C80→IO_CNR.OFL_CSPR[1].SPRD,work/compress_pr_app.bin，reg.csv
+CNRS-0077,指定物理地址回溯名称槽,吻合,0x16407D00→IO_CNR.OFL_CSPR[1].YSPREN,work/compress_pr_app.bin，reg.csv
+CNRS-0078,指定物理地址回溯名称槽,吻合,0x16407D04→IO_CNR.OFL_CSPR[1].YSPRMODE,work/compress_pr_app.bin，reg.csv
+CNRS-0079,原始地址槽回溯,差异,"0x16406028=MCYTHH[0],0x1640602C=MCYTHH[1],0x16406030=MCYTHV[0],0x16406034=MCYTHV[1],0x16406038=MCCTHH[0],0x1640603C=MCCTHH[1],0x16406040=MCCTHV[0],0x16406044=MCCTHV[1]。OTF 与 OFL 各有实例",work/compress_pr_app.bin，reg.csv
+CNRS-0080,原始地址槽回溯,限定,"0x16405028=MCYTHH,0x1640502C=MCYTHH,0x16405030=MCYTHV,0x16405034=MCYTHV,0x16405038=MCCTHH,0x1640503C=MCCTHH,0x16405040=MCCTHV,0x16405044=MCCTHV。OTF 与 OFL 各有实例",work/compress_pr_app.bin，reg.csv
+CNRS-0081,原始地址槽回溯,限定,"0x16405108=LCYTHH,0x1640510C=LCYTHH,0x16405110=LCYTHV,0x16405114=LCYTHV,0x16405118=LCCTHH,0x1640511C=LCCTHH,0x16405120=LCCTHV,0x16405124=LCCTHV。OTF 与 OFL 各有实例",work/compress_pr_app.bin，reg.csv
+CNRS-0082,指定物理地址回溯名称槽,吻合,0x16405D00→IO_CNR.OTF_CSPR.YSPREN,work/compress_pr_app.bin，reg.csv
+CNRS-0083,指定物理地址回溯名称槽,吻合,0x16406D00→IO_CNR.OFL_CSPR[0].YSPREN,work/compress_pr_app.bin，reg.csv
+CNRS-0084,EEP 窗口哈希,吻合,4096 B sha16=b0b59c525704d919,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+CNRS-0085,EEP 窗口哈希,吻合,4096 B sha16=89ecfd6914b10064,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xC800
+CNRS-0086,分段逐字节核算,吻合,7×142+63×44+104+2+9×22+26=4096，首模式DBE2，固定段E6B6，k在E71E,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+CNRS-0087,分段逐字节核算,吻合,7×142+63×44+104+2+9×22+26=4096，首模式DBE2，固定段E6B6，k在E71E,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+CNRS-0088,分段逐字节核算,吻合,7×142+63×44+104+2+9×22+26=4096，首模式DBE2，固定段E6B6，k在E71E,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+CNRS-0089,全部63行按模式归类,吻合,"t3/t5 两组色度列102,76,51,25 与 102,48,12,6。t8 键 341,853,1365,1621,1877,2133,2389",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xDBE2
+CNRS-0090,全部63行按模式归类,吻合,"t3/t5 两组色度列102,76,51,25 与 102,48,12,6。t8 键 341,853,1365,1621,1877,2133,2389",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xDBE2
+CNRS-0091,完整52个固定半字,吻合,"1,1,1,1,200,300,500,600,1000,1,200,300,500,600,1000,1,50,100,400,800,1000,1,1,1,0,0,0,0,0,1,0,332,412,496,588,1,0,0,0,156,400,1,0,0,463,575,687,799,911,0,10,2",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE6B6
+CNRS-0092,读 k 并做定点取整,限定,"普通/V-Log=2,128。V-Log H=128,96,64,32,128,60,15,8，无现场寄存器证据",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE71E
+CNRS-0093,九个控制序列比较,吻合,"不同序列 (1, 1, 1, 1, 1, 1, 0, 0, 0, 10, 2)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE720
+CNRS-0094,填充检查,吻合,26B中非零字节0,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE7E6
+CNRS-0095,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+CNRS-0096,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+CNRS-0097,读 k 并做定点取整,限定,"普通/V-Log=2,128。V-Log H=128,96,64,32,128,60,15,8，无现场寄存器证据",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE71E
+CNRS-0098,比对九组控制值,限定,"普通与V-Log变化的序号和列 (7, 3),(8, 0),(8, 4),(8, 6),(8, 9),(8, 10)，LCEN字段名需另证",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD720
+CNRS-0099,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+CNRS-0100,第24..43项,未决,"0,0,0,0,0,1,0,332,412,496,588,1,0,0,0,156,400,1,0,0。用途未定",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE6E6
+CNRS-0101,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+CNRS-0102,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+CNRS-0103,判断基址证据范围,未决,0x801C10 的结构写入无由外推至实际 MMIO，若调用者传入基址，立即数检索无法排除,work/compress_pr_app.bin@0x801C10
+CNRS-0104,判断基址证据范围,未决,0x801C10 的结构写入无由外推至实际 MMIO，若调用者传入基址，立即数检索无法排除,work/compress_pr_app.bin@0x801C10
+CNRS-0105,扫描RTOS对齐32位值,限定,"0x16406970,0x164016F8,0x16401600",work/unpacked/rtos/rtos.bin
+CNRS-0106,RTOS 名称串,限定,"CNROFL0=1,CNROFL1=1,CNROFL2=1,CNROFL3=1,CNROTF=5,CNRFC0P=2",work/unpacked/rtos/rtos.bin
+CNRS-0107,A64 定点反汇编,未决,"只能定位参数块候选，尚无 CNR 对应证明。0x1072EF0 str w2, [x1, #0x414],0x107379C ldrsh w2, [x2, #0x1a0]","work/compress_pr_app.bin@0x1072EF0,0x107379C"
+CNRS-0108,A64 定点反汇编,限定,"字面量=0x16300000。0x10A88F8 adrp x0, #0x10a8000,0x10A8908 str w3, [x0, #0x2f00]","work/compress_pr_app.bin@0x10A88F8,0x10A8908"
+CNRS-0109,检查调用参数,限定,OFL_CSPR[0] 420条名称由打印参数定位。不能据此证明寄存器写入,work/compress_pr_app.bin，reg.csv
+CNRS-0110,YSPREN,吻合,0x16405D00 确实存在 OTF_CSPR.YSPREN,work/compress_pr_app.bin，reg.csv
+CNRS-0111,按名称划组重计,差异,CNR 共2199笔，CSPR共2100，OTF及OFL0..3均420。REG共有99笔。OFL步长0x1000,work/compress_pr_app.bin，reg.csv
+CNRS-0112,判断基址证据范围,未决,0x801C10 的结构写入无由外推至实际 MMIO，若调用者传入基址，立即数检索无法排除,work/compress_pr_app.bin@0x801C10
+LTC-0001,组件长度和指纹,吻合,36160000 B sha16=75a4946f2b762f0b,work/compress_pr_app.bin
+LTC-0002,取两个字面量及管线步长,限定,0x16240000 与 0x16A40000，步长分别0x2000/0x10000。不能单凭地址差证明硬件别名,"work/compress_pr_app.bin@0x10786A8,0x107AEF0"
+LTC-0003,取两个字面量及管线步长,限定,0x16240000 与 0x16A40000，步长分别0x2000/0x10000。不能单凭地址差证明硬件别名,"work/compress_pr_app.bin@0x10786A8,0x107AEF0"
+LTC-0004,RTOS 地址换算,吻合,1726976 B，0x135860→0x10FA5B860，0x135230→0x10FA5B230,work/unpacked/rtos/rtos.bin
+LTC-0005,A64 窗口宽度,限定,0x1078000..0x107F000 共 7168 个4B位置，含数据，不将全区称为有效指令,work/compress_pr_app.bin@0x1078000
+LTC-0006,A64 定点反汇编,限定,"以 pipe<<13 加基址。0x1078588 ubfiz x0, x0, #0xd, #8,0x1078594 add x3, x3, x0,0x107859C str w2, [x3, #0x824]","work/compress_pr_app.bin@0x1078588,0x1078594,0x107859C"
+LTC-0007,A64 定点反汇编,未决,"存在分支，bank 对应物理管线归属未证。0x107AF30 mov w21, #1,0x107AF34 cmp w0, #1,0x107AF3C mov w23, #0","work/compress_pr_app.bin@0x107AF30,0x107AF34,0x107AF3C"
+LTC-0008,VA 重算并逐条解原列写点,吻合,0x10781FC 对应 0x11DAAE1FC，1处 store，立即位移 0x800。只核所列写点,work/compress_pr_app.bin@0x1078230
+LTC-0009,VA 重算并逐条解原列写点,吻合,"0x1078540 对应 0x11DAAE540，3处 store，立即位移 0x824,0x828,0x830。只核所列写点","work/compress_pr_app.bin@0x107859C,0x10785D0,0x1078608"
+LTC-0010,VA 重算并逐条解原列写点,吻合,"0x10786B0 对应 0x11DAAE6B0，2处 store，立即位移 0x838,0x83C。只核所列写点","work/compress_pr_app.bin@0x1078718,0x1078730"
+LTC-0011,VA 重算并逐条解原列写点,限定,"0x10787E0 对应 0x11DAAE7E0，6处 store，立即位移 0x820,0x8D4,0x898,0x89C,0x8A0,0x8AC。只核所列写点","work/compress_pr_app.bin@0x1078808,0x1078840,0x1078848,0x1078850,0x1078858,0x1078860"
+LTC-0012,VA 重算并逐条解原列写点,吻合,"0x1078930 对应 0x11DAAE930，2处 store，立即位移 0xBE0,0xBE8。只核所列写点","work/compress_pr_app.bin@0x1078978,0x1078980"
+LTC-0013,VA 重算并逐条解原列写点,吻合,"0x1078B40 对应 0x11DAAEB40，2处 store，立即位移 0x8DC,0xBE4。只核所列写点","work/compress_pr_app.bin@0x1078B68,0x1078B70"
+LTC-0014,VA 重算并逐条解原列写点,吻合,"0x1078C20 对应 0x11DAAEC20，3处 store，立即位移 0x8D8,0x8F8,0x8FC。只核所列写点","work/compress_pr_app.bin@0x1078C4C,0x1078C70,0x1078C78"
+LTC-0015,VA 重算并逐条解原列写点,吻合,"0x1078D20 对应 0x11DAAED20，4处 store，立即位移 0x884,0x880,0x888,0x8B8。只核所列写点","work/compress_pr_app.bin@0x1078D48,0x1078D50,0x1078D58,0x1078D70"
+LTC-0016,VA 重算并逐条解原列写点,吻合,0x1078E20 对应 0x11DAAEE20，1处 store，立即位移 0x8D4。只核所列写点,work/compress_pr_app.bin@0x1078E70
+LTC-0017,VA 重算并逐条解原列写点,吻合,"0x1079090 对应 0x11DAAF090，3处 store，立即位移 0x860,0x868,0x8B8。只核所列写点","work/compress_pr_app.bin@0x10790A4,0x10790AC,0x10790BC"
+LTC-0018,VA 重算并逐条解原列写点,吻合,"0x1079180 对应 0x11DAAF180，4处 store，立即位移 0x870,0x8C0,0x878,0x8C8。只核所列写点","work/compress_pr_app.bin@0x1079194,0x107919C,0x10791A4,0x10791AC"
+LTC-0019,VA 重算并逐条解原列写点,吻合,"0x1079220 对应 0x11DAAF220，4处 store，立即位移 0x8D4,0x880,0x888,0x8D4。只核所列写点","work/compress_pr_app.bin@0x107927C,0x1079284,0x107928C,0x1079298"
+LTC-0020,VA 重算并逐条解原列写点,吻合,"0x1079370 对应 0x11DAAF370，4处 store，立即位移 0x9D8,0x9DC,0x9E0,0x9E4。只核所列写点","work/compress_pr_app.bin@0x1079398,0x10793A0,0x10793A8,0x10793B0"
+LTC-0021,VA 重算并逐条解原列写点,吻合,0x10794AC 对应 0x11DAAF4AC，1处 store，立即位移 0x80C。只核所列写点,work/compress_pr_app.bin@0x10794C0
+LTC-0022,VA 重算并逐条解原列写点,吻合,0x107953C 对应 0x11DAAF53C，1处 store，立即位移 0x810。只核所列写点,work/compress_pr_app.bin@0x1079550
+LTC-0023,VA 重算并逐条解原列写点,限定,0x1079800 对应 0x11DAAF800，1处 store，立即位移 0x281C。只核所列写点,work/compress_pr_app.bin@0x107981C
+LTC-0024,VA 重算并逐条解原列写点,吻合,"0x10798AC 对应 0x11DAAF8AC，3处 store，立即位移 0x808,0x81C,0x804。只核所列写点","work/compress_pr_app.bin@0x10798C0,0x107990C,0x1079910"
+LTC-0025,VA 重算并逐条解原列写点,吻合,"0x1079B20 对应 0x11DAAFB20，2处 store，立即位移 0x900,0x904。只核所列写点","work/compress_pr_app.bin@0x1079B68,0x1079B70"
+LTC-0026,VA 重算并逐条解原列写点,吻合,"0x1079C20 对应 0x11DAAFC20，2处 store，立即位移 0x918,0x91C。只核所列写点","work/compress_pr_app.bin@0x1079C68,0x1079C70"
+LTC-0027,VA 重算并逐条解原列写点,吻合,"0x1079D20 对应 0x11DAAFD20，2处 store，立即位移 0x908,0x90C。只核所列写点","work/compress_pr_app.bin@0x1079D68,0x1079D70"
+LTC-0028,VA 重算并逐条解原列写点,吻合,"0x1079E20 对应 0x11DAAFE20，2处 store，立即位移 0x920,0x924。只核所列写点","work/compress_pr_app.bin@0x1079E68,0x1079E70"
+LTC-0029,VA 重算并逐条解原列写点,吻合,"0x1079F20 对应 0x11DAAFF20，2处 store，立即位移 0x910,0x914。只核所列写点","work/compress_pr_app.bin@0x1079F60,0x1079F68"
+LTC-0030,VA 重算并逐条解原列写点,吻合,"0x107A010 对应 0x11DAB0010，2处 store，立即位移 0x928,0x92C。只核所列写点","work/compress_pr_app.bin@0x107A050,0x107A058"
+LTC-0031,VA 重算并逐条解原列写点,吻合,"0x107A100 对应 0x11DAB0100，2处 store，立即位移 0x9FC,0xA3C。只核所列写点","work/compress_pr_app.bin@0x107A134,0x107A140"
+LTC-0032,VA 重算并逐条解原列写点,吻合,"0x107A1F0 对应 0x11DAB01F0，3处 store，立即位移 0xA84,0xA88,0xA8C。只核所列写点","work/compress_pr_app.bin@0x107A218,0x107A220,0x107A228"
+LTC-0033,VA 重算并逐条解原列写点,限定,"0x107A2D0 对应 0x11DAB02D0，6处 store，立即位移 0xB48,0xB00,0xB04,0xB08,0xB0C,0xB10。只核所列写点","work/compress_pr_app.bin@0x107A2FC,0x107A3C8,0x107A3D0,0x107A3D8,0x107A3E0,0x107A3E8"
+LTC-0034,VA 重算并逐条解原列写点,限定,"0x107A8D0 对应 0x11DAB08D0，6处 store，立即位移 0xB60,0xB64,0xB68,0xB6C,0xB70,0xB74。只核所列写点","work/compress_pr_app.bin@0x107A93C,0x107A944,0x107A948,0x107A954,0x107A99C,0x107A9A4"
+LTC-0035,VA 重算并逐条解原列写点,吻合,0x107AAB0 对应 0x11DAB0AB0，1处 store，立即位移 0xBC4。只核所列写点,work/compress_pr_app.bin@0x107AAE0
+LTC-0036,VA 重算并逐条解原列写点,限定,"0x107AC70 对应 0x11DAB0C70，2处 store，立即位移 0xBD4,0x2804。只核所列写点","work/compress_pr_app.bin@0x107AD24,0x107AD78"
+LTC-0037,VA 重算并逐条解原列写点,限定,0x107AF00 对应 0x11DAB0F00，1处 store，立即位移 0x2804。只核所列写点,work/compress_pr_app.bin@0x107AFF8
+LTC-0038,VA 重算并逐条解原列写点,限定,0x107B170 对应 0x11DAB1170，1处 store，立即位移 0x2804。只核所列写点,work/compress_pr_app.bin@0x107B268
+LTC-0039,VA 重算并逐条解原列写点,吻合,"0x107B3E0 对应 0x11DAB13E0，2处 store，立即位移 0xBF0,0xBF4。只核所列写点","work/compress_pr_app.bin@0x107B410,0x107B428"
+LTC-0040,VA 重算并逐条解原列写点,吻合,"0x107B51C 对应 0x11DAB151C，2处 store，立即位移 0x400,0x404。只核所列写点","work/compress_pr_app.bin@0x107B550,0x107B554"
+LTC-0041,VA 重算并逐条解原列写点,吻合,0x107B5EC 对应 0x11DAB15EC，1处 store，立即位移 0x400。只核所列写点,work/compress_pr_app.bin@0x107B664
+LTC-0042,VA 重算并逐条解原列写点,吻合,"0x107B840 对应 0x11DAB1840，2处 store，立即位移 0x434,0x43C。只核所列写点","work/compress_pr_app.bin@0x107B884,0x107B8B8"
+LTC-0043,VA 重算并逐条解原列写点,吻合,"0x107B960 对应 0x11DAB1960，2处 store，立即位移 0x444,0x430。只核所列写点","work/compress_pr_app.bin@0x107B9B0,0x107B9C8"
+LTC-0044,VA 重算并逐条解原列写点,吻合,"0x107BA70 对应 0x11DAB1A70，3处 store，立即位移 0x4AC,0x42C,0x4AC。只核所列写点","work/compress_pr_app.bin@0x107BAA0,0x107BAB0,0x107BACC"
+LTC-0045,VA 重算并逐条解原列写点,限定,"0x107BC90 对应 0x11DAB1C90，4处 store，立即位移 0x484,0x480,0x488,0x4AC。只核所列写点","work/compress_pr_app.bin@0x107BCF0,0x107BCFC,0x107BD0C,0x107BD18"
+LTC-0046,VA 重算并逐条解原列写点,吻合,"0x107BE40 对应 0x11DAB1E40，2处 store，立即位移 0x460,0x490。只核所列写点","work/compress_pr_app.bin@0x107BE5C,0x107BE60"
+LTC-0047,VA 重算并逐条解原列写点,吻合,"0x107BF20 对应 0x11DAB1F20，4处 store，立即位移 0x470,0x498,0x478,0x4A0。只核所列写点","work/compress_pr_app.bin@0x107BF40,0x107BF4C,0x107BF5C,0x107BF6C"
+LTC-0048,VA 重算并逐条解原列写点,吻合,0x107C02C 对应 0x11DAB202C，1处 store，立即位移 0x4AC。只核所列写点,work/compress_pr_app.bin@0x107C044
+LTC-0049,VA 重算并逐条解原列写点,吻合,0x107C0CC 对应 0x11DAB20CC，1处 store，立即位移 0x40C。只核所列写点,work/compress_pr_app.bin@0x107C0E8
+LTC-0050,VA 重算并逐条解原列写点,吻合,0x107C16C 对应 0x11DAB216C，1处 store，立即位移 0x410。只核所列写点,work/compress_pr_app.bin@0x107C188
+LTC-0051,VA 重算并逐条解原列写点,限定,0x107C30C 对应 0x11DAB230C，1处 store，立即位移 0x2428。只核所列写点,work/compress_pr_app.bin@0x107C344
+LTC-0052,VA 重算并逐条解原列写点,吻合,"0x107C54C 对应 0x11DAB254C，3处 store，立即位移 0x408,0x428,0x404。只核所列写点","work/compress_pr_app.bin@0x107C560,0x107C5AC,0x107C5B0"
+LTC-0053,VA 重算并逐条解原列写点,吻合,"0x107C780 对应 0x11DAB2780，3处 store，立即位移 0x4B0,0x4B4,0x4B8。只核所列写点","work/compress_pr_app.bin@0x107C7B4,0x107C7C0,0x107C7D0"
+LTC-0054,VA 重算并逐条解原列写点,吻合,"0x107C880 对应 0x11DAB2880，6处 store，立即位移 0x4BC,0x4C0,0x4C4,0x4C8,0x4CC,0x4D0。只核所列写点","work/compress_pr_app.bin@0x107C8B4,0x107C8C0,0x107C8D0,0x107C8E0,0x107C8F0,0x107C900"
+LTC-0055,VA 重算并逐条解原列写点,限定,"0x107C9B0 对应 0x11DAB29B0，6处 store，立即位移 0x5CC,0x5D4,0x5E8,0x5F4,0x608,0x614。只核所列写点","work/compress_pr_app.bin@0x107C9E4,0x107C9F0,0x107CA00,0x107CA10,0x107CA20,0x107CA30"
+LTC-0056,VA 重算并逐条解原列写点,吻合,0x107CC20 对应 0x11DAB2C20，1处 store，立即位移 0x6B0。只核所列写点,work/compress_pr_app.bin@0x107CC50
+LTC-0057,VA 重算并逐条解原列写点,限定,"0x107CF90 对应 0x11DAB2F90，2处 store，立即位移 0x6C0,0x2404。只核所列写点","work/compress_pr_app.bin@0x107D048,0x107D098"
+LTC-0058,VA 重算并逐条解原列写点,吻合,"0x107D590 对应 0x11DAB3590，2处 store，立即位移 0x28,0x30。只核所列写点","work/compress_pr_app.bin@0x107D5E8,0x107D608"
+LTC-0059,VA 重算并逐条解原列写点,吻合,0x107D6B0 对应 0x11DAB36B0，1处 store，立即位移 0x38。只核所列写点,work/compress_pr_app.bin@0x107D6F8
+LTC-0060,VA 重算并逐条解原列写点,吻合,"0x107D8B0 对应 0x11DAB38B0，5处 store，立即位移 0xA0,0xDC,0x24,0x14C,0x170。只核所列写点","work/compress_pr_app.bin@0x107D8E8,0x107D900,0x107D910,0x107D930,0x107D940"
+LTC-0061,VA 重算并逐条解原列写点,吻合,"0x107D9F0 对应 0x11DAB39F0，2处 store，立即位移 0x14C,0x170。只核所列写点","work/compress_pr_app.bin@0x107DA24,0x107DA30"
+LTC-0062,VA 重算并逐条解原列写点,限定,"0x107DAE0 对应 0x11DAB3AE0，6处 store，立即位移 0x5C,0x84,0x80,0x88,0xA0,0x148。只核所列写点","work/compress_pr_app.bin@0x107DB48,0x107DB54,0x107DB64,0x107DB78,0x107DBA4,0x107DBB4"
+LTC-0063,VA 重算并逐条解原列写点,吻合,"0x107DE40 对应 0x11DAB3E40，2处 store，立即位移 0x70,0x9C。只核所列写点","work/compress_pr_app.bin@0x107DE60,0x107DE6C"
+LTC-0064,VA 重算并逐条解原列写点,吻合,0x107DEE0 对应 0x11DAB3EE0，1处 store，立即位移 0xA0。只核所列写点,work/compress_pr_app.bin@0x107DF20
+LTC-0065,VA 重算并逐条解原列写点,吻合,0x107E01C 对应 0x11DAB401C，1处 store，立即位移 0xC。只核所列写点,work/compress_pr_app.bin@0x107E038
+LTC-0066,VA 重算并逐条解原列写点,吻合,0x107E0BC 对应 0x11DAB40BC，1处 store，立即位移 0x10。只核所列写点,work/compress_pr_app.bin@0x107E0D8
+LTC-0067,VA 重算并逐条解原列写点,限定,0x107E254 对应 0x11DAB4254，1处 store，立即位移 0x2020。只核所列写点,work/compress_pr_app.bin@0x107E280
+LTC-0068,VA 重算并逐条解原列写点,吻合,"0x107E44C 对应 0x11DAB444C，3处 store，立即位移 0x8,0x20,0x4。只核所列写点","work/compress_pr_app.bin@0x107E460,0x107E4AC,0x107E4B0"
+LTC-0069,VA 重算并逐条解原列写点,限定,0x107E680 对应 0x11DAB4680，1处 store，立即位移 0x2004。只核所列写点,work/compress_pr_app.bin@0x107E778
+LTC-0070,A64 定点反汇编,限定,"LSRAMEN 位12和13，不能单推最终使能时机。0x107AF68 orr w2, w2, #0x1000,0x107AF6C str w2, [x4, #0x804],0x107B1D8 orr w2, w2, #0x2000,0x107B1DC str w2, [x4, #0x804]","work/compress_pr_app.bin@0x107AF68,0x107AF6C,0x107B1D8,0x107B1DC"
+LTC-0071,A64 定点反汇编,限定,"两组四槽，相邻0x400。0x107AF94 mov x0, #0x8c00,0x107B0B8 mov x1, #0x8800,0x107B108 ubfiz x19, x0, #0x10, #8,0x107B120 ubfiz x19, x0, #0x10, #8,0x107B378 ubfiz x19, x0, #0x10, #8,0x107B390 ubfiz x19, x0, #0x10, #8,0x107B324 ubfiz x19, x0, #0x10, #8,0x107B200 ubfiz x19, x0, #0x10, #8","work/compress_pr_app.bin@0x107AF94,0x107B0B8,0x107B108,0x107B120,0x107B378,0x107B390,0x107B324,0x107B200"
+LTC-0072,A64 定点反汇编,限定,"257×2=514 B，存在半字复制分支，不外推其它曲线。0x107AFB8 ldrh w1, [x20, x0],0x107AFBC strh w1, [x19, x0],0x107AFC4 cmp x0, #0x202,0x107B0E4 bl #0x10a4","work/compress_pr_app.bin@0x107AFB8,0x107AFBC,0x107AFC4,0x107B0E4"
+LTC-0073,A64 定点反汇编,限定,"LSRAMEN 位12和13，不能单推最终使能时机。0x107AF68 orr w2, w2, #0x1000,0x107AF6C str w2, [x4, #0x804],0x107B1D8 orr w2, w2, #0x2000,0x107B1DC str w2, [x4, #0x804]","work/compress_pr_app.bin@0x107AF68,0x107AF6C,0x107B1D8,0x107B1DC"
+LTC-0074,A64 定点反汇编,限定,"两组四槽，相邻0x400。0x107AF94 mov x0, #0x8c00,0x107B0B8 mov x1, #0x8800,0x107B108 ubfiz x19, x0, #0x10, #8,0x107B120 ubfiz x19, x0, #0x10, #8,0x107B378 ubfiz x19, x0, #0x10, #8,0x107B390 ubfiz x19, x0, #0x10, #8,0x107B324 ubfiz x19, x0, #0x10, #8,0x107B200 ubfiz x19, x0, #0x10, #8","work/compress_pr_app.bin@0x107AF94,0x107B0B8,0x107B108,0x107B120,0x107B378,0x107B390,0x107B324,0x107B200"
+LTC-0075,A64 定点反汇编,限定,"三个 de-knee 及三个 knee 调用点。0xA3E394 bl #0x107af00,0xA3E648 bl #0x107af00,0xA3E740 bl #0x107af00,0xA3E434 bl #0x107b170,0xA3E5F0 bl #0x107b170,0xA3E714 bl #0x107b170","work/compress_pr_app.bin@0xA3E394,0xA3E648,0xA3E740,0xA3E434,0xA3E5F0,0xA3E714"
+LTC-0076,A64 定点反汇编,限定,"LSRAMEN 位12和13，不能单推最终使能时机。0x107AF68 orr w2, w2, #0x1000,0x107AF6C str w2, [x4, #0x804],0x107B1D8 orr w2, w2, #0x2000,0x107B1DC str w2, [x4, #0x804]","work/compress_pr_app.bin@0x107AF68,0x107AF6C,0x107B1D8,0x107B1DC"
+LTC-0077,A64 定点反汇编,限定,"257×2=514 B，存在半字复制分支，不外推其它曲线。0x107AFB8 ldrh w1, [x20, x0],0x107AFBC strh w1, [x19, x0],0x107AFC4 cmp x0, #0x202,0x107B0E4 bl #0x10a4","work/compress_pr_app.bin@0x107AFB8,0x107AFBC,0x107AFC4,0x107B0E4"
+LTC-0078,A64 定点反汇编,限定,"BLD、CG 分别有6与4个双半字段寄存器。7/4 节点如何转换仍未明。0x8053E0 bl #0x107a2d0,0x8053F4 bl #0x107a8d0,0x107A3C8 str w2, [x0, #0xb00],0x107A93C str w3, [x0, #0xb60]","work/compress_pr_app.bin@0x8053E0,0x8053F4,0x107A3C8,0x107A93C"
+LTC-0079,A64 定点反汇编,限定,"BLD、CG 分别有6与4个双半字段寄存器。7/4 节点如何转换仍未明。0x8053E0 bl #0x107a2d0,0x8053F4 bl #0x107a8d0,0x107A3C8 str w2, [x0, #0xb00],0x107A93C str w3, [x0, #0xb60]","work/compress_pr_app.bin@0x8053E0,0x8053F4,0x107A3C8,0x107A93C"
+LTC-0080,A64 定点反汇编,限定,"BLD、CG 分别有6与4个双半字段寄存器。7/4 节点如何转换仍未明。0x8053E0 bl #0x107a2d0,0x8053F4 bl #0x107a8d0,0x107A3C8 str w2, [x0, #0xb00],0x107A93C str w3, [x0, #0xb60]","work/compress_pr_app.bin@0x8053E0,0x8053F4,0x107A3C8,0x107A93C"
+LTC-0081,节点逐值和完整序列计数,吻合,"0,64,192,306,592,788,910，EEP 出现3份",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x17D30
+LTC-0082,节点逐值和完整序列计数,吻合,"0,178,203,228，EEP 出现1份",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x17D22
+LTC-0083,A64 定点反汇编,限定,"0x17D7A 静态 4096。0x805B1C add x0, x23, #0x16, lsl #12,0x805B20 ldrh w0, [x0, #0x1d7a],0x805B24 strh w0, [x22, #0x144]","work/compress_pr_app.bin@0x805B1C,0x805B20,0x805B24"
+LTC-0084,原始序列和 u32 偏移搜索,限定,"0x17D22 app/rtos序列=0/0，app偏移字面量=0,0x17D30 app/rtos序列=0/0，app偏移字面量=0。未覆盖间接索引",work/compress_pr_app.bin + work/unpacked/rtos/rtos.bin
+LTC-0085,原始序列和 u32 偏移搜索,限定,"0x17D22 app/rtos序列=0/0，app偏移字面量=0,0x17D30 app/rtos序列=0/0，app偏移字面量=0。未覆盖间接索引",work/compress_pr_app.bin + work/unpacked/rtos/rtos.bin
+LTC-0086,A64 定点反汇编,限定,"KNE 32位装不下7个半字，名称需另核。0x1078978 str w2, [x0, #0xbe0],0x1078980 str w1, [x0, #0xbe8]","work/compress_pr_app.bin@0x1078978,0x1078980"
+LTC-0087,交叉核对两组载入循环,限定,两处均有逐半字访问分支，0x804 为控制偏移，未由此否定其它写入方式,"work/compress_pr_app.bin@0x107AF00,0x107B170"
+LTC-0088,A64 定点反汇编,限定,"257×2=514 B，存在半字复制分支，不外推其它曲线。0x107AFB8 ldrh w1, [x20, x0],0x107AFBC strh w1, [x19, x0],0x107AFC4 cmp x0, #0x202,0x107B0E4 bl #0x10a4","work/compress_pr_app.bin@0x107AFB8,0x107AFBC,0x107AFC4,0x107B0E4"
+LTC-0089,A64 定点反汇编,限定,"BLD、CG 分别有6与4个双半字段寄存器。7/4 节点如何转换仍未明。0x8053E0 bl #0x107a2d0,0x8053F4 bl #0x107a8d0,0x107A3C8 str w2, [x0, #0xb00],0x107A93C str w3, [x0, #0xb60]","work/compress_pr_app.bin@0x8053E0,0x8053F4,0x107A3C8,0x107A93C"
+LTC-0090,A64 定点反汇编,限定,"BLD、CG 分别有6与4个双半字段寄存器。7/4 节点如何转换仍未明。0x8053E0 bl #0x107a2d0,0x8053F4 bl #0x107a8d0,0x107A3C8 str w2, [x0, #0xb00],0x107A93C str w3, [x0, #0xb60]","work/compress_pr_app.bin@0x8053E0,0x8053F4,0x107A3C8,0x107A93C"
+LTC-0091,A64 定点反汇编,未决,"存在分支，bank 对应物理管线归属未证。0x107AF30 mov w21, #1,0x107AF34 cmp w0, #1,0x107AF3C mov w23, #0","work/compress_pr_app.bin@0x107AF30,0x107AF34,0x107AF3C"
+LTC-0092,A64 定点反汇编,限定,"LSRAMEN 位12和13，不能单推最终使能时机。0x107AF68 orr w2, w2, #0x1000,0x107AF6C str w2, [x4, #0x804],0x107B1D8 orr w2, w2, #0x2000,0x107B1DC str w2, [x4, #0x804]","work/compress_pr_app.bin@0x107AF68,0x107AF6C,0x107B1D8,0x107B1DC"
+LTC-0093,A64 定点反汇编,限定,"BLD、CG 分别有6与4个双半字段寄存器。7/4 节点如何转换仍未明。0x8053E0 bl #0x107a2d0,0x8053F4 bl #0x107a8d0,0x107A3C8 str w2, [x0, #0xb00],0x107A93C str w3, [x0, #0xb60]","work/compress_pr_app.bin@0x8053E0,0x8053F4,0x107A3C8,0x107A93C"
+R2YIQ-0001,文字与引用槽,吻合,ce_imgpipe_r2y_prepare_iq_default、ce_imgpipe_r2y_set_iq，两指针 0x11EB275B0、0x11EB275D8，扣0x11CA36000回到字符串,"work/compress_pr_app.bin@0xA71870,0xA717C0"
+R2YIQ-0002,文字与引用槽,吻合,ce_imgpipe_r2y_prepare_iq_default、ce_imgpipe_r2y_set_iq，两指针 0x11EB275B0、0x11EB275D8，扣0x11CA36000回到字符串,"work/compress_pr_app.bin@0xA71870,0xA717C0"
+R2YIQ-0004,文字与引用槽,吻合,ce_imgpipe_r2y_prepare_iq_default、ce_imgpipe_r2y_set_iq，两指针 0x11EB275B0、0x11EB275D8，扣0x11CA36000回到字符串,"work/compress_pr_app.bin@0xA71870,0xA717C0"
+R2YIQ-0005,文字与引用槽,吻合,ce_imgpipe_r2y_prepare_iq_default、ce_imgpipe_r2y_set_iq，两指针 0x11EB275B0、0x11EB275D8，扣0x11CA36000回到字符串,"work/compress_pr_app.bin@0xA71870,0xA717C0"
+R2YIQ-0006,A64 定点反汇编,限定,"核前导及栈帧，名字不能直接赋给函数。0xA69790 sub sp, sp, #0x560,0x820930 sub sp, sp, #0x110","work/compress_pr_app.bin@0xA69790,0x820930"
+R2YIQ-0007,A64 定点反汇编,差异,"81CF10 内扣除错误日志有14条直接BL，非13条。未见DRC入口。不能由错误日志blr认定全部setter间接调用。0x81CF2C bl #0x10aab80,0x81D154 bl #0x10a8a00","work/compress_pr_app.bin@0x81CF2C,0x81D154"
+R2YIQ-0008,解 BL 有符号位移与相邻实参,吻合,IQ+0x0，0x81CF2C→0x10AAB80，VA 0x11DAE0B80。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81CF2C,0x10AAB80"
+R2YIQ-0009,解 BL 有符号位移与相邻实参,吻合,IQ+0x26，0x81CF54→0x10A8890，VA 0x11DADE890。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81CF54,0x10A8890"
+R2YIQ-0010,解 BL 有符号位移与相邻实参,吻合,IQ+0x48，0x81CF7C→0x10AF8D0，VA 0x11DAE58D0。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81CF7C,0x10AF8D0"
+R2YIQ-0011,解 BL 有符号位移与相邻实参,吻合,IQ+0xB8，0x81CFB8→0x10A8FD0，VA 0x11DADEFD0。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81CFB8,0x10A8FD0"
+R2YIQ-0012,解 BL 有符号位移与相邻实参,吻合,IQ+0x514，0x81CFF8→0x10A97E0，VA 0x11DADF7E0。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81CFF8,0x10A97E0"
+R2YIQ-0013,解 BL 有符号位移与相邻实参,吻合,IQ+0x970，0x81D038→0x10AA010，VA 0x11DAE0010。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D038,0x10AA010"
+R2YIQ-0014,解 BL 有符号位移与相邻实参,吻合,IQ+0xDD4，0x81D064→0x10AA360，VA 0x11DAE0360。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D064,0x10AA360"
+R2YIQ-0015,解 BL 有符号位移与相邻实参,吻合,IQ+0xDE4，0x81D094→0x10B1D60，VA 0x11DAE7D60。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D094,0x10B1D60"
+R2YIQ-0016,解 BL 有符号位移与相邻实参,吻合,IQ+0xE64，0x81D0A8→0x10B2770，VA 0x11DAE8770。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D0A8,0x10B2770"
+R2YIQ-0017,解 BL 有符号位移与相邻实参,吻合,IQ+0xE9C，0x81D0C0→0x10AFC70，VA 0x11DAE5C70。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D0C0,0x10AFC70"
+R2YIQ-0018,解 BL 有符号位移与相邻实参,吻合,IQ+0xEA0，0x81D0E8→0x10AA4A0，VA 0x11DAE04A0。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D0E8,0x10AA4A0"
+R2YIQ-0019,解 BL 有符号位移与相邻实参,吻合,IQ+0xED4，0x81D114→0x10AA710，VA 0x11DAE0710。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D114,0x10AA710"
+R2YIQ-0020,解 BL 有符号位移与相邻实参,吻合,IQ+0xEEC，0x81D128→0x10AA870，VA 0x11DAE0870。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D128,0x10AA870"
+R2YIQ-0021,解 BL 有符号位移与相邻实参,吻合,IQ+0xF42，0x81D154→0x10A8A00，VA 0x11DADEA00。核调用与子块，位域另见 fields.csv,"work/compress_pr_app.bin@0x81D154,0x10A8A00"
+R2YIQ-0022,A64 定点反汇编,差异,"81CF10 内扣除错误日志有14条直接BL，非13条。未见DRC入口。不能由错误日志blr认定全部setter间接调用。0x81CF2C bl #0x10aab80,0x81D154 bl #0x10a8a00","work/compress_pr_app.bin@0x81CF2C,0x81D154"
+R2YIQ-0023,A64 定点反汇编,限定,"核前导及栈帧，名字不能直接赋给函数。0xA69790 sub sp, sp, #0x560,0x820930 sub sp, sp, #0x110","work/compress_pr_app.bin@0xA69790,0x820930"
+R2YIQ-0024,A64 定点反汇编,吻合,"两个 BL 都指向 81CF10。0x8284C4 bl #0x81cf10,0x828598 bl #0x81cf10","work/compress_pr_app.bin@0x8284C4,0x828598"
+R2YIQ-0026,A64 定点反汇编,限定,"六个风格读点，单凭读点不能排除全局其它风格依赖。0x823F6C ldrb w11, [x19, #0x1ce],0x824210 ldrb w0, [x19, #0x1ce],0x824278 ldrb w0, [x19, #0x1ce],0x824740 ldrb w0, [x19, #0x1ce],0x825BB0 ldrb w0, [x19, #0x1ce],0x8267F4 ldrb w0, [x19, #0x1ce]","work/compress_pr_app.bin@0x823F6C,0x824210,0x824278,0x824740,0x825BB0,0x8267F4"
+R2YIQ-0027,描述符到增益表,限定,核到三表19对指针。标志与 ctx[9] 的等价性及49表映射未证,"work/compress_pr_app.bin@0x1E90C88,0x1E90CD8,0x1E90D48"
+R2YIQ-0028,A64 定点反汇编,限定,"增益输入为带符号半字，ISO换算独立判断。0x81EA28 stp x21, x22, [sp, #0x20]",work/compress_pr_app.bin@0x81EA28
+R2YIQ-0029,逐个解增益与值双指针,吻合,"5 对，键 768,1536,2048,2304,2816，值从 0x13820 至 0x13878",work/compress_pr_app.bin@0x1E90C88 + work/upd_tools/out/v27_plain/18_eep_fix.bin
+R2YIQ-0030,逐个解增益与值双指针,吻合,"7 对，键 0,512,1024,1280,1536,1792,2048，值从 0x149C0 至 0x14AC8",work/compress_pr_app.bin@0x1E90D48 + work/upd_tools/out/v27_plain/18_eep_fix.bin
+R2YIQ-0031,逐个解增益与值双指针,吻合,"7 对，键 0,512,1024,1280,1536,1792,2048，值从 0x149D6 至 0x14ADE",work/compress_pr_app.bin@0x1E90CD8 + work/upd_tools/out/v27_plain/18_eep_fix.bin
+R2YIQ-0032,以34B步长读41项,限定,"前两项 (768, 20, 64, 16, 16, 16, 16, 16, 14, 32, 0, 0, 0, 0, 0, 0, 0),(1536, 20, 64, 16, 16, 16, 16, 16, 8, 20, 0, 0, 0, 0, 0, 0, 0)。步长可复算，未证全部逻辑边界",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x12F40
+R2YIQ-0033,EEP 的 11 半字值块,吻合,"A有4组不同值，B/C有1组。A首 255,128,128,128,128,128,128,384,640,768,1023，B首 255,0,128,128,128,128,128,32,192,255,255",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x13820 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x149C0
+R2YIQ-0034,EEP 的 11 半字值块,吻合,"A有4组不同值，B/C有1组。A首 255,128,128,128,128,128,128,384,640,768,1023，B首 255,0,128,128,128,128,128,32,192,255,255",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x13820 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0x149C0
+R2YIQ-0035,描述符到增益表,限定,核到三表19对指针。标志与 ctx[9] 的等价性及49表映射未证,"work/compress_pr_app.bin@0x1E90C88,0x1E90CD8,0x1E90D48"
+R2YIQ-0036,A64 定点反汇编,限定,"配置+248 写+2EBC，+24A 写+2EC0。x21+648 的实际基址需运行证据。0x49A31C ldr x1, [x21, #0x648],0x49A324 str w2, [x1, #0x2ebc],0x49A328 str w0, [x1, #0x2ec0],0x49A394 str w0, [x1, #0x2ec4],0x49A3A4 str w0, [x1, #0x2ec8]","work/compress_pr_app.bin@0x49A31C,0x49A324,0x49A328,0x49A394,0x49A3A4"
+R2YIQ-0037,A64 定点反汇编,限定,"六个风格读点，单凭读点不能排除全局其它风格依赖。0x823F6C ldrb w11, [x19, #0x1ce],0x824210 ldrb w0, [x19, #0x1ce],0x824278 ldrb w0, [x19, #0x1ce],0x824740 ldrb w0, [x19, #0x1ce],0x825BB0 ldrb w0, [x19, #0x1ce],0x8267F4 ldrb w0, [x19, #0x1ce]","work/compress_pr_app.bin@0x823F6C,0x824210,0x824278,0x824740,0x825BB0,0x8267F4"
+R2YIQ-0039,6个指针槽,限定,"0x1F3EC80,0x1F3EC60,0x1F3EC40,0x1F3ECA0,0x1F3ECC0,0x1F3ECE0，模式归属未证",work/compress_pr_app.bin@0x827A48
+R2YIQ-0040,全局配置槽,限定,0x10F870000，不能由基址断言所有偏移为同一字段,work/compress_pr_app.bin@0x8208B0
+R2YIQ-0041,A64 定点反汇编,限定,"0x800 B 复制参数及调用者。0x8246B0 mov x2, #0x800,0x8246C4 add x1, x19, #0x26c,0x8246C8 bl #0x10a4","work/compress_pr_app.bin@0x8246B0,0x8246C4,0x8246C8"
+R2YIQ-0042,A64 定点反汇编,限定,"六个风格读点，单凭读点不能排除全局其它风格依赖。0x823F6C ldrb w11, [x19, #0x1ce],0x824210 ldrb w0, [x19, #0x1ce],0x824278 ldrb w0, [x19, #0x1ce],0x824740 ldrb w0, [x19, #0x1ce],0x825BB0 ldrb w0, [x19, #0x1ce],0x8267F4 ldrb w0, [x19, #0x1ce]","work/compress_pr_app.bin@0x823F6C,0x824210,0x824278,0x824740,0x825BB0,0x8267F4"
+R2YIQ-0043,A64 定点反汇编,限定,"配置+248 写+2EBC，+24A 写+2EC0。x21+648 的实际基址需运行证据。0x49A31C ldr x1, [x21, #0x648],0x49A324 str w2, [x1, #0x2ebc],0x49A328 str w0, [x1, #0x2ec0],0x49A394 str w0, [x1, #0x2ec4],0x49A3A4 str w0, [x1, #0x2ec8]","work/compress_pr_app.bin@0x49A31C,0x49A324,0x49A328,0x49A394,0x49A3A4"
+R2YIQ-0044,A64 定点反汇编,限定,"EGSM 使能、12位和7位字段。0x10A8A68 bfxil w2, w3, #0, #1,0x10A8A78 bfxil w2, w3, #0, #0xc,0x10A8A80 bfi w2, w1, #0x10, #7","work/compress_pr_app.bin@0x10A8A68,0x10A8A78,0x10A8A80"
+R2YIQ-0045,A64 定点反汇编,限定,"NRCTL 字段和相邻写点。0x10A8908 str w3, [x0, #0x2f00],0x10A8910 bfxil x2, x3, #0, #0xa","work/compress_pr_app.bin@0x10A8908,0x10A8910"
+R2YIQ-0046,A64 定点反汇编,限定,"CLPF 的直接调用与寄存器写点。0x81CF2C bl #0x10aab80,0x10AABF4 str w2, [x0, #0x3400]","work/compress_pr_app.bin@0x81CF2C,0x10AABF4"
+R2YIQ-0047,A64 定点反汇编,吻合,"DRC bit0、10+9、10+10。0x10A8038 bfxil w2, w3, #0, #1,0x10A8048 bfxil w2, w3, #0, #0xa,0x10A8050 bfi w2, w3, #0x10, #9,0x10A8060 bfxil w2, w3, #0, #0xa,0x10A8068 bfi w2, w1, #0x10, #0xa","work/compress_pr_app.bin@0x10A8038,0x10A8048,0x10A8050,0x10A8060,0x10A8068"
+R2YIQ-0048,风格字符串,限定,所列位置首串=V-Log，不能据此直接采用 STD 开头的枚举顺序,work/compress_pr_app.bin@0x2268F68
+SHARP-0001,原始地址槽、名称指针及双管线,吻合,DRCCTL 对照 0x16302EC0=DRCCTL、0x16382EC0=DRCCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0002,原始地址槽、名称指针及双管线,吻合,DRCYOFGA 对照 0x16302EC4=DRCYOFGA、0x16382EC4=DRCYOFGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0003,原始地址槽、名称指针及双管线,吻合,DRCYCLP 对照 0x16302EC8=DRCYCLP、0x16382EC8=DRCYCLP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0004,原始地址槽、名称指针及双管线,吻合,NRCTL 对照 0x16302F00=NRCTL、0x16382F00=NRCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0005,原始地址槽、名称指针及双管线,吻合,NROF[0] 对照 0x16302F08=NROF[0]、0x16382F08=NROF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0006,原始地址槽、名称指针及双管线,吻合,NROF[1] 对照 0x16302F0C=NROF[1]、0x16382F0C=NROF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0007,原始地址槽、名称指针及双管线,吻合,NRGA[0] 对照 0x16302F10=NRGA[0]、0x16382F10=NRGA[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0008,原始地址槽、名称指针及双管线,吻合,NRGA[1] 对照 0x16302F14=NRGA[1]、0x16382F14=NRGA[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0009,原始地址槽、名称指针及双管线,吻合,NRBD[0] 对照 0x16302F18=NRBD[0]、0x16382F18=NRBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0010,原始地址槽、名称指针及双管线,吻合,NRBD[1] 对照 0x16302F1C=NRBD[1]、0x16382F1C=NRBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0011,原始地址槽、名称指针及双管线,吻合,EGSMCTL 对照 0x16302F40=EGSMCTL、0x16382F40=EGSMCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0012,原始地址槽、名称指针及双管线,吻合,EGSMTT 对照 0x16302F44=EGSMTT、0x16382F44=EGSMTT,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0013,原始地址槽、名称指针及双管线,吻合,EGHWCTL 对照 0x16302F80=EGHWCTL、0x16382F80=EGHWCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0014,原始地址槽、名称指针及双管线,吻合,EGHWHPFK[0] 对照 0x16302F88=EGHWHPFK[0]、0x16382F88=EGHWHPFK[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0015,原始地址槽、名称指针及双管线,吻合,EGHWHPFK[1] 对照 0x16302F8C=EGHWHPFK[1]、0x16382F8C=EGHWHPFK[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0016,原始地址槽、名称指针及双管线,吻合,EGHWCORPOF[0] 对照 0x16302F90=EGHWCORPOF[0]、0x16382F90=EGHWCORPOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0017,原始地址槽、名称指针及双管线,吻合,EGHWCORPOF[1] 对照 0x16302F94=EGHWCORPOF[1]、0x16382F94=EGHWCORPOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0018,原始地址槽、名称指针及双管线,吻合,EGHWCORPGA 对照 0x16302F98=EGHWCORPGA、0x16382F98=EGHWCORPGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0019,原始地址槽、名称指针及双管线,吻合,EGHWCORPBD[0] 对照 0x16302FA0=EGHWCORPBD[0]、0x16382FA0=EGHWCORPBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0020,原始地址槽、名称指针及双管线,吻合,EGHWCORPBD[1] 对照 0x16302FA4=EGHWCORPBD[1]、0x16382FA4=EGHWCORPBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0021,原始地址槽、名称指针及双管线,吻合,EGHWCORMOF[0] 对照 0x16302FA8=EGHWCORMOF[0]、0x16382FA8=EGHWCORMOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0022,原始地址槽、名称指针及双管线,吻合,EGHWCORMOF[1] 对照 0x16302FAC=EGHWCORMOF[1]、0x16382FAC=EGHWCORMOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0023,原始地址槽、名称指针及双管线,吻合,EGHWCORMGA 对照 0x16302FB0=EGHWCORMGA、0x16382FB0=EGHWCORMGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0024,原始地址槽、名称指针及双管线,吻合,EGHWCORMBD[0] 对照 0x16302FB8=EGHWCORMBD[0]、0x16382FB8=EGHWCORMBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0025,原始地址槽、名称指针及双管线,吻合,EGHWCORMBD[1] 对照 0x16302FBC=EGHWCORMBD[1]、0x16382FBC=EGHWCORMBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0026,原始地址槽、名称指针及双管线,吻合,EGHWSCLSUP 对照 0x16302FC0=EGHWSCLSUP、0x16382FC0=EGHWSCLSUP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0027,原始地址槽、名称指针及双管线,吻合,EGHWCLPPOF[0] 对照 0x16302FC8=EGHWCLPPOF[0]、0x16382FC8=EGHWCLPPOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0028,原始地址槽、名称指针及双管线,吻合,EGHWCLPPOF[1] 对照 0x16302FCC=EGHWCLPPOF[1]、0x16382FCC=EGHWCLPPOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0029,原始地址槽、名称指针及双管线,吻合,EGHWCLPPGA 对照 0x16302FD0=EGHWCLPPGA、0x16382FD0=EGHWCLPPGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0030,原始地址槽、名称指针及双管线,吻合,EGHWCLPPBD 对照 0x16302FD4=EGHWCLPPBD、0x16382FD4=EGHWCLPPBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0031,原始地址槽、名称指针及双管线,吻合,EGHWCLPMOF[0] 对照 0x16302FD8=EGHWCLPMOF[0]、0x16382FD8=EGHWCLPMOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0032,原始地址槽、名称指针及双管线,吻合,EGHWCLPMOF[1] 对照 0x16302FDC=EGHWCLPMOF[1]、0x16382FDC=EGHWCLPMOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0033,原始地址槽、名称指针及双管线,吻合,EGHWCLPMGA 对照 0x16302FE0=EGHWCLPMGA、0x16382FE0=EGHWCLPMGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0034,原始地址槽、名称指针及双管线,吻合,EGHWCLPMBD 对照 0x16302FE4=EGHWCLPMBD、0x16382FE4=EGHWCLPMBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0035,原始地址槽、名称指针及双管线,吻合,EGMWCTL 对照 0x16303000=EGMWCTL、0x16383000=EGMWCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0036,原始地址槽、名称指针及双管线,吻合,EGMWHPFK[0] 对照 0x16303008=EGMWHPFK[0]、0x16383008=EGMWHPFK[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0037,原始地址槽、名称指针及双管线,吻合,EGMWHPFK[1] 对照 0x1630300C=EGMWHPFK[1]、0x1638300C=EGMWHPFK[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0038,原始地址槽、名称指针及双管线,吻合,EGMWCORPOF[0] 对照 0x16303010=EGMWCORPOF[0]、0x16383010=EGMWCORPOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0039,原始地址槽、名称指针及双管线,吻合,EGMWCORPOF[1] 对照 0x16303014=EGMWCORPOF[1]、0x16383014=EGMWCORPOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0040,原始地址槽、名称指针及双管线,吻合,EGMWCORPGA 对照 0x16303018=EGMWCORPGA、0x16383018=EGMWCORPGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0041,原始地址槽、名称指针及双管线,吻合,EGMWCORPBD[0] 对照 0x16303020=EGMWCORPBD[0]、0x16383020=EGMWCORPBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0042,原始地址槽、名称指针及双管线,吻合,EGMWCORPBD[1] 对照 0x16303024=EGMWCORPBD[1]、0x16383024=EGMWCORPBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0043,原始地址槽、名称指针及双管线,吻合,EGMWCORMOF[0] 对照 0x16303028=EGMWCORMOF[0]、0x16383028=EGMWCORMOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0044,原始地址槽、名称指针及双管线,吻合,EGMWCORMOF[1] 对照 0x1630302C=EGMWCORMOF[1]、0x1638302C=EGMWCORMOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0045,原始地址槽、名称指针及双管线,吻合,EGMWCORMGA 对照 0x16303030=EGMWCORMGA、0x16383030=EGMWCORMGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0046,原始地址槽、名称指针及双管线,吻合,EGMWCORMBD[0] 对照 0x16303038=EGMWCORMBD[0]、0x16383038=EGMWCORMBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0047,原始地址槽、名称指针及双管线,吻合,EGMWCORMBD[1] 对照 0x1630303C=EGMWCORMBD[1]、0x1638303C=EGMWCORMBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0048,原始地址槽、名称指针及双管线,吻合,EGMWSCLSUP 对照 0x16303040=EGMWSCLSUP、0x16383040=EGMWSCLSUP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0049,原始地址槽、名称指针及双管线,吻合,EGMWCLPPOF[0] 对照 0x16303048=EGMWCLPPOF[0]、0x16383048=EGMWCLPPOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0050,原始地址槽、名称指针及双管线,吻合,EGMWCLPPOF[1] 对照 0x1630304C=EGMWCLPPOF[1]、0x1638304C=EGMWCLPPOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0051,原始地址槽、名称指针及双管线,吻合,EGMWCLPPGA 对照 0x16303050=EGMWCLPPGA、0x16383050=EGMWCLPPGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0052,原始地址槽、名称指针及双管线,吻合,EGMWCLPPBD 对照 0x16303054=EGMWCLPPBD、0x16383054=EGMWCLPPBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0053,原始地址槽、名称指针及双管线,吻合,EGMWCLPMOF[0] 对照 0x16303058=EGMWCLPMOF[0]、0x16383058=EGMWCLPMOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0054,原始地址槽、名称指针及双管线,吻合,EGMWCLPMOF[1] 对照 0x1630305C=EGMWCLPMOF[1]、0x1638305C=EGMWCLPMOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0055,原始地址槽、名称指针及双管线,吻合,EGMWCLPMGA 对照 0x16303060=EGMWCLPMGA、0x16383060=EGMWCLPMGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0056,原始地址槽、名称指针及双管线,吻合,EGMWCLPMBD 对照 0x16303064=EGMWCLPMBD、0x16383064=EGMWCLPMBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0057,原始地址槽、名称指针及双管线,吻合,EGLWCTL 对照 0x16303080=EGLWCTL、0x16383080=EGLWCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0058,原始地址槽、名称指针及双管线,吻合,EGLWHPFK[0] 对照 0x16303090=EGLWHPFK[0]、0x16383090=EGLWHPFK[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0059,原始地址槽、名称指针及双管线,吻合,EGLWHPFK[1] 对照 0x16303094=EGLWHPFK[1]、0x16383094=EGLWHPFK[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0060,原始地址槽、名称指针及双管线,吻合,EGLWCORPOF[0] 对照 0x163030A0=EGLWCORPOF[0]、0x163830A0=EGLWCORPOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0061,原始地址槽、名称指针及双管线,吻合,EGLWCORPOF[1] 对照 0x163030A4=EGLWCORPOF[1]、0x163830A4=EGLWCORPOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0062,原始地址槽、名称指针及双管线,吻合,EGLWCORPGA 对照 0x163030A8=EGLWCORPGA、0x163830A8=EGLWCORPGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0063,原始地址槽、名称指针及双管线,吻合,EGLWCORPBD[0] 对照 0x163030B0=EGLWCORPBD[0]、0x163830B0=EGLWCORPBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0064,原始地址槽、名称指针及双管线,吻合,EGLWCORPBD[1] 对照 0x163030B4=EGLWCORPBD[1]、0x163830B4=EGLWCORPBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0065,原始地址槽、名称指针及双管线,吻合,EGLWCORMOF[0] 对照 0x163030B8=EGLWCORMOF[0]、0x163830B8=EGLWCORMOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0066,原始地址槽、名称指针及双管线,吻合,EGLWCORMOF[1] 对照 0x163030BC=EGLWCORMOF[1]、0x163830BC=EGLWCORMOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0067,原始地址槽、名称指针及双管线,吻合,EGLWCORMGA 对照 0x163030C0=EGLWCORMGA、0x163830C0=EGLWCORMGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0068,原始地址槽、名称指针及双管线,吻合,EGLWCORMBD[0] 对照 0x163030C8=EGLWCORMBD[0]、0x163830C8=EGLWCORMBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0069,原始地址槽、名称指针及双管线,吻合,EGLWCORMBD[1] 对照 0x163030CC=EGLWCORMBD[1]、0x163830CC=EGLWCORMBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0070,原始地址槽、名称指针及双管线,吻合,EGLWSCLSUP 对照 0x163030D0=EGLWSCLSUP、0x163830D0=EGLWSCLSUP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0071,原始地址槽、名称指针及双管线,吻合,EGLWCLPPOF[0] 对照 0x163030D8=EGLWCLPPOF[0]、0x163830D8=EGLWCLPPOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0072,原始地址槽、名称指针及双管线,吻合,EGLWCLPPOF[1] 对照 0x163030DC=EGLWCLPPOF[1]、0x163830DC=EGLWCLPPOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0073,原始地址槽、名称指针及双管线,吻合,EGLWCLPPGA 对照 0x163030E0=EGLWCLPPGA、0x163830E0=EGLWCLPPGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0074,原始地址槽、名称指针及双管线,吻合,EGLWCLPPBD 对照 0x163030E4=EGLWCLPPBD、0x163830E4=EGLWCLPPBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0075,原始地址槽、名称指针及双管线,吻合,EGLWCLPMOF[0] 对照 0x163030E8=EGLWCLPMOF[0]、0x163830E8=EGLWCLPMOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0076,原始地址槽、名称指针及双管线,吻合,EGLWCLPMOF[1] 对照 0x163030EC=EGLWCLPMOF[1]、0x163830EC=EGLWCLPMOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0077,原始地址槽、名称指针及双管线,吻合,EGLWCLPMGA 对照 0x163030F0=EGLWCLPMGA、0x163830F0=EGLWCLPMGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0078,原始地址槽、名称指针及双管线,吻合,EGLWCLPMBD 对照 0x163030F4=EGLWCLPMBD、0x163830F4=EGLWCLPMBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0079,原始地址槽、名称指针及双管线,吻合,EGDTCTL 对照 0x16303100=EGDTCTL、0x16383100=EGDTCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0080,原始地址槽、名称指针及双管线,吻合,EGDTHWTH 对照 0x16303104=EGDTHWTH、0x16383104=EGDTHWTH,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0081,原始地址槽、名称指针及双管线,吻合,EGDTHWK 对照 0x16303108=EGDTHWK、0x16383108=EGDTHWK,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0082,原始地址槽、名称指针及双管线,吻合,EGDTMWTH 对照 0x1630310C=EGDTMWTH、0x1638310C=EGDTMWTH,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0083,原始地址槽、名称指针及双管线,吻合,EGDTMWK 对照 0x16303110=EGDTMWK、0x16383110=EGDTMWK,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0084,原始地址槽、名称指针及双管线,吻合,OCDCORC 对照 0x16303140=OCDCORC、0x16383140=OCDCORC,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0085,原始地址槽、名称指针及双管线,吻合,OCDNROF[0] 对照 0x16303148=OCDNROF[0]、0x16383148=OCDNROF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0086,原始地址槽、名称指针及双管线,吻合,OCDNROF[1] 对照 0x1630314C=OCDNROF[1]、0x1638314C=OCDNROF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0087,原始地址槽、名称指针及双管线,吻合,OCDNRGA[0] 对照 0x16303150=OCDNRGA[0]、0x16383150=OCDNRGA[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0088,原始地址槽、名称指针及双管线,吻合,OCDNRGA[1] 对照 0x16303154=OCDNRGA[1]、0x16383154=OCDNRGA[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0089,原始地址槽、名称指针及双管线,吻合,OCDNRBD[0] 对照 0x16303158=OCDNRBD[0]、0x16383158=OCDNRBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0090,原始地址槽、名称指针及双管线,吻合,OCDNRBD[1] 对照 0x1630315C=OCDNRBD[1]、0x1638315C=OCDNRBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0091,原始地址槽、名称指针及双管线,吻合,OCDNRSFT 对照 0x16303160=OCDNRSFT、0x16383160=OCDNRSFT,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0092,原始地址槽、名称指针及双管线,吻合,EGCMPCTL 对照 0x16303180=EGCMPCTL、0x16383180=EGCMPCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0093,原始地址槽、名称指针及双管线,吻合,EGCMPBD[0] 对照 0x16303188=EGCMPBD[0]、0x16383188=EGCMPBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0094,原始地址槽、名称指针及双管线,吻合,EGCMPBD[1] 对照 0x1630318C=EGCMPBD[1]、0x1638318C=EGCMPBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0095,原始地址槽、名称指针及双管线,吻合,EGCMPALPOF 对照 0x16303190=EGCMPALPOF、0x16383190=EGCMPALPOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0096,原始地址槽、名称指针及双管线,吻合,EGCMPALPGA[0] 对照 0x16303198=EGCMPALPGA[0]、0x16383198=EGCMPALPGA[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0097,原始地址槽、名称指针及双管线,吻合,EGCMPALPGA[1] 对照 0x1630319C=EGCMPALPGA[1]、0x1638319C=EGCMPALPGA[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0098,原始地址槽、名称指针及双管线,吻合,EGCMPBTAOF 对照 0x163031A0=EGCMPBTAOF、0x163831A0=EGCMPBTAOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0099,原始地址槽、名称指针及双管线,吻合,EGCMPBTAGA[0] 对照 0x163031A8=EGCMPBTAGA[0]、0x163831A8=EGCMPBTAGA[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0100,原始地址槽、名称指针及双管线,吻合,EGCMPBTAGA[1] 对照 0x163031AC=EGCMPBTAGA[1]、0x163831AC=EGCMPBTAGA[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0101,原始地址槽、名称指针及双管线,吻合,EGCMPCLP 对照 0x163031B0=EGCMPCLP、0x163831B0=EGCMPCLP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0102,原始地址槽、名称指针及双管线,吻合,EGCMPMVSCL[0] 对照 0x163031C0=EGCMPMVSCL[0]、0x163831C0=EGCMPMVSCL[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0103,原始地址槽、名称指针及双管线,吻合,EGCMPMVSCL[1] 对照 0x163031C4=EGCMPMVSCL[1]、0x163831C4=EGCMPMVSCL[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0104,原始地址槽、名称指针及双管线,吻合,EGCMPMVSCL[2] 对照 0x163031C8=EGCMPMVSCL[2]、0x163831C8=EGCMPMVSCL[2],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0105,原始地址槽、名称指针及双管线,吻合,EGCMPMVSCL[3] 对照 0x163031CC=EGCMPMVSCL[3]、0x163831CC=EGCMPMVSCL[3],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0106,原始地址槽、名称指针及双管线,吻合,CRVAF[0] 对照 0x16303200=CRVAF[0]、0x16383200=CRVAF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0107,原始地址槽、名称指针及双管线,吻合,CRVAF[1] 对照 0x16303204=CRVAF[1]、0x16383204=CRVAF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0108,原始地址槽、名称指针及双管线,吻合,CRVBF[0] 对照 0x16303208=CRVBF[0]、0x16383208=CRVBF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0109,原始地址槽、名称指针及双管线,吻合,CRVBF[1] 对照 0x1630320C=CRVBF[1]、0x1638320C=CRVBF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0110,原始地址槽、名称指针及双管线,吻合,EGCRVCTL 对照 0x16303214=EGCRVCTL、0x16383214=EGCRVCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0111,原始地址槽、名称指针及双管线,吻合,EGCRVASCLOF 对照 0x16303218=EGCRVASCLOF、0x16383218=EGCRVASCLOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0112,原始地址槽、名称指针及双管线,吻合,EGCRVASCLGA 对照 0x1630321C=EGCRVASCLGA、0x1638321C=EGCRVASCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0113,原始地址槽、名称指针及双管线,吻合,EGCRVASCLBD 对照 0x16303220=EGCRVASCLBD、0x16383220=EGCRVASCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0114,原始地址槽、名称指针及双管线,吻合,EGCRVASCLCP 对照 0x16303224=EGCRVASCLCP、0x16383224=EGCRVASCLCP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0115,原始地址槽、名称指针及双管线,吻合,EGYASCLOF[0] 对照 0x16303228=EGYASCLOF[0]、0x16383228=EGYASCLOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0116,原始地址槽、名称指针及双管线,吻合,EGYASCLOF[1] 对照 0x1630322C=EGYASCLOF[1]、0x1638322C=EGYASCLOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0117,原始地址槽、名称指针及双管线,吻合,EGYASCLGA 对照 0x16303230=EGYASCLGA、0x16383230=EGYASCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0118,原始地址槽、名称指针及双管线,吻合,EGYASCLBD 对照 0x16303234=EGYASCLBD、0x16383234=EGYASCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0119,原始地址槽、名称指针及双管线,吻合,EGCRVBSCLOF 对照 0x16303238=EGCRVBSCLOF、0x16383238=EGCRVBSCLOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0120,原始地址槽、名称指针及双管线,吻合,EGCRVBSCLGA 对照 0x1630323C=EGCRVBSCLGA、0x1638323C=EGCRVBSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0121,原始地址槽、名称指针及双管线,吻合,EGCRVBSCLBD 对照 0x16303240=EGCRVBSCLBD、0x16383240=EGCRVBSCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0122,原始地址槽、名称指针及双管线,吻合,EGCRVBSCLCP 对照 0x16303244=EGCRVBSCLCP、0x16383244=EGCRVBSCLCP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0123,原始地址槽、名称指针及双管线,吻合,EGYBSCLOF[0] 对照 0x16303248=EGYBSCLOF[0]、0x16383248=EGYBSCLOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0124,原始地址槽、名称指针及双管线,吻合,EGYBSCLOF[1] 对照 0x1630324C=EGYBSCLOF[1]、0x1638324C=EGYBSCLOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0125,原始地址槽、名称指针及双管线,吻合,EGYBSCLGA 对照 0x16303250=EGYBSCLGA、0x16383250=EGYBSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0126,原始地址槽、名称指针及双管线,吻合,EGYBSCLBD 对照 0x16303254=EGYBSCLBD、0x16383254=EGYBSCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0127,原始地址槽、名称指针及双管线,吻合,EGCRVCLP 对照 0x16303258=EGCRVCLP、0x16383258=EGCRVCLP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0128,原始地址槽、名称指针及双管线,吻合,CRVCF[0] 对照 0x16303280=CRVCF[0]、0x16383280=CRVCF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0129,原始地址槽、名称指针及双管线,吻合,CRVCF[1] 对照 0x16303284=CRVCF[1]、0x16383284=CRVCF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0130,原始地址槽、名称指针及双管线,吻合,EGCRVCCTL 对照 0x16303288=EGCRVCCTL、0x16383288=EGCRVCCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0131,原始地址槽、名称指针及双管线,吻合,EGCRVCSCLOF 对照 0x1630328C=EGCRVCSCLOF、0x1638328C=EGCRVCSCLOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0132,原始地址槽、名称指针及双管线,吻合,EGCRVCSCLGA 对照 0x16303290=EGCRVCSCLGA、0x16383290=EGCRVCSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0133,原始地址槽、名称指针及双管线,吻合,EGCRVCSCLBD 对照 0x16303294=EGCRVCSCLBD、0x16383294=EGCRVCSCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0134,原始地址槽、名称指针及双管线,吻合,EGCRVCSCLCP 对照 0x16303298=EGCRVCSCLCP、0x16383298=EGCRVCSCLCP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0135,原始地址槽、名称指针及双管线,吻合,EGYCSCLOF[0] 对照 0x163032A0=EGYCSCLOF[0]、0x163832A0=EGYCSCLOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0136,原始地址槽、名称指针及双管线,吻合,EGYCSCLOF[1] 对照 0x163032A4=EGYCSCLOF[1]、0x163832A4=EGYCSCLOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0137,原始地址槽、名称指针及双管线,吻合,EGYCSCLGA 对照 0x163032A8=EGYCSCLGA、0x163832A8=EGYCSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0138,原始地址槽、名称指针及双管线,吻合,EGYCSCLBD 对照 0x163032AC=EGYCSCLBD、0x163832AC=EGYCSCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0139,原始地址槽、名称指针及双管线,吻合,SGCTL 对照 0x163032C0=SGCTL、0x163832C0=SGCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0140,原始地址槽、名称指针及双管线,吻合,SKGPOS 对照 0x163032C4=SKGPOS、0x163832C4=SKGPOS,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0141,原始地址槽、名称指针及双管线,吻合,SKGSZ 对照 0x163032C8=SKGSZ、0x163832C8=SKGSZ,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0142,原始地址槽、名称指针及双管线,吻合,AVE[0] 对照 0x163032D0=AVE[0]、0x163832D0=AVE[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0143,原始地址槽、名称指针及双管线,吻合,AVE[1] 对照 0x163032D4=AVE[1]、0x163832D4=AVE[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0144,原始地址槽、名称指针及双管线,吻合,SLPFCTL 对照 0x16303300=SLPFCTL、0x16383300=SLPFCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0145,原始地址槽、名称指针及双管线,吻合,SLCRVASCLOF 对照 0x16303304=SLCRVASCLOF、0x16383304=SLCRVASCLOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0146,原始地址槽、名称指针及双管线,吻合,SLCRVASCLGA 对照 0x16303308=SLCRVASCLGA、0x16383308=SLCRVASCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0147,原始地址槽、名称指针及双管线,吻合,SLCRVASCLBD 对照 0x1630330C=SLCRVASCLBD、0x1638330C=SLCRVASCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0148,原始地址槽、名称指针及双管线,吻合,SLCRVASCLCP 对照 0x16303310=SLCRVASCLCP、0x16383310=SLCRVASCLCP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0149,原始地址槽、名称指针及双管线,吻合,SLYASCLOF[0] 对照 0x16303318=SLYASCLOF[0]、0x16383318=SLYASCLOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0150,原始地址槽、名称指针及双管线,吻合,SLYASCLOF[1] 对照 0x1630331C=SLYASCLOF[1]、0x1638331C=SLYASCLOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0151,原始地址槽、名称指针及双管线,吻合,SLYASCLGA 对照 0x16303320=SLYASCLGA、0x16383320=SLYASCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0152,原始地址槽、名称指针及双管线,吻合,SLYASCLBD 对照 0x16303324=SLYASCLBD、0x16383324=SLYASCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0153,原始地址槽、名称指针及双管线,吻合,SLCRVBSCLOF 对照 0x16303328=SLCRVBSCLOF、0x16383328=SLCRVBSCLOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0154,原始地址槽、名称指针及双管线,吻合,SLCRVBSCLGA 对照 0x1630332C=SLCRVBSCLGA、0x1638332C=SLCRVBSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0155,原始地址槽、名称指针及双管线,吻合,SLCRVBSCLBD 对照 0x16303330=SLCRVBSCLBD、0x16383330=SLCRVBSCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0156,原始地址槽、名称指针及双管线,吻合,SLCRVBSCLCP 对照 0x16303334=SLCRVBSCLCP、0x16383334=SLCRVBSCLCP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0157,原始地址槽、名称指针及双管线,吻合,SLYBSCLOF[0] 对照 0x16303338=SLYBSCLOF[0]、0x16383338=SLYBSCLOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0158,原始地址槽、名称指针及双管线,吻合,SLYBSCLOF[1] 对照 0x1630333C=SLYBSCLOF[1]、0x1638333C=SLYBSCLOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0159,原始地址槽、名称指针及双管线,吻合,SLYBSCLGA 对照 0x16303340=SLYBSCLGA、0x16383340=SLYBSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0160,原始地址槽、名称指针及双管线,吻合,"SLYBSCLBD 对照 0x16303344=SLYBSCLBD,SLYBSCLBD、0x16383344=SLYBSCLBD,SLYBSCLBD",work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0161,原始地址槽、名称指针及双管线,吻合,SLCRVCSCLOF 对照 0x16303348=SLCRVCSCLOF、0x16383348=SLCRVCSCLOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0162,原始地址槽、名称指针及双管线,吻合,SLCRVCSCLGA 对照 0x1630334C=SLCRVCSCLGA、0x1638334C=SLCRVCSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0163,原始地址槽、名称指针及双管线,吻合,SLCRVCSCLBD 对照 0x16303350=SLCRVCSCLBD、0x16383350=SLCRVCSCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0164,原始地址槽、名称指针及双管线,吻合,SLCRVCSCLCP 对照 0x16303354=SLCRVCSCLCP、0x16383354=SLCRVCSCLCP,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0165,原始地址槽、名称指针及双管线,吻合,SLYCSCLOF[0] 对照 0x16303358=SLYCSCLOF[0]、0x16383358=SLYCSCLOF[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0166,原始地址槽、名称指针及双管线,吻合,SLYCSCLOF[1] 对照 0x1630335C=SLYCSCLOF[1]、0x1638335C=SLYCSCLOF[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0167,原始地址槽、名称指针及双管线,吻合,SLYCSCLGA 对照 0x16303360=SLYCSCLGA、0x16383360=SLYCSCLGA,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0168,原始地址槽、名称指针及双管线,吻合,SLYCSCLBD 对照 0x16303364=SLYCSCLBD、0x16383364=SLYCSCLBD,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0169,原始地址槽、名称指针及双管线,吻合,CLPFCTL 对照 0x16303400=CLPFCTL、0x16383400=CLPFCTL,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0170,原始地址槽、名称指针及双管线,吻合,CLPFK[0] 对照 0x16303420=CLPFK[0]、0x16383420=CLPFK[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0171,原始地址槽、名称指针及双管线,吻合,CLPFK[1] 对照 0x16303424=CLPFK[1]、0x16383424=CLPFK[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0172,原始地址槽、名称指针及双管线,吻合,CLPFK[2] 对照 0x16303428=CLPFK[2]、0x16383428=CLPFK[2],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0173,原始地址槽、名称指针及双管线,吻合,CLPFK[3] 对照 0x1630342C=CLPFK[3]、0x1638342C=CLPFK[3],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0174,原始地址槽、名称指针及双管线,吻合,CLPFK[4] 对照 0x16303430=CLPFK[4]、0x16383430=CLPFK[4],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0175,原始地址槽、名称指针及双管线,吻合,CLPFOF 对照 0x16303440=CLPFOF、0x16383440=CLPFOF,work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0176,原始地址槽、名称指针及双管线,吻合,CLPFGA[0] 对照 0x16303448=CLPFGA[0]、0x16383448=CLPFGA[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0177,原始地址槽、名称指针及双管线,吻合,CLPFGA[1] 对照 0x1630344C=CLPFGA[1]、0x1638344C=CLPFGA[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0178,原始地址槽、名称指针及双管线,吻合,CLPFBD[0] 对照 0x16303450=CLPFBD[0]、0x16383450=CLPFBD[0],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0179,原始地址槽、名称指针及双管线,吻合,CLPFBD[1] 对照 0x16303454=CLPFBD[1]、0x16383454=CLPFBD[1],work/compress_pr_app.bin，见 reg.csv 的 name_slot / addr_slot
+SHARP-0180,A64 定点反汇编,吻合,"基址槽 0x16300000，管线差0x80000。0x10A8EA4 add x1, x1, x0, lsl #19",work/compress_pr_app.bin@0x10A8EA4
+SHARP-0181,A64 定点反汇编,限定,"配置+248 写+2EBC，+24A 写+2EC0。x21+648 的实际基址需运行证据。0x49A31C ldr x1, [x21, #0x648],0x49A324 str w2, [x1, #0x2ebc],0x49A328 str w0, [x1, #0x2ec0],0x49A394 str w0, [x1, #0x2ec4],0x49A3A4 str w0, [x1, #0x2ec8]","work/compress_pr_app.bin@0x49A31C,0x49A324,0x49A328,0x49A394,0x49A3A4"
+SHARP-0182,A64 定点反汇编,差异,"81CF10 内扣除错误日志有14条直接BL，非13条。未见DRC入口。不能由错误日志blr认定全部setter间接调用。0x81CF2C bl #0x10aab80,0x81D154 bl #0x10a8a00","work/compress_pr_app.bin@0x81CF2C,0x81D154"
+SHARP-0183,A64 定点反汇编,吻合,"DRC bit0、10+9、10+10。0x10A8038 bfxil w2, w3, #0, #1,0x10A8048 bfxil w2, w3, #0, #0xa,0x10A8050 bfi w2, w3, #0x10, #9,0x10A8060 bfxil w2, w3, #0, #0xa,0x10A8068 bfi w2, w1, #0x10, #0xa","work/compress_pr_app.bin@0x10A8038,0x10A8048,0x10A8050,0x10A8060,0x10A8068"
+SHARP-0184,A64 定点反汇编,限定,"EGSM 使能、12位和7位字段。0x10A8A68 bfxil w2, w3, #0, #1,0x10A8A78 bfxil w2, w3, #0, #0xc,0x10A8A80 bfi w2, w1, #0x10, #7","work/compress_pr_app.bin@0x10A8A68,0x10A8A78,0x10A8A80"
+SHARP-0185,A64 定点反汇编,限定,"0x10A8FB8 字面量 0x117D20318，EGHWCTL 为逐管线数据，非固定增益。0x10A8EB4 str w0, [x1, #0x2f80],0x10A8F2C str w19, [x1, #0x2fd8]","work/compress_pr_app.bin@0x10A8EB4,0x10A8F2C"
+SHARP-0186,A64 定点反汇编,差异,"81CF10 内扣除错误日志有14条直接BL，非13条。未见DRC入口。不能由错误日志blr认定全部setter间接调用。0x81CF2C bl #0x10aab80,0x81D154 bl #0x10a8a00","work/compress_pr_app.bin@0x81CF2C,0x81D154"
+SHARP-0187,A64 定点反汇编,限定,"0x10A8FB8 字面量 0x117D20318，EGHWCTL 为逐管线数据，非固定增益。0x10A8EB4 str w0, [x1, #0x2f80],0x10A8F2C str w19, [x1, #0x2fd8]","work/compress_pr_app.bin@0x10A8EB4,0x10A8F2C"
+SHARP-0188,A64 定点反汇编,限定,"EGDT 身份及字段位置。0x10AA3BC ldrb w2, [x1, #1],0x10AA3CC ldr x2, [x2, #0x498],0x10AA3EC str w2, [x0, #0x3104]","work/compress_pr_app.bin@0x10AA3BC,0x10AA3CC,0x10AA3EC"
+SHARP-0189,A64 定点反汇编,差异,"3218 实为10位。321C 才是两组13位。0x10AA8F8 bfxil w2, w3, #0, #0xa,0x10AA8FC str w2, [x0, #0x3218],0x10AA908 bfxil w2, w3, #0, #0xd,0x10AA910 bfi w2, w3, #0x10, #0xd,0x10AA914 str w2, [x0, #0x321c]","work/compress_pr_app.bin@0x10AA8F8,0x10AA8FC,0x10AA908,0x10AA910,0x10AA914"
+SHARP-0190,A64 定点反汇编,差异,"控制字为5个1位加1个2位，末字段落28..29。0x10AF928 bfxil w2, w3, #0, #1,0x10AF950 bfi w2, w3, #0x1c, #2,0x10AF964 str w2, [x0, #0x3300]","work/compress_pr_app.bin@0x10AF928,0x10AF950,0x10AF964"
+SHARP-0191,A64 定点反汇编,限定,"CLPF 的直接调用与寄存器写点。0x81CF2C bl #0x10aab80,0x10AABF4 str w2, [x0, #0x3400]","work/compress_pr_app.bin@0x81CF2C,0x10AABF4"
+SHARP-0192,A64 定点反汇编,限定,"同立即偏移存在，不能单凭位移认定每处基址都是 R2Y。0x811B6C str wzr, [x28, #0x2fc0],0x49B80C str wzr, [x20, #0x2ec4],0x49B810 str wzr, [x20, #0x2ec8],0x49A3AC add x0, x1, #2, lsl #12","work/compress_pr_app.bin@0x811B6C,0x49B80C,0x49B810,0x49A3AC"
+SHARP-0193,A64 定点反汇编,限定,"配置+248 写+2EBC，+24A 写+2EC0。x21+648 的实际基址需运行证据。0x49A31C ldr x1, [x21, #0x648],0x49A324 str w2, [x1, #0x2ebc],0x49A328 str w0, [x1, #0x2ec0],0x49A394 str w0, [x1, #0x2ec4],0x49A3A4 str w0, [x1, #0x2ec8]","work/compress_pr_app.bin@0x49A31C,0x49A324,0x49A328,0x49A394,0x49A3A4"
+SHARP-0194,A64 定点反汇编,限定,"同立即偏移存在，不能单凭位移认定每处基址都是 R2Y。0x811B6C str wzr, [x28, #0x2fc0],0x49B80C str wzr, [x20, #0x2ec4],0x49B810 str wzr, [x20, #0x2ec8],0x49A3AC add x0, x1, #2, lsl #12","work/compress_pr_app.bin@0x811B6C,0x49B80C,0x49B810,0x49A3AC"
+SHARP-0195,A64 定点反汇编,限定,"同立即偏移存在，不能单凭位移认定每处基址都是 R2Y。0x811B6C str wzr, [x28, #0x2fc0],0x49B80C str wzr, [x20, #0x2ec4],0x49B810 str wzr, [x20, #0x2ec8],0x49A3AC add x0, x1, #2, lsl #12","work/compress_pr_app.bin@0x811B6C,0x49B80C,0x49B810,0x49A3AC"
+SHARP-0196,原始名称串计数,限定,"HighEdge=14,MediumEdge=14,LowEdge=14。名称不能代替数值来源",work/compress_pr_app.bin
+SHARP-0197,原始名称串计数,限定,"r2y_ctrl_clpf=1,IM_R2Y_Ctrl_Color_NR=2。名称不能代替数值来源",work/compress_pr_app.bin
+SHARP-0198,原始名称串计数,限定,"SkinGet=2,SkinLpf=2。名称不能代替数值来源",work/compress_pr_app.bin
+SHARP-0199,原始名称串计数,限定,"IO_IPU=0,IM_IPU=0,dump_IPU_=0。名称不能代替数值来源",work/compress_pr_app.bin
+SHARP-0200,核对控制区及输入,未决,R2Y +2EC0 与 LTM 独立。仅验打包指令，未证明风格至锐度静态表一一对应,"work/compress_pr_app.bin@0x10A8020,0x10A8FD0"
+SHARP-0201,20×0x424 记录比对,限定,记录7、15的已列静态字段相同=True，枚举到记录的运行映射未证,work/compress_pr_app.bin@0x1D13800
+SHARP-0202,原始名称串计数,限定,"ce_imgpipe_r2y_prepare_iq_default=1,ce_imgpipe_r2y_set_iq=1。名称不能代替数值来源",work/compress_pr_app.bin
+SHARP-0203,A64 定点反汇编,差异,"3218 实为10位。321C 才是两组13位。0x10AA8F8 bfxil w2, w3, #0, #0xa,0x10AA8FC str w2, [x0, #0x3218],0x10AA908 bfxil w2, w3, #0, #0xd,0x10AA910 bfi w2, w3, #0x10, #0xd,0x10AA914 str w2, [x0, #0x321c]","work/compress_pr_app.bin@0x10AA8F8,0x10AA8FC,0x10AA908,0x10AA910,0x10AA914"
+SHARP-0204,核对控制区及输入,未决,R2Y +2EC0 与 LTM 独立。仅验打包指令，未证明风格至锐度静态表一一对应,"work/compress_pr_app.bin@0x10A8020,0x10A8FD0"
+VLOG-0012,取两个字面量及管线步长,限定,0x16240000 与 0x16A40000，步长分别0x2000/0x10000。不能单凭地址差证明硬件别名,"work/compress_pr_app.bin@0x10786A8,0x107AEF0"
+VLOG-0013,A64 定点反汇编,限定,"KNE 32位装不下7个半字，名称需另核。0x1078978 str w2, [x0, #0xbe0],0x1078980 str w1, [x0, #0xbe8]","work/compress_pr_app.bin@0x1078978,0x1078980"
+VLOG-0014,逐节点解曲线,吻合,257×H，首末 0/16383，单调非降=True,work/unpacked/rtos/rtos.bin@0x135230
+VLOG-0015,逐节点解曲线,吻合,257×H，首末 0/3996，单调非降=True,work/unpacked/rtos/rtos.bin@0x135860
+VLOG-0016,逐节点解曲线,吻合,257×H，首末 0/4095，单调非降=True,work/unpacked/rtos/rtos.bin@0x135440
+VLOG-0017,逐节点解曲线,吻合,257×H，首末 0/16383，单调非降=True,work/unpacked/rtos/rtos.bin@0x135650
+VLOG-0018,核对相同区间,限定,0x804 B 实际容纳513个u32，第512个68112，后接68160，512和513的口径须区分,work/unpacked/rtos/rtos.bin@0x135A90
+VLOG-0018,逐节点解曲线,吻合,512×I，首末 0/68112，单调非降=True,work/unpacked/rtos/rtos.bin@0x135A90
+VLOG-0019,逐节点解曲线,吻合,512×H，首末 0/1064，单调非降=True,work/unpacked/rtos/rtos.bin@0x136EC0
+VLOG-0019,逐节点解曲线,吻合,512×H，首末 200/1064，单调非降=True,work/unpacked/rtos/rtos.bin@0x136AB0
+VLOG-0020,RCG 32 项,吻合,"节点 0,966,1828,2600,3298,3935,4525,5086,5632,6179,6746,7350,8010,8743,9570,10510,11585,12814,14220,15823,17648,19716,22051,24677,27618,30899,34544,38580,43032,47926,53290,59151",work/compress_pr_app.bin@0x1E8F8A0
+VLOG-0021,节点逐值和完整序列计数,吻合,"0,64,192,306,592,788,910，EEP 出现3份",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x17D30
+VLOG-0022,节点逐值和完整序列计数,吻合,"0,178,203,228，EEP 出现1份",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x17D22
+VLOG-0024,原始打印名称核实,限定,R2Y +0x2EC0 至 +0x2ECC 前有 3 个命名位置，不复核动态值,work/compress_pr_app.bin，reg.csv
+VLOG-0025,20×0x424 记录比对,限定,记录7、15的已列静态字段相同=True，枚举到记录的运行映射未证,work/compress_pr_app.bin@0x1D13800
+VLOG-0026,A64 定点反汇编,限定,"风格标志比较点。0x992888 ldrb w0, [x19, #0xbf],0x992894 and w0, w0, #0xff,0x9928A0 strb w0, [x28, #9]","work/compress_pr_app.bin@0x992888,0x992894,0x9928A0"
+VLOG-0027,20个风格逐项复读,吻合,"记录7=0,0,-16,8,0,0,0,-3,-16，15=0,0,-16,8,0,0,0,-3,-16，不同取值数=14，同7的序号=7,15",work/compress_pr_app.bin@0x1D13800
+VLOG-0028,20个风格逐项复读,差异,"记录7=0,0,0,0,0,0,0,0,-8，15=0,0,0,0,0,0,0,0,-8，不同取值数=2，同7的序号=7,15",work/compress_pr_app.bin@0x1D13800
+VLOG-0029,20个风格逐项复读,吻合,"记录7=0,0,-8，15=0,0,-8，不同取值数=14，同7的序号=7,15",work/compress_pr_app.bin@0x1D13800
+VLOG-0030,20个风格逐项复读,差异,"记录7=0,0,-16，15=0,0,-16，不同取值数=3，同7的序号=7,15",work/compress_pr_app.bin@0x1D13800
+VLOG-0031,20个风格逐项复读,吻合,"记录7=540,-39,11,-20,591,-59,32,-306,786，15=540,-39,11,-20,591,-59,32,-306,786，不同取值数=9，同7的序号=7,15",work/compress_pr_app.bin@0x1D13800
+VLOG-0032,20个风格逐项复读,吻合,"记录7=2，15=2，不同取值数=1，同7的序号=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19",work/compress_pr_app.bin@0x1D13800
+VLOG-0033,原始打印名称核实,限定,R2Y +0x2100 至 +0x2104 前有 1 个命名位置，不复核动态值,work/compress_pr_app.bin，reg.csv
+VLOG-0035,逐一查36指针,吻合,"id7 三平面偏移 0x1F30520,0x1F351E4,0x1F39EA8",work/compress_pr_app.bin@0x827BD0
+VLOG-0036,125条gamma最大值分组,吻合,"rec109 sha16=f36a5875b1fb09f9，Ymax Counter({1023: 113, 771: 9, 1302: 2, 57787: 1})",work/compress_pr_app.bin@0x1D12A30
+VLOG-0037,原始打印名称核实,限定,R2Y +0x2220 至 +0x2224 前有 1 个命名位置，不复核动态值,work/compress_pr_app.bin，reg.csv
+VLOG-0038,18个u32,吻合,"9,9,9,18,10,16,18,11,12,13,13,18,18,14,15,16,18,18",work/compress_pr_app.bin@0x1D0B5D0
+VLOG-0039,原始打印名称核实,限定,R2Y +0x2EC0 至 +0x2ECC 前有 3 个命名位置，不复核动态值,work/compress_pr_app.bin，reg.csv
+VLOG-0040,原始打印名称核实,限定,R2Y +0x2F00 至 +0x2F20 前有 7 个命名位置，不复核动态值,work/compress_pr_app.bin，reg.csv
+VLOG-0041,原始打印名称核实,限定,R2Y +0x2F40 至 +0x32B0 前有 128 个命名位置，不复核动态值,work/compress_pr_app.bin，reg.csv
+VLOG-0042,原始打印名称核实,限定,R2Y +0x3300 至 +0x3458 前有 36 个命名位置，不复核动态值,work/compress_pr_app.bin，reg.csv
+VLOG-0043,描述符到增益表,限定,核到三表19对指针。标志与 ctx[9] 的等价性及49表映射未证,"work/compress_pr_app.bin@0x1E90C88,0x1E90CD8,0x1E90D48"
+VLOG-0044,描述符到增益表,限定,核到三表19对指针。标志与 ctx[9] 的等价性及49表映射未证,"work/compress_pr_app.bin@0x1E90C88,0x1E90CD8,0x1E90D48"
+VLOG-0045,A64 定点反汇编,限定,"六个风格读点，单凭读点不能排除全局其它风格依赖。0x823F6C ldrb w11, [x19, #0x1ce],0x824210 ldrb w0, [x19, #0x1ce],0x824278 ldrb w0, [x19, #0x1ce],0x824740 ldrb w0, [x19, #0x1ce],0x825BB0 ldrb w0, [x19, #0x1ce],0x8267F4 ldrb w0, [x19, #0x1ce]","work/compress_pr_app.bin@0x823F6C,0x824210,0x824278,0x824740,0x825BB0,0x8267F4"
+VLOG-0046,EEP u16,限定,0x144AC=32，未复核实时混合值,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x144AC
+VLOG-0047,A64 定点反汇编,限定,"核 CNR 模式读取，未映射菜单。0x801C30 ldr w0, [x0, #0xa74]",work/compress_pr_app.bin@0x801C30
+VLOG-0048,EEP 窗口哈希,吻合,4096 B sha16=b0b59c525704d919,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0049,分段逐字节核算,吻合,7×142+63×44+104+2+9×22+26=4096，首模式DBE2，固定段E6B6，k在E71E,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0050,七主键,吻合,"683,1365,1366,2219,2475,2731,2987",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0051,七个节点逐列读取,吻合,"半字[1..4] 共1种 (1023, 768, 512, 256)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD802
+VLOG-0052,七个节点逐列读取,吻合,"半字[5..8] 共1种 (1023, 768, 512, 256)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD80A
+VLOG-0053,七个节点逐列读取,吻合,"半字[9..10] 共1种 (0, 448)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD812
+VLOG-0054,七个节点逐列读取,吻合,"半字[11..17] 共1种 (0, 0, 0, 0, 0, 0, 0)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD816
+VLOG-0055,七个节点逐列读取,吻合,"半字[18..24] 共1种 (128, 128, 128, 128, 128, 128, 128)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD824
+VLOG-0056,七个节点逐列读取,吻合,"半字[25..31] 共1种 (128, 128, 128, 128, 128, 128, 128)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD832
+VLOG-0057,七个节点逐列读取,吻合,"半字[32..35] 共1种 (1023, 480, 120, 60)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD840
+VLOG-0058,七个节点逐列读取,吻合,"半字[36..39] 共1种 (1023, 480, 120, 60)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD848
+VLOG-0059,七个节点逐列读取,吻合,"半字[40..41] 共1种 (0, 400)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD850
+VLOG-0060,七个节点逐列读取,吻合,"半字[42..62] 共1种 (0, 0, 0, 0, 0, 0, 0, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD854
+VLOG-0061,七个节点逐列读取,吻合,"半字[63..70] 共1种 (0, 0, 0, 0, 0, 0, 32, 32)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD87E
+VLOG-0062,全部63行按模式归类,吻合,"t3/t5 两组色度列102,76,51,25 与 102,48,12,6。t8 键 341,853,1365,1621,1877,2133,2389",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xDBE2
+VLOG-0063,全部63行按模式归类,吻合,"t3/t5 两组色度列102,76,51,25 与 102,48,12,6。t8 键 341,853,1365,1621,1877,2133,2389",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xDBE2
+VLOG-0064,完整52个固定半字,吻合,"1,1,1,1,200,300,500,600,1000,1,200,300,500,600,1000,1,50,100,400,800,1000,1,1,1,0,0,0,0,0,1,0,332,412,496,588,1,0,0,0,156,400,1,0,0,463,575,687,799,911,0,10,2",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE6B6
+VLOG-0065,完整52个固定半字,吻合,"1,1,1,1,200,300,500,600,1000,1,200,300,500,600,1000,1,50,100,400,800,1000,1,1,1,0,0,0,0,0,1,0,332,412,496,588,1,0,0,0,156,400,1,0,0,463,575,687,799,911,0,10,2",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE6B6
+VLOG-0066,读 k 并做定点取整,限定,"普通/V-Log=2,128。V-Log H=128,96,64,32,128,60,15,8，无现场寄存器证据",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE71E
+VLOG-0067,读 k 并做定点取整,限定,"普通/V-Log=2,128。V-Log H=128,96,64,32,128,60,15,8，无现场寄存器证据",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE71E
+VLOG-0068,九个控制序列比较,吻合,"不同序列 (1, 1, 1, 1, 1, 1, 0, 0, 0, 10, 2)",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE720
+VLOG-0069,A64 定点反汇编,限定,"复核函数入口、模式、标志偏移。0x801C10 stp x19, x20, [sp, #-0xa0]!,0x801C30 ldr w0, [x0, #0xa74],0x801D08 ldrb w1, [x22, #0xa71]","work/compress_pr_app.bin@0x801C10,0x801C30,0x801D08"
+VLOG-0070,增益描述符查表,吻合,"('0x1E8F368', '0xE582', '0xE584'),('0x1E8F3D8', '0xD800', '0xD802'),('0x1E8F448', '0xDBE2', '0xDBE4'),('0x1E8F758', '0xE44E', '0xE450')",work/compress_pr_app.bin@0x1E8F368
+VLOG-0071,舍去键逐行比较,吻合,"主表不同载荷数=1，各模式表=1,1,1,1,1,1,1,1,1",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0072,普通与 V-Log 原始阈值,限定,"普通按键 (0, (512, 384, 256, 128)),(682, (512, 384, 256, 128)),(683, (512, 384, 256, 128)),(1536, (768, 576, 384, 192)),(1792, (1023, 768, 512, 256)),(2304, (1023, 768, 512, 256)),(2816, (1023, 768, 512, 256))，V-Log首组1023,768,512,256，未插值推断实际 ISO",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xC800 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0074,按名称划组重计,差异,CNR 共2199笔，CSPR共2100，OTF及OFL0..3均420。REG共有99笔。OFL步长0x1000,work/compress_pr_app.bin，reg.csv
+VLOG-0075,原始地址槽回溯,限定,"0x16407028=MCYTHH[0],0x1640702C=MCYTHH[1],0x16407030=MCYTHV[0],0x16407034=MCYTHV[1],0x16407038=MCCTHH[0],0x1640703C=MCCTHH[1],0x16407040=MCCTHV[0],0x16407044=MCCTHV[1]。OTF 与 OFL 各有实例",work/compress_pr_app.bin，reg.csv
+VLOG-0076,原始地址槽回溯,限定,"0x16407108=LCYTHH[0],0x1640710C=LCYTHH[1],0x16407110=LCYTHV[0],0x16407114=LCYTHV[1],0x16407118=LCCTHH[0],0x1640711C=LCCTHH[1],0x16407120=LCCTHV[0],0x16407124=LCCTHV[1]。OTF 与 OFL 各有实例",work/compress_pr_app.bin，reg.csv
+VLOG-0077,CSPR 通道号核对,差异,0x16406C00 与 0x16406C80 为通道0，另列+0x70xx属于通道1，原行混列,work/compress_pr_app.bin，reg.csv
+VLOG-0078,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+VLOG-0079,逐表起始地址,限定,"0xFD60,0xFEBE,0x1001C,0x1017A,0x102D8,0x10436,0x10594,0x106F2,0x10850,0x109AE，每记录50 B，普通58 B。未证菜单名称",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0080,FMDEN,吻合,u16=1,work/upd_tools/out/v27_plain/18_eep_fix.bin@0x10B0C
+VLOG-0081,10组键序列,吻合,"Counter({(683, 1365, 1366, 1536, 1792, 2048, 2304): 9, (597, 1109, 1621, 1877, 2133, 2389, 2645): 1})",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0082,逐表起始地址,限定,"0xFD60,0xFEBE,0x1001C,0x1017A,0x102D8,0x10436,0x10594,0x106F2,0x10850,0x109AE，每记录50 B，普通58 B。未证菜单名称",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0083,70个节点去键分列,限定,"hw[0:1] 取值 Counter({(10,): 63, (0,): 7})，普通首组次项 10",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0084,70个节点去键分列,限定,"hw[1:4] 取值 Counter({(0, 255, 0): 63, (0, 0, 0): 7})，普通首组次项 0,255,0",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0085,70个节点去键分列,限定,"hw[6:7] 取值 Counter({(255,): 63, (0,): 7})，普通首组次项 255",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0086,70个节点去键分列,限定,"hw[7:8] 取值 Counter({(3,): 13, (4,): 13, (0,): 9, (2,): 8, (16,): 7, (5,): 6, (6,): 4, (7,): 4, (9,): 3, (8,): 2, (10,): 1})，普通首组次项 6",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0087,70个节点去键分列,限定,"hw[8:12] 取值 Counter({(1024, 320, 256, 1280): 45, (896, 312, 256, 1280): 9, (768, 304, 256, 1280): 9, (256, 256, 256, 256): 7})，普通首组次项 624,288,352,1280",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0088,70个节点去键分列,限定,"hw[12:16] 取值 Counter({(32, 0, 255, 255): 63, (0, 0, 0, 0): 7})，普通首组次项 32,0,255,255",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0089,70个节点去键分列,限定,"hw[16:20] 取值 Counter({(22, 68, 112, 44): 18, (2, 8, 16, 6): 9, (6, 20, 32, 12): 9, (10, 28, 48, 19): 9, (12, 38, 64, 26): 9, (16, 48, 80, 32): 9, (255, 255, 255, 255): 7})，普通首组次项 6,20,32,12",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0090,70个节点去键分列,限定,"hw[20:24] 取值 Counter({(22, 0, 0, 64): 18, (3, 0, 0, 64): 9, (6, 0, 0, 64): 9, (9, 0, 0, 64): 9, (12, 0, 0, 64): 9, (16, 0, 0, 64): 9, (255, 0, 0, 0): 7})，普通首组次项 6,0,0,64",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0093,文件和VA互算,差异,VA 0x11D230BA0 对应 file 0x7FABA0，非所列0x7F7BA0,work/compress_pr_app.bin@0x7FABA0
+VLOG-0094,逐表起始地址,限定,"0xFD60,0xFEBE,0x1001C,0x1017A,0x102D8,0x10436,0x10594,0x106F2,0x10850,0x109AE，每记录50 B，普通58 B。未证菜单名称",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0095,对照普通前七节点,限定,"(0, 3, (2, 8, 16, 6), (3, 0, 0, 64)),(682, 6, (6, 20, 32, 12), (6, 0, 0, 64)),(683, 4, (10, 28, 48, 19), (9, 0, 0, 64)),(1536, 14, (12, 38, 64, 26), (12, 0, 0, 64)),(1792, 16, (16, 48, 80, 32), (16, 0, 0, 64)),(2304, 34, (22, 68, 112, 44), (22, 0, 0, 64)),(2816, 70, (22, 68, 112, 44), (22, 0, 0, 64))",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xEB40
+VLOG-0098,70条 WNR 数据复核,限定,"hw12/13=Counter({(16383, 0): 27, (16383, 12): 9, (16383, 22): 8, (0, 0): 7, (16383, 52): 4, (16383, 104): 3, (16383, 36): 3, (16383, 112): 2, (16383, 40): 2, (16383, 64): 2, (16383, 100): 1, (16383, 24): 1, (16383, 72): 1})，每组首行前十二项和 16383,16383,16383,16383,16383,16383,16383,16383,16383,0",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x11CE2
+VLOG-0099,十组键序列,吻合,"Counter({(683, 1365, 1366, 2219, 2475, 2731, 2987): 9, (597, 1109, 1621, 2133, 2389, 2645, 2901): 1})",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x127A0
+VLOG-0100,每隔46 B读 +42,限定,"0x3080,0x3080,0x3080,0x2880,0x2880,0x3080,0x2880,0x3080,0x3080,0x8080",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x1282C
+VLOG-0101,全局半字,吻合,"0x5080,0x8080",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x13E68
+VLOG-0102,70条 WNR 数据复核,限定,"hw12/13=Counter({(16383, 0): 27, (16383, 12): 9, (16383, 22): 8, (0, 0): 7, (16383, 52): 4, (16383, 104): 3, (16383, 36): 3, (16383, 112): 2, (16383, 40): 2, (16383, 64): 2, (16383, 100): 1, (16383, 24): 1, (16383, 72): 1})，每组首行前十二项和 16383,16383,16383,16383,16383,16383,16383,16383,16383,0",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x11CE2
+VLOG-0103,每隔46 B读 +42,限定,"0x3080,0x3080,0x3080,0x2880,0x2880,0x3080,0x2880,0x3080,0x3080,0x8080",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x1282C
+VLOG-0105,YSPR 表与两个使能字,限定,"键 256,768,1024,1280,1536,1792,2048，非零载荷数 0，使能 0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x12BA0
+VLOG-0106,YSPR 表与两个使能字,限定,"键 256,768,1024,1280,1536,1792,2048，非零载荷数 0，使能 0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x12BA0
+VLOG-0107,原始地址槽回溯,差异,"0x16405D00=YSPREN,0x16405D04=YSPRMODE,0x16405D08=,0x16405D0C=,0x16405D10=,0x16405D14=,0x16405D18=,0x16405D1C=。OTF 与 OFL 各有实例",work/compress_pr_app.bin，reg.csv
+VLOG-0117,普通与 V-Log 原始阈值,限定,"普通按键 (0, (512, 384, 256, 128)),(682, (512, 384, 256, 128)),(683, (512, 384, 256, 128)),(1536, (768, 576, 384, 192)),(1792, (1023, 768, 512, 256)),(2304, (1023, 768, 512, 256)),(2816, (1023, 768, 512, 256))，V-Log首组1023,768,512,256，未插值推断实际 ISO",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xC800 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0118,普通与 V-Log 原始阈值,限定,"普通按键 (0, (400, 160, 40, 20)),(682, (400, 160, 40, 20)),(683, (400, 160, 40, 20)),(1536, (400, 160, 40, 20)),(1792, (600, 240, 60, 30)),(2304, (800, 320, 80, 40)),(2816, (1023, 480, 120, 60))，V-Log首组1023,480,120,60，未插值推断实际 ISO",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xC800 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0119,普通与 V-Log 原始阈值,限定,"普通按键 (0, (0, 320)),(682, (0, 320)),(683, (0, 320)),(1536, (0, 480)),(1792, (0, 480)),(2304, (0, 480)),(2816, (0, 480))，V-Log首组0,448，未插值推断实际 ISO",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xC800 + work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800
+VLOG-0120,读 k 并做定点取整,限定,"普通/V-Log=2,128。V-Log H=128,96,64,32,128,60,15,8，无现场寄存器证据",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE71E
+VLOG-0121,比对九组控制值,限定,"普通与V-Log变化的序号和列 (7, 3),(8, 0),(8, 4),(8, 6),(8, 9),(8, 10)，LCEN字段名需另证",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD720
+VLOG-0122,取固定段[44:49],吻合,"普通0,64,256,320,384，V-Log463,575,687,799,911",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE70E
+VLOG-0123,70个节点去键分列,限定,"hw[7:8] 取值 Counter({(3,): 13, (4,): 13, (0,): 9, (2,): 8, (16,): 7, (5,): 6, (6,): 4, (7,): 4, (9,): 3, (8,): 2, (10,): 1})，普通首组次项 6",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0124,70个节点去键分列,限定,"hw[8:12] 取值 Counter({(1024, 320, 256, 1280): 45, (896, 312, 256, 1280): 9, (768, 304, 256, 1280): 9, (256, 256, 256, 256): 7})，普通首组次项 624,288,352,1280",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0125,70个节点去键分列,限定,"hw[16:20] 取值 Counter({(22, 68, 112, 44): 18, (2, 8, 16, 6): 9, (6, 20, 32, 12): 9, (10, 28, 48, 19): 9, (12, 38, 64, 26): 9, (16, 48, 80, 32): 9, (255, 255, 255, 255): 7})，普通首组次项 6,20,32,12",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0126,70个节点去键分列,限定,"hw[20:24] 取值 Counter({(22, 0, 0, 64): 18, (3, 0, 0, 64): 9, (6, 0, 0, 64): 9, (9, 0, 0, 64): 9, (12, 0, 0, 64): 9, (16, 0, 0, 64): 9, (255, 0, 0, 0): 7})，普通首组次项 6,0,0,64",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xFD60
+VLOG-0127,20个风格逐项复读,差异,"记录7=0,0,0,0,0,0,0,0,-8，15=0,0,0,0,0,0,0,0,-8，不同取值数=2，同7的序号=7,15",work/compress_pr_app.bin@0x1D13800
+VLOG-0128,20个风格逐项复读,吻合,"记录7=540,-39,11,-20,591,-59,32,-306,786，15=540,-39,11,-20,591,-59,32,-306,786，不同取值数=9，同7的序号=7,15",work/compress_pr_app.bin@0x1D13800
+VLOG-0129,125条gamma最大值分组,吻合,"rec109 sha16=f36a5875b1fb09f9，Ymax Counter({1023: 113, 771: 9, 1302: 2, 57787: 1})",work/compress_pr_app.bin@0x1D12A30
+VLOG-0130,逐一查36指针,吻合,"id7 三平面偏移 0x1F30520,0x1F351E4,0x1F39EA8",work/compress_pr_app.bin@0x827BD0
+VLOG-0133,YSPR 表与两个使能字,限定,"键 256,768,1024,1280,1536,1792,2048，非零载荷数 0，使能 0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin@0x12BA0
+VLOG-0137,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+VLOG-0138,参数和名称关联,未决,固定段、模式段可解，末项集合 0。五个CSPR均有阈值名称，不能据此分配风格通道,work/upd_tools/out/v27_plain/18_eep_fix.bin@0xD800 + work/compress_pr_app.bin
+VLOG-0144,20×0x424 记录比对,限定,记录7、15的已列静态字段相同=True，枚举到记录的运行映射未证,work/compress_pr_app.bin@0x1D13800
+VLOG-0149,第24..43项,未决,"0,0,0,0,0,1,0,332,412,496,588,1,0,0,0,156,400,1,0,0。用途未定",work/upd_tools/out/v27_plain/18_eep_fix.bin@0xE6E6

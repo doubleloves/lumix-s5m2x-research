@@ -1,0 +1,260 @@
+rid,test,result,detail,source
+VDE-0001,七版小端字段与窗口核算,吻合,"eep_ow_a V21,22,23,24,25,26,27 131072B，非零6598，0x1FE..0x1FFFF，SHA256前16 24455f01ae339c6b",work/upd_tools/out/v21_plain…v27_plain/*_eep_ow_a.bin
+VDE-0002,七版小端字段与窗口核算,吻合,"eep_ow_b V21,22,23,24,25,26,27 131072B，非零6598，0x1FE..0x1FFFF，SHA256前16 24455f01ae339c6b",work/upd_tools/out/v21_plain…v27_plain/*_eep_ow_b.bin
+VDE-0003,七版小端字段与窗口核算,吻合,"eep_act_a V21,22,23,24,25,26,27 512B，非零2，0x1FE..0x1FF，SHA256前16 3bdcb4d0d03318c6",work/upd_tools/out/v21_plain…v27_plain/*_eep_act_a.bin
+VDE-0004,七版小端字段与窗口核算,吻合,"eep_act_b V21,22,23,24,25,26,27 512B，非零2，0x1FE..0x1FF，SHA256前16 3bdcb4d0d03318c6",work/upd_tools/out/v21_plain…v27_plain/*_eep_act_b.bin
+VDE-0005,七版小端字段与窗口核算,吻合,"eep_exp_a V21,22,23,24,25,26,27 12288B，非零48，0x1FE..0x2FFF，SHA256前16 9eb84b8d7df42801",work/upd_tools/out/v21_plain…v27_plain/*_eep_exp_a.bin
+VDE-0006,七版小端字段与窗口核算,吻合,"eep_exp_b V21,22,23,24,25,26,27 12288B，非零48，0x1FE..0x2FFF，SHA256前16 9eb84b8d7df42801",work/upd_tools/out/v21_plain…v27_plain/*_eep_exp_b.bin
+VDE-0007,七版小端字段与窗口核算,吻合,"eep_adj V21,22,23 131072B，非零223，0x1C..0x1986F，SHA256前16 fc60fe2aaab388cc",work/upd_tools/out/v21_plain…v27_plain/*_eep_adj.bin
+VDE-0008,七版小端字段与窗口核算,吻合,"eep_adj V24,25,26,27 131072B，非零223，0x1C..0x1986F，SHA256前16 52a2a68305a64318",work/upd_tools/out/v21_plain…v27_plain/*_eep_adj.bin
+VDE-0009,七版小端字段与窗口核算,吻合,eep_fix V21 131072B，非零31701，0x200..0x1ED3D，SHA256前16 7b3ec2ba2ecc918b,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0010,七版小端字段与窗口核算,吻合,eep_fix V22 131072B，非零31803，0x200..0x1ED3D，SHA256前16 9c37c6ff196d5e4e,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0011,七版小端字段与窗口核算,吻合,eep_fix V23 131072B，非零31803，0x200..0x1ED3D，SHA256前16 f5c6d03fe44e06bd,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0012,七版小端字段与窗口核算,吻合,eep_fix V24 131072B，非零32047，0x200..0x1ED3D，SHA256前16 bd285fec7800dd8e,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0013,七版小端字段与窗口核算,吻合,eep_fix V25 131072B，非零32047，0x200..0x1ED3D，SHA256前16 ed9b2e39a3c5d902,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0014,七版小端字段与窗口核算,吻合,eep_fix V26 131072B，非零32047，0x200..0x1ED3D，SHA256前16 03ebe3ebcb672694,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0015,七版小端字段与窗口核算,吻合,eep_fix V27 131072B，非零32053，0x200..0x1ED3D，SHA256前16 43a58802a3a37536,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0016,相邻变更位置间距≤16合并,差异,V21→22，20378B不同，38段，首末0x3F10..0x18BFC，跨度85229B，原length=101613,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0017,七版小端字段与窗口核算,限定,128个1KiB块有29块取+512偏移更优，99块同址或平局。29块不是整段27712B的长度,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0018,七版小端字段与窗口核算,限定,对齐残差2861B，头31，重排区2821，尾9。残差依赖窗口选择,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0019,相邻变更位置间距≤16合并,吻合,V22→23，9B不同，1段，首末0x181E2..0x181F4，跨度19B，原length=19,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0020,相邻变更位置间距≤16合并,差异,V23→24，264B不同，17段，首末0x3DC..0x1D048，跨度117869B，原length=118852,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0021,相邻变更位置间距≤16合并,吻合,V24→25，8B不同，1段，首末0x181E2..0x181F3，跨度18B，原length=18,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0022,相邻变更位置间距≤16合并,吻合,V25→26，8B不同，1段，首末0x181E2..0x181F3，跨度18B，原length=18,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0023,相邻变更位置间距≤16合并,差异,V26→27，15B不同，5段，首末0x619C..0x1AF79，跨度85470B，原length=20,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0024,七版小端字段与窗口核算,限定,V21→27同址20641B，按1KiB选0或+512后3124B。不能等同修改参数数,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0025,七版小端字段与窗口核算,吻合,V22→27同址271B,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0026,七版小端字段与窗口核算,限定,七版仅V23→24在+0x18843处由255变15。用途未定,work/upd_tools/out/v21_plain…v27_plain/*_eep_adj.bin
+VDE-0027,七版小端字段与窗口核算,吻合,0xC000 27712B，V21..27，SHA256前16 89b747c1e68216e8,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0028,七版小端字段与窗口核算,吻合,V21前导512B全零，三处28项表与后版下移512B对应,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0029,七版小端字段与窗口核算,限定,"V21 0x12E40..0x14B94长7508B，步长30对应五键起点0x13140,0x131EA,0x1329E,0x1335C,0x13406,0x1349C,0x13532。30×4仅120B，整区增量512B需另证",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0030,七版小端字段与窗口核算,限定,"V22 0x12C40..0x14B94长8020B，步长34对应五键起点0x12F40,0x13008,0x130E4,0x131CA,0x13292,0x1333C,0x133E6。30×4仅120B，整区增量512B需另证",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0031,七版小端字段与窗口核算,吻合,0x12C40 8020B，V22..27，SHA256前16 c8d261a3ae0d2656,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0032,七版小端字段与窗口核算,差异,0x14B94 13420B，V21..27，SHA256前16 e1dcc1b829275326。原length=46188应为13420,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0033,七版小端字段与窗口核算,限定,逐1KiB块0和+512候选重算，V21→V27取+512的边界0xC000..0x13400，与4KiB锚点口径不同,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0034,七版小端字段与窗口核算,限定,V27 app 内0x10F870000的u64字面量出现1212次。不能单凭字面量证明RAM实例绑定,work/compress_pr_app.bin
+VDE-0035,七版小端字段与窗口核算,吻合,0xC800 4096B，V21..27，SHA256前16 89ecfd6914b10064,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0036,七版小端字段与窗口核算,吻合,0xD800 4096B，V21..27，SHA256前16 b0b59c525704d919,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0037,七版小端字段与窗口核算,吻合,0xE800 5472B，V21..27，SHA256前16 a120c8a3fb495b49,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0038,七版小端字段与窗口核算,吻合,0xFD60 7216B，V21..27，SHA256前16 880f690a4103441a,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0039,七版小端字段与窗口核算,吻合,0x11CE2 2240B，V21..27，SHA256前16 c1570dced2a945b2,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0040,七版小端字段与窗口核算,吻合,0x127A0 1024B，V21..27，SHA256前16 454430d41e003d2a,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0041,七版小端字段与窗口核算,吻合,0x12BA0 160B，V21..27，SHA256前16 b13cd3814baa5085,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0042,七版小端字段与窗口核算,吻合,0xC020 2016B，V21..27，SHA256前16 f7f97b268092242b,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0043,七版小端字段与窗口核算,限定,0xC140 V21=0。静态值不决定运行状态,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0044,七版小端字段与窗口核算,吻合,0x12C40 8020B，V22..27，SHA256前16 c8d261a3ae0d2656,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0045,七版小端字段与窗口核算,吻合,0x17B00 768B，V21..27，SHA256前16 c1160ca0e3f39bf8,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0046,七版小端字段与窗口核算,吻合,0x17B20 V21=1,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0047,七版小端字段与窗口核算,吻合,0x17B28 V21=2,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0048,七版小端字段与窗口核算,吻合,0x17B2E V21=16384,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0049,七版小端字段与窗口核算,吻合,0x17D22 V21=0,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0050,七版小端字段与窗口核算,吻合,0x17D30 V21=0,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0051,七版小端字段与窗口核算,吻合,0x17D76 V21=162,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0052,七版小端字段与窗口核算,吻合,0x17D78 V21=102,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0053,七版小端字段与窗口核算,吻合,0x144AC V21=32,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0054,七版小端字段与窗口核算,吻合,"V21..27的program文件偏移 0x23340C0,0x2364100,0x234F100,0x138040,0x138040,0x138040,0x135430，段内坐标需扣512。V27表指纹b3feab7eceb14102",work/upd_tools/out/v21_plain…v27_plain/05_program.bin
+VDE-0055,七版小端字段与窗口核算,吻合,"V21..27的program文件偏移 0x23346F0,0x2364730,0x234F730,0x138670,0x138670,0x138670,0x135A60，段内坐标需扣512。V27表指纹054552bcf006c6a3",work/upd_tools/out/v21_plain…v27_plain/05_program.bin
+VDE-0056,七版小端字段与窗口核算,差异,"V21..27的program文件偏移 0x2334920,0x2364960,0x234F960,0x1388A0,0x1388A0,0x1388A0,0x135C90，段内坐标需扣512。V27表指纹2cf78a5f8a2464f3",work/upd_tools/out/v21_plain…v27_plain/05_program.bin
+VDE-0057,七版小端字段与窗口核算,吻合,0x13500 256B，V22..27，SHA256前16 2e7965f709fd8756,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0058,七版小端字段与窗口核算,吻合,七版eep_fix长度均为131072，0x135860越界,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0059,七版小端字段与窗口核算,吻合,0x5C20 V21=48,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0060,七版小端字段与窗口核算,吻合,0x5C22 V21=0→V24=800,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0061,七版小端字段与窗口核算,吻合,0x5C24 V21=20,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0062,七版小端字段与窗口核算,吻合,0x5C26 V21=0→V24=800,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0063,七版小端字段与窗口核算,吻合,0x5C28 V21=24415→V24=12850,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0064,七版小端字段与窗口核算,吻合,0x5C40 V21=800→V24=1800,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0065,七版小端字段与窗口核算,吻合,0x5C42 V21=1835,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0066,七版小端字段与窗口核算,吻合,0x5C46 V21=0,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0067,七版小端字段与窗口核算,吻合,0x5C6E V21=0→V24=5,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0068,七版小端字段与窗口核算,吻合,0x5C7E V21=800→V24=1800,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0069,七版小端字段与窗口核算,吻合,0x5C9C V21=0→V24=500,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0070,七版小端字段与窗口核算,吻合,0x5DB8 V21=0→V24=100,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0071,七版小端字段与窗口核算,吻合,0xAD72 V21=0→V24=5,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0072,七版小端字段与窗口核算,吻合,0xAD74 V21=0→V24=86,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0073,七版小端字段与窗口核算,吻合,"0x5D90 V21=18,24,48,72,96,192,384,384",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0074,七版小端字段与窗口核算,吻合,"0x5DAE V21=20,20,20",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0075,七版小端字段与窗口核算,吻合,0x56A0 V21=80,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0076,七版小端字段与窗口核算,吻合,0x5C00 448B，V21..27，SHA256前16 182a16e95a08e875→40ddfb8b090d600c,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0077,七版小端字段与窗口核算,吻合,V23→24，AF窗变化14B，AD窗变化9B,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0078,七版小端字段与窗口核算,吻合,"0xAD62 V21=0,0,0,0,0,0,0→V24=3,12,2200,2176,2,5,86",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0079,七版小端字段与窗口核算,吻合,0x200 2592B，V21..27，SHA256前16 69ef359602119eec→39c852d44568ab30,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0080,七版小端字段与窗口核算,吻合,"0x300 V21=1158,799,2602,2294",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0081,七版小端字段与窗口核算,吻合,"0x32C V21=2060,2054",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0082,七版小端字段与窗口核算,吻合,"0x384 V21=2136,2095,2227",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0083,七版小端字段与窗口核算,吻合,"0x3C0 V21=0,0,0,0→V24=2336,2224,2343,2222",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0084,七版小端字段与窗口核算,吻合,"0x420 V21=0,1",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0085,七版小端字段与窗口核算,吻合,"0x44C V21=1497,1685",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0086,七版小端字段与窗口核算,吻合,"0x690 V21=3000,4200",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0087,七版小端字段与窗口核算,限定,"0x812 V21=2496,42,72。128字节窗口内只核原表三项",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0088,七版小端字段与窗口核算,吻合,"0xC00 V21=1195,1219",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0089,七版小端字段与窗口核算,吻合,"0x181E2 V21=0x215,0x215→V22=0x225,0x225→V23=0x234,0x234→V24=0x246,0x246→V25=0x252,0x252→V26=0x261,0x261→V27=0x274,0x274",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0090,七版小端字段与窗口核算,吻合,0x181E6 V21=0x924→V22=0x117→V23=0x624→V24=0x1008→V25=0x1112→V26=0x1210→V27=0x210,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0091,七版小端字段与窗口核算,吻合,0x181E8 V21=0x1740→V22=0x1857→V23=0x438→V24=0x928→V25=0x1848→V26=0x1704→V27=0x2019,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0092,七版小端字段与窗口核算,限定,0x181F0 V21=0x138C→V24=0x3EA,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0093,七版小端字段与窗口核算,差异,0x181F2 V21=0x4CDD2→V22=0x4E8CE→V23=0x505FA→V24=0x518C5→V25=0x51F9B→V26=0x5250F→V27=0x52EAC。末次增量2461，旧述4012,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0094,七版小端字段与窗口核算,限定,七版原表所列静态窗口无差异，仅检查字节一致性,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0095,七版小端字段与窗口核算,限定,七版原表所列静态窗口无差异，仅检查字节一致性,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0096,七版小端字段与窗口核算,吻合,0x18060 V21=0→V27=1,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0097,七版小端字段与窗口核算,差异,"0x1AD8E V21=0,0→V27=500,500。两项u32需8B，原length为6",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0098,七版小端字段与窗口核算,吻合,0x1AF79 V21=0→V27=125,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0099,七版小端字段与窗口核算,差异,"0x619C V21=0,0→V24=40,50→V27=65,75。两项u16需4B，原length为2",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0100,七版小端字段与窗口核算,吻合,0x1C020 固定模板串 DC-S5M2X，七版同值,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0101,七版小端字段与窗口核算,吻合,0xBD60 固定模板串 DMC-G7，七版同值,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0102,七版小端字段与窗口核算,吻合,V21→22 0x3F10 1B，变化1B，5→0,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0103,七版小端字段与窗口核算,限定,"V21→22 0x3F4B 21B，变化11B，0,15,0,15,0,15,0,15,0,15,0,30,30,15,15,15,15,3,10,50,0→15,15,15,15,15,15,15,15,0,15,15,15,15,15,15,15,15,0,0,30,30",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0104,七版小端字段与窗口核算,吻合,"V21→22 0x3F70 3B，变化3B，0,0,0→3,10,50",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0105,七版小端字段与窗口核算,吻合,V21→22 0x596A 1B，变化1B，50→125,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0106,七版小端字段与窗口核算,吻合,"V21→22 0x6980 6B，变化5B，0,0,0→100,5000,1566",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0107,七版小端字段与窗口核算,吻合,"V21→22 0x9018 10B，变化10B，0,0,0,0,0,0,0,0,0,0→7,4,18,5,24,8,41,10,24,24",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0108,七版小端字段与窗口核算,吻合,V21→22 0x18BFC 1B，变化1B，0→20,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0109,七版小端字段与窗口核算,吻合,"V23→24 0x2B00 16B，变化16B，0,0,0,0,0,0,0,0→-1400,-1400,594,594,-1400,-1400,405,405",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0110,七版小端字段与窗口核算,吻合,V23→24 0x4A9D 1B，变化1B，112→96,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0111,七版小端字段与窗口核算,吻合,V23→24 0x5007 1B，变化1B，0→1,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0112,七版小端字段与窗口核算,限定,"V23→24 0x5021 375B，变化184B，{0: 375}→{128: 184, 0: 191}",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0113,七版小端字段与窗口核算,吻合,"V23→24 0x6130 11B，变化8B，0,0,0,0,0,0,0,0,0,0,0→20,0,216,0,200,0,2,11,222,11,4",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0114,七版小端字段与窗口核算,吻合,V23→24 0xACF8 1B，变化1B，0→5,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0115,七版小端字段与窗口核算,吻合,V23→24 0xB5A2 1B，变化1B，0→1,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0116,七版小端字段与窗口核算,差异,"V23→24 0x1D044 5B，变化3B，232,3,184,11,0→244,0,184,11,48。跨度需5B",work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDE-0117,七版小端字段与窗口核算,吻合,七版非零位置完全一致，共223字节，0x1C..0x1986F，区间跨度104532字节,work/upd_tools/out/v21_plain…v27_plain/*_eep_adj.bin
+VDE-0118,七版小端字段与窗口核算,限定,七版仅V23→24在+0x18843处由255变15。用途未定,work/upd_tools/out/v21_plain…v27_plain/*_eep_adj.bin
+VDE-0119,七版小端字段与窗口核算,吻合,1块，每512字节仅末2字节为0x1234，七版一致,work/upd_tools/out/v21_plain…v27_plain/*_eep_act_a.bin
+VDE-0120,七版小端字段与窗口核算,吻合,24块，每512字节仅末2字节为0x1234，七版一致,work/upd_tools/out/v21_plain…v27_plain/*_eep_exp_a.bin
+VDE-0121,七版小端字段与窗口核算,吻合,V21→26同址20634B，V21→27同址20641B，按位置间距≤16为54/57段,work/upd_tools/out/v21_plain…v27_plain/*_eep_fix.bin
+VDF-0001,资产原件与目录交叉,吻合,V21 205683712B，版本字0x215，54记录，SHA256前16 1939a418616e0975,fw/S5m2XV21.bin
+VDF-0002,资产原件与目录交叉,吻合,V22 208567296B，版本字0x225，56记录，SHA256前16 d5d5e639ce29acf2,fw/S5m2XV22.bin
+VDF-0003,资产原件与目录交叉,吻合,V23 208567296B，版本字0x234，56记录，SHA256前16 f3e1e8b3f074d84a,fw/S5m2XV23.bin
+VDF-0004,资产原件与目录交叉,吻合,V24 179207168B，版本字0x246，58记录，SHA256前16 f98af181743dbd97,fw/S5m2XV24.bin
+VDF-0005,资产原件与目录交叉,吻合,V25 179207168B，版本字0x252，58记录，SHA256前16 e81f233c8ea6041b,fw/S5m2XV25.bin
+VDF-0006,资产原件与目录交叉,吻合,V26 179207168B，版本字0x261，58记录，SHA256前16 644f55f8541ca362,fw/S5m2XV26.bin
+VDF-0007,资产原件与目录交叉,吻合,V27 179207168B，版本字0x274，58记录，SHA256前16 58603257c06c35da,fw/S5m2XV27.bin
+VDF-0008,资产原件与目录交叉,吻合,V27 #41 lut_data 长2228224B，相对0x9407A00，绝对0x9407C00，非零0，SHA256前16 7b15c3f99be0c5f9,work/upd_tools/out/v27_plain/41_lut_data.bin
+VDF-0009,资产原件与目录交叉,吻合,V27 #42 lut2_data 长8781824B，相对0x9627A00，绝对0x9627C00，非零0，SHA256前16 6217bc4155fa384f,work/upd_tools/out/v27_plain/42_lut2_data.bin
+VDF-0010,资产原件与目录交叉,吻合,V27 #49 grid_data 长2359296B，相对0x9EE7A00，绝对0x9EE7C00，非零0，SHA256前16 96a12deebdc8a342,work/upd_tools/out/v27_plain/49_grid_data.bin
+VDF-0011,资产原件与目录交叉,吻合,V27 #43 dsp_kizu_c 长65536B，相对0x9E87A00，绝对0x9E87C00，非零40141，SHA256前16 abfd6d9ae6df5b82,work/upd_tools/out/v27_plain/43_dsp_kizu_c.bin
+VDF-0012,资产原件与目录交叉,吻合,V27 #44 dsp_kizu_d 长65536B，相对0x9E97A00，绝对0x9E97C00，非零1109，SHA256前16 d9ffe60b68d04269,work/upd_tools/out/v27_plain/44_dsp_kizu_d.bin
+VDF-0013,资产原件与目录交叉,吻合,V27 #45 dsp_eisldc_ 长65536B，相对0x9EA7A00，绝对0x9EA7C00，非零37096，SHA256前16 e1ccd458ff3c4102,work/upd_tools/out/v27_plain/45_dsp_eisldc_.bin
+VDF-0014,资产原件与目录交叉,吻合,V27 #46 dsp_eisldc_#2 长65536B，相对0x9EB7A00，绝对0x9EB7C00，非零1097，SHA256前16 6de3e8b02d6e85fe,work/upd_tools/out/v27_plain/46_dsp_eisldc__2.bin
+VDF-0015,资产原件与目录交叉,吻合,V27 #47 raw_kizu_c 长65536B，相对0x9EC7A00，绝对0x9EC7C00，非零49670，SHA256前16 ab8e72a505ead725,work/upd_tools/out/v27_plain/47_raw_kizu_c.bin
+VDF-0016,资产原件与目录交叉,吻合,V27 #48 raw_kizu_d 长65536B，相对0x9ED7A00，绝对0x9ED7C00，非零1091，SHA256前16 a1f452647741311a,work/upd_tools/out/v27_plain/48_raw_kizu_d.bin
+VDF-0017,资产原件与目录交叉,吻合,V27 #31 kizu_data 长524288B，相对0x8827A00，绝对0x8827C00，非零0，SHA256前16 07854d2fef297a06,work/upd_tools/out/v27_plain/31_kizu_data.bin
+VDF-0018,资产原件与目录交叉,吻合,V27 #32 vkizu_data 长6291456B，相对0x88A7A00，绝对0x88A7C00，非零0，SHA256前16 b69dae56a14d1a83,work/upd_tools/out/v27_plain/32_vkizu_data.bin
+VDF-0019,资产原件与目录交叉,吻合,V27 #40 xtk 长131072B，相对0x93E7A00，绝对0x93E7C00，非零0，SHA256前16 fa43239bcee7b97c,work/upd_tools/out/v27_plain/40_xtk.bin
+VDF-0020,资产原件与目录交叉,吻合,V27 #57 mbr_dummy_d 长131072B，相对0xAAC7A00，绝对0xAAC7C00，非零131072，SHA256前16 b5a41c3758763bbe,work/upd_tools/out/v27_plain/57_mbr_dummy_d.bin
+VDF-0021,资产原件与目录交叉,吻合,V27 #50 hm_d_nw_1st 长1441792B，相对0xA127A00，绝对0xA127C00，非零1146990，SHA256前16 6f8c3c074542db94,work/upd_tools/out/v27_plain/50_hm_d_nw_1st.bin
+VDF-0022,资产原件与目录交叉,吻合,V27 #51 hm_d_nw_2nd 长1441792B，相对0xA287A00，绝对0xA287C00，非零1150882，SHA256前16 7bcaadb2117535a8,work/upd_tools/out/v27_plain/51_hm_d_nw_2nd.bin
+VDF-0023,资产原件与目录交叉,吻合,V27 #52 hm_d_nw_3rd 长1441792B，相对0xA3E7A00，绝对0xA3E7C00，非零1150332，SHA256前16 de5df9b9af213870,work/upd_tools/out/v27_plain/52_hm_d_nw_3rd.bin
+VDF-0024,资产原件与目录交叉,吻合,V27 #53 hm_d_nw_4th 长1441792B，相对0xA547A00，绝对0xA547C00，非零1155385，SHA256前16 c999927b02641d75,work/upd_tools/out/v27_plain/53_hm_d_nw_4th.bin
+VDF-0025,资产原件与目录交叉,吻合,V27 #54 hm_d_nw_5th 长1441792B，相对0xA6A7A00，绝对0xA6A7C00，非零1150883，SHA256前16 0b65f1777fdcce85,work/upd_tools/out/v27_plain/54_hm_d_nw_5th.bin
+VDF-0026,资产原件与目录交叉,吻合,V27 #55 hm_d_nw_6th 长1441792B，相对0xA807A00，绝对0xA807C00，非零1150435，SHA256前16 307dceee9b047ab5,work/upd_tools/out/v27_plain/55_hm_d_nw_6th.bin
+VDF-0027,资产原件与目录交叉,吻合,V27 #56 hm_d_nw_7th 长1441792B，相对0xA967A00，绝对0xA967C00，非零1151181，SHA256前16 8ee84bc7b9e35db6,work/upd_tools/out/v27_plain/56_hm_d_nw_7th.bin
+VDF-0028,资产原件与目录交叉,吻合,V27 #34 hm_c_ddr 长3145728B，相对0x8EC7A00，绝对0x8EC7C00，非零2560746，SHA256前16 b26f3b3d07c411f1,work/upd_tools/out/v27_plain/34_hm_c_ddr.bin
+VDF-0029,资产原件与目录交叉,吻合,V27 #35 hm_d_ddr 长1048576B，相对0x91C7A00，绝对0x91C7C00，非零970114，SHA256前16 e9688a52f4371814,work/upd_tools/out/v27_plain/35_hm_d_ddr.bin
+VDF-0030,资产原件与目录交叉,吻合,V27 #36 hr_c_prog 长65536B，相对0x92C7A00，绝对0x92C7C00，非零49168，SHA256前16 0716efd7bafd01e9,work/upd_tools/out/v27_plain/36_hr_c_prog.bin
+VDF-0031,资产原件与目录交叉,吻合,V27 #37 hr_d_prog 长524288B，相对0x92D7A00，绝对0x92D7C00，非零7039，SHA256前16 7d5cf24140bb821c,work/upd_tools/out/v27_plain/37_hr_d_prog.bin
+VDF-0032,资产原件与目录交叉,吻合,V27 #38 hr_c_ddr 长524288B，相对0x9357A00，绝对0x9357C00，非零297862，SHA256前16 49c23024aa30eea8,work/upd_tools/out/v27_plain/38_hr_c_ddr.bin
+VDF-0033,资产原件与目录交叉,吻合,V27 #26 osdover 长16252928B，相对0x6647A00，绝对0x6647C00，非零10633656，SHA256前16 de04d9e7f9f5b4d9,work/upd_tools/out/v27_plain/26_osdover.bin
+VDF-0034,资产原件与目录交叉,吻合,V27 #27 osddata 长18612224B，相对0x75C7A00，绝对0x75C7C00，非零16494463，SHA256前16 756b71c9c0060048,work/upd_tools/out/v27_plain/27_osddata.bin
+VDF-0035,资产原件与目录交叉,吻合,V27 #39 pzm_data 长65536B，相对0x93D7A00，绝对0x93D7C00，非零61796，SHA256前16 c197c49bd583974d,work/upd_tools/out/v27_plain/39_pzm_data.bin
+VDF-0036,资产原件与目录交叉,吻合,V27 #25 music 长3538944B，相对0x62E7A00，绝对0x62E7C00，非零3296000，SHA256前16 5dcc34ae10f9d7be,work/upd_tools/out/v27_plain/25_music.bin
+VDF-0037,资产原件与目录交叉,吻合,"lut_data 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 7b15c3f99be0c5f9",work/upd_tools/out/v21_plain…v27_plain/ lut_data
+VDF-0038,资产原件与目录交叉,吻合,"lut2_data 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 6217bc4155fa384f",work/upd_tools/out/v21_plain…v27_plain/ lut2_data
+VDF-0039,资产原件与目录交叉,吻合,"dsp_kizu_c 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 abfd6d9ae6df5b82",work/upd_tools/out/v21_plain…v27_plain/ dsp_kizu_c
+VDF-0040,资产原件与目录交叉,吻合,"dsp_kizu_d 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 d9ffe60b68d04269",work/upd_tools/out/v21_plain…v27_plain/ dsp_kizu_d
+VDF-0041,资产原件与目录交叉,吻合,"dsp_eisldc_ 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 e1ccd458ff3c4102",work/upd_tools/out/v21_plain…v27_plain/ dsp_eisldc_
+VDF-0042,资产原件与目录交叉,吻合,"dsp_eisldc_#2 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 6de3e8b02d6e85fe",work/upd_tools/out/v21_plain…v27_plain/ dsp_eisldc_#2
+VDF-0043,资产原件与目录交叉,吻合,"raw_kizu_c 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 ab8e72a505ead725",work/upd_tools/out/v21_plain…v27_plain/ raw_kizu_c
+VDF-0044,资产原件与目录交叉,吻合,"raw_kizu_d 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 a1f452647741311a",work/upd_tools/out/v21_plain…v27_plain/ raw_kizu_d
+VDF-0045,资产原件与目录交叉,吻合,"kizu_data 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 07854d2fef297a06",work/upd_tools/out/v21_plain…v27_plain/ kizu_data
+VDF-0046,资产原件与目录交叉,吻合,"vkizu_data 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 b69dae56a14d1a83",work/upd_tools/out/v21_plain…v27_plain/ vkizu_data
+VDF-0047,资产原件与目录交叉,吻合,"xtk 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 fa43239bcee7b97c",work/upd_tools/out/v21_plain…v27_plain/ xtk
+VDF-0048,资产原件与目录交叉,吻合,"mbr_dummy_d 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 b5a41c3758763bbe",work/upd_tools/out/v21_plain…v27_plain/ mbr_dummy_d
+VDF-0049,资产原件与目录交叉,吻合,"grid_data 出现V24,25,26,27，与V27整件相同V24,25,26,27，SHA256前16 96a12deebdc8a342",work/upd_tools/out/v21_plain…v27_plain/ grid_data
+VDF-0050,资产原件与目录交叉,吻合,"hm_d_nw_1st 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 6f8c3c074542db94",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_1st
+VDF-0051,资产原件与目录交叉,吻合,"hm_d_nw_2nd 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 7bcaadb2117535a8",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_2nd
+VDF-0052,资产原件与目录交叉,吻合,"hm_d_nw_3rd 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 de5df9b9af213870",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_3rd
+VDF-0053,资产原件与目录交叉,吻合,"hm_d_nw_4th 出现V21,22,23,24,25,26,27，与V27整件相同V22,23,24,25,26,27，SHA256前16 c999927b02641d75",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_4th
+VDF-0054,资产原件与目录交叉,吻合,"hm_d_nw_5th 出现V21,22,23,24,25,26,27，与V27整件相同V22,23,24,25,26,27，SHA256前16 0b65f1777fdcce85",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_5th
+VDF-0055,资产原件与目录交叉,吻合,"hm_d_nw_6th 出现V22,23,24,25,26,27，与V27整件相同V22,23,24,25,26,27，SHA256前16 307dceee9b047ab5",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_6th
+VDF-0056,资产原件与目录交叉,吻合,"hm_d_nw_7th 出现V22,23,24,25,26,27，与V27整件相同V22,23,24,25,26,27，SHA256前16 8ee84bc7b9e35db6",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_7th
+VDF-0057,资产原件与目录交叉,吻合,"hm_c_ddr 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 b26f3b3d07c411f1",work/upd_tools/out/v21_plain…v27_plain/ hm_c_ddr
+VDF-0058,资产原件与目录交叉,吻合,"hm_d_ddr 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 e9688a52f4371814",work/upd_tools/out/v21_plain…v27_plain/ hm_d_ddr
+VDF-0059,资产原件与目录交叉,吻合,"hr_c_prog 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 0716efd7bafd01e9",work/upd_tools/out/v21_plain…v27_plain/ hr_c_prog
+VDF-0060,资产原件与目录交叉,吻合,"hr_d_prog 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 7d5cf24140bb821c",work/upd_tools/out/v21_plain…v27_plain/ hr_d_prog
+VDF-0061,资产原件与目录交叉,吻合,"hr_c_ddr 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 49c23024aa30eea8",work/upd_tools/out/v21_plain…v27_plain/ hr_c_ddr
+VDF-0062,资产原件与目录交叉,吻合,"pzm_data 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 c197c49bd583974d",work/upd_tools/out/v21_plain…v27_plain/ pzm_data
+VDF-0063,资产原件与目录交叉,吻合,"music 出现V21,22,23,24,25,26,27，与V27整件相同V21,22,23,24,25,26,27，SHA256前16 5dcc34ae10f9d7be",work/upd_tools/out/v21_plain…v27_plain/ music
+VDF-0064,资产原件与目录交叉,限定,2228224−10×215632=71904。算术成立，空白原件不能证明槽数,work/upd_tools/out/v21_plain…v27_plain/ lut_data
+VDF-0065,资产原件与目录交叉,限定,8781824−31×215632=2097232。算术成立，空白原件不能证明槽数,work/upd_tools/out/v21_plain…v27_plain/ lut2_data
+VDF-0066,资产原件与目录交叉,限定,两件共11010048B，按10+31槽计算为41，容量足够，分槽需消费者证明,work/upd_tools/out/v21_plain…v27_plain/ lut_data/lut2_data
+VDF-0067,资产原件与目录交叉,差异,33³×6+4+2=215628，已经4字节对齐。215632比该表达式多4B,work/upd_tools/out/v21_plain…v27_plain/ lut_data/lut2_data
+VDF-0068,资产原件与目录交叉,吻合,2228224 B均零，指纹7b15c3f99be0c5f9，逐版核对自首次出现后相同,work/upd_tools/out/v21_plain…v27_plain/ lut_data
+VDF-0069,资产原件与目录交叉,吻合,8781824 B均零，指纹6217bc4155fa384f，逐版核对自首次出现后相同,work/upd_tools/out/v21_plain…v27_plain/ lut2_data
+VDF-0070,资产原件与目录交叉,吻合,"grid_data 七版目录字符串位置 -,-,-,0x1488,0x1488,0x1488,0x1488",fw/S5m2XV21…27.bin
+VDF-0071,资产原件与目录交叉,限定,64³×9=2359296，形态不能证明网格用途,work/upd_tools/out/v21_plain…v27_plain/ grid_data
+VDF-0072,资产原件与目录交叉,吻合,2359296 B均零，指纹96a12deebdc8a342，逐版核对自首次出现后相同,work/upd_tools/out/v21_plain…v27_plain/ grid_data
+VDF-0073,资产原件与目录交叉,限定,"dsp_kizu_c u32首两项 0x0,0x90802E40，仅核头字段",work/upd_tools/out/v21_plain…v27_plain/ dsp_kizu_c
+VDF-0074,资产原件与目录交叉,限定,"raw_kizu_c u32首两项 0x0,0x90802E6F，仅核头字段",work/upd_tools/out/v21_plain…v27_plain/ raw_kizu_c
+VDF-0075,资产原件与目录交叉,限定,"dsp_eisldc_ u32首两项 0x42100000,0x70009081，仅核头字段",work/upd_tools/out/v21_plain…v27_plain/ dsp_eisldc_
+VDF-0076,资产原件与目录交叉,限定,"三件数据半 CEVA-XM6 标记偏移 815,1307,787，标记不保证所有代码归属",work/upd_tools/out/v21_plain…v27_plain/ dsp_kizu_d
+VDF-0077,资产原件与目录交叉,吻合,"6件合计393216B，各件非零字节 40141,1109,37096,1097,49670,1091",work/upd_tools/out/v21_plain…v27_plain/ dsp_kizu_c/d + dsp_eisldc_×2 + raw_kizu_c/d
+VDF-0078,资产原件与目录交叉,吻合,"4件合计7077888B，各件非零字节 0,0,0,131072",work/upd_tools/out/v21_plain…v27_plain/ kizu_data/vkizu_data/xtk/mbr_dummy_d
+VDF-0079,资产原件与目录交叉,吻合,"4件合计13500416B，各件非零字节 0,0,0,0",work/upd_tools/out/v21_plain…v27_plain/ lut_data/lut2_data/grid_data/xtk
+VDF-0080,资产原件与目录交叉,限定,"hm_d_nw_6th 七版目录字符串位置 -,0x15F8,0x15F8,0x16B0,0x16B0,0x16B0,0x16B0",fw/S5m2XV21…27.bin
+VDF-0081,资产原件与目录交叉,吻合,V21为5件7208960B，V22起为7件10092544B。第4和5件换版，第6和7件新增,work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_1st..7th
+VDF-0082,资产原件与目录交叉,限定,V21 nanodetcarglass_uint8_NCHW 层168 op489 pool677376 LCD 0x37700/1101888。96B原列长不能覆盖pool和LCD字段,work/upd_tools/out/v21_plain/51_hm_d_nw_4th.bin
+VDF-0083,资产原件与目录交叉,限定,V22 nanodettrain_uint8_NCHW 层168 op489 pool815488 LCD 0x37800/1102656。96B原列长不能覆盖pool和LCD字段,work/upd_tools/out/v22_plain/51_hm_d_nw_4th.bin
+VDF-0084,资产原件与目录交叉,限定,V21 nanodetbikenega1000_uint8_NCHW 层168 op489 pool677376 LCD 0x37700/1102144。96B原列长不能覆盖pool和LCD字段,work/upd_tools/out/v21_plain/52_hm_d_nw_5th.bin
+VDF-0085,资产原件与目录交叉,限定,V22 nanodettrain_uint8_NCHW 层169 op501 pool677376 LCD 0x38D00/1102400。96B原列长不能覆盖pool和LCD字段,work/upd_tools/out/v22_plain/52_hm_d_nw_5th.bin
+VDF-0086,资产原件与目录交叉,吻合,"V21→22 差1053230B，半开区间[0x13,0x144B40)，跨度1329965B",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_4th
+VDF-0087,资产原件与目录交叉,吻合,"V21→22 差1134074B，半开区间[0x13,0x145F40)，跨度1335085B",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_5th
+VDF-0088,资产原件与目录交叉,限定,V22 nanodettrain_uint8_NCHW 层169 op501 pool677376 LCD 0x38D00/1102912。96B原列长不能覆盖pool和LCD字段,work/upd_tools/out/v22_plain/53_hm_d_nw_6th.bin
+VDF-0089,资产原件与目录交叉,限定,V22 nanodettrain_uint8_NCHW 层169 op501 pool677376 LCD 0x38D00/1102144。96B原列长不能覆盖pool和LCD字段,work/upd_tools/out/v22_plain/54_hm_d_nw_7th.bin
+VDF-0090,资产原件与目录交叉,限定,47份模型均VPMN，版本字0x10014，目标0x84,work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_1st..7th
+VDF-0091,资产原件与目录交叉,差异,"47份原始模型输入320×256和320×128。输出+0x2F0首值3是维数，形状[N,1680,1]。V27的N依次9/7/7/8/7/7/7，旧式多乘3",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_1st..7th
+VDF-0092,资产原件与目录交叉,吻合,V22..27共7件，每件1441792B，整组10092544B，六版同字节,work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_1st..7th
+VDF-0093,资产原件与目录交叉,限定,"V27四至七号两两差异（按46之前先45，依次45/46/47/56/57/67）1134497,1131026,1131930,1037440,1023703,1039089B，不能证明训练用途",work/upd_tools/out/v21_plain…v27_plain/ hm_d_nw_4th..7th
+VDF-0094,资产原件与目录交叉,差异,"V21→22 7077741B变化，[0x36F3C0,0xF32ED1)，3232346段，3012页。原件序号25→25",work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0095,资产原件与目录交叉,限定,V21→22 ASCII子集UTF16LE连续≥5，去重新增1754、删除72。不推断功能,work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0096,资产原件与目录交叉,差异,"V22→23 5736580B变化，[0x36F3C0,0xF35241)，3676974段，3015页。原件序号25→25",work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0097,资产原件与目录交叉,限定,V22→23 ASCII子集UTF16LE连续≥5，去重新增6、删除0。不推断功能,work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0098,资产原件与目录交叉,差异,"V23→24 7422363B变化，[0x36F3C0,0xF61C61)，3320687段，3059页。原件序号25→26",work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0099,资产原件与目录交叉,限定,V23→24 ASCII子集UTF16LE连续≥5，去重新增1561、删除71。不推断功能,work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0100,资产原件与目录交叉,吻合,"V26→27 6492615B变化，[0x36F3C0,0xF77741)，3586107段，3081页。原件序号26→26",work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0101,资产原件与目录交叉,限定,V26→27 ASCII子集UTF16LE连续≥5，去重新增1164、删除184。不推断功能,work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0102,资产原件与目录交叉,吻合,七版共同前缀0x36F3C0=3601344B，全部四次变化同一起点,work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0103,资产原件与目录交叉,限定,前后段UTF16LE可读片段数4/167606，仅限ASCII子集,work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0104,资产原件与目录交叉,限定,"七版FDL标记 0x0,0x19AC0,0xDCE10,0x123B80,0x12B500,0x228FF0,0x2A6130,0x2DF360。末块至文件尾包括其他区域，不能当作字形净长",work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0105,资产原件与目录交叉,差异,V21 基址0x11EB86000，窗口内61059个u64，末端0xEF1B58，实际文件26_osddata.bin,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0106,资产原件与目录交叉,差异,V22 基址0x11EB86000，窗口内61940个u64，末端0xF2CF18，实际文件26_osddata.bin,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0107,资产原件与目录交叉,差异,V23 基址0x11EB86000，窗口内61940个u64，末端0xF2CF18，实际文件26_osddata.bin,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0108,资产原件与目录交叉,限定,V24 基址0x11FDD6000，窗口内62507个u64，末端0xF78010，实际文件27_osddata.bin,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0109,资产原件与目录交叉,限定,V25 基址0x11FDD6000，窗口内62507个u64，末端0xF78010，实际文件27_osddata.bin,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0110,资产原件与目录交叉,限定,V26 基址0x11FDD6000，窗口内62507个u64，末端0xF78010，实际文件27_osddata.bin,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0111,资产原件与目录交叉,限定,V27 基址0x11FDD6000，窗口内62740个u64，末端0xF94268，实际文件27_osddata.bin,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0112,资产原件与目录交叉,差异,"V21→22 14596887B变化，[0x8551,0xF2CF18)，1020827段，3877页。原件序号26→26",work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0113,资产原件与目录交叉,差异,"V23→24 13867067B变化，[0x1A,0xF78010)，952389段，3955页。原件序号26→27",work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0114,资产原件与目录交叉,吻合,"V26→27 13971396B变化，[0x12E552,0xF94268)，934175段，3687页。原件序号27→27",work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0115,资产原件与目录交叉,限定,两个指针密集窗起点差0x1250000，落在V23→V24,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0116,资产原件与目录交叉,差异,"七版FF填充前边界0xEF1B58,0xF2CF18,0xF2CF18,0xF78010,0xF78010,0xF78010,0xF94268，增长665360B。V27该边界已包含零洞",work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0117,资产原件与目录交叉,限定,非填充区按末个有效指针分界0xF84260，场景语义未证,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0118,资产原件与目录交叉,吻合,0xF84260..0xF94268为65544B全零,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0119,资产原件与目录交叉,吻合,0xF94268以后全FF 2276760B,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0120,资产原件与目录交叉,限定,末指针0x120D5A260，窗口数62740，仅地址统计,work/upd_tools/out/v21_plain…v27_plain/ osddata
+VDF-0121,资产原件与目录交叉,限定,"七版FDL标记 0x0,0x19AC0,0xDCE10,0x123B80,0x12B500,0x228FF0,0x2A6130,0x2DF360。末块至文件尾包括其他区域，不能当作字形净长",work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0122,资产原件与目录交叉,吻合,首块长105152，格式0x101，数据长0x18A54，cMap段数23，3字节索引700项含终点，699区间,work/upd_tools/out/v21_plain…v27_plain/ osdover
+VDF-0123,资产原件与目录交叉,差异,JPEG 640×480，EOI末端53277，SOI后FFDB为DQT，非APP0,work/upd_tools/out/v21_plain…v27_plain/ pzm_data
+VDF-0124,资产原件与目录交叉,限定,槽长1048576B，非零960000B，尾零88576B，按48kHz单声道8位折算20.000s,work/upd_tools/out/v21_plain…v27_plain/ music
+VDF-0125,资产原件与目录交叉,限定,槽长786432B，非零768000B，尾零18432B，按48kHz单声道8位折算16.000s,work/upd_tools/out/v21_plain…v27_plain/ music
+VDF-0126,资产原件与目录交叉,限定,槽长786432B，非零672000B，尾零114432B，按48kHz单声道8位折算14.000s,work/upd_tools/out/v21_plain…v27_plain/ music
+VDF-0127,资产原件与目录交叉,限定,槽长917504B，非零896000B，尾零21504B，按48kHz单声道8位折算18.667s,work/upd_tools/out/v21_plain…v27_plain/ music
+VDF-0128,资产原件与目录交叉,限定,合计非零3296000B，尾零242944B，采样率和格式仍为假设,work/upd_tools/out/v21_plain…v27_plain/ music
+VDF-0129,资产原件与目录交叉,差异,第四段896000/48000=18.667秒，四段并非均为整数秒,work/upd_tools/out/v21_plain…v27_plain/ music
+VDF-0130,资产原件与目录交叉,差异,"V21→22 共同26件，变化hm_d_nw_4th,hm_d_nw_5th,osdover,osddata，新增hm_d_nw_6th,hm_d_nw_7th",work/upd_tools/out/v21_plain…v27_plain/ 29 个数据资产
+VDF-0131,资产原件与目录交叉,差异,V22→23 共同28件，变化osdover，新增无,work/upd_tools/out/v21_plain…v27_plain/ osdover/osddata/其余 27 资产
+VDF-0132,资产原件与目录交叉,吻合,V24→25 共同29件，变化无，新增无，V25→26亦无变化,work/upd_tools/out/v21_plain…v27_plain/ 29 个数据资产
+VDF-0133,资产原件与目录交叉,吻合,"V26→27 共同29件，变化osdover,osddata，新增无",work/upd_tools/out/v21_plain…v27_plain/ osdover/osddata
+VDF-0134,资产原件与目录交叉,吻合,"grid_data 七版目录字符串位置 -,-,-,0x1488,0x1488,0x1488,0x1488",fw/S5m2XV21…27.bin
+VDF-0135,资产原件与目录交叉,限定,"hm_d_nw_6th 七版目录字符串位置 -,0x15F8,0x15F8,0x16B0,0x16B0,0x16B0,0x16B0",fw/S5m2XV21…27.bin
+VDF-0136,资产原件与目录交叉,吻合,"V23→24 共同28件，变化osdover,osddata，新增grid_data",work/upd_tools/out/v21_plain…v27_plain/ grid_data/osddata/compress_pr
+VDF-0137,资产原件与目录交叉,吻合,"osdover和osddata六次相邻变化数 4,3",work/upd_tools/out/v21_plain…v27_plain/ osdover/osddata
+VDF-0138,资产原件与目录交叉,差异,"V23→24共同资产按前移量分组 0x1E40000×20,0x1C00000×8。旧称统一前移不成立",work/upd_tools/out/v21_plain…v27_plain/ osdover/lut_data/hm_c_ddr 等全部组件

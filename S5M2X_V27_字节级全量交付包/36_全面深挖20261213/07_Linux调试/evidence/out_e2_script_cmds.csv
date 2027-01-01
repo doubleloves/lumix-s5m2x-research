@@ -1,0 +1,753 @@
+script,line,kind,cmd,args,resolved,source,chain,cond_ctx
+/etc/init.d/S02-mount,21,kernel,mount,-t proc -n proc /proc 2>/dev/null,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/S02-mount,22,kernel,mount,-t sysfs -n sysfs /sys 2>/dev/null,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/S02-mount,23,kernel,mount,-a,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/S02-mount,34,kernel,mount,-n -t tmpfs tmpfs /usr/pvc/etc,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/S02-mount,35,busybox/other,mkdir,-p /usr/pvc/etc/network/run,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/S02-mount,41,busybox/other,mkdir,-p /tmp/var,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/S02-mount,43,busybox/other,dmesg,2>/dev/null > /var/log/dmesg,/bin/dmesg.util-linux,rootfs0-real,/bin/dmesg//bin/dmesg.util-linux,
+/etc/init.d/S02-mount,44,busybox/other,touch,/var/log/wtmp 2>/dev/null,/bin/touch.coreutils,rootfs0-real,/bin/touch//bin/touch.coreutils,
+/etc/init.d/S03-modules,23,kernel,modprobe,$module,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/S03-modules,31,kernel,modprobe,-r $module,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/S03-modules,37,exec,load_from_file,/etc/modules,,missing,,
+/etc/init.d/S03-modules,42,exec,load_from_file,$f,,missing,,"if [ ""$f"" != ""_"" ]"
+/etc/init.d/S03-modules,51,exec,unload_from_file,$f,,missing,,"if [ ""$f"" != ""_"" ]"
+/etc/init.d/S03-modules,54,exec,unload_from_file,/etc/modules,,missing,,"if [ ""$f"" != ""_"" ]"
+/etc/init.d/S03-modules,57,busybox/other,echo,"""$0 [start|stop]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""$f"" != ""_"" ]"
+/etc/init.d/S10-ifup,9,exec,./nwa&,,/usr/pvc/bin/nwa&,missing,/usr/pvc/bin/nwa&,
+/etc/init.d/arp_to_default_gateway,5,busybox/other,echo,"""parameter error!!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# == 0 ]; then
+/etc/init.d/arp_to_default_gateway,6,exec,exit,,,missing,,if [ $# == 0 ]; then
+/etc/init.d/arp_to_default_gateway,11,busybox/other,echo,"""get_default_gateway error!!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${default_gateway}"" == """" ]; then"
+/etc/init.d/arp_to_default_gateway,12,exec,exit,,,missing,,"if [ ""${default_gateway}"" == """" ]; then"
+/etc/init.d/arp_to_default_gateway,26,exec,arping,-c $num $default_gateway $option,/bin/arping,rfs2(挂载后),/bin/arping//mnt/rfs2/bin/arping,if [ $# == 2 ]; then
+/etc/init.d/bt_setting,4,busybox/other,mkdir,/tmp/bluetooth,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/bt_setting,5,busybox/other,cp,-f /etc/bluetooth_org/*.conf /tmp/bluetooth,/bin/cp.coreutils,rfs2(挂载后),/bin/cp//bin/cp.coreutils//mnt/rfs2/bin/cp.coreutils,
+/etc/init.d/btdevstart,6,busybox/other,echo,"""### modprobe mtk_stp_bt""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btdevstart,7,kernel,modprobe,mtk_stp_bt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btdevstart,10,busybox/other,echo,"""### mtkbt""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btdevstart,11,exec,./mtkbt,&,/usr/pvc/bin/mtkbt,missing,/usr/pvc/bin/mtkbt,
+/etc/init.d/btdevstop,6,busybox/other,echo,"""### pkill mtkbt""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btdevstop,7,exec,pkill,mtkbt,/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,
+/etc/init.d/btdevstop,9,busybox/other,echo,"""### check pkill wmt_launcher""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btdevstop,12,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btdevstop,13,exec,-A,| grep -w mtkbt | grep -v grep`,,missing,,
+/etc/init.d/btdevstop,15,busybox/other,echo,"""### pkill mtkbt OK""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btdevstop,18,exec,./myMsleep,10,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btdevstop,21,busybox/other,echo,"""### modprobe -r mtk_stp_bt""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btdevstop,22,kernel,modprobe,-r mtk_stp_bt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btdevstop,24,busybox/other,echo,"""### modprobe -r mtk_stp_bt""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btdevstop,27,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btdevstop,30,busybox/other,echo,"""### modprobe -r mtk_stp_bt OK""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btdevstop,33,exec,./myMsleep,10,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/btteststart,7,busybox/other,echo,modprobe pvc_sdio ch=0,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,8,kernel,modprobe,pvc_sdio ch=0,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststart,11,busybox/other,echo,modprobe mtk_hif_sdio,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,12,kernel,modprobe,mtk_hif_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststart,13,busybox/other,echo,modprobe mtk_stp_wmt,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,14,kernel,modprobe,mtk_stp_wmt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststart,15,busybox/other,echo,modprobe mtk_stp_sdio,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,16,kernel,modprobe,mtk_stp_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststart,17,busybox/other,echo,modprobe mtk_wmt_wifi,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,18,kernel,modprobe,mtk_wmt_wifi,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststart,20,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/btteststart,23,busybox/other,echo,./wmt_tool /dev/stpwmt 3,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,24,exec,./wmt_tool,/dev/stpwmt 3,/usr/pvc/bin/wmt_tool,missing,/usr/pvc/bin/wmt_tool,
+/etc/init.d/btteststart,25,busybox/other,echo,./wmt_launcher_sdio -m 4 -p /lib/firmware -n mt6630_patch_e3_0_hdr.bin -d /dev/stpwmt &,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,26,exec,./wmt_launcher_sdio,-m 4 -p /lib/firmware -n mt6630_patch_e3_0_hdr.bin -d /dev/stpwmt &,/usr/pvc/bin/wmt_launcher_sdio,missing,/usr/pvc/bin/wmt_launcher_sdio,
+/etc/init.d/btteststart,27,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/btteststart,28,busybox/other,echo,./wmt_tool /dev/stpwmt 1,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,29,exec,./wmt_tool,/dev/stpwmt 1,/usr/pvc/bin/wmt_tool,missing,/usr/pvc/bin/wmt_tool,
+/etc/init.d/btteststart,31,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/btteststart,34,busybox/other,echo,modprobe mtk_stp_bt,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/btteststart,35,kernel,modprobe,mtk_stp_bt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststart,37,exec,./bt_drv,&,/usr/pvc/bin/bt_drv,missing,/usr/pvc/bin/bt_drv,
+/etc/init.d/btteststart,38,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/btteststop,6,exec,pkill,bt_drv,/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,
+/etc/init.d/btteststop,9,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/btteststop,11,kernel,modprobe,-r mtk_stp_bt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststop,14,kernel,modprobe,-r wlan_gen3,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststop,17,exec,./wmt_tool,/dev/stpwmt 0,/usr/pvc/bin/wmt_tool,missing,/usr/pvc/bin/wmt_tool,
+/etc/init.d/btteststop,18,exec,pkill,-f 'wmt_launcher_sdio',/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,
+/etc/init.d/btteststop,21,kernel,modprobe,-r mtk_wmt_wifi,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststop,22,kernel,modprobe,-r mtk_stp_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststop,23,kernel,modprobe,-r mtk_stp_wmt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststop,24,kernel,modprobe,-r mtk_hif_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/btteststop,27,kernel,modprobe,-r pvc_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/dhcp-server,6,exec,exit,0,,missing,,
+/etc/init.d/dhcp-server,10,busybox/other,echo,"""/etc/default/dhcp-server does not exist! - Aborting...""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ! -f /etc/default/dhcp-server ]; then
+/etc/init.d/dhcp-server,11,exec,exit,0,,missing,,if [ ! -f /etc/default/dhcp-server ]; then
+/etc/init.d/dhcp-server,20,busybox/other,echo,"-n ""Starting DHCP server: """,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ! -f /etc/default/dhcp-server ]; then
+/etc/init.d/dhcp-server,21,busybox/other,mkdir,-p /var/lib/dhcp/,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/dhcp-server,22,busybox/other,touch,/var/lib/dhcp/dhcpd.leases,/bin/touch.coreutils,rootfs0-real,/bin/touch//bin/touch.coreutils,
+/etc/init.d/dhcp-server,23,exec,start-stop-daemon,-S -x /usr/sbin/dhcpd -- -q $INTERFACES -user dhcp -group dhcp,,missing,,test -f /var/lib/dhcp/dhcpd.leases || touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/dhcp-server,24,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,test -f /var/lib/dhcp/dhcpd.leases || touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/dhcp-server,27,busybox/other,echo,"-n ""Stopping DHCP server: dhcpd3""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,test -f /var/lib/dhcp/dhcpd.leases || touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/dhcp-server,28,exec,start-stop-daemon,-K -x /usr/sbin/dhcpd,,missing,,test -f /var/lib/dhcp/dhcpd.leases || touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/dhcp-server,29,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,test -f /var/lib/dhcp/dhcpd.leases || touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/dhcp-server,31,exec,restart,| force-reload),,missing,,test -f /var/lib/dhcp/dhcpd.leases || touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/dhcp-server,33,busybox/other,sleep,2,/bin/sleep.coreutils,rootfs0-real,/bin/sleep//bin/sleep.coreutils,test -f /var/lib/dhcp/dhcpd.leases || touch /var/lib/dhcp/dhcpd.leases
+/etc/init.d/dhcp-server,36,exec,exit,1,,missing,,"if [ ""$?"" != ""0"" ]; then"
+/etc/init.d/dhcp-server,40,busybox/other,echo,"""Usage: /etc/init.d/dhcp-server {start|stop|restart|force-reload}""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""$?"" != ""0"" ]; then"
+/etc/init.d/dhcp-server,41,exec,exit,1,,missing,,"if [ ""$?"" != ""0"" ]; then"
+/etc/init.d/dhcp-server,44,exec,exit,0,,missing,,"if [ ""$?"" != ""0"" ]; then"
+/etc/init.d/fuse,20,exec,which,fusermount &>/dev/null,,missing,,
+/etc/init.d/fuse,20,exec,exit,5,,missing,,
+/etc/init.d/fuse,25,busybox/other,echo,"-n ""Loading fuse module""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,27,busybox/other,echo,""" failed!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! modprobe fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,28,exec,exit,1,,missing,,if ! modprobe fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,30,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! modprobe fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,33,busybox/other,echo,"""Fuse filesystem already available.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! modprobe fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,35,exec,\,,,missing,,
+/etc/init.d/fuse,36,exec,!,grep -qw $MOUNTPOINT /proc/mounts,,missing,,if grep -qw fusectl /proc/filesystems && \
+/etc/init.d/fuse,37,busybox/other,echo,"-n ""Mounting fuse control filesystem""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if grep -qw fusectl /proc/filesystems && \
+/etc/init.d/fuse,39,busybox/other,echo,""" failed!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! mount -t fusectl fusectl $MOUNTPOINT >/dev/null 2>&1; then
+/etc/init.d/fuse,40,exec,exit,1,,missing,,if ! mount -t fusectl fusectl $MOUNTPOINT >/dev/null 2>&1; then
+/etc/init.d/fuse,42,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! mount -t fusectl fusectl $MOUNTPOINT >/dev/null 2>&1; then
+/etc/init.d/fuse,45,busybox/other,echo,"""Fuse control filesystem already available.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! mount -t fusectl fusectl $MOUNTPOINT >/dev/null 2>&1; then
+/etc/init.d/fuse,50,busybox/other,echo,"""Fuse filesystem not loaded.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,51,exec,exit,7,,missing,,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,54,busybox/other,echo,"-n ""Unmounting fuse control filesystem""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if grep -qw $MOUNTPOINT /proc/mounts; then
+/etc/init.d/fuse,56,busybox/other,echo,""" failed!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! umount $MOUNTPOINT >/dev/null 2>&1; then
+/etc/init.d/fuse,58,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! umount $MOUNTPOINT >/dev/null 2>&1; then
+/etc/init.d/fuse,61,busybox/other,echo,"""Fuse control filesystem not mounted.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! umount $MOUNTPOINT >/dev/null 2>&1; then
+/etc/init.d/fuse,64,busybox/other,echo,"-n ""Unloading fuse module""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if grep -qw ""^fuse"" /proc/modules; then"
+/etc/init.d/fuse,66,busybox/other,echo,""" failed!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! rmmod fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,68,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! rmmod fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,71,busybox/other,echo,"""Fuse module not loaded.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! rmmod fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,75,busybox/other,echo,"-n ""Checking fuse filesystem""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! rmmod fuse >/dev/null 2>&1; then
+/etc/init.d/fuse,77,busybox/other,echo,""" not available.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,78,exec,exit,3,,missing,,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,80,busybox/other,echo,""" ok.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,84,busybox/other,echo,"""Usage: $0 {start|stop|restart|force-reload|status}""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,85,exec,exit,1,,missing,,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/fuse,89,exec,exit,0,,missing,,if ! grep -qw fuse /proc/filesystems; then
+/etc/init.d/get_default_gateway,5,busybox/other,echo,"""""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# == 0 ]; then
+/etc/init.d/get_default_gateway,6,exec,exit,,,missing,,if [ $# == 0 ]; then
+/etc/init.d/get_default_gateway,10,exec,/tmp/default_gateway.txt,| grep -c -w $1`,/tmp/default_gateway.txt,missing,/tmp/default_gateway.txt,if [ $# == 0 ]; then
+/etc/init.d/get_default_gateway,12,busybox/other,echo,"""""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/get_default_gateway,13,exec,exit,,,missing,,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/get_default_gateway,21,busybox/other,echo,$string,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ${count} == 2 ]; then
+/etc/init.d/get_default_gateway,22,exec,exit,,,missing,,if [ ${count} == 2 ]; then
+/etc/init.d/iccdrvstart,4,kernel,mknod,--mode=666 /dev/gcdrv c 241 1,/bin/mknod.coreutils,rfs2(挂载后),/bin/mknod//bin/mknod.coreutils//mnt/rfs2/bin/mknod.coreutils,
+/etc/init.d/iccdrvstart,7,busybox/other,echo,iefwcpuiccdrv start,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/iccdrvstart,8,kernel,insmod,/lib/modules/4.19.124/extra/iefwcpuiccdrv.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/iccdrvstart,9,busybox/other,echo,iefwcpuicsmdrv start,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/iccdrvstart,10,kernel,insmod,/lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/ifup,3,busybox/other,echo,"""init.d ifup running...""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/ifup,5,busybox/other,echo,"""cd /usr/pvc/bin""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/ifup,7,busybox/other,echo,"""insmod dhd.ko firmware_path=sdio-p2p-idsup-idauth-pno.bin nvram_path=bcm943362sdgn6l.txt""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/ifup,8,kernel,insmod,dhd.ko firmware_path=sdio-p2p-idsup-idauth-pno.bin nvram_path=bcm943362sdgn6l.txt,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/ifup,9,busybox/other,echo,"""insmod /lib/modules/2.6.32-ts-armv5l/kernel/drivers/char/ppcdev/ppcdev.ko""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/ifup,10,kernel,insmod,/lib/modules/2.6.32-ts-armv5l/kernel/drivers/char/ppcdev/ppcdev.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/ifup,11,busybox/other,echo,"""ifconfig eth0 up""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/ifup,12,busybox/other,ifconfig,eth0 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/ifup,13,busybox/other,echo,"""./net&""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/ifup,14,exec,./net&,,/usr/pvc/bin/net&,missing,/usr/pvc/bin/net&,
+/etc/init.d/lighttpd,17,exec,umask,022,,missing,,
+/etc/init.d/lighttpd,33,busybox/other,kill,${PID},/bin/kill.procps,rootfs0-real,/bin/kill//bin/kill.procps,"if [  ${PID:=0} -gt 1 -a  ! ""X$PID"" = ""X ""  ]; then"
+/etc/init.d/lighttpd,35,busybox/other,echo,"""Unable to read PID file""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [  ${PID:=0} -gt 1 -a  ! ""X$PID"" = ""X ""  ]; then"
+/etc/init.d/lighttpd,41,busybox/other,mkdir,-p $piddir,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [  ${PID:=0} -gt 1 -a  ! ""X$PID"" = ""X ""  ]; then"
+/etc/init.d/lighttpd,42,busybox/other,mkdir,-p /var/srv/www/htdocs/,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [  ${PID:=0} -gt 1 -a  ! ""X$PID"" = ""X ""  ]; then"
+/etc/init.d/lighttpd,43,busybox/other,mkdir,-p /var/log/lighttpd/,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [  ${PID:=0} -gt 1 -a  ! ""X$PID"" = ""X ""  ]; then"
+/etc/init.d/lighttpd,44,busybox/other,mkdir,-p /var/volatile/tmp,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [  ${PID:=0} -gt 1 -a  ! ""X$PID"" = ""X ""  ]; then"
+/etc/init.d/lighttpd,51,busybox/other,printf,"""Starting $LIGHTTPD: """,,missing,,"if [  ${PID:=0} -gt 1 -a  ! ""X$PID"" = ""X ""  ]; then"
+/etc/init.d/lighttpd,55,busybox/other,echo,"""[FAIL]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,56,busybox/other,echo,"""$0: Error ${lighttpd_rc} starting ${LIGHTTPD}... bailing.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,57,exec,exit,$lighttpd_rc,,missing,,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,59,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,65,busybox/other,printf,"""Starting $LIGHTTPD: """,,missing,,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,69,busybox/other,echo,"""[FAIL]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,70,busybox/other,echo,"""$0: Error ${lighttpd_rc} starting ${LIGHTTPD}... bailing.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,71,exec,exit,$lighttpd_rc,,missing,,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,73,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,79,busybox/other,printf,"""Starting $LIGHTTPD: """,,missing,,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,83,busybox/other,echo,"""[FAIL]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,84,busybox/other,echo,"""$0: Error ${lighttpd_rc} starting ${LIGHTTPD}... bailing.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,85,exec,exit,$lighttpd_rc,,missing,,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,87,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $lighttpd_rc -ne 0 ]; then
+/etc/init.d/lighttpd,96,busybox/other,echo,"""ServiceMode [ ON ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,102,exec,check_servicemode,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,107,exec,start_common,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,108,exec,start_service,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,112,exec,start_common,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,113,exec,start_service_json,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,117,exec,start_common,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,118,exec,start_service_ssl,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,122,exec,stop_service,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,126,exec,stop_service,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,127,exec,start_common,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,128,exec,start_service,,,missing,,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/lighttpd,132,busybox/other,echo,"""Usage: $0 [start|stop|restart]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ${ENABLE} == 1 ]; then
+/etc/init.d/make_cert_root,8,busybox/other,echo,"""Usage : """,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_root,9,busybox/other,echo,""" make_cert_root.sh -p [password] -d [expire days] -c [Country Name] -s [State or Province Name] -o [Organization Name] ",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_root,10,exec,exit,1,,missing,,
+/etc/init.d/make_cert_root,26,exec,usage,,,missing,,
+/etc/init.d/make_cert_root,28,busybox/other,mkdir,-p ${TOP_DIR},/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/make_cert_root,30,exec,{rm,-rf demoCA},,missing,,
+/etc/init.d/make_cert_root,31,busybox/other,rm,-rf ${RCA_OUT_DIR},/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,
+/etc/init.d/make_cert_root,32,busybox/other,mkdir,-p ${RCA_OUT_DIR},/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,34,busybox/other,mkdir,-p demoCA/certs demoCA/crl demoCA/newcerts demoCA/private,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,35,busybox/other,touch,demoCA/index.txt,/bin/touch.coreutils,rootfs0-real,/bin/touch//bin/touch.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,37,exec,openssl,"req -subj ""${subj}"" -passout pass:${password} -new -keyout demoCA/private/rca.key -out demoCA/rca.csr &> /dev/null",/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,39,exec,openssl,ca -passin pass:${password} -create_serial -out demoCA/rca.crt -days ${days} -batch -keyfile demoCA/private/rca.key -sel,/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,41,exec,openssl,x509 -outform pem -in demoCA/rca.crt -out rca.pem &> /dev/null,/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,43,busybox/other,mv,rca.pem ${RCA_OUT_DIR}/.,/bin/mv.coreutils,rfs2(挂载后),/bin/mv//bin/mv.coreutils//mnt/rfs2/bin/mv.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,44,busybox/other,mv,demoCA/private/rca.key ${RCA_OUT_DIR}/.,/bin/mv.coreutils,rfs2(挂载后),/bin/mv//bin/mv.coreutils//mnt/rfs2/bin/mv.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_root,47,busybox/other,echo,"""SUCCESS: ${RCA_OUT_DIR}/rca.pem and ${RCA_OUT_DIR}/rca.key created.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ -e ${RCA_OUT_DIR}/rca.pem ] && [ -e ${RCA_OUT_DIR}/rca.key ]; then
+/etc/init.d/make_cert_root,48,busybox/other,cat,${RCA_OUT_DIR}/rca.key ${RCA_OUT_DIR}/rca.pem > root.pem,/bin/cat.coreutils,rootfs0-real,/bin/cat//bin/cat.coreutils,if [ -e ${RCA_OUT_DIR}/rca.pem ] && [ -e ${RCA_OUT_DIR}/rca.key ]; then
+/etc/init.d/make_cert_root,49,busybox/other,mv,root.pem ${ROOT_OUT_DIR},/bin/mv.coreutils,rfs2(挂载后),/bin/mv//bin/mv.coreutils//mnt/rfs2/bin/mv.coreutils,if [ -e ${RCA_OUT_DIR}/rca.pem ] && [ -e ${RCA_OUT_DIR}/rca.key ]; then
+/etc/init.d/make_cert_root,51,busybox/other,echo,"""ERROR: ${RCA_OUT_DIR}/rca.pem and ${RCA_OUT_DIR}/rca.key create failure.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ -e ${RCA_OUT_DIR}/rca.pem ] && [ -e ${RCA_OUT_DIR}/rca.key ]; then
+/etc/init.d/make_cert_root,54,busybox/other,rm,-rf demoCA,/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,if [ -e ${RCA_OUT_DIR}/rca.pem ] && [ -e ${RCA_OUT_DIR}/rca.key ]; then
+/etc/init.d/make_cert_server,10,busybox/other,echo,"""Usage : """,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_server,11,busybox/other,echo,""" make_cert_server.sh -p [password] -d [expire days] -c [Country Name] -s [State or Province Name] -o [Organization Name",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_server,12,busybox/other,echo,""" Subject Alternative Name : DNS or IPaddress (ex: DNS.1=localhost, IP:192.168.1.1)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_server,13,exec,exit,1,,missing,,
+/etc/init.d/make_cert_server,30,exec,usage,,,missing,,
+/etc/init.d/make_cert_server,34,busybox/other,echo,"""crt exist!!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ -e rca.key -a -e rca.pem ]; then
+/etc/init.d/make_cert_server,35,busybox/other,cat,rca.key rca.pem > root.pem,/bin/cat.coreutils,rootfs0-real,/bin/cat//bin/cat.coreutils,if [ -e rca.key -a -e rca.pem ]; then
+/etc/init.d/make_cert_server,36,busybox/other,rm,-rf ${RCA_OUT_DIR},/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,
+/etc/init.d/make_cert_server,37,busybox/other,mkdir,-p ${RCA_OUT_DIR},/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_server,38,busybox/other,mv,rca.key ${RCA_OUT_DIR},/bin/mv.coreutils,rfs2(挂载后),/bin/mv//bin/mv.coreutils//mnt/rfs2/bin/mv.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_server,39,busybox/other,mv,rca.pem ${RCA_OUT_DIR},/bin/mv.coreutils,rfs2(挂载后),/bin/mv//bin/mv.coreutils//mnt/rfs2/bin/mv.coreutils,[ -d ${RCA_OUT_DIR} ] && rm -rf ${RCA_OUT_DIR}
+/etc/init.d/make_cert_server,45,busybox/other,echo,"""ERROR: ${RCA_KEY} not found.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_server,45,exec,exit,1,,missing,,
+/etc/init.d/make_cert_server,46,busybox/other,echo,"""ERROR: ${RCA_PEM} not found.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_server,46,exec,exit,1,,missing,,
+/etc/init.d/make_cert_server,48,exec,openssl,genrsa -passout pass:${password} -aes256 2048 > server.key |&> /dev/null,/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,"[ ! -e ${RCA_PEM} ] && echo ""ERROR: ${RCA_PEM} not found."" && exit 1"
+/etc/init.d/make_cert_server,50,exec,openssl,rsa -passin pass:${password} -in server.key -out server.key,/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,"[ ! -e ${RCA_PEM} ] && echo ""ERROR: ${RCA_PEM} not found."" && exit 1"
+/etc/init.d/make_cert_server,52,exec,openssl,"req -new -key server.key -out server.csr -subj ""${subj}"" -passin pass:${password}",/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,"[ ! -e ${RCA_PEM} ] && echo ""ERROR: ${RCA_PEM} not found."" && exit 1"
+/etc/init.d/make_cert_server,55,exec,openssl,x509 -req -in server.csr -CA ${RCA_PEM} -CAkey ${RCA_KEY} -CAcreateserial -days ${days} -out server.crt -passin pass:${p,/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,"if [ -z ""${subjAlt}"" ]; then"
+/etc/init.d/make_cert_server,57,busybox/other,echo,"${subjAlt} > ""san.txt""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -z ""${subjAlt}"" ]; then"
+/etc/init.d/make_cert_server,58,exec,openssl,x509 -req -in server.csr -CA ${RCA_PEM} -CAkey ${RCA_KEY} -CAcreateserial -days ${days} -out server.crt -extfile san.txt,/usr/bin/openssl,rfs2(挂载后),/usr/bin/openssl//mnt/rfs2/usr/bin/openssl,"if [ -z ""${subjAlt}"" ]; then"
+/etc/init.d/make_cert_server,61,exec,verify,"-CAfile ${RCA_PEM} server.crt | grep ""OK""`",,missing,,"if [ -z ""${subjAlt}"" ]; then"
+/etc/init.d/make_cert_server,62,busybox/other,echo,"""ERROR: Certificate validation failed!!""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/make_cert_server,62,exec,exit,1,,missing,,
+/etc/init.d/make_cert_server,64,busybox/other,cat,server.key server.crt > tmp_server.pem,/bin/cat.coreutils,rootfs0-real,/bin/cat//bin/cat.coreutils,"[ -z ""${result}"" ] && echo ""ERROR: Certificate validation failed!!"" && exit 1"
+/etc/init.d/make_cert_server,66,busybox/other,mv,tmp_server.pem ${SERVER_OUT_DIR},/bin/mv.coreutils,rfs2(挂载后),/bin/mv//bin/mv.coreutils//mnt/rfs2/bin/mv.coreutils,"[ -z ""${result}"" ] && echo ""ERROR: Certificate validation failed!!"" && exit 1"
+/etc/init.d/make_cert_server,70,busybox/other,cat,tmp_server.pem root.pem > server.pem,/bin/cat.coreutils,rootfs0-real,/bin/cat//bin/cat.coreutils,"[ -z ""${result}"" ] && echo ""ERROR: Certificate validation failed!!"" && exit 1"
+/etc/init.d/make_cert_server,72,busybox/other,rm,tmp_server.pem,/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,"[ -z ""${result}"" ] && echo ""ERROR: Certificate validation failed!!"" && exit 1"
+/etc/init.d/make_cert_server,75,busybox/other,echo,"""SUCCESS: ${SERVER_OUT_DIR}/server.pem created.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ -e ${SERVER_OUT_DIR}/server.pem ]; then
+/etc/init.d/make_cert_server,77,busybox/other,echo,"""ERROR: ${SERVER_OUT_DIR}/server.pem create failure.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ -e ${SERVER_OUT_DIR}/server.pem ]; then
+/etc/init.d/make_cert_server,82,busybox/other,rm,-rf ${SERVER_OUT_DIR}/root.pem,/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,if [ -e ${SERVER_OUT_DIR}/server.pem ]; then
+/etc/init.d/make_cert_server,83,busybox/other,rm,-rf ${SERVER_OUT_DIR}/rca_info.txt,/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,if [ -e ${SERVER_OUT_DIR}/server.pem ]; then
+/etc/init.d/make_cert_server,84,busybox/other,rm,-rf ${TOP_DIR},/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,if [ -e ${SERVER_OUT_DIR}/server.pem ]; then
+/etc/init.d/mediastart,5,kernel,modprobe,pvc_dfs_lock,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/mediastart,8,exec,./dfs&,,/usr/pvc/bin/dfs&,missing,/usr/pvc/bin/dfs&,
+/etc/init.d/mount,21,kernel,mount,-t proc -n proc /proc 2>/dev/null,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/mount,22,kernel,mount,-t sysfs -n sysfs /sys 2>/dev/null,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/mount,23,kernel,mount,-a,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/mount,24,exec,swapon,-a,,missing,,
+/etc/init.d/mount,34,kernel,mount,-n -t tmpfs tmpfs /usr/pvc/etc,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/mount,35,busybox/other,mkdir,-p /usr/pvc/etc/network/run,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/mount,40,busybox/other,dmesg,2>/dev/null > /var/log/dmesg,/bin/dmesg.util-linux,rootfs0-real,/bin/dmesg//bin/dmesg.util-linux,
+/etc/init.d/mount,41,busybox/other,touch,/var/log/wtmp 2>/dev/null,/bin/touch.coreutils,rootfs0-real,/bin/touch//bin/touch.coreutils,
+/etc/init.d/netdevstart,9,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,13,kernel,rmmod,$1,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,25,exec,i,+ 1 )),,missing,,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,28,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,33,kernel,modprobe,$@,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,45,exec,i,+ 1 )),,missing,,"if [ ""${result}"" != ""0"" ]; then"
+/etc/init.d/netdevstart,48,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != ""0"" ]; then"
+/etc/init.d/netdevstart,62,busybox/other,echo,"""### country $1""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != ""0"" ]; then"
+/etc/init.d/netdevstart,63,exec,reg,"get | grep ""country $1:""`",,missing,,"if [ ""${result}"" != ""0"" ]; then"
+/etc/init.d/netdevstart,65,exec,iw,reg set $1,/usr/sbin/iw,rfs2(挂载后),/usr/sbin/iw//mnt/rfs2/usr/sbin/iw,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,66,exec,reg,get`,,missing,,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,67,busybox/other,echo,"""$result""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,71,busybox/other,echo,"""### ACS $2""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,75,busybox/other,echo,"""### 2.4GHz width $3""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""$2"" == ""ACS_DISABLE"" ]; then"
+/etc/init.d/netdevstart,83,exec,-l,"""$wlan_ini_dst"" | grep ""$wlan_ini_src""`",,missing,,"if [ ""$3"" == ""WIDTH_24GHZ_CH1to11"" ]; then"
+/etc/init.d/netdevstart,85,busybox/other,rm,$wlan_ini_dst,/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,86,busybox/other,ln,-s $wlan_ini_src $wlan_ini_dst,/bin/ln.coreutils,rfs2(挂载后),/bin/ln//bin/ln.coreutils//mnt/rfs2/bin/ln.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,87,exec,-l,$wlan_ini_dst`,,missing,,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,88,busybox/other,echo,"""$result""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,91,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/netdevstart,106,exec,rmmod_function,$module_name_wlan,,missing,,"if [ ""$1"" == ""true"" ]; then"
+/etc/init.d/netdevstart,109,busybox/other,echo,"""### modprobe $module_name_wlan_io_dev""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""$1"" == ""true"" ]; then"
+/etc/init.d/netdevstart,126,exec,/sys/bus/pci/devices/,| grep -c $pci_domain_number:01:00.0`,/sys/bus/pci/devices/,missing,/sys/bus/pci/devices/,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,128,busybox/other,echo,"""### rescan pci devices""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,129,busybox/other,echo,1 > /sys/devices/platform/soc/$pci_dbi_addr.pcie/pci$pci_domain_number:00/pci_bus/$pci_domain_number:00/rescan,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,132,busybox/other,echo,"""### modprobe $module_name_wlan""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstart,135,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstart,137,busybox/other,echo,"""[ ERROR($module_name_wlan) ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstart,140,busybox/other,echo,"""[ ERROR($module_name_wlan_io_dev) ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstart,152,exec,module_load,$is_chaneg_config $4 $5 $6,,missing,,"if [ ""${result}"" == ""no_change_config"" ]; then"
+/etc/init.d/netdevstart,159,busybox/other,echo,$prefix,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""no_change_config"" ]; then"
+/etc/init.d/netdevstart,162,busybox/other,echo,"""too few parameters($#)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,163,busybox/other,echo,"""usage: $0""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,164,busybox/other,echo,""" country code ex.US, JP...""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,165,busybox/other,echo,""" ACS_ENABLE / ACS_DISABLE""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,166,busybox/other,echo,""" WIDTH_24GHZ_CH1to11(1ch-11ch) / WIDTH_24GHZ_CH1to13(1ch-13ch)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,167,busybox/other,echo,""" wlan I/O sdio / pcie""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,168,busybox/other,echo,""" pcie_rst_l 17456 / 17460 / 0""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,169,busybox/other,echo,""" pcie controller number 0 / 1""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,170,exec,exit,,,missing,,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstart,173,exec,wifi_start,$1 $2 $3 $4 $5 $6,,missing,,if [ $# -lt 5 ]; then
+/etc/init.d/netdevstop,9,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstop,13,kernel,rmmod,$1,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstop,25,exec,i,+ 1 )),,missing,,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstop,28,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstop,33,busybox/other,echo,"""### rmmod_function wlan""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstop,36,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstop,38,busybox/other,echo,"""[ ERROR ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstop,55,exec,/sys/bus/pci/devices/,| grep -c $pci_domain_number:01:00.0`,/sys/bus/pci/devices/,missing,/sys/bus/pci/devices/,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/netdevstop,57,busybox/other,echo,"""### remove pci device [$pci_domain_number:01:00.0]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/netdevstop,58,busybox/other,echo,1 > /sys/bus/pci/devices/$pci_domain_number:01:00.0/remove,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/netdevstop,61,exec,/sys/bus/pci/devices/,| grep -c $pci_domain_number:00:00.0`,/sys/bus/pci/devices/,missing,/sys/bus/pci/devices/,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/netdevstop,63,busybox/other,echo,"""### remove pci device [$pci_domain_number:00:00.0]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/netdevstop,64,busybox/other,echo,1 > /sys/bus/pci/devices/$pci_domain_number:00:00.0/remove,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/netdevstop,71,busybox/other,echo,"""### rmmod_function $module_name_wlan_io_dev""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/netdevstop,74,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstop,76,busybox/other,echo,"""[ ERROR ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstop,84,busybox/other,echo,$prefix,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netdevstop,86,exec,wifi_stop,$1 $2,,missing,,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/netstart,4,busybox/other,mkdir,/mnt/CamShare,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/netstart,5,busybox/other,mkdir,/mnt/rfs2,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/netstart,6,kernel,mount,-t squashfs -n -r /dev/mtdblock1 /mnt/rfs2,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/netstart,9,init-script,/etc/init.d/wlan_setting,,/etc/init.d/wlan_setting,rootfs0-real,/etc/init.d/wlan_setting,
+/etc/init.d/netstart,12,init-script,/etc/init.d/bt_setting,,/etc/init.d/bt_setting,rootfs0-real,/etc/init.d/bt_setting,
+/etc/init.d/netstart,20,busybox/other,sysctl,-p,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/netstart,23,exec,./net&,,/usr/pvc/bin/net&,missing,/usr/pvc/bin/net&,
+/etc/init.d/netstart,26,kernel,modprobe,scullp,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,"if [ ""${UA_USE_OLD_P2_VERSION}"" = ""1"" ]; then"
+/etc/init.d/netstart,29,busybox/other,mkdir,-m 777 /dev/bus/usb,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [ ""${UA_USE_OLD_P2_VERSION}"" = ""1"" ]; then"
+/etc/init.d/netstart,30,busybox/other,mkdir,-m 777 /dev/bus/usb/001,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [ ""${UA_USE_OLD_P2_VERSION}"" = ""1"" ]; then"
+/etc/init.d/netstart,31,busybox/other,mkdir,-m 777 /dev/bus/usb/002,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [ ""${UA_USE_OLD_P2_VERSION}"" = ""1"" ]; then"
+/etc/init.d/network,7,busybox/other,echo,"-e ""[NETWORK]"" $@",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/network,13,busybox/other,printf,"""ifconfig lo 127.0.0.1""",,missing,,
+/etc/init.d/network,14,busybox/other,ifconfig,lo 127.0.0.1,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/network,34,busybox/other,printf,"""ifconfig lo down""",,missing,,
+/etc/init.d/network,35,busybox/other,ifconfig,lo down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/network,38,busybox/other,echo,"-e ""Usage: network [start/stop])""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/network,41,exec,exit,0,,missing,,
+/etc/init.d/rcS,12,exec,umask,022,,missing,,
+/etc/init.d/rcS,17,kernel,mount,/proc,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,
+/etc/init.d/rcS,32,exec,exec,/etc/init.d/rc S,,missing,,"[ -d ""/proc/1"" ] || mount /proc"
+/etc/init.d/rng-tools,9,exec,exit,1,,missing,,
+/etc/init.d/rng-tools,16,exec,-r,"$RNG_DEVICE""",,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,22,busybox/other,echo,"-n ""Starting random number generator daemon""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,23,exec,start-stop-daemon,-S -q -x $rngd $EXTRA_ARGS,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,24,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,27,busybox/other,echo,"-n ""Stopping random number generator daemon""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,28,exec,start-stop-daemon,-K -q -n rngd,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,29,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,32,busybox/other,echo,"-n ""Signalling rng daemon restart""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,33,exec,start-stop-daemon,-K -q -s 1 -x $rngd,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,34,exec,start-stop-daemon,-K -q -s 1 -x $rngd,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,37,busybox/other,echo,"-n ""Stopping random number generator daemon""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,38,exec,start-stop-daemon,-K -q -n rngd,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,39,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,40,busybox/other,echo,"-n ""Starting random number generator daemon""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,41,exec,start-stop-daemon,-S -q -x $rngd $EXTRA_ARGS,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,42,busybox/other,echo,""".""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,45,busybox/other,echo,"""Usage: /etc/init.d/rng-tools {start|stop|reload|restart|force-reload}""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,46,exec,exit,1,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/rng-tools,49,exec,exit,0,,missing,,"if [ -n ""$RNG_DEVICE"" ]; then"
+/etc/init.d/usbdevicestart,14,kernel,insmod,$KO_PATH/pvc/buffer/scullp.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,"if [ ""${UA_USE_OLD_P2_VERSION}"" != 1 ]; then"
+/etc/init.d/usbdevicestart,17,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,21,kernel,insmod,$KO_PATH/usb/dwc3/dwc3.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,24,busybox/other,echo,"""dwc3 : insmod failed($RET)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,25,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,28,kernel,insmod,$KO_PATH/usb/dwc3/dwc3-milbeaut.ko hostmode=0,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,31,busybox/other,echo,"""dwc3-milbeaut : insmod failed($RET)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,32,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,36,busybox/other,sleep,1s,/bin/sleep.coreutils,rootfs0-real,/bin/sleep//bin/sleep.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,38,busybox/other,echo,1 > /var/log/.p2,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,40,kernel,insmod,$KO_PATH/usb/gadget/libcomposite.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,43,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,47,kernel,insmod,$KO_PATH/usb/gadget/legacy/g_pvc_mass_storage.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,"if [ ""${UA_USE_OLD_P2_VERSION}"" != 1 ]; then"
+/etc/init.d/usbdevicestart,50,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,54,exec,ua,"$1 $2""0100"" $3 ""$6"" ""$5"" $4 $7 ""$5"" $8 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20} ${21} ${22} ",,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,57,busybox/other,echo,"""ua start failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,58,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,61,kernel,insmod,$KO_PATH/usb/gadget/legacy/g_pvc_mass_storage_p2.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,64,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,67,exec,ua_p2,$1 $2 $3 $4 $5 $9 ${10} ${11} ${12} ${13} ${14} ${15} ${16} ${17} ${18} ${19} ${20} ${21} ${22} ${23} ${24} ${25} ${26} ,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,70,busybox/other,echo,"""ua_p2 start failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestart,71,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,5,exec,pkill,-x ua,/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,"if [ ""${UA_USE_OLD_P2_VERSION}"" != 1 ]; then"
+/etc/init.d/usbdevicestop,7,exec,-n,-x ua),,missing,,"if [ ""${UA_USE_OLD_P2_VERSION}"" != 1 ]; then"
+/etc/init.d/usbdevicestop,10,busybox/other,sleep,1,/bin/sleep.coreutils,rootfs0-real,/bin/sleep//bin/sleep.coreutils,"if [ ""${UA_USE_OLD_P2_VERSION}"" != 1 ]; then"
+/etc/init.d/usbdevicestop,11,exec,-n,-x ua),,missing,,"if [ ""${UA_USE_OLD_P2_VERSION}"" != 1 ]; then"
+/etc/init.d/usbdevicestop,13,exec,-f,-p $T | grep defunct | grep -v grep),,missing,,"if [ -n ""$T"" ]; then"
+/etc/init.d/usbdevicestop,16,busybox/other,kill,-KILL $T,/bin/kill.procps,rootfs0-real,/bin/kill//bin/kill.procps,"if [ -n ""$D"" ]; then"
+/etc/init.d/usbdevicestop,23,kernel,rmmod,g_pvc_mass_storage,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,"if [ -n ""$D"" ]; then"
+/etc/init.d/usbdevicestop,26,busybox/other,echo,"""rmmod g_pvc_mass_storage failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,30,exec,pkill,-x ua_p2,/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,32,exec,-n,-x ua_p2),,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,35,busybox/other,sleep,1,/bin/sleep.coreutils,rootfs0-real,/bin/sleep//bin/sleep.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,36,exec,-n,-x ua_p2),,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,38,exec,-f,-p $T | grep defunct | grep -v grep),,missing,,"if [ -n ""$T"" ]; then"
+/etc/init.d/usbdevicestop,41,busybox/other,kill,-KILL $T,/bin/kill.procps,rootfs0-real,/bin/kill//bin/kill.procps,"if [ -n ""$D"" ]; then"
+/etc/init.d/usbdevicestop,48,kernel,rmmod,g_pvc_mass_storage_p2,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,"if [ -n ""$D"" ]; then"
+/etc/init.d/usbdevicestop,51,busybox/other,echo,"""rmmod g_pvc_mass_storage failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,56,kernel,rmmod,libcomposite,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,59,busybox/other,echo,"""rmmod libcomposite failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,63,kernel,rmmod,dwc3-milbeaut,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,66,busybox/other,echo,"""rmmod dwc3-pvc03v failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,70,kernel,rmmod,dwc3,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,73,busybox/other,echo,"""rmmod dwc3 failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,79,kernel,rmmod,scullp,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,"if [ ""${UA_USE_OLD_P2_VERSION}"" != 1 ]; then"
+/etc/init.d/usbdevicestop,82,busybox/other,echo,"""rmmod scullp failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbdevicestop,83,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbdevstart,9,exec,./usbd&,,/usr/pvc/bin/usbd&,missing,/usr/pvc/bin/usbd&,
+/etc/init.d/usbgadget,65,kernel,insmod,$modpath/kernel/drivers/usb/dwc3/$usb3_module_name.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,elif [[ -d /lib/modules/4.19.87 ]]; then
+/etc/init.d/usbgadget,67,kernel,insmod,$modpath/kernel/drivers/usb/dwc3/$venus_usb_module_name.ko $venus_usb_module_para,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,74,kernel,modprobe,libcomposite,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,75,kernel,mount,-t configfs none $configfs_home,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,78,busybox/other,echo,"""mount failure""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,79,exec,exit,,,missing,,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,82,busybox/other,mkdir,-p $gadgetdir,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,85,busybox/other,echo,$bcdUsb > bcdUSB,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,86,busybox/other,echo,$bcdDevice > bcdDevice,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,87,busybox/other,echo,$idVendor > idVendor,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,88,busybox/other,echo,$idProduct > idProduct,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,90,busybox/other,mkdir,-p strings/$lang,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,91,busybox/other,echo,$ProductName > strings/$lang/product,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,92,busybox/other,echo,$SerialNumber > strings/$lang/serialnumber,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,93,busybox/other,echo,$Manufacture > strings/$lang/manufacturer,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,102,busybox/other,mkdir,-p configs/c.1,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,103,busybox/other,echo,$BUS_MAXPOWR > configs/c.1/MaxPower,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,104,busybox/other,echo,$BUS_ATTR > configs/c.1/bmAttributes,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,105,busybox/other,echo,$BUS_MAXPOWR_SS > configs/c.1/MaxPowerSS,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,106,busybox/other,mkdir,-p configs/c.2,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,107,busybox/other,echo,$SELF_MAXPOWR > configs/c.2/MaxPower,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,108,busybox/other,echo,$SELF_ATTR > configs/c.2/bmAttributes,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,109,busybox/other,echo,$SELF_MAXPOWR_SS > configs/c.2/MaxPowerSS,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,113,busybox/other,mkdir,-p configs/c.1,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,114,busybox/other,echo,$SELF_MAXPOWR > configs/c.1/MaxPower,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,115,busybox/other,echo,$SELF_ATTR > configs/c.1/bmAttributes,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,116,busybox/other,echo,$SELF_MAXPOWR_SS > configs/c.1/MaxPowerSS,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,119,busybox/other,echo,$bDeviceClass > bDeviceClass,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,120,busybox/other,echo,$bDeviceSubClass > bDeviceSubClass,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,121,busybox/other,echo,$bDeviceProtocol > bDeviceProtocol,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,131,busybox/other,mkdir,-p functions/$FunctionName.$InterfaceName,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,132,busybox/other,ln,-s functions/$FunctionName.$InterfaceName/ configs/c.1/,/bin/ln.coreutils,rfs2(挂载后),/bin/ln//bin/ln.coreutils//mnt/rfs2/bin/ln.coreutils,if [ $BusPower -ne 1 ]; then
+/etc/init.d/usbgadget,134,busybox/other,ln,-s functions/$FunctionName.$InterfaceName/ configs/c.2/,/bin/ln.coreutils,rfs2(挂载后),/bin/ln//bin/ln.coreutils//mnt/rfs2/bin/ln.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,138,busybox/other,mkdir,-p configs/c.1/strings/$lang,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,"if [ -n ""$StringDesc"" ]; then"
+/etc/init.d/usbgadget,139,busybox/other,echo,$StringDesc > configs/c.1/strings/$lang/configuration,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ -n ""$StringDesc"" ]; then"
+/etc/init.d/usbgadget,146,kernel,umount,$1,/bin/umount.util-linux,rootfs0-real,/bin/umount//bin/umount.util-linux,"if [ -n ""$StringDesc"" ]; then"
+/etc/init.d/usbgadget,152,busybox/other,echo,"""umount $1 success""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,156,exec,i,+ 1 )),,missing,,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,157,busybox/other,echo,"""umount check $i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,164,kernel,rmmod,$1,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,170,busybox/other,echo,"""rmmod $1 success""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,174,exec,i,+ 1 )),,missing,,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,175,busybox/other,echo,"""rmmod $1 check $i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,184,busybox/other,rm,configs/c.1/$FunctionName.$InterfaceName,/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,"if [ ""${result}"" == """" ]; then"
+/etc/init.d/usbgadget,186,busybox/other,rm,configs/c.2/$FunctionName.$InterfaceName,/bin/rm.coreutils,rootfs0-real,/bin/rm//bin/rm.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,188,exec,rmdir,functions/$FunctionName.$InterfaceName,/bin/rmdir.coreutils,rfs2(挂载后),/bin/rmdir//bin/rmdir.coreutils//mnt/rfs2/bin/rmdir.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,190,exec,rmmod_function,$ModuleName,,missing,,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,193,exec,rmdir,configs/c.1/strings/$lang,/bin/rmdir.coreutils,rfs2(挂载后),/bin/rmdir//bin/rmdir.coreutils//mnt/rfs2/bin/rmdir.coreutils,if [ -d ./configs/c.1/strings/$lang ]; then
+/etc/init.d/usbgadget,196,exec,rmdir,configs/c.1,/bin/rmdir.coreutils,rfs2(挂载后),/bin/rmdir//bin/rmdir.coreutils//mnt/rfs2/bin/rmdir.coreutils,if [ -d ./configs/c.1/strings/$lang ]; then
+/etc/init.d/usbgadget,198,exec,rmdir,configs/c.2,/bin/rmdir.coreutils,rfs2(挂载后),/bin/rmdir//bin/rmdir.coreutils//mnt/rfs2/bin/rmdir.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,200,exec,rmdir,strings/$lang,/bin/rmdir.coreutils,rfs2(挂载后),/bin/rmdir//bin/rmdir.coreutils//mnt/rfs2/bin/rmdir.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,203,exec,rmdir,g1,/bin/rmdir.coreutils,rfs2(挂载后),/bin/rmdir//bin/rmdir.coreutils//mnt/rfs2/bin/rmdir.coreutils,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,207,exec,umount_function,"$configfs_home ""configfs""",,missing,,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,209,exec,rmmod_function,$serial_module_name,,missing,,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,210,exec,rmmod_function,$composite_module_name,,missing,,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,211,exec,rmmod_function,$configfs_module_name,,missing,,if [ $BusPower -eq 1 ]; then
+/etc/init.d/usbgadget,213,exec,rmmod_function,$venus_usb_module_name,,missing,,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,215,exec,rmmod_function,$usb3_module_name,,missing,,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,216,exec,rmmod_function,$usb_mem_module_name,,missing,,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,221,busybox/other,mkdir,$ffsmntpt/$InterfaceName,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,222,exec,-t,functionfs $1 $ffsmntpt/$1`,,missing,,if [[ -n $venus_usb_module_name ]]; then
+/etc/init.d/usbgadget,224,busybox/other,echo,"""mount failure""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,225,exec,exit,,,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,231,kernel,umount,-f $ffsmntpt/$InterfaceName,/bin/umount.util-linux,rootfs0-real,/bin/umount//bin/umount.util-linux,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,236,exec,start_usb_driver,,,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,237,exec,create_gadget,,,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,238,exec,create_configuration,,,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,239,exec,create_function,,,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,242,exec,create_ffs,$InterfaceName,,missing,,if [ $UseFFS -eq 1 ]; then
+/etc/init.d/usbgadget,243,kernel,insmod,$modpath/extra/$usb_mem_module_name.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if [ $UseFFS -eq 1 ]; then
+/etc/init.d/usbgadget,246,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $UseFFS -eq 1 ]; then
+/etc/init.d/usbgadget,252,exec,del_ffs,$InterfaceName,,missing,,if [ $UseFFS -eq 1 ]; then
+/etc/init.d/usbgadget,254,exec,stop_test_packet,,,missing,,if [ $UseFFS -eq 1 ]; then
+/etc/init.d/usbgadget,255,exec,del_function,,,missing,,if [ $UseFFS -eq 1 ]; then
+/etc/init.d/usbgadget,260,exec,-t,debugfs none $debugfs_home`,,missing,,if [ $UseFFS -eq 1 ]; then
+/etc/init.d/usbgadget,262,busybox/other,echo,"""mount failure""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,263,exec,exit,,,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,267,busybox/other,echo,"""test_packet"" > $TEST_MODE_FILE",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,270,busybox/other,echo,"""test_packet failure""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != ""test_packet"" ]; then"
+/etc/init.d/usbgadget,271,exec,exit,,,missing,,"if [ ""${result}"" != ""test_packet"" ]; then"
+/etc/init.d/usbgadget,279,exec,umount_function,"$debugfs_home ""debugfs""",,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,287,busybox/other,echo,$prefix,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/usbgadget,293,busybox/other,echo,"""too few parameters($#)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,294,busybox/other,echo,"""usage: $0 start config_path""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,295,exec,exit,,,missing,,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,300,exec,start_device,,,missing,,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,305,busybox/other,echo,"""too few parameters($#)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,306,busybox/other,echo,"""usage: $0 stop config_path""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,307,exec,exit,,,missing,,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,312,exec,stop_device,,,missing,,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,316,exec,start_test_packet,,,missing,,if [ $# -ne 2 ]; then
+/etc/init.d/usbgadget,320,busybox/other,echo,"""usage: $0 [start or stop] [config path]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 2 ]; then
+/etc/init.d/usbhostinit,4,busybox/other,echo,"""### modprobe usbcore""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbhostinit,5,kernel,modprobe,usbcore,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/usbhostinit,7,busybox/other,echo,"""### modprobe uhadev""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbhostinit,8,kernel,modprobe,uhadev,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/usbhostinit,13,exec,./uha&,,/usr/pvc/bin/uha&,missing,/usr/pvc/bin/uha&,
+/etc/init.d/usbhoststart,7,busybox/other,echo,"""054c:0cfe:u"" > /sys/module/usb_storage/parameters/quirks",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbhoststart,9,kernel,modprobe,xhci-plat-hcd,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/usbhoststart,12,busybox/other,echo,"""xhci-plat-hcd : modprobe failed($RET)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbhoststart,13,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbhoststart,16,kernel,modprobe,dwc3-milbeaut hostmode=1,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbhoststart,19,kernel,modprobe,-r xhci-plat-hcd,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbhoststart,20,busybox/other,echo,"""dwc3-milbeaut : modprobe failed($RET)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbhoststart,21,exec,exit,255,,missing,,if test 0 -ne $RET; then
+/etc/init.d/usbhoststop,4,kernel,modprobe,-r dwc3-milbeaut,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/usbhoststop,7,busybox/other,echo,"""modprobe -r dwc3-milbeaut failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbhoststop,10,kernel,modprobe,-r xhci-plat-hcd,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,if test 0 -ne $RET; then
+/etc/init.d/usbhoststop,13,busybox/other,echo,"""modprobe -r xhci-plat-hcd failed""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbhoststop,16,busybox/other,echo,""""" > /sys/module/usb_storage/parameters/quirks",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if test 0 -ne $RET; then
+/etc/init.d/usbhostterm,4,busybox/other,echo,"""### modprobe -r uhadev""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbhostterm,5,kernel,modprobe,-r uhadev,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/usbhostterm,7,busybox/other,echo,"""### modprobe -r usbcore""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbhostterm,8,kernel,modprobe,-r usbcore,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/usbtethering_iphone,10,busybox/other,echo,'*****************************' usbtethering_iphone - Start '*****************************',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbtethering_iphone,11,busybox/other,echo,"""usbtethering_iphone: mode=$1, interface=$interface""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbtethering_iphone,22,kernel,mount,| grep devtmpfs > /dev/null,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,"if [ $action = ""add"" ]; then"
+/etc/init.d/usbtethering_iphone,24,busybox/other,echo,"""mount -t devtmpfs none /dev/bus""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,25,kernel,mount,-t devtmpfs none /dev/bus,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,26,kernel,mount,--bind /dev/bus/bus /dev/bus,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,40,exec,lsmod,| grep ipheth > /dev/null,/bin/kmod,rootfs0-real,/sbin/lsmod//bin/lsmod.kmod//bin/kmod,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,42,kernel,insmod,/lib/modules/4.19.124/kernel/drivers/net/usb/ipheth.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,46,exec,/usr/sbin/usbmuxd,> /dev/null,/usr/sbin/usbmuxd,rfs2(挂载后),/usr/sbin/usbmuxd//mnt/rfs2/usr/sbin/usbmuxd,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,52,busybox/other,echo,"""waiting $interface add... """,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,55,busybox/other,ifconfig,"-a | grep ""$interface"" > /dev/null",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,58,busybox/other,ifconfig,"""$interface"" up",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,59,busybox/other,echo,"""$interface up OK.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,63,exec,/usr/pvc/bin/myMsleep,$onetimesec,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,68,busybox/other,echo,"""$interface isn't added.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/usbtethering_iphone,73,busybox/other,echo,"""waiting $interface ready...""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/usbtethering_iphone,77,busybox/other,ifconfig,"-a | grep ""$interface"" > /dev/null",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $result = 1 ]; then
+/etc/init.d/usbtethering_iphone,79,busybox/other,echo,"""$interface disappeared.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,84,busybox/other,ifconfig,"""$interface"" | grep ""RUNNING"" > /dev/null",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,86,busybox/other,echo,"""iPhone trust this camera.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? == 0 ]; then
+/etc/init.d/usbtethering_iphone,91,exec,/usr/pvc/bin/myMsleep,$onetimesec,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,if [ $? == 0 ]; then
+/etc/init.d/usbtethering_iphone,98,busybox/other,echo,"""iPhone Timeout.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/usbtethering_iphone,100,exec,pkill,-e usbmuxd,/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,if [ $result = 1 ]; then
+/etc/init.d/usbtethering_iphone,109,busybox/other,ifconfig,"-a | grep ""$interface"" > /dev/null",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,"if [ $action = ""remove"" ]; then"
+/etc/init.d/usbtethering_iphone,112,busybox/other,ifconfig,"""$interface"" down",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,113,busybox/other,echo,"""$interface down OK.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,117,exec,pkill,-e usbmuxd,/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,120,exec,lsmod,| grep ipheth > /dev/null,/bin/kmod,rootfs0-real,/sbin/lsmod//bin/lsmod.kmod//bin/kmod,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,122,kernel,rmmod,/lib/modules/4.19.124/kernel/drivers/net/usb/ipheth.ko,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,139,kernel,mount,| grep devtmpfs > /dev/null,/bin/mount.util-linux,rootfs0-real,/bin/mount//bin/mount.util-linux,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_iphone,141,busybox/other,echo,"""umount -a -t devtmpfs""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,142,kernel,umount,-a -t devtmpfs,/bin/umount.util-linux,rootfs0-real,/bin/umount//bin/umount.util-linux,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,144,busybox/other,echo,"""umount devtmpfs ok""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,147,exec,/usr/pvc/bin/myMsleep,10,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,154,busybox/other,echo,"""$result"" > $RESULT_FILE",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,156,busybox/other,echo,'*****************************' usbtethering_iphone - End'('$result')' '*****************************',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_iphone,158,exec,exit,$result,,missing,,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,11,busybox/other,echo,'*****************************' usbtethering_standard - Start '*****************************',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbtethering_standard,12,busybox/other,echo,"""usbtethering_standard: mode=$1, interface=$interface""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/usbtethering_standard,23,busybox/other,echo,Y > /sys/module/usbcore/parameters/old_scheme_first,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ $action = ""add"" ]; then"
+/etc/init.d/usbtethering_standard,41,exec,lsmod,| grep rndis_host > /dev/null,/bin/kmod,rootfs0-real,/sbin/lsmod//bin/lsmod.kmod//bin/kmod,"if [ $action = ""add"" ]; then"
+/etc/init.d/usbtethering_standard,43,kernel,insmod,/lib/modules/4.19.124/kernel/drivers/net/usb/rndis_host.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_standard,48,busybox/other,echo,"""waiting $interface add...""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_standard,50,busybox/other,ifconfig,"-a | grep ""$interface"" > /dev/null",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? != 0 ]; then
+/etc/init.d/usbtethering_standard,54,busybox/other,ifconfig,"""$interface"" | grep ""link/ether 00:00:00:00:00:00"" > /dev/null",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,56,busybox/other,echo,"""MAC Address is 00:00:00:00:00:00 now. Set default MAC Address.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,58,busybox/other,ifconfig,"""$interface"" address ""$defaultMacAddr""",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,61,busybox/other,ifconfig,"""$interface"" up",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,62,busybox/other,echo,"""$interface up OK.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,66,exec,/usr/pvc/bin/myMsleep,$onetimesec,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,75,busybox/other,ifconfig,"-a | grep ""$interface"" > /dev/null",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,"if [ $action = ""remove"" ]; then"
+/etc/init.d/usbtethering_standard,78,busybox/other,ifconfig,"""$interface"" down",/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,79,busybox/other,echo,"""$interface down OK.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,83,exec,lsmod,| grep rndis_host > /dev/null,/bin/kmod,rootfs0-real,/sbin/lsmod//bin/lsmod.kmod//bin/kmod,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,85,kernel,rmmod,/lib/modules/4.19.124/kernel/drivers/net/usb/rndis_host.ko,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,104,busybox/other,echo,"""$result"" > $RESULT_FILE",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,106,busybox/other,echo,'*****************************' usbtethering_standard - End'('$result')' '*****************************',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/usbtethering_standard,108,exec,exit,$result,,missing,,if [ $? = 0 ]; then
+/etc/init.d/usbvbus_off,3,busybox/other,echo,0 > /sys/class/gpio/gpio234/value,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ -e /sys/class/gpio/gpio234 ]; then
+/etc/init.d/usbvbus_on,3,busybox/other,echo,233 > /sys/class/gpio/export,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ! -e /sys/class/gpio/gpio233 ]; then
+/etc/init.d/usbvbus_on,4,busybox/other,echo,in > /sys/class/gpio/gpio233/direction,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ! -e /sys/class/gpio/gpio233 ]; then
+/etc/init.d/usbvbus_on,9,busybox/other,echo,234 > /sys/class/gpio/export,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ! -e /sys/class/gpio/gpio234 ]; then
+/etc/init.d/usbvbus_on,10,busybox/other,echo,out > /sys/class/gpio/gpio234/direction,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ ! -e /sys/class/gpio/gpio234 ]; then
+/etc/init.d/usbvbus_on,15,busybox/other,echo,1 > /sys/class/gpio/gpio234/value,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ -e /sys/class/gpio/gpio234 ]; then
+/etc/init.d/wait_if_down,7,busybox/other,echo,"""### ifconfig $1 down""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_if_down,8,busybox/other,ifconfig,$1 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wait_if_down,10,busybox/other,echo,"""### check ifconfig $1 down""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_if_down,13,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_if_down,16,busybox/other,echo,"""### ifconfig $1 down OK""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/wait_if_down,19,exec,./myMsleep,10,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/wait_if_up,7,busybox/other,echo,"""### ifconfig $1 up""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_if_up,8,busybox/other,ifconfig,$1 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wait_if_up,10,busybox/other,echo,"""### check ifconfig $1 up""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_if_up,13,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_if_up,16,busybox/other,echo,"""### ifconfig $1 up OK""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_if_up,19,exec,./myMsleep,100,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,6,busybox/other,echo,"""### check PID(wpa_supplicant)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_supp_start,9,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_supp_start,10,exec,-A,| grep -w wpa_supplicant | grep -v grep`,,missing,,
+/etc/init.d/wait_supp_start,12,busybox/other,echo,"""### PID OK(wpa_supplicant)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,15,exec,./myMsleep,100,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,18,busybox/other,echo,"""### check wlan0""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,21,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,24,busybox/other,echo,"""### NIC OK(wlan0)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,27,exec,./myMsleep,100,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,30,busybox/other,echo,"""### check wpa_cli ping""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,33,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,34,exec,-iwlan0,ping | grep -w PONG | grep -v grep`,,missing,,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,36,busybox/other,echo,"""### wpa_cli ping OK""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_start,39,exec,./myMsleep,100,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" != """" ]; then"
+/etc/init.d/wait_supp_stop,6,busybox/other,echo,"""### check pkill wpa_supplicant""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_supp_stop,9,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wait_supp_stop,10,exec,-A,| grep -w wpa_supplicant | grep -v grep`,,missing,,
+/etc/init.d/wait_supp_stop,12,busybox/other,echo,"""### pkill wpa_supplicant OK""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """"  ]; then"
+/etc/init.d/wait_supp_stop,15,exec,./myMsleep,10,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" = """"  ]; then"
+/etc/init.d/wifidevrestart,11,init-script,/etc/init.d/network,stop,/etc/init.d/network,rootfs0-real,/etc/init.d/network,
+/etc/init.d/wifidevrestart,14,busybox/other,ifconfig,wlan0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidevrestart,17,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidevrestart,20,kernel,modprobe,-r wlan_gen3,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,23,exec,./wmt_tool,/dev/stpwmt 0,/usr/pvc/bin/wmt_tool,missing,/usr/pvc/bin/wmt_tool,
+/etc/init.d/wifidevrestart,24,exec,pkill,-f 'wmt_launcher_sdio',/usr/bin/pkill.procps,rfs2(挂载后),/usr/bin/pkill//usr/bin/pkill.procps//mnt/rfs2/usr/bin/pkill.procps,
+/etc/init.d/wifidevrestart,27,kernel,modprobe,-r mtk_wmt_wifi,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,28,kernel,modprobe,-r mtk_stp_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,29,kernel,modprobe,-r mtk_stp_wmt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,30,kernel,modprobe,-r mtk_hif_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,33,kernel,modprobe,-r pvc_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,35,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidevrestart,44,kernel,modprobe,pvc_sdio ch=0,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,47,kernel,modprobe,mtk_hif_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,48,kernel,modprobe,mtk_stp_wmt,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,49,kernel,modprobe,mtk_stp_sdio,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,50,kernel,modprobe,mtk_wmt_wifi,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,52,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidevrestart,55,exec,./wmt_tool,/dev/stpwmt 3,/usr/pvc/bin/wmt_tool,missing,/usr/pvc/bin/wmt_tool,
+/etc/init.d/wifidevrestart,56,exec,./wmt_launcher_sdio,-m 4 -p /lib/firmware -n mt6630_patch_e3_0_hdr.bin -d /dev/stpwmt &,/usr/pvc/bin/wmt_launcher_sdio,missing,/usr/pvc/bin/wmt_launcher_sdio,
+/etc/init.d/wifidevrestart,57,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidevrestart,58,exec,./wmt_tool,/dev/stpwmt 1,/usr/pvc/bin/wmt_tool,missing,/usr/pvc/bin/wmt_tool,
+/etc/init.d/wifidevrestart,60,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidevrestart,63,kernel,modprobe,wlan_gen3,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wifidevrestart,65,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidevrestart,68,busybox/other,ifconfig,wlan0 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidevrestart,73,init-script,/etc/init.d/network,start,/etc/init.d/network,rootfs0-real,/etc/init.d/network,
+/etc/init.d/wifidevstart,10,busybox/other,echo,"""### echo 1 > /dev/wmtWifi""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidevstart,11,busybox/other,sh,"-c ""echo 1 > /dev/wmtWifi""",/bin/bash,rootfs0-real,/bin/sh//bin/bash,
+/etc/init.d/wifidevstart,13,busybox/other,echo,"""### iwpriv wlan0 set_p2p_mode 0 0""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidevstart,14,exec,iwpriv,wlan0 set_p2p_mode 0 0,/sbin/iwconfig,rfs2(挂载后),/sbin/iwpriv//sbin/iwconfig//mnt/rfs2/sbin/iwconfig,
+/etc/init.d/wifidevstart,17,busybox/other,echo,/etc/init.d/network start,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidevstart,18,init-script,/etc/init.d/network,start,/etc/init.d/network,rootfs0-real,/etc/init.d/network,
+/etc/init.d/wifidevstop,7,init-script,/etc/init.d/network,stop,/etc/init.d/network,rootfs0-real,/etc/init.d/network,
+/etc/init.d/wifidevstop,10,busybox/other,echo,"""### ifconfig wlan0 down""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidevstop,11,busybox/other,ifconfig,wlan0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidevstop,13,busybox/other,echo,"""### check ifconfig wlan0 down""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidevstop,16,busybox/other,echo,"""#### loop no.$i""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidevstop,19,busybox/other,echo,"""### ifconfig wlan0 down OK""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/wifidevstop,22,exec,./myMsleep,10,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/wifidevstop,25,busybox/other,echo,"""### echo 0 > /dev/wmtWifi""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/wifidevstop,26,busybox/other,sh,"-c ""echo 0 > /dev/wmtWifi""",/bin/bash,rootfs0-real,/bin/sh//bin/bash,"if [ ""${result}"" = """" ]; then"
+/etc/init.d/wifidonglestart,7,busybox/other,echo,'********' wifidonglestart '********',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidonglestart,8,busybox/other,echo,"""devicename=$1""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidonglestart,14,kernel,insmod,$MODULEPATH/rtutil3070sta.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestart,15,kernel,insmod,$MODULEPATH/rt3070sta.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestart,16,kernel,insmod,$MODULEPATH/rtnet3070sta.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestart,18,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestart,21,busybox/other,ifconfig,ra0 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestart,23,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestart,28,kernel,insmod,$MODULEPATH/8821au.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestart,30,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestart,33,busybox/other,ifconfig,wlan0 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestart,35,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestart,40,kernel,insmod,$MODULEPATH/8812au.ko,/bin/kmod,rootfs0-real,/sbin/insmod//sbin/insmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestart,42,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestart,45,busybox/other,ifconfig,wlan0 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestart,47,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestart,62,busybox/other,echo,"""waiting eth0 add... """,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidonglestart,64,busybox/other,ifconfig,-a | grep eth0 > /dev/null,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestart,66,busybox/other,ifconfig,eth0 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/wifidonglestart,67,busybox/other,echo,"""eth0 up OK.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/wifidonglestart,71,exec,/usr/pvc/bin/myMsleep,$onetimesec,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,if [ $? = 0 ]; then
+/etc/init.d/wifidonglestart,76,busybox/other,echo,"""eth0 isn't added.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,79,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,94,busybox/other,echo,"""waiting eth0 add... """,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,96,busybox/other,ifconfig,-a | grep eth0 > /dev/null,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,98,busybox/other,ifconfig,eth0 up,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $? = 0 ]; then
+/etc/init.d/wifidonglestart,99,busybox/other,echo,"""eth0 up OK.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $? = 0 ]; then
+/etc/init.d/wifidonglestart,103,exec,/usr/pvc/bin/myMsleep,$onetimesec,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,if [ $? = 0 ]; then
+/etc/init.d/wifidonglestart,108,busybox/other,echo,"""eth0 isn't added.""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,111,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,116,busybox/other,ifconfig,lo 127.0.0.1,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,119,init-script,/etc/init.d/network,start,/etc/init.d/network,rootfs0-real,/etc/init.d/network,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,125,exec,start_rt3070,,,missing,,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,129,exec,start_rtl8821au,,,missing,,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,133,exec,start_rtl8812au,,,missing,,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,137,exec,start_r8152,,,missing,,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,141,exec,start_ax88179_178a,,,missing,,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,145,busybox/other,echo,"""Usage: $0 [drivername(rt3070 or rtl8821au or rtl8812au or r8152 or ax88179_178a)]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,150,exec,start_network,,,missing,,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,153,busybox/other,mkdir,-p /tmp/var,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestart,156,busybox/other,echo,'********' wifidonglestart - End '********',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $result = 1 ]; then
+/etc/init.d/wifidonglestop,8,busybox/other,echo,'********' wifidonglestop '********',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidonglestop,9,busybox/other,echo,"""devicename=$1""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidonglestop,13,busybox/other,ifconfig,p2p0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,16,busybox/other,ifconfig,ra0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,19,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestop,21,kernel,rmmod,$MODULEPATH/rtnet3070sta.ko,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestop,22,kernel,rmmod,$MODULEPATH/rt3070sta.ko,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestop,23,kernel,rmmod,$MODULEPATH/rtutil3070sta.ko,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestop,25,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestop,28,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestop,33,busybox/other,ifconfig,wlan1 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,36,busybox/other,ifconfig,wlan0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,39,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestop,41,kernel,rmmod,$MODULEPATH/8821au.ko,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestop,43,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestop,46,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestop,51,busybox/other,ifconfig,wlan1 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,54,busybox/other,ifconfig,wlan0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,57,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestop,59,kernel,rmmod,$MODULEPATH/8812au.ko,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,
+/etc/init.d/wifidonglestop,61,exec,./mySleep,,/usr/pvc/bin/mySleep,rfs2(挂载后),/usr/pvc/bin/mySleep//mnt/rfs2/usr/pvc/bin/mySleep,
+/etc/init.d/wifidonglestop,64,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestop,68,busybox/other,ifconfig,eth0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,70,exec,/usr/pvc/bin/myMsleep,1000,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,
+/etc/init.d/wifidonglestop,78,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestop,83,busybox/other,ifconfig,eth0 down,/sbin/ifconfig.net-tools,rfs2(挂载后),/sbin/ifconfig//sbin/ifconfig.net-tools//mnt/rfs2/sbin/ifconfig.net-tools,
+/etc/init.d/wifidonglestop,85,exec,/usr/pvc/bin/myMsleep,1000,/usr/pvc/bin/myMsleep,rfs2(挂载后),/usr/pvc/bin/myMsleep//mnt/rfs2/usr/pvc/bin/myMsleep,
+/etc/init.d/wifidonglestop,93,busybox/other,sysctl,-w vm.drop_caches=1,/sbin/sysctl.procps,rfs2(挂载后),/sbin/sysctl//sbin/sysctl.procps//mnt/rfs2/sbin/sysctl.procps,
+/etc/init.d/wifidonglestop,100,init-script,/etc/init.d/network,stop,/etc/init.d/network,rootfs0-real,/etc/init.d/network,
+/etc/init.d/wifidonglestop,107,exec,stop_rt3070,,,missing,,
+/etc/init.d/wifidonglestop,111,exec,stop_rtl8821au,,,missing,,
+/etc/init.d/wifidonglestop,115,exec,stop_rtl8812au,,,missing,,
+/etc/init.d/wifidonglestop,119,exec,stop_r8152,,,missing,,
+/etc/init.d/wifidonglestop,123,exec,stop_ax88179_178a,,,missing,,
+/etc/init.d/wifidonglestop,128,busybox/other,echo,"""Usage: $0 [drivername(rt3070 or rtl8821au or rtl8812au or r8152 or ax88179_178a)]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wifidonglestop,133,exec,stop_network,,,missing,,
+/etc/init.d/wifidonglestop,135,busybox/other,echo,'********' wifidonglestop - End '********',/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,
+/etc/init.d/wlan_mod_restart,11,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/wlan_mod_restart,15,kernel,rmmod,$1,/bin/kmod,rootfs0-real,/sbin/rmmod//sbin/rmmod.kmod//bin/kmod,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/wlan_mod_restart,27,exec,i,+ 1 )),,missing,,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/wlan_mod_restart,30,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/wlan_mod_restart,35,kernel,modprobe,$1 $2,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,"if [ ""${result}"" == ""0"" ]; then"
+/etc/init.d/wlan_mod_restart,47,exec,i,+ 1 )),,missing,,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/wlan_mod_restart,50,busybox/other,echo,$rtn,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/wlan_mod_restart,55,busybox/other,echo,"""### rmmod wlan""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${result}"" == ""1"" ]; then"
+/etc/init.d/wlan_mod_restart,59,busybox/other,echo,"""### modprobe wlan for myftm""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,60,exec,wlan,con_mode=5`,,missing,,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,62,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,64,busybox/other,echo,"""[ ERROR ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,67,busybox/other,echo,"""[ ERROR ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,73,busybox/other,echo,"""### rmmod wlan""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,77,busybox/other,echo,"""### modprobe wlan for normal""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,80,busybox/other,echo,"""[ OK ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,82,busybox/other,echo,"""[ ERROR ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,85,busybox/other,echo,"""[ ERROR ]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,93,busybox/other,echo,$prefix,/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,"if [ ""${rtn}"" == ""ok"" ]; then"
+/etc/init.d/wlan_mod_restart,99,busybox/other,echo,"""too few parameters($#)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,100,busybox/other,echo,"""usage: $0 mfg""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,101,exec,exit,,,missing,,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,104,exec,mfg_restart,,,missing,,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,109,busybox/other,echo,"""too few parameters($#)""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,110,busybox/other,echo,"""usage: $0 normal""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,111,exec,exit,,,missing,,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,114,exec,normal_restart,,,missing,,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_mod_restart,118,busybox/other,echo,"""usage: $0 [mfg or normal]""",/bin/echo.coreutils,rootfs0-real,/bin/echo//bin/echo.coreutils,if [ $# -ne 1 ]; then
+/etc/init.d/wlan_setting,4,busybox/other,mkdir,/tmp/wlan_org,/bin/mkdir.coreutils,rootfs0-real,/bin/mkdir//bin/mkdir.coreutils,
+/etc/init.d/wlan_setting,5,busybox/other,cp,-f /lib/firmware/wlan_org/regulatory.db* /tmp/wlan_org,/bin/cp.coreutils,rfs2(挂载后),/bin/cp//bin/cp.coreutils//mnt/rfs2/bin/cp.coreutils,
+/etc/init.d/wlan_setting,6,busybox/other,cp,-fr /lib/firmware/wlan_org/wlan /tmp,/bin/cp.coreutils,rfs2(挂载后),/bin/cp//bin/cp.coreutils//mnt/rfs2/bin/cp.coreutils,
+/etc/init.d/wlan_setting,8,kernel,modprobe,cfg80211,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,
+/etc/init.d/wlan_setting,9,kernel,modprobe,mac80211,/bin/kmod,rootfs0-real,/sbin/modprobe//sbin/modprobe.kmod//bin/kmod,

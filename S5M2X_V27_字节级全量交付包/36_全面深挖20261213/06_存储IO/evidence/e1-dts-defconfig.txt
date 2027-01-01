@@ -1,0 +1,168 @@
+# e1: DTB/DTS/defconfig excerpts (S5M2X V2.7 runtime dtb + GPL tree)
+## runtime devicetree.dts (work/unpacked/dtb/devicetree.dts)
+74:        reset {
+423:        pinctrl@d151000 {
+514:            mmc0@19830000 {
+515:                compatible = "socionext,milbeaut-m20v-sdhci-3.0";
+517:                interrupts = <0x0 0xba 0x4>;
+523:                sd-uhs-sdr25 = <>;
+524:                max-clock-with-jitter = <>;
+526:            nand-controller@19800000 {
+528:                compatible = "cdns,hp-nfc";
+535:                interrupts = <0x0 0xc7 0x4>;
+584:        usb31@19880000 {
+595:            dwc3@19880000 {
+602:                dr_mode = "peripheral";
+793:        exsint@1ba01010 {
+
+## GPL DTS chosen bootargs (arch/arm64/boot/dts/socionext/pvc04v-MC8223X.dts)
+30:		bootargs = "rdinit=/sbin/finit root=/dev/mtdblock0 slram=slram0,0x4012A0000,+0x00400000,slram1,0x4016A0000,+0x02060000 rootwait nr_cpu=1 nokaslr loglevel=0 console=null";
+
+## GPL sd0 node (dtsi:663-672)
+
+			sd0: mmc0@19830000 {
+				compatible = "socionext,milbeaut-m20v-sdhci-3.0";
+				reg = <0x19830000 0x4000>;
+				interrupts = <0 186 0x4>;
+				bus-width = <4>;
+				clocks = <&clk M20V_SDIOCLK_ID>, <&clk M20V_HCLK_SDIO_ID>;
+				clock-names = "core", "iface";
+				/*cap-sdio-irq;*/
+				fujitsu,cmd-dat-delay-select;
+
+## GPL sd1/sd2 commented nodes (dtsi:675-706)
+	//		sd1: mmc1@19820000 {
+	//			compatible = "socionext,milbeaut-m20v-sdhci-4.0";
+	//			reg = <0x19820000 0x4000>, <0x19828200 0x200>,  <0x19828000 0x200>;
+	//			reg-names = "uhs1", "uhs2", "uhs2_sn" ;
+//	//			interrupts = <0 189 0x4>, <0 192 0x4>;
+//	//			interrupt-names = "uhs1", "uhs2";
+	//			voltage-ranges = <3300 3300>;
+	//			bus-width = <4>;
+	//			clocks = <&clk M20V_SDBCLK0_ID>, <&clk M20V_HCLK_UHS10_ID>, <&clk M20V_SD4CLK0_ID>, <&clk M20V_ACLK_UHS20_ID>;
+	//			clock-names = "core", "iface", "tuning", "aclk";
+	//			cap-sdio-irq;
+	//			sd40_enable;
+	//			uhs2-power-limit = <4>; /* 0:0.72W(default) 1:1.44W 2/3:out-of-spec 4:1.80W */
+	//			fujitsu,cmd-dat-delay-select;
+	//			default-sdbclk
+	//		};
+
+	//		sd2: mmc2@19824000 {
+	//			compatible = "socionext,milbeaut-m20v-sdhci-4.0";
+	//			reg = <0x19824000 0x4000>, <0x1982c200 0x200>,  <0x1982c000 0x200>;
+	//			reg-names = "uhs1", "uhs2", "uhs2_sn" ;
+//	//			interrupts = <0 194 0x4>, <0 197 0x4>;
+//	//			interrupt-names = "uhs1", "uhs2";
+	//			voltage-ranges = <3300 3300>;
+	//			bus-width = <4>;
+	//			clocks = <&clk M20V_SDBCLK1_ID>, <&clk M20V_HCLK_UHS11_ID>, <&clk M20V_SD4CLK1_ID>, <&clk M20V_ACLK_UHS21_ID>;
+	//			clock-names = "core", "iface", "tuning", "aclk";
+	//			cap-sdio-irq;
+	//			sd40_enable;
+	//			uhs2-power-limit = <4>; /* 0:0.72W(default) 1:1.44W 2/3:out-of-spec 4:1.80W */
+	//			fujitsu,cmd-dat-delay-select;
+	//			default-sdbclk
+
+## GPL nand node (dtsi:709-727)
+			nand_controller: nand-controller@19800000 {
+				status = "disabled";
+				compatible = "cdns,hp-nfc";
+				reg = <0x19800000 0x10000>, <0x19000000 0x10000>;
+				reg-names = "reg", "sdma";
+				ecc-sec-size = <1024>;
+				clocks = <&clk M20V_ACLK_NF_ID>;
+				clock-names = "nf_clk";
+				cdns,board-delay-ps = <4830>;
+				interrupts = <0 199 4>;
+				resets = <&rst M20V_NAND_RESET>;
+				#address-cells = <1>;
+				#size-cells = <0>;
+				nand@0 {
+					reg = <0>;
+					label = "nand-1";
+				};
+
+			};
+
+## defconfig storage/usb/net keys (arch/arm64/configs/pvc04v_MC8223X_defconfig)
+135:CONFIG_CFG80211=y
+137:CONFIG_CFG80211_DEVELOPER_WARNINGS=y
+138:CONFIG_CFG80211_REG_DEBUG=y
+139:CONFIG_CFG80211_INTERNAL_REGDB=y
+140:CONFIG_CFG80211_WEXT=y
+141:CONFIG_MAC80211=y
+142:# CONFIG_MAC80211_RC_MINSTREL is not set
+143:CONFIG_MAC80211_LEDS=y
+150:CONFIG_MTD=y
+151:CONFIG_MTD_BLOCK=y
+152:CONFIG_MTD_M25P80=y
+153:CONFIG_MTD_NAND=y
+154:CONFIG_MTD_NAND_CDN_HPNFC=y
+155:CONFIG_MTD_NAND_CDN_HPNFC_DT=y
+156:CONFIG_MTD_NAND_PLATFORM=y
+157:CONFIG_MTD_SPI_NOR=y
+158:CONFIG_MTD_UBI=y
+159:CONFIG_MTD_UBI_BEB_LIMIT=3
+160:CONFIG_MTD_NAND_CADENCE=y
+164:CONFIG_SCSI=y
+187:# CONFIG_WLAN_VENDOR_MARVELL is not set
+188:CONFIG_MWIFIEX=m
+189:CONFIG_MWIFIEX_SDIO=m
+238:CONFIG_USB_VIDEO_CLASS=y
+239:# CONFIG_USB_GSPCA is not set
+250:CONFIG_USB_SUPPORT=y
+252:CONFIG_USB_ANNOUNCE_NEW_DEVICES=y
+253:CONFIG_USB_MON=m
+254:CONFIG_USB_XHCI_HCD=y
+255:CONFIG_USB_UAS=y
+256:# CONFIG_USB_EHCI_HCD is not set
+257:# CONFIG_USB_EHCI_ROOT_HUB_TT is not set
+258:# CONFIG_USB_EHCI_HCD_PLATFORM is not set
+259:# CONFIG_USB_OHCI_HCD is not set
+260:# CONFIG_USB_OHCI_HCD_PCI is not set
+261:# CONFIG_USB_OHCI_HCD_PLATFORM is not set
+262:CONFIG_USB_STORAGE=y
+263:CONFIG_USB_SERIAL=m
+264:# CONFIG_USB_SERIAL_GENERIC is not set
+265:# CONFIG_USB_SERIAL_CP210X is not set
+266:# CONFIG_USB_SERIAL_FTDI_SIO is not set
+267:# CONFIG_USB_SERIAL_PL2303 is not set
+268:# CONFIG_USB_ULPI is not set
+269:CONFIG_USB_GADGET=y
+270:# CONFIG_USB_DWC3_PCI is not set
+271:CONFIG_USB_DWC3_OTG=y
+272:CONFIG_USB_DWC3=m
+273:CONFIG_USB_DWC3_MILBEAUT=m
+274:# CONFIG_USB_DWC3_OF_SIMPLE is not set
+275:# CONFIG_USB_GADGET_SN_LAP is not set
+276:CONFIG_USB_CONFIGFS=m
+277:CONFIG_USB_CONFIGFS_ACM=y
+278:CONFIG_USB_CONFIGFS_MASS_STORAGE=y
+279:CONFIG_USB_CONFIGFS_F_MTP=y
+280:# CONFIG_USB_CONFIGFS_F_UVC is not set
+281:CONFIG_USB_CONFIGFS_UEVENT=y
+282:CONFIG_USB_GADGET_STORAGE_NUM_BUFFERS=4
+283:CONFIG_PVC_USB_BUFFER=m
+286:CONFIG_USB_PVC_MASS_STORAGE=m
+287:CONFIG_USB_CONFIGFS_F_FS=y
+288:CONFIG_USB_F_FS=m
+291:CONFIG_MMC=y
+292:CONFIG_MMC_SDHCI=y
+293:CONFIG_MMC_SDHCI_PLTFM=y
+294:CONFIG_MMC_SDHCI_MILBEAUT=m
+295:# CONFIG_MMC_SDHCI_F_SDH30 is not set
+296:# CONFIG_MMC_SDHCI_F_EMMC50 is not set
+318:CONFIG_EXFAT_FS=y
+478:CONFIG_MTD_SLRAM=y
+485:CONFIG_CFG80211_CERTIFICATION_ONUS=y
+486:# CONFIG_CFG80211_REQUIRE_SIGNED_REGDB is not set
+487:# CONFIG_CFG80211_REG_CELLULAR_HINTS is not set
+488:# CONFIG_CFG80211_REG_RELAX_NO_IR is not set
+489:# CONFIG_ATH_REG_DYNAMIC_USER_REG_HINTS is not set
+492:CONFIG_USB_RTL8150=y
+493:CONFIG_USB_RTL8152=y
+494:CONFIG_USB_USBNET=y
+495:CONFIG_USB_NET_AX8817X=y
+496:CONFIG_USB_NET_AX88179_178A=y
+497:CONFIG_USB_NET_CDCETHER=y

@@ -1,0 +1,478 @@
+[
+ {
+  "workflow": "WF06",
+  "title": "ISP 与色彩管线",
+  "summary": "传感器读出→B2B/B2R/LTM/TDNR→R2Y（MC/GM/CC0/CC2）→CNR→IPU→RSZ→编码；eep/PhotoStyle/RCG 为参数源",
+  "lanes": [
+   "HOST",
+   "HW",
+   "RTOS",
+   "LINUX",
+   "USER",
+   "STORAGE"
+  ],
+  "nodes": [
+   {
+    "id": "wf06-01",
+    "lane": "HW",
+    "seq": 1,
+    "label": "SEN/SRO 输出",
+    "sub": "RAW12/14 帧",
+    "addr": "0x16000000 前端",
+    "kind": "hw",
+    "rows": [
+     "ISP-8001"
+    ]
+   },
+   {
+    "id": "wf06-02",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "B2B 0x16200000",
+    "sub": "unit*0x8000；966 reg/38 子块",
+    "addr": "0x16200000",
+    "kind": "fw",
+    "rows": [
+     "ISP-8001",
+     "ISP-8020",
+     "ISP-8022"
+    ]
+   },
+   {
+    "id": "wf06-03",
+    "lane": "RTOS",
+    "seq": 3,
+    "label": "B2R 0x16220000",
+    "sub": "pipe*0x1000；176 reg",
+    "addr": "0x16220000",
+    "kind": "fw",
+    "rows": [
+     "ISP-8003"
+    ]
+   },
+   {
+    "id": "wf06-04",
+    "lane": "RTOS",
+    "seq": 4,
+    "label": "LTM 0x16240000",
+    "sub": "RBK/MAP/LTM；217 reg；表 RAM 0x16A40000",
+    "addr": "0x16240000",
+    "kind": "fw",
+    "rows": [
+     "ISP-8004",
+     "ISP-8090",
+     "ISP-8092"
+    ]
+   },
+   {
+    "id": "wf06-05",
+    "lane": "RTOS",
+    "seq": 5,
+    "label": "TDNR 0x162C0000",
+    "sub": "154 reg；三套 eep 参数",
+    "addr": "0x162C0000",
+    "kind": "fw",
+    "rows": [
+     "ISP-8070",
+     "ISP-8102"
+    ]
+   },
+   {
+    "id": "wf06-06",
+    "lane": "RTOS",
+    "seq": 6,
+    "label": "R2Y 0x16300000",
+    "sub": "1439 reg/27 组；MC/GM/CC0/CC2/EG",
+    "addr": "0x16300000",
+    "kind": "fw",
+    "rows": [
+     "ISP-8040",
+     "ISP-8042",
+     "ISP-8046"
+    ]
+   },
+   {
+    "id": "wf06-07",
+    "lane": "RTOS",
+    "seq": 7,
+    "label": "CNR 0x16400000",
+    "sub": "2124 reg；OTF/OFL setter",
+    "addr": "0x16400000",
+    "kind": "fw",
+    "rows": [
+     "ISP-8008",
+     "ISP-8060",
+     "REL-0012"
+    ]
+   },
+   {
+    "id": "wf06-08",
+    "lane": "RTOS",
+    "seq": 8,
+    "label": "IPU（可选）",
+    "sub": "DROP_IPU 决定；DCE 由 RTOS 配",
+    "addr": "未定位 MMIO",
+    "kind": "fw",
+    "rows": [
+     "ISP-8103"
+    ]
+   },
+   {
+    "id": "wf06-09",
+    "lane": "RTOS",
+    "seq": 9,
+    "label": "RSZ 0x16420000",
+    "sub": "2035 reg；缩放/裁剪",
+    "addr": "0x16420000",
+    "kind": "fw",
+    "rows": [
+     "ISP-8100"
+    ]
+   },
+   {
+    "id": "wf06-10",
+    "lane": "RTOS",
+    "seq": 10,
+    "label": "JPEGC/编码",
+    "sub": "JPEG/HEVC/AVC",
+    "addr": "RTOS 对象表",
+    "kind": "fw",
+    "rows": [
+     "MED-8003"
+    ]
+   },
+   {
+    "id": "wf06-11",
+    "lane": "RTOS",
+    "seq": 11,
+    "label": "eep_fix 参数区",
+    "sub": "CNR/3DNR/WNR/YSPR/R2Y/LTM",
+    "addr": "0xC800–0x17E00",
+    "kind": "data",
+    "rows": [
+     "ISP-8060",
+     "ISP-8074",
+     "ISP-8075"
+    ]
+   },
+   {
+    "id": "wf06-12",
+    "lane": "RTOS",
+    "seq": 12,
+    "label": "PhotoStyle DB",
+    "sub": "20×0x424；CC0/CC2/MC 表",
+    "addr": "0x1D13800",
+    "kind": "data",
+    "rows": [
+     "ISP-8083",
+     "ISP-8084",
+     "ISP-8085"
+    ]
+   },
+   {
+    "id": "wf06-13",
+    "lane": "RTOS",
+    "seq": 13,
+    "label": "3D LUT/TDL RAM",
+    "sub": "0x16B00000；曲线 3×257 u16",
+    "addr": "0x16B00000",
+    "kind": "data",
+    "rows": [
+     "ISP-8011",
+     "REL-0010"
+    ]
+   },
+   {
+    "id": "wf06-14",
+    "lane": "RTOS",
+    "seq": 14,
+    "label": "RCG 表",
+    "sub": "0x1E8F8A0 64B；风格无关",
+    "addr": "0x1E8F8A0",
+    "kind": "data",
+    "rows": [
+     "ISP-8080",
+     "ISP-8081"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf06-01",
+    "to": "wf06-02",
+    "label": "SRO→B2B"
+   },
+   {
+    "from": "wf06-02",
+    "to": "wf06-03",
+    "label": "B2B→B2R"
+   },
+   {
+    "from": "wf06-03",
+    "to": "wf06-04",
+    "label": "B2R→LTM"
+   },
+   {
+    "from": "wf06-04",
+    "to": "wf06-05",
+    "label": "LTM→TDNR"
+   },
+   {
+    "from": "wf06-05",
+    "to": "wf06-06",
+    "label": "MEM→R2Y"
+   },
+   {
+    "from": "wf06-06",
+    "to": "wf06-07",
+    "label": "R2Y→CNR"
+   },
+   {
+    "from": "wf06-07",
+    "to": "wf06-08",
+    "label": "CNR→[IPU]"
+   },
+   {
+    "from": "wf06-08",
+    "to": "wf06-09",
+    "label": "[IPU]→RSZ"
+   },
+   {
+    "from": "wf06-09",
+    "to": "wf06-10",
+    "label": "RSZ→编码"
+   },
+   {
+    "from": "wf06-11",
+    "to": "wf06-07",
+    "label": "CNR 参数"
+   },
+   {
+    "from": "wf06-11",
+    "to": "wf06-05",
+    "label": "3DNR 参数"
+   },
+   {
+    "from": "wf06-11",
+    "to": "wf06-04",
+    "label": "LTM 节点"
+   },
+   {
+    "from": "wf06-12",
+    "to": "wf06-06",
+    "label": "CC0/CC2/MC"
+   },
+   {
+    "from": "wf06-13",
+    "to": "wf06-06",
+    "label": "TDL"
+   },
+   {
+    "from": "wf06-14",
+    "to": "wf06-06",
+    "label": "RCG"
+   }
+  ]
+ },
+ {
+  "workflow": "WF08",
+  "title": "拍照（快门→RAW/JPEG/RW2 文件）",
+  "summary": "快门事件→传感器读出→ISP→RAW worker/JPEG 编码→EXIF/MakerNote/CameraIFD→组文件→dfs→SD",
+  "lanes": [
+   "HOST",
+   "HW",
+   "RTOS",
+   "LINUX",
+   "USER",
+   "STORAGE"
+  ],
+  "nodes": [
+   {
+    "id": "wf08-01",
+    "lane": "USER",
+    "seq": 1,
+    "label": "快门键",
+    "sub": "KEY 任务 0x1_1D535D60 pri44",
+    "addr": "—",
+    "kind": "human",
+    "rows": [
+     "MED-8001"
+    ]
+   },
+   {
+    "id": "wf08-02",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "AE/AF/光圈/快门",
+    "sub": "AE-AF 锁定→镜头→机械快门",
+    "addr": "—",
+    "kind": "fw",
+    "rows": [
+     "MED-8001"
+    ]
+   },
+   {
+    "id": "wf08-03",
+    "lane": "HW",
+    "seq": 3,
+    "label": "SEN 24.5MP 读出",
+    "sub": "SHR/SVR；mode 0/1",
+    "addr": "0x16000000",
+    "kind": "hw",
+    "rows": [
+     "MED-8002"
+    ]
+   },
+   {
+    "id": "wf08-04",
+    "lane": "RTOS",
+    "seq": 4,
+    "label": "ISP 链",
+    "sub": "B2B→B2R→R2Y→CNR→IPU→RSZ",
+    "addr": "0x16200000..",
+    "kind": "fw",
+    "rows": [
+     "ISP-8103"
+    ]
+   },
+   {
+    "id": "wf08-05",
+    "lane": "RTOS",
+    "seq": 5,
+    "label": "RAW worker",
+    "sub": "raw_compress 0→RCM/pana8；4→prefab0x18(DNG 休眠)",
+    "addr": "0xD81174",
+    "kind": "fw",
+    "rows": [
+     "MED-8051"
+    ]
+   },
+   {
+    "id": "wf08-06",
+    "lane": "RTOS",
+    "seq": 6,
+    "label": "JPEG 编码",
+    "sub": "CE_JPEG_Encode；主图+预览+缩略图",
+    "addr": "ce_jpeg.c",
+    "kind": "fw",
+    "rows": [
+     "MED-8003"
+    ]
+   },
+   {
+    "id": "wf08-07",
+    "lane": "RTOS",
+    "seq": 7,
+    "label": "EXIF/MakerNote/CameraIFD",
+    "sub": "模板+写出器 0x99AD90+197 MN",
+    "addr": "0x315DA0/0x99AD90",
+    "kind": "data",
+    "rows": [
+     "MED-8022",
+     "MED-8030",
+     "MED-8040"
+    ]
+   },
+   {
+    "id": "wf08-08",
+    "lane": "RTOS",
+    "seq": 8,
+    "label": "组文件/IPCU",
+    "sub": "元数据→文件块",
+    "addr": "IPCU",
+    "kind": "fw",
+    "rows": [
+     "REL-0024"
+    ]
+   },
+   {
+    "id": "wf08-09",
+    "lane": "LINUX",
+    "seq": 9,
+    "label": "DFS/sdd.ko",
+    "sub": "组文件→exFAT",
+    "addr": "—",
+    "kind": "fw",
+    "rows": [
+     "MED-8052"
+    ]
+   },
+   {
+    "id": "wf08-10",
+    "lane": "STORAGE",
+    "seq": 10,
+    "label": "SD/SSD 文件",
+    "sub": "P1074777.RW2 / P1074903.JPG",
+    "addr": "—",
+    "kind": "data",
+    "rows": [
+     "MED-8010",
+     "MED-8020",
+     "MED-8014"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf08-01",
+    "to": "wf08-02",
+    "label": "按键"
+   },
+   {
+    "from": "wf08-02",
+    "to": "wf08-03",
+    "label": "曝光/读出"
+   },
+   {
+    "from": "wf08-03",
+    "to": "wf08-04",
+    "label": "帧"
+   },
+   {
+    "from": "wf08-04",
+    "to": "wf08-05",
+    "label": "YUV/RAW"
+   },
+   {
+    "from": "wf08-04",
+    "to": "wf08-06",
+    "label": "YC"
+   },
+   {
+    "from": "wf08-05",
+    "to": "wf08-07",
+    "label": "raw 元数据"
+   },
+   {
+    "from": "wf08-06",
+    "to": "wf08-07",
+    "label": "EXIF/缩略图"
+   },
+   {
+    "from": "wf08-05",
+    "to": "wf08-08",
+    "label": "RAW 文件"
+   },
+   {
+    "from": "wf08-06",
+    "to": "wf08-08",
+    "label": "JPEG 文件"
+   },
+   {
+    "from": "wf08-07",
+    "to": "wf08-08",
+    "label": "头/元数据"
+   },
+   {
+    "from": "wf08-08",
+    "to": "wf08-09",
+    "label": "IPCU→dfs"
+   },
+   {
+    "from": "wf08-09",
+    "to": "wf08-10",
+    "label": "写卡"
+   }
+  ]
+ }
+]

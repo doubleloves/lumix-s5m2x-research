@@ -1,0 +1,174 @@
+#!/bin/sh
+# network init script (for Wi-Fi Qualcomm)
+
+#---- rmmod the Functions
+	function rmmod_function() {
+	result=`lsmod | grep -c "$1"`
+	if [ "${result}" == "0" ]; then
+		rtn="ok"
+		echo $rtn
+		return;
+	fi
+
+	rmmod $1
+	i=1
+	rtn="error"
+
+	while [ $i -lt 10 ];
+	do
+		result=`lsmod | grep -c "$1"`
+		if [ "${result}" == "0" ]; then
+			rtn="ok"
+			break
+		fi
+#		i=`expr $i + 1`
+		i=$(( i + 1 ))
+#		echo "rmmod $1 check $i"
+	done
+	echo $rtn
+}
+
+#---- modprobe the Functions
+function modprobe_function() {
+	modprobe $@
+	i=1
+	rtn="error"
+
+	while [ $i -lt 10 ];
+	do
+		result=`lsmod | grep -c "$1"`
+		if [ "${result}" != "0" ]; then
+			rtn="ok"
+			break
+		fi
+#		i=`expr $i + 1`
+		i=$(( i + 1 ))
+#		echo "modprobe $1 check $i"
+	done
+	echo $rtn
+}
+
+#---- wifi_config 
+function wifi_config() {
+	wlan_ini_org_path="/tmp/wlan"
+	wlan_ini_path="/lib/firmware/wlan"
+	wlan_ini_name="qcom_cfg.ini"
+	wlan_ini_dst=$wlan_ini_path/$wlan_ini_name
+	wlan_ini_acs_disable="qcom_cfg.ini_ACS_DISABLE"
+	wlan_ini_acs_enable_ch1to11="qcom_cfg.ini_ACS_ENABLE_CH1to11"
+	wlan_ini_acs_enable_ch1to13="qcom_cfg.ini_ACS_ENABLE_CH1to13"
+	rtn="no_change_config"
+
+	echo "### country $1"
+	result=`iw reg get | grep "country $1:"`
+	if [ "${result}" == "" ]; then
+		iw reg set $1
+		result=`iw reg get`
+		echo "$result"
+		rtn="change_config"
+	fi
+
+	echo "### ACS $2"
+	if [ "$2" == "ACS_DISABLE" ]; then
+		wlan_ini_src=$wlan_ini_org_path/$wlan_ini_acs_disable
+	else
+		echo "### 2.4GHz width $3"
+		if [ "$3" == "WIDTH_24GHZ_CH1to11" ]; then
+			wlan_ini_src=$wlan_ini_org_path/$wlan_ini_acs_enable_ch1to11
+		else
+			wlan_ini_src=$wlan_ini_org_path/$wlan_ini_acs_enable_ch1to13
+		fi
+	fi
+
+	result=`ls -l "$wlan_ini_dst" | grep "$wlan_ini_src"`
+	if [ "${result}" == "" ]; then
+		rm $wlan_ini_dst
+		ln -s $wlan_ini_src $wlan_ini_dst
+		result=`ls -l $wlan_ini_dst`
+		echo "$result"
+		rtn="change_config"
+	fi
+	echo $rtn
+}
+
+#---- module_load 
+function module_load() {
+	module_name_wlan="wlan"
+
+	if [ "$2" == "pcie" ]; then
+		module_name_wlan_io_dev="pvc_pci_power_wifi RST_L=$3 CLKREQ_L=17459"
+	else
+		module_name_wlan_io_dev="sdhci_milbeaut"
+	fi
+
+	if [ "$1" == "true" ]; then
+#		rmmod_function $module_name_wlan_io_dev
+		rmmod_function $module_name_wlan
+	fi
+
+	echo "### modprobe $module_name_wlan_io_dev"
+	rtn=`modprobe_function $module_name_wlan_io_dev`
+	if [ "${rtn}" == "ok" ]; then
+		if [ "$2" == "pcie" ]; then
+			if [ "$4" == "0" ]; then
+				pci_dbi_addr="1b000000"
+			else
+				pci_dbi_addr="1b400000"
+			fi
+
+			result=`ls /sys/devices/platform/soc/$pci_dbi_addr.pcie/ | grep -c pci0001:00`
+			if [ "${result}" == "0" ]; then
+				pci_domain_number="0000"
+			else
+				pci_domain_number="0001"
+			fi
+
+			result=`ls /sys/bus/pci/devices/ | grep -c $pci_domain_number:01:00.0`
+			if [ "${result}" == "0" ]; then
+				echo "### rescan pci devices"
+				echo 1 > /sys/devices/platform/soc/$pci_dbi_addr.pcie/pci$pci_domain_number:00/pci_bus/$pci_domain_number:00/rescan
+			fi
+		fi
+		echo "### modprobe $module_name_wlan"
+		rtn=`modprobe_function $module_name_wlan`
+		if [ "${rtn}" == "ok" ]; then
+			echo "[ OK ]"
+		else
+			echo "[ ERROR($module_name_wlan) ]"
+		fi
+	else
+		echo "[ ERROR($module_name_wlan_io_dev) ]"
+	fi
+}
+
+#---- wifi_start 
+function wifi_start() {
+	result=`wifi_config $1 $2 $3 | grep "no_change_config"`
+	if [ "${result}" == "no_change_config" ]; then
+		is_chaneg_config="false"
+	else
+		is_chaneg_config="true"
+	fi
+	module_load $is_chaneg_config $4 $5 $6
+}
+
+#
+#---- Entry Point
+#
+
+echo $prefix
+
+if [ $# -lt 5 ]; then
+	echo "too few parameters($#)"
+	echo "usage: $0"
+	echo "       country code ex.US, JP..."
+	echo "       ACS_ENABLE / ACS_DISABLE"
+	echo "       WIDTH_24GHZ_CH1to11(1ch-11ch) / WIDTH_24GHZ_CH1to13(1ch-13ch)"
+	echo "       wlan I/O sdio / pcie"
+	echo "       pcie_rst_l 17456 / 17460 / 0"
+	echo "       pcie controller number 0 / 1"
+	exit
+fi
+
+wifi_start $1 $2 $3 $4 $5 $6
+

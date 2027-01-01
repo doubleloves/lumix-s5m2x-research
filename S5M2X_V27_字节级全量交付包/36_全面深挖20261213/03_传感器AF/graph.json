@@ -1,0 +1,488 @@
+[
+ {
+  "workflow": "WF05",
+  "title": "传感器读出：SDM/TG/VdOut/ims → CE/SEN → PD 生产者",
+  "summary": "从 24 SDM + 78 TG 记录 + 516 行模式表解析出读出几何与时序，经 CE packer/area 与 SEN 前端（LDIV/AFPB）落到 PD 参数层；PD 使能来自事件 0x5E + 模式对象，寄存器写不在 app 内",
+  "lanes": [
+   "RTOS",
+   "HW"
+  ],
+  "nodes": [
+   {
+    "id": "wf05-01",
+    "lane": "RTOS",
+    "seq": 1,
+    "label": "模式行 516 行",
+    "sub": "18 容器×24B {key,f4,eSM,fps,param}",
+    "addr": "0x209EBB8 行表",
+    "kind": "data",
+    "rows": [
+     "SEN5-0048"
+    ]
+   },
+   {
+    "id": "wf05-02",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "T0..T4 五表",
+    "sub": "eSM→SDM/fps（T3/T4 是 u16）",
+    "addr": "0x209E810/0x209E990/0x20A1DB0/0x20A2050/0x20A2130",
+    "kind": "data",
+    "rows": [
+     "SEN5-0048",
+     "SEN5-0049",
+     "SEN5-0050",
+     "SEN5-0051",
+     "SEN5-0052"
+    ]
+   },
+   {
+    "id": "wf05-03",
+    "lane": "RTOS",
+    "seq": 3,
+    "label": "SDM 24×0xC0",
+    "sub": "h/v/窗口/class/stride/+0x8E/tail",
+    "addr": "file 0x20C3120",
+    "kind": "data",
+    "rows": [
+     "SEN5-0001",
+     "SEN5-0005",
+     "SEN5-0007",
+     "SEN5-0010"
+    ]
+   },
+   {
+    "id": "wf05-04",
+    "lane": "RTOS",
+    "seq": 4,
+    "label": "40B 描述符",
+    "sub": "class/gate/bigcfg/timing/area",
+    "addr": "file 0x20C44B0",
+    "kind": "data",
+    "rows": [
+     "SEN5-0004"
+    ]
+   },
+   {
+    "id": "wf05-05",
+    "lane": "RTOS",
+    "seq": 5,
+    "label": "TG 79+78+103",
+    "sub": "(mode,fps)→40B 时序记录",
+    "addr": "0x20C4870/0x20BD1B0/0x20C4D60",
+    "kind": "data",
+    "rows": [
+     "SEN5-0021",
+     "SEN5-0022",
+     "SEN5-0028"
+    ]
+   },
+   {
+    "id": "wf05-06",
+    "lane": "RTOS",
+    "seq": 6,
+    "label": "VdOut 24×44",
+    "sub": "显示/输出派生副本",
+    "addr": "file 0x20BB280",
+    "kind": "data",
+    "rows": [
+     "SEN5-0033"
+    ]
+   },
+   {
+    "id": "wf05-07",
+    "lane": "RTOS",
+    "seq": 7,
+    "label": "map→preset→ims",
+    "sub": "24 map 字节 + 14 preset 表 2483 条",
+    "addr": "0x20BADC8/0x97A470/0x1DB9CB0",
+    "kind": "data",
+    "rows": [
+     "SEN5-0040",
+     "SEN5-0042",
+     "SEN5-0043"
+    ]
+   },
+   {
+    "id": "wf05-08",
+    "lane": "RTOS",
+    "seq": 8,
+    "label": "CE packer 0x108BA90",
+    "sub": "SDM 60×u16 → CE 参数字块",
+    "addr": "file 0x108BA90",
+    "kind": "fw",
+    "rows": [
+     "SEN5-0055",
+     "SEN5-0056"
+    ]
+   },
+   {
+    "id": "wf05-09",
+    "lane": "HW",
+    "seq": 9,
+    "label": "SEN 前端 LDIV/AFPB",
+    "sub": "h-mix 窗口 + PD 像素抽取窗/LPD",
+    "addr": "0x16003000 / 0x1600E800",
+    "kind": "hw",
+    "rows": [
+     "SEN5-0057",
+     "SEN5-0059",
+     "SEN5-0060"
+    ]
+   },
+   {
+    "id": "wf05-10",
+    "lane": "RTOS",
+    "seq": 10,
+    "label": "PD 区请求 0x8A5B80→0xA1DE20",
+    "sub": "44B 请求：IntervalH/IntervalV/h/v",
+    "addr": "0x8A5B80/0xA1DE20",
+    "kind": "fw",
+    "rows": [
+     "SEN5-0062",
+     "SEN5-0063",
+     "SEN5-0065"
+    ]
+   },
+   {
+    "id": "wf05-11",
+    "lane": "RTOS",
+    "seq": 11,
+    "label": "PD 区参数 0xA13770",
+    "sub": "对齐到 IntervalH/V + PLT 0x8DC 外部模块",
+    "addr": "file 0xA13770",
+    "kind": "fw",
+    "rows": [
+     "SEN5-0064",
+     "SEN5-0066",
+     "SEN5-0073"
+    ]
+   },
+   {
+    "id": "wf05-12",
+    "lane": "RTOS",
+    "seq": 12,
+    "label": "PD 使能 事件0x5E→0x5CC650",
+    "sub": "模式对象+0xBDA → begin_in+0xB64",
+    "addr": "0x204DF8/0x205808/0x5CC650",
+    "kind": "fw",
+    "rows": [
+     "SEN5-0074",
+     "SEN5-0075",
+     "SEN5-0076",
+     "SEN5-0077"
+    ]
+   },
+   {
+    "id": "wf05-13",
+    "lane": "RTOS",
+    "seq": 13,
+    "label": "DSP PD 区 0xA23B40 / pattern 0xA9FD50",
+    "sub": "7×u32 记录 + 64-bit pattern",
+    "addr": "0xA23B40/0xA9FD50",
+    "kind": "fw",
+    "rows": [
+     "SEN5-0070",
+     "SEN5-0071"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf05-01",
+    "to": "wf05-02",
+    "label": "eSM"
+   },
+   {
+    "from": "wf05-02",
+    "to": "wf05-03",
+    "label": "SDM id"
+   },
+   {
+    "from": "wf05-02",
+    "to": "wf05-05",
+    "label": "TG (mode,fps)"
+   },
+   {
+    "from": "wf05-03",
+    "to": "wf05-04",
+    "label": "desc 指针"
+   },
+   {
+    "from": "wf05-03",
+    "to": "wf05-06",
+    "label": "几何派生"
+   },
+   {
+    "from": "wf05-03",
+    "to": "wf05-07",
+    "label": "map[id]→preset"
+   },
+   {
+    "from": "wf05-03",
+    "to": "wf05-08",
+    "label": "60×u16"
+   },
+   {
+    "from": "wf05-08",
+    "to": "wf05-09",
+    "label": "CE/SEN 配置"
+   },
+   {
+    "from": "wf05-10",
+    "to": "wf05-11",
+    "label": "bl/tail"
+   },
+   {
+    "from": "wf05-11",
+    "to": "wf05-09",
+    "label": "PD 区（外部模块写）"
+   },
+   {
+    "from": "wf05-12",
+    "to": "wf05-09",
+    "label": "begin_in+0xB64"
+   },
+   {
+    "from": "wf05-13",
+    "to": "wf05-09",
+    "label": "PD 区/DSP"
+   }
+  ]
+ },
+ {
+  "workflow": "WF07",
+  "title": "AF：PDAF 输入链 → 光圈门 → PD 区资格 → 相位/DFD → 镜头",
+  "summary": "PDAF 优先、光圈门收小则回退 DFD；AF 软件只认「这一帧有没有 PD 数据、光圈让不让用」，不读画幅/帧率；PTP AF Info 对 PD 不可判",
+  "lanes": [
+   "RTOS",
+   "HW",
+   "HOST"
+  ],
+  "nodes": [
+   {
+    "id": "wf07-01",
+    "lane": "RTOS",
+    "seq": 1,
+    "label": "SDM h / +0x8E",
+    "sub": "h=1 保留相位；h=2 片内相加",
+    "addr": "SDM+0x24/+0x8E",
+    "kind": "data",
+    "rows": [
+     "SEN5-0005",
+     "SEN5-0007"
+    ]
+   },
+   {
+    "id": "wf07-02",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "PdafPixel.IntervalH/V 请求",
+    "sub": "44B PD 区请求 +0x18/+0x1C/+0x20",
+    "addr": "0x8A5B80→0xA13770",
+    "kind": "fw",
+    "rows": [
+     "SEN5-0065"
+    ]
+   },
+   {
+    "id": "wf07-03",
+    "lane": "RTOS",
+    "seq": 3,
+    "label": "PD 快照 0x37DC50",
+    "sub": "0x30D8+0x30B → status+0xB0/+0x3188",
+    "addr": "file 0x37DC50",
+    "kind": "fw",
+    "rows": [
+     "AF5-0012"
+    ]
+   },
+   {
+    "id": "wf07-04",
+    "lane": "RTOS",
+    "seq": 4,
+    "label": "16 槽帧环 0x38A620",
+    "sub": "槽 0x96B8、索引 帧号&0xF",
+    "addr": "0x38A620/0x37DE40",
+    "kind": "fw",
+    "rows": [
+     "AF5-0013"
+    ]
+   },
+   {
+    "id": "wf07-05",
+    "lane": "RTOS",
+    "seq": 5,
+    "label": "光圈门 0x374450",
+    "sub": "F100 表 28 项；eep 0x5C26=800/1800 门限",
+    "addr": "file 0x374450",
+    "kind": "fw",
+    "rows": [
+     "AF5-0003",
+     "AF5-0004",
+     "AF5-0005",
+     "AF5-0006",
+     "AF5-0008"
+    ]
+   },
+   {
+    "id": "wf07-06",
+    "lane": "RTOS",
+    "seq": 6,
+    "label": "PD 区资格 0x388100",
+    "sub": "41×19 网格 + 779B 覆盖图 + status+0x9C",
+    "addr": "file 0x388100",
+    "kind": "fw",
+    "rows": [
+     "AF5-0009",
+     "AF5-0010",
+     "AF5-0011"
+    ]
+   },
+   {
+    "id": "wf07-07",
+    "lane": "RTOS",
+    "seq": 7,
+    "label": "相位→散焦 0x37BF50",
+    "sub": "4b-a² → sqrt → 16.16 定点",
+    "addr": "file 0x37BF50",
+    "kind": "fw",
+    "rows": [
+     "AF5-0015"
+    ]
+   },
+   {
+    "id": "wf07-08",
+    "lane": "RTOS",
+    "seq": 8,
+    "label": "镜头驱动 0x382CF0",
+    "sub": "方向/限位/回差；步数依镜头数据",
+    "addr": "file 0x382CF0",
+    "kind": "fw",
+    "rows": [
+     "AF5-0016"
+    ]
+   },
+   {
+    "id": "wf07-09",
+    "lane": "RTOS",
+    "seq": 9,
+    "label": "DFD 残差/调度",
+    "sub": "7 条件；失败不换通道，下一帧重判",
+    "addr": "0x38F144/0x374BD0/0x33F920",
+    "kind": "fw",
+    "rows": [
+     "AF5-0017",
+     "AF5-0018"
+    ]
+   },
+   {
+    "id": "wf07-10",
+    "lane": "HW",
+    "seq": 10,
+    "label": "AFPB / STAT.AF / LDIV",
+    "sub": "PD 像素块窗 + LPD；对比度 AF 统计；h-mix 真机 A/B",
+    "addr": "0x1600E800/0x16022004/0x16003000",
+    "kind": "hw",
+    "rows": [
+     "SEN5-0057",
+     "SEN5-0060",
+     "SEN5-0061"
+    ]
+   },
+   {
+    "id": "wf07-11",
+    "lane": "RTOS",
+    "seq": 11,
+    "label": "AE/AWB 表",
+    "sub": "ISO 52 项 / 色温 27 项",
+    "addr": "0x14F3E30/0x1CB8398",
+    "kind": "data",
+    "rows": [
+     "AF5-0019",
+     "AF5-0020"
+    ]
+   },
+   {
+    "id": "wf07-12",
+    "lane": "RTOS",
+    "seq": 12,
+    "label": "镜头 CSIO8 协议",
+    "sub": "8B 命令+2B 尾；21 条 vRead*",
+    "addr": "0x1D229D50/0x1E23F91",
+    "kind": "proto",
+    "rows": [
+     "AF5-0022",
+     "AF5-0023",
+     "AF5-0024"
+    ]
+   },
+   {
+    "id": "wf07-13",
+    "lane": "HOST",
+    "seq": 13,
+    "label": "PTP AF Info 4936B",
+    "sub": "13 TLV；PDAF/PDAFFrame 恒 0 ⇒ 不可判",
+    "addr": "0x9401[0x01000010]",
+    "kind": "proto",
+    "rows": [
+     "AF5-0025",
+     "AF5-0027",
+     "AF5-0028"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf07-01",
+    "to": "wf07-02",
+    "label": "h=1/PD enable"
+   },
+   {
+    "from": "wf07-02",
+    "to": "wf07-03",
+    "label": "PAS 完成"
+   },
+   {
+    "from": "wf07-03",
+    "to": "wf07-04",
+    "label": "入环"
+   },
+   {
+    "from": "wf07-04",
+    "to": "wf07-06",
+    "label": "查环命中"
+   },
+   {
+    "from": "wf07-05",
+    "to": "wf07-06",
+    "label": "门结果→status+0x9C"
+   },
+   {
+    "from": "wf07-06",
+    "to": "wf07-07",
+    "label": "PD 区有效"
+   },
+   {
+    "from": "wf07-07",
+    "to": "wf07-08",
+    "label": "散焦量"
+   },
+   {
+    "from": "wf07-06",
+    "to": "wf07-09",
+    "label": "不可用→DFD 残差"
+   },
+   {
+    "from": "wf07-10",
+    "to": "wf07-03",
+    "label": "PAS 统计硬件"
+   },
+   {
+    "from": "wf07-06",
+    "to": "wf07-13",
+    "label": "PTP 面（不可判）"
+   }
+  ]
+ }
+]

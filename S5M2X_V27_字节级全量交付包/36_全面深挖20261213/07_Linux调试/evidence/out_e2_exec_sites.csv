@@ -1,0 +1,47 @@
+binary,func,call_va,arg_reg,str_va,string
+nwa,system@plt,0x402138,x0,0x403788,echo -n mem > /sys/power/state
+nwa,system@plt,0x402268,x0,0x4036b8,echo freeze > /sys/power/state
+usbd,system@plt,0x402130,x0,0x408a28,/etc/init.d/usbdevicestop
+usbd,system@plt,0x4044f0,x0,0x4092d8,/etc/init.d/usbhoststop
+usbd,system@plt,0x404544,x0,0x4092b8,/etc/init.d/usbhoststart
+psm,execl@plt,0x405400,x0,0x46d4b0,/usr/pvc/bin/overnat
+psm,system@plt,0x41b63c,x0,0x472770,rm -f /tmp/devid
+psm,system@plt,0x432df0,x0,0x4837c8,pkill rtp
+psm,system@plt,0x432e00,x0,0x4837d8,pkill rtsp
+psm,execl@plt,0x434618,x0,0x483e20,/usr/pvc/bin/dlna
+psm,execl@plt,0x4460ac,x0,0x48e550,/usr/pvc/bin/ust
+psm,execl@plt,0x466a00,x0,0x4a0008,/usr/pvc/bin/ptpip
+psm,system@plt,0x4687fc,x0,0x4a0a00,openssl x509 -text -noout -fingerprint -in /tmp/root_certs.cer > /tmp/cert_info.txt
+psm,system@plt,0x469c18,x0,0x4a1120,openssl x509 -text -noout -in /tmp/rca.pem > /tmp/rca_info.txt
+psm,system@plt,0x46aa90,x0,0x4a1580,route del default
+psm,system@plt,0x46ad9c,x0,0x4a1648,pkill -f dhcpd
+psm,execl@plt,0x46b75c,x0,0x4a18e0,/usr/sbin/dhcpcd
+psm,execl@plt,0x46b878,x0,0x4a18e0,/usr/sbin/dhcpcd
+link,system@plt,0x405ae4,x0,0x4267a0,/usr/pvc/bin/wpa_cli -iwlan0 remove_network all
+link,system@plt,0x405af0,x0,0x4267d0,/usr/pvc/bin/wpa_cli -iwlan0 add_network
+link,system@plt,0x405afc,x0,0x426800,"/usr/pvc/bin/wpa_cli -iwlan0 set_network 0 ssid \""test_ap_movie/"""
+link,system@plt,0x405b08,x0,0x426848,/usr/pvc/bin/wpa_cli -iwlan0 set_network 0 key_mgmt NONE
+link,system@plt,0x405b14,x0,0x426888,/usr/pvc/bin/wpa_cli -iwlan0 enable_network 0
+link,system@plt,0x405b20,x0,0x4268b8,ifconfig wlan0 192.168.0.2
+link,system@plt,0x405d08,x0,0x4268d8,/usr/pvc/bin/myftm -i wlan0 -t 0 -x 0
+link,system@plt,0x405e68,x0,0x4268d8,/usr/pvc/bin/myftm -i wlan0 -t 0 -x 0
+link,system@plt,0x405fbc,x0,0x4268d8,/usr/pvc/bin/myftm -i wlan0 -t 0 -x 0
+link,system@plt,0x4064e8,x0,0x4269c8,/etc/init.d/wlan_mod_restart mfg
+link,system@plt,0x406594,x0,0x4269f0,/etc/init.d/wlan_mod_restart normal
+link,system@plt,0x40806c,x0,0x426fa8,ifconfig eth0 0.0.0.0
+link,execl@plt,0x408114,x0,0x426fd8,/usr/bin/iperf
+link,execl@plt,0x408220,x0,0x426fd8,/usr/bin/iperf
+link,popen@plt,0x408be8,x0,0x4274c0,"iwpriv wlan0 efuse_get realmap | grep ""0xb0"""
+link,system@plt,0x4124c8,x0,0x42a180,/etc/init.d/wait_supp_start
+link,system@plt,0x412648,x0,0x42a1f0,/etc/init.d/wait_supp_stop
+dfs,system@plt,0x4170d8,x0,0x46e918,echo 1 > /sys/bus/usb/devices/2-1/remove
+dfs,system@plt,0x4170e8,x0,0x46e8e8,echo 1 > /sys/bus/usb/devices/1-1/remove
+dfs,system@plt,0x41796c,x0,0x46ead0,echo temporary none > /sys/class/scsi_disk/0:0:0:0/cache_type
+dfs,system@plt,0x417aa0,x0,0x46eb30,echo temporary none > /sys/class/scsi_disk/1:0:0:0/cache_type
+nws,system@plt,0x401050,x0,0x401a90,pkill nwa
+nws,system@plt,0x40105c,x0,0x401aa0,pkill kaosmile
+nws,system@plt,0x401068,x0,0x401ab0,modprobe -r dhd
+nws,system@plt,0x401074,x0,0x401ac0,modprobe -r pvc01s_sdio
+nws,system@plt,0x401080,x0,0x401ad8,modprobe -r ppckao
+nws,system@plt,0x40108c,x0,0x401af0,modprobe -r ppcirq 
+nws,system@plt,0x401098,x0,0x401b08,modprobe -r ppcdev 

@@ -1,0 +1,111 @@
+{
+ "jsonl_files": 108,
+ "ops": {
+  "r48": 4955,
+  "w4a": 6023,
+  "arm": 3,
+  "r75": 33,
+  "w76": 8,
+  "sw2": 1,
+  "sw3": 1,
+  "sw4": 1,
+  "sw5": 1,
+  "sw-on": 1,
+  "h3-76-hwin": 2,
+  "w4a-entry0": 1,
+  "w4a-entry1": 1,
+  "w76-h": 2,
+  "w76-hs": 1,
+  "w76-vs": 1,
+  "w76-vw": 1,
+  "w4a-switch": 27,
+  "full11": 18,
+  "full14": 6,
+  "p0-4A-nop": 1,
+  "p1-76-write": 1,
+  "p1-76-restore": 1,
+  "p2-4A-write": 2,
+  "p2-4A-restore": 2,
+  "p3-4A-write": 1,
+  "p3-4A-restore": 1,
+  "zero": 2,
+  "desc": 292,
+  "new": 146,
+  "exp": 70
+ },
+ "frames": {
+  "16B": 11086,
+  "106B": 520
+ },
+ "replies_top": {
+  "t=8 code=1": 6618,
+  "t=8 code=73": 4955,
+  "t=8 code=54": 33
+ },
+ "sessions": 83,
+ "session_ops_max": 3629,
+ "batch_rows": 30,
+ "service_desc": [
+  {
+   "kind": "device",
+   "fields": "04da:2370 bcdUSB=0x210 class=0/0/0 mps0=64"
+  },
+  {
+   "kind": "config",
+   "fields": "1 total=39 ifaces=1 attr=0x80 power=250"
+  },
+  {
+   "kind": "interface",
+   "fields": "0 alt=0 class=0xff sub=0xa0 proto=0xb0 eps=3"
+  },
+  {
+   "kind": "ep",
+   "fields": "0x01 attr=0x02 mps=512 interval=0"
+  },
+  {
+   "kind": "ep",
+   "fields": "0x81 attr=0x02 mps=512 interval=0"
+  },
+  {
+   "kind": "ep",
+   "fields": "0x82 attr=0x03 mps=64 interval=16"
+  },
+  {
+   "kind": "config",
+   "fields": "2 total=39 ifaces=1 attr=0xc0 power=0"
+  },
+  {
+   "kind": "interface",
+   "fields": "0 alt=0 class=0xff sub=0xa0 proto=0xb0 eps=3"
+  },
+  {
+   "kind": "ep",
+   "fields": "0x01 attr=0x02 mps=512 interval=0"
+  },
+  {
+   "kind": "ep",
+   "fields": "0x81 attr=0x02 mps=512 interval=0"
+  },
+  {
+   "kind": "ep",
+   "fields": "0x82 attr=0x03 mps=64 interval=16"
+  }
+ ],
+ "budgets": {
+  "lumixctl_BUDGET": 420,
+  "lumixctl_write_chunk_B": 16,
+  "lumixctl_write_pause_s": 0.5,
+  "lumixctl_retries": 8,
+  "el3warm_cap48": 190,
+  "el3warm_pace48_s": 0.01,
+  "el3warm_pace_w16_s": 0.003,
+  "read1k_payload_B": 1024,
+  "read1k_frame_B": 1030,
+  "derived_stub_writes_halfword": 294,
+  "derived_stub_chunks16": 36,
+  "derived_stub_install_s": 18.0,
+  "derived_0x5C_pages_per_budget": 420,
+  "derived_0x5C_bytes_per_session": 430080,
+  "derived_0x48_bytes_per_cap": 760
+ }
+}

@@ -1,0 +1,271 @@
+# 03-sensor-af 全量复核（纯离线）
+# app = <workspace>/work/compress_pr_app.bin   sha256=75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333
+# app size = 36160000
+
+## 1. 24 SDM 192B（app 直读 vs D:09o raw192）
+SDM 0 slot= 0 file=0x20C3120 Hwin=6084 Hst=20 Vst=30 Vwin=4070 Htot=6104 Vtot=4082 h=1 v=1 Hact=6064 Vact=4040 class=14 stride=3072 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 1 slot= 1 file=0x20C31E0 Hwin=6084 Hst=20 Vst=30 Vwin=4070 Htot=6104 Vtot=4082 h=1 v=1 Hact=6064 Vact=4040 class=12 stride=3072 +8A=0 +8C=0x0101 +8E=1 same=True
+        tail[14]=[81, 4, 12, 0, 6055, 3997, 13, 81, 4, 12, 0, 6055, 3997, 0]
+SDM 2 slot= 2 file=0x20C32A0 Hwin=4164 Hst=20 Vst=30 Vwin=2190 Htot=4184 Vtot=2202 h=1 v=1 Hact=4160 Vact=2160 class=12 stride=2112 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 3 slot= 3 file=0x20C3360 Hwin=4164 Hst=20 Vst=30 Vwin=2190 Htot=4184 Vtot=2202 h=1 v=1 Hact=4160 Vact=2160 class=11 stride=2112 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 4 slot= 5 file=0x20C34E0 Hwin=2028 Hst= 6 Vst=24 Vwin=1352 Htot=2036 Vtot=1358 h=3 v=3 Hact=2020 Vact=1342 class=12 stride=1024 +8A=0 +8C=0x0100 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 5 slot= 9 file=0x20C37E0 Hwin=2028 Hst= 6 Vst=24 Vwin=1352 Htot=2036 Vtot=1358 h=3 v=3 Hact=2020 Vact=1342 class=11 stride=1024 +8A=0 +8C=0x0100 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 6 slot=10 file=0x20C38A0 Hwin=2028 Hst= 6 Vst=22 Vwin= 676 Htot=2036 Vtot= 680 h=3 v=6 Hact=2020 Vact= 672 class=11 stride=1024 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 7 slot=12 file=0x20C3A20 Hwin=3042 Hst=10 Vst=26 Vwin=2026 Htot=3052 Vtot=2034 h=2 v=2 Hact=3032 Vact=2012 class=12 stride=1536 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 8 slot=17 file=0x20C3DE0 Hwin=3042 Hst=10 Vst=26 Vwin=2026 Htot=3052 Vtot=2034 h=2 v=2 Hact=3032 Vact=2012 class=11 stride=1536 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM 9 slot=18 file=0x20C3EA0 Hwin=2028 Hst= 6 Vst=22 Vwin= 336 Htot=2036 Vtot= 340 h=3 v=12 Hact=2020 Vact= 336 class=11 stride=1024 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM10 slot=19 file=0x20C3F60 Hwin=6084 Hst=20 Vst=30 Vwin=4070 Htot=6104 Vtot=4082 h=1 v=1 Hact=6064 Vact=4040 class=11 stride=3072 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM11 slot=20 file=0x20C4020 Hwin=6084 Hst=20 Vst=30 Vwin=2388 Htot=6104 Vtot=2402 h=1 v=1 Hact=6064 Vact=2360 class=11 stride=3072 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM12 slot=21 file=0x20C40E0 Hwin=4164 Hst=20 Vst=30 Vwin=2800 Htot=4184 Vtot=2814 h=1 v=1 Hact=4160 Vact=2772 class=12 stride=2112 +8A=0 +8C=0x0101 +8E=1 same=True
+        tail[14]=[83, 4, 12, 0, 0, 0, 13, 83, 4, 12, 0, 0, 0, 0]
+SDM13 slot=22 file=0x20C41A0 Hwin=4164 Hst=20 Vst=30 Vwin=2348 Htot=4184 Vtot=2362 h=1 v=1 Hact=4160 Vact=2320 class=12 stride=2112 +8A=0 +8C=0x0101 +8E=1 same=True
+        tail[14]=[85, 4, 12, 0, 0, 0, 13, 85, 4, 12, 0, 0, 0, 0]
+SDM14 slot=23 file=0x20C4260 Hwin=4164 Hst=20 Vst=30 Vwin=2800 Htot=4184 Vtot=2814 h=1 v=1 Hact=4160 Vact=2772 class=11 stride=2112 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM15 slot= 6 file=0x20C35A0 Hwin=2028 Hst= 6 Vst=24 Vwin= 960 Htot=2036 Vtot= 968 h=3 v=3 Hact=2020 Vact= 952 class=11 stride=1024 +8A=0 +8C=0x0100 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM16 slot= 7 file=0x20C3660 Hwin=2028 Hst= 6 Vst=24 Vwin=1164 Htot=2036 Vtot=1172 h=3 v=3 Hact=2020 Vact=1156 class=11 stride=1024 +8A=0 +8C=0x0100 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM17 slot= 8 file=0x20C3720 Hwin=2028 Hst= 6 Vst=24 Vwin=1146 Htot=2036 Vtot=1154 h=3 v=3 Hact=2020 Vact=1138 class=11 stride=1024 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM18 slot=11 file=0x20C3960 Hwin=3042 Hst=10 Vst=26 Vwin=1718 Htot=3052 Vtot=1730 h=2 v=2 Hact=3032 Vact=1708 class=12 stride=1536 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM19 slot=13 file=0x20C3AE0 Hwin=3042 Hst=10 Vst=26 Vwin= 962 Htot=3052 Vtot= 974 h=2 v=2 Hact=3032 Vact= 952 class=11 stride=1536 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM20 slot=14 file=0x20C3BA0 Hwin=3042 Hst=10 Vst=26 Vwin=1162 Htot=3052 Vtot=1174 h=2 v=2 Hact=3032 Vact=1152 class=11 stride=1536 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM21 slot=15 file=0x20C3C60 Hwin=3042 Hst=10 Vst=26 Vwin=1122 Htot=3052 Vtot=1134 h=2 v=2 Hact=3032 Vact=1112 class=11 stride=1536 +8A=0 +8C=0x0000 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM22 slot=16 file=0x20C3D20 Hwin=3042 Hst=10 Vst=26 Vwin=1186 Htot=3052 Vtot=1198 h=2 v=2 Hact=3032 Vact=1176 class=11 stride=1536 +8A=0 +8C=0x0101 +8E=0 same=True
+        tail[14]=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+SDM23 slot= 4 file=0x20C3420 Hwin=6084 Hst=20 Vst=24 Vwin=1352 Htot=6104 Vtot=1358 h=1 v=3 Hact=6064 Vact=1342 class=12 stride=3072 +8A=0 +8C=0x0001 +8E=1 same=True
+        tail[14]=[37, 4, 4, 0, 6055, 1333, 13, 37, 4, 4, 0, 6055, 1333, 1]
+
+h=1 集合 = [0, 1, 2, 3, 10, 11, 12, 13, 14, 23]  共 10 个
++0x8E=1 集合 = [1, 12, 13, 23]
+tail 非零集合 = [1, 12, 13, 23]
++0x8A 全 24 项为 0 = True
+>> 728a §2.3 写 h=1 为 7 个 {1,10,11,12,13,14,23}：**错**，实为 10 个（漏 0/2/3）
+>> 09o §2.1/728a U6 写 tail 只有 SDM23 非零：**错**，实为 {1,12,13,23}（585 已部分纠、漏 SDM12）
+
+tail 值 SDM1 = [81, 4, 12, 0, 6055, 3997, 13, 81, 4, 12, 0, 6055, 3997, 0]
+tail 值 SDM12 = [83, 4, 12, 0, 0, 0, 13, 83, 4, 12, 0, 0, 0, 0]
+tail 值 SDM13 = [85, 4, 12, 0, 0, 0, 13, 85, 4, 12, 0, 0, 0, 0]
+tail 值 SDM23 = [37, 4, 4, 0, 6055, 1333, 13, 37, 4, 4, 0, 6055, 1333, 1]
+
+## 2. TG（79 索引 + 78 记录 + 103 VFR）
+索引 79 条：0x20C4870..0x20C4D60；记录 78 条：0x20BD1B0..0x20BDDE0；VFR 103 条：0x20C4D60..0x20C5708
+记录被多个索引共享的项：{23: [(18, 4, 5994), (78, 24, 0)]}
+>> 新事实：TGi=18(mode4,5994) 与 TGi=78(mode24 哨兵,fps0) 共用 rec23（file 0x20BD548，HD800/HD2 800/VD2002/linebase120）
+
+TG(23,5994) TGi=74 rec=21 file=0x20BD4F8 sha=4832e2d115ede709 clock=96000 flag_a=0xFFFC0000 HD=616 HD2=616 VD=2600 linebase=200 ext=0x11EAF4BC0 flag_b=0xFFFC0000
+TG(7,5994)  TGi=24 rec=43 file=0x20BD868 sha=6b7fd8169b46ed54 clock=96000 flag_a=0x00000000 HD=616 HD2=616 VD=2600 linebase=200 ext=0x11EAF71E8 flag_b=0xFFFE0000
+TG23 vs TG7 逐字节差异位置 = ['0x6', '0x7', '0x18', '0x19', '0x22']（共 5 B 不同）
+  相同字段：clock=96000 / HD=616 / HD2=616 / VD=2600 / linebase=200 / +0x0E..+0x17=0 / +0x1C..+0x1F=0
+  不同字段：+0x04 flag_a(0xFFFC0000 vs 0)、+0x18 ext(0x11EAF4BC0 vs 0x11EAF71E8)、+0x20 flag_b(0xFFFC0000 vs 0xFFFE0000)
+>> 728a §2.4「TG23 与 TG7 逐字节相同」：**错**（sha 4832e2d1 vs 6b7fd816）
+
+TG 记录 flag 家族（按 78 条聚合）：
+  flag_a=0x00000000 flag_b=0x00000000 -> rec=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, '...']
+  flag_a=0x00000000 flag_b=0xFFFE0000 -> rec=[23, 40, 41, 42, 43, 48, 49]
+  flag_a=0xFFFE0000 flag_b=0xFFFF0000 -> rec=[24, 25, 26, 27, 28, 29]
+  flag_a=0xFFFC0000 flag_b=0xFFFC0000 -> rec=[18, 19, 20, 21]
+  flag_a=0xFFFE0000 flag_b=0x00000000 -> rec=[31, 32]
+  flag_a=0x00000000 flag_b=0xFFFF0000 -> rec=[30]
+>> 新事实：0xFFFC0000/0xFFFFC000 家族只出现在 mode23 的 4 条记录（rec18..21/TGi74..77），是 SDM23 h1v3 的族标记
+
+TG(13,5994) TGi=46 rec=73 file=0x20BDD18 sha=3f2545310beec584 clock=96000 flag_a=0x00000000 HD=616 HD2=616 VD=2600 linebase=190 ext=0x11EAF8DA8 flag_b=0x00000000
+TG(11,5994) TGi=38 rec=65 file=0x20BDBD8 sha=dc433e2e7b2f2b51 clock=96000 flag_a=0x00000000 HD=616 HD2=616 VD=2600 linebase=160 ext=0x0 flag_b=0x00000000
+TG(18,5994) TGi=62 rec=39 file=0x20BD7C8 sha=73ac1e26507c3ebc clock=96000 flag_a=0x00000000 HD=616 HD2=616 VD=2600 linebase=200 ext=0x11EAF6408 flag_b=0x00000000
+TG(10,5994) TGi=36 rec=61 file=0x20BDB38 sha=1579fea585da1009 clock=96000 flag_a=0x00000000 HD=616 HD2=616 VD=2600 linebase=320 ext=0x0 flag_b=0x00000000
+TG(7,5000)  TGi=25 rec=42 file=0x20BD840 sha=4eae2dbbcc9a4982 clock=96000 flag_a=0x00000000 HD=625 HD2=625 VD=3072 linebase=200 ext=0x11EAF6E70 flag_b=0xFFFE0000
+
+VFR 条数（扫描到 mode==24 终止）= 103；VFR[0] = ['0x12', '0xc80', '0x11eaf3778']
+
+## 3. VdOut 24x44B @file 0x20BB280
+VdOut[ 0] file=0x20BB280 [0x0,0x0,0x0,0x17C4,0x12,0x1E,0xFE4,0x0,0x17D8,0x1E,0x1A]  Hwin=6084 Hst-2=18 Vst=30 Vwin-2=4068 +1C=0 +20=6104 +24=30 +28=26
+VdOut[ 1] file=0x20BB2AC [0x1,0x0,0x0,0x17C4,0x12,0x1E,0xFE4,0x0,0x17D8,0x1E,0x1A]  Hwin=6084 Hst-2=18 Vst=30 Vwin-2=4068 +1C=0 +20=6104 +24=30 +28=26
+VdOut[ 2] file=0x20BB2D8 [0x2,0x0,0x0,0x1044,0x12,0x1E,0x88C,0x0,0x1058,0x1E,0x1A]  Hwin=4164 Hst-2=18 Vst=30 Vwin-2=2188 +1C=0 +20=4184 +24=30 +28=26
+VdOut[ 3] file=0x20BB304 [0x3,0x0,0x0,0x1044,0x12,0x1E,0x88C,0x0,0x1058,0x1E,0x1A]  Hwin=4164 Hst-2=18 Vst=30 Vwin-2=2188 +1C=0 +20=4184 +24=30 +28=26
+VdOut[ 4] file=0x20BB330 [0x4,0x0,0x0,0x7EC,0x4,0x18,0x546,0x5EC,0x200,0x18,0x6]  Hwin=2028 Hst-2=4 Vst=24 Vwin-2=1350 +1C=1516 +20=512 +24=24 +28=6
+VdOut[ 5] file=0x20BB35C [0x5,0x0,0x0,0x7EC,0x4,0x18,0x546,0x5EC,0x200,0x18,0x6]  Hwin=2028 Hst-2=4 Vst=24 Vwin-2=1350 +1C=1516 +20=512 +24=24 +28=6
+VdOut[ 6] file=0x20BB388 [0x6,0x0,0x0,0x7EC,0x4,0x16,0x2A2,0x5EC,0x200,0x16,0x2]  Hwin=2028 Hst-2=4 Vst=22 Vwin-2=674 +1C=1516 +20=512 +24=22 +28=2
+VdOut[ 7] file=0x20BB3B4 [0x7,0x0,0x0,0xBE2,0x8,0x1A,0x7E8,0x9E2,0x200,0x1A,0x8]  Hwin=3042 Hst-2=8 Vst=26 Vwin-2=2024 +1C=2530 +20=512 +24=26 +28=8
+VdOut[ 8] file=0x20BB3E0 [0x8,0x0,0x0,0xBE2,0x8,0x1A,0x7E8,0x9E2,0x200,0x1A,0x8]  Hwin=3042 Hst-2=8 Vst=26 Vwin-2=2024 +1C=2530 +20=512 +24=26 +28=8
+VdOut[ 9] file=0x20BB40C [0x9,0x0,0x1,0x7EC,0x4,0x16,0x14E,0x5EC,0x200,0x16,0x0]  Hwin=2028 Hst-2=4 Vst=22 Vwin-2=334 +1C=1516 +20=512 +24=22 +28=0
+VdOut[10] file=0x20BB438 [0xA,0x0,0x0,0x17C4,0x12,0x1E,0xFE4,0x0,0x17D8,0x1E,0x1A]  Hwin=6084 Hst-2=18 Vst=30 Vwin-2=4068 +1C=0 +20=6104 +24=30 +28=26
+VdOut[11] file=0x20BB464 [0xB,0x0,0x0,0x17C4,0x12,0x1E,0x952,0x0,0x17D8,0x1E,0x1A]  Hwin=6084 Hst-2=18 Vst=30 Vwin-2=2386 +1C=0 +20=6104 +24=30 +28=26
+VdOut[12] file=0x20BB490 [0xC,0x0,0x0,0x1044,0x12,0x1E,0xAEE,0x0,0x1058,0x1E,0x1A]  Hwin=4164 Hst-2=18 Vst=30 Vwin-2=2798 +1C=0 +20=4184 +24=30 +28=26
+VdOut[13] file=0x20BB4BC [0xD,0x0,0x0,0x1044,0x12,0x1E,0x92A,0x0,0x1058,0x1E,0x1A]  Hwin=4164 Hst-2=18 Vst=30 Vwin-2=2346 +1C=0 +20=4184 +24=30 +28=26
+VdOut[14] file=0x20BB4E8 [0xE,0x0,0x0,0x1044,0x12,0x1E,0xAEE,0x0,0x1058,0x1E,0x1A]  Hwin=4164 Hst-2=18 Vst=30 Vwin-2=2798 +1C=0 +20=4184 +24=30 +28=26
+VdOut[15] file=0x20BB514 [0xF,0x0,0x0,0x7EC,0x4,0x18,0x3BE,0x5EC,0x200,0x18,0x6]  Hwin=2028 Hst-2=4 Vst=24 Vwin-2=958 +1C=1516 +20=512 +24=24 +28=6
+VdOut[16] file=0x20BB540 [0x10,0x0,0x0,0x7EC,0x4,0x18,0x48A,0x5EC,0x200,0x18,0x6]  Hwin=2028 Hst-2=4 Vst=24 Vwin-2=1162 +1C=1516 +20=512 +24=24 +28=6
+VdOut[17] file=0x20BB56C [0x11,0x0,0x0,0x7EC,0x4,0x18,0x478,0x5EC,0x200,0x18,0x6]  Hwin=2028 Hst-2=4 Vst=24 Vwin-2=1144 +1C=1516 +20=512 +24=24 +28=6
+VdOut[18] file=0x20BB598 [0x12,0x0,0x0,0xBE2,0x8,0x1A,0x6B4,0x9E8,0x200,0x1A,0x8]  Hwin=3042 Hst-2=8 Vst=26 Vwin-2=1716 +1C=2536 +20=512 +24=26 +28=8
+VdOut[19] file=0x20BB5C4 [0x13,0x0,0x0,0xBE2,0x8,0x1A,0x3C0,0x9E8,0x200,0x1A,0x8]  Hwin=3042 Hst-2=8 Vst=26 Vwin-2=960 +1C=2536 +20=512 +24=26 +28=8
+VdOut[20] file=0x20BB5F0 [0x14,0x0,0x0,0xBE2,0x8,0x1A,0x488,0x9E8,0x200,0x1A,0x8]  Hwin=3042 Hst-2=8 Vst=26 Vwin-2=1160 +1C=2536 +20=512 +24=26 +28=8
+VdOut[21] file=0x20BB61C [0x15,0x0,0x0,0xBE2,0x8,0x1A,0x460,0x9E8,0x200,0x1A,0x8]  Hwin=3042 Hst-2=8 Vst=26 Vwin-2=1120 +1C=2536 +20=512 +24=26 +28=8
+VdOut[22] file=0x20BB648 [0x16,0x0,0x0,0xBE2,0x8,0x1A,0x4A0,0x9E8,0x200,0x1A,0x8]  Hwin=3042 Hst-2=8 Vst=26 Vwin-2=1184 +1C=2536 +20=512 +24=26 +28=8
+VdOut[23] file=0x20BB674 [0x17,0x0,0x0,0x17C4,0x12,0x18,0x546,0x0,0x17D8,0x18,0x6]  Hwin=6084 Hst-2=18 Vst=24 Vwin-2=1350 +1C=0 +20=6104 +24=24 +28=6
+>> 新事实：VdOut[9] 的 +0x08=1，其余 23 项 +0x08=0（语义 ○）
+>> 读者 0x97E190：key=plan+0x14 扫 24 条 stride 0x2C（09o §8）
+
+## 4. map 24B @file 0x20BADC8 → preset（0x97A470 解码）
+map[ 0]=0x06 -> handler off 6 -> preset 0
+map[ 1]=0x08 -> handler off 8 -> preset 1
+map[ 2]=0x0B -> handler off 11 -> preset 4
+map[ 3]=0x0E -> handler off 14 -> preset 6
+map[ 4]=0x11 -> handler off 17 -> preset 8
+map[ 5]=0x14 -> handler off 20 -> preset 9
+map[ 6]=0x17 -> handler off 23 -> preset 13
+map[ 7]=0x1A -> handler off 26 -> preset 19
+map[ 8]=0x1D -> handler off 29 -> preset 20
+map[ 9]=0x20 -> handler off 32 -> preset 15
+map[10]=0x23 -> handler off 35 -> preset 2
+map[11]=0x23 -> handler off 35 -> preset 2
+map[12]=0x26 -> handler off 38 -> preset 5
+map[13]=0x26 -> handler off 38 -> preset 5
+map[14]=0x00 -> handler off 0 -> preset 7
+map[15]=0x14 -> handler off 20 -> preset 9
+map[16]=0x14 -> handler off 20 -> preset 9
+map[17]=0x14 -> handler off 20 -> preset 9
+map[18]=0x1A -> handler off 26 -> preset 19
+map[19]=0x1D -> handler off 29 -> preset 20
+map[20]=0x1D -> handler off 29 -> preset 20
+map[21]=0x1D -> handler off 29 -> preset 20
+map[22]=0x1D -> handler off 29 -> preset 20
+map[23]=0x03 -> handler off 3 -> preset 25
+>> 0x97A470: cmp w0,#0x17 → id>23 返回 0xFFFF（cap=24）
+
+## 5. ims 描述符数组 26x16B @file 0x1DB9CB0（新）
+imsdesc[ 0] count=  1 flag4=0 ptr=0x11E7ED448 file=0x1DB7448
+imsdesc[ 1] count= 20 flag4=0 ptr=0x11E7ED450 file=0x1DB7450
+imsdesc[ 2] count=  1 flag4=0 ptr=0x11E7ED4A0 file=0x1DB74A0
+imsdesc[ 3] count=  3 flag4=0 ptr=0x11E7ED4A8 file=0x1DB74A8
+imsdesc[ 4] count=  6 flag4=0 ptr=0x11E7ED4B8 file=0x1DB74B8
+imsdesc[ 5] count=  1 flag4=0 ptr=0x11E7ED4D0 file=0x1DB74D0
+imsdesc[ 6] count=  3 flag4=0 ptr=0x11E7ED4D8 file=0x1DB74D8
+imsdesc[ 7] count=  1 flag4=0 ptr=0x11E7ED4E8 file=0x1DB74E8
+imsdesc[ 8] count=  3 flag4=0 ptr=0x11E7ED4F0 file=0x1DB74F0
+imsdesc[ 9] count=181 flag4=0 ptr=0x11E7ED500 file=0x1DB7500
+imsdesc[10] count=181 flag4=0 ptr=0x11E7ED7D8 file=0x1DB77D8
+imsdesc[11] count=181 flag4=0 ptr=0x11E7EDAB0 file=0x1DB7AB0
+imsdesc[12] count=181 flag4=0 ptr=0x11E7EDD88 file=0x1DB7D88
+imsdesc[13] count=181 flag4=0 ptr=0x11E7EE060 file=0x1DB8060
+imsdesc[14] count=181 flag4=0 ptr=0x11E7EE338 file=0x1DB8338
+imsdesc[15] count=181 flag4=0 ptr=0x11E7EE610 file=0x1DB8610
+imsdesc[16] count=181 flag4=0 ptr=0x11E7EE8E8 file=0x1DB88E8
+imsdesc[17] count=181 flag4=0 ptr=0x11E7EEBC0 file=0x1DB8BC0
+imsdesc[18] count=181 flag4=0 ptr=0x11E7EEE98 file=0x1DB8E98
+imsdesc[19] count=130 flag4=0 ptr=0x11E7EF170 file=0x1DB9170
+imsdesc[20] count=181 flag4=0 ptr=0x11E7EF378 file=0x1DB9378
+imsdesc[21] count=181 flag4=0 ptr=0x11E7EF650 file=0x1DB9650
+imsdesc[22] count=181 flag4=0 ptr=0x11E7EF928 file=0x1DB9928
+imsdesc[23] count=  1 flag4=0 ptr=0x11E7EFC00 file=0x1DB9C00
+imsdesc[24] count=  3 flag4=0 ptr=0x11E7EFC08 file=0x1DB9C08
+imsdesc[25] count=  1 flag4=0 ptr=0x11E7EFC18 file=0x1DB9C18
+>> 26 项 = 9 项头组(1/20/1/3/6/1/3/1/3) + 14 项主表(13x181+1x130) + 3 项尾组(1/3/1)；主表 count 之和 = 13*181+130 = 2483
+
+## 6. T0..T4 五表
+T0 u32[96] @0x209E810；引用集 = [1, 4, 5, 6, 7, 11, 12, 13, 15, 16, 18, 19, 20, 22, 23]
+T0 零引用 SDM = [0, 2, 3, 8, 9, 10, 14, 17, 21]
+eSM=42 T0=18 T1=0x40000005 T2=0xFFFF T3=5994 T4=60
+eSM=43 T0=18 T1=0x40000006 T2=0xFFFF T3=5000 T4=50
+eSM=44 T0=18 T1=0x40000008 T2=0xFFFF T3=4795 T4=48
+eSM=45 T0=18 T1=0x40000008 T2=0xFFFF T3=4800 T4=48
+eSM=46 T0= 7 T1=0x1000000E T2=0xFFFF T3=5994 T4=60
+eSM=47 T0= 7 T1=0x1000000F T2=0xFFFF T3=5000 T4=50
+eSM=48 T0= 7 T1=0x10000011 T2=0xFFFF T3=4795 T4=48
+eSM=49 T0= 7 T1=0x10000010 T2=0xFFFF T3=4800 T4=48
+eSM=30 T0=13 T1=0x4000000A T2=0xFFFF T3=5994 T4=60
+eSM=66 T0=13 T1=0x4000001C T2=0xFFFF T3=5994 T4=60
+eSM=80 T0=19 T1=0x40000022 T2=0xFFFF T3=65535 T4=65535
+eSM=81 T0=20 T1=0x40000021 T2=0xFFFF T3=65535 T4=65535
+eSM=52 T0=65535 T1=0x0000FFFF T2=0xFFFF T3=65535 T4=65535
+T0[42]=18（FULL60 MOV 行） T0[46]=7（FULL60 MP4 行） T0[30..33]=(13, 13, 13, 13) T0[66..69]=(13, 13, 13, 13)
+
+## 7. PD 生产者链（app 侧，逐指令）
+0xA13770   file=0xA13C94  ldp w5,w6,[x19,#0x24]
+0xA13770   file=0xA13900  cbz w5 -> 0x13C94（+0x24 回退源）
+0xA13770   file=0xA1396C  align Hstart 到 IntervalH（udiv+madd）
+0xA13770   file=0xA1399C  align Vstart 到 IntervalV（udiv+madd）
+0xA13770   file=0xA13E4C  IntervalH error log line 0x755
+0xA13770   file=0xA13C4C  IntervalV[0]/[1] error log line 0x75D
+0xA1DE20   file=0xA1DEB0  checks request+0xC bit0 / +0x18 <= 0x40
+0xA1DE20   file=0xA1E020  tail b 0xA13770 (w1!=2)
+0xA1DE20   file=0xA1E0D0  bl 0xA13770 (w1==2)
+0x8A5B80   file=0x8A5C00  tail b 0xA1DE20 (memcpy 0x2C @GOT+0xD40)
+0x8A5D50   file=0x8A5DD0  tail b 0xA1E1F0（第二类 area）
+0xA9FD50   file=0xA9FDDC  udiv/msub/lsr/lsl/orr（64-bit PD pattern 旋转）
+0x5CC650   file=0x5CC67C  strb begin_in+0xB64
+0x5CC650   file=0x5CC688  strb shadow+0x998
+0x205808   file=0x205808  ldrh w0,[x20,#0xBDA] → bl 0x5CC650
+0x204DF8   file=0x204DF8  b.eq 0x205808（事件 0x5E）
+0x1589B0   file=0x1589B0  getter: ldrh [GOT 0x1589C0 → 0x10FA3A1AA]
+>> 四个 PD 生产者函数内无 0x16000000..0x16010000 立即数（逐指令扫描）；实际寄存器写不在 app 内
+>> 四个函数都 BL/PLT 0x8DC（0x10F94ED80 外部模块）——app 只构造 DRAM 参数块
+
+## 8. AFPB/STAT.AF/SENTOP.PDW/LDIV
+SENTOP.PDW @0x16000224: 17_ISP 会话=1, 11_会话=1（两次真机会话均=1）
+LDIV +0x00 LDIVTRG      17_ISP=0x3(3)  11_=0x3(3)  
+LDIV +0x04 LDIVPAEN     17_ISP=0x11(17)  11_=0x11(17)  
+LDIV +0x08 LDIVCTL      17_ISP=0x602(1538)  11_=0x602(1538)  
+LDIV +0x0C LDIVIV       17_ISP=0x0(0)  11_=0x0(0)  
+LDIV +0x10 LDIVIHW      17_ISP=0xBEA(3050)  11_=0x7F0(2032)  <<diff
+LDIV +0x60 LDIVOH[0]    17_ISP=0x12(18)  11_=0xA(10)  <<diff
+LDIV +0x64 LDIVOH[1]    17_ISP=0xBE2(3042)  11_=0x7EC(2028)  <<diff
+LDIV +0x68 LDIVOH[2]    17_ISP=0x0(0)  11_=0x0(0)  
+LDIV +0x70 LDIVOH[4]    17_ISP=0xBE2(3042)  11_=0x7EC(2028)  <<diff
+LDIV +0x74 LDIVOH[5]    17_ISP=0x12(18)  11_=0xA(10)  <<diff
+LDIV +0x78 LDIVOH[6]    17_ISP=0x12(18)  11_=0xA(10)  <<diff
+LDIV +0x80 LDIVOHW[0]   17_ISP=0xBBC(3004)  11_=0x7D8(2008)  <<diff
+LDIV +0x84 LDIVOHW[1]   17_ISP=0x4(4)  11_=0x4(4)  
+LDIV +0x90 LDIVOHW[4]   17_ISP=0xA(10)  11_=0x6(6)  <<diff
+LDIV +0x94 LDIVOHW[5]   17_ISP=0xBBC(3004)  11_=0x7D8(2008)  <<diff
+LDIV +0x98 LDIVOHW[6]   17_ISP=0xBBC(3004)  11_=0x7D8(2008)  <<diff
+LDIV +0xA0 LDIVOVW      17_ISP=0x804(2052)  11_=0x560(1376)  <<diff
+LDIV +0xB4 LDIVOH2      17_ISP=0x1(1)  11_=0x1(1)  
+>> LDIVIHW 0xBEA=3050 vs 0x7F0=2032；LDIVOH[1] 0xBE2=3042 vs 0x7EC=2028；LDIVOHW[0] 0xBBC=3004 vs 0x7D8=2008；LDIVOVW 0x804=2052 vs 0x560=1376
+>> 3042=SDM7/18 族 H_win（h=2）；2028=SDM4/5/15..17 族 H_win（h=3）；2052=2026+26=SDM7 V_win+V_start；1376=1352+24=SDM5 V_win+V_start
+>> AFPB(0x1600E800) / STAT.AF(0x16022004/0x16024004) 都不在 17_ISP 16 页(0x16000000-0x16003FFF) 与 11_ 页清单内 ⇒ 真机值 ○；名字表 ◆
+寄存器字典：AFPB 行=24（4ch×6）；STAT.AF 行=1026（2×513）
+
+## 9. AF 光圈门 0x374450 / 建区资格 0x388100 / 779 / AF Info
+F 值表 0x14F4DF0 28xu16 = (100, 110, 120, 140, 160, 180, 200, 220, 250, 280, 320, 350, 400, 450, 500, 560, 630, 710, 800, 900, 1000, 1100, 1300, 1400, 1600, 1800, 2000, 2200)
+门内：0x374490 mov w5,#0xC0C1 + movk 0xC0C0（magic 0xC0C0C0C1）；0x374498 umull；0x37449C lsr #0x26（/85）
+PD 资格 0x388100：0x388114 bl 0x374450 → str w0,[status+0x9C]；0x38811C cbz → return 1；0x388180 mov w9,#0x29(41)；0x3881AC sub #0x13(19)；0x3881E0 add #9 / add #0x14(20)；0x3881E8 madd row*41+col；0x3881EC ldrb [x21+idx]（779B 覆盖图）
+779 = 41*19 = 779
+PD 快照 0x37DC50：memcpy 0x30D8 → status+0xB0；memcpy 0x30B(779) → status+0x3188；+0xA8←u16 ctx+0xDF84；+0xAC←u32 ctx+8
+帧环 0x38A620/0x37DE40：槽 0x96B8B、16 槽、索引=帧号&0xF
+AF Info dump 文件数=123，唯一内容=3
+  sha=0f2123b9330c910d len=4936 nTLV=13 end=4936 PDAF=0 PDAFFrameNum=10513 PDAFFrameNonZero=0
+  sha=e89b3dde632e83b6 len=4936 nTLV=13 end=4936 PDAF=0 PDAFFrameNum=10513 PDAFFrameNonZero=0
+  sha=ed4638b2ad02b20b len=4936 nTLV=13 end=4936 PDAF=0 PDAFFrameNum=10513 PDAFFrameNonZero=0
+>> 4936 = 13*8 + 4832；13 条 TLV 顺序/长度固定；APS-C 与 FF 的唯一内容集合完全相同 ⇒ PTP AF Info 对 PD 不可判
+
+## 10. eep AF 阈值（静态 vs 真机活值）
+静态 V2.7 eep（交付包 35_V-Log 内） size=131072 [('0x5c20', 48), ('0x5c22', 800), ('0x5c24', 20), ('0x5c26', 800), ('0x5c2a', 2000), ('0x5c2e', 80), ('0x5c30', -60), ('0x5c40', 1800), ('0x5c42', 1835), ('0x5c46', 0), ('0x5c7e', 1800)]
+静态 V2.7 eep（work 解包） size=131072 [('0x5c20', 48), ('0x5c22', 800), ('0x5c24', 20), ('0x5c26', 800), ('0x5c2a', 2000), ('0x5c2e', 80), ('0x5c30', -60), ('0x5c40', 1800), ('0x5c42', 1835), ('0x5c46', 0), ('0x5c7e', 1800)]
+真机 af_thresholds.txt: 文件 390B / UTF-16 文本 / 96B 十六进制载荷
+  载荷 u16: ['0x708', '0x3232', '0x7d0', '0x6414', '0x50', '0xffc4', '0x56d', '0x50', '0x519', '0x50a', '0x64', '0x5014', '0x2850', '0x708', '0x72b', '0x2120', '0x0', '0x3d5', '0x3d5', '0x1907', '0x101', '0x6496', '0x1907', '0x101', '0x6496', '0x1709', '0x1709', '0x7fff', '0x0', '0x1f4', '0x5dc', '0x9c4', '0x20', '0x20', '0x20', '0x1e', '0x5', '0x6496', '0x44c', '0x0', '0x0', '0x0', '0x0', '0x0', '0x708', '0x5', '0x3', '0x40']
+  包含 0x0708 次数=3，0x0320 次数=0，0x072B 次数=1
+>> 静态 0x5C26=800(0x0320)；真机活值出现 0x0708=1800 且无 0x0320 ⇒ 静态默认 ≠ 本机活值（呼应 453 E19/E48）
+
+## 11. AE/AWB/镜头表
+AE ISO 表 0x14F3E30 52x8B：首=(2, -256, 50) 末=(80, 2816, 204800)
+AWB 描述符 0x1CB8398 27x0x18B：首=(1800, 36408889, 4555473664, 4555473666) 末=(11500, 5698783, 4555473768, 4555473770)
+lens string vReadDefocusData             at 0x1E23F91
+lens string vReadFocusLimitPulseData     at 0x1E240B9
+lens string vReadFkDefocusPerStepData    at 0x1E24069
+

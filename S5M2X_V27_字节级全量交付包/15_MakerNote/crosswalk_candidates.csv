@@ -1,0 +1,18 @@
+cameraifd_tag,exiftool_name,candidate_makernote_or_exif,basis,confidence
+0x1001,MultishotOn,0x0026,MakerNote 0x0026=ASCII 0423，语义未定,○
+0x1100,FocusStepNear,0x0021,0x0021 是 24584 B AF 数组，候选但未证,◇
+0x1101,FocusStepCount,0x0021,同上,◇
+0x1105,ZoomPosition,,MakerNote 无明确 zoom 字符串/标量,○
+0x1200,LensAttached,,无直接 tag,○
+0x1201,LensTypeMake,,MakerNote type=2 无镜头字符串,○
+0x1202,LensTypeModel,,MakerNote type=2 无镜头字符串,○
+0x1203,FocalLengthIn35mmFormat,Exif 0xA405,标准 Exif，不在 MakerNote,◆
+0x1301,ApertureValue,Exif 0x829D,标准 Exif，不在 MakerNote,◆
+0x1302,ShutterSpeedValue,Exif 0x829A,标准 Exif，不在 MakerNote,◆
+0x1303,SensitivityValue,Exif 0x8827,标准 Exif，不在 MakerNote,◆
+0x1412,FacesDetected,0x0021,AF 数组候选，未证,◇
+0x3300,WhiteBalanceSet,0x0025/0x0026,0x0025 全 0、0x0026=0423，候选弱,○
+0x3420,WB_RedLevelAuto,0x0025,0x0025 16B 全 0，候选弱,○
+0x3421,WB_BlueLevelAuto,0x0025,同上,○
+0x3501,Orientation,IFD0 0x0112,标准 IFD0，不在 MakerNote,◆
+0x3600,WhiteBalanceDetected,0x0026,候选弱,○

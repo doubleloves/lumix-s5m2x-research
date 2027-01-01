@@ -1,0 +1,86 @@
+rid,module,offset,topic
+NREEP-0040,eep_fix,0xea68,0xEA68–0xEB40 216B 残块首址
+NREEP-0040,eep_fix,0xeb40,残块末址/3DNR 普通套起点
+NREEP-0092,eep_fix,0xea68,同 NREEP-0040 残块
+NREEP-0088,eep_fix,0xfd60,V-Log 3DNR 套起点（BLDOF4=255）
+NREEP-0088,eep_fix,0xeb40,普通 3DNR 套（BLDOF 斜坡）
+NREEP-0088,eep_fix,0x10d20,第三套（HLG 族）3DNR
+NREEP-0088,app,0x7f76a0,3DNR builder #1（读 ctx[0xA74]/[9]/[0x1FA]）
+NREEP-0088,app,0x7faba0,3DNR builder #2（每模式常量写 dest+0xAB）
+NREEP-0088,reg,0x162c0470,TDNR.BLDOF[0] 硬件寄存器
+NREEP-0088,reg,0x162c0490,TDNR.BLDBD 硬件寄存器
+VLOG-0113,report,0,17-video-live 三段样片（均非 V-Log）
+VLOG-0113,report,0,09f-io 0 处 V-Log 命中
+VLOG-0139,app,0x824740,V-Log 分支入口（style&~8==7）
+VLOG-0139,app,0x82475c,+0x13E0=2 / +0x14CC=0 / +0x14DC=1023 写点
+VLOG-0139,app,0x824794,+0x13E4=0x80 写点
+VLOG-0139,app,0x8256ac,+0x1660/+0x1662=0x400 写点（分支外）
+VLOG-0139,reg,0x163013e0,R2Y MCK0G4[4]（同偏移名）
+VLOG-0139,reg,0x163014cc,R2Y MCK0I3[4]（同偏移名）
+VLOG-0139,reg,0x163014dc,R2Y MCK0I4[3]（同偏移名）
+VLOG-0139,app,0x10a24ac,MC setter 写 x0+0x13E0（源 x1+0x2ba）
+VLOG-0139,app,0x10a2b48,MC setter 写 x0+0x14CC（源 x1+0x35c）
+VLOG-0139,app,0x10a2bfc,MC setter 写 x0+0x14DC（源 x1+0x36c）
+VLOG-0139,app,0xe892d0,"R2Y MMIO 调试读点（读 [x19,#0x13E0] 并标 0x163013E0）"
+VLOG-0140,app,0x81ea20,"R2Y A/C 曲线载入器（w3=0→A, w3=1→C）"
+VLOG-0140,app,0x81fe60,默认填充（调 0x81EA20 两次，写 out+0x53/+0xD3）
+VLOG-0140,app,0x81f650,描述符槽 A（0x1E90C88）
+VLOG-0140,app,0x81f658,描述符槽 B（未定位调用者）
+VLOG-0140,app,0x81f660,描述符槽 C（0x1E90CD8）
+VLOG-0140,app,0x820068,A 曲线调用 w3=0
+VLOG-0140,app,0x820080,C 曲线调用 w3=1
+VLOG-0140,app,0x820318,ctx[0]≠0 分支（仍以 w3=0/1 成对调 A/C）
+VLOG-0140,app,0x820930,主构建器（25 池+4 池）
+VLOG-0140,app,0x823df0,第二构建器（MC/其它块）
+VLOG-0140,app,0x81cf10,IQ 下发核心（13 子块）
+VLOG-0140,eep_fix,0x12c40,49 张 R2Y 增益表区起点
+VLOG-0140,eep_fix,0x14b94,49 张 R2Y 增益表区末址
+VLOG-0142,app,0x7f76e4,ctx[0xA74] 模式分发
+VLOG-0142,eep_fix,0xfd60,V-Log 3DNR 表区
+VLOG-0142,eep_fix,0xeb40,普通 3DNR 表区
+VLOG-0142,eep_fix,0x10d20,第三套 3DNR 表区
+VLOG-0143,app,0x801c34,"reader tst mode,#0xfffffff7"
+VLOG-0143,app,0x81fe90,"0x81FE60 tst mode,#0xfffffff7"
+VLOG-0143,app,0x820030,mode 0/8 分支 A/C 曲线块
+VLOG-0148,app,0x801c10,CNR reader 入口
+VLOG-0148,app,0x801c2c,读 ctx[0x1FA]
+VLOG-0148,app,0x801c30,读 ctx[0xA74]
+VLOG-0148,app,0x801c34,reader mode 分流
+VLOG-0148,eep_fix,0xc800,普通 CNR 4KB 表
+VLOG-0148,eep_fix,0xd800,V-Log CNR 4KB 表
+WGT-0001,app,0x827d60,R2Y apply 调度
+WGT-0001,app,0x8037b0,R2Y apply 上层
+WGT-0001,app,0x10afc1c,TOP.FGRCTL bit0 写者（+0x14）
+WGT-0001,app,0x10afc70,TOP.SECCTL bit0 写者（+0x18）
+WGT-0001,app,0x10afd10,AKICK.AKSR bit0 写者（+0x8000，非 CNTL）
+WGT-0001,reg,0x16300000,R2Y TOP.CNTL
+WNRC-0013,app,0x8114f0,WNR/ELF builder
+WNRC-0013,app,0x811820,"add x20,x28,#0x768（WNR 块）"
+WNRC-0013,app,0x803a20,槽 dispatcher（builder2 dest=槽+0x6638）
+WNRC-0017,app,0x1080170,B2B+0x81C ELF.RBKSEL 真直写
+WNRC-0017,app,0x107f320,B2B+0x0 B2BTOP.SR 真直写
+WNRC-0017,app,0x108366c,B2B+0x0 B2BTOP.SR 真直写
+WNRC-0017,app,0x107f0ec,B2B+0x4 CLKSTP 真直写
+WNRC-0017,app,0x107f3f4,B2B+0x8 B2BTOPCTL1 真直写
+WNRC-0017,app,0x107f450,B2B+0x10 B2BDWCTL 真直写
+WNRC-0017,app,0x108364c,B2B+0x24 VHDINTFLG 真直写
+WNRC-0017,app,0x9f68c4,B2B+0x88 B2BTOPBNRCTL 真直写
+WNRC-0017,app,0x107f1ac,B2B+0x88 B2BTOPBNRCTL 真直写
+WNRC-0017,app,0x107f280,B2B+0x44 B2BTOPCTL3 真直写
+WNRC-0017,app,0x107f88c,B2B+0x60 真直写
+WNRC-0017,app,0x107f8c4,B2B+0x64 真直写
+WNRC-0017,app,0x107ef8c,B2B+0xCE0 真直写
+WNRC-0030,app,0x808fd0,WNR 候选消费者3
+WNRC-0030,app,0x8114f0,WNR builder
+WNRC-0030,app,0x811820,dest+0x768 写点
+WNRC-0030,eep_fix,0x125d0,WNR 辅助块（+0x7C..+0x9C 源）
+WNRC-0030,eep_fix,0x13e68,全局因子斜坡第11项
+WNRC-0032,app,0x8114f0,WNR builder
+WNRC-0032,app,0x1080170,app B2B ELF.RBKSEL 真直写
+WNRC-0032,app,0x107f320,app B2BTOP.SR 真直写
+WNRC-0032,app,0x107f0ec,app B2B CLKSTP 真直写
+WNRC-0032,app,0x108364c,app B2B VHDINTFLG 真直写
+WNRC-0032,app,0x107f3f4,app B2B B2BTOPCTL1 真直写
+WNRC-0032,app,0x107f450,app B2B B2BDWCTL 真直写
+WNRC-0032,app,0x9f68c4,app B2BTOPBNRCTL 真直写
+WNRC-0032,app,0x107ef8c,app B2B+0xCE0 真直写

@@ -1,0 +1,90 @@
+== 48_RTOS消费未决 离线复算/自检 ==
+app=36160000 B sha16=75a4946f2b762f0b | rtos=1726976 B sha16=d5560d157761dd32 | eep_fix=131072 B sha16=43a58802a3a37536
+[PASS] eep_fix 大小 131072 B
+[PASS] eep+0xEA68 首 8×u16=(4,1,0,14,0,14,0,57344)
+[PASS] eep+0xEA68 首值 u16=4
+[PASS] rid.csv 五列
+[PASS] rid.csv 覆盖 7 RID  n=7
+[PASS] result 合法  分布={'吻合': 0, '限定': 0, '差异': 0, '未决': 7}
+[PASS] detail/source 非空
+[PASS] targets.csv 四列且非空  n=62
+[PASS] targets.csv RID 覆盖 7
+RTOS eep_fix 绝对指针：645 处，8B 对齐=645，不同目标=592
+[PASS] RTOS eep_fix 指针 645 处且全部 8B 对齐  n=645
+[PASS] RTOS 目标四区指针 0/0/0/0  {'EA68': 0, '3DNR': 0, 'R2Y': 0, 'R6': 0}
+[PASS] RTOS 指针簇 0x600E..0x6F3E = 28  got=28
+[PASS] RTOS 指针簇 0x14C60..0x14EF2 = 2  got=2
+[PASS] RTOS 指针簇 0x15184..0x15E5E = 6  got=6
+[PASS] RTOS 指针簇 0x160F0..0x16B38 = 5  got=5
+[PASS] RTOS 指针簇 0x1A000..0x1AEF0 = 580  got=580
+[PASS] RTOS 指针簇 0x1B820..0x1B874 = 22  got=22
+[PASS] RTOS 指针簇 0x1C800 = 2  got=2
+[PASS] RTOS 0x1A000–0x1BC00 计数 602
+[PASS] RTOS 0x14C60–0x16B38 计数 12
+app 8B 对齐 eep_fix 指针分区：{'EA68': 0, '3DNR': 1321, 'R2Y': 621, 'R6': 0}
+[PASS] app 目标四区 0/1321/621/0  {'EA68': 0, '3DNR': 1321, 'R2Y': 621, 'R6': 0}
+[PASS] 07_postboot1_r.bin 目标四区=0  {'EA68': 0, '3DNR': 0, 'R2Y': 0, 'R6': 0}
+[PASS] postboot1 含 eep+0x1E000（R5，非 R6）
+[PASS] 09_postboot3_r.bin 目标四区=0  {'EA68': 0, '3DNR': 0, 'R2Y': 0, 'R6': 0}
+[PASS] 11_postboot5_r.bin 目标四区=0  {'EA68': 0, '3DNR': 0, 'R2Y': 0, 'R6': 0}
+rootfs0+rootfs1 普通文件数=707 合计=61759178 B
+[PASS] rootfs 文件数 707  n=707
+[PASS] rootfs+组件+kernel 无 eep_fix EA68 绝对 u64  hits=0
+[PASS] rootfs+组件+kernel 无 eep_fix R6 绝对 u64  hits=0
+[PASS] R6 代表切片仅 eep_fix 命中  hits=['18_eep_fix.bin']
+[PASS] app eep_ow_a R6 偏移区指针 10 处且地址/目标吻合  n=10
+[PASS] eep_ow_a/eep_ow_b/eep_adj 的 R6 区与 eep_fix 不同布局
+[PASS] eep_ow_a+0x1F0C0..+0x1F100 静态为 0
+[PASS] 0x808CD8 bl 0x818EC0（SRO 读取链）  8490688
+[PASS] EA68 分步取址锚点 0x819b04: ldr x0, [sp, #0x60]
+[PASS] EA68 分步取址锚点 0x819b08: ldr x0, [x0, #0xea0]
+[PASS] EA68 分步取址锚点 0x819b0c: add x0, x0, #0xe, lsl #12
+[PASS] EA68 分步取址锚点 0x819b30: ldrh w1, [x0, #0xa68]
+[PASS] EA68 分步取址锚点 0x819b34: str w1, [x21, #0xb8]
+[PASS] eep+0xE000+0xA68 的 u16=4
+[PASS] R2Y dump 描述符：0x16300000↔"IO_R2Y[0].F_R2Y.CNTL"
+[PASS] R2Y dump 描述符 +0x14/+0x18
+[PASS] TOP.CNTL 索引写者锚点 0x109d2a0: str wzr, [x2, x1]
+[PASS] TOP.CNTL 索引写者锚点 0x10b13a4: ldr w1, [x0, x19]
+[PASS] TOP.CNTL 索引写者锚点 0x10b13ac: bfi w1, w2, #8, #2
+[PASS] TOP.CNTL 索引写者锚点 0x10b13b0: str w1, [x0, x19]
+[PASS] TOP.CNTL 索引写者锚点 0x10b1438: ldr w1, [x2, x0]
+[PASS] TOP.CNTL 索引写者锚点 0x10b143c: and w1, w1, #0xfffffcff
+[PASS] TOP.CNTL 索引写者锚点 0x10b1440: str w1, [x2, x0]
+[PASS] RTOS 对齐 4B 无 0x16300000
+[PASS] CE LTM 调用 0xa3e394 → 0x107af00（mov w1, #0）  bl=17280768 pre=[('mov', 'w1, #0')]
+[PASS] CE LTM 调用 0xa3e434 → 0x107b170（mov w1, #0）  bl=17281392 pre=[('mov', 'w1, #0')]
+[PASS] CE LTM 调用 0xa3e5f0 → 0x107b170（mov w1, w22）  bl=17281392 pre=[('mov', 'w1, w22')]
+[PASS] CE LTM 调用 0xa3e648 → 0x107af00（mov w1, w26）  bl=17280768 pre=[('mov', 'w1, w26')]
+[PASS] CE LTM 调用 0xa3e714 → 0x107b170（mov w1, #2）  bl=17281392 pre=[('mov', 'w1, #2')]
+[PASS] CE LTM 调用 0xa3e740 → 0x107af00（mov w1, #2）  bl=17280768 pre=[('mov', 'w1, #2')]
+[PASS] LTM 路径约束 0xa3de6c: ldrb w26, [x25, #0x32]
+[PASS] LTM 路径约束 0xa3de70: cmp w26, #1
+[PASS] LTM 路径约束 0xa3de74: b.eq #0x11d47437c
+[PASS] LTM 路径约束 0xa3de7c: ldrb w22, [x25, #0x2c]
+[PASS] LTM 路径约束 0xa3de80: cmp w22, #1
+[PASS] LTM 路径约束 0xa3de84: b.eq #0x11d474428
+[PASS] A/B/C 槽值
+[PASS] R2Y 锚点 0x81ea5c: cbz w3, #0x11d254e74
+[PASS] R2Y 锚点 0x81ee80: ldr x0, [x0, #0x658]
+[PASS] R2Y 锚点 0x81ea6c: ldr x0, [x0, #0x660]
+[PASS] R2Y 锚点 0x81eec0: ldr x0, [x0, #0x650]
+[PASS] R2Y 锚点 0x820068: bl #0x11d254a20
+[PASS] R2Y 锚点 0x820080: bl #0x11d254a20
+[PASS] 成对调用 w3=0/1（0x820058/0x820070）
+后复核对照 ../52_消费链xref/rid.csv（同 RID 当前判定，原表可为多行/多测试）：
+  WGT-0001: 限定 | R2Y TOP.CNTL 写者/语义
+  LTC-0091: 未决 | LTM setter w1 bank 语义
+  R2YTAB-0067: 限定 | R2Y map_B 另一调用者（槽 0x81F658）
+
+后复核对照 ../56_逐项复算/rid.csv（同 RID 当前判定，原表可为多行/多测试）：
+  NREEP-0040: 吻合 | EA68 结构与 SRO 归属
+  NREEP-0088: 未决 | 相邻插值端点和末段斜率
+  NREEP-0092: 差异 | EA68 首值消费函数
+  EET-0066: 限定 | 八机型矩形中心和双边界表协变
+  WGT-0001: 差异 | TOP.CNTL 索引写者与位域
+  LTC-0091: 未决 | LTM 槽顺序与用途
+  R2YTAB-0067: 差异 | map_B 读取点与成对调用
+
+
+结果：全部 PASS

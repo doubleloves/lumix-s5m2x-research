@@ -1,0 +1,521 @@
+rid,test,result,detail,source
+IO7-0001,DTB 大端属性独立解析,限定,NAND 控制器状态 disabled，保留 2 段资源定义。只核 Linux 设备树配置。,work/unpacked/dtb/devicetree.dtb
+IO7-0002,DTB 大端属性独立解析,吻合,两个内存盘窗口为 4 MiB、32.375 MiB，前者末端与后者起点重合。镜像本身只占 3497984、19226624 B。,work/unpacked/dtb/devicetree.dtb
+IO7-0003,DTB 大端属性独立解析,限定,eMMC 节点 disabled，8 位，200 MHz。节点关闭不能证明物理缺件。,work/unpacked/dtb/devicetree.dtb
+IO7-0004,SD 模块表项规模,限定,模块 459896 B，符号表含空项共 883，按非空唯一名计算函数 603，状态总长 816 B。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0006,介质脚本复核,吻合,mediastart 95 B，含 DFS 锁模块名与后台启动 dfs 的语句。,work/unpacked/rootfs0/tree/etc/init.d/mediastart
+IO7-0007,模块依赖清单,限定,4 条设备模块依赖行含同一 DFS 锁模块。不能由依赖关系推出所有 I/O 的串行程度。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/modules.dep
+IO7-0030,头文件常量及结构字宽复算,吻合,每实例上限 65536 个 inode。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0031,头文件常量及结构字宽复算,吻合,路径字段 520 B，名称字段 516 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0032,头文件常量及结构字宽复算,吻合,路径字段 520 B，名称字段 516 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0033,头文件常量及结构字宽复算,吻合,一批最多 44 个名称。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0035,头文件常量及结构字宽复算,吻合,共享区 32768 B 分为 8192+24576 B，另有 4 MiB 缓冲。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0036,头文件常量及结构字宽复算,吻合,枚举 13 项，从 0x2000 顺序至 0x200C。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0037,头文件常量及结构字宽复算,吻合,普通消息头 32 B，联合体 504×4=2016 B，共 2048 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0038,头文件常量及结构字宽复算,吻合,目录消息头 32 B，联合体 6136×4=24544 B，共 24576 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0039,头文件常量及结构字宽复算,吻合,单页记录 4+520+8+3×4=544 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0040,元数据结构复算,差异,"总长 568 B 正确，时间有 6 个 u32，占 [536,560)，类型从 560 开始，原分界 556 提前 4 B。",work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L62–75
+IO7-0041,头文件常量及结构字宽复算,吻合,目录批量体 1072+44×(516+4+4)=24128 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+IO7-0042,DTB 大端属性独立解析,限定,ipcu_unit 为 4 个零字节，按设备树大端 u32 为 0，导出文字的空串显示不宜解释为未设置。,work/unpacked/dtb/devicetree.dtb
+IO7-0043,符号大小与静态位置,限定,sn_ipcufs_probe 长 876 B，位置与符号清单吻合。未由大小推断功能实际执行。,work/unpacked/kernel/kallsyms.csv
+IO7-0044,符号大小与静态位置,限定,ipcufs_transfer 长 716 B，位置与符号清单吻合。未由大小推断功能实际执行。,work/unpacked/kernel/kallsyms.csv
+IO7-0045,符号大小与静态位置,限定,ipcufs_direct_IO 长 1540 B，位置与符号清单吻合。未由大小推断功能实际执行。,work/unpacked/kernel/kallsyms.csv
+STOR-0018,DTB 大端属性独立解析,限定,NAND 控制器状态 disabled，保留 2 段资源定义。只核 Linux 设备树配置。,work/unpacked/dtb/devicetree.dtb
+STOR-0019,DTB 大端属性独立解析,限定,eMMC 节点 disabled，8 位，200 MHz。节点关闭不能证明物理缺件。,work/unpacked/dtb/devicetree.dtb
+STOR-0020,DTB 大端属性独立解析,限定,NOR 的父总线状态 disabled，flash 子节点没有单独的 status，不能据此断言未装配。,work/unpacked/dtb/devicetree.dtb
+IO-0011,实卡卷头快照逐字段与校验和复算,限定,样本满足 exFAT 卷头、簇堆和根目录校验，不能外推所有卡格式。,work/pico/sdcard_head.img
+IO7-0088,两份通道初值复算,限定,两个初值都为 51610，四倍 206440。没有据此认定当前工作频率。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0021,DTB 大端属性独立解析,吻合,两个内存盘窗口为 4 MiB、32.375 MiB，前者末端与后者起点重合。镜像本身只占 3497984、19226624 B。,work/unpacked/dtb/devicetree.dtb
+IO2-0017,实卡卷头快照逐字段与校验和复算,吻合,卷头 512 B，簇 256 KiB，卷标在根目录。,work/pico/sdcard_head.img
+IO2-0018,实卡卷头快照逐字段与校验和复算,吻合,FAT 在 32768 扇区，首 16 项小端复核，10→11。,work/pico/sdcard_head.img
+IO2-0019,实卡卷头快照逐字段与校验和复算,吻合,DCIM 三项各 32 B，名称哈希 0x4032。,work/pico/sdcard_head.img
+IO2-0020,实卡卷头快照逐字段与校验和复算,吻合,簇堆相对卷头 32 MiB。,work/pico/sdcard_head.img
+IO7-0108,实卡卷头快照逐字段与校验和复算,吻合,卷头在捕获 +0，跳转 EB 76 90、EXFAT 标记与 53 个零字节。主备校验均 0xea48d981，每份 128/128。,work/pico/sdcard_head.img
+IO7-0109,实卡卷头快照逐字段与校验和复算,吻合,卷头 +0x40 声明 65536 扇区，即 32 MiB。镜像从卷头开始。,work/pico/sdcard_head.img
+IO7-0110,实卡卷头快照逐字段与校验和复算,吻合,卷长 486866944 扇区 = 232.15625 GiB。65536+950784×512=486866944。仅捕获 48 MiB。,work/pico/sdcard_head.img
+IO7-0111,实卡卷头快照逐字段与校验和复算,吻合,FAT 相对卷头 32768 扇区 = 16 MiB。,work/pico/sdcard_head.img
+IO7-0112,实卡卷头快照逐字段与校验和复算,差异,FAT 长 32768 在 +0x54 占 4 B，份数 1 在 +0x6E 占 1 B。FAT 末端与簇堆相接，无第二份空档。,work/pico/sdcard_head.img
+IO7-0113,实卡卷头快照逐字段与校验和复算,吻合,簇堆从 65536 扇区起。,work/pico/sdcard_head.img
+IO7-0114,实卡卷头快照逐字段与校验和复算,吻合,共 950784 簇，覆盖 237696 MiB。,work/pico/sdcard_head.img
+IO7-0115,实卡卷头快照逐字段与校验和复算,吻合,根簇 4，换算 LBA 66560。,work/pico/sdcard_head.img
+IO7-0116,实卡卷头快照逐字段与校验和复算,差异,仅复核格式修订 +0x68=0x0100。两字段宽 4+2=6 B，原长 8 B 包含后续标志。,work/pico/sdcard_head.img
+IO7-0117,实卡卷头快照逐字段与校验和复算,差异,标志 +0x6A 占 2 B，使用率 +0x70 占 1 B。标志为 0，主备使用率 0/255，主备仅此不同。原长 1 B 不能覆盖两字段。,work/pico/sdcard_head.img
+IO7-0118,实卡卷头快照逐字段与校验和复算,吻合,移位 9/9 → 512 B/扇区、256 KiB/簇，FAT 1 份、介质标记 0x80。,work/pico/sdcard_head.img
+IO7-0119,实卡卷头快照逐字段与校验和复算,吻合,卷尾标记 +0x1FE 的小端 16 位为 0xAA55。,work/pico/sdcard_head.img
+IO7-0120,实卡卷头快照逐字段与校验和复算,吻合,首项 0xFFFFFFF8，1..9 均为全 1，10 指向 11。,work/pico/sdcard_head.img
+IO7-0121,实卡卷头快照逐字段与校验和复算,吻合,位图长 118848 B，共 28 个分配位，簇 2..29。,work/pico/sdcard_head.img
+IO7-0122,实卡卷头快照逐字段与校验和复算,吻合,簇 3 起，5836 B，校验 0xe619d30d。,work/pico/sdcard_head.img
+IO7-0123,实卡卷头快照逐字段与校验和复算,吻合,根目录项 0 为 0x83，卷标 LUMIX，长度 5。,work/pico/sdcard_head.img
+IO7-0124,实卡卷头快照逐字段与校验和复算,吻合,根目录项 1 为 0x81，起始簇 2，118848 B。,work/pico/sdcard_head.img
+IO7-0125,实卡卷头快照逐字段与校验和复算,吻合,根目录项 2 为 0x82，起始簇 3，5836 B，校验 0xe619d30d。,work/pico/sdcard_head.img
+IO7-0126,实卡卷头快照逐字段与校验和复算,吻合,根目录项 3–5 共 96 B，DCIM 簇 5，262144 B，名称哈希 0x4032，项组校验 0xd214。,work/pico/sdcard_head.img
+IO7-0127,目录类型函数手工反编译与实卡六项复算,吻合,264 B 共 66 条指令。0x85 项另取 +4 的 u16，按 0x10 区分目录 0x104 与文件 0x11F。样本 DCIM 为目录。,work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image + work/oss/panasonic/linux-4.19.124/drivers/staging/exfat/exfat_core.c + work/pico/sdcard_head.img
+IO7-0128,实卡卷头快照逐字段与校验和复算,吻合,根目录第 3 项，从 +96 起，类型 0x85，项长 32 B。,work/pico/sdcard_head.img
+IO7-0129,流项标志复核,差异,两个流项分别为 0x01 与 0x03。连续分配由后者区分，NoFatChain 掩码为 0x02，即 bit1。原表写 bit0。,"work/pico/sdcard_head.img + work/oss/panasonic/linux-4.19.124/drivers/staging/exfat/exfat_core.c L365,410,1812"
+IO7-0130,实卡卷头快照逐字段与校验和复算,吻合,根目录第 5 项，从 +160 起，类型 0xc1，项长 32 B。,work/pico/sdcard_head.img
+IO7-0131,卷几何函数手工反编译与快照复算,吻合,224 B 共 56 条指令。单 FAT 时两内部起点相同，堆起点 65536，簇索引上界 950784+2，每簇 8192 个目录项。,work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image + work/oss/panasonic/linux-4.19.124/drivers/staging/exfat/exfat_core.c + work/pico/sdcard_head.img
+IO7-0133,符号大小与静态位置,限定,exfat_fill_super 长 1036 B，位置与符号清单吻合。未由大小推断功能实际执行。,work/unpacked/kernel/kallsyms.csv
+IO7-0134,嵌入配置逐键核对,吻合,EXFAT_FS=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+STOR-0084,嵌入配置逐键核对,吻合,EXFAT_FS=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+STOR-0085,嵌入配置逐键核对,吻合,EXFAT_DISCARD=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+STOR-0086,嵌入配置逐键核对,吻合,EXFAT_DONT_MOUNT_VFAT=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+STOR-0087,实卡卷头快照逐字段与校验和复算,吻合,3+8+109+390+2=512 B。,work/pico/sdcard_head.img
+STOR-0088,实卡卷头快照逐字段与校验和复算,吻合,+0x40 u64=65536。,work/pico/sdcard_head.img
+STOR-0089,实卡卷头快照逐字段与校验和复算,吻合,+0x48 u64=486866944。,work/pico/sdcard_head.img
+STOR-0090,实卡卷头快照逐字段与校验和复算,吻合,+0x50 两个 u32=32768/32768。,work/pico/sdcard_head.img
+STOR-0091,实卡卷头快照逐字段与校验和复算,吻合,+0x58 两个 u32=65536/950784。,work/pico/sdcard_head.img
+STOR-0092,实卡卷头快照逐字段与校验和复算,吻合,仅核根簇 +0x60 的 u32=4。相邻标识字段不导出。,work/pico/sdcard_head.img
+STOR-0093,实卡卷头快照逐字段与校验和复算,吻合,修订 0x100、标志 0，占 2+2 B。,work/pico/sdcard_head.img
+STOR-0094,实卡卷头快照逐字段与校验和复算,吻合,从 +0x6C 连续 5 B 为 9、9、1、128、0。,work/pico/sdcard_head.img
+STOR-0095,实卡卷头快照逐字段与校验和复算,吻合,根目录相邻项间隔 32 B。,work/pico/sdcard_head.img
+STOR-0096,实卡卷头快照逐字段与校验和复算,吻合,根目录第 3 项，从 +96 起，类型 0x85，项长 32 B。,work/pico/sdcard_head.img
+STOR-0097,实卡卷头快照逐字段与校验和复算,吻合,根目录第 4 项，从 +128 起，类型 0xc0，项长 32 B。,work/pico/sdcard_head.img
+STOR-0098,实卡卷头快照逐字段与校验和复算,吻合,根目录第 5 项，从 +160 起，类型 0xc1，项长 32 B。,work/pico/sdcard_head.img
+STOR-0099,实卡卷头快照逐字段与校验和复算,吻合,根目录第 1 项，从 +32 起，类型 0x81，项长 32 B。,work/pico/sdcard_head.img
+STOR-0100,实卡卷头快照逐字段与校验和复算,吻合,根目录第 2 项，从 +64 起，类型 0x82，项长 32 B。,work/pico/sdcard_head.img
+STOR-0101,实卡卷头快照逐字段与校验和复算,吻合,根目录第 0 项，从 +0 起，类型 0x83，项长 32 B。,work/pico/sdcard_head.img
+STOR-0102,卷几何函数手工反编译与快照复算,吻合,224 B 共 56 条指令。单 FAT 时两内部起点相同，堆起点 65536，簇索引上界 950784+2，每簇 8192 个目录项。,work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image + work/oss/panasonic/linux-4.19.124/drivers/staging/exfat/exfat_core.c + work/pico/sdcard_head.img
+STOR-0103,内核符号与两份二进制比对,限定,exfat_fill_super 1036 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0104,目录类型函数手工反编译与实卡六项复算,吻合,264 B 共 66 条指令。0x85 项另取 +4 的 u16，按 0x10 区分目录 0x104 与文件 0x11F。样本 DCIM 为目录。,work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image + work/oss/panasonic/linux-4.19.124/drivers/staging/exfat/exfat_core.c + work/pico/sdcard_head.img
+STOR-0105,内核符号与两份二进制比对,限定,exfat_find_dir_entry 888 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0106,内核符号与两份二进制比对,限定,exfat_alloc_cluster 460 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0107,内核符号与两份二进制比对,限定,exfat_readdir 908 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0108,内核符号与两份二进制比对,限定,exfat_direct_IO 148 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0109,源码选项与初始值,限定,discard 在选项表存在，默认值 0，解析到该选项时为 1。固件支持不等于样本实际启用。,work/oss/panasonic/linux-4.19.124/drivers/staging/exfat/exfat_super.c L3728–3842
+STOR-0157,模块常量按 7 组 u32 对读取,限定,56 B，首列 6 至 0 递减，次列 64 至 1 逐项等于 1 左移首列。位图和分频两种说法仅凭数字不能择一。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0158,模块 u32 初值,吻合,可用位图 0x7F，低七位均为 1。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0159,模块 u32 初值,吻合,初始档位数值 6。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0160,两份通道初值复算,限定,两个初值都为 51610，四倍 206440。没有据此认定当前工作频率。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0216,嵌入配置逐键核对,吻合,IPCU_FS=y、SNI_IPCU=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+STOR-0217,DTB 大端属性独立解析,吻合,ipcufs 设备属性为单元 0、邮箱对 7/6、窗口 4096 B。,work/unpacked/dtb/devicetree.dtb
+STOR-0218,头文件常量及结构字宽复算,吻合,最多 16 个实例。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0219,头文件常量及结构字宽复算,吻合,每实例上限 65536 个 inode。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0220,头文件常量及结构字宽复算,吻合,路径字段 520 B，名称字段 516 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0221,头文件常量及结构字宽复算,吻合,一批最多 44 个名称。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0222,头文件常量及结构字宽复算,吻合,共享区 32768 B 分为 8192+24576 B，另有 4 MiB 缓冲。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0223,头文件常量及结构字宽复算,吻合,枚举 13 项，从 0x2000 顺序至 0x200C。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0224,联合体字段计数,差异,源码为 504×u32，32+504×4=2048 B。原文 1024×u32 加头将为 4128 B。,work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L166–189
+STOR-0225,头文件常量及结构字宽复算,吻合,目录消息头 32 B，联合体 6136×4=24544 B，共 24576 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0226,头文件常量及结构字宽复算,吻合,批量页记录 520+8+64×8+64×4+4=1300 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0227,头文件常量及结构字宽复算,吻合,单页记录 4+520+8+3×4=544 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0228,头文件常量及结构字宽复算,吻合,元数据记录 4+520+4+8+8×4=568 B。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+STOR-0230,内核符号与两份二进制比对,限定,ipcufs_mount 1088 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0231,内核符号与两份二进制比对,限定,ipcufs_transfer 716 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0232,内核符号与两份二进制比对,限定,ipcufs_readdir 1088 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0233,内核符号与两份二进制比对,限定,ipcufs_lookup 504 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0234,内核符号与两份二进制比对,限定,ipcufs_direct_IO 1540 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0235,内核符号与两份二进制比对,限定,sn_ipcufs_probe 876 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0237,脚本逐字节计数,限定,49 个脚本中含 ipcufs 字面量的有 0 个，仅限脚本层。,work/unpacked/rootfs0/tree/etc/init.d/
+STOR-0238,DTB 大端属性独立解析,吻合,USB 子系统起点 0x1BA60000，长度 128 KiB，复位编号 8、9。,work/unpacked/dtb/devicetree.dtb
+STOR-0239,DTB 大端属性独立解析,吻合,DWC3 起点 0x19880000，长度 64 KiB，SPI 编号 185，默认 peripheral。,work/unpacked/dtb/devicetree.dtb
+STOR-0240,主机脚本读序,吻合,USB 主机脚本先有一个设备特例，再加载 xHCI 平台控制器，再选择主机角色，仅是脚本顺序。,work/unpacked/rootfs0/tree/etc/init.d/usbhoststart L7–16
+STOR-0242,主机脚本读序,吻合,USB 主机脚本先有一个设备特例，再加载 xHCI 平台控制器，再选择主机角色，仅是脚本顺序。,work/unpacked/rootfs0/tree/etc/init.d/usbhoststart L7–16
+STOR-0246,嵌入配置逐键核对,吻合,USB_UAS=y、USB_STORAGE=y、USB_XHCI_HCD=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+STOR-0247,内核符号与两份二进制比对,限定,uas_probe 920 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0248,内核符号与两份二进制比对,限定,usb_stor_probe1 1064 B，ELF 的文件偏移比 Image 多 4096 B，内容相同。仅核符号范围。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/vmlinux.elf + work/unpacked/kernel/Image
+STOR-0253,历史主机描述记录逐字段解析,限定,512 B 批量端点与 HS 相符。该记录只涉及设备侧 PTP，不支持外置 SSD 读速上限的结论。,work/ptp/usb_descriptors.txt
+IO3-0001,DTB 与 GPL 硬件配置核对,吻合,CTRL_CFG0 相对偏移 +0x10，位 17..14，宽 4。仅源码定义。,"work/unpacked/dtb/devicetree.dtb + work/oss/panasonic/linux-4.19.124/drivers/usb/dwc3/dwc3-milbeaut.c L41–61,99–121"
+IO3-0002,DTB 与 GPL 硬件配置核对,吻合,PHY_CFG0 相对偏移 +0x18，位 10、6、5、4、3、1、0。仅源码定义。,"work/unpacked/dtb/devicetree.dtb + work/oss/panasonic/linux-4.19.124/drivers/usb/dwc3/dwc3-milbeaut.c L41–61,99–121"
+IO3-0003,DTB 与 GPL 硬件配置核对,吻合,MPLLA_CFG0 相对偏移 +0x20，位 30..15，带宽字段缺省 31。仅源码定义。,"work/unpacked/dtb/devicetree.dtb + work/oss/panasonic/linux-4.19.124/drivers/usb/dwc3/dwc3-milbeaut.c L41–61,99–121"
+IO3-0004,DTB 与 GPL 硬件配置核对,吻合,MPLLA_CFG1 相对偏移 +0x28，位 16..9，倍频缺省 52。仅源码定义。,"work/unpacked/dtb/devicetree.dtb + work/oss/panasonic/linux-4.19.124/drivers/usb/dwc3/dwc3-milbeaut.c L41–61,99–121"
+IO3-0005,DTB 与 GPL 硬件配置核对,吻合,PHY_CFG1 相对偏移 +0x38，位 27 与位 22..18，参考值 17。仅源码定义。,"work/unpacked/dtb/devicetree.dtb + work/oss/panasonic/linux-4.19.124/drivers/usb/dwc3/dwc3-milbeaut.c L41–61,99–121"
+IO3-0006,DTB 大端属性独立解析,吻合,DWC3 起点 0x19880000，长度 64 KiB，SPI 编号 185，默认 peripheral。,work/unpacked/dtb/devicetree.dtb
+IO3-0007,DTB 大端属性独立解析,吻合,USB 子系统起点 0x1BA60000，长度 128 KiB，复位编号 8、9。,work/unpacked/dtb/devicetree.dtb
+IO6-0001,ELF64 起始字段复查,限定,文件头 e_entry 对应文件偏移 0x1BCC。原标 0x1B30 不能按此字段解释，若指主函数需另证。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO7-0135,独立 MSC 模板源码核算,限定,缺省 04DA:2834，USB 2.0、EP0 64 B、单配置。SS 分支改为 0x0310、EP0 编码 9。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74–108,142–301,614–628,1206–1210"
+IO7-0136,独立 MSC 模板源码核算,差异,默认自供电 0xC0/0。充电分支 HS 0xFA×2=500 mA，SS 0x70×8=896 mA，原 224 mA 误用 HS 单位。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74–108,142–301,614–628,1206–1210"
+IO7-0137,独立 MSC 模板源码核算,吻合,MSC 类别 08/06/50，2 条批量端点。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74–108,142–301,614–628,1206–1210"
+IO7-0138,独立 MSC 模板源码核算,吻合,FS 批量 64/64 B，间隔 0/0。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74–108,142–301,614–628,1206–1210"
+IO7-0139,独立 MSC 模板源码核算,吻合,HS 批量 512/512 B，间隔 0/1。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74–108,142–301,614–628,1206–1210"
+IO7-0140,独立 MSC 模板源码核算,吻合,SS 批量 1024/1024 B，各有伴随描述符。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74–108,142–301,614–628,1206–1210"
+IO7-0141,独立 MSC 模板源码核算,吻合,模板端点名 ep1out、ep1in，限定描述符 USB 2.0、EP0 64 B。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74–108,142–301,614–628,1206–1210"
+PTP-0001,历史主机描述记录逐字段解析,吻合,普通 PTP 为 04DA:2382，bcdUSB 0x0210，EP0 64 B。,work/ptp/usb_descriptors.txt
+PTP-0002,历史主机描述记录逐字段解析,吻合,两个配置均为接口 0、备用设置 0、类别 06/01/01、3 端点。,work/ptp/usb_descriptors.txt
+PTP2-0001,公开 DeviceInfo 小端字段及数组边界,吻合,数据集 235 B，公开三串为 Panasonic、DC-S5M2X、2.7。五组计数 19/20/1/0/5，计数区结束于 +0x79。,work/ptp_config/device_info.bin
+PTP2-0002,公开 DeviceInfo 小端字段及数组边界,限定,广告数组 19 项。仅从广告缺少某项，不能推论所有拍摄状态均不提供相应数据。,work/ptp_config/device_info.bin
+PTP2-0004,存储 ID 小端列表,吻合,12 B，计数 2，两个标识为 0x10000 和 0x20000，不代表两槽均插卡。,work/ptp_config/storage_ids.bin
+PTP2-0005,历史状态与有效载荷长度,限定,两标识均为 0x2008，未由这份记录验证第三种筛选。,work/rmread/storage_info.json
+USB2-0003,配置脚本、内核条件与普通 PTP 实录,差异,具备 SS 能力而当前低于 SS 走 0x0210，符合实录。SS 为 0x0320。无 SS 能力再按 LPM 区分 0x0201/0x0200。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0004,配置脚本、内核条件与普通 PTP 实录,吻合,实录设备类 0，由接口声明类别。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0005,配置脚本、内核条件与普通 PTP 实录,吻合,实录设备子类 0。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0006,配置脚本、内核条件与普通 PTP 实录,吻合,实录设备协议 0。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0007,配置脚本、内核条件与普通 PTP 实录,吻合,实录 EP0 64 B，SS 分支字段值 9，表示 512 B。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0008,配置脚本、内核条件与普通 PTP 实录,吻合,实录普通 PTP 的厂商编号 0x04DA。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0010,配置脚本、内核条件与普通 PTP 实录,限定,脚本缺省 bcdDevice=0x0100，实录未列该字段。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0014,配置脚本、内核条件与普通 PTP 实录,差异,BusPower=1 分支建两个配置，其他分支建一个。实录 2 个，单配置推断遗漏条件。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+IO-0015,历史 AF 结构逐项小端解码与静态标签交叉,吻合,13 项以 8 B 头各自开头。13×8+4832=4936 B，末端刚好用尽。,work/rmread/census/afinfo_0.bin
+IO2-0021,主机与静态模板分层,吻合,EP0 最大包 64 B。,work/ptp/usb_descriptors.txt + work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO2-0022,主机与静态模板分层,吻合,PTP 模板与主机所见 IN 均 0x81，样本 512 B。,work/ptp/usb_descriptors.txt + work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO2-0023,主机与静态模板分层,限定,模板 OUT 为 0x02，主机实录 0x01。,work/ptp/usb_descriptors.txt + work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO2-0024,主机与静态模板分层,限定,静态事件 IN 为 0x83，主机实录 0x82。,work/ptp/usb_descriptors.txt + work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO2-0025,公开 DeviceInfo 小端字段及数组边界,吻合,数据集 235 B，公开三串为 Panasonic、DC-S5M2X、2.7。五组计数 19/20/1/0/5，计数区结束于 +0x79。,work/ptp_config/device_info.bin
+IO2-0026,区分状态码与容量,差异,0x2008 是无效存储标识的响应码。两次数据均为 0 B，不能记成容量字段。,work/rmread/storage_info.json
+IO2-0028,历史 AF 结构逐项小端解码与静态标签交叉,吻合,13 项以 8 B 头各自开头。13×8+4832=4936 B，末端刚好用尽。,work/rmread/census/afinfo_0.bin
+IO6-0002,FunctionFS 长度遍历与端点字段复算,吻合,字符串块 magic=2，总长 22，1 串 1 语言。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+PTP-0003,历史主机描述记录逐字段解析,吻合,配置 1 共 39 B，0x80，编码 250×2=500 mA。,work/ptp/usb_descriptors.txt
+PTP-0004,历史主机描述记录逐字段解析,吻合,配置 2 共 39 B，0xC0，自供电，声明 0 mA。,work/ptp/usb_descriptors.txt
+USB2-0018,配置脚本、内核条件与普通 PTP 实录,吻合,模板 FS/HS 30+9=39 B，SS 48+9=57 B。实录均为 39 B。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0019,配置脚本、内核条件与普通 PTP 实录,吻合,两配置各 1 个接口。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0020,配置脚本、内核条件与普通 PTP 实录,限定,配置号实录有 1 与 2，自供电单配置走 1。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0022,配置脚本、内核条件与普通 PTP 实录,限定,0xC0 仅自供电配置，实录另有 0x80。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0023,配置脚本、内核条件与普通 PTP 实录,限定,自供电声明 0，实录总线供电声明 500 mA，均非实耗。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+USB2-0024,配置脚本、内核条件与普通 PTP 实录,限定,SS 自供电 0，总线供电脚本 896 mA，对应编码 112，尚无该样本的 SS 实录。,work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/composite.c L1684–1700 + work/unpacked/rootfs0/tree/etc/init.d/usbgadget L38–116 + work/ptp/usb_descriptors.txt
+IO6-0003,FunctionFS 长度遍历与端点字段复算,吻合,0x8970 语言 0x0409，后接 PTP 与终止符。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+PTP-0005,历史主机描述记录逐字段解析,吻合,两配置均 0x01 bulk OUT，512 B。,work/ptp/usb_descriptors.txt
+PTP-0006,历史主机描述记录逐字段解析,吻合,两配置均 0x81 bulk IN，512 B。,work/ptp/usb_descriptors.txt
+PTP-0007,历史主机描述记录逐字段解析,差异,0x82 interrupt IN，64 B，原始 bInterval=8。HS 中断周期 2^(8−1)×125 μs=16 ms。8 ms 适用 FS，不能按该单位解读这份记录。,work/ptp/usb_descriptors.txt
+USB2-0031,静态接口描述符逐字节比较,吻合,FS 文件 +0x8990，9 B，类别 06/01/01，端点数 3。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0032,静态接口描述符逐字节比较,吻合,HS 文件 +0x89ae，9 B，类别 06/01/01，端点数 3。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0033,静态接口描述符逐字节比较,吻合,SS 文件 +0x89cc，9 B，类别 06/01/01，端点数 3。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0037,静态接口描述符逐字节比较,吻合,FS 文件 +0x9910，9 B，类别 03/00/00，端点数 1。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0038,静态接口描述符逐字节比较,吻合,HS 文件 +0x9929，9 B，类别 03/00/00，端点数 1。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0039,静态接口描述符逐字节比较,吻合,SS 文件 +0x9942，9 B，类别 03/00/00，端点数 1。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0040,FunctionFS 长度遍历与端点字段复算,吻合,PTP 头 24 B，总长 132，计数 4/4/7。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0042,FunctionFS 长度遍历与端点字段复算,吻合,HID 头 24 B，总长 105，标记 7，计数 3/3/4。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0043,FunctionFS 长度遍历与端点字段复算,吻合,PTP +0x8980 小端字段 0x207。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0044,FunctionFS 长度遍历与端点字段复算,吻合,字符串块 22 B，1 串 1 语言。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0045,FunctionFS 长度遍历与端点字段复算,差异,语言 0x0409 和 PTP 字符串从 0x8970 开始，原偏移 0x8972 只对字符串本体成立。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0046,FunctionFS 长度遍历与端点字段复算,吻合,PTP 静态 OUT 0x02，三速 64/512/1024 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0047,FunctionFS 长度遍历与端点字段复算,吻合,PTP 静态 IN 0x81，三速 64/512/1024 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0048,FunctionFS 长度遍历与端点字段复算,吻合,事件 IN 0x83，64 B，原始间隔 8/8/5。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0052,FunctionFS 长度遍历与端点字段复算,吻合,HID 静态中断 IN 0x83，三速 64 B，间隔 5。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0053,FunctionFS 长度遍历与端点字段复算,限定,PTP 模板地址 02/81/83，限静态。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0054,FunctionFS 长度遍历与端点字段复算,吻合,PTP 模板两条 bulk 的属性为 2，一条中断属性为 3。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0055,FunctionFS 长度遍历与端点字段复算,吻合,wMaxPacketSize 按小端解析，低 11 位给出包长，样本附加事务位均为 0。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0057,FunctionFS 长度遍历与端点字段复算,吻合,三速 HID 描述符均 9 B，报告长度为 19 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0004,FunctionFS 长度遍历与端点字段复算,差异,总长 132=24+30+30+48。头部为 3×4 B 固定字段和 3×4 B 计数，正文的 16+12 与总长不符。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+PTP-0008,实际端点与模板分层,限定,两配置实测 01/81/82，模板 02/81/83。主机实际值可确定，仅凭编号无法判定是不同模式或哪一步分配造成。,work/ptp/usb_descriptors.txt + work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0005,FunctionFS 长度遍历与端点字段复算,吻合,三速标记 0x207。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+PTP-0009,公开 DeviceInfo 小端字段及数组边界,吻合,标准版本 100，头 +0 的小端 16 位值。,work/ptp_config/device_info.bin
+PTP-0010,公开 DeviceInfo 小端字段及数组边界,吻合,+2 扩展 ID 28，+6 版本 100，+9 模式 0。,work/ptp_config/device_info.bin
+PTP-0011,公开 DeviceInfo 小端字段及数组边界,差异,19 个操作码各 16 位，38 B 即 304 位，主表 bits=152 少一半。,work/ptp_config/device_info.bin
+PTP-0012,公开 DeviceInfo 小端字段及数组边界,差异,实录 20 项共 40 B 即 320 位，另有 4 B 计数。C101..C10A 中无 C105，有 C108、C109。原表简写集合不符，PTP-0012 的 bits=160 也少一半。,work/ptp_config/device_info.bin
+PTP-0013,公开 DeviceInfo 小端字段及数组边界,吻合,+0x61 属性计数 1，仅 0x5001。,work/ptp_config/device_info.bin
+PTP-0014,公开 DeviceInfo 小端字段及数组边界,吻合,捕获格式 0 项，图像格式 5 项，代码 3001、3006、300D、3800、3801。两数组含计数共 18 B。,work/ptp_config/device_info.bin
+IO6-0006,FunctionFS 长度遍历与端点字段复算,吻合,三速描述符个数 4/4/7。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0103,公开 DeviceInfo 小端字段及数组边界,限定,标准版本 100。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0104,公开 DeviceInfo 小端字段及数组边界,限定,扩展 ID 28。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0105,公开 DeviceInfo 小端字段及数组边界,限定,扩展版本 100。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0106,公开 DeviceInfo 小端字段及数组边界,限定,扩展文字为空，功能模式 0。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0107,公开 DeviceInfo 小端字段及数组边界,限定,操作数 19。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0108,静态数组与历史应答,限定,静态起点连续 32 B 对应前 16 项，末 3 项共 6 B 在历史数据中补齐。38 B 是输出表长度，不能直接从该起点连续读取。,analysis/comps/11_postboot5_r.bin + work/ptp_config/device_info.bin
+USB2-0109,公开 DeviceInfo 小端字段及数组边界,限定,事件数 20。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0110,历史事件逐成员核对,限定,20 项与主表逐项同序。静态标注处未见 40 B 连续数组，按结果长度解读。,analysis/comps/11_postboot5_r.bin + work/ptp_config/device_info.bin
+USB2-0112,公开 DeviceInfo 小端字段及数组边界,限定,属性数 1，属性 0x5001。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0113,公开 DeviceInfo 小端字段及数组边界,限定,捕获格式 0，图像格式 5。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0114,公开 DeviceInfo 小端字段及数组边界,限定,图像格式顺序 3001、3006、300D、3800、3801。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+USB2-0116,公开 DeviceInfo 小端字段及数组边界,限定,第一个字符串起点 +0x79。确认历史输出，未将生成逻辑的代码跨度当作数据宽度。,work/ptp_config/device_info.bin
+IO6-0007,FunctionFS 长度遍历与端点字段复算,吻合,FS 接口 06/01/01，3 端点。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0122,存储 ID 小端列表,吻合,12 B，计数 2，两个标识为 0x10000 和 0x20000，不代表两槽均插卡。,work/ptp_config/storage_ids.bin
+IO6-0008,FunctionFS 长度遍历与端点字段复算,吻合,FS OUT 0x02，64 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+USB2-0128,历史 AF 结构逐项小端解码与静态标签交叉,吻合,13 项以 8 B 头各自开头。13×8+4832=4936 B，末端刚好用尽。,work/rmread/census/afinfo_0.bin
+USB2-0129,历史 AF 结构逐项小端解码与静态标签交叉,差异,+0x0 tag 0x01000011，值 4 B、含头 12 B。首 u16LE=0xffff（65535）。有效状态为 0xFFFF，后 2 B 为零，若标作 u32LE 应为 0x0000FFFF。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0130,历史 AF 结构逐项小端解码与静态标签交叉,限定,+0xc tag 0x01000012，值 1264 B、含头 1272 B。本批全零，长度可分为 4+315×4 B，仅验证容纳量。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0131,历史 AF 结构逐项小端解码与静态标签交叉,吻合,+0x504 tag 0x01000013，值 350 B、含头 358 B。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0132,历史 AF 结构逐项小端解码与静态标签交叉,吻合,+0x66a tag 0x01000014，值 16 B、含头 24 B。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0133,历史 AF 结构逐项小端解码与静态标签交叉,吻合,+0x682 tag 0x01000015，值 2 B、含头 10 B。首 u16LE=0x0000（0）。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0134,历史 AF 结构逐项小端解码与静态标签交叉,吻合,+0x68c tag 0x01000016，值 2 B、含头 10 B。首 u16LE=0x00ff（255）。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0135,历史 AF 结构逐项小端解码与静态标签交叉,吻合,+0x696 tag 0x01000017，值 64 B、含头 72 B。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0136,历史 AF 结构逐项小端解码与静态标签交叉,限定,+0x6de tag 0x01000018，值 2 B、含头 10 B。首 u16LE=0x0000（0）。本批 3 份均为 0，不能排除其他样本的 1。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0137,历史 AF 结构逐项小端解码与静态标签交叉,吻合,+0x6e8 tag 0x01000019，值 2 B、含头 10 B。首 u16LE=0x0000（0）。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0138,历史 AF 结构逐项小端解码与静态标签交叉,吻合,+0x6f2 tag 0x0100001a，值 2 B、含头 10 B。首 u16LE=0x0000（0）。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0139,历史 AF 结构逐项小端解码与静态标签交叉,限定,+0x6fc tag 0x0100001b，值 3120 B、含头 3128 B。本批全零，长度可分为 4+779×4 B，仅验证容纳量。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0140,历史 AF 结构逐项小端解码与静态标签交叉,差异,+0x1334 tag 0x0100001c，值 2 B、含头 10 B。首 u16LE=0x150f（5391）。原字节 0f 15，原表把显示顺序当成数值。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0141,历史 AF 结构逐项小端解码与静态标签交叉,差异,+0x133e tag 0x0100001d，值 2 B、含头 10 B。首 u16LE=0x2911（10513）。原字节 11 29，原表把显示顺序当成数值。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+USB2-0142,历史 AF 结构逐项小端解码与静态标签交叉,差异,+0xB4228 的组头实际在组件 14，组件 11 同位不匹配。全长 24+13×24=336 B，USB2-0142 的 368 B 多 32。,analysis/comps/11_postboot5_r.bin + analysis/comps/14_postboot5_r.bin + work/rmread/census/afinfo_0.bin
+USB2-0143,历史 AF 结构逐项小端解码与静态标签交叉,限定,同批 3 份均为 4936 B，逐字节相等，不能外推其他状态或动态内容。,"work/rmread/census/afinfo_{0,1,2}.bin"
+IO6-0009,FunctionFS 长度遍历与端点字段复算,吻合,FS IN 0x81，64 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0010,FunctionFS 长度遍历与端点字段复算,吻合,FS 事件 IN 0x83，64 B，间隔 8。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0011,FunctionFS 长度遍历与端点字段复算,吻合,HS 30 B，两个 512 B 批量端点、一个 64 B 中断端点。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0012,FunctionFS 长度遍历与端点字段复算,差异,SS 从 0x89CC 至 0x89FB 共 48 B，9+3×(7+6)=48。原 length=44 少 4 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0015,FunctionFS 长度遍历与端点字段复算,差异,HID 描述块从 0x98F8 至 0x9960 共 105 B，若自 0x98E0 含前缀则共 129 B，原长 128 少 1 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0024,供电脚本常量,吻合,总线供电 500 mA，SS 896 mA，自供电为 0。两类属性 0x80 和 0xC0。,work/unpacked/rootfs0/tree/etc/init.d/usbgadget L51–61
+IO6-0030,历史主机描述记录逐字段解析,吻合,普通 PTP 04DA:2382，两配置均为接口类 06/01/01，端点 01/81/82。,work/ptp/usb_descriptors.txt
+IO6-0033,实际端点与模板分层,限定,两配置实测 01/81/82，模板 02/81/83。主机实际值可确定，仅凭编号无法判定是不同模式或哪一步分配造成。,work/ptp/usb_descriptors.txt + work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+IO6-0044,公开 DeviceInfo 小端字段及数组边界,吻合,数据集 235 B，公开三串为 Panasonic、DC-S5M2X、2.7。五组计数 19/20/1/0/5，计数区结束于 +0x79。,work/ptp_config/device_info.bin
+IO6-0045,公开 DeviceInfo 小端字段及数组边界,吻合,标准版本 100，头 +0 的小端 16 位值。,work/ptp_config/device_info.bin
+IO6-0046,公开 DeviceInfo 小端字段及数组边界,吻合,+2 扩展 ID 28，+6 版本 100，+9 模式 0。,work/ptp_config/device_info.bin
+IO6-0047,公开 DeviceInfo 小端字段及数组边界,吻合,+8 长度为 0，+9 的功能模式为 0。模式本身占后续 2 B。,work/ptp_config/device_info.bin
+IO6-0048,公开 DeviceInfo 小端字段及数组边界,吻合,19 个操作，+0x0B 的 4 B 计数加 38 B 数组，下一项在 +0x35。,work/ptp_config/device_info.bin
+IO6-0049,公开 DeviceInfo 小端字段及数组边界,差异,实录 20 项共 40 B 即 320 位，另有 4 B 计数。C101..C10A 中无 C105，有 C108、C109。原表简写集合不符，PTP-0012 的 bits=160 也少一半。,work/ptp_config/device_info.bin
+IO6-0050,公开 DeviceInfo 小端字段及数组边界,吻合,+0x61 属性计数 1，仅 0x5001。,work/ptp_config/device_info.bin
+IO6-0051,公开 DeviceInfo 小端字段及数组边界,吻合,捕获格式 0 项，图像格式 5 项，代码 3001、3006、300D、3800、3801。两数组含计数共 18 B。,work/ptp_config/device_info.bin
+IO6-0052,公开 DeviceInfo 小端字段及数组边界,限定,首 3 串按 1 B 长度加小端双字节字符成功解析，合计 49 B。样本不能证明这种布局为厂商私有。,work/ptp_config/device_info.bin
+IO6-0053,公开 DeviceInfo 小端字段及数组边界,差异,+0x79 的 Panasonic，长度字节 10，含终止符的总长 1+2×10=21 B，原 length=22 多 1。,work/ptp_config/device_info.bin
+IO6-0054,公开 DeviceInfo 小端字段及数组边界,差异,+0x8e 的 DC-S5M2X，长度字节 9，含终止符的总长 1+2×9=19 B，原 length=20 多 1。,work/ptp_config/device_info.bin
+IO6-0055,公开 DeviceInfo 小端字段及数组边界,差异,+0xa1 的 2.7，长度字节 4，含终止符的总长 1+2×4=9 B，原 length=10 多 1。,work/ptp_config/device_info.bin
+IO6-0057,存储 ID 小端列表,吻合,12 B，计数 2，两个标识为 0x10000 和 0x20000，不代表两槽均插卡。,work/ptp_config/storage_ids.bin
+IO6-0058,历史状态与有效载荷长度,吻合,两标识均回 0x2008，数据各 0 B，未获得容量。,work/ptp_config/storage_ids.bin + work/rmread/storage_info.json
+IO6-0090,历史 AF 结构逐项小端解码与静态标签交叉,差异,+0xB4228 的组头实际在组件 14，组件 11 同位不匹配。全长 24+13×24=336 B，USB2-0142 的 368 B 多 32。,analysis/comps/11_postboot5_r.bin + analysis/comps/14_postboot5_r.bin + work/rmread/census/afinfo_0.bin
+IO6-0091,历史 AF 结构逐项小端解码与静态标签交叉,差异,"组件 14 而非 11 的 +0xB4240 开始 13 项，每项 24 B。类型序列 1,2,4,7,8,9,6,5,10,12,3,11,14。",analysis/comps/11_postboot5_r.bin + analysis/comps/14_postboot5_r.bin + work/rmread/census/afinfo_0.bin
+IO6-0092,历史 AF 结构逐项小端解码与静态标签交叉,差异,组件 14 的 0xb4318 才与 0x100001a 对应，宽 2、计数 1。实录字段 2 B，宽×数不能通用于长载荷。,analysis/comps/11_postboot5_r.bin + analysis/comps/14_postboot5_r.bin + work/rmread/census/afinfo_0.bin
+IO6-0093,历史 AF 结构逐项小端解码与静态标签交叉,差异,组件 14 的 0xb4258 才与 0x1000012 对应，宽 2、计数 2。实录字段 1264 B，宽×数不能通用于长载荷。,analysis/comps/11_postboot5_r.bin + analysis/comps/14_postboot5_r.bin + work/rmread/census/afinfo_0.bin
+IO6-0094,历史 AF 结构逐项小端解码与静态标签交叉,差异,组件 14 的 0xb4330 才与 0x100001b 对应，宽 2、计数 2。实录字段 3120 B，宽×数不能通用于长载荷。,analysis/comps/11_postboot5_r.bin + analysis/comps/14_postboot5_r.bin + work/rmread/census/afinfo_0.bin
+IO6-0095,历史 AF 结构逐项小端解码与静态标签交叉,限定,13×8 B 是分散的字段头合计，不存在额外 104 B 前缀。实测 13 个标签顺序与组件 14 同。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+LIN-0001,启动配置有效行重计,吻合,172 B，2 行有效配置，默认级别 5，初始化项指定 finit。,work/unpacked/rootfs0/tree/etc/inittab
+LIN-0002,启动配置有效行重计,吻合,172 B，2 行有效配置，默认级别 5，初始化项指定 finit。,work/unpacked/rootfs0/tree/etc/inittab
+LIN-0003,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 36248 B，代码段 17988 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs0/tree/sbin/init.sysvinit
+LIN-0004,ELF64 文件头及区段长度与位置,吻合,.text 长 17988 B。,work/unpacked/rootfs0/tree/sbin/init.sysvinit
+MENU-0001,模板解析与历史菜单集合比较,吻合,"组件 1,835,008 B，逐字节出现 1,581 次。",analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0002,模板解析与历史菜单集合比较,吻合,提取 1582 条模板，其中 1 条前缀拼写不同。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0003,模板解析与历史菜单集合比较,吻合,"唯一 1426 个，标准前缀 1,425 个，多出的重复出现数 156。",analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0004,模板解析与历史菜单集合比较,吻合,拼写不同项在 0x14B0D0，历史菜单未见。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0005,模板解析与历史菜单集合比较,吻合,首末模板起点 0x1393e0 / 0x154918，相差 111928 B。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0006,模板解析与历史菜单集合比较,吻合,0x139390 的 menuinfo 模板版本 2.0，历史菜单也是 2.0。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0007,模板解析与历史菜单集合比较,限定,0x154958 有菜单生成模块文件名，邻接不能单独证明全部来源。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0009,模板解析与历史菜单集合比较,吻合,%s=1321、no=139、yes=122,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0010,模板解析与历史菜单集合比较,吻合,按 id 分类，纯动态 1290、双分支 100、仅 no 5、仅 yes 2，其余 29。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0011,模板解析与历史菜单集合比较,限定,样本 yes=250、no=711。单份菜单不能推导每个模式的可用条件。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0012,模板解析与历史菜单集合比较,吻合,仅有 no/yes 两种模板的 id 共 100 个。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0013,模板解析与历史菜单集合比较,限定,仅 no 的 5 个 id 中 1 个拼写例外，正常前缀 4 个。不能推出全模式永久禁用。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0014,模板解析与历史菜单集合比较,限定,仅 yes 的 2 个 id，不直接代表全模式可用。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0015,模板解析与历史菜单集合比较,吻合,%s=11、no=12、yes=3,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0016,模板解析与历史菜单集合比较,吻合,%d=5、%s=165、%s%s=11、16:9=1、4:3=1,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0017,模板解析与历史菜单集合比较,吻合,%d/%d=17、%s=46,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0018,模板解析与历史菜单集合比较,吻合,%d=5,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0019,模板解析与历史菜单集合比较,吻合,"1,582 条模板共 6 种属性，所列额外三属性均未见。",analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0020,模板位置与同名采样,吻合,模板 0x139c08，历史菜单出现 0 次，allmenu 出现 0 次。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0021,模板位置与同名采样,吻合,模板 0x13a2e8，历史菜单出现 1 次，allmenu 出现 1 次。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0022,新旧模板后缀交集,差异,旧族带后缀选项 22 个，现行族 23 个，后缀交集 22，新族多 noeffect。旧族另有无后缀总项。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0023,模板解析与历史菜单集合比较,吻合,0x14B0D0 变体未出现在这份菜单中，仅限当前状态。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0024,模板解析与历史菜单集合比较,吻合,结尾无空格的自闭合条目 30 条。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0025,模板解析与历史菜单集合比较,吻合,asprat 出现 4 次。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0026,模板解析与历史菜单集合比较,吻合,历史样本 961 行，去重 959 个，yes 250、no 711，与模板交集 919。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0027,模板解析与历史菜单集合比较,限定,样本独有 40 项均为 pictsize，均出现在 allmenu，生成机制未证。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0028,模板解析与历史菜单集合比较,吻合,allmenu 共 1140 项，去重 851，与模板交集 791，各自独有 60/635。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin + work/alldiff/rootfs/v27_r0_x/etc/menuxml/MC8223X_allmenu.xml
+MENU-0029,指定词表按 id 重计,限定,命中 4 条，全部由 dynamic 子串引起。模板未见对应词条，不能外推整个相机菜单。,analysis/comps/11_postboot5_r.bin
+MENU-0030,按原组别列表聚合,吻合,共 566 条、去重 545 个，动态/no/yes=525/21/20。,analysis/comps/11_postboot5_r.bin + analysis/443-data/91-menu/menu.csv
+MENU-0031,按原组别列表聚合,吻合,共 144 条、去重 102 个，动态/no/yes=80/41/23。,analysis/comps/11_postboot5_r.bin + analysis/443-data/91-menu/menu.csv
+MENU-0032,模板前缀分组与历史菜单交集,吻合,v 组出现 436 次，唯一 435 个，动态/禁用/启用 434/1/1，实录命中 435/435。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0033,模板前缀分组与历史菜单交集,吻合,sensitivity 组出现 168 次，唯一 166 个，动态/禁用/启用 168/0/0，实录命中 76/166。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0034,模板前缀分组与历史菜单交集,吻合,ph 组出现 73 次，唯一 71 个，动态/禁用/启用 69/2/2，实录命中 48/71。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0035,模板前缀分组与历史菜单交集,吻合,videoquality 组出现 63 次，唯一 56 个，动态/禁用/启用 49/7/7，实录命中 1/56。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0036,模板前缀分组与历史菜单交集,吻合,drivemode 组出现 59 次，唯一 48 个，动态/禁用/启用 46/4/9，实录命中 1/48。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0037,模板前缀分组与历史菜单交集,吻合,recmode 组出现 58 次，唯一 57 个，动态/禁用/启用 56/1/1，实录命中 57/57。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0038,模板前缀分组与历史菜单交集,吻合,bracket 组出现 53 次，唯一 44 个，动态/禁用/启用 35/9/9，实录命中 16/44。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0039,模板前缀分组与历史菜单交集,吻合,afmode 组出现 50 次，唯一 32 个，动态/禁用/启用 26/18/6，实录命中 32/32。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0040,模板前缀分组与历史菜单交集,吻合,af 组出现 45 次，唯一 30 个，动态/禁用/启用 21/15/9，实录命中 30/30。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0041,模板前缀分组与历史菜单交集,吻合,hrs 组出现 41 次，唯一 34 个，动态/禁用/启用 27/7/7，实录命中 32/34。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0042,模板前缀分组与历史菜单交集,吻合,burst 组出现 41 次，唯一 32 个，动态/禁用/启用 29/8/4，实录命中 2/32。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0043,模板前缀分组与历史菜单交集,吻合,f 组出现 37 次，唯一 30 个，动态/禁用/启用 25/5/7，实录命中 5/30。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0044,模板前缀分组与历史菜单交集,吻合,ss 组出现 34 次，唯一 29 个，动态/禁用/启用 25/4/5，实录命中 4/29。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0045,模板前缀分组与历史菜单交集,吻合,selftimer 组出现 33 次，唯一 29 个，动态/禁用/启用 25/4/4，实录命中 1/29。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0046,模板前缀分组与历史菜单交集,吻合,exposure 组出现 31 次，唯一 31 个，动态/禁用/启用 31/0/0，实录命中 31/31。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0047,模板前缀分组与历史菜单交集,吻合,scn 组出现 27 次，唯一 26 个，动态/禁用/启用 24/2/1，实录命中 1/26。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0048,模板前缀分组与历史菜单交集,吻合,filter 组出现 26 次，唯一 24 个，动态/禁用/启用 23/2/1，实录命中 24/24。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0049,模板前缀分组与历史菜单交集,吻合,crtv 组出现 25 次，唯一 23 个，动态/禁用/启用 22/2/1，实录命中 1/23。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0050,模板前缀分组与历史菜单交集,吻合,whitebalance 组出现 19 次，唯一 18 个，动态/禁用/启用 17/1/1，实录命中 18/18。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0051,模板前缀分组与历史菜单交集,吻合,autobracket 组出现 19 次，唯一 17 个，动态/禁用/启用 17/1/1，实录命中 1/17。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0052,模板前缀分组与历史菜单交集,吻合,6k4k 组出现 14 次，唯一 10 个，动态/禁用/启用 6/4/4，实录命中 3/10。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0053,模板前缀分组与历史菜单交集,吻合,exposure3 组出现 14 次，唯一 12 个，动态/禁用/启用 10/2/2，实录命中 12/12。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0054,模板前缀分组与历史菜单交集,吻合,peaking 组出现 13 次，唯一 11 个，动态/禁用/启用 9/2/2，实录命中 2/11。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0055,模板前缀分组与历史菜单交集,吻合,slow 组出现 13 次，唯一 12 个，动态/禁用/启用 11/1/1，实录命中 1/12。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0056,模板前缀分组与历史菜单交集,吻合,interval 组出现 13 次，唯一 12 个，动态/禁用/启用 11/1/1，实录命中 12/12。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0057,模板前缀分组与历史菜单交集,吻合,focus 组出现 12 次，唯一 10 个，动态/禁用/启用 8/2/2，实录命中 2/10。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0058,模板前缀分组与历史菜单交集,吻合,flash 组出现 10 次，唯一 9 个，动态/禁用/启用 8/1/1，实录命中 1/9。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0059,模板前缀分组与历史菜单交集,吻合,asprat 组出现 10 次，唯一 7 个，动态/禁用/启用 6/3/1，实录命中 7/7。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0060,模板前缀分组与历史菜单交集,吻合,lc 组出现 10 次，唯一 9 个，动态/禁用/启用 5/2/3，实录命中 1/9。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0061,模板前缀分组与历史菜单交集,吻合,quality 组出现 9 次，唯一 8 个，动态/禁用/启用 7/1/1，实录命中 8/8。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0062,模板前缀分组与历史菜单交集,吻合,focusmode 组出现 9 次，唯一 8 个，动态/禁用/启用 7/1/1，实录命中 1/8。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0063,模板前缀分组与历史菜单交集,吻合,videoformat 组出现 9 次，唯一 8 个，动态/禁用/启用 7/1/1，实录命中 8/8。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0064,模板前缀分组与历史菜单交集,吻合,pictsize 组出现 8 次，唯一 8 个，动态/禁用/启用 8/0/0，实录命中 7/8。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0065,模板前缀分组与历史菜单交集,吻合,focusselect 组出现 8 次，唯一 6 个，动态/禁用/启用 6/1/1，实录命中 1/6。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0066,模板前缀分组与历史菜单交集,吻合,4kphoto 组出现 7 次，唯一 5 个，动态/禁用/启用 4/2/1，实录命中 2/5。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0067,模板前缀分组与历史菜单交集,吻合,lightmet 组出现 6 次，唯一 5 个，动态/禁用/启用 4/1/1，实录命中 5/5。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0068,模板前缀分组与历史菜单交集,吻合,hlg 组出现 6 次，唯一 5 个，动态/禁用/启用 4/1/1，实录命中 1/5。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0069,模板前缀分组与历史菜单交集,吻合,liveviewsize 组出现 5 次，唯一 5 个，动态/禁用/启用 5/0/0，实录命中 5/5。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0070,模板前缀分组与历史菜单交集,吻合,focusmode2 组出现 5 次，唯一 4 个，动态/禁用/启用 3/1/1，实录命中 1/4。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0071,模板前缀分组与历史菜单交集,吻合,macro 组出现 5 次，唯一 4 个，动态/禁用/启用 3/1/1，实录命中 1/4。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0072,模板前缀分组与历史菜单交集,吻合,4kcrop 组出现 5 次，唯一 4 个，动态/禁用/启用 3/1/1，实录命中 1/4。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0073,模板前缀分组与历史菜单交集,吻合,overlay 组出现 5 次，唯一 4 个，动态/禁用/启用 3/1/1，实录命中 1/4。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0074,模板前缀分组与历史菜单交集,吻合,sh 组出现 5 次，唯一 4 个，动态/禁用/启用 3/1/1，实录命中 0/4。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0075,模板前缀分组与历史菜单交集,吻合,stopmotion 组出现 5 次，唯一 4 个，动态/禁用/启用 3/1/1，实录命中 4/4。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0076,模板前缀分组与历史菜单交集,吻合,raw 组出现 4 次，唯一 3 个，动态/禁用/启用 2/1/1，实录命中 1/3。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0077,模板前缀分组与历史菜单交集,吻合,ntsc 组出现 4 次，唯一 3 个，动态/禁用/启用 2/1/1，实录命中 1/3。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0078,模板前缀分组与历史菜单交集,吻合,mov 组出现 4 次，唯一 3 个，动态/禁用/启用 2/1/1，实录命中 3/3。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0079,模板前缀分组与历史菜单交集,吻合,1shoot 组出现 4 次，唯一 1 个，动态/禁用/启用 1/1/2，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0080,模板前缀分组与历史菜单交集,吻合,program 组出现 3 次，唯一 1 个，动态/禁用/启用 0/1/2，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0081,模板前缀分组与历史菜单交集,吻合,shutter 组出现 3 次，唯一 1 个，动态/禁用/启用 0/1/2，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0082,模板前缀分组与历史菜单交集,吻合,aperture 组出现 3 次，唯一 1 个，动态/禁用/启用 0/1/2，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0083,模板前缀分组与历史菜单交集,吻合,aspectbracket 组出现 3 次，唯一 1 个，动态/禁用/启用 1/1/1，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0084,模板前缀分组与历史菜单交集,吻合,liveview 组出现 2 次，唯一 1 个，动态/禁用/启用 0/1/1，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0085,模板前缀分组与历史菜单交集,吻合,pctsiz 组出现 2 次，唯一 1 个，动态/禁用/启用 0/1/1，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0086,模板前缀分组与历史菜单交集,吻合,afsettings 组出现 2 次，唯一 1 个，动态/禁用/启用 0/1/1，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0087,模板前缀分组与历史菜单交集,吻合,6k4kphoto 组出现 2 次，唯一 1 个，动态/禁用/启用 0/1/1，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0088,模板前缀分组与历史菜单交集,吻合,stp 组出现 1 次，唯一 1 个，动态/禁用/启用 0/1/0，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+MENU-0089,模板前缀分组与历史菜单交集,吻合,panorama 组出现 1 次，唯一 1 个，动态/禁用/启用 0/1/0，实录命中 1/1。,analysis/comps/11_postboot5_r.bin + work/facteth/raw3/curmenu.body.bin
+SW-0360,启动配置与 ELF 标记,限定,有效配置有 2 行，指定 finit。仅此配置不说明后续运行状态。,work/unpacked/rootfs0/tree/etc/inittab
+SW-0361,历史报告与样本交叉,限定,209 可选出 16 项业务进程。408 在另一启动条件下未观察到其中多项，不能固定为每次启动的常驻数。,work/hwload/209_meas2.log + analysis/408-OH模拟器环境搭建.md L139
+LIN-0012,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 10408 B，代码段 1940 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs0/tree/sbin/finit
+LIN-0013,ELF64 文件头及区段长度与位置,吻合,.text 长 1940 B。,work/unpacked/rootfs0/tree/sbin/finit
+SW-0365,静态指针表与历史进程名交集,差异,表 11×8=88 B，历史样本 11/11 名称出现。旧计数 10 漏了第六项 bt，末项 frameio 的字符串从 0xA00 才开始。,work/unpacked/rootfs1/tree/usr/pvc/bin/net + work/hwload/209_meas2.log
+LIN-0023,脚本模式与归档匹配,吻合,rc.local 407 B，S??* 只命中 S02-mount、S03-modules、S10-ifup。,work/unpacked/rootfs0/tree/etc/init.d/rc.local
+LIN-0025,脚本文本字段,吻合,静态 S02-mount，proc 挂载语句 1 处。,work/unpacked/rootfs0/tree/etc/init.d/S02-mount
+LIN-0026,脚本文本字段,吻合,静态 S02-mount，按文件系统表挂载语句 1 处。,work/unpacked/rootfs0/tree/etc/init.d/S02-mount
+LIN-0027,文件系统脚本,吻合,S02-mount 1262 B，含 proc、sysfs、临时文件系统相关语句。,work/unpacked/rootfs0/tree/etc/init.d/S02-mount
+LIN-0028,脚本文本字段,吻合,静态 S03-modules，按清单加载模块 1 处。,work/unpacked/rootfs0/tree/etc/init.d/S03-modules
+LIN-0029,模块清单顺序,吻合,静态列表共两项，ICC 第 1、ICSM 第 2。,work/unpacked/rootfs0/tree/etc/modules
+LIN-0030,模块清单顺序,吻合,静态列表共两项，ICC 第 1、ICSM 第 2。,work/unpacked/rootfs0/tree/etc/modules
+LIN-0031,脚本文本字段,吻合,静态 S10-ifup，nwa 后台启动语句 1 处。,work/unpacked/rootfs0/tree/etc/init.d/S10-ifup
+SW-0369,两卷归档与历史抽样计数,差异,两卷 .ko 实体路径 9+63=72，排除符号链接。R137 的 18 指 25 份分析样本中 18 份非空，运行时加载数另计。,work/unpacked/rootfs0/manifest.csv + work/unpacked/rootfs1/manifest.csv + analysis/137-内核与模块深度分析.md L299
+LIN-0032,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 18912 B，代码段 7020 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs0/tree/usr/pvc/bin/nwa
+LIN-0033,ELF64 文件头及区段长度与位置,吻合,.text 长 7020 B。,work/unpacked/rootfs0/tree/usr/pvc/bin/nwa
+LIN-0043,脚本有效行引用复核,吻合,第二卷只读挂载，有效引用 2 处。,"work/unpacked/rootfs0/tree/etc/init.d/netstart L5,6"
+LIN-0044,脚本有效行引用复核,吻合,无线设置脚本，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/netstart L9
+LIN-0045,脚本有效行引用复核,吻合,蓝牙设置脚本，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/netstart L12
+LIN-0046,脚本有效行引用复核,吻合,net 启动，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/netstart L23
+LIN-0048,介质脚本复核,吻合,mediastart 95 B，含 DFS 锁模块名与后台启动 dfs 的语句。,work/unpacked/rootfs0/tree/etc/init.d/mediastart
+LIN-0049,介质脚本复核,吻合,mediastart 95 B，含 DFS 锁模块名与后台启动 dfs 的语句。,work/unpacked/rootfs0/tree/etc/init.d/mediastart
+LIN-0050,脚本有效行引用复核,吻合,USB 核心模块，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/usbhostinit L5
+LIN-0051,脚本有效行引用复核,吻合,主机代理模块，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/usbhostinit L8
+LIN-0052,脚本有效行引用复核,吻合,主机代理启动，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/usbhostinit L13
+LIN-0059,脚本有效行引用复核,吻合,xHCI 平台主机，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/usbhoststart L9
+LIN-0060,脚本有效行引用复核,吻合,主机角色，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/usbhoststart L16
+LIN-0064,脚本有效行引用复核,吻合,无线配置模块，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/wlan_setting L8
+LIN-0071,脚本有效行引用复核,吻合,USB 守护进程启动，有效引用 1 处。,work/unpacked/rootfs0/tree/etc/init.d/usbdevstart L9
+SW-0370,历史模拟样本重计,差异,日志有 RSS 行 18 条，常用 16 进程合计 18240 KiB=17.8125 MiB，连 init 得 17.9883 MiB，才约 18.0。AnonPages 4708 KiB。首两次 CPU 差 12/2499=0.480%。,"work/hwload/209_meas2.log L92–151,204"
+SW-0377,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1262 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/S02-mount + work/alldiff/rootfs/v26_r0_x/etc/init.d/S02-mount
+SW-0378,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1107 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/S03-modules + work/alldiff/rootfs/v26_r0_x/etc/init.d/S03-modules
+SW-0379,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 135 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/S10-ifup + work/alldiff/rootfs/v26_r0_x/etc/init.d/S10-ifup
+SW-0380,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 375 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/arp_to_default_gateway + work/alldiff/rootfs/v26_r0_x/etc/init.d/arp_to_default_gateway
+SW-0381,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 106 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/bt_setting + work/alldiff/rootfs/v26_r0_x/etc/init.d/bt_setting
+SW-0382,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 186 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/btdevstart + work/alldiff/rootfs/v26_r0_x/etc/init.d/btdevstart
+SW-0383,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 644 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/btdevstop + work/alldiff/rootfs/v26_r0_x/etc/init.d/btdevstop
+SW-0384,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 841 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/btteststart + work/alldiff/rootfs/v26_r0_x/etc/init.d/btteststart
+SW-0385,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 456 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/btteststop + work/alldiff/rootfs/v26_r0_x/etc/init.d/btteststop
+SW-0386,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1009 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/dhcp-server + work/alldiff/rootfs/v26_r0_x/etc/init.d/dhcp-server
+SW-0387,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1893 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/fuse + work/alldiff/rootfs/v26_r0_x/etc/init.d/fuse
+SW-0388,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 370 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/get_default_gateway + work/alldiff/rootfs/v26_r0_x/etc/init.d/get_default_gateway
+SW-0389,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 267 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/iccdrvstart + work/alldiff/rootfs/v26_r0_x/etc/init.d/iccdrvstart
+SW-0390,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 564 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/ifup + work/alldiff/rootfs/v26_r0_x/etc/init.d/ifup
+SW-0391,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 2541 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/lighttpd + work/alldiff/rootfs/v26_r0_x/etc/init.d/lighttpd
+SW-0392,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1722 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/make_cert_root + work/alldiff/rootfs/v26_r0_x/etc/init.d/make_cert_root
+SW-0393,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 2541 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/make_cert_server + work/alldiff/rootfs/v26_r0_x/etc/init.d/make_cert_server
+SW-0394,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 95 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/mediastart + work/alldiff/rootfs/v26_r0_x/etc/init.d/mediastart
+SW-0395,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1186 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/mount + work/alldiff/rootfs/v26_r0_x/etc/init.d/mount
+SW-0396,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 3850 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/netdevstart + work/alldiff/rootfs/v26_r0_x/etc/init.d/netdevstart
+SW-0397,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1740 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/netdevstop + work/alldiff/rootfs/v26_r0_x/etc/init.d/netdevstop
+SW-0398,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 582 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/netstart + work/alldiff/rootfs/v26_r0_x/etc/init.d/netstart
+SW-0399,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 759 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/network + work/alldiff/rootfs/v26_r0_x/etc/init.d/network
+SW-0400,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 407 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/rc.local + work/alldiff/rootfs/v26_r0_x/etc/init.d/rc.local
+SW-0401,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 525 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/rcS + work/alldiff/rootfs/v26_r0_x/etc/init.d/rcS
+SW-0402,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1098 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/rng-tools + work/alldiff/rootfs/v26_r0_x/etc/init.d/rng-tools
+SW-0403,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1598 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbdevicestart + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbdevicestart
+SW-0404,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1372 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbdevicestop + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbdevicestop
+SW-0405,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 113 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbdevstart + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbdevstart
+SW-0406,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 6312 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbgadget + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbgadget
+SW-0407,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 180 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbhostinit + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbhostinit
+SW-0408,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 458 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbhoststart + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbhoststart
+SW-0409,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 292 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbhoststop + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbhoststop
+SW-0410,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 135 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbhostterm + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbhostterm
+SW-0411,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 3434 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbtethering_iphone + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbtethering_iphone
+SW-0412,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 2795 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbtethering_standard + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbtethering_standard
+SW-0413,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 94 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbvbus_off + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbvbus_off
+SW-0414,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 367 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/usbvbus_on + work/alldiff/rootfs/v26_r0_x/etc/init.d/usbvbus_on
+SW-0415,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 372 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wait_if_down + work/alldiff/rootfs/v26_r0_x/etc/init.d/wait_if_down
+SW-0416,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 366 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wait_if_up + work/alldiff/rootfs/v26_r0_x/etc/init.d/wait_if_up
+SW-0417,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 798 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wait_supp_start + work/alldiff/rootfs/v26_r0_x/etc/init.d/wait_supp_start
+SW-0418,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 323 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wait_supp_stop + work/alldiff/rootfs/v26_r0_x/etc/init.d/wait_supp_stop
+SW-0419,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1373 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wifidevrestart + work/alldiff/rootfs/v26_r0_x/etc/init.d/wifidevrestart
+SW-0420,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 390 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wifidevstart + work/alldiff/rootfs/v26_r0_x/etc/init.d/wifidevstart
+SW-0421,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 503 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wifidevstop + work/alldiff/rootfs/v26_r0_x/etc/init.d/wifidevstop
+SW-0422,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 2586 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wifidonglestart + work/alldiff/rootfs/v26_r0_x/etc/init.d/wifidonglestart
+SW-0423,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 2191 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wifidonglestop + work/alldiff/rootfs/v26_r0_x/etc/init.d/wifidonglestop
+SW-0424,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 1799 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wlan_mod_restart + work/alldiff/rootfs/v26_r0_x/etc/init.d/wlan_mod_restart
+SW-0425,归档成员与跨版逐字节比对,吻合,V2.7 清单、归档和展开副本长度 188 B，较 V2.6 内容相同。仅核文件，不推断已执行。,work/unpacked/rootfs0/manifest.csv#etc/init.d/wlan_setting + work/alldiff/rootfs/v26_r0_x/etc/init.d/wlan_setting
+LIN-0072,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 6208 B，代码段 660 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/net
+LIN-0073,静态指针表与历史进程名交集,差异,表 11×8=88 B，历史样本 11/11 名称出现。旧计数 10 漏了第六项 bt，末项 frameio 的字符串从 0xA00 才开始。,work/unpacked/rootfs1/tree/usr/pvc/bin/net + work/hwload/209_meas2.log
+LIN-0077,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 692328 B，代码段 428724 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/psm
+LIN-0079,ELF64 文件头及区段长度与位置,限定,.text 长 428724 B。核实本文件的大小，未据此确认全机排名。,work/unpacked/rootfs1/tree/usr/pvc/bin/psm
+LIN-0080,ELF64 文件头及区段长度与位置,吻合,.bss 长 199136 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/psm
+LIN-0091,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 481832 B，代码段 444268 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+LIN-0092,ELF64 文件头及区段长度与位置,吻合,.text 长 444268 B。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+LIN-0098,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 44096 B，代码段 28164 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+LIN-0103,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 39288 B，代码段 19812 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/ua
+LIN-0106,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 62376 B，代码段 35388 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/ua_p2
+LIN-0109,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 10328 B，代码段 2924 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/uha
+LIN-0111,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 220976 B，代码段 130964 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/link
+LIN-0113,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 72576 B，代码段 54484 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/lvdp
+LIN-0117,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 60352 B，代码段 33316 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/rtsp
+LIN-0118,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 138120 B，代码段 113604 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/rtp
+LIN-0119,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 31320 B，代码段 17332 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/rtmp
+LIN-0121,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 64496 B，代码段 38612 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/picm
+LIN-0122,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 10472 B，代码段 3180 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/nws
+LIN-0124,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 47720 B，代码段 24548 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/frameio
+LIN-0125,ELF64 文件头及区段长度与位置,限定,.bss 长 6651672 B。核实本文件的大小，未据此确认全机排名。,work/unpacked/rootfs1/tree/usr/pvc/bin/frameio
+LIN-0126,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 996840 B，代码段 865428 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/dlna
+LIN-0129,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 43832 B，代码段 31548 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/ptpip
+LIN-0130,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 14600 B，代码段 5540 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/pvc/bin/linuxutil
+LIN-0132,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 18640 B，代码段 7812 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs0/tree/etc/www/cam.fcgi
+LIN-0134,ELF64 文件头及区段长度与位置,吻合,ELF64 文件 314840 B，代码段 208068 B，文件偏移和虚拟地址映射已核。,work/unpacked/rootfs1/tree/usr/sbin/lighttpd
+LIN-0222,DTB 大端属性独立解析,吻合,ipcufs 设备属性为单元 0、邮箱对 7/6、窗口 4096 B。,work/unpacked/dtb/devicetree.dtb
+LIN-0223,DTB 大端属性独立解析,吻合,ipcufs 设备属性为单元 0、邮箱对 7/6、窗口 4096 B。,work/unpacked/dtb/devicetree.dtb
+LIN-0226,符号大小与静态位置,限定,ipcufs_mount 长 1088 B，位置与符号清单吻合。未由大小推断功能实际执行。,work/unpacked/kernel/kallsyms.csv
+LIN-0227,符号大小与静态位置,限定,ipcufs_direct_IO 长 1540 B，位置与符号清单吻合。未由大小推断功能实际执行。,work/unpacked/kernel/kallsyms.csv
+LIN-0228,页大小与缓冲区分离,差异,内核 PAGE_SIZE=4 KiB，每次标准读页使用此值。8 KiB 为 IPC 缓冲区，不能写作 8 KiB 页。,work/unpacked/kernel/kernel.config.embedded L357 + work/oss/panasonic/linux-4.19.124/fs/ipcufs.c L1139 + work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L14
+LIN-0229,符号大小与静态位置,限定,ipcufs_transfer 长 716 B，位置与符号清单吻合。未由大小推断功能实际执行。,work/unpacked/kernel/kallsyms.csv
+LIN-0232,模块长度与自述字段,限定,模块 30872 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/iefwcpuiccdrv.ko
+LIN-0233,模块长度与自述字段,限定,模块 15360 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko
+LIN-0234,模块长度与自述字段,限定,模块 459896 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+LIN-0235,模块长度与自述字段,限定,模块 7328 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/usb_mem.ko
+LIN-0236,模块长度与自述字段,限定,模块 11592 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/pvc_eepromdrv.ko
+LIN-0237,模块长度与自述字段,限定,模块 5000 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+LIN-0238,模块长度与自述字段,限定,模块 137048 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/nvmd.ko
+LIN-0239,模块长度与自述字段,限定,模块 16352 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs1/tree/lib/modules/4.19.124/kernel/drivers/char/uha/uhadev.ko
+LIN-0241,模块长度与自述字段,限定,模块 56512 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs1/tree/lib/modules/4.19.124/kernel/drivers/usb/gadget/legacy/g_pvc_mass_storage.ko
+LIN-0242,模块长度与自述字段,限定,模块 54472 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs1/tree/lib/modules/4.19.124/kernel/drivers/usb/gadget/legacy/g_pvc_mass_storage_p2.ko
+LIN-0243,模块长度与自述字段,限定,模块 7208064 B，ELF64。自述与引文相符。安装不等于加载。,work/unpacked/rootfs1/tree/lib/modules/4.19.124/extra/wlan.ko
+LIN-0268,设备清单按类型重计,吻合,节点清单 112 字符 + 9 块 = 121，不代表当时已就绪。,analysis/443-deep-data/07-linux-debug/evidence/out_e1_devnodes.csv
+DEEP-06-0001,DTB 大端属性独立解析,吻合,mmc0 窗口 16 KiB，SPI 编号 186，兼容 SDHCI 3.0。,work/unpacked/dtb/devicetree.dtb
+DEEP-06-0002,DTB 大端属性独立解析,吻合,mmc0 为 okay，4 位，core/iface 两时钟编号 4/3。,work/unpacked/dtb/devicetree.dtb
+DEEP-06-0003,DTB 大端属性独立解析,吻合,mmc0 存在 SD-UHS-SDR25、max-clock-with-jitter 两项。,work/unpacked/dtb/devicetree.dtb
+DEEP-06-0004,DTB 大端属性独立解析,吻合,两个内存盘窗口为 4 MiB、32.375 MiB，前者末端与后者起点重合。镜像本身只占 3497984、19226624 B。,work/unpacked/dtb/devicetree.dtb
+DEEP-06-0005,DTB 大端属性独立解析,限定,NAND 控制器状态 disabled，保留 2 段资源定义。只核 Linux 设备树配置。,work/unpacked/dtb/devicetree.dtb
+DEEP-06-0006,DTB 大端属性独立解析,吻合,ECC 单元 1024 B，板级延时 4830 ps，与 GPL 文本相符。,"work/unpacked/dtb/devicetree.dtb + work/oss/panasonic/linux-4.19.124/arch/arm64/boot/dts/socionext/pvc04v-MC8223X.dtsi L714,717"
+DEEP-06-0007,默认与实包配置对照,限定,GPL 默认配置有两项。嵌入配置见 MTD_NAND_CADENCE=y，未见 MTD_NAND_CDN_HPNFC 单独生效，设备树节点关闭。,work/unpacked/kernel/kernel.config.embedded + work/oss/panasonic/linux-4.19.124/arch/arm64/configs/pvc04v_MC8223X_defconfig
+DEEP-06-0008,嵌入配置逐键核对,吻合,MTD_SLRAM=y、MTD_BLOCK=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+DEEP-06-0009,GPL 与固件树差集,吻合,GPL 中两套 SDHCI 4.0 定义为注释，固件 DTB 无对应两主机节点。,work/unpacked/dtb/devicetree.dtb + work/oss/panasonic/linux-4.19.124/arch/arm64/boot/dts/socionext/pvc04v-MC8223X.dtsi L675–705
+DEEP-06-0010,板级注释计数,限定,两处功率字段都在注释，值 4 对应注释 1.80 W，不能视作生效限额。,"work/oss/panasonic/linux-4.19.124/arch/arm64/boot/dts/socionext/pvc04v-MC8223X.dtsi L687,704"
+DEEP-06-0011,DTB 大端属性独立解析,限定,UHS 命名的 4 路中断依次为 189、192、194、197，不能由名称证明实装和通电。,work/unpacked/dtb/devicetree.dtb
+DEEP-06-0025,SD 模块数据规模,限定,实例数据总长 0x330，等于两个 0x198。这里只证总长及整除关系。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0028,模块常量按 7 组 u32 对读取,限定,56 B，首列 6 至 0 递减，次列 64 至 1 逐项等于 1 左移首列。位图和分频两种说法仅凭数字不能择一。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0031,驱动常量按名称复核,吻合,主机时钟、端口、复位与参数共 7 个偏移为 0x1E0/1E4/200/220/224/230/250。,work/oss/panasonic/linux-4.19.124/drivers/mmc/host/sdhci-milbeaut.c L28–77
+DEEP-06-0032,时钟表源码重读,限定,jitter 计划列为 44.425/80/200 MHz。177777778÷4=44444444.5，首项与名义商差 19444.5 Hz。仅静态计划。,work/oss/panasonic/linux-4.19.124/drivers/mmc/host/sdhci-milbeaut.c L141–156
+DEEP-06-0035,无线模块脚本与 DTB 对照,限定,4 位 mmc0 和无线模块脚本引用相符。双槽驱动另有两份状态结构，仅能推断归属。,work/unpacked/dtb/devicetree.dtb + work/unpacked/rootfs0/tree/etc/init.d/netdevstart L101
+DEEP-06-0036,位宽与时钟折算,限定,SDR25 按 44.425 MHz×4÷8=22.2125 MB/s，忽略协议开销。仅适用于这条主机配置，不代表用户卡槽吞吐。,work/oss/panasonic/linux-4.19.124/drivers/mmc/host/sdhci-milbeaut.c + work/unpacked/dtb/devicetree.dtb
+DEEP-06-0044,嵌入配置逐键核对,吻合,EXFAT_FS=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+DEEP-06-0045,源码选项与初始值,限定,discard 在选项表存在，默认值 0，解析到该选项时为 1。固件支持不等于样本实际启用。,work/oss/panasonic/linux-4.19.124/drivers/staging/exfat/exfat_super.c L3728–3842
+DEEP-06-0047,头文件常量及结构字宽复算,吻合,枚举 13 项，从 0x2000 顺序至 0x200C。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+DEEP-06-0048,头文件常量及结构字宽复算,吻合,共享区 32768 B 分为 8192+24576 B，另有 4 MiB 缓冲。,"work/oss/panasonic/linux-4.19.124/fs/ipcufs.h L10–51,62–111,166–206"
+DEEP-06-0049,模块自述与依赖,限定,模块 137048 B，类型 XQD/CFexpress，依赖 PCI 电源模块。未据此判定实装。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/nvmd.ko
+DEEP-06-0050,模块自述与依赖,限定,模块 137048 B，类型 XQD/CFexpress，依赖 PCI 电源模块。未据此判定实装。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/nvmd.ko
+DEEP-06-0054,模板缺省值,限定,MSC 缺省 04DA:2834，可被配置项覆盖，不替代普通 PTP 主机记录。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L88–94,2693–2695"
+DEEP-06-0055,LUN 默认公式,限定,缺省逻辑单元数 1，最大编号按数量减 1 得 0。,"work/oss/panasonic/linux-4.19.124/drivers/usb/gadget/legacy/pvc_mass_storage.c L74,1408"
+DEEP-06-0060,主机脚本读序,吻合,USB 主机脚本先有一个设备特例，再加载 xHCI 平台控制器，再选择主机角色，仅是脚本顺序。,work/unpacked/rootfs0/tree/etc/init.d/usbhoststart L7–16
+DEEP-06-0061,嵌入配置逐键核对,吻合,USB_UAS=y、USB_STORAGE=y、USB_XHCI_HCD=y。只说明编译支持。,work/unpacked/kernel/kernel.config.embedded
+DEEP-06-0114,无线模块脚本与 DTB 对照,限定,4 位 mmc0 和无线模块脚本引用相符。双槽驱动另有两份状态结构，仅能推断归属。,work/unpacked/dtb/devicetree.dtb + work/unpacked/rootfs0/tree/etc/init.d/netdevstart L101
+DEEP-06-0084,公开 DeviceInfo 小端字段及数组边界,吻合,数据集 235 B，公开三串为 Panasonic、DC-S5M2X、2.7。五组计数 19/20/1/0/5，计数区结束于 +0x79。,work/ptp_config/device_info.bin
+DEEP-06-0085,历史状态与有效载荷长度,吻合,两标识均回 0x2008，数据各 0 B，未获得容量。,work/ptp_config/storage_ids.bin + work/rmread/storage_info.json
+DEEP-06-0086,历史 AF 结构逐项小端解码与静态标签交叉,限定,13×8 B 是分散的字段头合计，不存在额外 104 B 前缀。实测 13 个标签顺序与组件 14 同。,work/rmread/census/afinfo_0.bin + analysis/comps/14_postboot5_r.bin
+LD-0001,SquashFS 超块与归档硬链接复算,差异,镜像 3497984 B，压缩编号 3。超块 +4 的 inode=985，清单 865 项（文件 238、目录 87、符号链接 540）+节点 121+根 1−硬链接重复 2。主表把不含根的路径计数当成 inode。,work/v11v27/apps/v27_img5.sqfs + work/unpacked/rootfs0/manifest.csv + work/unpacked/rootfs0/tree.tar.gz + analysis/443-deep-data/07-linux-debug/evidence/out_e1_devnodes.csv
+LD-0002,SquashFS 超块与归档硬链接复算,差异,镜像 19226624 B，压缩编号 3。超块 +4 的 inode=548，清单 547 项（文件 474、目录 73、符号链接 0）+节点 0+根 1−硬链接重复 0。主表把不含根的路径计数当成 inode。,work/v11v27/apps/v27_img6.sqfs + work/unpacked/rootfs1/manifest.csv + work/unpacked/rootfs1/tree.tar.gz
+LD-0003,清单类型与链接目标,吻合,usr/pvc/bin 下 2 实体文件（nwa 18912 B、dfs 481832 B）与 38 条指向第二卷的链接。,work/unpacked/rootfs0/manifest.csv
+LD-0004,逐文件长度与摘要,限定,清单 238 个文件路径逐个匹配归档，含 2 条硬链接，实体内容计数与路径有别。,work/unpacked/rootfs0/manifest.csv + work/unpacked/rootfs0/tree.tar.gz
+LD-0005,启动配置有效行重计,吻合,172 B，2 行有效配置，默认级别 5，初始化项指定 finit。,work/unpacked/rootfs0/tree/etc/inittab
+LD-0006,ELF64 文件头与主表复核,限定,ELF64 文件 36248 B，代码段 17988 B，文件偏移和虚拟地址映射已核。仅核静态元数据。,work/unpacked/rootfs0/tree/sbin/init.sysvinit
+LD-0011,脚本模式与归档匹配,吻合,rc.local 407 B，S??* 只命中 S02-mount、S03-modules、S10-ifup。,work/unpacked/rootfs0/tree/etc/init.d/rc.local
+LD-0012,文件系统脚本,吻合,S02-mount 1262 B，含 proc、sysfs、临时文件系统相关语句。,work/unpacked/rootfs0/tree/etc/init.d/S02-mount
+LD-0013,模块清单顺序,吻合,静态列表共两项，ICC 第 1、ICSM 第 2。,work/unpacked/rootfs0/tree/etc/modules
+LD-0014,启动脚本长度,吻合,S10-ifup 135 B，含 nwa 启动语句。,work/unpacked/rootfs0/tree/etc/init.d/S10-ifup
+LD-0015,脚本调用关系反例,差异,共 49 个脚本。netstart 中有 2 个显式跨脚本引用，否定“脚本之间不互相调用”的概括。,"work/unpacked/rootfs0/tree/etc/init.d/netstart L9,12"
+LD-0016,ELF64 文件头与主表复核,限定,ELF64 文件 18912 B，代码段 7020 B，文件偏移和虚拟地址映射已核。仅核静态元数据。,work/unpacked/rootfs0/tree/usr/pvc/bin/nwa
+LD-0024,ELF 与历史抽样,限定,net 的入口文件偏移 0x778，代码段 660 B，子项共 11 个。单次采样不证明永久驻留。,work/unpacked/rootfs1/tree/usr/pvc/bin/net + work/hwload/209_meas2.log
+LD-0025,ELF 文件偏移与地址换算,差异,表首文件偏移 0x1070，虚拟地址 0x411070。共 11 项，主表 file_offset 抄入虚拟地址，超过 6208 B 文件长度。,work/unpacked/rootfs1/tree/usr/pvc/bin/net
+LD-0026,进程计数循环与指针表,差异,循环比较常量 11，与 11 项表一致。主表 file_offset 为运行地址，超过 6208 B 文件长度。,work/unpacked/rootfs1/tree/usr/pvc/bin/net
+LD-0027,ELF64 文件头与主表复核,限定,ELF64 文件 692328 B，代码段 428724 B，文件偏移和虚拟地址映射已核。仅核静态元数据。,work/unpacked/rootfs1/tree/usr/pvc/bin/psm
+LD-0031,ELF64 文件头与主表复核,限定,ELF64 文件 44096 B，代码段 28164 B，文件偏移和虚拟地址映射已核。仅核静态元数据。,work/unpacked/rootfs1/tree/usr/pvc/bin/usbd
+LD-0032,ELF64 文件头与主表复核,限定,ELF64 文件 481832 B，代码段 444268 B，文件偏移和虚拟地址映射已核。仅核静态元数据。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+LD-0033,ELF64 文件头与主表复核,限定,ELF64 文件 220976 B，代码段 130964 B，文件偏移和虚拟地址映射已核。仅核静态元数据。,work/unpacked/rootfs1/tree/usr/pvc/bin/link
+LD-0034,ELF64 文件头与主表复核,限定,ELF64 文件 10472 B，代码段 3180 B，文件偏移和虚拟地址映射已核。仅核静态元数据。,work/unpacked/rootfs1/tree/usr/pvc/bin/nws
+LD-0042,跨版文件逐一比较,吻合,V2.7 的 49 个脚本在 V2.6 同路径下均逐字节相同。,work/alldiff/rootfs/v26_r0_x/etc/init.d/ + work/alldiff/rootfs/v27_r0_x/etc/init.d/
+LD-0043,跨版二进制逐字节比较,差异,8 个文件中 6 变 2 同，仅 finit 和 nwa 不变。5 个文件等长仍有变化，仅 ICC 模块长度变化。value 所列 4 变 2 同与正文冲突。,work/alldiff/rootfs/v26_r0_x/ + work/alldiff/rootfs/v27_r0_x/

@@ -1,0 +1,985 @@
+rid,workflow,stage,component,confidence,result
+FDLD-0001,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0002,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0003,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0004,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0005,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0006,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0007,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0008,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0009,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0010,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0011,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0012,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0013,WF01,FDL 解码器链,07_postboot1_r.bin,◇,差异
+FDLD-0014,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0015,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0016,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0017,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0023,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0024,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0025,WF01,FDL 解码器链,07_postboot1_r.bin,◇,吻合
+FDLD-0030,WF01,FDL 解码器链,07_postboot1_r.bin,◇,限定
+FDLD-0031,WF01,FDL 解码器链,07_postboot1_r.bin,◇,限定
+FDLF-0013,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0014,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0015,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0016,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0018,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0030,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0031,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0033,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLF-0035,WF01,FDL 令牌/容器,26_osdover.bin,◇,差异
+FDLL-0002,WF01,FDL LE24 更正,07_postboot1_r.bin,◇,吻合
+FDLL-0017,WF01,FDL LE24 更正,07_postboot1_r.bin,◇,吻合
+FDLL-0019,WF01,FDL LE24 更正,07_postboot1_r.bin,◇,限定
+FDLL-0020,WF01,FDL LE24 更正,07_postboot1_r.bin,◇,限定
+FDLL-0022,WF01,FDL LE24 更正,07_postboot1_r.bin,◇,限定
+FDLL-0023,WF01,FDL LE24 更正,07_postboot1_r.bin,◇,吻合
+FDLR-0001,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0002,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0004,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0005,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0006,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0007,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0008,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0009,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0010,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0011,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0012,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0013,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0014,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0015,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0016,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0017,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0018,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0019,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0020,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0021,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0022,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0023,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0024,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0025,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0026,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0027,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0028,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0030,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0034,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0035,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0036,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0037,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0039,WF01,FDL 位流语法,07_postboot1_r.bin,◇,吻合
+FDLR-0041,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0042,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0043,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0044,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0045,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0046,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0047,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0048,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0049,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0050,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0051,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0052,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0065,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0066,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLR-0067,WF01,FDL 位流语法,07_postboot1_r.bin,◇,限定
+FDLX-0001,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0002,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0003,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0004,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0005,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0006,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0007,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0008,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0009,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0010,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0011,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0012,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0013,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0014,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0015,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0016,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0017,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0018,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0019,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0020,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0021,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0022,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0023,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0024,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0025,WF01,FDL rasterizer 定位,05_program.bin,◇,吻合
+FDLX-0026,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0027,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0028,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0029,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0030,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0031,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0032,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0033,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0034,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0035,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0036,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0037,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0038,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0039,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+FDLX-0040,WF01,FDL rasterizer 定位,05_program.bin,◇,限定
+MISC-0001,WF01,UPD 组件记录,S5m2XV27.bin,◆,吻合
+MISC-0002,WF01,UPD 组件记录,S5m2XV27.bin,◆,吻合
+MISC-0003,WF01,UPD 组件记录,S5m2XV27.bin,◆,吻合
+MISC-0004,WF01,UPD 组件记录,S5m2XV27.bin,◆,吻合
+MISC-0005,WF01,UPD 组件记录,S5m2XV27.bin,◆,吻合
+MISC-0006,WF01,UPD 组件记录,S5m2XV27.bin,◆,吻合
+MISC-0007,WF01,UPD 组件记录,S5m2XV27.bin,◆,吻合
+OSD-0010,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0022,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0023,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0024,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0025,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0026,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0027,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0028,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0029,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0030,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0031,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0032,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0033,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0034,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0035,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0036,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0037,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0038,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0039,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0040,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0041,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0042,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0043,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OSD-0044,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0045,WF01,FDL 字体容器,26_osdover.bin,◇,限定
+OSD-0046,WF01,FDL 字体容器,26_osdover.bin,◇,吻合
+OVG-0001,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0002,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0003,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0004,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0005,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0006,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0007,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0008,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0009,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0010,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0011,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0012,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0013,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0014,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0015,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0016,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0017,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0018,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0019,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0020,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0021,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0022,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0023,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0024,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0025,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0026,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0027,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0028,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0029,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0030,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0031,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0032,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0033,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0034,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0035,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,吻合
+OVG-0036,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0037,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0038,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0039,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0040,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+OVG-0041,WF01,OpenVG 字形链,07_postboot1_r.bin,◇,限定
+STR-0001,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0002,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0003,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0004,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0005,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0006,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0007,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0008,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0009,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+STR-0010,WF01,全组件字符串/熵,analysis/comps/*,◆,限定
+BOOT3-0085,WF01,program 容器,program (05_program.bin),◆,吻合
+BOOT3-0086,WF01,program 容器,program (05_program.bin),◆,吻合
+BOOT3-0087,WF01,program 容器,program (05_program.bin),◆,吻合
+BOOT3-0088,WF01,program 容器,program (05_program.bin),◆,吻合
+BOOT3-0089,WF01,program 容器,program (05_program.bin),◆,吻合
+BOOT3-0091,WF01,program 容器,program (05_program.bin),◆,限定
+BASE-0094,WF01,信任链,S5m2XV27.bin,◆,限定
+BASE-0095,WF01,信任链,S5m2XV27.bin,◆,限定
+BASE-0096,WF01,信任链,S5m2XV27.bin,◆,限定
+BASE-0097,WF01,信任链,S5m2XV27.bin,◆,限定
+BASE-0098,WF01,信任链,S5m2XV27.bin,◆,限定
+BOOT3-0092,WF01,program 子镜像表 T1,program T1,◆,吻合
+BOOT3-0099,WF01,program 子镜像表 T1,program T1,◆,吻合
+BOOT3-0100,WF01,program 子镜像表 T1,01_loader1.bin,◆,吻合
+BOOT3-0101,WF01,program 子镜像表 T1,01_loader1.bin,◆,吻合
+BOOT3-0102,WF01,program 子镜像表 T1,01_loader1.bin,◇,吻合
+BOOT-0009,WF02,PMIC 上电/复位释放,PMIC,○,未决
+BOOT-0010,WF02,PMIC 上电/复位释放,PMIC,◇,未决
+BOOT-2001,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2002,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2003,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2004,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2005,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2006,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2007,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2008,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2009,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2010,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2011,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2012,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+BOOT-2013,WF02,loader1 电源域初始化,01_loader1.bin,◇,限定
+BOOT3-0142,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOT3-0143,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOT3-0144,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOT3-0145,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOT3-0146,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOT3-0147,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOT3-0148,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOT3-0149,WF02,loader1 装载,01_loader1.bin,◆,吻合
+BOOTUP-0001,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0002,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0003,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0004,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0005,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0006,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0007,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0008,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0009,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0010,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0011,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0012,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0013,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0014,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0015,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0016,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0017,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0018,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0019,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0020,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0021,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0022,WF02,启动/升级,U-Boot,○,限定
+BOOTUP-0023,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0024,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0025,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0026,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0027,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0028,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0029,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0030,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0031,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0032,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0033,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0034,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0035,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0036,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0037,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0038,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0039,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0040,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0041,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0042,WF02,启动/升级,U-Boot,◇,限定
+BOOTUP-0043,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0044,WF02,启动/升级,U-Boot,◇,限定
+BOOTUP-0045,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0046,WF02,启动/升级,U-Boot,○,限定
+BOOTUP-0047,WF02,启动/升级,U-Boot,○,限定
+BOOTUP-0048,WF02,启动/升级,U-Boot,◇,限定
+BOOTUP-0049,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0050,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0051,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0052,WF02,启动/升级,U-Boot,◆,吻合
+BOOTUP-0053,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0054,WF02,启动/升级,U-Boot,◇,限定
+BOOTUP-0055,WF02,启动/升级,U-Boot,◇,限定
+BOOTUP-0056,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0057,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0058,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0059,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0060,WF02,启动/升级,U-Boot,◆,限定
+BOOTUP-0061,WF02,启动/升级,U-Boot,◇,限定
+BOOTUP-0062,WF02,启动/升级,U-Boot,○,限定
+BOOTUP-0063,WF02,启动/升级,U-Boot,○,限定
+MISC-0009,WF02,program 子镜像表,05_program.bin,◆,吻合
+MISC-0010,WF02,program 子镜像表,05_program.bin,◆,吻合
+MISC-0011,WF02,program 子镜像表,05_program.bin,◆,限定
+BOOT-0011,WF02,loader1 装载,loader1,◆,吻合
+BOOT-0012,WF02,loader1 EL3 初始化,loader1,◆,限定
+BOOT-0013,WF02,DDR 训练,loader1,◆,限定
+BOOT-0014,WF02,读 NAND/program 表,loader1,◆,限定
+BOOT-0015,WF02,共享内存描述块,loader1,◆,吻合
+BOOT-0016,WF02,eret 到 EL1,loader1,◆,限定
+BOOT3-0150,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0151,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0152,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0153,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0154,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0155,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0156,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0157,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0158,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0159,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+BOOT3-0160,WF02,loader1 EL3 初始化,01_loader1.bin,◆,限定
+BOOT3-0161,WF02,loader1 EL3 初始化,01_loader1.bin,◆,限定
+BOOT3-0162,WF02,loader1 EL3 初始化,01_loader1.bin,◆,限定
+BOOT3-0163,WF02,loader1 EL3 初始化,01_loader1.bin,◆,吻合
+MISC-0012,WF02,image7 写命令流,07_image7.bin,◆,吻合
+MISC-0013,WF02,image7 写命令流,07_image7.bin,◆,吻合
+MISC-0014,WF02,image7 写命令流,07_image7.bin,◆,限定
+MISC-0015,WF02,image7 写命令流,07_image7.bin,◆,限定
+MISC-0016,WF02,image7 写命令流,07_image7.bin,◆,限定
+MISC-0017,WF02,image7 写命令流,07_image7.bin,◆,限定
+MISC-0018,WF02,image7 写命令流,07_image7.bin,◆,限定
+MISC-0019,WF02,image7 控制字,07_image7.bin,◆,限定
+MISC-0020,WF02,image7 控制字,07_image7.bin,◆,限定
+MISC-0021,WF02,image7 写命令流,07_image7.bin,◆,限定
+MISC-0022,WF02,image7 写命令流,07_image7.bin,◆,限定
+MISC-0023,WF02,image7 双通道,07_image7.bin,◆,限定
+MISC-0024,WF02,image7 门铃,07_image7.bin,◆,吻合
+MISC-0025,WF02,image7 门铃,07_image7.bin,◆,限定
+BOOT-0001,WF02,program 子镜像装载,program#0 rtos,◆,限定
+BOOT-0002,WF02,program 子镜像装载,program#1 linux_entry,◆,限定
+BOOT-0003,WF02,program 子镜像装载,program#2 uboot,◆,限定
+BOOT-0004,WF02,program 子镜像装载,program#3 kernel,◆,限定
+BOOT-0005,WF02,program 子镜像装载,program#4 devicetree,◆,限定
+BOOT-0006,WF02,program 子镜像装载,program#5 rootfs_slram0,◆,限定
+BOOT-0007,WF02,program 子镜像装载,program#6 rootfs_slram1,◆,限定
+BOOT-0008,WF02,program 子镜像装载,program#7 image7,◆,限定
+BOOT-0017,WF02,RTOS 启动,rtos.bin,◆,限定
+BOOT-0018,WF02,RTOS BSS 清零,rtos.bin,◆,限定
+BOOT-0019,WF02,三核握手,rtos.bin,◆,限定
+BOOT-0020,WF02,RTOS 入口/向量,rtos.bin,◆,限定
+BOOT3-0164,WF02,冷/热启动判定,PA 0x4_0008_0C08,◆,限定
+BOOT3-0165,WF02,冷/热启动判定,01_loader1.bin,◆,限定
+BOOT3-0166,WF02,冷/热启动判定,01_loader1.bin,◆,限定
+MISC-0026,WF02,image7 自指针表,07_image7.bin,◆,限定
+MISC-0027,WF02,image7 载荷 C,07_image7.bin,◆,限定
+MISC-0028,WF02,image7 高地址流,07_image7.bin,◆,限定
+MISC-0125,WF02,image7 尾部,07_image7.bin,◆,限定
+MISC-0126,WF02,image7 格式,07_image7.bin,◆,吻合
+BOOT-0021,WF02,T-Kernel 任务创建,rtos.bin,◆,限定
+MISC-0029,WF02,image7 消费者,05_program.bin,◆,限定
+MISC-0030,WF02,XM6 目标器件,compress_pr_app.bin,◆,吻合
+MISC-0031,WF02,XM6 目标器件,compress_pr_app.bin,◆,吻合
+MISC-0032,WF02,XM6 目标器件,compress_pr_app.bin,◆,吻合
+MISC-0033,WF02,XM6 目标器件,00_rtos.bin,◆,吻合
+MISC-0034,WF02,XM6 目标器件,00_rtos.bin,◆,吻合
+MISC-0035,WF02,XM6 目标器件,07_image7.bin,◇,限定
+BOOT-0022,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT-0023,WF02,U-Boot bootcmd,uboot.bin,◆,限定
+BOOT-0024,WF02,U-Boot 延时,uboot.bin,◆,限定
+BOOT-0025,WF02,U-Boot MMC,uboot.bin,◆,限定
+BOOT-0047,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0048,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0049,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0050,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0051,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0052,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0053,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0054,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0055,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0056,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0057,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0058,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0059,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0060,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0061,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0062,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0063,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0064,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0065,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0066,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0067,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0068,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0069,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0070,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0071,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0072,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0073,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0074,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0075,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0076,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0077,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT-0078,WF02,U-Boot 环境变量,uboot.bin,◆,限定
+BOOT3-0135,WF02,NAND 逻辑映射,loader1,◆,吻合
+BOOT3-0136,WF02,NAND 逻辑映射,program,◆,吻合
+BOOT3-0137,WF02,NAND 逻辑映射,U-Boot,◆,吻合
+BOOT3-0138,WF02,NAND 逻辑映射,kernel,◆,吻合
+BOOT3-0139,WF02,NAND 逻辑映射,DTB,◆,吻合
+BOOT3-0140,WF02,NAND 逻辑映射,rootfs0,◆,限定
+BOOT3-0141,WF02,NAND 逻辑映射,rootfs1,◆,限定
+PMU2-0090,WF02,loader1 电源域初始化,01_loader1.bin,◆,吻合
+PMU2-0091,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+PMU2-0092,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+PMU2-0093,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+PMU2-0094,WF02,loader1 电源域初始化,01_loader1.bin,◆,吻合
+PMU2-0095,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+PMU2-0096,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+PMU2-0097,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+PMU2-0098,WF02,loader1 电源域初始化,01_loader1.bin,◆,差异
+PMU2-0099,WF02,loader1 电源域初始化,01_loader1.bin,◇,限定
+BOOT-0026,WF02,kernel 解压,kernel,◆,吻合
+BOOT-0027,WF02,kernel 启动参数,kernel,◆,吻合
+BOOT-0028,WF02,内核虚拟基址,kernel,◆,吻合
+BOOT-0029,WF02,DTB,devicetree.dtb,◆,吻合
+BOOT-0030,WF02,rootfs0,rootfs_slram0,◆,吻合
+BOOT-0031,WF02,rootfs1,rootfs_slram1,◆,吻合
+BOOT3-0167,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,限定
+BOOT3-0168,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,限定
+BOOT3-0169,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,限定
+BOOT3-0170,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,吻合
+BOOT3-0171,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,吻合
+BOOT3-0172,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,吻合
+BOOT3-0173,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,吻合
+BOOT3-0174,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,吻合
+BOOT3-0175,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,吻合
+BOOT3-0176,WF02,T2 共享内存描述块,PA 0x4_AC00_0000,◆,吻合
+BOOT3-0177,WF02,T2 共享内存描述块,01_loader1.bin,◆,吻合
+BOOT3-0178,WF02,T2 共享内存描述块,devicetree.dtb,◆,吻合
+PMU2-0105,WF02,boot strap / latch,01_loader1.bin,◆,差异
+PMU2-0106,WF02,boot strap / latch,01_loader1.bin,◆,差异
+PMU2-0107,WF02,boot strap / latch,01_loader1.bin,◆,差异
+PMU2-0108,WF02,boot strap / latch,01_loader1.bin,◆,差异
+PMU2-0109,WF02,boot strap / latch,01_loader1.bin,◆,吻合
+PMU2-0110,WF02,boot strap / latch,01_loader1.bin,◆,差异
+PMU2-0111,WF02,boot strap / latch,01_loader1.bin,◆,差异
+PMU2-0112,WF02,boot strap / latch,01_loader1.bin,◆,限定
+PMU2-0113,WF02,boot strap / latch,MMIO,◆,限定
+BOOT-0032,WF02,Linux init,rootfs0:/sbin/init,◆,限定
+BOOT-0033,WF02,finit,rootfs0:/sbin/finit,◆,限定
+BOOT-0034,WF02,S02-mount,rootfs0:/etc/init.d/S02-mount,◆,限定
+BOOT-0035,WF02,S03-modules,rootfs0:/etc/init.d/S03-modules,◆,限定
+BOOT-0036,WF02,S10-ifup,rootfs0:/etc/init.d/S10-ifup,◆,限定
+BOOT-0037,WF02,psm/ptpip/usbd,rootfs1:/usr/pvc/bin/*,◆,限定
+BOOT3-0179,WF02,EL3 时序预算,loader1 启动阶段,◇,吻合
+BOOT3-0180,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0181,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0182,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0183,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0184,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0185,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0186,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0187,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT3-0188,WF02,EL3 时序预算,loader1 启动阶段,◇,限定
+BOOT-0038,WF02,相机应用/首屏,compress_pr_app.bin,◆,限定
+BOOT-0039,WF02,首屏时间,UART log,◆,限定
+BOOT3-0189,WF02,U-Boot 启动,program#2 uboot,◆,限定
+BOOT3-0190,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0191,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0192,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0193,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0194,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0195,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0196,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0197,WF02,U-Boot 启动,uboot.bin,◆,差异
+BOOT3-0198,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0199,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0200,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0201,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0202,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0203,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT3-0204,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT3-0205,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT3-0206,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT3-0207,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT3-0208,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT3-0209,WF02,U-Boot 启动,uboot.bin,◆,限定
+BOOT3-0210,WF02,U-Boot 启动,uboot.bin,◆,吻合
+BOOT3-0211,WF02,booti 装载 kernel,program#3 kernel,◆,吻合
+BOOT3-0212,WF02,booti 装载 kernel,kernel Image 头,◆,吻合
+BOOT3-0213,WF02,booti 装载 kernel,kernel Image 头,◆,吻合
+BOOT3-0214,WF02,booti 装载 kernel,kernel Image 头,◆,吻合
+BOOT3-0215,WF02,booti 装载 kernel,kernel Image 头,◆,吻合
+BOOT3-0216,WF02,booti 装载 kernel,kernel Image 头,◆,吻合
+BOOT3-0217,WF02,booti 装载 kernel,kernel Image 副本,◆,吻合
+BOOT3-0218,WF02,booti 装载 kernel,kernel Image 副本,◆,吻合
+BOOT3-0219,WF02,booti 装载 kernel,kernel Image 副本,◆,吻合
+BOOT3-0220,WF02,booti 装载 kernel,kernel Image,◆,吻合
+BOOT3-0221,WF02,booti 装载 kernel,kernel Image,◆,吻合
+BOOT3-0222,WF02,booti 装载 kernel,kernel Image,◆,吻合
+BOOT3-0223,WF02,kernel bootargs,devicetree.dtb chosen,◆,吻合
+BOOT3-0224,WF02,kernel bootargs,devicetree.dtb chosen,◆,吻合
+BOOT3-0225,WF02,kernel bootargs,devicetree.dtb chosen,◆,吻合
+BOOT3-0226,WF02,kernel bootargs,devicetree.dtb chosen,◆,吻合
+BOOT3-0227,WF02,kernel bootargs,devicetree.dtb chosen,◆,吻合
+BOOT3-0228,WF02,kernel bootargs,devicetree.dtb chosen,◆,吻合
+BOOT3-0229,WF02,kernel bootargs,devicetree.dtb chosen,◆,吻合
+BOOT3-0230,WF02,kernel bootargs,devicetree.dtb chosen,◆,限定
+BOOT3-0231,WF02,kernel bootargs,devicetree.dtb chosen,◆,限定
+BOOT3-0232,WF02,kernel bootargs,devicetree.dtb chosen,◆,限定
+BOOT3-0233,WF02,DTB 装载,program#4 devicetree,◆,限定
+BOOT3-0234,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0235,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0236,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0237,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0238,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0239,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0240,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0241,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0242,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0243,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0244,WF02,DTB 装载,devicetree.dtb,◆,限定
+BOOT3-0245,WF02,rootfs 装载,rootfs0(slram0),◆,限定
+BOOT3-0246,WF02,rootfs 装载,rootfs1(slram1),◆,限定
+BOOT3-0247,WF02,rootfs 装载,slram0 superblock,◆,限定
+BOOT3-0248,WF02,rootfs 装载,slram0 tables,◆,限定
+BOOT3-0249,WF02,rootfs 装载,slram1 superblock,◆,限定
+BOOT3-0250,WF02,rootfs 装载,slram1 tables,◆,吻合
+BOOT3-0251,WF02,rootfs 装载,slram0 窗口,◆,吻合
+BOOT3-0252,WF02,rootfs 装载,slram1 窗口,◆,吻合
+BOOT3-0253,WF02,rootfs 装载,/dev/mtdblock0,◆,吻合
+BOOT3-0254,WF02,rootfs 装载,/dev/mtdblock1,◆,吻合
+BOOT3-0255,WF02,Linux init,rootfs0:/etc/inittab,◆,吻合
+BOOT3-0256,WF02,Linux init,rootfs0:/sbin/init,◆,吻合
+BOOT3-0257,WF02,Linux init,rootfs0:/sbin/finit,◆,吻合
+BOOT3-0258,WF02,Linux init,rootfs0:/sbin/finit,◆,吻合
+BOOT3-0259,WF02,Linux init,rootfs0:/etc/init.d/rc.local,◆,吻合
+BOOT3-0260,WF02,Linux init,rootfs0:/etc/init.d/S02-mount,◆,吻合
+BOOT3-0261,WF02,Linux init,rootfs0:/etc/fstab,◆,吻合
+BOOT3-0262,WF02,Linux init,rootfs0:/etc/init.d/S03-modules,◆,吻合
+BOOT3-0263,WF02,Linux init,rootfs0:/etc/modules,◆,吻合
+BOOT3-0264,WF02,Linux init,rootfs0:/etc/init.d/S10-ifup,◆,吻合
+BOOT3-0265,WF02,Linux init,rootfs0:/usr/pvc/bin/nwa,◆,吻合
+BOOT3-0266,WF02,Linux init,rootfs0:/etc/init.d/netstart,◆,吻合
+BOOT3-0267,WF02,Linux init,rootfs0:/etc/init.d/mediastart,◆,吻合
+BOOT3-0268,WF02,Linux init,rootfs0:/etc/init.d/usbhostinit,◆,吻合
+BOOT3-0269,WF02,Linux init,rootfs0:/etc/init.d/usbdevicestart,◆,吻合
+BOOT3-0270,WF02,Linux init,rootfs0:/etc/init.d/usbdevstart,◆,限定
+BOOT3-0271,WF02,用户态守护进程,rootfs1:usr/pvc/bin/net,◆,限定
+BOOT3-0272,WF02,用户态守护进程,rootfs1:usr/pvc/bin/psm,◆,限定
+BOOT3-0273,WF02,用户态守护进程,rootfs0:usr/pvc/bin/dfs,◆,限定
+BOOT3-0274,WF02,用户态守护进程,rootfs1:usr/pvc/bin/lvdp,◆,限定
+BOOT3-0275,WF02,用户态守护进程,rootfs1:usr/pvc/bin/link,◆,限定
+BOOT3-0276,WF02,用户态守护进程,rootfs1:usr/pvc/bin/rtsp,◆,限定
+BOOT3-0277,WF02,用户态守护进程,rootfs1:usr/pvc/bin/ptpip,◆,限定
+BOOT3-0278,WF02,用户态守护进程,rootfs1:usr/pvc/bin/usbd,◆,限定
+BOOT3-0279,WF02,用户态守护进程,rootfs1:usr/pvc/bin/ua,◆,限定
+BOOT3-0280,WF02,用户态守护进程,rootfs1:usr/pvc/bin/picm,◆,限定
+BOOT3-0281,WF02,用户态守护进程,rootfs1:usr/pvc/bin/nws,◆,限定
+DNGCIF-0003,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0005,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0007,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0009,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0010,WF08,DNG/CameraIFD,P1074777.RW2,◇,限定
+DNGCIF-0013,WF08,DNG/CameraIFD,P1074777.RW2,◇,限定
+DNGCIF-0014,WF08,DNG/CameraIFD,P1074777.RW2,◇,限定
+DNGCIF-0015,WF08,DNG/CameraIFD,P1074777.RW2,◇,限定
+DNGCIF-0017,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0026,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0028,WF08,DNG/CameraIFD,P1074777.RW2,◆,吻合
+DNGCIF-0029,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0030,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0031,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0032,WF08,DNG/CameraIFD,P1074777.RW2,◇,限定
+DNGCIF-0033,WF08,DNG/CameraIFD,P1074777.RW2,◇,限定
+DNGCIF-0034,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0035,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0036,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0037,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0038,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0039,WF08,DNG/CameraIFD,P1074777.RW2,◇,限定
+DNGCIF-0040,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0041,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0042,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGCIF-0046,WF08,DNG/CameraIFD,P1074777.RW2,◆,限定
+DNGR-0001,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0002,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0003,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0004,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0005,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0006,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0007,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0008,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0009,WF08,DNG 负结果闭合,05_program.bin,◇,限定
+DNGR-0010,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0011,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0012,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0013,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0014,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0015,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0016,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0017,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0018,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0019,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0020,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0021,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0022,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0023,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0024,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0025,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0026,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0027,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0029,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0030,WF08,DNG 负结果闭合,05_program.bin,◇,限定
+DNGR-0031,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0032,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0033,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0034,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0035,WF08,DNG 负结果闭合,05_program.bin,◇,限定
+DNGR-0036,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0037,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0038,WF08,DNG 负结果闭合,05_program.bin,◇,限定
+DNGR-0039,WF08,DNG 负结果闭合,05_program.bin,◆,吻合
+DNGR-0040,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0041,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0042,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0043,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0044,WF08,DNG 负结果闭合,05_program.bin,◇,限定
+DNGR-0045,WF08,DNG 负结果闭合,05_program.bin,◇,限定
+DNGR-0046,WF08,DNG 负结果闭合,05_program.bin,◇,限定
+DNGR-0047,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+DNGR-0048,WF08,DNG 负结果闭合,05_program.bin,◆,限定
+MED-0001,WF08,快门键,compress_pr_app.bin,◆,吻合
+MED3-0001,WF08,快门半按,compress_pr_app.bin,◆,吻合
+SD-0011,WF08,DCIM 内容,E:/DCIM,◆,限定
+MED-0002,WF08,传感器读出,rtos.bin,◆,限定
+MED3-0002,WF08,AE 锁定,compress_pr_app.bin,◇,吻合
+MED3-0003,WF08,AF 锁定,compress_pr_app.bin,◆,限定
+MED-0003,WF08,ISP 前端,compress_pr_app.bin,◆,限定
+MED-0004,WF08,ISP 后端,compress_pr_app.bin,◆,限定
+MED3-0004,WF08,光圈驱动,L-Lens,◇,限定
+MED3-0005,WF08,机械快门,shutter,◇,限定
+EXIF2-0169,WF08,预览/缩略图偏移与长度,07_postboot1_r.bin（RTOS）,◆,吻合
+EXIF2-0170,WF08,预览/缩略图偏移与长度,07_postboot1_r.bin（RTOS）,◆,吻合
+EXIF2-0171,WF08,预览/缩略图偏移与长度,07_postboot1_r.bin（RTOS）,◆,吻合
+EXIF2-0188,WF08,预览/缩略图偏移与长度,13_postboot3_r_2.bin（RTOS data）,◆,吻合
+EXIF2-0189,WF08,预览/缩略图偏移与长度,13_postboot3_r_2.bin（RTOS data）,◆,吻合
+MED-0005,WF08,JPEG 编码,compress_pr_app.bin,◆,限定
+MED-0006,WF08,RAW/DNG,compress_pr_app.bin,◆,限定
+MED3-0006,WF08,传感器读出,compress_pr_app.bin,◆,吻合
+MED3-0007,WF08,SRO 读出,compress_pr_app.bin,◆,吻合
+EXIF2-0195,WF08,标准 still JPEG 的 IFD0 动态填充（复核）,compress_pr_app.bin（RTOS app）,◆,限定
+EXIF2-0197,WF08,标准 still JPEG 的 IFD0 动态填充（复核）,09_postboot3_r.bin（RTOS）,◆,限定
+EXIF2-0199,WF08,标准 still JPEG 的 IFD0 动态填充（复核）,compress_pr_app.bin（RTOS app）,◆,吻合
+EXIF2-0200,WF08,标准 still JPEG 的 IFD0 动态填充（复核）,compress_pr_app.bin（RTOS app）,◆,吻合
+MED-0007,WF08,文件组装,compress_pr_app.bin,◆,限定
+MED-0008,WF08,落盘,rootfs1:/usr/pvc/bin/psm,◆,限定
+MED3-0008,WF08,B2B,compress_pr_app.bin,◆,吻合
+MED3-0009,WF08,B2R,compress_pr_app.bin,◆,吻合
+MED3-0010,WF08,R2Y,compress_pr_app.bin,◆,吻合
+MED3-0011,WF08,CNR,compress_pr_app.bin,◆,吻合
+MED-0845,WF08,JPEG 头解析/重写,compress_pr_app.bin（RTOS app）,◆,吻合
+MED-0850,WF08,JPEG 头解析/重写,compress_pr_app.bin（RTOS app）,◆,吻合
+MED3-0012,WF08,IPU,compress_pr_app.bin,◆,吻合
+MED3-0013,WF08,RSZ,compress_pr_app.bin,◆,吻合
+MED3-0014,WF08,JPEGC,compress_pr_app.bin,◆,吻合
+MED3-0015,WF08,RAW/DNG,compress_pr_app.bin,◆,限定
+MED3-0016,WF08,EXIF/元数据,compress_pr_app.bin,◇,限定
+MED3-0017,WF08,文件组装,compress_pr_app.bin,◆,限定
+MED3-0018,WF08,IPCU 传输,compress_pr_app.bin,◆,限定
+MED3-0019,WF08,DFS,rootfs0:/usr/pvc/bin/dfs,◆,限定
+MED3-0020,WF08,SD 写,sdd.ko,◆,限定
+MED3-0021,WF08,exFAT 落盘,exFAT,◆,限定
+MED-0885,WF08,预览/缩略图链路,09_postboot3_r.bin（RTOS）,◆,吻合
+MED-0886,WF08,预览/缩略图链路,09_postboot3_r.bin（RTOS）,◆,吻合
+MED-0887,WF08,预览/缩略图链路,09_postboot3_r.bin（RTOS）,◆,吻合
+MED-0890,WF08,预览/缩略图链路,compress_pr_app.bin（RTOS app）,◆,差异
+MED-0893,WF08,预览/缩略图链路,13_postboot3_r_2.bin（RTOS）,◇,差异
+MED-0897,WF08,未决,（跨组件；未定）,○,未决
+MCEISR-0001,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0002,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0003,WF09,MCE 中断,rtos.bin,◆,差异
+MCEISR-0004,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0005,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0006,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0007,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0008,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0009,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0010,WF09,MCE 中断,rtos.bin,◆,差异
+MCEISR-0011,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0012,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0013,WF09,MCE 中断,rtos.bin,◆,差异
+MCEISR-0014,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0015,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0016,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0017,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0018,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0019,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0020,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0021,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0022,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0023,WF09,MCE 中断,rtos.bin,◆,差异
+MCEISR-0024,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0025,WF09,MCE 中断,rtos.bin,◆,差异
+MCEISR-0026,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0027,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0028,WF09,MCE 中断,rtos.bin,◆,差异
+MCEISR-0029,WF09,MCE 中断,rtos.bin,◇,差异
+MCEISR-0030,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0031,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0032,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0033,WF09,MCE 中断,rtos.bin,◆,吻合
+MCEISR-0034,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0035,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0036,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0037,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0038,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0039,WF09,MCE 中断,rtos.bin,◆,限定
+MCEISR-0040,WF09,MCE 中断,rtos.bin,○,未决
+MCEISR-0041,WF09,MCE 中断,rtos.bin,○,未决
+MCEISR-0042,WF09,MCE 中断,rtos.bin,○,限定
+MCEISR-0043,WF09,MCE 中断,rtos.bin,◇,限定
+MCEISR-0044,WF09,MCE 中断,rtos.bin,○,限定
+MCEISR-0045,WF09,MCE 中断,rtos.bin,○,限定
+MED-0010,WF09,传感器模式表,compress_pr_app.bin,◆,限定
+MF4-0008,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0009,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0010,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0025,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0026,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0028,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0032,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0033,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0034,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+MF4-0035,WF09,f4 格式族,compress_pr_app.bin,◇,限定
+MF4-0044,WF09,f4 格式族,compress_pr_app.bin,○,限定
+MF4-0045,WF09,f4 格式族,compress_pr_app.bin,◆,限定
+NOC-0001,WF09,NoC 与编码器窗口,rtos.bin,◆,限定
+NOC-0002,WF09,NoC 与编码器窗口,rtos.bin,◆,限定
+NOC-0003,WF09,NoC 与编码器窗口,rtos.bin,◆,限定
+NOC-0004,WF09,NoC 与编码器窗口,rtos.bin,◇,限定
+NOC-0005,WF09,NoC 与编码器窗口,rtos.bin,◇,限定
+NOC-0006,WF09,NoC 与编码器窗口,rtos.bin,○,限定
+NOC-0007,WF09,NoC 与编码器窗口,rtos.bin,◇,限定
+RCM-0001,WF09,RTOS RCM 服务,rtos.bin,◆,吻合
+RCM-0002,WF09,RTOS RCM 服务,rtos.bin,◆,吻合
+RCM-0003,WF09,RTOS RCM 服务,rtos.bin,◆,限定
+RCM-0004,WF09,RTOS RCM 服务,rtos.bin,◆,限定
+RCM-0005,WF09,RTOS RCM 服务,rtos.bin,◇,限定
+RCM-0006,WF09,RTOS RCM 服务,rtos.bin,◆,吻合
+RCM-0007,WF09,RTOS RCM 服务,rtos.bin,◇,限定
+RCM-0008,WF09,RTOS RCM 服务,rtos.bin,◆,限定
+VAV-0011,WF09,AVInputManager vtable,09_postboot3_r.bin,◆,限定
+VAV-0026,WF09,AVInputManager vtable,09_postboot3_r.bin,◆,限定
+VAV-0027,WF09,AVInputManager vtable,09_postboot3_r.bin,◆,限定
+VAV-0029,WF09,AVInputManager vtable,09_postboot3_r.bin,◆,限定
+VAV-0030,WF09,AVInputManager vtable,09_postboot3_r.bin,◆,限定
+VAV-0052,WF09,AVInputManager vtable,09_postboot3_r.bin,◆,限定
+VCL2-0035,WF09,VCL 5 类 vtable,09_postboot3_r.bin,◇,限定
+VCL2-0071,WF09,VCL 5 类 vtable,09_postboot3_r.bin,◇,限定
+VCLF-0003,WF09,编码器 VCL 固件,09_postboot3_r.bin,◆,限定
+VCLF-0004,WF09,编码器 VCL 固件,09_postboot3_r.bin,◆,限定
+VCLF-0005,WF09,编码器 VCL 固件,09_postboot3_r.bin,◆,限定
+VCLF-0006,WF09,编码器 VCL 固件,09_postboot3_r.bin,◇,限定
+VCLF-0007,WF09,编码器 VCL 固件,09_postboot3_r.bin,◇,限定
+VCLF-0008,WF09,编码器 VCL 固件,09_postboot3_r.bin,◇,限定
+VCLF-0009,WF09,编码器 VCL 固件,09_postboot3_r.bin,◇,限定
+VCLF-0010,WF09,编码器 VCL 固件,09_postboot3_r.bin,◆,吻合
+VCLF-0011,WF09,编码器 VCL 固件,09_postboot3_r.bin,◆,差异
+VCLF-0012,WF09,编码器 VCL 固件,09_postboot3_r.bin,◇,限定
+VCLF-0013,WF09,编码器 VCL 固件,09_postboot3_r.bin,◇,限定
+VCLVT-0006,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0007,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0008,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0009,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0010,WF09,VCL vtable,09_postboot3_r.bin,○,限定
+VCLVT-0011,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0012,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0013,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0014,WF09,VCL vtable,09_postboot3_r.bin,◇,限定
+VCLVT-0015,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0074,WF09,VCL vtable,09_postboot3_r.bin,◆,限定
+VCLVT-0075,WF09,VCL vtable,09_postboot3_r.bin,◇,限定
+VCLVT-0076,WF09,VCL vtable,09_postboot3_r.bin,◇,限定
+MED-0011,WF09,逐帧中断,rtos.bin,◆,限定
+VID-0016,WF09,RCP 参数桩,compress_pr_app.bin,◆,限定
+VID-0023,WF09,C 段帧率枚举,compress_pr_app.bin,◆,限定
+VID-0026,WF09,C 段时基,compress_pr_app.bin,◆,限定
+VID-0027,WF09,B 段最大码率,compress_pr_app.bin,◆,限定
+VID-0028,WF09,B 段码控模式,compress_pr_app.bin,◇,限定
+VID-0031,WF09,A 段辅助参数,compress_pr_app.bin,○,限定
+MED-0012,WF09,编码器任务,compress_pr_app.bin,◆,吻合
+MED-0013,WF09,RCP 模式串,compress_pr_app.bin,◆,限定
+MED-0014,WF09,HEVC 4K60,RCP,◆,吻合
+MED-0015,WF09,ProRes 允许表,RCP,◆,限定
+MED-0016,WF09,视频环,DRAM,◆,吻合
+MED-0017,WF09,音频环,DRAM,◆,吻合
+VID-0042,WF09,RCM 寄存器名池(app),compress_pr_app.bin,◆,吻合
+VID-0043,WF09,RCM 名字指针池(app),compress_pr_app.bin,◆,吻合
+VID-0044,WF09,RCM dump 读取区,compress_pr_app.bin,◇,限定
+VID-0045,WF09,RCM 寄存器名表(RTOS),rtos.bin,◆,吻合
+VID-0046,WF09,RCM 块名组起点,rtos.bin,◆,限定
+VID-0047,WF09,RCM NoC 桥 ID,rtos.bin,◆,吻合
+VID-0048,WF09,RCM 寄存器组,rtos.bin,◆,限定
+VID-0049,WF09,RCM MMIO 基址/写者,rtos.bin,○,限定
+VID-0050,WF09,IEFW RCM 控制 API,compress_pr_app.bin,◆,限定
+VID-0051,WF09,JPEGC 硬件对象,rtos.bin,◆,吻合
+VID-0052,WF09,MCE 中断对象,rtos.bin,◆,限定
+VID-0053,WF09,MCE 寄存器写者,postboot3_r,○,限定
+VID2-0025,WF09,RCP B2 最大码率 bps,compress_pr_app.bin,◆,限定
+MED-0018,WF09,封装,compress_pr_app.bin,◆,限定
+MED-0019,WF09,写卡,sdd.ko,◆,限定
+VID-0058,WF09,DTS shared_commem,unpacked/dtb/devicetree.dts,◆,吻合
+VID-0062,WF09,编码器三环构造,postboot3_r,◆,限定
+VID-0063,WF09,环操作包装,postboot3_r,◆,限定
+VID-0064,WF09,StcRingbuffer API 名,postboot3_r,◆,限定
+VID-0065,WF09,StcRingPointer API 名,postboot3_r,◆,限定
+VID-0066,WF09,StcRingBufferManager,postboot3_r,◇,限定
+VID-0067,WF09,ustream 头解析 API,postboot3_r,◆,限定
+VID-0068,WF09,ustream 消费者字段,postboot3_r,◇,限定
+VID-0069,WF09,环容量算例,DRAM,◇,限定
+VID-0070,WF09,环管理结构,DRAM,○,限定
+VID2-0066,WF09,上下文预算字段,compress_pr_app.bin,◆,限定
+VID2-0067,WF09,上下文标志字段,compress_pr_app.bin,◆,限定
+VID2-0068,WF09,上下文分配器,compress_pr_app.bin,◆,吻合
+VID2-0069,WF09,上下文取用 API,compress_pr_app.bin,◆,吻合
+VID2-0070,WF09,上下文子对象 0x1250,compress_pr_app.bin,◆,吻合
+VID2-0071,WF09,上下文 setBudget,compress_pr_app.bin,◆,吻合
+VID2-0072,WF09,上下文 setFlag,compress_pr_app.bin,◆,吻合
+VID2-0073,WF09,上下文访问点统计,compress_pr_app.bin,◆,限定
+VID2-0075,WF09,上下文二次消费者,compress_pr_app.bin,◆,吻合
+VID2-0083,WF09,MCE 中断对象组,rtos.bin,◆,吻合
+VID2-0084,WF09,MCE 中断路由字,rtos.bin,◇,限定
+VID2-0085,WF09,JPEGC 硬件对象,rtos.bin,◆,限定
+VID2-0086,WF09,JPEGD 硬件对象,rtos.bin,◆,限定
+VID2-0087,WF09,RCM 寄存器名表,rtos.bin,◆,限定
+VID2-0088,WF09,RCM 寄存器功能清单,rtos.bin,◆,限定
+VID2-0089,WF09,RCM NoC 桥 ID,rtos.bin,◆,限定
+VID2-0090,WF09,app 寄存器 dump 表格式,compress_pr_app.bin,◆,限定
+VID2-0091,WF09,app 寄存器块地图,compress_pr_app.bin,◆,限定
+VID2-0092,WF09,编码器块未入 dump 表,compress_pr_app.bin,◆,限定
+VID2-0093,WF09,RTOS 无编码器 MMIO 立即数,rtos.bin,◆,限定
+VID2-0094,WF09,MCE/RCM MMIO 基址,rtos.bin,○,限定
+VID2-0095,WF09,video 环物理区,DRAM,◆,限定
+VID2-0096,WF09,EL3 写 video-addr,01_loader1.bin,◆,限定
+VID2-0097,WF09,EL3 写 video-size,01_loader1.bin,◆,限定
+VID2-0098,WF09,共享描述块,DRAM,◆,限定
+VID2-0099,WF09,DTS shared_commem,unpacked/dtb/devicetree.dts,◆,限定
+VID2-0104,WF09,VclRingBuffer.In(n),09_postboot3_r.bin,◆,限定
+VID2-0105,WF09,VclRingBuffer.Out(n),09_postboot3_r.bin,◆,限定
+VID2-0106,WF09,VclRingBuffer.getUsedSize,09_postboot3_r.bin,◆,限定
+VID2-0107,WF09,VclRingBuffer.getFreeSize,09_postboot3_r.bin,◆,限定
+VID2-0108,WF09,编码器三环构造,09_postboot3_r.bin,◆,限定
+VID2-0109,WF09,环操作包装,09_postboot3_r.bin,◆,限定
+VID2-0110,WF09,StcRingPointer 布局,09_postboot3_r.bin,◆,限定
+VID2-0111,WF09,StcRingPointer 绑定环,09_postboot3_r.bin,◆,限定
+VID2-0112,WF09,StcRingPointer setValue,09_postboot3_r.bin,◆,限定
+VID2-0113,WF09,StcRingPointer 步进,09_postboot3_r.bin,◆,限定
+VID2-0114,WF09,StcRingPointer 反向步进,09_postboot3_r.bin,◆,限定
+VID2-0115,WF09,StcRingbuffer 对象字段,09_postboot3_r.bin,◆,限定
+VID2-0116,WF09,StcRingbuffer 方法集,09_postboot3_r.bin,◆,限定
+VID2-0117,WF09,StcRingbufferManager,09_postboot3_r.bin,◇,限定
+VID2-0118,WF09,ustream 帧头长度,09_postboot3_r.bin,◆,限定
+VID2-0119,WF09,ustream 类型字,09_postboot3_r.bin,◆,限定
+VID2-0120,WF09,ustream 视频包,09_postboot3_r.bin,◆,限定
+VID2-0121,WF09,ustream 音频包,09_postboot3_r.bin,◆,限定
+VID2-0122,WF09,ustream SPS/PPS 包,09_postboot3_r.bin,◆,限定
+VID2-0123,WF09,ustream 起始码,09_postboot3_r.bin,◆,吻合
+VID2-0124,WF09,ustream 大端读字,09_postboot3_r.bin,◆,限定
+VID2-0125,WF09,ustream 解析函数,09_postboot3_r.bin,◆,限定
+VID2-0126,WF09,帧取用函数,09_postboot3_r.bin,◆,限定
+VID2-0127,WF09,帧描述符结构,09_postboot3_r.bin,◆,限定
+VID2-0128,WF09,帧长度与指针,09_postboot3_r.bin,◆,限定
+VID2-0129,WF09,帧计数与 GOP 模,09_postboot3_r.bin,◆,限定
+VID2-0130,WF09,帧缓存快速路径,09_postboot3_r.bin,◆,限定
+VID2-0131,WF09,ustream 对象构造,09_postboot3_r.bin,◆,限定
+VID2-0132,WF09,ustream 对象创建点,09_postboot3_r.bin,◆,限定
+VID2-0133,WF09,封装 chunk 描述符,09_postboot3_r.bin,◆,限定
+VID2-0134,WF09,mux 初始化签名,09_postboot3_r.bin,◆,限定
+VID2-0135,WF09,0x1E6970 虚拟消费者,09_postboot3_r.bin,◆,限定
+HW-0728,WF10,MONI CODE,compress_pr_app.bin,◆,限定
+HW-0731,WF10,MONI CODE,compress_pr_app.bin,◆,限定
+MISC-0127,WF10,FDL 运行时地址,26_osdover.bin,◇,限定
+RR-0009,WF10,DISP CLBDT,DC-S5M2X,◆,限定
+RR-0025,WF10,剩余 MMIO 页失败,DC-S5M2X,◆,限定
+RR-0032,WF10,LTM knee/deknee,DC-S5M2X,◆,限定
+SD-0013,WF10,H3/AUTO 命令表,E:/H3.TXT,◆,限定
+MISC-0048,WF10,FDL font0 cMap,26_osdover.bin,◆,限定
+MISC-0049,WF10,FDL font0 cMap,26_osdover.bin,◆,限定
+MED-0024,WF10,LVDS/LCD,LCD,◆,限定
+MED-0025,WF10,OSD,osdover.bin,◆,吻合
+MISC-0053,WF10,FDL 其它块 cMap,26_osdover.bin,◆,吻合
+MISC-0054,WF10,FDL 其它块 cMap,26_osdover.bin,◆,吻合
+MISC-0055,WF10,FDL 其它块 cMap,26_osdover.bin,◆,限定
+MISC-0061,WF10,内置 FDL 字体,07_postboot1_r.bin,◆,吻合
+MISC-0062,WF10,内置 FDL 字体,07_postboot1_r.bin,◆,吻合
+MISC-0063,WF10,内置 FDL 字体,07_postboot1_r.bin,◇,吻合
+MISC-0064,WF10,FDL 格式识别,07_postboot1_r.bin,◆,吻合
+MISC-0065,WF10,FDL 格式识别,07_postboot1_r.bin,◆,吻合
+MISC-0066,WF10,FDL 字体表,07_postboot1_r.bin,◇,限定
+MISC-0120,WF10,FDL 消费者,compress_pr_app.bin,◆,限定
+MISC-0121,WF10,FDL 消费者,07_postboot1_r.bin,◆,吻合
+MISC-0122,WF10,FDL 消费者,07_postboot1_r.bin,◇,吻合
+MISC-0123,WF10,FDL 消费者,07_postboot1_r.bin,◆,吻合
+MISC-0124,WF10,FDL 消费者,07_postboot1_r.bin,◆,吻合
+MISC-0077,WF10,osddata 结构,27_osddata.bin,◆,限定
+MISC-0078,WF10,osddata 结构,27_osddata.bin,◆,限定
+MISC-0079,WF10,osddata 结构,27_osddata.bin,◆,限定
+MISC-0080,WF10,osddata 指针,27_osddata.bin,◆,限定
+MISC-0081,WF10,osddata 指针,27_osddata.bin,◇,限定
+MISC-0082,WF10,osddata 记录,27_osddata.bin,◆,限定
+MISC-0083,WF10,osddata 记录,27_osddata.bin,◇,限定
+MISC-0084,WF10,osddata 布局,27_osddata.bin,◆,限定
+MISC-0085,WF10,osddata 布局,27_osddata.bin,◆,限定
+MISC-0086,WF10,osddata 文本,27_osddata.bin,◆,限定
+MISC-0087,WF10,osddata 消费者,compress_pr_app.bin,○,限定
+MISC-0088,WF10,osddata 消费者,compress_pr_app.bin,◇,限定
+FMT-0020,WF10,模拟器 PMU,emulator,◆,限定
+FMT-0021,WF10,模拟器 DISP 读,emulator,◆,限定
+FMT-0022,WF10,VIF D 满宽,VIF,◆,限定
+FMT-0025,WF10,模拟器 OVSIZE 表,emulator,◇,限定
+FMT-0026,WF10,live OVSIZE/OHSIZE,emulator,◆,限定
+DEEP-01-0053,WF02,loader1 组件头,01_loader1.bin,◆,吻合
+DEEP-01-0054,WF02,loader1 组件头,01_loader1.bin,◆,限定
+DEEP-01-0055,WF02,loader1 组件头,01_loader1.bin,◆,吻合
+DEEP-01-0056,WF02,loader1 载荷,bootmon_27_full.bin,◆,吻合
+DEEP-01-0057,WF02,EL3 入口,bootmon_27_full.bin,◆,吻合
+DEEP-01-0058,WF02,按核分发,bootmon_27_full.bin,◆,吻合
+DEEP-01-0059,WF02,core0 main,bootmon_27_full.bin,◆,吻合
+DEEP-01-0060,WF02,串口初始化,bootmon_27_full.bin,◆,吻合
+DEEP-01-0061,WF02,启动状态块清零,bootmon_27_full.bin,◆,吻合
+DEEP-01-0062,WF02,T1 读取,bootmon_27_full.bin,◆,吻合
+DEEP-01-0063,WF02,冷/热判决,bootmon_27_full.bin,◆,吻合
+DEEP-01-0064,WF02,RTOS 冷载入,bootmon_27_full.bin,◆,吻合
+DEEP-01-0065,WF02,RTOS 热载入,bootmon_27_full.bin,◆,吻合
+DEEP-01-0066,WF02,状态块写者,bootmon_27_full.bin,◆,吻合
+DEEP-01-0067,WF02,compress_pr 头,bootmon_27_full.bin,◆,吻合
+DEEP-01-0068,WF02,compress_pr 载荷,bootmon_27_full.bin,◆,吻合
+DEEP-01-0069,WF02,RTOS 交接,bootmon_27_full.bin,◆,吻合
+DEEP-01-0070,WF02,core0-2 eret,bootmon_27_full.bin,◆,吻合
+BOOT-0079,WF02,0x4_036FFFC 标记,compress_pr_app.bin,◆,限定
+BOOT-0080,WF02,0xD154244 双值,bootmon_27_full.bin,◆,限定
+DEEP-01-0071,WF02,core3 quickboot,bootmon_27_full.bin,◆,吻合
+DEEP-01-0072,WF02,core3 冷路径,bootmon_27_full.bin,◆,吻合
+DEEP-01-0073,WF02,core3 交接写入者,bootmon_27_full.bin,◆,吻合
+DEEP-01-0074,WF02,core3 交接调用者,bootmon_27_full.bin,◆,吻合
+DEEP-01-0075,WF02,EL3 park 服务,bootmon_27_full.bin,◆,吻合
+DEEP-01-0076,WF02,app 写魔数,compress_pr_app.bin,◆,差异
+DEEP-01-0077,WF02,app 重启序列,compress_pr_app.bin,◆,差异
+DEEP-01-0078,WF02,app 清魔数,compress_pr_app.bin,◆,差异
+BOOT-0081,WF02,RTOS LZ4 门控,rtos.bin,◆,限定
+BOOT-0082,WF02,LZ4 三道门,rtos.bin,◆,限定
+BOOT-0083,WF02,app 入口跳转,rtos.bin,◆,限定
+BOOT-0084,WF02,T1 消费边界,bootmon_27_full.bin,◆,限定
+BOOT-0085,WF02,T1 信任边界,bootmon_27_full.bin,◆,限定
+BOOT-0086,WF02,U-Boot 头,program#2 uboot,◆,限定
+BOOT-0087,WF02,U-Boot bootcmd,program#2 uboot,◇,限定
+BOOT-0088,WF02,kernel Image,work/unpacked/kernel/Image,◆,限定
+BOOT-0089,WF02,kernel 命令行,program#4 devicetree,◇,限定
+BOOT-0090,WF02,rootfs0 装载,program#5 rootfs0,◆,限定
+BOOT-0091,WF02,rootfs1 装载,program#6 rootfs1,◆,限定
+BOOT-0092,WF02,DDR 参数表,bootmon_27_full.bin,◆,限定
+BOOT-0093,WF02,image7 结构,program#7 image7,◆,限定
+BOOT-0094,WF02,image7 消费者,program#7 image7,○,限定
+MED-8001,WF08,快门链,compress_pr_app.bin,◇,吻合
+MED-8002,WF08,拍照处理链,compress_pr_app.bin,◇,吻合
+MED-8053,WF08,拍照内存池,compress_pr_app.bin,◇,吻合
+DEEP-05-0019,WF09,能力 getter 簇（新）,work/compress_pr_app.bin,◆,限定
+DEEP-05-0020,WF09,SDM7/18 结构,work/compress_pr_app.bin,◆,差异
+DEEP-05-0021,WF09,SDM7/18 结构,work/compress_pr_app.bin,◆,差异
+DEEP-05-0022,WF09,VdOut[7]/[18],work/compress_pr_app.bin,◆,限定
+MED-0033,WF09,共享区 video 环,work/flashpath/linux_v27.dtb,◆,限定
+MED-0074,WF10,FDL/LUT 消费者,work/compress_pr_app.bin,◆,限定
+MED-0075,WF10,VdOut 消费者（新）,work/compress_pr_app.bin,◆,吻合
+MED-0076,WF10,VdOut→crop 结构（新）,work/compress_pr_app.bin,◆,限定
+MED-0077,WF10,VdOut→crop 调用,work/compress_pr_app.bin,◇,限定

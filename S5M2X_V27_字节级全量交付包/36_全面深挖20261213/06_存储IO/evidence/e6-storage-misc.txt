@@ -1,0 +1,276 @@
+# e6: storage misc (nvmd / exfat / ipcufs / usb_mem / mass-storage / dfs / ua)
+## nvmd modinfo (from .modinfo section)
+parmtype=CFE_CAPA_ADDR:ullong
+parmtype=CFE_SN_ADDR:ullong
+parmtype=CFE_FR_ADDR:ullong
+parmtype=CFE_VID_ADDR:ullong
+parmtype=APST_ENABLE:bool
+parmtype=CFE_TEMP_ADDR:ullong
+parmtype=PCI_LANE_TYPE:uint
+description=XQD/CFexpress Device Driver for Linux
+author=Panasonic Corporation
+license=Proprietary
+srcversion=4C0888B3099239FBECDF2FE
+alias=pci:v*d*sv*sd*bc01sc80i*
+alias=pci:v*d*sv*sd*bc01sc08i02*
+depends=pvc_pci_power
+name=nvmd
+vermagic=4.19.124 SMP mod_unload modversions aarch64
+
+
+## nvmd symbols (device node / ioctl / pci attach)
+71:      d0:	94000000 	bl	1bbc <nvm_dev_close_sub>
+656:     7c8:	94000000 	bl	19a0 <nvm_dev_open_sub>
+762:0000000000000910 <nvm_init_kthread>:
+785:     94c:	54000048 	b.hi	954 <nvm_init_kthread+0x44>  // b.pmore
+795:0000000000000968 <nvm_term_kthread>:
+811:0000000000000994 <nvm_init_irq>:
+816:00000000000009a0 <nvm_wait_irq>:
+836:00000000000009e0 <nvm_start_suspend_delay>:
+861:0000000000000a24 <nvm_clear_suspend_delay>:
+885:0000000000000a64 <nvm_pre_suspend>:
+887:     a68:	360801a1 	tbz	w1, #1, a9c <nvm_pre_suspend+0x38>
+904:0000000000000aa0 <nvm_post_suspend>:
+920:     ad0:	340002a0 	cbz	w0, b24 <nvm_post_suspend+0x84>
+947:     b1c:	b40008a1 	cbz	x1, c30 <nvm_post_suspend+0x190>
+950:     b24:	b40001f3 	cbz	x19, b60 <nvm_post_suspend+0xc0>
+963:     b50:	54000081 	b.ne	b60 <nvm_post_suspend+0xc0>  // b.any
+966:     b5c:	54fffbc0 	b.eq	ad4 <nvm_post_suspend+0x34>  // b.none
+971:     b6c:	37fffb60 	tbnz	w0, #31, ad8 <nvm_post_suspend+0x38>
+984:     b94:	36f80200 	tbz	w0, #31, bd4 <nvm_post_suspend+0x134>
+1007:     bd0:	17ffffce 	b	b08 <nvm_post_suspend+0x68>
+1011:     bdc:	34000060 	cbz	w0, be8 <nvm_post_suspend+0x148>
+1013:     be4:	17ffffc9 	b	b08 <nvm_post_suspend+0x68>
+1014:     be8:	b40001f3 	cbz	x19, c24 <nvm_post_suspend+0x184>
+1027:     c14:	54000081 	b.ne	c24 <nvm_post_suspend+0x184>  // b.any
+1030:     c20:	54fffe00 	b.eq	be0 <nvm_post_suspend+0x140>  // b.none
+1034:     c2c:	17ffffb7 	b	b08 <nvm_post_suspend+0x68>
+1040:0000000000000c40 <nvm_suspend>:
+1062:     c84:	36f801a0 	tbz	w0, #31, cb8 <nvm_suspend+0x78>
+1086:     cc4:	36f80280 	tbz	w0, #31, d14 <nvm_suspend+0xd4>
+1112:     d0c:	b4000b81 	cbz	x1, e7c <nvm_suspend+0x23c>
+56:   9a70 CFE_CAPA_ADDR
+57:   9a7e CFE_SN_ADDR
+58:   9a8a CFE_FR_ADDR
+59:   9a96 CFE_VID_ADDR
+61:   9aaf CFE_TEMP_ADDR
+62:   9abd PCI_LANE_TYPE
+63:   9ad0 nvm_dev_ioctl
+64:   9b90 nvm_dev_open_sub
+65:   9ba1 nvm_dev_open
+66:   9bae nvm_dev_close_sub
+67:   9bc0 nvm_dev_release
+134:   a1ac parmtype=CFE_CAPA_ADDR:ullong
+135:   a1ca parmtype=CFE_SN_ADDR:ullong
+136:   a1e6 parmtype=CFE_FR_ADDR:ullong
+137:   a202 parmtype=CFE_VID_ADDR:ullong
+139:   a239 parmtype=CFE_TEMP_ADDR:ullong
+140:   a257 parmtype=PCI_LANE_TYPE:uint
+145:   a2f9 alias=pci:v*d*sv*sd*bc01sc80i*
+146:   a318 alias=pci:v*d*sv*sd*bc01sc08i02*
+147:   a339 depends=pvc_pci_power
+148:   a34f name=nvmd
+151:   a395 3<nvm-%s> %u: %s(%u) nvm_dev_close_sub (rc=%d)
+165:   a586 3<nvm-%s> %u: %s(%u) nvm_dev_open_sub (rc=%d)
+182:   a849 3<nvm-%s> %u: %s(%u) NVM Device State Error (cmd=0x%x nvm_dev_state=%d)
+191:   aa67 3<nvm-%s> %u: %s(%u) NVM Device State Error (nvm_dev_state=%d)
+195:   ab3f 3<nvm-%s> %u: %s(%u) nvm_dev_open_sub (rc=%d)
+198:   abc4 3<nvm-%s> %u: %s(%u) nvm_dev_close_sub (rc=%d)
+248:   b56f nvmd_admin_sq
+249:   b57e 3<nvm-%s> %u: %s(%u) dma_pool_create (nvmd_admin_sq)
+250:   b5b5 3<nvm-%s> %u: %s(%u) dma_pool_alloc (nvmd_admin_sq)
+
+## usb_mem.ko modinfo + interface
+1:    378 usb_mem_major
+3:    39c description=USB memory device driver
+5:    3d2 parmtype=usb_mem_major:int
+8:    421 name=usb_mem
+37:  68:	90000000 	adrp	x0, 0 <memstart_addr>
+38:			68: R_AARCH64_ADR_PREL_PG_HI21	memstart_addr
+40:			6c: R_AARCH64_LDST64_ABS_LO12_NC	memstart_addr
+63:  c4:	94000000 	bl	0 <__arch_copy_from_user>
+64:			c4: R_AARCH64_CALL26	__arch_copy_from_user
+73:  e4:	90000001 	adrp	x1, 0 <memstart_addr>
+74:			e4: R_AARCH64_ADR_PREL_PG_HI21	memstart_addr
+77:			ec: R_AARCH64_LDST64_ABS_LO12_NC	memstart_addr
+95: 134:	94000000 	bl	0 <__arch_copy_to_user>
+96:			134: R_AARCH64_CALL26	__arch_copy_to_user
+101: 148:	90000001 	adrp	x1, 0 <kimage_voffset>
+102:			148: R_AARCH64_ADR_PREL_PG_HI21	kimage_voffset
+104:			14c: R_AARCH64_LDST64_ABS_LO12_NC	kimage_voffset
+122: 180:	94000000 	bl	0 <cdev_del>
+123:			180: R_AARCH64_CALL26	cdev_del
+164:  44:	94000000 	bl	0 <cdev_init>
+165:			44: R_AARCH64_CALL26	cdev_init
+169:  54:	94000000 	bl	0 <cdev_add>
+170:			54: R_AARCH64_CALL26	cdev_add
+
+## exfat config + mount option discard source line
+318:CONFIG_EXFAT_FS=y
+3728:	Opt_discard,
+3748:	{Opt_discard, "discard"},
+3841:		case Opt_discard:
+4086:static struct file_system_type exfat_fs_type = {
+4088:	.name        = "exfat",
+4118:	err = register_filesystem(&exfat_fs_type);
+4128:	unregister_filesystem(&exfat_fs_type);
+
+## ipcufs fs name + protocol constants
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:75:static struct backing_dev_info *ipcufs_bdi[IPCUFS_MAX_DRV_NUM];
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:76:static u32 inode_num[IPCUFS_MAX_DRV_NUM];
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:77:static struct fake_inode *fake_file[IPCUFS_MAX_DRV_NUM];
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:109:	case IFSA_MOUNTING:
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:110:		pr_err("CMD\t:0x%x(%s)\n", cmd, "IFSA_MOUNTING");
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:272:	for (n = 1; n < IPCUFS_MAX_INODE_NUM; n++)
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:380:	for (i = 0; i < IPCUFS_MAX_DRV_NUM; i++) {
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:433:	for (i = 0; i < IPCUFS_MAX_DRV_NUM; i++) {
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:641:	it->u.action = IFSA_CLOSE;
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:998:			it->c.rdir.request_nums = IPCUFS_READDIR_MAX;
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:1003:		for (j = 0; j < IPCUFS_READDIR_MAX; j++) {
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2238:	buf->f_files = IPCUFS_MAX_INODE_NUM - 1;
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2289:			s < 0 || s >= IPCUFS_MAX_DRV_NUM) {
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2297:		*user_inode_num = IPCUFS_MAX_INODE_NUM;
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2307:				temp > IPCUFS_MAX_INODE_NUM)
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2439:	it->u.action = IFSA_MOUNTING;
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2476:static struct file_system_type ipcufs_type = {
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2477:	.name = "ipcufs",
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2526:	offset = IPCU_COMMEM_DOMAIN_SIZE * send_mb;
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2533:	page_shm = ioremap(page_shm_paddr, IPCUFS_PAGE_BUF_SIZE);
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.c:2535:	dio_buf = kmalloc(IPCUFS_DIO_BUF_SIZE, GFP_KERNEL);
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:13:#define IPCU_COMMEM_DOMAIN_SIZE 0x8000
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:14:#define IPCUFS_PAGE_BUF_SIZE	0x2000
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:15:#define IPCUFS_TABLE_BUF_SIZE	(IPCU_COMMEM_DOMAIN_SIZE - IPCUFS_PAGE_BUF_SIZE)
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:16:#define IPCUFS_DIO_BUF_SIZE	(4 << 20)
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:19:#define IPCUFS_MAX_DRV_NUM 16
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:20:#define IPCUFS_MAX_INODE_NUM 65536
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:36:#define IPCUFS_READDIR_MAX	44
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:39:	IFSA_MOUNTING = 0x2000,	/* Notify ipcufs start */
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:51:	IFSA_CLOSE,		/* close file */
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:55:/* IFSA_MOUNTING */
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:107:	char filenames[IPCUFS_READDIR_MAX][IPCUFS_MAX_NAME_LEN];
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:109:	u32 types[IPCUFS_READDIR_MAX];	/* OUT: 1:directory 0:file */
+work/oss/panasonic/linux-4.19.124/fs/ipcufs.h:110:	u32 errors[IPCUFS_READDIR_MAX];	/* OUT: return code */
+
+## pvc_mass_storage: PIDs, ioctl ABI, SCSI INQ, LUN
+74:#define CONFIG_PVCUSB_LUN 1
+88:#define DEVICE_VENDOR_NUM       0x04DA  /* Panasonic */
+89://#define DEVICE_PRODUCT_NUM      CONFIG_PVCUSB_DEVICE_PRODUCT_NUM
+92://#define DEVICE_PRODUCT_NUM	0x2811		// MPC8377
+93://#define DEVICE_PRODUCT_NUM	0x2467		// K460		AU-EVA1
+94:#define DEVICE_PRODUCT_NUM	0x2834		// K519(仮)
+95://#define DEVICE_PRODUCT_NUM	0x2836		// K518(仮)
+159:#define USB_BULK_GET_MAX_LUN_REQUEST	0xFE
+180:	.idVendor = __constant_cpu_to_le16(DEVICE_VENDOR_NUM),
+181:	.idProduct = __constant_cpu_to_le16(DEVICE_PRODUCT_NUM),
+408:static int8_t inq_vendor[PVCUSB_INQ_VENDOR];
+409:static int8_t inq_product[PVCUSB_INQ_PRODUCT];
+410:static int8_t inq_revision[PVCUSB_INQ_REVISION];
+413:static int8_t usblun = CONFIG_PVCUSB_LUN;
+1405:	case USB_BULK_GET_MAX_LUN_REQUEST:
+1407:		PVCERROR("GET_MAX_LUN %d\n", usblun - 1);
+1408:		*(uint8_t *) req->buf = usblun - 1;
+2714:			if ( copy_from_user( inq_vendor, (void *)InqData.vendor, PVCUSB_INQ_VENDOR) ) {
+2719:			if ( copy_from_user( inq_product, (void *)InqData.product, PVCUSB_INQ_PRODUCT) ) {
+2724:			if ( copy_from_user( inq_revision, (void *)InqData.revision, PVCUSB_INQ_REVISION) ) {
+101:typedef struct _PVCUSB_GET_DATA_STRUCT{
+108:}PVCUSB_GET_DATA_STRUCT, *PPVCUSB_GET_DATA_STRUCT;
+111:typedef struct _PVCUSB_SET_DATA_STRUCT{
+117:}PVCUSB_SET_DATA_STRUCT, *PPVCUSB_SET_DATA_STRUCT;
+128:typedef struct _PVCUSB_COMMAND_STATUS_STRUCT{
+132:}PVCUSB_COMMAND_STATUS_STRUCT, *PPVCUSB_COMMAND_STATUS_STRUCT;
+137:} PVCUSB_SET_STR_DATA_SUB;
+140:	PVCUSB_SET_STR_DATA_SUB	manufacturer;
+141:	PVCUSB_SET_STR_DATA_SUB	model;
+142:	PVCUSB_SET_STR_DATA_SUB	serial;
+143:} PVCUSB_SET_STR_DATA_STRUCT, *PPVCUSB_SET_STR_DATA_STRUCT;
+149:} PVCUSB_SET_DEV_DATA_STRUCT, *PPVCUSB_SET_DEV_DATA_STRUCT;
+155:} PVCUSB_SET_INQ_DATA_STRUCT, *PPVCUSB_INQ_DATA_STRUCT;
+160:#define PVCUSB_GET_DATA         _IOR('g',0, PVCUSB_GET_DATA_STRUCT *)
+161:#define PVCUSB_SET_DATA         _IOW('g',1, PVCUSB_SET_DATA_STRUCT *)
+162:#define PVCUSB_COMMAND_STATUS   _IOR('g',2, PVCUSB_COMMAND_STATUS_STRUCT *)
+163:#define PVCUSB_SET_STATE        _IOW('g',3, uint64_t)
+164:#define PVCUSB_SET_STR_DATA     _IOW('g',4, PVCUSB_SET_STR_DATA_STRUCT *)
+165:#define PVCUSB_SET_DEV_DATA     _IOW('g',5, PVCUSB_SET_DEV_DATA_STRUCT *)
+166:#define PVCUSB_SET_INQ_DATA     _IOW('g',6, PVCUSB_SET_INQ_DATA_STRUCT *)
+167:#define PVCUSB_SET_CHARGE 	    _IOW('g',7, uint8_t)
+168:#define PVCUSB_SET_LUN	 	    _IOW('g',8, uint8_t)
+
+## DFS: device nodes, sockets, sdd modprobe args, usb ssd handling
+1766:SDM_USBSSD_open_device
+1767:SDM_USBSSD_SGIO_T7s_physicalformat_01_SES0
+1768:SDM_USBSSD_SGIO_T7s_physicalformat_03
+1769:[SDM_USBSSD_SGIOv3_send_cmd] err=%d 
+1772:modprobe sdd debug_log_addr=%lld debug_log_size=%d
+1773:/dev/sdd0
+1781:/dev/sdd1
+1782:/sys/bus/usb/devices/1-1/
+1784:/sys/bus/usb/devices/2-1/
+1785:/dev/sda
+1786:/dev/sdb
+1787:echo 1 > /sys/bus/usb/devices/1-1/remove
+1788:echo 1 > /sys/bus/usb/devices/2-1/remove
+1789: ## SDM_NVM_Read_Write Error (valloc) (vsize=%ld, errno=%d)
+1794:## SDM_NVM_Read_Write Error (R) (errno=%d)
+1795:## SDM_NVM_Read_Write Error (W) (errno=%d)
+1796:## SDM_USBSSD_Ioctl Low Level Format Completed !! (SGIO_FORMAT)
+1797:## SDM_USBSSD_Ioctl Low Level Format Error (SGIO_FORMAT) ret=%d
+1798:## SDM_USBSSD_Ioctl Device File Open Error (SGIO_FORMAT) fd=%d
+1799:echo temporary none > /sys/class/scsi_disk/0:0:0:0/cache_type
+1800:/sys/class/scsi_disk/1:0:0:0
+1801:echo temporary none > /sys/class/scsi_disk/1:0:0:0/cache_type
+1802:fdisk -l %s
+1806:## SDM_USBSSD_Open Error (errno=%d)
+1807:blockdev -q --flushbufs %s
+1808:/sys/class/scsi_disk/0:0:0:0
+1818:/tmp/unix_sockstream_dfs_th
+1828:/tmp/unix_sockstream_nwa
+1831:/tmp/unix_sockstream_dfslib
+
+## ua: BOT server in userspace (devices / SCSI / DFSLib)
+43:libDFSLib.so
+46:DFSLib_DeviceClose
+47:DFSLib_DeviceSectorRead
+48:DFSLib_DeviceOpen
+49:DFSLib_Exit
+50:DFSLib_Init
+51:DFSLib_DeviceSectorWrite
+52:DFSLib_DeviceGetGeoInfo
+128:InitDrivers: ua_BuffDriverOpen()
+162:/sys/class/udc/19880000.dwc3/current_speed
+165:current_speed = %s (Version: %s)
+168:/dev/g_ms
+172:/dev/scullp0
+175:BuffDriverGETBUFF: ioctl(UA_IOC_SCULLP_GETBUFLIST), %s
+176:BuffDriverGETBUFF: ioctl(UA_IOC_SCULLP_GETPHYADDR), %s
+177:BuffDriverGETBUFF: ioctl(UA_IOC_SCULLP_BUFCPYPTOV), %s
+178:BuffDriverGETBUFF: ioctl(UA_IOC_SCULLP_BUFCPYVTOP), %s
+179:ua_BuffDriverWriteToOtherBuf: ERROR - lseek() [%d]
+180:ua_BuffDriverWriteToOtherBuf: ERROR - write() [%d]
+181:ua_BuffInitUsbBuffer: BuffDriverGETBUFF()
+182:ua_BuffInitUsbBuffer: Invalid Buffer[0] Size - 0x%08x
+194:ua_UsbCommandRead: ua_SCSICmdRead() Error, ucResult=0x%02x
+201:ua_SCSICmdWrite: ua_SCSICmdWrite() Error, ucResult=0x%02x
+213:######## DFSLib_DeviceSectorRead result:%x 
+214:######## DFSLib_DeviceSectorWrite result:%x 
+215:ua_DrvModule_CmdDMAReadWrite: Lun=%ld, cannot access this card.
+225:ua_SCSICmdOther: Unknown command.
+227:ua_SCSICmdWriteError: Lun%ld remain=0x%08lx transferred=0x%08lx result=0x%02x
+228:ua_SCSICmdWriteError: No Buffer.
+229:ua_SCSICmdWriteError: ReceiveData()
+230:ua_SCSICmdRead: Illegal command.
+231:ua_SCSICmdRead: Lun=%ld, Read disable.
+232:ua_SCSICmdRead: Invalid Parameter, ulStartSector=0x%08lx, ulSectorCount=0x%08lx
+233:ua_SCSICmdRead: ua_BuffGetBuffer() failed.
+234:ua_SCSICmdRead: ua_DrvModule_CmdDMAReadWrite: DMA_ERROR [%02x]
+235:SCSICmdRead: Transferred = 0x%08lx
+236:ua_SCSICmdWrite: Illegal command.
+238:ua_SCSICmdWrite: Lun=%ld, Write disable.
+239:ua_SCSICmdWrite: Write Protect ON
+240:ua_SCSICmdWrite: Write error flag
+
+## libpvc /dev/exmem + nwa socket
+19:pvc_mem_open
+20:pvc_mem_open_no_sync
+36:pvc_exmem_cache_flush_dcache
+50:/dev/exmem
+56:/tmp/unix_sockstream_nwa

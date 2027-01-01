@@ -1,0 +1,42 @@
+rid,module,offset,topic
+EEB-0007,eep_fix,0x14c62,键数组A首址
+EEB-0007,eep_fix,0x14d62,键数组B首址
+EEB-0015,eep_fix,0x14dbe,13条658 B记录首址
+EEPR-0085,eep_fix,0x0,xtk静态模板全零/导出区
+EEPR-0086,eep_fix,0x0,eep_ow_a/b模板与控制
+EEPR-0087,eep_fix,0x1a400,ASCII码LUT起点
+EEPR-0087,eep_fix,0x1b000,float32系数起点
+EEPR-0087,app,0x1148d70,"R2Y式{key,val}描述符10对"
+EEPR-0087,app,0x1e8bba0,"R2Y式{key,val}描述符6对"
+EEPR-0088,eep_fix,0x14b94,B/C字段值数组区
+EEPR-0088,app,0x1e90e40,B/C字段值描述符表
+EET-0027,eep_fix,0x1c800,LUMIX串
+EET-0027,eep_fix,0x1c920,"u16[500,500]"
+EET-0027,app,0x885e9c,0x1C920弱读取点1
+EET-0027,app,0x886898,0x1C920弱读取点2
+VDSEM-0102,app,0x374450,V27光圈映射/0x5C26读取
+VDSEM-0102,app,0x3713b0,V24等价函数
+VDSEM-0102,app,0x39c32c,V21等价函数（不读0x5C26）
+VDSEM-0102,app,0x3a844c,V22等价函数（不读0x5C26）
+VDSEM-0102,app,0x3ab4ec,V23等价函数（不读0x5C26）
+VDSEM-0104,eep_fix,0x619c,V2.7新值40→65
+VDSEM-0104,eep_fix,0x619e,V2.7新值50→75
+VDSEM-0104,eep_fix,0x18060,V2.7新值0→1
+VDSEM-0104,eep_fix,0x1ad8e,V2.7新值0→500
+VDSEM-0104,eep_fix,0x1ad92,V2.7新值0→500
+VDSEM-0104,eep_fix,0x1af78,V2.7 u16 0→0x7D00
+VDSEM-0104,app,0x2ef264,0x619E读取块
+VDSEM-0104,app,0x2ef760,0x619C读取块
+VDSEM-0104,app,0x68e734,0x18060读取点1
+VDSEM-0104,app,0x7c5fc4,0x18060读取点2
+VDSEM-0104,app,0x98db44,0x1AD8E读取点
+VDSEM-0104,app,0x98db98,0x1AD92读取点
+VDSEM-0104,app,0x3d1534,u16@0x1AF78读取点
+VDSEM-0105,rootfs0,0,etc/menuxml/MC8223X_allmenu.xml +25项
+VDSEM-0106,app,0x1530f8b,SetInputfromDMS串
+VDSEM-0106,postboot1_r,0x4ffcb0,DMW-DMS1 UTF-16串
+VDSEM-0106,postboot3_r,0x5de778,DMS1_串
+VDG-0018,eep_fix,0x135c8,V13–V21 30 B表
+VDG-0018,eep_fix,0x13490,V22–V27 50 B表
+VDC-0288,kernel,0xae9d98,24 B记录表首
+VDC-0288,kernel,0xc1dee0,24 B记录表尾

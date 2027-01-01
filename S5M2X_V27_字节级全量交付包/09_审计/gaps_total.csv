@@ -1,0 +1,17 @@
+domain,gap_count_in_master,what_is_missing,how_to_close,priority,what_is_already_done
+WF10 DISP/VIF,,VIF D +0x58..+0x67 crop w 与 Y/C 缓冲内容未 live；HDMI TX 未验,normal 模式取景 + 只读 hook（先 emulator 彩排）；判 w=480/960,P0,OVSIZE/OHSIZE/LISIZE/pitch/CLBDT 已真机
+WF09 视频编码,,RCM/MCE 窗口为 NoC 运行期映射，无编译期基址；编码器寄存器/RCP 未 live,解析 rtos +0x33000 SVC 服务表（91 码）→ 取 IM_NoC_Set_Addr_Range 实参；再找 tk_def_int → MCE ISR,P0,postboot3 VCL/RTOS R_RCM/NoC 地址表已静态；3 种文件终端已实测
+WF16 升级/恢复,,无真实端到端 UPD 升级 + 回滚；恢复边界仍是静态结论,QEMU 彩排 V2.6→V2.7 + 回滚，再真机一次合法 UPD,P0,验证/NAND 写/回滚静态地址已全
+WF02 启动,,booti 入口 0x4_0368_0000 只有 GPL 源码+静态；无真机 boot log,UART 抓 loader1→U-Boot→booti→kernel,P1,UPD 头/58 记录/loader1 已静态
+WF05 传感器,,无 live 一帧；SDM tail 4 项语义未定；TG 覆盖池未验证,S5M2_SEN_RAW_FRAME 或真机 live；读 SDM/TG 活值,P1,SDM24/TG182/CE 14-bit 静态表已全
+WF06 ISP,,IPU 块在 app 无 MMIO 基址；per-mode（V-Log/ISO/PhotoStyle）未 live,主 ISP 页 4B 试探后整页读；IPU 改用 RTOS 名册+ce_imgpipe_ipu_* 日志继续,P1,"B2B/B2R/LTM/R2Y/RSZ/CNR 块图 + 13,318 条命名寄存器已静态"
+WF07 AF/AE/AWB,,AFFace 载荷、镜头能力表、0x5C22 用途；live AF 未采,live AF + CSIO8 帧；AF 统计块 0x16022000 已可读,P1,AF 门限 0x0708、ISO 52 档、AWB 曲线已确认
+WF08 EXIF/RW2,,DNG 写出链、动态 IFD0、89 字段 CameraIFD 真实值,找带 0x0120 的 RW2，或读运行期 x21 结构,P2,真实 JPEG/RW2/MakerNote 197 条已解析
+WF11 音频,,AVIO/Codec 寄存器 live、BCLK 分频、IOS 0xC 总线、AAC 帧,AVIO 页 + 播放/录音 live,P1,AAC 48k/2ch 与 4ch LPCM 终端已实测
+WF12 存储,,DFS/ipcufs 运行期挂载与错误路径,读卡器/UART live,P2,sdd.ko/DFS 静态完整；SD1 页已读
+WF13 USB/网络,,PTP 对象下载（PC 模式不支持）；PTP/IP 细节；tether 端点,Mass Storage 或读卡器；抓包,P2,普通模式 DeviceInfo/19 ops/20 events 已实测
+WF14 RTOS,,live 任务/IPC trace；SVC 4 码差异,UART/服务模式 snap,P2,任务表/IPC 静态；R_RCM 名表已定位
+WF15 Linux,,live 进程/HTTP/DFS 状态,UART root shell 或网络,P2,rootfs 文件静态
+AI/VIP,,RTOS 是否实际启用 cnn_drv（DTB 为 disabled）,RTOS 侧 cnn 驱动/时钟使能点；7 VPMN 模型用途,P1,VIP DTB/cnnclk/7 模型已定位
+色彩语义,,CC0 混合因子 ctx+0x224 语义；12 组 3D LUT id→名称排序；20 style→gamma 一一映射,live 读 ctx+0x224；LUT 名称表继续找绑定,P2,CC0 24→12 数据流、gamma 4 家族、style→LUT id 已直证
+编码器 VCL,,convSplitYCInfoH265/createRateController/insertIDR 函数体地址（仅名称池 xref）,按名称池引用点反查函数体；结合 SVC 表,P2,VA 映射、模型链、RingBuffer 地址已确认

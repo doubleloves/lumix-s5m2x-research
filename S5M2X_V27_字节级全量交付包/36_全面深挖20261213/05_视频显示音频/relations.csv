@@ -1,0 +1,31 @@
+rid,subject,writer,reader,condition,evidence,confidence
+DEEP-05-0001,18 容器头表(18×16B),静态镜像表区（V2.7 app file 0x209EBB8）,"0x83BCC0 行查找函数（container idx→{arr,count}）",每次按 menu container + key 选行,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt GOT 0x83BD20 readers,◆
+DEEP-05-0005,516 行记录(24B),静态镜像表区（file 0x209ECD8 起）,0x83BCC0 striding 0x18/key 比较,行选择请求,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt 0x83BCC0 反汇编,◆
+DEEP-05-0011,T0 eSM→SDM(96×u32),静态镜像表区（file 0x209E810）,0x83CCFC T0[eSM] getter（eSM=ctx+0x1C）,取 SR 读出模式,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt T0 全表 + GOT 0x83CD10,◆
+DEEP-05-0012,T1 aux(96×u32),静态镜像表区（0x209E990）,0x83CD2C getter,按 eSM 取辅助字,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt T1/GOT 0x83CD40,◆
+DEEP-05-0013,T2/T3/T4,静态镜像表区（0x20A1DB0/0x20A2050/0x20A2130）,0x83CF28/0x83CCE0/0x83CC90 getter,按 eSM 取 aux/fps,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt T2/T3/T4 + GOT 槽,◆
+DEEP-05-0014,T1b aux 42×u32,静态镜像表区（0x209EB10）,0x83CE00 起 getter 簇（按字段取 eSM）,能力查询,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt GOT 0x83D358 14 处读者,◆
+DEEP-05-0020,SDM7 结构,运行期 package builder 写 gate/bigcfg（静态 gate=0）,0x97B350 per-mode switch / 0x42 desc 消费者,SR 模式切换,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt SDM raw192；42-mode-table §6,◇
+DEEP-05-0021,SDM18 结构,同上,同上,SR 模式切换,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt SDM raw192；42 §6,◇
+DEEP-05-0022,VdOut 24×44B,静态镜像表区（0x20BB280）,0x97E190 VdOut consumer（0x18 次循环、stride 0x2C）,取景/显示 crop 配置,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt VdOut 消费者段,◆
+MED-0032,video 环 180 MiB,loader1 file 0x0CCC/0x0CD8（PA 0x082004CC/D8）,postboot3 VCL StcRingPointer(+0x18/+0x20) / VclRingBuffer(+0x18/+0x20),编码启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt loader1 描述符；05-media §9.4 §6,◆
+MED-0034,编码器上下文表 5×0x1268,分配器 0x1CB86AA0（写 +0x00/+0x04/+0x125C/+0x1264）,参数消费者 0x1CB87270（写 +0x11D0/+0x121C/+0x11E8）/ 取用 0x1CB86C90,每个编码会话,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt ctx literal 20 槽；05-media §9.4 §④,◆
+DEEP-05-0023,RCP 名表/指针数组,静态镜像（0x14DFA0 1358×u64 + 0x11F7DD8 串池）,编码器组件/名分派 0x1CB7FFC0（app 内 0 直接引用）,RCP id→名,analysis/443-deep-data/05-media/evidence/e2_mp4.out.txt RCP 段；112 §3,◆
+DEEP-05-0027,MP4/MOV 封装器(pb3),postboot3 代码（ftyp/moov/mdat/stss/stts/stsd box 写入点）,封装库调用者（StcMp4Lib 等）,录制停止/写卡,analysis/443-deep-data/05-media/evidence/e2_mp4.out.txt PB3 xrefs 段,◆
+DEEP-05-0029,IDR 间隔,编码器 RCP 参数（GOP/IDR 字段）,真实文件 stss 表（MP4=30 帧、HEVC=15 帧）,编码 GOP 设置,analysis/443-deep-data/05-media/evidence/e2_mp4_files.json；analysis/443-deep-data/05-media/evidence/e2_mp4.out.txt IDR/GOP 串,◆
+MED-0052,LISIZE(+0x208),IM_DISP_Set_Input_Size 0x105D0E0（cfg+4/cfg+8 打包）,DISP1 硬件（页面 +0x208）,取景配置提交,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt writer 段 + PAGE 段,◆
+MED-0053,L0YHGA/L0CHGA pitch,IM_DISP_Set_Input_Size 0x105D0E8/F0（cfg+0xC/+0x10）,DISP1 硬件 +0x250/+0x254,取景配置提交,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt writer 段,◆
+MED-0058,OVSIZE/OHSIZE,IM_DISP_Ctrl_Output 0x1060BA0/BA8（DRAM 表 rec 0xBC 的 +0x3C/+0x40）,DISP1 硬件 +0x1328/+0x132C,输出通道配置,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt writer 段；analysis/443-data/12-format-disp/section.md §2.3,◆
+MED-0059,CLBDT[0..15],IM_DISP_Set_Color_Bar 0x105ECA0（16×u32）,DISP1 硬件 +0x1440..+0x147C,测试图/Color Bar,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt CLBDT 段,◆
+MED-0061,显示位置(+0x800),IM_DISP_Set_Display_Position 0x105E0B0,DISP1 硬件 +0x800,UI 布局,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt,◆
+MED-0066,VIF T 描述符,运行期 VIF 合成/提交代码（未定位 ○）,VIF 硬件（crop/stride 读取）,每帧取景,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt VIF T；14-realread §4,◇
+MED-0068,VIF crop 960×640,同上,VIF/CE 取景链路,取景提交,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt VIF T 段,◇
+MED-0075,VdOut→crop 结构,0x97E190 消费者（读 VdOut 静态表）,0x98B440（crop/VIF setter 候选）,取景配置,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt,◇
+MED-0073,FDL/LUT 描述符表,静态镜像（0x11499C8）,IEFW 资源装载/其它组件（app 0 直接 xref ○）,显示 gamma/LUT 加载,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt FDL 段,◇
+MED-0101,AVIO 寄存器面 0x0E200000,状态/控制由 AVIO 初始化序列写（app 访问函数 0x3DBE20 等）,AVIO 硬件（页面 +0x004..+0x094）,音频启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt AVIO 段,◆
+MED-0106,Codec AIF/BCLK,app CRUS_Initialize 0x3DFE80（经 AudioICIf_SendData 0x748540 SPI 帧）,CS47L90/Madera Codec（SPI 从设备）,音频初始化,crus_write_calls.csv；analysis/443-data/09h-audio/section_r3.md §5/§6.1,◆
+MED-0109,AAC 码率,postboot3 convAudioBitrate 0x14AD10,VCL AAC 编码器初始化,录音/录像启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt,◆
+MED-0111,AAC 1024 样本/帧,VCL AAC 编码器（postboot3）,MP4 封装器 stts（真机 589×1024）,AAC 录音,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt；analysis/443-deep-data/05-media/evidence/e2_mp4_files.json,◆
+MED-0114,PCM 环 1.5 MiB,loader1 描述符写 +0x38/+0x40（PA 0x082004E0..F4）,RTOS AUD_IN/AUD_OUT 任务（消费面未定位 ○）,音频数据面启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt loader1 段,◆
+MED-0117,PCM 环消费者,—（未定位）,—（app/rtos/pb3 0 字面量）,运行期指针传递（○）,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt 负结果段,○
+MED-0118,RTOS AUDIN/AUDOUT 设备,RTOS 设备表（file 0xA8420/0xA8450）,AUD_IN/AUD_OUT 任务（0xA9B40/0xA9BA8）,音频任务启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt RTOS 段,◆

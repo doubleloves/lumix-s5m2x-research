@@ -1,0 +1,13 @@
+#!/bin/sh
+# usb-host init script
+
+echo "### modprobe usbcore"
+modprobe usbcore
+
+echo "### modprobe uhadev"
+modprobe uhadev
+
+cd /usr/pvc/bin
+
+# activate "usbh_agent" process
+./uha&

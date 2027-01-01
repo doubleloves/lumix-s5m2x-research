@@ -1,0 +1,10 @@
+﻿本地资料,SHA256前16,参与摘要字节,范围
+443 章119,ebd6f53d7de70997,123045,51598–52705 行，含末行终止符
+work/compress_pr_app.bin,75a4946f2b762f0b,36160000,文件级，仅抽核影像相关字段
+work/s9port/probe/v74/read_v74_30p.json,8a57b75aa8ffb85c,3611,文件级，仅抽核影像相关字段
+work/s9port/probe/v90/read_v90_60p.json,057e0036b246e3a6,3208,文件级，仅抽核影像相关字段
+work/s9port/probe/v91/read_v91_60p.json,94517dc3ae053467,8111,文件级，仅抽核影像相关字段
+work/s9port/probe/v92/read_v92_60p.json,5c1d1e8b7e25148a,10816,文件级，仅抽核影像相关字段
+work/s9port/probe/v92/stage_v92.json,6496bb76dce6f6cc,3168,文件级，仅抽核影像相关字段
+work/run_802/out/pre.json,f5642ff7186f865a,1501,文件级，仅抽核影像相关字段
+work/photos/P1074777.RW2,9f2582721020770d,24576,"仅统计[0x301E,0x901E)片段摘要，键0xB64位于片内0xB02"

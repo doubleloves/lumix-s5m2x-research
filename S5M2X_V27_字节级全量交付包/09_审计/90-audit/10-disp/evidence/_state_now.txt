@@ -1,0 +1,37 @@
+﻿== HW-0070..0165 current ==
+HW-0070 | CLBDT[0] | ◇ | Color Bar CLBDT[0]（第 0 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0071 | CLBDT[1] | ◇ | Color Bar CLBDT[1]（第 1 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0072 | CLBDT[2] | ◇ | Color Bar CLBDT[2]（第 2 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0073 | CLBDT[3] | ◇ | Color Bar CLBDT[3]（第 3 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0074 | CLBDT[4] | ◇ | Color Bar CLBDT[4]（第 4 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0075 | CLBDT[5] | ◇ | Color Bar CLBDT[5]（第 5 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0076 | CLBDT[6] | ◇ | Color Bar CLBDT[6]（第 6 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0077 | CLBDT[7] | ◇ | Color Bar CLBDT[7]（第 7 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0078 | CLBDT[8] | ◇ | Color Bar CLBDT[8]（第 8 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0079 | CLBDT[9] | ◇ | Color Bar CLBDT[9]（第 9 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0080 | CLBDT[10] | ◇ | Color Bar CLBDT[10]（第 10 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0081 | CLBDT[11] | ◇ | Color Bar CLBDT[11]（第 11 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0082 | CLBDT[12] | ◇ | Color Bar CLBDT[12]（第 12 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0083 | CLBDT[13] | ◇ | Color Bar CLBDT[13]（第 13 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0084 | CLBDT[14] | ◇ | Color Bar CLBDT[14]（第 14 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0085 | CLBDT[15] | ◇ | Color Bar CLBDT[15]（第 15 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0150 | CLBDT[0] | ◇ | Color Bar CLBDT[0]（第 0 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0151 | CLBDT[1] | ◇ | Color Bar CLBDT[1]（第 1 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0152 | CLBDT[2] | ◇ | Color Bar CLBDT[2]（第 2 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0153 | CLBDT[3] | ◇ | Color Bar CLBDT[3]（第 3 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0154 | CLBDT[4] | ◇ | Color Bar CLBDT[4]（第 4 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0155 | CLBDT[5] | ◇ | Color Bar CLBDT[5]（第 5 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0156 | CLBDT[6] | ◇ | Color Bar CLBDT[6]（第 6 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0157 | CLBDT[7] | ◇ | Color Bar CLBDT[7]（第 7 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0158 | CLBDT[8] | ◇ | Color Bar CLBDT[8]（第 8 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0159 | CLBDT[9] | ◇ | Color Bar CLBDT[9]（第 9 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HBLK
+HW-0160 | CLBDT[10] | ◇ | Color Bar CLBDT[10]（第 10 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0161 | CLBDT[11] | ◇ | Color Bar CLBDT[11]（第 11 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0162 | CLBDT[12] | ◇ | Color Bar CLBDT[12]（第 12 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0163 | CLBDT[13] | ◇ | Color Bar CLBDT[13]（第 13 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0164 | CLBDT[14] | ◇ | Color Bar CLBDT[14]（第 14 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+HW-0165 | CLBDT[15] | ◇ | Color Bar CLBDT[15]（第 15 字）；不是输出 timing/OVSIZE；真 OVSIZE/OHSIZE 在 +0x1328/+0x132C，真 HDLY/VDLY/HB
+
+== stale text still present ==
+HW-0740 |  | DISP IM_DISP_Ctrl_Output：16 字拷到 +0x1440..+0x147C（helper 0x105ECA0）；入口 file 0x1060970
+HW-0741 |  | DISP 16-word copy helper：str w5,[x6,x3,lsl#2]，x3=ch*0x1000+0x510+i；入口 file 0x105ECA0

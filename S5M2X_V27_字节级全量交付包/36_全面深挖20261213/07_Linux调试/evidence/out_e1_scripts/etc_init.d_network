@@ -1,0 +1,41 @@
+#! /bin/bash
+
+# 起動スクリプト一覧(起動するバイナリと起動スクリプトを同名にすること)
+NETAPPS=lighttpd
+
+function printf(){
+	echo -e "[NETWORK]" $@
+}
+
+case $1 in
+start)
+	# wake up loopback interface "lo"
+	printf "ifconfig lo 127.0.0.1"
+	ifconfig lo 127.0.0.1
+
+	# start netapps scripts
+	#for app in $NETAPPS
+	#do
+		#if [ -z "`ps -e | grep "${app}"`" ]; then
+			#printf /etc/init.d/${app} start
+			#/etc/init.d/${app} start
+		#fi
+	#done
+	;;
+stop)
+	# stop netapps scripts
+	#for app in $NETAPPS
+	#do
+		#if [ -n "`ps -e | grep "${app}"`" ]; then
+			#printf /etc/init.d/${app} stop
+			#/etc/init.d/${app} stop
+		#fi
+	#done
+	printf "ifconfig lo down"
+	ifconfig lo down
+	;;
+*)
+	echo -e "Usage: network [start/stop])"
+    ;;
+esac
+exit 0

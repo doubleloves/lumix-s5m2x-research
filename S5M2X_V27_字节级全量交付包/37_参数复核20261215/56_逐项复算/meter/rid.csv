@@ -1,0 +1,4 @@
+rid,test,result,detail,source
+AF-0013,场景评估结果的回读,未决,0x2FE328 调 0x310D10。0x310DFC 与 0x310E00 写共享对象 +0x94 和输出首字，0x2FE32C 至 0x2FE348 读回并运算。已找到场景评估消费者，尚不能从菜单追至曝光三项。,work/compress_pr_app.bin@0x2FE318–0x2FE358、0x310D10–0x310E14、0x2FF0C0、0x313C88
+AF2-0014,两条场景加权算法,限定,内部分支 2 在附加条件成立时经 0x313CF0 取 0x14F4630 的 12×12 半字表，对三路逐格乘权右移 8 位后选最高分。分支 6 在 0x30D5A0 另按格值相对均值动态加权。仅证场景计算，未绑定四种菜单测光模式。,work/compress_pr_app.bin@0x14F4630、0x310EF0–0x311050、0x3127DC–0x3127E8、0x31108C、0x30D5A0–0x30D6F0
+AF2-0015,原始 Exif 测光与曝光组合交叉,未决,16 份原片记录均有测光标签 0x9207=5、曝光程序 0x8822=2 和场景类型 0xA406=0，无亮度标签 0x9203。10 份在 85 mm、补偿 0、1/100 s 和 F1.8 下仍有五档 ISO。单一测光值无法验证曝光选择表。,work/photos/P1074903.JPG、work/photos/P1074777.RW2、work/sdcard_backup/LUMIX_20261209/DCIM/106_PANA、07_照片/明细/directories.csv

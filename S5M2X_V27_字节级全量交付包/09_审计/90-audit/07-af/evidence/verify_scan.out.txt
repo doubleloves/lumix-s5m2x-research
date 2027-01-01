@@ -1,0 +1,38 @@
+== R2Y IO map entries (16B stride) 0xE89A80-0xE89C00 ==
+  0xE89AF0: reg=0x10FAB2970 name='iefw:dump_R2Y0_F_R2Y_CC0 -------------------------'
+  0xE89B00: reg=0x16300080 name='IO_R2Y[0].F_R2Y.CC0CTL'
+== search names containing CC0 / WBGA ==
+  str@0x21C8D70: IO_R2Y[0].F_R2Y.CC0CTL
+  str@0x21C8D88: IO_R2Y[0].F_R2Y.CC0K[0]
+  str@0x21C8DA0: IO_R2Y[0].F_R2Y.CC0K[1]
+  str@0x21C8DB8: IO_R2Y[0].F_R2Y.CC0K[2]
+  str@0x21C8DD0: IO_R2Y[0].F_R2Y.CC0K[3]
+  str@0x21C8DE8: IO_R2Y[0].F_R2Y.CC0K[4]
+  str@0x21C8E00: IO_R2Y[0].F_R2Y.CC0YBOF[0]
+  str@0x21C8E20: IO_R2Y[0].F_R2Y.CC0YBOF[1]
+  str@0x21C8E40: IO_R2Y[0].F_R2Y.CC0YBGA[0]
+  str@0x21C8E60: IO_R2Y[0].F_R2Y.CC0YBGA[1]
+  str@0x21C8E80: IO_R2Y[0].F_R2Y.CC0YBBD[0]
+  str@0x21C8EA0: IO_R2Y[0].F_R2Y.CC0YBBD[1]
+  str@0x21C8ED8: IO_R2Y[0].F_R2Y.CC0CTL2
+  str@0x21C8EF0: IO_R2Y[0].F_R2Y.CC0KB[0]
+  str@0x21C8F10: IO_R2Y[0].F_R2Y.CC0KB[1]
+  str@0x21D2608: IO_R2Y[0].F_R2Y.WBGA[0]
+  str@0x21D2620: IO_R2Y[0].F_R2Y.WBGA[1]
+  str@0x21D2638: IO_R2Y[0].F_R2Y.WBLV[0]
+  str@0x21D2650: IO_R2Y[0].F_R2Y.WBLV[1]
+  str@0x21D2668: IO_R2Y[0].F_R2Y.WBLV[2]
+  str@0x21D2680: IO_R2Y[0].F_R2Y.WBLV[3]
+  str@0x21D2698: IO_R2Y[0].F_R2Y.WBLV[4]
+  str@0x21D26B0: IO_R2Y[0].F_R2Y.WBLV[5]
+ldrh imm 0x1C22: 0 hits []
+ldrh imm 0x1C20: 0 hits []
+ldrh imm 0x1C26: 0 hits []
+ldrh imm 0x1C40: 0 hits []
+ldrh imm 0x1C7E: 0 hits []
+ldrh imm 0x1C42: 0 hits []
+ldrh imm 0x1C46: 0 hits []
+ldrsh imm 0x1C22: 0 hits []
+ldrsh imm 0x1C20: 0 hits []
+ldrsh imm 0x32C: 0 hits []
+ldrsh imm 0x32E: 0 hits []

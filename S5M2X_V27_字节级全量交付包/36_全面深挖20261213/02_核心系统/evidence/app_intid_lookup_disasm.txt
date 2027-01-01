@@ -1,0 +1,21 @@
+bd0380 cmp w0, #0x1bf
+bd0384 ccmp x1, #0, #4, ls
+bd0388 b.eq #0x11d6063c8
+bd038c mov w0, w0
+bd0390 adrp x2, #0x11d606000
+bd0394 ldr x2, [x2, #0x3d0]
+bd0398 mov x3, #0x38
+bd039c madd x0, x0, x3, x2
+bd03a0 ldp x2, x3, [x0]
+bd03a4 stp x2, x3, [x1]
+bd03a8 ldp x2, x3, [x0, #0x10]
+bd03ac stp x2, x3, [x1, #0x10]
+bd03b0 ldp x2, x3, [x0, #0x20]
+bd03b4 stp x2, x3, [x1, #0x20]
+bd03b8 ldr x0, [x0, #0x30]
+bd03bc str x0, [x1, #0x30]
+bd03c0 mov w0, #0
+bd03c4 ret 
+bd03c8 mov w0, #3
+bd03cc ret 
+literal@0xBD03D0=0x10faac6f0

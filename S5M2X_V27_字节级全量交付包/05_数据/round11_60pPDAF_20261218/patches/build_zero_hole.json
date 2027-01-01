@@ -1,0 +1,99 @@
+{
+ "schema": "a12w_sdm10/v1",
+ "date": "20261215",
+ "offline": true,
+ "camera_connected": false,
+ "installed": false,
+ "variant": "zero_hole_evf",
+ "base": "stock+361raw+T0",
+ "semantics": {
+  "note": "A0: SDM10 area out1[5]=6064,out1[6]=334,out2[6]=334 (old=361+T0 state); H=334 -> w26=1368064<=4MiB"
+ },
+ "app": {
+  "path": "work/compress_pr_app.bin",
+  "sha256": "75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333",
+  "len": 36160000,
+  "va_base": "0x11ca36000",
+  "pa_base": "0x41ca36000"
+ },
+ "gates": {
+  "t0_42": {
+   "stock": 18,
+   "new": 18
+  },
+  "t0_46": {
+   "stock": 7,
+   "new": 10
+  },
+  "t0_63": {
+   "stock": 65535,
+   "new": 10
+  },
+  "sdm10_f0c": {
+   "new": 4
+  },
+  "sdm10_o13": {
+   "new": 1
+  },
+  "sdm10_f28": {
+   "new": 4
+  },
+  "sdm10_o23": {
+   "new": 1
+  },
+  "last_sdm_pa": "0x40fa66970",
+  "last_sdm_forbidden": 10
+ },
+ "windows": {
+  "win0": [
+   "0x4_1A017800",
+   "0x4_1A017A00"
+  ],
+  "win1": [
+   "0x0",
+   "0x0"
+  ]
+ },
+ "descs": [
+  {
+   "name": "zh_c5",
+   "file": 0,
+   "pa": 17616173253,
+   "len": 1,
+   "old_hex": "04",
+   "new_hex": "00"
+  },
+  {
+   "name": "zh_d3",
+   "file": 0,
+   "pa": 17616173267,
+   "len": 1,
+   "old_hex": "04",
+   "new_hex": "00"
+  },
+  {
+   "name": "zh_dd",
+   "file": 0,
+   "pa": 17616173277,
+   "len": 1,
+   "old_hex": "01",
+   "new_hex": "00"
+  }
+ ],
+ "batches": [
+  {
+   "tag": "A",
+   "names": [
+    "zh_c5",
+    "zh_d3",
+    "zh_dd"
+   ],
+   "payload_len": 3
+  }
+ ],
+ "declared_bytes": 6,
+ "payload_new_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+ "patched_app_sha256": "e351b03afc89f4e540a1abbcf9096fd0228730c20f47a2266635629711d44359",
+ "effective_diff": 6,
+ "judge": "A0/A2: see README"
+}

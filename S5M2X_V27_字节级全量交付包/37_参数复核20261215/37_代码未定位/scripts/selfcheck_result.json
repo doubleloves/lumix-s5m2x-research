@@ -1,0 +1,206 @@
+{
+ "pass": 40,
+ "fail": 0,
+ "checks": [
+  {
+   "name": "输入 unresolved=582",
+   "pass": true,
+   "detail": "实际 582"
+  },
+  {
+   "name": "分类表行数=582",
+   "pass": true,
+   "detail": "实际 582"
+  },
+  {
+   "name": "分类表键与 582 条一致",
+   "pass": true,
+   "detail": "缺 0 多 0"
+  },
+  {
+   "name": "分类表无重复 RID+目标键",
+   "pass": true,
+   "detail": "去重 582"
+  },
+  {
+   "name": "分类计数=417/10/2/106/47",
+   "pass": true,
+   "detail": "{'代码入口未被覆盖': 106, '函数内部点': 47, '数据/表地址（非代码）': 417, '误把常量/数据当代码': 10, '跨组件目标': 2}"
+  },
+  {
+   "name": "地址性质：代码153/数据429",
+   "pass": true,
+   "detail": "{'代码': 153, '数据': 429}"
+  },
+  {
+   "name": "分类/地址性质一致",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "结论/证据无空值",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "来源目标表均存在",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "去重目标=122",
+   "pass": true,
+   "detail": "实际 122"
+  },
+  {
+   "name": "VA 纠偏 4 项正确",
+   "pass": true,
+   "detail": "[('app', '0x1D026400', '0x5F0400'), ('app', '0x1D22D6A0', '0x7F76A0'), ('app', '0x1D2474F0', '0x8114F0'), ('app', '0x1D3C8888', '0x992888')]"
+  },
+  {
+   "name": "56 定位复验: 非原命中合计=582",
+   "pass": true,
+   "detail": "{'追加入口': 3, '补充入口': 6, '补充片段': 3, '数据/表地址（非代码）': 417, '误把常量/数据当代码': 10, '坐标纠正': 141, '跨组件目标': 2}"
+  },
+  {
+   "name": "56 代码=153",
+   "pass": true,
+   "detail": "实际 153"
+  },
+  {
+   "name": "56 数据/常量/跨组件=417/10/2",
+   "pass": true,
+   "detail": "{'追加入口': 3, '补充入口': 6, '补充片段': 3, '数据/表地址（非代码）': 417, '误把常量/数据当代码': 10, '坐标纠正': 141, '跨组件目标': 2}"
+  },
+  {
+   "name": "37 分类与 56 数字一致",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "新增或复核函数=77 行",
+   "pass": true,
+   "detail": "实际 77"
+  },
+  {
+   "name": "新增/片段/边界/保留 = 3/3/1/1",
+   "pass": true,
+   "detail": "{'新增反编译': 3, '新增反编译（边界）': 1, '片段反编译': 3, '保留（未补）': 1, '待复核抽核（中相关）': 27, '待复核抽核（低相关）': 12, '待复核抽核（高相关）': 30}"
+  },
+  {
+   "name": "抽核函数=69 (高30/中27/低12)",
+   "pass": true,
+   "detail": "{'新增反编译': 3, '新增反编译（边界）': 1, '片段反编译': 3, '保留（未补）': 1, '待复核抽核（中相关）': 27, '待复核抽核（低相关）': 12, '待复核抽核（高相关）': 30}"
+  },
+  {
+   "name": "函数表结论/证据/建议无空值",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "产物存在 app 0x3E1820",
+   "pass": true,
+   "detail": "反编译补充/app/0x3E1820/"
+  },
+  {
+   "name": "产物存在 rtos 0x32060",
+   "pass": true,
+   "detail": "反编译补充/rtos/0x32060/"
+  },
+  {
+   "name": "产物存在 pb3 0x180720",
+   "pass": true,
+   "detail": "反编译补充/pb3/0x180720/"
+  },
+  {
+   "name": "产物存在 app 0xDC9F00",
+   "pass": true,
+   "detail": "反编译补充/app/0xDDF8F0_fragment/"
+  },
+  {
+   "name": "产物存在 app 0xA6F2DC",
+   "pass": true,
+   "detail": "反编译补充/app/0xA6F2DC_fragment/"
+  },
+  {
+   "name": "产物存在 app 0x1B5BAC",
+   "pass": true,
+   "detail": "反编译补充/app/0x1B5BAC_fragment/"
+  },
+  {
+   "name": "产物存在 app 0xDDF8F0",
+   "pass": true,
+   "detail": "反编译补充/app/0xDDF8F0_fragment/"
+  },
+  {
+   "name": "相关性排序=250",
+   "pass": true,
+   "detail": "实际 250"
+  },
+  {
+   "name": "层级=高30/中132/低88",
+   "pass": true,
+   "detail": "{'低': 88, '中': 132, '高': 30}"
+  },
+  {
+   "name": "已抽核=69 / 未抽核=181",
+   "pass": true,
+   "detail": "{'否': 181, '是': 69}"
+  },
+  {
+   "name": "46 余项=181",
+   "pass": true,
+   "detail": "实际 181"
+  },
+  {
+   "name": "46 与未抽核 181 键一致",
+   "pass": true,
+   "detail": "差 0/0"
+  },
+  {
+   "name": "69 抽核 + 181 余项 = 250 唯一",
+   "pass": true,
+   "detail": "union 250 overlap 0"
+  },
+  {
+   "name": "46 自检 PASS",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "README 含 582",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "README 含 250",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "README 含 417",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "README 含 153",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "README 含 46_待复核函数余项",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "README 含 56_逐项复算",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "README 含 0xDC9F00",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

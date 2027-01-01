@@ -1,0 +1,24 @@
+{
+ "script_rows": 752,
+ "scripts": 48,
+ "by_source": {
+  "rootfs0-real": 453,
+  "missing": 176,
+  "rfs2(挂载后)": 123
+ },
+ "net_children": [
+  "picm",
+  "link",
+  "psm",
+  "lvdp",
+  "nws",
+  "bt",
+  "rtmp",
+  "rtp",
+  "rtsp",
+  "linuxutil",
+  "frameio"
+ ],
+ "exec_sites": 46,
+ "nwa_wrapper_sites": 20
+}

@@ -1,0 +1,78 @@
+rid,module,offset,topic
+B2-0102,app,0x11499C8,LUTL/LUTE/LUTT 三条 5×u64 记录起点（无 xref）
+DRCP-0013,app,0x499E60,R2Y/DRC 帧级写者；配置块 0x1_15CA5BD0 的 cam 影子写入
+DRCP-0013,app,0x3C7278,app 内持有 0x1_15CA5BD0 指针的唯一位置
+ELFB-0021,app,0x8114F0,WNR/ELF builder；ELF 子块 dest+0x900
+ELFB-0021,app,0x811670,ELFRWNR dest+0x918 写点（ctx[0xA8B]≠0 分支，写 0）
+ELFB-0021,app,0x81209C,ELFRWNR dest+0x918 写点（另一分支，写 0）
+ELFB-0021,app,0x808B80,ELF 默认模板 ELFRWNR=0
+GMYB-0054,app,0x10A6EA0,GMCTL 写者（+0x2220，bit12 来自 param[2]）
+GMYB-0054,app,0x81C6B0,gamma apply：param[2] 同时控制 GMCTL bit12 与 GMYB 三写者调用
+GMYB-0054,app,0x81D6F0,gamma setter：eep+0x144AC 比较生成 param[2]
+GMYB-0054,eep,0x144AC,V2.7=0x20（V1.1.2/V1.2.3=0x10）
+GMYB-0056,app,0x10A7888,V2.7 GMYBX 写循环（+0xB00，25 次）
+GMYB-0056,app,0x10A7920,V2.7 GMYBY 写者入口
+GMYB-0056,app,0x10A7D40,V2.7 GMYBR 写者入口
+GMYB-0056,v11_app,0x13F6AF4,V1.1.2 GMYBX +0xB00 写循环（同构）
+GMYB-0056,v11_app,0x13F6F14,V1.1.2 GMYBY +0xB20 写循环（同构）
+GMYB-0056,v11_app,0x13F71AC,V1.1.2 GMYBR +0xB40 写循环（同构）
+GMYB-0056,v12_app,0x1414E94,V1.2.3 GMYBX +0xB00 写循环（容器 0x142C148）
+GMYB-0056,v12_app,0x14152B4,V1.2.3 GMYBY +0xB20 写循环（容器 0x142C568）
+GMYB-0056,v12_app,0x141554C,V1.2.3 GMYBR +0xB40 写循环（容器 0x142C800）
+IPUW-0030,rtos,0xADE28,ipu_remap 5×u32：5000/5625/6250/10000/7500
+IPUW-0030,rtos,0xADE40,“iefw:[addrconv]IPU port selection…ipu_remap”错误串
+IPUW-0030,rtos,0xAD580,NoC bridge 名字串区
+LTC-0091,app,0x107AF00,Set_Deknee_Table（w1 bank 0..3，0x16A40000+0x8000+bank*0x400）
+LTC-0091,app,0x107B170,Set_Knee_Table（w1 bank 0..3，0x16A40000+0x9000+bank*0x400）
+LTC-0091,app,0xA3D3F0,ce_imgpipe_ltm 调用点（实际 w1=0/2 与变量 w26/w22）
+MCD-0026,app,0x803010,24 个静态 base 全局起点（0x110C83000）
+MCD-0026,app,0x8049E8,24 个静态 base 全局末项
+MCD-0026,app,0x8049CC,取/放槽访问器（base+idx*0x9A00）
+MCD-0026,memmap,0x10FACBA00,hole_B 起点；槽区 0x110C83000 落在该保留区
+MCS-0027,app,0x823DF0,MC 块构造器（MCYC/MCB/MCID/MCK 写入）
+MCS-0027,app,0x823E28,权重计算调用（ctx+0x224 → w7/w5）
+MCS-0027,app,0x8242E8,MCB 备用/eep 路径与风格路径汇合点
+MCS-0027,realread,0x12,mc_108.bin MCB 偏移（默认槽，16×u16）
+MCS-0028,realread,0x46,mc_000.bin/mc_108.bin MCK 起点（1080×u16）
+MCS-0028,realread,0x8B6,MC 块尾（2270 B dump 末端附近）
+MODE-0017,rtos,0x1420B0,24×0x530 bigcfg 静态模板（VA 0x1_0FA680B0）
+MODE-0017,app,0x20C44B0,24×40 B 模式描述符；+0x10=bigcfg 指针
+MODE-0017,app,0x1010FF0,SLVS-EC init；读 bigcfg 通道/常量字段
+MODE-0017,rtos,0x1420C0,slot0 通道0 H_total(+0x0A)/通道1(+0x4A)
+NC2-0046,app,0x805650,LTM 曲线处理函数（12 项循环与 7 值读取）
+NC2-0046,app,0x805CB4,12 项缓冲→3×12 值循环（0x805CB4..0x805D30）
+NC2-0046,app,0x804C80,eep 0x17D22/0x17D30 7 值曲线读取器 #1
+NC2-0046,app,0x804B90,eep 0x17D3E/0x17D4C 7 值曲线读取器 #2
+NC2-0046,eep,0x17D22,"7×u16 曲线对 #1（0,178,203,228,76,25,3）"
+NC2-0047,app,0x107A8D0,CG setter（8 OF+8 GA+7 BD=23 子值）
+NC2-0047,app,0x995580,LTM builder（10-keyframe A/B 表，不读 0x17Dxx）
+NC2-0047,eep,0x17D22,被按 7 个 u16 读取（非 4 节点）
+NC2-0048,rootfs,0x0,"rootfs0/tree + rootfs1/tree 全量扫描起点（707 文件/61,759,178 B）"
+ORDER-0036,rtos,0xA9B00,127 条任务表（0x68×127）
+ORDER-0036,rtos,0xACEF8,任务名字符串表（127 项）
+PIPE-0011,rtos,0x1420B0,24×0x530 bigcfg 静态模板（更正“静态无内容”）
+PIPE-0011,app,0xBFD398,73 项 prefab 名表（18 项 1PIPE/2PIPE）
+PIPE-0025,app,0xBFD398,73 项 prefab 名表；2PIPE 项全在前段
+PIPE-0025,app,0x2187690,prefab 名字串体起点
+PIPE-0028,app,0x20C44B0,24 条 40 B 描述符（无 pipe 字段）
+PIPE-0028,rtos,0x1420B0,24 槽 bigcfg 静态模板（仅 36 B 变化）
+PIPE-0029,app,0xBFD398,73 项 prefab 名表
+PIPE-0029,app,0xBFD000,prefab stub 区（0xBFD000 起）
+PIPE-0029,rtos,0x1420B0,bigcfg 内 +0x262..0x277 的 22 B 候选列表
+PS-0039,app,0x1D13800,PhotoStyle DB 20×0x424（仅 CC0/CC2 色彩矩阵）
+PS-0039,app,0x20F15B0,ce_imgpipe_r2y_prepare_iq_default 名字串（非函数）
+PS-0039,app,0x20F15D8,ce_imgpipe_r2y_set_iq 名字串（非函数）
+PS-0039,eep,0x12C40,R2Y 增益表区起点（49 表；EG/NR/CLPF 静态载体）
+PS-0039,app,0x49A2E0,DRC 帧级影子起段；配置块 0x1_15CA5BD0
+R2YIQ-0049,memmap,0x10F870000,eep_fix 128 KiB RAM 副本（与组件同偏移）
+R2YIQ-0049,eep,0x12F40,R2Y 表区 A 组键记录起点
+R2YIQ-0049,app,0x81CF10,R2Y IQ 下发核心（读 eep 描述符表）
+R2YIQ-0049,eep,0x12C40,eep R2Y 数据静态可读起点
+R2YTAB-0067,app,0x81F658,R2Y 表组 B 描述符槽（→0x1_1E8C6D48）
+R2YTAB-0067,app,0x81EA20,A/B/C 载入器（只选 A/C）
+R2YTAB-0067,app,0x81F650,表组 A 槽（→0x1_1E8C6C88）
+R2YTAB-0067,app,0x81F660,表组 C 槽（→0x1_1E8C6CD8）
+SHARP-0204,eep,0x12C40,49 张 R2Y 增益表区（EG/NR/CLPF 载体）
+SHARP-0204,app,0x1E90C88,R2Y 表组 A 描述符（5 项）
+SHARP-0204,app,0x10A8020,R2Y DRC/EG 子块 setter 起点
+SHARP-0204,app,0x10A8FD0,EG setter 区（位域读参数块）

@@ -1,0 +1,98 @@
+
+xunknown8 F_107AF00(uint4 param_1,char param_2,int8 param_3)
+
+{
+  int8 iVar1;
+  uint4 uVar2;
+  uint8 uVar3;
+  int8 iVar4;
+  code *pcVar5;
+  uint4 uVar6;
+  int8 iVar7;
+  uint4 uVar8;
+  uint4 uVar9;
+  uint4 auStack_8 [2];
+  
+  iVar4 = iRam000000011dab1158;
+  auStack_8[0] = 0;
+  auStack_8[1] = 0;
+  if (param_3 == 0) {
+    if ((*(uint2 *)*pxRam000000011dab1140 >> 3 & 1) == 0) {
+      return 0xb000001;
+    }
+    pcVar5 = (code *)func_0x00011ca368dc();
+    if (pcVar5 == (code *)0x0) {
+      return 0xb000001;
+    }
+    (*pcVar5)(xRam000000011dab1148);
+    return 0xb000001;
+  }
+  param_1 = param_1 & 0xff;
+  uVar3 = (uint8)param_1;
+  if (2 < param_1) {
+    if ((*(uint2 *)*pxRam000000011dab1140 >> 3 & 1) == 0) {
+      return 0xb000001;
+    }
+    pcVar5 = (code *)func_0x00011ca368dc();
+    if (pcVar5 == (code *)0x0) {
+      return 0xb000001;
+    }
+    (*pcVar5)(xRam000000011dab1150);
+    return 0xb000001;
+  }
+  if (param_1 == 0) {
+    uVar8 = 0;
+  }
+  else {
+    uVar8 = 1;
+    if (param_1 == 1) {
+      uVar9 = 1;
+      uVar8 = 1;
+      goto code_r0x00011dab0f40;
+    }
+  }
+  uVar9 = 0;
+code_r0x00011dab0f40:
+  uVar6 = uVar9;
+  do {
+    iVar7 = (int8)(int4)uVar6;
+    iVar1 = iVar4 + iVar7 * 0x2000;
+    uVar6 = uVar6 + 1;
+    uVar2 = *(uint4 *)(iVar1 + 0x804);
+    auStack_8[iVar7] = uVar2;
+    *(uint4 *)(iVar1 + 0x804) = uVar2 | 0x1000;
+  } while ((uVar6 & 0xff) <= uVar8);
+  if (param_2 == '\x01') {
+    uVar3 = uVar3 * 0x10000 + 0x8400 + iRam000000011dab1160;
+  }
+  else if (param_2 == '\0') {
+    uVar3 = uVar3 * 0x10000 + 0x8000 + iRam000000011dab1160;
+  }
+  else if (param_2 == '\x02') {
+    uVar3 = uVar3 * 0x10000 + 0x8800 + iRam000000011dab1160;
+  }
+  else {
+    if (param_2 != '\x03') {
+      return 0xb000001;
+    }
+    uVar3 = uVar3 * 0x10000 + 0x8c00 + iRam000000011dab1160;
+  }
+  iVar4 = 0;
+  if ((uVar3 & 0xf) == 0) {
+    func_0x00011ca370a4(uVar3,param_3,0x200);
+    *(xunknown2 *)(uVar3 + 0x200) = *(xunknown2 *)(param_3 + 0x200);
+  }
+  else {
+    do {
+      *(xunknown2 *)(uVar3 + iVar4) = *(xunknown2 *)(param_3 + iVar4);
+      iVar4 = iVar4 + 2;
+    } while (iVar4 != 0x202);
+  }
+  iVar4 = iRam000000011dab1158;
+  if ((uVar9 <= uVar8) &&
+     (*(uint4 *)(iRam000000011dab1158 + (int8)(int4)uVar9 * 0x2000 + 0x804) = auStack_8[(int4)uVar9],
+     uVar9 + 1 <= uVar8)) {
+    *(uint4 *)(iVar4 + 0x2804) = auStack_8[1];
+  }
+  return 0;
+}

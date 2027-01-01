@@ -1,0 +1,32 @@
+rid,module,offset,topic
+SW2-0891,rtos,0xACE7C,旧40B窗起点/任务名串表头
+SW2-0891,rtos,0x121A0,资源表A1/A2/A3/A4枚举(对照)
+SW2-0891,rtos,0x122F4,任务模板枚举(对照)
+SW2-0919,rtos,0xAD2F0,构建/版本字符串区
+SW2-0922,rtos,0xAD370,静态数据/字面量区
+SW2-0932,rtos,0xAD4F8,NoC/addrconv字符串区
+SW2-0998,rtos,0xADF5C,旧998窗终点
+HW-9031,rtos,0x220,页表构造
+HW-9031,rtos,0x3D0,MMU使能/TCR
+HW-9031,rtos,0x448,TTBR0字面量0x40FBD0000
+HW-0782,app,0x388100,PD建区/覆盖图+0x3188读取
+HW-0782,app,0x388310,PD建区wrapper
+HW-0782,app,0x389390,PDAF主函数(取大上下文)
+HW-0782,app,0x37DC50,快照拷贝(dst+0x3188)
+HW-0783,app,0x38B2B4,event块基址引用1
+HW-0783,app,0x38B5D8,event块基址引用2
+HW-0783,app,0x391470,event code字面量读
+HW-0783,app,0x38DE30,event code分发
+HW-0784,app,0x93FD40,lens_info+0x17E0
+HW-0784,app,0x93DA98,lens_info+0x1016
+HW-0784,app,0x3744E4,lens_info+0x10A
+IPCUC-0044,app,0xAB6900,IPCUS发送任务
+IPCUC-0044,app,0xAF2A80,DD_IPCU_Ctrl
+IPCUC-0045,app,0xAB67D0,IPCUR接收任务
+HW-0167,app,0x10941E0,MONI包装写1
+HW-0167,app,0x1094220,MONI包装写低2位
+HW-0167,app,0x1094260,MONI包装(参数写)
+HW-0167,app,0x1089160,MONI HAL写1
+HW-0167,app,0x1089170,MONI HAL写低2位
+HW-0188,app,0x10944D0,SEN.LDIV包装
+HW-0188,app,0x1089280,SEN.LDIV HAL

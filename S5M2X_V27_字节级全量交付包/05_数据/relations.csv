@@ -1,0 +1,229 @@
+rid,subject,writer,reader,condition,evidence,confidence
+DEEP-01-0066,loader1↔RTOS 启动状态块 +0x108(mode),"loader1 main 0x0820222C strb w0,[x20,#8] → PA 0x4_00080108","RTOS loader 0x1_0F958070 ldrb w0,[x19,#8]（x19=PA 0x4_00080100）",每次冷/热启动；非 0 ⇒ 跳过 LZ4 解压（热启动）,本表实测；dis_boot_chain.txt [boot] 0x222C/[rtos] 0x32070,◆
+DEEP-01-0066,启动状态块 +0x100(compress_pr 头[0]),"loader1 main 0x08202264 str w0,[x20] → PA 0x4_00080100（=36,160,000）","RTOS loader 0x1_0F9580C0 ldr w1,[x19] 与 LZ4 返回值比较",仅冷启动（热启动不解压）,本表实测；dis_boot_chain.txt [boot] 0x2260/[rtos] 0x320C0,◆
+DEEP-01-0066,启动状态块 +0x104(compress_pr packed size),"loader1 main 0x08202274 str w1,[x20,#4] → PA 0x4_00080104","RTOS loader 0x1_0F95807C ldr w2,[x19,#4] 作为 LZ4 输入长度",仅冷启动,本表实测；dis_boot_chain.txt [boot] 0x2270/[rtos] 0x3207C,◆
+DEEP-01-0062,program T1（NAND 逻辑 0x80000）,UPD 更新引擎写 program 记录（逻辑=0x80000，见 BOOT-0116/0117）,"loader1 main 0x0820215C bl 0x08205E08(part=0,count=4,off=0)",每次冷启动；无 CRC/签名，仅分区范围检查,本表实测；R136,◆
+DEEP-01-0044,T1[0] alt 字段（0x5FF/0x72F）,UPD program 记录内 T1[0]+0x18/+0x1C（官方值固定）,loader1 main 0x082021F8-0x082021FC（仅 mode!=0 热启动分支）,热启动：只重载 rtos 第二段到 PA+0xBFC00,本表实测；dis_boot_chain.txt [boot] 0x21F4-0x2210,◆
+DEEP-01-0071,quickboot 魔数 PA 0x4_00080C08,"写者1=EL3 park 服务 0x0820BF9C stp {entry,magic}（含 0x4_00080C00 entry）","core3 分发 0x0820024C-0x0820026C ldr x0,[0x4_00080C08] 与魔数比较",下次上电 core3 走 quickboot：清魔数→跳 [0x4_00080C00],本表实测；dis_boot_chain.txt [boot] 0xBF9C/0x248,◆
+DEEP-01-0076,quickboot 魔数 PA 0x4_00080C08,"写者2=app 0x131F40 memcpy(魔数,8)（0x131F90 序列后置状态 2）",同 core3 分发 0x0820024C,app 主动重启进 quickboot；0x7D2A80 对 0x4_00080C00 做 cache 维护,本表实测；dis_boot_chain.txt [app] 0x131F40/0x131F90,◆
+DEEP-01-0078,quickboot 魔数清理,"清除者1=app 状态机 0x132170 memset(0x4_00080C08,0,8)",core3 分发读 0x4_00080C08（读到 0 即走冷路径）,"app state0；清除者2=loader1 cold 0x08201D48 stp xzr,xzr,[0x4_00080C00]",本表实测；dis_boot_chain.txt [app] 0x132170/[boot] 0x1D3C,◆
+DEEP-01-0073,core3 交接 entry/arg PA 0x084001F8/0x084001F0,loader1 0x08201D84 stp x20→[0x840001F8]、x19→[0x840001F0],"core3 冷路径 0x0820B46C-0x0820B47C ldr x0/x1 → 0x0820B3D0(entry,arg)",EL3 服务功能号 x19==3 时（0x0820BE7C-0x0820BE88）,本表实测；dis_boot_chain.txt [boot] 0x1DB8-0x1DC0/0xBE7C,◆
+DEEP-01-0069,core0-2 交接 entry PA 0x08400200,"loader1 0x08201DF4 str x19,[0x84000200]","0x0820041C ldr x0,[0x8200448=0x08400200] → msr elr_el3 → eret",core0 main 末尾（0x08202290 调用）与 core1/2 分发,本表实测；dis_boot_chain.txt [boot] 0x1E20/0x418-0x440,◆
+DEEP-01-0067,compress_pr 头/载荷暂存区 PA 0x4_2D0E0000,loader1 0x08202248/0x08202268 bl 0x08205E08 写暂存区,RTOS loader 0x1_0F9580B4 LZ4 输入（VA 0x1_2D0E0000 = PA+0x3_00000000）,仅冷启动,本表实测；dis_boot_chain.txt [boot] 0x2248-0x2284/[rtos] 0x320A0,◆
+BOOT-0081,compress_pr 解压目标 VA 0x1_1CA36000,RTOS loader LZ4_decompress_safe(dst=VA 0x1_1CA36000),app 入口 br VA 0x1_1D5E6280（compress_pr+0xBB0280）,冷启动且三道门通过,本表实测；04 报告口径；dis_boot_chain.txt [rtos] 0x320A0-0x320D8,◆
+BOOT-0104,RTOS 全局字节 VA 0x1_0FA54050（引擎 w23）,app 0x68F0E0-0x68F0EC strb #1 / 0x68F0F4-0x68F0FC strb #0（指向该 VA 的指针池 @0x68F110）,"更新引擎入口 0x7D12E4 ldrb w23,[x0]（x0=[0x7D20D8]=0x1_0FA54050）",引擎/盲刷共用；官方 rtos.bin file 0x12E050 初值=1 ⇒ 默认开启严格检查,本表实测；dis_boot_chain.txt [app] 0x7D12E4/0x68F0E0,◆
+BOOT-0111,AES key 缓冲 ctx+0x60,RTOS 全局 VA 0x1_0F9E6B90（16 B）,引擎 0x7CF2E0 拷贝 → ctx+0x60；0x7C27A0 以 key_len=0x80 bit 装载,每次更新/盲刷,本表实测；dis_boot_chain.txt [app] 0x7D15F4/0x7CF2E0/0x7CF788,◆
+BOOT-0112,policy eep_fix+0x1801A,eep_fix 组件（UPD 记录 18）/运行期 EEPROM 写回,引擎 0x7CEB00 ldrh → ==1 跳过 ECDSA 0x7C4650,每次更新；整包安装后该字段被新包 eep_fix 覆盖（不在保活段）,本表实测；R63/R77；09c §4.2,◆
+BOOT-0117,UPD 记录 logical → NAND 写偏移,TOC 记录 +0x14 logical（更新引擎 0x7CFE40 读出为 out+0x1C）,写记录 0x7D1CBC 以 (logical-0x80000)>>9 作分区 0 内扇区偏移 → 0x7E4E40 → 0x1003140 → 0x1101590,逐记录写入；0x80000 常量见 0x7D18CC,本表实测；dis_boot_chain.txt [app] 0x7D18CC/0x7D1CBC/0x7CFE74,◆
+BOOT-0114,eep_fix 保活 4 段,运行期 eep 影子 VA 0x1_F887E00(512B)/0x1_F88FE00(512B) 与两个常量指针对,新 eep_fix 记录偏移 +0x17E00/+0x1FE00 与 +0x1C020/+0x1C040（0x7D1DDC-0x7D1E48 memcpy）,eep_fix 记录写入时,本表实测；dis_boot_chain.txt [app] 0x7D1DDC-0x7D1E50,◆
+BOOT-0131,盲刷门 prop 寄存器,硬件/PMIC 状态 → MMIO 0xD15101C / 0xD151030 / 0xD151034（misc_top 区）,prop() 0x7F2C80 → bit 抽取/反相 → 条件1 0x747410 / 条件2 0x771CE0 / 去抖 0x743EA0,实时状态位；真机普通模式实测 0xD15101C=0xF8F、0xD151030=0x7BE、0xD151034=0x53,本表实测；prop_registry.json,◆
+BOOT-0126,拨盘 ADC ch 0x1C,RTOS ADC 采样 0x744460(ch=0x1C),拨盘解码 0x770320（±0xDF 窗）→ 条件2 0x771CE0 比较 ==3,每次上电/拨盘变化,本表实测；dis_boot_chain.txt [app] 0x770320,◆
+BOOT-0113,特殊记录名表,app rodata 名称实体 0x1E2CF58('loader1'…'eep_fix') + 指针表 0x7D2110,引擎特殊记录遍历 0x7D1924 / 0x7D19BC / eep_fix 比较 0x7D1DBC,记录名 strcmp；跳过 8 个 keep-alive 白名单记录,本表实测；dis_boot_chain.txt [app] 0x7D1924/0x7D1DBC,◆
+BOOT-0084,program T1[1..7],UPD 更新引擎整包写（不区分记录）,loader1 不消费；app 侧 loaders 0x7D27E0…0x7D2A80 候选（本轮未逐项证实对应关系）,T1[1..7] 的读取者在 loader1 之外（○）,本表实测：loader1 main 无 T1[1..7] 访问；09c §5.2 提 compress_pr 五个 loader,○
+BOOT-0094,image7（program#7，逻辑 0x1D81400）,UPD 更新引擎写 program 记录,未知消费者（loader1 不加载；T1 load=0）,消费方 ○；DSP 初始化数据为假设,本表实测 + work/unpacked/image7/README.md,○
+BOOT-0080,MMIO 0xD154244,loader1 交接路径：0x08201E34-0x08201E38 写 6（RTOS 交接）、0x08201DD4-0x08201DD8 写 8（core3/U-Boot 交接）,读取者 ○（misc_top 内部/PMU 状态机）,两条交接路径互斥值,本表实测；dis_boot_chain.txt [boot] 0x1DD4/0x1E34,◆
+HW-9001,T2 IPC 描述块 72 B @PA 0x4_AC000000,loader1 0x08200464（file 0xC64，9 次 str + dsb）,Linux ipcufs（/snipcufs_rtos reg=0x4_AC000008）；RTOS/IPC 使用者（字段地址经 DTB 属性暴露）,每次冷启动/热启动 loader1 写一次；运行期只读,evidence/loader1_ipc_t2_disasm.txt；evidence/dtb_shared_commem.csv,◆
+HW-9003,IPC buf 字段 T2[+0x08],loader1 0x082004A4,ipcufs / 跨核消息搬运（◇）,boot 写一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9007,video 帧环 T2[+0x28],loader1 0x082004CC,video 帧环消费者（VCL/显示，◇）,boot 写一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9009,audio PCM 环 T2[+0x38],loader1 0x082004E0,音频环消费者（AUD_IN/OUT，◇）,boot 写一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9025,RTOS BSS 边界,RTOS 镜像头 file 0x1E0/0x1E8（link-time 常量）,RTOS 启动 BSS 清零代码（◇ 无直接引用，仅头字段）,boot 一次,evidence/rtos_bss_literals.txt,◆
+HW-9012,SRAM 0x0840FFF0 交接块,"loader1 0x08200504 memset(0x0840FFF0,0,16)",RTOS 镜像 file 0x1F0 存同址字面量（◇ 交接参数）,boot 一次,evidence/loader1_ipc_t2_disasm.txt；evidence/rtos_bss_literals.txt,◇
+HW-9020,program 子镜像 PA 映射表 T1,T1[0] loader1 0x082020A8；T1[1..7] 写入者 ○（C24）,T1[1..7] 的消费者/执行核（○；不是已证的 loader1 直接 DMA）,每次 boot,R443 §2.5/§3.3；evidence/loader1_t1_summary.txt,◇
+HW-9102,CCU 初始化表 T1（122 项）,loader1 main 0x082020A8 → 应用器 0x082016A8,CCU 寄存器 0xD152000 窗口；RTOS 时钟读取函数 0x1D100/130/160/190 读 0xDFFE1xx 监视值,boot 一次（loader1 交付态）,evidence/loader1_t1_table.csv；evidence/rtos_clock_reads.csv,◆
+HW-9103,misc_top 初始化表 T2（207 项）,loader1 main → 表应用器 0x08201604,misc_top 0xD150000 窗口 / PMU 0xDFFxxxx,boot 一次,evidence/loader1_t2_table.csv,◆
+HW-9105,PD 19 项名单 + ON/OFF 掩码,loader1 0x082016A8,PMU 状态位图 0x0DFFF018 / 掩码 0x0DFFF020/040,boot 一次；掩码由 status 决定,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9110,PMU 命令字 0xAA00|flags,loader1 0x08201848（boot）；DD_PMU_PD_On/Off（运行期）,PMU ACK 0x0DFFF00C[5:4]（轮询）,每命令一次，超时 1 s,evidence/loader1_pd_init_t1_applier_disasm.txt；R443 §4.3,◆
+HW-9113,PLLCNT1..15 影子区,T1 应用器（PLLCNT 分支）写 SRAM 0x08400238+,同一应用器在 PLLCNT15 后统一回填 CCU PLLCNT 寄存器,仅在 T1 含 PLLCNT 项时,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9116,PD_Off 调用点（13 处）,app 各电源管理调用者（PD=3/5/8/10/12/14/15/16/20/25/26/27）,DD_PMU_PD_Off → 0x0DFFF040/0x0DFFF000/0x0DFFF010,运行期按模式/子系统关闭,evidence/app_pmu_callers.csv + 反汇编复核,◆
+HW-9117,PD_On 调用点（12 处）,app 各电源管理调用者（PD=3/4/5/8/10/12/14/15/16/20/25/27）,DD_PMU_PD_On → 0x0DFFF020/0x0DFFF000/0x0DFFF010,运行期按需上电,evidence/app_pmu_callers.csv + 反汇编复核,◆
+HW-9175,CCU 活时钟树,SoC 固定时钟 uclk48xi=48 MHz + bootloader PLL 设定,Linux clk 驱动（fixed-factor）/RTOS 时钟监视读取,运行期只读,evidence/dtb_key_props.csv；GPL clk-milbeaut.c,◆
+HW-9195,INTID 默认描述符表（448×0x38 @RTOS file 0x1866F0）,静态镜像（链接期常量）,app 安装器 0xBB5D80（descriptor_lookup i=0..447 → irq_attach）,每次 boot 安装 330 项（118 项跳过）,evidence/rtos_intid_table.csv；evidence/app_irq_installer_disasm.txt,◆
+HW-9202,irq_attach 调用,app 安装器 0xBB5D80 → SVC trampoline app 0x8FC → RTOS SVC 0x80430200 → 0x10F97FFD0,RTOS 一级表 0x117D2CA98[INTID] 与二级表 0x117D2A850[INTID],boot 安装；运行期被 IRQ 入口读,evidence/app_irq_installer_disasm.txt；34-irq-installer §1,◆
+HW-9206,IRQ 安装后的 GIC 路由,app 0xBB5E80（GICD_IGROUPR + GICD_IROUTER）,GIC distributor 0xD000000,安装/使能时,evidence/app_gic_program_disasm.txt,◆
+HW-9204,每 INTID 句柄 stub,静态 stub 数组 app 0xBB5F80+i*0xF0（0x30 尾部+0xC0 上下文）,硬件 IRQ → RTOS 二级表 → app handler stub → callback(+0x30),运行期每次中断,evidence/app_intid_stub_samples.txt,◆
+HW-9212,NoC 初始化记录,RTOS init（6×12 B @file 0x130C58）,NoC range/bank 寄存器（运行期映射，地址 ○）,boot 一次,evidence/rtos_noc_init.csv；453 E33,◇
+SW-9001,B 表 127×0x68 任务派发表,静态镜像（链接期常量）,RTOS 任务创建/启动（T-Kernel init，◇）,boot 创建任务时,evidence/rtos_b_tasks.csv,◆
+SW-9011,SVC 服务入口桩（RTOS +0x33000 一带）,app 任务代码（经 RTOS API 桩/函数指针，◇）,SVC 总派发器 0x10F95AE80 → #6 入口 0x10F95A6E8,每次 T-Kernel API 调用,evidence/rtos_svc_sites.csv,◆
+SW-9016,SVC 功能分派表 127×8 B,静态镜像 file 0x342F0,SVC#6 入口按功能号索引后 blr,每次 service call,evidence/rtos_svc_table.csv,◆
+SW-9021,IPCUS→IPCU 发送,IPCUS0..23（app 0xAB6900）→ DD_IPCU_Ctrl/Start,IPCU 窗口 0xC851000+0x100+unit*0x1000+mb*0x80（+0x00/+0x04/+0x10/+0x20/+0x40）,每个 IPCUS 死循环组一条消息,evidence/app_ipcu_disasm.txt,◆
+SW-9032,IPCU 发送触发,DD_IPCU_Start（app 0xAF2EE0+）写 win+0x08=1,IPCU 硬件发送引擎（◇）,每消息一次,evidence/app_ipcu_disasm.txt,◆
+SW-9038,IPCUR 接收,IPCU win+0x30/0x38（ACK/已收位图）→ RTOS 事件,IPCUR0..23（app 0xAB67D0）→ 回调数组 → DD_IPCU_Recv/Ack,每收到一条消息,R443 61-ipcu §3；evidence/app_ipcu_disasm.txt,◆
+SW-9040,ipcufs 共享内存,loader1 T2（PA 0x4_AC000000）,Linux ipcufs 内核驱动（sn_ipcufs_probe 等）,ipcufs mount/enable 时,evidence/dtb_key_props.csv；kernel kallsyms,◆
+SW-9042,RTOS 资源表 A4（330×0x28）,静态镜像 file 0xA6728,资源管理器/驱动按 ID 取记录（运行期，◇）,boot/驱动 probe,evidence/rtos_resources.csv,◆
+HW-9120,DD_PMU_PD_On 调用点①,app site 0x525E1C（w0=25）,DD_PMU_PD_On → PMU,运行期,evidence/app_pmu_callers.csv,◆
+HW-9124,DD_PMU_PD_On 调用点②（ISP 前端）,app 0xE111XX..（PD=15/8/12/3/14/5/16/10）,DD_PMU_PD_On → PMU,运行期按模式,evidence/app_pmu_callers.csv,◆
+HW-9107,PMU 状态位图 0x0DFFF018,PMU 硬件,loader1 PD 初始化（决定 ON/OFF 掩码）,boot 一次,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9109,PMU 通路使能 0x0DFFF010,loader1 0x0820182C（0x30）,PMU ON/OFF 通路,每轮命令一次,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9112,CCU 握手门,loader1 T1 应用器,0xD153080 / 0xD154030 / 0xDFFE030（bit 清零等待）,应用对应表项时,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9114,boot-mode latch 0x0DFF4004,loader1 0x08200C70（读 0xD151014 bits12:10）,boot 后续阶段/RTOS（◇ 读者未定位）,boot 一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9195,INTID 描述符表 handler 列,静态镜像,RTOS 二级表 0x117D2A850[INTID]（irq_attach 写入后由分发器读）,install 后每次中断,evidence/rtos_intid_table.csv；34-irq-installer §2,◆
+HW-9205,INTID wrapper→callback,"static wrapper tail（mov w0,#INTID+1 → descriptor_lookup）",app callback thunk 16 B 数组 0x10CC800+n*0x10,每次中断,evidence/app_intid_stub_samples.txt,◆
+SW-9005,任务栈大小（B 表 +0x10）,静态镜像 B 表,T-Kernel 任务创建（TCB +0x38=+0x2000，◇ 由 236-b 真机 dump 反推）,boot 创建任务,evidence/rtos_b_tasks_summary.txt；R236-b,◇
+SW-9014,SVC 立即数→派发分支,app/RTOS 服务桩（svc #6/#7/#8/#9/#4）,RTOS SVC 总派发器 0x10F95AE80（读 ESR[24:0]）,每次 SVC 异常,evidence/rtos_svc_sites.csv,◆
+SW-9027,IPCU 36 B 载荷,DD_IPCU_Ctrl 从 ipcu_mng+0x10 拷贝,IPCU 窗口 +0x40..0x63（硬件）,每次发送,evidence/app_ipcu_disasm.txt,◆
+SW-9036,IPCU 每邮箱状态 0x24 B,"DD_IPCU_Ctrl memset(0x11EBAFF48+unit*0x120+mb*0x24,0,0x24)",DD_IPCU_Start/Recv（同一状态区，◇ 具体字段未拆）,每消息前清/后读,evidence/app_ipcu_disasm.txt,◆
+HW-9189,CHIPTOP 复位信号,SoC/loader1（0xD150000 页写者）,eMMC 控制器（EMMEINTS），◇,复位时机,R443 §6.2（引 reset-milbeaut）,◇
+SEN5-0001,SDM 数组(24×0xC0),静态 app 文件（0x20C3120，V2.7 镜像）,0x8AE420 几何核心 / 0x108BA90 CE packer / TG 0x9829A0 / VdOut 0x97E190,任何模式切换/几何查询,app@0x20C3120；09o §3/§4,◆
+SEN5-0002,id→slot 指针表,镜像内静态表（0x20C4320）,SDM 解析器（id 索引）/ 本表复算,按 id 取结构体,app@0x20C4320,◆
+SEN5-0005,SDM+0x24 h,SDM 表（静态）,"0x8AE420（W=Hact×h）/ CE packer 0x108BA90（+0x50={h,v}）/ 本表 PD 请求对象 +0x24 回退",模式装载/几何构造,app+0x24；09o §3.4,◆
+SEN5-0007,SDM+0x8E PD enable,SDM 表（静态）,（无直接读者定位）PD 链按 +0x8A/+0x8C 装配；+0x8E 的实际读者 ○,仅作静态判据,app+0x8E；638/579,◇
+SEN5-0010,SDM tail[14],SDM 表（静态）,读者未定位（○）,PD 三标记之一（与 +0x8E 同集）,app+0xA0；09o §11#1,◆
+SEN5-0021,TG 索引 79,镜像静态表 0x20C4870,"0x9823D0（查 (mode,fps)→记录）",模式/fps 查时序,app@0x20C4870；09o §4.3,◆
+SEN5-0022,TG 记录 78,镜像静态表 0x20BD1B0,0x9829A0（合成 40B 时序块）/ CE 时序,查表命中后,app@0x20BD1B0,◆
+SEN5-0023,TGi78 哨兵,TG 索引 idx78（mode24/fps0）,与 TGi18 共用 rec23 ⇒ 新注 mode24 会拿 mode4 时序,只有在新增 mode24 注册/查表时暴露,app@0x20C4D50→0x20BD548,◆
+SEN5-0033,VdOut 24×44,镜像静态表 0x20BB280,0x97E190（唯一读者，key→输出描述符）,每个 plan/显示更新,app@0x20BB280；09o §8,◆
+SEN5-0034,VdOut[7],静态（stock record 家族）,0x97E190；361/D1 运行期补丁写,FULL60/D1 录制,598 §一；本表直读,◆
+SEN5-0040,map 24B,镜像静态表 0x20BADC8,0x97A470 GetPreset(id) → 0x97A49C handler,模式装载取 preset,app@0x20BADC8,◆
+SEN5-0041,map 消费者 0x97A470,map 表,ims 装表选择（preset）/本表,id≤23,app@0x97A470,◆
+SEN5-0042,preset 值,0x97A49C handler 表（每 preset 一条 mov/str/ret）,ims 装表器 0x73CBD0/0x73CA20,SDM 号变化时（0x97B118）,app@0x97A49C,◆
+SEN5-0043,ims 描述符 26×16B,镜像静态表 0x1DB9CB0,0x73CB00/0x73CB50（经 GOT 0x73CBA8）→ 0x73CA20 装表,ims 下发命令,app@0x1DB9CB0,◆
+SEN5-0047,ims 装表器 0x73CA20,"desc{count,body} + 运行期写索引",逐条写 u16 对到寄存器缓冲（SENTOP 组帧 0x73DB60）,SDM 变化/命令触发,09o §5.4,◆
+SEN5-0048,T0 eSM→SDM,镜像静态表 0x209E810,0x83CCF0（ldr [ctx+0x1C]）/0x83B280 行解析,每个模式行解析,app@0x209E810,◆
+SEN5-0049,T1 eSM 第二维,镜像静态表 0x209E990,本表/609/612 已读；线路判别未用（○）,模式族判别,app@0x209E990,◆
+SEN5-0055,CE packer 0x108BA90,SDM 现场字段（+0x14..+0x8A）,CE 参数字块 → 0x1013950/0xAC1570/0x10931A0/0x1087970（面积/窗口）,模式 apply 一次,09o §7.2,◆
+SEN5-0057,SEN.LDIV 页,0x1089280/0x1089350/0x1089240（ce_imgpipe_sen 调用者循环 0xA8E778 等）,真机只读（P:17 / P:11 两页）,SEN 前端配置/启停,P:17/writer_module_map.csv；本表 A/B,◆
+SEN5-0059,SENTOP.PDW=1,SEN 帧控制（静态复位/启动路径；写者 ○）,硬件（PD 通道使能）,两次真机会话均 1,P:17/page_16000000.bin@0x224,◆
+SEN5-0060,AFPB[ch] 窗/LPD,StatPas 0xCEEE80→0xCED240→0x1096170→0x1089BB0（窗）/0xCEC860（LPD=8-Δ）,SEN 前端硬件（PD 像素块抽取）；回读 0x1096200,每帧 StatPas（strip 几何）,729a §三；本表引用,◆
+SEN5-0061,STAT.AF 513 regs,未找到 app 写者（RTOS/postboot 或硬件默认 ○）,对比度 AF 统计（硬件/其它模块）,未知,729a §九,○
+SEN5-0062,PD 区请求 0x8A5B80,帧任务（调用点 0x896810，args x20+4/x20+8/x20+0xE8、x3=x21+0xC4）,0xA1DE20（tail）,AF 区/条带变化,app@0x8A5B80/0x896810,◆
+SEN5-0063,PD 区校验 0xA1DE20,0x8A5B80（memcpy 后）,0xA13770（bl/tail 两路）,request+0xC bit0=1、IntervalH≤0x40,app@0xA1DE20,◆
+SEN5-0064,PD 区参数 0xA13770,0xA1DE20/0x8A5D50 链,DRAM 参数块 + PLT 0x8DC 外部模块,每帧 PD 区重配,app@0xA13770,◆
+SEN5-0065,tPdafPixel.IntervalH/V,PD 区请求 44B 结构 +0x18/+0x1C/+0x20（由帧任务填）,0xA13770 对齐/范围校验 + PAS 错误串（0x20E6388 等）,PD 区构建,本表 0xA1379C/0xA13E4C/0xA13C4C；0x20E6388,◇
+SEN5-0066,h/v 类值,模式对象数组（0xAB67A0：base 0x117875938+idx*0x2D0，+0x30/+0x34）,0xA13770（+0x24/+0x28 为回退）,w5==0 时回退到请求结构,app@0xA13900/0xA13C94；0xAB67A0,◆
+SEN5-0069,lrsb/ldivhmix 门,LDIV/SDC 配置（begin_in 家族；开=1）,PAS 参数校验（报 tPdafPixel.IntervalH 错）,lrsb||ldivhmix 开,app@0x20E8760/0x21A0F88,◆
+SEN5-0070,PD pattern 0xA9FD50,调用点 0xAA1654/0xAA1FC4,写 [x4] 的 64-bit pattern（PLT 0x8DC 外部模块消费）,period=w1≤0x40,app@0xA9FD50,◆
+SEN5-0071,DSP PD 区记录 0xA23B40,调用点 0x8A6A8C/0x8CA5D4,arg2+0x20..0x38（7×u32）与 arg2+0x38 清 0,PD 区参数生成,app@0xA23B40/0xA24248,◆
+SEN5-0074,begin_in+0xB64 sdc_pdaf_enable,0x5CC650（strb，arg&0xFF）,PAS/PD 使能消费（begin_in 交由 CE/StatPas）,事件 0x5E 或其它 3 个调用点（0x2564A4/0x5ABA24/0x5ACEB8）,app@0x5CC650/0x5CC67C,◆
+SEN5-0075,shadow +0x998,0x5CC650 同步写,0x203D60 的日志路径（ldrb [x19+0x6000+0x998]）,事件 0x5E 记录,app@0x5CC688/0x203DB8,◆
+SEN5-0076,事件 0x5E→PD enable,事件分发 0x204xxx（cmp #0x5E）,case 0x205808,事件码==0x5E,app@0x204DF4,◆
+SEN5-0077,事件码,DRAM 对象 0x10FA3A1AA（写者 ○）,0x1589B0 getter → 0x204xxx 分发,每事件循环,app@0x1589B0,◆
+AF5-0003,光圈门 0x374450,镜头位置（lens+0x28/+0x2A/+0x2C）、eep 0x5C26/0x5C40/0x5C7E/0x5C42/0x5C46、cam+0x14F8/+0xBA4、ctx+0x818 bit4,0x388100（status+0x9C）、0x3746A0/0x374A98（3 个调用点）,每帧 AF,app@0x374450；09e §5,◆
+AF5-0009,PD 区资格 0x388100,0x374450 返回值、status+0x56/+0x58/+0xB8、cam+0xAA0,status+0x9C 区码 / 0x38A020 wrapper,每帧/每次 AF 区变化,app@0x388100,◆
+AF5-0010,41×19 网格,写死常量 0x29/0x13/0x14/9（app 代码）,779 B 覆盖图（status+0x3188）,每次建区,app@0x388180,◆
+AF5-0012,PD 快照 0x37DC50,PAS 完成回调 0x379738/0x3796E4,status+0xB0（0x30D8）/status+0x3188（0x30B）→ 0x38A620 入环,每帧 PAS 完成,app@0x37DC50；09e §7.1,◆
+AF5-0013,16 槽帧环,0x38A620,0x37DE40 查找（帧号&0xF）→ 0x388100,PD 消费,app@0x38A620/0x37DE40,◆
+AF5-0019,AE ISO 表,镜像静态表 0x14F3E30,AE 曝光计算（消费者未静态钉死 ○）,AE 决策,app@0x14F3E30；09e §10,◆
+AF5-0020,AWB 描述符,镜像静态表 0x1CB8398,0x434F20 二分/0x434FE0 插值,AWB 决策,app@0x1CB8398,◆
+AF5-0022,镜头命令帧,"0x1D229D50（w0=12,x1=tx,x2=rx,w3=len）",CSIO8 0x1D51E490/0x1D51EB20 → 镜头 CPU,每次镜头读/写,app@0x1D229D50；09e §12,◆
+AF5-0025,AF Info 4936B,postboot5 schema 0xB4228 + 运行期 tag 缓存,PTP 0x9401 GetAll（HOST）,主机请求,D:93-af-tlv；本表 dump 复核,◆
+AF5-0027,PTP PD 面,PD 硬件/软件链（不刷新该 tag）,HOST PTP,固定为 0 ⇒ PTP 不可判,本表 123 dump 重算,◆
+ISP-8001,B2B MMIO 块,dump 地址式 file 0xE14B18（ubfiz unit<<15+0x200<<12）,B2B 966 名表 38 子块,"unit ∈ {0,1}",analysis/443-deep-data/04-isp/evidence/isp_b2b_ledger.csv,◆
+ISP-8025,B2BTOP.SR,file 0x107EF7C str；x1=(unit+0x40)<<15,B2B 核启动/停止,上电初始化,443-data/119-b2b-mask2 APP.new.0x0,◆
+ISP-8029,PWCH[0..3]+0x10,file 0x107F004 loop w5=0..3 str #1,PWCH 触发,每通道一次,443-data/119-b2b-mask2 APP.PWCH.trig,◆
+ISP-8029,PRCH[0..6]+0x04,file 0x107F080 loop w0=0..6 str #3,PRCH 触发,常量 3,443-data/119-b2b-mask2 APP.PRCH.trig,◆
+ISP-8003,B2R 块,dump 地址式 file 0xE352B4 + 字面量 0xE355A0=0x16220000,B2R 176 reg/16 组,pipe<<12,analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8004,LTM 块,dump 地址式 file 0xE764E0 ubfiz pipe<<13,LTM 217 reg/pipe,"pipe∈{0,1}",analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8010,LTM 表 RAM(de-knee),Set_Deknee_Table file 0x107AF00（514B strh/memcpy）,LTM 硬件 de-knee 257×u16,hold LSRAMEN bit12,analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8010,LTM 表 RAM(knee),Set_Knee_Table file 0x107B170,LTM 硬件 knee 257×u16,hold LSRAMEN bit13,analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8005,R2Y RAMAEN,"file 0x109CB6C str w2,[x0,#0x1058]（bfxil bit0）",R2Y 输出 RAM 访问使能,pipe<<19+0x8000,analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8011,R2Y TDL/3D LUT RAM,loader file 0x10AD550（ldrh/strh 循环）,TDL 曲线表 +0x6A000/6A400/6A800,pipe<<19,analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8007,RSZ 寄存器,访问器 file 0x10B3FB4 ldr/orr#1/str,RSZ 子块控制位,ch*0x100+子块偏移,analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8008,CNR OTF_CSPR,IM_CNR_OTF_Ctrl_C file 0x1052640（34 str）,CNR OTF 通道参数 0x16405000..0x164051D4,由 pq 工作项块类型选 OTF/OFL,addr_formula.txt；E76/E82,◆
+ISP-8008,CNR OFL_REG,IM_CNR_OFL_Ctrl file 0x1051940,CNR OFL 通道 +0x80..0xF0,同上,analysis/443-deep-data/04-isp/evidence/addr_formula.txt,◆
+ISP-8042,MCK 寄存器,0x823DF0（Q31 双路插值，4 张静态表）,R2Y MCK 600 reg（24 bank）,ctx[0x1ce]&0xff 选 style；w7/w5 插值权重,addr_formula.txt；118-mc-src,◆
+ISP-8049,GMAL X/Y/R,0x81D6F0 49 节点 → IQ 块 → 0x81C6B0 apply,GMAL 0x16302400/480/500,GMCTL 控制；R 斜率恒 0,66-gm-gamma §4.2,◆
+ISP-8046,GM gamma 记录,0x811D2C 逐点复制 rec X/Y 到 ctx+0x2E14/+0x2E76,GM 曲线 49 节点,desc→rec；VLog=rec109/HLG=rec0,66-gm-gamma §4.2,◆
+ISP-8083,PhotoStyle CC0/CC2,R2Y selector 0x1D259F98/0x1D259FD0 读 DB+0x00/+0x400,CC0/CC2 寄存器组,"style base+mul id,0x424",21-color-tables CT-004/006,◇
+ISP-8080,RCG 曲线,file 0x805B40 adrp/ldr 槽 0x806088 → memcpy 0x40 B,ctx+0x17E（RQ 曲线）,固定一次,analysis/443-deep-data/04-isp/evidence/colortab_checks.txt,◆
+ISP-8008,CNR 参数窗,pq_cnr reader 0x1_1D237C10（eep 基址+0x16000 页）,CNR 0x16400000 块（经 setter）,ctx[9] 选普通 0xC800/VLog 0xD800；ctx[0xA74] 选模式表,E60/E65/E76/E82,◇
+ISP-8067,3DNR 三套参数,builder 0x1_1D22D6A0 + #2 0x1_1D230BA0（每帧 0x1D239CA4 调用）,TDNR 0x162C0000 参数块,ctx[9]=VLog→0xFD60；ctx[0xA]=HLG→0x10D20；否则 0xEB40,E52/E65/54-dnr-trigger,◆
+ISP-8071,WNR 参数,builder file 0x7FABA0（builder#2）,B2B ELF 子块 227 reg,VLog key 0x127A0/因子 0x1282C；普通 0x11CE2,E73/E77,◇
+ISP-8073,YSPR,eep 0x12BA0 表（V2.7 使能=0）,CNR OFL_CSPR[0] 0x16406D00/04,V2.7 全关,E65/E43 + 本轮直读,◆
+ISP-8008,CNR 固定记录,eep 0xE6B6/0xD6B6 52 halfword,CNR 边缘曲线/固定系数寄存器,经 reader→setter,E76/E82 + 本轮直读,◇
+MED-8010,RW2 文件,still 拍照路径（RTOS 组文件→IPCU→Linux dfs）,P1074777.RW2：IIU\0@0 + IFD0@0x18 + CameraIFD@0x6D2,RAW 拍照,05-media §1 + 本轮直读,◆
+MED-8010,RW2 内嵌预览,拍照路径 JPEG 编码器（JPEGC）,IFD0 0x002E JpgFromRaw@0x1800(466711B),RAW 拍照,analysis/443-deep-data/04-isp/evidence/photo_checks.txt,◆
+MED-8012,CameraIFD 89 字段,app 写出器 0x99AD90（add_field×89）,RW2 CameraIFD@0x6D2,RAW 拍照（每帧）,39-cameraifd + 本轮 89/89 核对,◆
+MED-8022,JPEG MakerNote,JPEG 头构造（动态写者未定位）,P1074903.JPG MakerNote@0x5CA,JPEG 拍照,analysis/443-deep-data/04-isp/evidence/photo_checks.txt,◇
+MED-8002,JPEG 缩略图,JPEG 编码器（缩略图 YC→RSZ→CE_JPEG_Encode）,IFD1 0x0201/0x0202 → file 0x7E00(160×120),JPEG 拍照,05-media 9.3 §⑥ + 本轮直读,◆
+MED-8010,EXIF 模板,postboot1 模板 getter 0x8A670 → 0x94410 memcpy 到 ctx+0x3B78,标准 still JPEG 头（候选）,产品路径是否使用未 trace,05-media 9.3 §③⑤,◇
+MED-8050,DNG 分支,raw_compress==4 → prefab 0x18 @0xD81174,DNG 布局（休眠）,S5M2X 实际不写 DNG,E106/05-media 9.3,◇
+ISP-8020,B2B 966 名表,"dump 单元函数 ldr w5,[x20,#off]（值缓冲由 RTOS 填）",iefw printf 日志,诊断路径,84-b2b-bits §3.1,◆
+ISP-8001,B2B 写者,app 直写 13 偏移 + 103 的 23 STORE/234 FIELD,B2B 0x16200000 块,上电/模式切换,103/119；E104/E119,◆
+DEEP-05-0001,18 容器头表(18×16B),静态镜像表区（V2.7 app file 0x209EBB8）,"0x83BCC0 行查找函数（container idx→{arr,count}）",每次按 menu container + key 选行,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt GOT 0x83BD20 readers,◆
+DEEP-05-0005,516 行记录(24B),静态镜像表区（file 0x209ECD8 起）,0x83BCC0 striding 0x18/key 比较,行选择请求,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt 0x83BCC0 反汇编,◆
+DEEP-05-0011,T0 eSM→SDM(96×u32),静态镜像表区（file 0x209E810）,0x83CCFC T0[eSM] getter（eSM=ctx+0x1C）,取 SR 读出模式,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt T0 全表 + GOT 0x83CD10,◆
+DEEP-05-0012,T1 aux(96×u32),静态镜像表区（0x209E990）,0x83CD2C getter,按 eSM 取辅助字,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt T1/GOT 0x83CD40,◆
+DEEP-05-0013,T2/T3/T4,静态镜像表区（0x20A1DB0/0x20A2050/0x20A2130）,0x83CF28/0x83CCE0/0x83CC90 getter,按 eSM 取 aux/fps,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt T2/T3/T4 + GOT 槽,◆
+DEEP-05-0014,T1b aux 42×u32,静态镜像表区（0x209EB10）,0x83CE00 起 getter 簇（按字段取 eSM）,能力查询,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt GOT 0x83D358 14 处读者,◆
+DEEP-05-0020,SDM7 结构,运行期 package builder 写 gate/bigcfg（静态 gate=0）,0x97B350 per-mode switch / 0x42 desc 消费者,SR 模式切换,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt SDM raw192；42-mode-table §6,◇
+DEEP-05-0021,SDM18 结构,同上,同上,SR 模式切换,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt SDM raw192；42 §6,◇
+DEEP-05-0022,VdOut 24×44B,静态镜像表区（0x20BB280）,0x97E190 VdOut consumer（0x18 次循环、stride 0x2C）,取景/显示 crop 配置,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt VdOut 消费者段,◆
+MED-0032,video 环 180 MiB,loader1 file 0x0CCC/0x0CD8（PA 0x082004CC/D8）,postboot3 VCL StcRingPointer(+0x18/+0x20) / VclRingBuffer(+0x18/+0x20),编码启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt loader1 描述符；05-media §9.4 §6,◆
+MED-0034,编码器上下文表 5×0x1268,分配器 0x1CB86AA0（写 +0x00/+0x04/+0x125C/+0x1264）,参数消费者 0x1CB87270（写 +0x11D0/+0x121C/+0x11E8）/ 取用 0x1CB86C90,每个编码会话,analysis/443-deep-data/05-media/evidence/e1_mode.out.txt ctx literal 20 槽；05-media §9.4 §④,◆
+DEEP-05-0023,RCP 名表/指针数组,静态镜像（0x14DFA0 1358×u64 + 0x11F7DD8 串池）,编码器组件/名分派 0x1CB7FFC0（app 内 0 直接引用）,RCP id→名,analysis/443-deep-data/05-media/evidence/e2_mp4.out.txt RCP 段；112 §3,◆
+DEEP-05-0027,MP4/MOV 封装器(pb3),postboot3 代码（ftyp/moov/mdat/stss/stts/stsd box 写入点）,封装库调用者（StcMp4Lib 等）,录制停止/写卡,analysis/443-deep-data/05-media/evidence/e2_mp4.out.txt PB3 xrefs 段,◆
+DEEP-05-0029,IDR 间隔,编码器 RCP 参数（GOP/IDR 字段）,真实文件 stss 表（MP4=30 帧、HEVC=15 帧）,编码 GOP 设置,analysis/443-deep-data/05-media/evidence/e2_mp4_files.json；analysis/443-deep-data/05-media/evidence/e2_mp4.out.txt IDR/GOP 串,◆
+MED-0052,LISIZE(+0x208),IM_DISP_Set_Input_Size 0x105D0E0（cfg+4/cfg+8 打包）,DISP1 硬件（页面 +0x208）,取景配置提交,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt writer 段 + PAGE 段,◆
+MED-0053,L0YHGA/L0CHGA pitch,IM_DISP_Set_Input_Size 0x105D0E8/F0（cfg+0xC/+0x10）,DISP1 硬件 +0x250/+0x254,取景配置提交,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt writer 段,◆
+MED-0058,OVSIZE/OHSIZE,IM_DISP_Ctrl_Output 0x1060BA0/BA8（DRAM 表 rec 0xBC 的 +0x3C/+0x40）,DISP1 硬件 +0x1328/+0x132C,输出通道配置,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt writer 段；analysis/443-data/12-format-disp/section.md §2.3,◆
+MED-0059,CLBDT[0..15],IM_DISP_Set_Color_Bar 0x105ECA0（16×u32）,DISP1 硬件 +0x1440..+0x147C,测试图/Color Bar,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt CLBDT 段,◆
+MED-0061,显示位置(+0x800),IM_DISP_Set_Display_Position 0x105E0B0,DISP1 硬件 +0x800,UI 布局,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt,◆
+MED-0066,VIF T 描述符,运行期 VIF 合成/提交代码（未定位 ○）,VIF 硬件（crop/stride 读取）,每帧取景,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt VIF T；14-realread §4,◇
+MED-0068,VIF crop 960×640,同上,VIF/CE 取景链路,取景提交,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt VIF T 段,◇
+MED-0075,VdOut→crop 结构,0x97E190 消费者（读 VdOut 静态表）,0x98B440（crop/VIF setter 候选）,取景配置,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt,◇
+MED-0073,FDL/LUT 描述符表,静态镜像（0x11499C8）,IEFW 资源装载/其它组件（app 0 直接 xref ○）,显示 gamma/LUT 加载,analysis/443-deep-data/05-media/evidence/e3_disp.out.txt FDL 段,◇
+MED-0101,AVIO 寄存器面 0x0E200000,状态/控制由 AVIO 初始化序列写（app 访问函数 0x3DBE20 等）,AVIO 硬件（页面 +0x004..+0x094）,音频启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt AVIO 段,◆
+MED-0106,Codec AIF/BCLK,app CRUS_Initialize 0x3DFE80（经 AudioICIf_SendData 0x748540 SPI 帧）,CS47L90/Madera Codec（SPI 从设备）,音频初始化,crus_write_calls.csv；analysis/443-data/09h-audio/section_r3.md §5/§6.1,◆
+MED-0109,AAC 码率,postboot3 convAudioBitrate 0x14AD10,VCL AAC 编码器初始化,录音/录像启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt,◆
+MED-0111,AAC 1024 样本/帧,VCL AAC 编码器（postboot3）,MP4 封装器 stts（真机 589×1024）,AAC 录音,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt；analysis/443-deep-data/05-media/evidence/e2_mp4_files.json,◆
+MED-0114,PCM 环 1.5 MiB,loader1 描述符写 +0x38/+0x40（PA 0x082004E0..F4）,RTOS AUD_IN/AUD_OUT 任务（消费面未定位 ○）,音频数据面启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt loader1 段,◆
+MED-0117,PCM 环消费者,—（未定位）,—（app/rtos/pb3 0 字面量）,运行期指针传递（○）,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt 负结果段,○
+MED-0118,RTOS AUDIN/AUDOUT 设备,RTOS 设备表（file 0xA8420/0xA8450）,AUD_IN/AUD_OUT 任务（0xA9B40/0xA9BA8）,音频任务启动,analysis/443-deep-data/05-media/evidence/e4_audio.out.txt RTOS 段,◆
+DEEP-06-0037,sdd 驱动装载,rootfs0:/usr/pvc/bin/dfs,Linux kmod loader (modprobe sdd debug_log_addr/size),boot 后 DFS 初始化存储子系统时,dfs strings:1772,◆
+DEEP-06-0038,sdd debug log 窗口,DFS (modprobe 参数 debug_log_addr/size),sdd.ko sdd_debug_log_init -> __ioremap,modprobe 时带非零参数,sdd.dis:29580-29612,◆
+DEEP-06-0022,SD 时钟停止,sdd.ko Register_Access_Set_CLKSTOP,SD 控制器时钟门 (CCU+0x9C+4n),打开/关闭 SD 通道时,sdd.dis:29994-30000,◆
+DEEP-06-0023,SD ch0 时钟释放,sdd.ko SDD_Open(dev0),CCU+0xA0 bit4/bit6,首次 open /dev/sdd0,sdd.dis:1908-1928,◆
+DEEP-06-0024,SD ch1 时钟释放,sdd.ko SDD_Open(dev1),CCU+0xA0 bit12/bit14,首次 open /dev/sdd1,sdd.dis:1900-1928,◆
+DEEP-06-0012,SD ch1 主机寄存器,sdd.ko MD_SD1_Reg_Init,0x19820000 UHS-I host 寄存器,模块装载时一次,sdd.dis:28429-28431,◆
+DEEP-06-0013,SD ch1 UHS-II 寄存器,sdd.ko MD_SD1_Reg_Init,0x19828000 UHS-II link 寄存器,模块装载时一次,sdd.dis:28401-28404,◆
+DEEP-06-0014,SD ch2 寄存器,sdd.ko MD_SD2_Reg_Init,0x19824000/0x1982c000,模块装载时一次,sdd.dis:44253-44261,◆
+DEEP-06-0039,SD/USB 设备面,DFSLib/dfs,/dev/sdd0、/dev/sdd1、/dev/sda、/dev/sdb,DFS 初始化与热插拔时,dfs strings:1773-1785,◆
+DEEP-06-0041,USB SSD 物理格式化,dfs (SG_IO),USB SSD (SGIO_T7s_physicalformat/SGIO_FORMAT),用户触发低格/格式化时,dfs strings:1766-1807,◆
+DEEP-06-0043,SD EEPROM 驱动信息,dfs (libpvc_eeprom),SD 卡 EEPROM 区,挂载/卷标更新时,dfs strings:2203-2212,◆
+DEEP-06-0004,Linux 根文件系统,loader1 (预载 rootfs0/1 到 DRAM),Linux slram/mtdblock0/1,每次上电,GPL dts:30,◆
+DEEP-06-0052,板载 NAND 写入,loader1/RTOS/EL3 更新引擎,NAND 写入单元,仅固件更新/服务写操作,IO7-0004/0005/0007/0049,◇
+DEEP-06-0063,gadget 功能选择,usbd 身份表 idx,configfs functions/<module>.<iface>,usbd 收到 ICC 模式消息后,e4-usbd-ptpip.txt,◆
+DEEP-06-0065,gadget 身份字段,RTOS/ICC 消息,usbd 身份结构 +0x480..+0x4D4,USB 模式切换时,e4-usbd-ptpip.txt; 08d §3.8,◆
+DEEP-06-0067,/tmp/usbgadget.conf,usbd (写 13 字段),/etc/init.d/usbgadget (. $2 读取),usbd 每次建立 gadget 时,e4-usbd-ptpip.txt,◆
+DEEP-06-0068,configfs gadget 身份,usbgadget 脚本,"/sys/kernel/config/usb_gadget/g1/{idVendor,idProduct,...}",gadget start,usbgadget:34-61,◆
+DEEP-06-0067,UDC 绑定,usbd (echo udc > g1/UDC),dwc3 UDC 驱动 -> 主机枚举,gadget 配置完成后,usbd 0x4048E4-0x404908,◆
+DEEP-06-0071,FFS 物理地址重映射,usb_mem.ko,usbd (/dev/usb_mem) 与 FFS fd,PTP/MNT 功能使用 PHYADDR_REMAP 时,usbd strings 0x9998; functionfs.h:43,◆
+DEEP-06-0077,PTP 请求解码,PTP/IP 或 USB FFS 到达的容器,postboot5_r dispatcher (opcode=[req+6]),每次 PTP command 容器到达,e3-ptp-dispatch.txt,◆
+DEEP-06-0078,PTP 响应码,postboot5_r handler,响应容器 +6,每个 command 处理结束,e3-ptp-dispatch.txt,◆
+DEEP-06-0075,PTP/IP 报文类型,ptpip 收包循环,handler 表 0x40A230,TCP 15740 收到报文时,e4-usbd-ptpip.txt,◆
+DEEP-06-0074,服务器证书,psm (make_cert_server) / 主机 Cer_Set,lighttpd ssl 与 ptpip (SSL_CTX_use_certificate),HTTPS/PTPIP 启动前,e5-network.txt,◆
+DEEP-06-0097,证书链参数,psm,make_cert_root/make_cert_server 脚本,HTTP server 设置事件,psm strings:6681-6712,◆
+DEEP-06-0090,HTTP 请求转发,lighttpd (fastcgi),/etc/www/cam.fcgi,请求 /cam.cgi 或 JSON 端点,lighttpd.conf:220-235,◆
+DEEP-06-0093,CGI 到 psm,cam.fcgi,/tmp/unix_sockstream_psm_cgi,每次 CGI 请求,cam.fcgi strings,◆
+DEEP-06-0099,AP 配置,psm (NETUTIL/写配置),hostapd (读 /etc/hostapd.conf),AP 模式启动 WiFi 时,e5-network.txt,◇
+DEEP-06-0101,DHCP 服务,psm (写 /var/lib/dhcp/dhcpd.conf),/usr/sbin/dhcpd 或 dhcpcd,AP/STA 网络设置事件,psm strings:6749-6772,◆
+DEEP-06-0102,端口关闭,psm (iptables -I/-D),内核 netfilter,服务启停/网络模式切换,psm strings:3912,◆
+DEEP-06-0108,WiFi 模块与配置,psm/libnetutil (netdevstart 参数),sdhci_milbeaut + wlan.ko + qcom_cfg.ini,WiFi 启停事件,netdevstart; e5-network.txt,◆
+DEEP-06-0089,网络运行期配置,nwa/psm (libnetutil),/tmp/NETUTIL_Config_* 与 /var/lighttpd_port.conf,网络设置/服务启动时,libnetutil strings:234-303,◆
+DEEP-06-0087,启动服务编排,S10-ifup,nwa -> netstart/usbdevstart/usbhostinit/mediastart/bt,INIT 阶段,S10-ifup; nwa strings,◆
+LD-0017,rtos→linux 配置事件,RTOS（ICC 写端，unit1）,nwa（/dev/icc1 读端）,开机后、Linux 起 nwa 时；事件 id 0x5004,LD-0017/0018；out_e2_nwa_wrapper.csv,◆
+LD-0018,nwa→RTOS 回包,nwa（CPU_Icc_Write）,RTOS 事件循环,netstart/usbdevstart/usbhostinit 执行完毕；buf[0]=0x5010 buf[4]=2,LD-0018；objdump nwa 0x402094–0x4020B4,◆
+LD-0003,netstart 挂载 rfs2,netstart（mount -t squashfs /dev/mtdblock1）,usbd/psm/…（/mnt/rfs2 上的可执行文件）,nwa 收到 0x5004 后第一条命令；挂载成功才可 exec /usr/pvc/bin/*,LD-0003/0018；R500 §2.1,◆
+LD-0025,net 拉起应用进程,net（fork+execl 11 项表）,picm/link/psm/lvdp/nws/bt/rtmp/rtp/rtsp/linuxutil/frameio,netstart 末尾 ./net&；CWD=/usr/pvc/bin，继承 LD_LIBRARY_PATH,LD-0025；out_e2_net_children.csv,◆
+LD-0028,psm 按需拉起 PTP/云进程,psm（execl/system）,ptpip/dlna/overnat/ust/dhcpcd,相机模式/网络事件触发（execl 站点已定位，触发条件未逐事件还原）,LD-0028/0029；out_e2_exec_sites.csv,◇
+LD-0031,usbd 控制 gadget 生命周期,usbd（system）,/etc/init.d/usbdevicestop|usbdevicestart|usbgadget|usbhoststart|usbhoststop,USB 角色切换/主机模式切换事件,LD-0031；out_e2_exec_sites.csv（0x402130/0x4044F0/0x404544）,◆
+LD-0020,nwa 冻结进程再进睡眠,nwa_execute_dev_stop（pgrep+kill）,usbd/uha/bt/btproperty（被 SIGTERM 的进程）,NET_EVT_LINUX_SUSPEND；每名最多 11×300 ms,LD-0020/0022；out_e2_nwa_wrapper.csv,◆
+LD-0022,nwa 写 /sys/power/state,nwa（system echo）,kernel PM（/sys/power/state）,睡眠/冻结分支：echo -n mem 或 echo freeze,LD-0022；out_e2_exec_sites.csv 0x402138/0x402268,◆
+LD-0009,finit 写 initctl 命令面,sysvinit（/dev/initctl 写端）,finit（mkfifo /dev/initctl 读端）,关机/重启：命令 1 → kill -1 → umount → remount ro → reboot(0x01234567),LD-0009；R500 §1.4,◆
+LD-0012,finit 挂载 tmpfs 配置目录,finit/S02-mount（mount tmpfs）,psm 等（读取 /usr/pvc/etc 配置）,rc.local 早期；之后 /usr/pvc/etc 变为可写内存盘,LD-0012；E1 S02-mount 第 34 行,◆
+LD-0012,S02 记录早期 dmesg,S02-mount（dmesg > /var/log/dmesg）,后续读 /var/log/dmesg 的人（无守护进程）,rc.local 第一项；/var/volatile/log 随后被 tmpfs 覆盖为内存盘,LD-0012；out_e4_logs.csv,◆
+LD-0057,icc 用户态→内核,libiefwcpu（write(8 B 头+payload)）,iefwcpuiccdrv（write 路径→ring）,每个 ICC 事务；unit 由头 u16 低 6 位决定（1..6）,LD-0057；09b §7.1 + 本轮内核反汇编,◆
+LD-0057,icc 内核→RTOS,iefwcpuiccdrv（写 ring entry）,RTOS ICC 收端（按 CPU id）,ring entry 空闲（状态 +0x10 ≤0）且边界校验通过；ring 基址 PA 0x4_00100018,LD-0057；objdump 0x9c–0x280,◆
+LD-0054,icsm 块交用户态,iefwcpuicsmdrv（0xC0205D01 取 32 B 描述符）,libiefwcpu CPU_Icsm_MemoryMap（/dev/mem mmap）,调用方要 DMA 共享块时；描述符 +0x08 = PA、+0x10 = len,LD-0054；09b §7.2,◆
+LD-0055,eeprom PA oracle,/dev/pvc_eeprom ioctl 0xC0205E01,libpvc_eeprom 调用方（拿到 4 个 PA）,每次读数前；需 root/root:sys 组（0660）,LD-0055；out_e3_ioctl_cmds.csv,◆
+LD-0056,scullp 任意物理读写,/dev/scullp0 ioctl 100–103,任何 uid 的调用进程（内核 VA/PA 转换与拷贝）,设备 0666；无 capability 检查,LD-0056/0089；out_e3_dis_scullp.txt,◆
+LD-0062,服务模式主机→相机命令,host（bulk OUT ep0x01 16/1030 B 帧）,服务模式 handler（loader1/EL3 侧）,"先 ctrl(0x40,wIndex=0) prepare；帧 csum 正确；0x5C 地址 1 KiB 对齐",LD-0062/0063/0065；common.py _xfer,◆
+LD-0068,服务模式相机→主机应答,服务模式 handler（bulk IN ep0x81）,host（1 B 类型+整帧 + csum 校验）,每个请求后；16 B（t=0x08）或 1030 B（t=0x01）,LD-0068/0069；E5 replies 统计,◆
+LD-0064,0x9B/0x9C 半字访问,host 0x9C 帧（value@[8:10]）,相机内存（PA<4 GiB）,"0x9C 应答 rx[3]∈{0,1}；背靠背写会 wedge ⇒ 3 ms/半字",LD-0064/0072；el3warm pace,◆
+LD-0065,0x5C 页读,host 0x5C 1030 B 帧,相机内存（1 KiB 对齐页）,应答 00 FF 05 + 1024 B payload；1 请求/页,LD-0065；out_e5_batch.csv,◆
+LD-0066,0x48 64-bit PA 读,host 0x48 帧 addr64@[6:14],相机 64-bit PA 空间（4 B/帧）,应答 rx[3]=0x49；cap 190 帧/会话,LD-0066/0071；el3warm read48,◆
+LD-0067,0x4A 32-bit 写,host 0x4A 帧（addr32@[6:10] value32@[10:14]）,相机 32-bit 地址空间,应答 rx[3]=0x01；106 B class-5 变体同理,LD-0067；R440,◆
+LD-0076,EL3 桩安装,host 0x9C 写 588 B 到 PA 0x0820C300,EL3 分派器（0x0820CC2C switch 读到 0x97FF）,0x5C 页校验一致；开关字由 0xFC64→0x97FF,LD-0076/0077；R430,◆
+LD-0077,写桩触发与回读,host 写 MB.REQ=SEQ=1 后拍照（SMC）,EL3 写桩邮箱 0x08404F00（DONE=0x5A5AA5A5）,一次会话只 arm 一次；DONE 判据 SEQ=1/STATUS=0/APPLIED=2/DONE,LD-0077/0078；09l §3,◆
+LD-0080,UART 控制台输出,kernel console（mlb_usio_console_write）,ttyUSI0/e700010 物理串口（若 console=ttyUSI0）,出厂 console=null ⇒ 不输出；改 bootargs 后生效,LD-0080/0081；out_e4_summary.json,◆
+LD-0008,finit 潜伏 root shell,finit（open /dev/ttyUSI1 + execl /bin/sh）,e700070（serial1）上的操作者,需 DTB serial1=okay 且 UART 通道存在；出厂 disabled,LD-0008/0084；R177,◆

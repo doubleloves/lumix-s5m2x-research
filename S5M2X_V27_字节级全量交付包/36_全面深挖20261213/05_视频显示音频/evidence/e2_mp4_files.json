@@ -1,0 +1,624 @@
+[
+ {
+  "file": "P1061690.MOV",
+  "size": 217334223,
+  "sha256": "5b9c3b936e0b6badd3bae492d0d4553df5d491a7ba9f7614bf95ec688808d02d",
+  "ftyp": {
+   "major": "qt  ",
+   "minor": 537986816,
+   "compatible": [
+    "qt  ",
+    "pana"
+   ]
+  },
+  "moov": {
+   "offset": 24,
+   "size": 12767061
+  },
+  "mvhd": {
+   "timescale": 180000,
+   "duration": 1531530,
+   "seconds": 8.508
+  },
+  "tracks": [
+   {
+    "track_id": 1,
+    "width": 1920.0,
+    "height": 1080.0,
+    "mdhd_timescale": 180000,
+    "mdhd_duration": 1531530,
+    "seconds": 8.508,
+    "handler": "vide",
+    "stsd": [
+     {
+      "format": "avc1",
+      "size": 216,
+      "width": 1920,
+      "height": 1080,
+      "depth": 24,
+      "avcC": {
+       "configurationVersion": 1,
+       "profile": 122,
+       "compat": 16,
+       "level": 42,
+       "lengthSizeMinusOne": 3,
+       "numOfSPS": 1
+      },
+      "colr": "6e636c63000100010001"
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       510,
+       3003
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 0,
+     "count": 510,
+     "total_bytes": 199454647,
+     "min": 321196,
+     "max": 449990
+    }
+   },
+   {
+    "track_id": 2,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 408408,
+    "seconds": 8.508,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       408408,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 408408,
+     "total_bytes": 1225224,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 3,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 408408,
+    "seconds": 8.508,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       408408,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 408408,
+     "total_bytes": 1225224,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 4,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 408408,
+    "seconds": 8.508,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       408408,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 408408,
+     "total_bytes": 1225224,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 5,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 408408,
+    "seconds": 8.508,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       408408,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 408408,
+     "total_bytes": 1225224,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 6,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 180000,
+    "mdhd_duration": 1531530,
+    "seconds": 8.508,
+    "handler": "tmcd",
+    "stsd": [
+     {
+      "format": "tmcd",
+      "size": 34
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       510,
+       3003
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 4,
+     "count": 510,
+     "total_bytes": 2040,
+     "min": null,
+     "max": null
+    }
+   }
+  ],
+  "mdat": [
+   {
+    "offset": 12976624,
+    "size": 204357599
+   }
+  ]
+ },
+ {
+  "file": "P1061691.MOV",
+  "size": 169213968,
+  "sha256": "ccb33e452f46609b9cb62cd93f7b2fed1bcf828319999f7d93e4aa16819ac8ce",
+  "ftyp": {
+   "major": "qt  ",
+   "minor": 537986816,
+   "compatible": [
+    "qt  ",
+    "pana"
+   ]
+  },
+  "moov": {
+   "offset": 24,
+   "size": 2282966
+  },
+  "mvhd": {
+   "timescale": 90000,
+   "duration": 810810,
+   "seconds": 9.009
+  },
+  "tracks": [
+   {
+    "track_id": 1,
+    "width": 3840.0,
+    "height": 2160.0,
+    "mdhd_timescale": 90000,
+    "mdhd_duration": 810810,
+    "seconds": 9.009,
+    "handler": "vide",
+    "stsd": [
+     {
+      "format": "hvc1",
+      "size": 449,
+      "width": 3840,
+      "height": 2160,
+      "depth": 24,
+      "hvcC": {
+       "configurationVersion": 1,
+       "general_profile_space": 0,
+       "general_profile_idc": 2,
+       "general_level_idc": 153,
+       "tier": 1,
+       "chromaFormat": 0,
+       "bitDepthLuma": 8
+      }
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       270,
+       3003
+      ]
+     ]
+    },
+    "stss": {
+     "count": 18,
+     "first": [
+      1,
+      16,
+      31,
+      46,
+      61,
+      76,
+      91,
+      106
+     ],
+     "last": [
+      211,
+      226,
+      241,
+      256
+     ],
+     "interval_min": 15,
+     "interval_max": 15,
+     "interval_mode": 15
+    },
+    "stsz": {
+     "sample_size": 0,
+     "count": 270,
+     "total_bytes": 161532824,
+     "min": 355480,
+     "max": 1210029
+    }
+   },
+   {
+    "track_id": 2,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 432432,
+    "seconds": 9.009,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       432432,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 432432,
+     "total_bytes": 1297296,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 3,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 432432,
+    "seconds": 9.009,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       432432,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 432432,
+     "total_bytes": 1297296,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 4,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 432432,
+    "seconds": 9.009,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       432432,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 432432,
+     "total_bytes": 1297296,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 5,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 432432,
+    "seconds": 9.009,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "lpcm",
+      "size": 72
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       432432,
+       1
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 3,
+     "count": 432432,
+     "total_bytes": 1297296,
+     "min": null,
+     "max": null
+    }
+   },
+   {
+    "track_id": 6,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 90000,
+    "mdhd_duration": 810810,
+    "seconds": 9.009,
+    "handler": "tmcd",
+    "stsd": [
+     {
+      "format": "tmcd",
+      "size": 34
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       270,
+       3003
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 4,
+     "count": 270,
+     "total_bytes": 1080,
+     "min": null,
+     "max": null
+    }
+   }
+  ],
+  "mdat": [
+   {
+    "offset": 2490864,
+    "size": 166723104
+   }
+  ]
+ },
+ {
+  "file": "P1074915.MP4",
+  "size": 45444871,
+  "sha256": "94f8a2a1e48f68f3ad8c73630c44d87821b83ed8273bd4e957fec18acd0a295f",
+  "ftyp": {
+   "major": "mp42",
+   "minor": 1,
+   "compatible": [
+    "mp42",
+    "avc1"
+   ]
+  },
+  "moov": {
+   "offset": 24,
+   "size": 2223846
+  },
+  "mvhd": {
+   "timescale": 180000,
+   "duration": 2252250,
+   "seconds": 12.512
+  },
+  "tracks": [
+   {
+    "track_id": 1,
+    "width": 1920.0,
+    "height": 1080.0,
+    "mdhd_timescale": 180000,
+    "mdhd_duration": 2252250,
+    "seconds": 12.512,
+    "handler": "vide",
+    "stsd": [
+     {
+      "format": "avc1",
+      "size": 313,
+      "width": 1920,
+      "height": 1080,
+      "depth": 24,
+      "avcC": {
+       "configurationVersion": 1,
+       "profile": 100,
+       "compat": 0,
+       "level": 42,
+       "lengthSizeMinusOne": 3,
+       "numOfSPS": 1
+      },
+      "colr": "6e636c7800010001000100"
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       750,
+       3003
+      ]
+     ]
+    },
+    "stss": {
+     "count": 25,
+     "first": [
+      1,
+      31,
+      61,
+      91,
+      121,
+      151,
+      181,
+      211
+     ],
+     "last": [
+      631,
+      661,
+      691,
+      721
+     ],
+     "interval_min": 30,
+     "interval_max": 30,
+     "interval_mode": 30
+    },
+    "stsz": {
+     "sample_size": 0,
+     "count": 750,
+     "total_bytes": 42757883,
+     "min": 948,
+     "max": 316690
+    },
+    "stco": {
+     "chunks": 25,
+     "first": [
+      2490880,
+      3512716,
+      5161910,
+      6991114
+     ],
+     "last": [
+      40270983,
+      42057380,
+      43751204
+     ]
+    }
+   },
+   {
+    "track_id": 2,
+    "width": 0.0,
+    "height": 0.0,
+    "mdhd_timescale": 48000,
+    "mdhd_duration": 603136,
+    "seconds": 12.565,
+    "handler": "soun",
+    "stsd": [
+     {
+      "format": "mp4a",
+      "size": 75,
+      "channels": 2,
+      "sampleSize": 16,
+      "sampleRate": 48000,
+      "esds": "000000000319000000041140150006000001f4000001f40005021190060102"
+     }
+    ],
+    "stts": {
+     "entries": [
+      [
+       589,
+       1024
+      ]
+     ]
+    },
+    "stsz": {
+     "sample_size": 0,
+     "count": 589,
+     "total_bytes": 196108,
+     "min": 265,
+     "max": 458
+    },
+    "stco": {
+     "chunks": 25,
+     "first": [
+      3505420,
+      5154308,
+      6983097,
+      8725610
+     ],
+     "last": [
+      42049746,
+      43743196,
+      45436501
+     ]
+    }
+   }
+  ],
+  "mdat": [
+   {
+    "offset": 2490872,
+    "size": 42953999
+   }
+  ]
+ }
+]

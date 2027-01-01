@@ -1,0 +1,175 @@
+rid,test,result,detail,source
+MISC-0115,七版组件清单与实体逐字节比较,差异,V21–23 清单未列，V24–27 已含同一份 2359296 B 全零区域，早于原表 V26。,work/upd_tools/out/v{21..27}_plain/manifest.json + analysis/comps/49_grid_data.bin
+MISC-0116,尺寸分解,限定,64³×9=2359296 B，尺寸巧合不能证明数据格式。,analysis/comps/49_grid_data.bin
+MISC-0118,七版组件清单与实体逐字节比较,差异,V21–23 清单未列，V24–27 已含同一份 2359296 B 全零区域，早于原表 V26。,work/upd_tools/out/v{21..27}_plain/manifest.json + analysis/comps/49_grid_data.bin
+MISC-0119,非零字节计数,未决,V24–27 共四份，非零字节均为 0，现有内容不足以裁定用途。,analysis/comps/49_grid_data.bin
+IO7-0012,ELF64 节表及符号范围,限定,DFSLib_DeviceOpen 符号长度 200 B，节内值 0x1258，换算文件偏移 0x1258。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+IO7-0013,ELF64 节表及符号范围,限定,DFSLib_DeviceClose 符号长度 200 B，节内值 0x1320，换算文件偏移 0x1320。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+IO7-0014,ELF64 节表及符号范围,限定,DFSLib_DeviceSectorRead 符号长度 208 B，节内值 0x13e8，换算文件偏移 0x13e8。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+IO7-0015,ELF64 节表及符号范围,限定,DFSLib_DeviceSectorWrite 符号长度 208 B，节内值 0x14b8，换算文件偏移 0x14b8。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+IO7-0016,ELF64 节表及符号范围,差异,DFSLib_DeviceGetGeoInfo 符号长度 236 B，节内值 0x1588，换算文件偏移 0x1588。原长 208 B。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+IO7-0024,文件系统类型字串,限定,四个 8 B 类型串分别为 FAT12、FAT16、FAT32 和 exFAT，起始位置间隔 16 B。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+STOR-0013,RTOS 40 B 相邻描述记录,吻合,MWNF 类别 73，+28 字段有符号值 105。原列 105。不能将相邻序号直接当作该字段。,work/unpacked/rtos/rtos.bin
+STOR-0014,RTOS 40 B 相邻描述记录,吻合,MWSD 类别 73，+28 字段有符号值 106。原列 106。不能将相邻序号直接当作该字段。,work/unpacked/rtos/rtos.bin
+STOR-0015,RTOS 40 B 相邻描述记录,差异,MWSD 类别 73，+28 字段有符号值 -1。原列 107。不能将相邻序号直接当作该字段。,work/unpacked/rtos/rtos.bin
+STOR-0016,名称位置,吻合,MWNF 在原表所列文件偏移 0xa5394 处逐字节命中。,work/unpacked/rtos/rtos.bin
+STOR-0017,名称位置,吻合,MWNF 在原表所列文件偏移 0xa9a60 处逐字节命中。,work/unpacked/rtos/rtos.bin
+IO-0008,ELF64 节表及符号范围,限定,MD_SD1_Init_Card 符号长度 748 B，节内值 0xd370，换算文件偏移 0xd3d8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO-0009,ELF64 节表及符号范围,限定,MD_SD1U2_Initialize 符号长度 820 B，节内值 0x16398，换算文件偏移 0x16400。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO-0010,存储设备引用计数,限定,静态字符串含两个 SD 槽和两个外置存储候选名。无法从静态字串确认当前接入状态。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+IO2-0001,ELF64 节表及符号范围,限定,MD_SD1_Send_Command00 符号长度 264 B，节内值 0x59a0，换算文件偏移 0x5a08。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0002,ELF64 节表及符号范围,限定,MD_SD1_Send_Command08 符号长度 452 B，节内值 0x5aa8，换算文件偏移 0x5b10。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0003,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand41 符号长度 348 B，节内值 0xb1b8，换算文件偏移 0xb220。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0004,ELF64 节表及符号范围,限定,MD_SD1_Send_Command02 符号长度 256 B，节内值 0x62e0，换算文件偏移 0x6348。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0005,ELF64 节表及符号范围,限定,MD_SD1_Send_Command03 符号长度 348 B，节内值 0x63e0，换算文件偏移 0x6448。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0006,ELF64 节表及符号范围,限定,MD_SD1_Send_Command07 符号长度 396 B，节内值 0x6ea0，换算文件偏移 0x6f08。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0007,ELF64 节表及符号范围,限定,MD_SD1_Send_Command09 符号长度 268 B，节内值 0x7030，换算文件偏移 0x7098。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0008,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand51 符号长度 896 B，节内值 0xb460，换算文件偏移 0xb4c8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0009,ELF64 节表及符号范围,限定,MD_SD1_Send_Command06 符号长度 616 B，节内值 0x6540，换算文件偏移 0x65a8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO2-0010,ELF64 节表及符号范围,限定,MD_SD1_Send_Command19 符号长度 548 B，节内值 0x83a8，换算文件偏移 0x8410。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0050,ELF64 节表及符号范围,限定,SDD_Init 符号长度 376 B，节内值 0x1660，换算文件偏移 0x16c8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0051,ELF64 节表及符号范围,限定,SDD_Open 符号长度 436 B，节内值 0x1850，换算文件偏移 0x18b8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0052,ELF64 节表及符号范围,限定,SDD_Read 符号长度 244 B，节内值 0x1b38，换算文件偏移 0x1ba0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0053,ELF64 节表及符号范围,限定,Sdd_ReadWrite_sub 符号长度 1200 B，节内值 0x2db80，换算文件偏移 0x2dbe8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0054,ELF64 节表及符号范围,限定,MD_SD1_Init_Card 符号长度 748 B，节内值 0xd370，换算文件偏移 0xd3d8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0055,ELF64 节表及符号范围,限定,MD_SD1_BCLK_Control 符号长度 352 B，节内值 0x3148，换算文件偏移 0x31b0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0056,ELF64 节表及符号范围,限定,MD_SD1_Send_Command00 符号长度 264 B，节内值 0x59a0，换算文件偏移 0x5a08。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0057,ELF64 节表及符号范围,限定,MD_SD1_Send_Command08 符号长度 452 B，节内值 0x5aa8，换算文件偏移 0x5b10。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0058,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand41 符号长度 348 B，节内值 0xb1b8，换算文件偏移 0xb220。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0059,ELF64 节表及符号范围,限定,MD_SD1_Send_Command02 符号长度 256 B，节内值 0x62e0，换算文件偏移 0x6348。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0060,ELF64 节表及符号范围,限定,MD_SD1_Send_Command03 符号长度 348 B，节内值 0x63e0，换算文件偏移 0x6448。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0061,ELF64 节表及符号范围,限定,MD_SD1_Send_Command07 符号长度 396 B，节内值 0x6ea0，换算文件偏移 0x6f08。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0062,ELF64 节表及符号范围,限定,MD_SD1_Send_Command09 符号长度 268 B，节内值 0x7030，换算文件偏移 0x7098。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0063,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand51 符号长度 896 B，节内值 0xb460，换算文件偏移 0xb4c8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0064,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand06 符号长度 340 B，节内值 0xa918，换算文件偏移 0xa980。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0065,ELF64 节表及符号范围,限定,MD_SD1_Send_Command06 符号长度 616 B，节内值 0x6540，换算文件偏移 0x65a8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0066,ELF64 节表及符号范围,限定,MD_SD1_Set_Switch_Func 符号长度 848 B，节内值 0x69d0，换算文件偏移 0x6a38。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0067,ELF64 节表及符号范围,限定,MD_SD1_Switch_Function 符号长度 284 B，节内值 0x68b0，换算文件偏移 0x6918。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0068,ELF64 节表及符号范围,限定,MD_SD1_Send_Command19 符号长度 548 B，节内值 0x83a8，换算文件偏移 0x8410。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0069,ELF64 节表及符号范围,限定,MD_SD1_Tuning_Execute 符号长度 372 B，节内值 0x85d0，换算文件偏移 0x8638。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0070,ELF64 节表及符号范围,限定,MD_SD1_Soft_Phase_Select 符号长度 200 B，节内值 0x8748，换算文件偏移 0x87b0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0071,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand42 符号长度 324 B，节内值 0xb318，换算文件偏移 0xb380。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0072,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand13 符号长度 896 B，节内值 0xaa70，换算文件偏移 0xaad8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0073,ELF64 节表及符号范围,限定,MD_SD1_Send_Command17 符号长度 1592 B，节内值 0x73d0，换算文件偏移 0x7438。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0074,ELF64 节表及符号范围,限定,MD_SD1_Send_Command24 符号长度 1592 B，节内值 0x8fd0，换算文件偏移 0x9038。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0075,ELF64 节表及符号范围,限定,MD_SD1_Send_Command11 符号长度 800 B，节内值 0x5c70，换算文件偏移 0x5cd8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0076,ELF64 节表及符号范围,限定,MD_SD1_Send_Command16 符号长度 392 B，节内值 0x7248，换算文件偏移 0x72b0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0077,ELF64 节表及符号范围,限定,MD_SD1_Send_Command23 符号长度 392 B，节内值 0x8a08，换算文件偏移 0x8a70。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0078,ELF64 节表及符号范围,限定,MD_SD1_Send_Command12 符号长度 356 B，节内值 0x60d0，换算文件偏移 0x6138。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0079,ELF64 节表及符号范围,限定,MD_SD1_Send_Command20 符号长度 504 B，节内值 0x8810，换算文件偏移 0x8878。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0082,ELF64 节表及符号范围,限定,Sdd_GetNextLowClockMode 符号长度 192 B，节内值 0x510，换算文件偏移 0x578。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0083,逐项小端读取,吻合,7×8=56 B，模式 6..0 对应掩码 64、32、16、8、4、2、1。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0084,ELF64 节表及符号范围,限定,MD_SD1_Start_Chg_Clock 符号长度 160 B，节内值 0x4028，换算文件偏移 0x4090。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0085,CSD 时钟索引复算,差异,字段是 bit6..3 的四位索引，须先查系数表。0x2B 的索引 5 对应系数 200，原公式直接以 5 相乘会少算。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko + analysis/180-SD卡BUG深入分析.md L75–96
+IO7-0086,历史系数表复算,限定,0x2B、0x0B、0x5A、0x32 算得声明速率 200、100、50、25 MHz。协商后时钟另计。,analysis/180-SD卡BUG深入分析.md L75–96
+IO7-0087,时钟常量复算,限定,低位 0x2668 与高位 3 合成 206440，数值等于 51610×4。未确认实测频率。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0089,ELF64 节表及符号范围,限定,MD_SD1_Set_Bus_Power 符号长度 408 B，节内值 0x3b80，换算文件偏移 0x3be8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0091,ELF64 节表及符号范围,限定,MD_SD1U2_Uhs2CardCheck 符号长度 1364 B，节内值 0xe8b0，换算文件偏移 0xe918。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0092,ELF64 节表及符号范围,限定,MD_SD1U2_Initialize 符号长度 820 B，节内值 0x16398，换算文件偏移 0x16400。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0093,ELF64 节表及符号范围,限定,MD_SD1U2_Power_On 符号长度 36 B，节内值 0xee60，换算文件偏移 0xeec8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0094,ELF64 节表及符号范围,限定,MD_SD1U2_Set_Clock_Divide 符号长度 64 B，节内值 0xf7e8，换算文件偏移 0xf850。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0095,ELF64 节表及符号范围,限定,MD_SD1U2_Send_DeviceInit 符号长度 416 B，节内值 0x15780，换算文件偏移 0x157e8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0096,ELF64 节表及符号范围,限定,MD_SD1U2_Send_Enumeration 符号长度 332 B，节内值 0x15920，换算文件偏移 0x15988。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0097,ELF64 节表及符号范围,限定,MD_SD1U2_Send_InquiryConfig 符号长度 424 B，节内值 0x15a70，换算文件偏移 0x15ad8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0098,ELF64 节表及符号范围,限定,MD_SD1U2_Send_SetCommonConfig 符号长度 424 B，节内值 0x15c18，换算文件偏移 0x15c80。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+IO7-0099,GPL 宏逐项复算,限定,"16 位头部四字段起始位 [7, 4, 12, 8]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0100,GPL 宏逐项复算,限定,"传输参数五字段起始位 [7, 6, 5, 4, 3]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0101,GPL 宏逐项复算,限定,"索引与应用标志起始位 [8, 14]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0102,GPL 宏逐项复算,限定,"应答标志位、错误码起始位及三个枚举值 [7, 4, 1, 2, 3]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0103,GPL 宏逐项复算,限定,"通用、物理、链路能力字段位置 [0, 2, 4]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0104,GPL 宏逐项复算,限定,"三个设置字段位置 [8, 10, 12]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0105,GPL 宏逐项复算,限定,"状态组偏移 [256, 384, 512]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0106,GPL 宏逐项复算,限定,"参考时钟范围 Hz [26000000, 52000000]，仅为标准驱动定义。",work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h
+IO7-0107,LP64 结构对齐,吻合,7 个成员偏移为 0、2、8、16、20、24、32，末尾补齐到 40 B。,work/oss/panasonic/linux-4.19.124/include/linux/mmc/uhs2.h L124–132
+STOR-0064,介质名称静态定位,限定,文件 +0x6e4f8 处有效串 9 B，原长度 9 B，仅核字符串。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+STOR-0065,介质名称静态定位,限定,文件 +0x6e820 处有效串 9 B，原长度 9 B，仅核字符串。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+STOR-0076,介质名称静态定位,限定,文件 +0x6e7a8 处有效串 8 B，原长度 8 B，仅核字符串。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+STOR-0077,介质名称静态定位,限定,文件 +0x6e778 处有效串 8 B，原长度 8 B，仅核字符串。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+STOR-0079,介质名称静态定位,限定,文件 +0x6e8c8 处有效串 8 B，原长度 9 B，仅核字符串。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+STOR-0137,ELF64 节表及符号范围,限定,MD_SD1_Send_Command00 符号长度 264 B，节内值 0x59a0，换算文件偏移 0x5a08。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0138,ELF64 节表及符号范围,限定,MD_SD1_Send_Command08 符号长度 452 B，节内值 0x5aa8，换算文件偏移 0x5b10。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0139,ELF64 节表及符号范围,限定,MD_SD1_Send_Command55 符号长度 352 B，节内值 0xa7b8，换算文件偏移 0xa820。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0140,ELF64 节表及符号范围,限定,MD_SD1_Send_Command02 符号长度 256 B，节内值 0x62e0，换算文件偏移 0x6348。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0141,ELF64 节表及符号范围,限定,MD_SD1_Send_Command03 符号长度 348 B，节内值 0x63e0，换算文件偏移 0x6448。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0142,ELF64 节表及符号范围,限定,MD_SD1_Send_Command07 符号长度 396 B，节内值 0x6ea0，换算文件偏移 0x6f08。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0143,ELF64 节表及符号范围,限定,MD_SD1_Send_Command09 符号长度 268 B，节内值 0x7030，换算文件偏移 0x7098。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0144,ELF64 节表及符号范围,限定,MD_SD1_Send_Command06 符号长度 616 B，节内值 0x6540，换算文件偏移 0x65a8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0145,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand51 符号长度 896 B，节内值 0xb460，换算文件偏移 0xb4c8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0146,ELF64 节表及符号范围,限定,MD_SD1_Send_Command19 符号长度 548 B，节内值 0x83a8，换算文件偏移 0x8410。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0147,ELF64 节表及符号范围,限定,MD_SD1_Send_Command13 符号长度 292 B，节内值 0x5f90，换算文件偏移 0x5ff8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0148,ELF64 节表及符号范围,限定,MD_SD1_Send_Command16 符号长度 392 B，节内值 0x7248，换算文件偏移 0x72b0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0149,ELF64 节表及符号范围,限定,MD_SD1_Send_Command17 符号长度 1592 B，节内值 0x73d0，换算文件偏移 0x7438。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0150,ELF64 节表及符号范围,限定,MD_SD1_Send_Command24 符号长度 1592 B，节内值 0x8fd0，换算文件偏移 0x9038。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0151,ELF64 节表及符号范围,限定,MD_SD1_Send_Command23 符号长度 392 B，节内值 0x8a08，换算文件偏移 0x8a70。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0152,ELF64 节表及符号范围,限定,MD_SD1_Send_Command12 符号长度 356 B，节内值 0x60d0，换算文件偏移 0x6138。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0153,ELF64 节表及符号范围,限定,MD_SD1_Send_Command20 符号长度 504 B，节内值 0x8810，换算文件偏移 0x8878。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0155,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand06 符号长度 340 B，节内值 0xa918，换算文件偏移 0xa980。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0156,ELF64 节表及符号范围,限定,MD_SD1_Send_ACommand13 符号长度 896 B，节内值 0xaa70，换算文件偏移 0xaad8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0163,ELF64 节表及符号范围,限定,MD_SD1_Get_Transfer_Clock 符号长度 608 B，节内值 0x4118，换算文件偏移 0x4180。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0164,块内常量定位,限定,常量 50000 在文件 +0x4330，原列 +0x4324 仅作邻近代码位置，不能直接从该字读取。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0165,块内常量定位,限定,常量 25000 在文件 +0x4398，原列 +0x4368 仅作邻近代码位置，不能直接从该字读取。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0169,ELF64 节表及符号范围,限定,Register_Access_Init 符号长度 720 B，节内值 0x18520，换算文件偏移 0x18588。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0170,双控制器窗口大小,吻合,第 1 通道，窗口长 596 B，起点 0x19820000，仅静态定义。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0171,双控制器窗口大小,吻合,第 1 通道，窗口长 804 B，起点 0x19828000，仅静态定义。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0172,双控制器窗口大小,吻合,第 2 通道，窗口长 596 B，起点 0x19824000，仅静态定义。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0173,双控制器窗口大小,吻合,第 2 通道，窗口长 804 B，起点 0x1982c000，仅静态定义。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0174,ELF64 节表及符号范围,限定,MD_SD1_BCLK_Control 符号长度 352 B，节内值 0x3148，换算文件偏移 0x31b0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0175,块内常量定位,限定,常量 15 在文件 +0x3238，原列 +0x31d0 仅作邻近代码位置，不能直接从该字读取。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0176,ELF64 节表及符号范围,限定,MD_SD1_Set_Clock_Divide 符号长度 604 B，节内值 0x3d18，换算文件偏移 0x3d80。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0177,ELF64 节表及符号范围,限定,MD_SD1_Start_Chg_Clock 符号长度 160 B，节内值 0x4028，换算文件偏移 0x4090。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0178,ELF64 节表及符号范围,限定,MD_SD1_Set_Bus_Witdh4 符号长度 76 B，节内值 0x46f8，换算文件偏移 0x4760。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0179,ELF64 节表及符号范围,限定,MD_SD1_Set_Driver_Strength_Select 符号长度 312 B，节内值 0xc1e8，换算文件偏移 0xc250。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0180,ELF64 节表及符号范围,限定,Media_Custom_SD_Set_Clock_Uhs2 符号长度 144 B，节内值 0x17e48，换算文件偏移 0x17eb0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0182,ELF64 节表及符号范围,限定,MD_SD1U2_Uhs2CardCheck 符号长度 1364 B，节内值 0xe8b0，换算文件偏移 0xe918。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0183,ELF64 节表及符号范围,限定,MD_SD1U2_Send_DeviceInit 符号长度 416 B，节内值 0x15780，换算文件偏移 0x157e8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0184,ELF64 节表及符号范围,限定,MD_SD1U2_Send_Enumeration 符号长度 332 B，节内值 0x15920，换算文件偏移 0x15988。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0185,ELF64 节表及符号范围,限定,MD_SD1U2_Send_InquiryConfig 符号长度 424 B，节内值 0x15a70，换算文件偏移 0x15ad8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0186,ELF64 节表及符号范围,限定,MD_SD1U2_Send_SetCommonConfig 符号长度 424 B，节内值 0x15c18，换算文件偏移 0x15c80。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0187,ELF64 节表及符号范围,限定,MD_SD1U2_Initialize 符号长度 820 B，节内值 0x16398，换算文件偏移 0x16400。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0188,ELF64 节表及符号范围,差异,MD_SD1U2_Set_Bus_Power 符号长度 196 B，节内值 0xf5f8，换算文件偏移 0xf660。原列 0xf5f8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0189,ELF64 节表及符号范围,限定,MD_SD1U2_Send_GoDormantState 符号长度 344 B，节内值 0x160a8，换算文件偏移 0x16110。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0190,ELF64 节表及符号范围,限定,MD_SD1U2_Set_HibernateState 符号长度 128 B，节内值 0x166d0，换算文件偏移 0x16738。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0191,ELF64 节表及符号范围,限定,MD_SD1U2_Get_UHS2_Mode 符号长度 44 B，节内值 0xee08，换算文件偏移 0xee70。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0194,内核符号及镜像交叉,吻合,原始 Image 与 ELF 内容连续一致，尺寸 1252 B，文件坐标差 4096 B。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/Image + work/unpacked/kernel/vmlinux.elf
+STOR-0195,内核符号及镜像交叉,吻合,原始 Image 与 ELF 内容连续一致，尺寸 164 B，文件坐标差 4096 B。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/Image + work/unpacked/kernel/vmlinux.elf
+STOR-0196,内核符号及镜像交叉,吻合,原始 Image 与 ELF 内容连续一致，尺寸 832 B，文件坐标差 4096 B。,work/unpacked/kernel/kallsyms.csv + work/unpacked/kernel/Image + work/unpacked/kernel/vmlinux.elf
+STOR-0198,ELF64 节表及符号范围,限定,init_module 符号长度 40 B，节内值 0x0，换算文件偏移 0x23fc。,work/unpacked/rootfs1/tree/lib/modules/4.19.124/kernel/drivers/mmc/host/sdhci-milbeaut.ko
+STOR-0200,ELF64 节表及符号范围,限定,MD_SD1_Tuning_Execute 符号长度 372 B，节内值 0x85d0，换算文件偏移 0x8638。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0203,ELF64 节表及符号范围,限定,MD_SD1_Soft_Phase_Select 符号长度 200 B，节内值 0x8748，换算文件偏移 0x87b0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0206,ELF64 节表及符号范围,限定,MD_SD1_Init_Card 符号长度 748 B，节内值 0xd370，换算文件偏移 0xd3d8。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0209,ELF64 节表及符号范围,限定,MD_SD1_Switch_Function 符号长度 284 B，节内值 0x68b0，换算文件偏移 0x6918。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0210,ELF64 节表及符号范围,限定,MD_SD1_Set_Switch_Func 符号长度 848 B，节内值 0x69d0，换算文件偏移 0x6a38。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0211,ELF64 节表及符号范围,限定,MD_SD1_Get_Cur_Consumption 符号长度 104 B，节内值 0x6848，换算文件偏移 0x68b0。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0212,ELF64 节表及符号范围,限定,MD_SD1_Soft_Reset 符号长度 312 B，节内值 0x28e0，换算文件偏移 0x2948。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0213,ELF64 节表及符号范围,限定,MD_SD1_Err_Recovery 符号长度 1520 B，节内值 0x53b0，换算文件偏移 0x5418。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+STOR-0243,ELF64 节表及符号范围,限定,dwc3_host_init 符号长度 584 B，节内值 0x5e70，换算文件偏移 0x5ed4。,work/unpacked/rootfs1/tree/lib/modules/4.19.124/kernel/drivers/usb/dwc3/dwc3.ko
+STOR-0245,ELF64 节表及符号范围,限定,init_module 符号长度 56 B，节内值 0x0，换算文件偏移 0x934。,work/unpacked/rootfs1/tree/lib/modules/4.19.124/kernel/drivers/usb/host/xhci-plat-hcd.ko
+STOR-0249,介质名称静态定位,限定,文件 +0x6e8c8 处有效串 8 B，原长度 9 B，仅核字符串。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+STOR-0258,ELF 逐节核验,吻合,.modinfo 文件偏移 0xc0，长 209 B。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+STOR-0259,ELF64 节表及符号范围,限定,pvc_dfs_lock 符号长度 28 B，节内值 0x0，换算文件偏移 0x64。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+STOR-0260,ELF64 节表及符号范围,限定,pvc_dfs_unlock 符号长度 28 B，节内值 0x1c，换算文件偏移 0x80。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+STOR-0261,ELF 逐节核验,吻合,.data 文件偏移 0x288，长 32 B。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+STOR-0262,ELF 逐节核验,吻合,__ksymtab 文件偏移 0xa8，长 16 B。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/pvc_dfs_lock.ko
+LIN-0086,用户态介质字段起点与长度,差异,偏移 0x70d98，含终止符 32 B，主表长 33 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/psm
+LIN-0087,用户态介质字段起点与长度,差异,偏移 0x72ed0，含终止符 22 B，主表长 23 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/psm
+LIN-0088,用户态介质字段起点与长度,吻合,偏移 0x6d020，含终止符 33 B，主表长 33 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/psm
+LIN-0095,用户态介质字段起点与长度,吻合,偏移 0x6e4f8，含终止符 10 B，主表长 10 B。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+LIN-0096,用户态介质字段起点与长度,吻合,偏移 0x6e820，含终止符 10 B，主表长 10 B。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+LIN-0097,外置存储两路径宽度,限定,两个 8 B 字符串偏移分别为 0x6E8C8 与 0x6E8D8，含终止符合计 18 B，连续跨度为 25 B。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs
+LIN-0115,用户态介质字段起点与长度,吻合,偏移 0x10068，含终止符 9 B，主表长 9 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/lvdp
+LIN-0116,用户态介质字段起点与长度,吻合,偏移 0x10078，含终止符 10 B，主表长 10 B。,work/unpacked/rootfs1/tree/usr/pvc/bin/lvdp
+LIN-0179,ELF64 节表及符号范围,限定,DFSLib_DeviceOpen 符号长度 200 B，节内值 0x1258，换算文件偏移 0x1258。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+LIN-0180,ELF64 节表及符号范围,限定,DFSLib_DeviceSectorRead 符号长度 208 B，节内值 0x13e8，换算文件偏移 0x13e8。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+LIN-0181,ELF64 节表及符号范围,限定,DFSLib_DeviceSectorWrite 符号长度 208 B，节内值 0x14b8，换算文件偏移 0x14b8。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+LIN-0182,ELF64 节表及符号范围,限定,DFSLib_DeviceGetGeoInfo 符号长度 236 B，节内值 0x1588，换算文件偏移 0x1588。,work/unpacked/rootfs1/tree/usr/pvc/lib/libDFSLib.so
+DEEP-06-0012,静态常量拼合与文件偏移换算,差异,窗口 0x19820000 长 596 B，基址首个常量在文件 +0x171c0，原列首项 +0x17158，差 104 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0013,静态常量拼合与文件偏移换算,差异,窗口 0x19828000 长 804 B，基址首个常量在文件 +0x17150，原列首项 +0x170fc，差 84 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0014,静态常量拼合与文件偏移换算,差异,窗口 0x1982c000 长 804 B，基址首个常量在文件 +0x240f0，原列首项 +0x2409c，差 84 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0015,静态常量拼合与文件偏移换算,差异,窗口 0x19824000 长 596 B，基址首个常量在文件 +0x24150，原列首项 +0x240f8，差 88 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0016,静态常量拼合与文件偏移换算,差异,窗口 0xd150000 长 2048 B，基址首个常量在文件 +0x18628，原列首项 +0x185c0，差 104 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0017,静态常量拼合与文件偏移换算,差异,窗口 0x1ba00000 长 16 B，基址首个常量在文件 +0x186d8，原列首项 +0x18608，差 208 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0018,静态常量拼合与文件偏移换算,吻合,窗口 0x1ba01000 长 16 B，基址首个常量在文件 +0x18670，原列首项 +0x18670，差 0 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0019,静态常量拼合与文件偏移换算,差异,窗口 0xd152000 长 4096 B，基址首个常量在文件 +0x18720，原列首项 +0x186b8，差 104 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0020,静态常量拼合与文件偏移换算,差异,窗口 0xd151000 长 1280 B，基址首个常量在文件 +0x18778，原列首项 +0x18720，差 88 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0021,静态常量拼合与文件偏移换算,差异,窗口 0xdffb000 长 1280 B，基址首个常量在文件 +0x187d0，原列首项 +0x18778，差 88 B。仅比较首个常量位置。,work/unpacked/rootfs0/tree/lib/modules/4.19.124/extra/sdd.ko
+DEEP-06-0039,存储设备引用计数,限定,静态字符串含两个 SD 槽和两个外置存储候选名。无法从静态字串确认当前接入状态。,work/unpacked/rootfs0/tree/usr/pvc/bin/dfs

@@ -1,0 +1,5 @@
+rid,test,result,detail,source
+VLOG-0142,18 项选择器的实际输入分档,差异,经 0x9919FC 且 w20=1 时按 w1≤1 或 >1 取索引 15/16，回值 16/18。旧 36 §4.2 写 14/15。此表不产出 6、8、17，不能把读者分支直接当成菜单名。,work/compress_pr_app.bin@0x993368/0x9919FC/0x991924/0x1D0B5D0 | analysis/443-data/36-style-gamma/section.md §4.2
+VLOG-0143,RAW 文件 op1 的模式赋值和 CNR 条件,限定,CameraIFD 同路径经 0x994A14 以非空 x2、空 x4/x5 调构建器，0x9934DC 清 ctx+0xA74。记录+0x4DC=10 时掩码含 bit23，分派可进九节点 CNR。未证明 JPEG、RAW 像素处理或 mode 8 来源。,work/compress_pr_app.bin@0x3C6CDC/0x994A14/0x993320/0x9934DC/0x991D18/0x803BD4/0x803C24 | analysis/443-data/31-dng-cif/section.md §②
+NREEP-0088,相邻插值端点和末段斜率,限定,普通 hw9/10、另两套 hw5/6 进入 dest+0x42 和 w22，210 节点为 189 对 255/255 与 21 对 0/0。相等时写 +0x4C 斜率 0。前四偏移全零的旧说不适用于上述末段，仍不能命名 current/reference 方向。,work/compress_pr_app.bin@0x7F78AC/0x7F9238/0x7F7E28/0x7F95C8/0x7F7EF0 | work/upd_tools/out/v27_plain/18_eep_fix.bin@0xEB40/0xFD60/0x10D20
+GMYB-0054,早版独立 Yb 条件的同版对齐,差异,V1.1/1.2 实读 +0x1446C=32，同址 +0x144AC=16 是其他字段。V1.3 起实读 +0x144AC=32。13 版均走清 param[2]，排除 74 §2.6 的早版对照推断。硬件分发未决。,work/upd_tools/out/v11_plain/05_program.bin@0xB83094 | work/upd_tools/out/v12_plain/05_program.bin@0xB910F4 | analysis/443-data/74-gmyb/section.md §2.6

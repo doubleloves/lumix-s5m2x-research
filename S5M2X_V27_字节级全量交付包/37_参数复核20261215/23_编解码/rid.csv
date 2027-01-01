@@ -1,0 +1,145 @@
+rid,test,result,detail,source
+AUDMAP-0002,核对 LOAD 基址与组件字节,吻合,app 长度 36160000 B，基址 0x11CA36000。,work/compress_pr_app.bin
+AUDMAP-0003,核对 LOAD 基址与组件字节,吻合,pb3 基址 0x11F416000，文件 8257536 B，0x5DF518 后 2099944 B 全 FF，末址 0x11F9F5518。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+AUDMAP-0004,核对 LOAD 基址与组件字节,吻合,pb3 基址 0x11F416000，文件 8257536 B，0x5DF518 后 2099944 B 全 FF，末址 0x11F9F5518。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+AUDMAP-0006,小端复读快照,限定,既有页 +100/108/110/114/128 依次 1/1/8/0xfff8/0x7fff。仅限历史快照。,work/realread/20261207/page_0E200000.bin
+AUDMAP-0035,核对反编译初始化路径及位算术,限定,地址低于 0x3000 用 2 B 数据，否则 4 B。地址字段 4 B，仅由帧形状不能判定物理总线。,work/compress_pr_app.bin + work/check443_1215/native/app/0x748540.c
+CODEC-0001,统计名称前缀,限定,CRUS_ADR_ 前缀 145 次，audio_ic_CRUS.c 位于 file 0x153A4F8。,work/compress_pr_app.bin
+CODEC-0002,统计名称前缀,限定,CRUS_ADR_ 前缀 145 次，audio_ic_CRUS.c 位于 file 0x153A4F8。,work/compress_pr_app.bin
+CODEC-0004,核对反编译初始化路径及位算术,吻合,包装函数收寄存器和值两个参数，设备发送函数位于 0x748540。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFE80.c
+CODEC-0005,核对反编译初始化路径及位算术,限定,param=3 时 0x102=4、0x500/540=15，其余取 3、13。48/96 kHz 解释仍需独立时钟来源。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0006,核对反编译初始化路径及位算术,限定,原档位不同才配置。参数 2/3 保留，超范围报告后按 2 继续。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3E1C80.c
+CODEC-0007,核对反编译初始化路径及位算术,限定,地址低于 0x3000 用 2 B 数据，否则 4 B。地址字段 4 B，仅由帧形状不能判定物理总线。,work/compress_pr_app.bin + work/check443_1215/native/app/0x748540.c
+CODEC-0009,比对本地驱动分支,限定,L35/L85/L90 硅标识 0x6360/6338/6364。L90、L91 共享 0x6364 路径，无法判定确切料号。,"work/oss/panasonic/linux-4.19.124/drivers/mfd/madera-core.c L33–35,L479–483"
+CODEC-0010,核对反编译初始化路径及位算术,吻合,AIF1 的 12 个寄存器为 500/502/503/504/507/508/509/50A/511/512/519/51A，均十六进制。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0011,核对反编译初始化路径及位算术,吻合,AIF2 写序 540/542/543/544/547/548/559/55A/549/54A/551/552。末项经内联发送。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0012,核对反编译初始化路径及位算术,吻合,AIF1 的 12 个寄存器为 500/502/503/504/507/508/509/50A/511/512/519/51A，均十六进制。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0013,核对反编译初始化路径及位算术,吻合,AIF2 写序 540/542/543/544/547/548/559/55A/549/54A/551/552。末项经内联发送。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0014,核对反编译初始化路径及位算术,吻合,AIF2 写序 540/542/543/544/547/548/559/55A/549/54A/551/552。末项经内联发送。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0213,核对反编译初始化路径及位算术,限定,param=3 时 0x102=4、0x500/540=15，其余取 3、13。48/96 kHz 解释仍需独立时钟来源。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0214,核对反编译初始化路径及位算术,限定,param=3 时 0x102=4、0x500/540=15，其余取 3、13。48/96 kHz 解释仍需独立时钟来源。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0215,比对本地驱动分支,限定,L35/L85/L90 硅标识 0x6360/6338/6364。L90、L91 共享 0x6364 路径，无法判定确切料号。,"work/oss/panasonic/linux-4.19.124/drivers/mfd/madera-core.c L33–35,L479–483"
+CODEC-0216,核对反编译初始化路径及位算术,未决,0x100=0x42，低位源编号 2，实际来源未确定。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0217,核对反编译初始化路径及位算术,限定,0x17A=0x2906，低 11 位=0x106。整数反馈已由 N=8、THETA=0 确定，低位物理含义未证。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CODEC-0218,核对反编译初始化路径及位算术,限定,0x500 为 13/15，bit5 均为零。仅由从模式不能识别外部时钟源。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0001,核对反编译初始化路径及位算术,限定,反馈 8+0/1，分频和比例按 1 计。若 SYSCLK 为 73.728 MHz，反推输入 9.216 MHz，未测量实体引脚。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0017,核对反编译初始化路径及位算术,限定,0x17A=0x2906，低 11 位=0x106。整数反馈已由 N=8、THETA=0 确定，低位物理含义未证。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0018,核对反编译初始化路径及位算术,限定,0x17A=0x2906，低 11 位=0x106。整数反馈已由 N=8、THETA=0 确定，低位物理含义未证。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0019,核对本地驱动默认表,限定,L90 的 0x17A 默认 0x2906。L35 同址默认 0x0B06。相符默认值只能作为候选证据。,work/oss/panasonic/linux-4.19.124/drivers/mfd/cs47l90-tables.c L124 + work/oss/panasonic/linux-4.19.124/drivers/mfd/cs47l35-tables.c L114
+CPLL-0020,比对本地驱动分支,限定,L35/L85/L90 硅标识 0x6360/6338/6364。L90、L91 共享 0x6364 路径，无法判定确切料号。,"work/oss/panasonic/linux-4.19.124/drivers/mfd/madera-core.c L33–35,L479–483"
+CPLL-0021,比对本地驱动分支,限定,L35/L85/L90 硅标识 0x6360/6338/6364。L90、L91 共享 0x6364 路径，无法判定确切料号。,"work/oss/panasonic/linux-4.19.124/drivers/mfd/madera-core.c L33–35,L479–483"
+CPLL-0022,比对本地驱动分支,限定,L35/L85/L90 硅标识 0x6360/6338/6364。L90、L91 共享 0x6364 路径，无法判定确切料号。,"work/oss/panasonic/linux-4.19.124/drivers/mfd/madera-core.c L33–35,L479–483"
+CPLL-0023,核对本地驱动默认表,限定,L90 的 0x17A 默认 0x2906。L35 同址默认 0x0B06。相符默认值只能作为候选证据。,work/oss/panasonic/linux-4.19.124/drivers/mfd/cs47l90-tables.c L124 + work/oss/panasonic/linux-4.19.124/drivers/mfd/cs47l35-tables.c L114
+CPLL-0025,反算输入频率候选,未决,0x176=0 仅限定参考输入选项。73.728÷8 和 36.864÷4 同为 9.216 MHz，未确定板上驱动源。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0026,小端复读快照,限定,既有页 +100/108/110/114/128 依次 1/1/8/0xfff8/0x7fff。仅限历史快照。,work/realread/20261207/page_0E200000.bin
+CPLL-0027,反算输入频率候选,未决,0x176=0 仅限定参考输入选项。73.728÷8 和 36.864÷4 同为 9.216 MHz，未确定板上驱动源。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0028,核对反编译初始化路径及位算术,限定,反馈 8+0/1，分频和比例按 1 计。若 SYSCLK 为 73.728 MHz，反推输入 9.216 MHz，未测量实体引脚。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0029,核对反编译初始化路径及位算术,吻合,初始化先 172/173/174/175/176/179/17A，再 171=1，最后 100/101/120。地址均十六进制。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+CPLL-0030,反算输入频率候选,未决,0x176=0 仅限定参考输入选项。73.728÷8 和 36.864÷4 同为 9.216 MHz，未确定板上驱动源。,work/compress_pr_app.bin + work/check443_1215/native/app/0x3DFF00.c
+VAV-0002,核对 LOAD 基址与组件字节,吻合,pb3 基址 0x11F416000，文件 8257536 B，0x5DF518 后 2099944 B 全 FF，末址 0x11F9F5518。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VAV-0004,核对 LOAD 基址与组件字节,限定,构造入口 file 0x12F020，所对应的虚表 0x11F9B7650 有 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x12F020.c
+VAV-0013,核对 LOAD 基址与组件字节,限定,构造入口 file 0x133360，所对应的虚表 0x11F9B7808 有 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x133360.c
+VAV-0016,核对 LOAD 基址与组件字节,限定,构造入口 file 0x1359D0，所对应的虚表 0x11F9B7990 有 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1359D0.c
+VAV-0019,核对 LOAD 基址与组件字节,限定,构造入口 file 0x137210，所对应的虚表 0x11F9B7AA8 有 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x137210.c
+VAV-0025,核对 LOAD 基址与组件字节,限定,候选 0x11F9B75C0 共 5 槽，析构入口 file 0x3CC190。实际主表 0x11F9B7650 共 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VAV-0028,核对 LOAD 基址与组件字节,限定,候选 0x11F9B75F8 共 5 槽，析构入口 file 0x3CC160。实际主表 0x11F9B7650 共 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VAV-0031,核对 LOAD 基址与组件字节,限定,候选 0x11F9B7630 共 2 槽，析构入口 file 0x3CC340。实际主表 0x11F9B7650 共 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x3CC340.c
+VAV-0032,核对原生反编译函数及虚表,限定,主工厂按 (BundleNum+31)/BundleNum 分配，每个 0x1D58 B，目标 +0x5E8。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x12FD20.c
+VAV-0033,核对原生反编译函数及虚表,限定,备工厂使用同一 0x1D58 字节大小，数组基址 +0x6E8。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x130260.c
+VAV-0034,核对原生反编译函数及虚表,限定,Transcode 的 slot3，含 0x1D58 对象分配。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1355B0.c
+VAV-0035,核对原生反编译函数及虚表,限定,Transcode 的 slot7，检查 +0x738、+0x888，返回 0 或 3。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x135540.c
+VAV-0037,核对 LOAD 基址与组件字节,限定,Director 按虚函数签名去重 73 个，不能只凭数量逐槽命名。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VAV-0044,核对 LOAD 基址与组件字节,限定,九张表核对槽 75–80。八张共享六个 RET，DecMov 独立覆写。早期八表清单漏 EncPCM 0x11F9BC7F0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B560.c
+VAV-0053,核对 LOAD 基址与组件字节,限定,表 0x11F9BC7F0 有 82 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x16E080。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VAV-0054,核对 LOAD 基址与组件字节,限定,九张表核对槽 75–80。八张共享六个 RET，DecMov 独立覆写。早期八表清单漏 EncPCM 0x11F9BC7F0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B560.c
+VCL2-0001,核对 LOAD 基址与组件字节,吻合,pb3 基址 0x11F416000，文件 8257536 B，0x5DF518 后 2099944 B 全 FF，末址 0x11F9F5518。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCL2-0003,核对 LOAD 基址与组件字节,限定,0x5652B0 对应 0x11F97B2B0，为 StcRingBufferManager 构造签名。基址 0x11F417000 会错一页。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x225FA0.c
+VCL2-0004,核对 LOAD 基址与组件字节,限定,0x5652B0 对应 0x11F97B2B0，为 StcRingBufferManager 构造签名。基址 0x11F417000 会错一页。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x225FA0.c
+VCL2-0005,核对 LOAD 基址与组件字节,差异,VA 0x11F63BFA0 减基址得 file 0x225FA0，原 0x227FA0 是 RET。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x225FA0.c
+VCL2-0006,核对 LOAD 基址与组件字节,限定,第二构造入口 VA 0x11F63C110，对应 file 0x226110，首条分配栈 0x30。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x226110.c
+VCL2-0027,核对 LOAD 基址与组件字节,限定,getInPtr 签名在 file 0x5795F0，对应 0x11F98F5F0。旧 0x11F9695F0 偏低 0x26000。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCL2-0028,核对 LOAD 基址与组件字节,限定,getInPtr 签名在 file 0x5795F0，对应 0x11F98F5F0。旧 0x11F9695F0 偏低 0x26000。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCL2-0029,核对 LOAD 基址与组件字节,限定,构造入口 file 0x18F570，所对应的虚表 0x11F9BDF20 有 2 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x18F570.c
+VCL2-0030,核对 LOAD 基址与组件字节,差异,VA 0x11F5A5570 对应 file 0x18F570，原 0x18F170 为中段 ADD。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x18F570.c
+VCL2-0031,核对 LOAD 基址与组件字节,限定,视频管理器 slot0 入口 file 0x18F6D0，对应 VA 0x11F5A56D0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x18F6D0.c
+VCL2-0032,核对 LOAD 基址与组件字节,限定,视频管理器 slot1 入口 file 0x18F740，对应 VA 0x11F5A5740。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x18F740.c
+VCL2-0033,核对 LOAD 基址与组件字节,限定,表 0x11F9BAC30 有 81 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x15B900。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B900.c
+VCL2-0034,核对 LOAD 基址与组件字节,限定,Director 构造器 STP 入口 file 0x15B560，对应 VA 0x11F571560。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B560.c
+VCL2-0053,核对 LOAD 基址与组件字节,差异,81 槽基表的 75–80 全是 RET，原邻接日志命名越过函数边界。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B560.c
+VCL2-0054,核对 LOAD 基址与组件字节,限定,九张表核对槽 75–80。八张共享六个 RET，DecMov 独立覆写。早期八表清单漏 EncPCM 0x11F9BC7F0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B560.c
+VCL2-0055,核对 LOAD 基址与组件字节,限定,表 0x11F9BAEC8 有 82 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x15B960。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B960.c
+VCL2-0056,核对 LOAD 基址与组件字节,限定,表 0x11F9BB280 有 81 槽，槽 75–80 的首条为 RET 者 0/6。首槽 file 0x163F90。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCL2-0057,核对 LOAD 基址与组件字节,限定,表 0x11F9BB958 有 81 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x164020。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x164020.c
+VCL2-0058,核对 LOAD 基址与组件字节,限定,表 0x11F9BBBF0 有 82 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x165220。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x165220.c
+VCL2-0059,核对 LOAD 基址与组件字节,限定,表 0x11F9BBEA8 有 81 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x1662C0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1662C0.c
+VCL2-0060,核对 LOAD 基址与组件字节,限定,表 0x11F9BC208 有 82 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x16C4A0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x16C4A0.c
+VCL2-0061,核对 LOAD 基址与组件字节,限定,表 0x11F9BC4E0 有 92 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x16E010。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x16E010.c
+VCL2-0062,核对 LOAD 基址与组件字节,限定,候选 0x11F9B75C0 共 5 槽，析构入口 file 0x3CC190。实际主表 0x11F9B7650 共 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCL2-0063,核对 LOAD 基址与组件字节,限定,候选 0x11F9B75F8 共 5 槽，析构入口 file 0x3CC160。实际主表 0x11F9B7650 共 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCL2-0064,核对 LOAD 基址与组件字节,限定,候选 0x11F9B7630 共 2 槽，析构入口 file 0x3CC340。实际主表 0x11F9B7650 共 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x3CC340.c
+VCL2-0066,核对 LOAD 基址与组件字节,未决,仅得 VclAudioEncodeManager 签名 5 个，未凭文本推断多态属性。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCL2-0067,核对 LOAD 基址与组件字节,限定,构造入口 file 0x12F020，所对应的虚表 0x11F9B7650 有 27 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x12F020.c
+VCL2-0068,核对 LOAD 基址与组件字节,限定,表 0x11F9BAC30 有 81 槽，槽 75–80 的首条为 RET 者 6/6。首槽 file 0x15B900。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B900.c
+VCL2-0069,核对 LOAD 基址与组件字节,限定,构造入口 file 0x18F570，所对应的虚表 0x11F9BDF20 有 2 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x18F570.c
+VCL2-0070,核对 LOAD 基址与组件字节,限定,构造入口 file 0x225FA0，所对应的虚表 0x11F9D6360 有 19 槽。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x225FA0.c
+VCLVT-0002,核对 LOAD 基址与组件字节,吻合,pb3 基址 0x11F416000，文件 8257536 B，0x5DF518 后 2099944 B 全 FF，末址 0x11F9F5518。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0003,核对 LOAD 基址与组件字节,差异,pb3 自 0x5DF518 起 2099944 B 全 FF，按 8 B 计为 262493 项。旧表写 262492 项少计 1 项。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0004,核对 LOAD 基址与组件字节,吻合,file 0x520FB0..0x5DF518，长度至少 10 的签名 4507 条，去重 3472。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0005,核对 LOAD 基址与组件字节,吻合,file 0x520FB0..0x5DF518，长度至少 10 的签名 4507 条，去重 3472。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0016,核对 LOAD 基址与组件字节,吻合,file 0x520FB0 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0017,核对 LOAD 基址与组件字节,吻合,file 0x521018 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0018,核对 LOAD 基址与组件字节,吻合,file 0x521050 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0019,核对 LOAD 基址与组件字节,吻合,file 0x5216D0 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0020,核对 LOAD 基址与组件字节,吻合,file 0x522AC0 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0021,核对 LOAD 基址与组件字节,吻合,file 0x526380 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0022,核对 LOAD 基址与组件字节,吻合,file 0x5263D8 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0023,核对 LOAD 基址与组件字节,吻合,file 0x5270A8 实为 C++ 签名文本，不能作为代码入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0024,核对 LOAD 基址与组件字节,限定,file 0x180530 首条 DUP，0x180534 才是 STP，构造函数入口仍是 0x180530。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x180530.c
+VCLVT-0025,核对 LOAD 基址与组件字节,差异,0x1805B8 为 ADD 指令，前面 0x1805A4 已 RET，0x1805A8 保存 LR。不能用 0x1805B8 作为函数起点。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0026,核对 LOAD 基址与组件字节,限定,file 0x1805F0 开始加载 +8 并比较输入值。两个析构槽均不指向这里。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1805F0.c
+VCLVT-0027,核对 LOAD 基址与组件字节,限定,getInPtr 签名在 file 0x5795F0，对应 0x11F98F5F0。旧 0x11F9695F0 偏低 0x26000。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0028,核对 LOAD 基址与组件字节,限定,0x5652B0 对应 0x11F97B2B0，为 StcRingBufferManager 构造签名。基址 0x11F417000 会错一页。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x225FA0.c
+VCLVT-0029,从地址点逐槽读取小端 qword,限定,0x11F9BD9D8 有 2 个连续代码槽，首槽 file 0x1804F0。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1804F0.c
+VCLVT-0030,核对 LOAD 基址与组件字节,限定,虚表 file 0x5A79D8，槽 0 指向 VA 0x11F5964F0，file 0x1804F0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1804F0.c
+VCLVT-0031,核对 LOAD 基址与组件字节,限定,虚表 file 0x5A79D8，槽 1 指向 VA 0x11F596500，file 0x180500。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x180500.c
+VCLVT-0032,核对 LOAD 基址与组件字节,差异,0x1805B8 为 ADD 指令，前面 0x1805A4 已 RET，0x1805A8 保存 LR。不能用 0x1805B8 作为函数起点。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0033,核对 LOAD 基址与组件字节,限定,file 0x1805F0 开始加载 +8 并比较输入值。两个析构槽均不指向这里。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1805F0.c
+VCLVT-0034,核对 LOAD 基址与组件字节,差异,原未定位项已有 81 槽表，VA 0x11F9BAC30，首槽 file 0x15B900。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x15B560.c
+VCLVT-0035,核对 LOAD 基址与组件字节,差异,原未定位项已有 27 槽表，VA 0x11F9B7650，首槽 file 0x132F10。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x12F020.c
+VCLVT-0036,核对 LOAD 基址与组件字节,差异,原未定位项已有 2 槽表，VA 0x11F9BDF20，首槽 file 0x18F6D0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x18F570.c
+VCLVT-0037,核对 LOAD 基址与组件字节,未决,仅得 VclAudioEncodeManager 签名 5 个，未凭文本推断多态属性。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0038,核对 LOAD 基址与组件字节,差异,原未定位项已有 19 槽表，VA 0x11F9D6360，首槽 file 0x3D43D0。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x225FA0.c
+VCLVT-0040,核对 LOAD 基址与组件字节,限定,虚表 file 0x5A5280，槽 2 指向 VA 0x11F579350，file 0x163350。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x163350.c
+VCLVT-0041,从地址点逐槽读取小端 qword,限定,0x11F9C4FD0 有 42 个连续代码槽，首槽 file 0x3D1FB0。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0042,核对 LOAD 基址与组件字节,限定,虚表 file 0x5AEFD0，槽 3 指向 VA 0x11F5E3D50，file 0x1CDD50。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1CDD50.c
+VCLVT-0043,核对 LOAD 基址与组件字节,限定,虚表 file 0x5AEFD0，槽 7 指向 VA 0x11F5E2B80，file 0x1CCB80。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1CCB80.c
+VCLVT-0044,从地址点逐槽读取小端 qword,限定,0x11F9C6970 有 58 个连续代码槽，首槽 file 0x3D1610。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0045,核对 LOAD 基址与组件字节,限定,虚表 file 0x5B0970，槽 3 指向 VA 0x11F5EB890，file 0x1D5890。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x1D5890.c
+VCLVT-0046,从地址点逐槽读取小端 qword,限定,0x11F9C6D38 有 22 个连续代码槽，首槽 file 0x3D25F0。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0047,从地址点逐槽读取小端 qword,限定,0x11F9C71F0 有 22 个连续代码槽，首槽 file 0x3D27B0。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0048,从地址点逐槽读取小端 qword,限定,0x11F9D7E58 有 102 个连续代码槽，首槽 file 0x3D4EE0。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0049,从地址点逐槽读取小端 qword,限定,0x11F9E52F0 有 72 个连续代码槽，首槽 file 0x3D1610。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0050,从地址点逐槽读取小端 qword,限定,0x11F9E5AE8 有 73 个连续代码槽，首槽 file 0x3D1610。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0051,逐类汇总可打印签名,吻合,VclDirector 去重签名 75，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0052,逐类汇总可打印签名,吻合,StcWrapperStandardCoreIf 去重签名 65，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0053,逐类汇总可打印签名,吻合,StcWrapperStandard 去重签名 58，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0054,逐类汇总可打印签名,吻合,StcStandardControllerPlayMov 去重签名 56，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0055,逐类汇总可打印签名,吻合,StcWrapperMp4 去重签名 51，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0056,逐类汇总可打印签名,吻合,VclDirectorDecMov 去重签名 47，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0057,逐类汇总可打印签名,吻合,StcMp4Lib 去重签名 45，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0058,逐类汇总可打印签名,吻合,StcStandardController 去重签名 44，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0059,逐类汇总可打印签名,吻合,StcEventHandler 去重签名 44，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0060,逐类汇总可打印签名,吻合,StcStreamData 去重签名 43，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0061,逐类汇总可打印签名,吻合,VclAVInputManager 去重签名 42，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0062,逐类汇总可打印签名,吻合,StcGopManagerPlayMov 去重签名 40，按完整文本计数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0063,核对 LOAD 基址与组件字节,差异,0x11F9B7650 槽 16 为 file 0x3CC1C0。旧版仅名称判断已被 E117 修正。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x3CC1C0.c
+VCLVT-0064,核对 LOAD 基址与组件字节,差异,0x11F9B7650 槽 17 为 file 0x3CC200。旧版仅名称判断已被 E117 修正。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x3CC200.c
+VCLVT-0065,核对 LOAD 基址与组件字节,差异,0x11F9B7650 槽 18 为 file 0x3CC240。旧版仅名称判断已被 E117 修正。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x3CC240.c
+VCLVT-0066,核对 LOAD 基址与组件字节,差异,0x11F9B7650 槽 19 为 file 0x3CC280。旧版仅名称判断已被 E117 修正。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/check443_1215/native/pb3/0x3CC280.c
+VCLVT-0067,核对 LOAD 基址与组件字节,未决,Callback1stVSync 签名子串 file 0x52119E，未直接确定入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0068,核对 LOAD 基址与组件字节,未决,Callback2ndVSync 签名子串 file 0x5211D6，未直接确定入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0069,核对 LOAD 基址与组件字节,未决,onAsyncCallback 签名子串 file 0x52120E，未直接确定入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0070,核对 LOAD 基址与组件字节,未决,GetManageInfo 签名子串 file 0x521257，未直接确定入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0071,核对 LOAD 基址与组件字节,未决,setInstanceList 签名子串 file 0x52129F，未直接确定入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0072,核对 LOAD 基址与组件字节,未决,setVSyncCallback 签名子串 file 0x5212CF，未直接确定入口。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+VCLVT-0073,从地址点逐槽读取小端 qword,限定,0x11F9BD9F8 有 2 个连续代码槽，首槽 file 0x1807E0。类名沿用原归属。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin

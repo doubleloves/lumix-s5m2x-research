@@ -1,0 +1,323 @@
+#! /bin/sh
+#  usb_gadget.sh $1 $2
+#  $1: start/stop/test_packet
+#  $2: config file path 
+
+if [[ -d /lib/modules/3.18.18 ]]; then
+  modpath=/lib/modules/3.18.18/
+  usb3_module_name=dwc3
+  venus_usb_module_name=dwc3-pvc03v
+  venus_usb_module_para=
+elif [[ -d /lib/modules/4.19.87 ]]; then
+  modpath=/lib/modules/4.19.87/
+  usb3_module_name=dwc3
+  venus_usb_module_name=dwc3-milbeaut
+  venus_usb_module_para=hostmode=0
+else
+  modpath=/lib/modules/4.19.124/
+  usb3_module_name=dwc3
+  venus_usb_module_name=dwc3-milbeaut
+  venus_usb_module_para=hostmode=0
+fi
+
+configfs_home=/sys/kernel/config
+gadgetdir=$configfs_home/usb_gadget/g1
+udcdir=/sys/class/udc
+ffsmntpt=/tmp
+serial_module_name=u_serial
+composite_module_name=libcomposite
+configfs_module_name=configfs
+usb_mem_module_name=usb_mem
+debugfs_home=/sys/kernel/debug
+
+#---- Default Configuration
+bcdUsb=0x0200
+bDeviceClass=0x00
+bDeviceSubClass=0x00
+bDeviceProtocol=0x00
+bcdDevice=0x0100
+idVendor=0x04DA
+idProduct=0x2372
+ProductName=
+SerialNumber=00000000000000000000000000000000
+Manufacture=
+BusPower=0
+ModuleName=
+FunctionName=
+InterfaceName=
+UseFFS=
+StringDesc=
+
+#---- Fixed Value
+BUS_ATTR=0x80
+#USB2.0
+BUS_MAXPOWR=500
+#USB3.0
+BUS_MAXPOWR_SS=896
+SELF_ATTR=0xC0
+#USB2.0
+SELF_MAXPOWR=0
+#USB3.0
+SELF_MAXPOWR_SS=0
+
+#---- Start USB Driver
+function start_usb_driver(){
+	insmod $modpath/kernel/drivers/usb/dwc3/$usb3_module_name.ko
+	if [[ -n $venus_usb_module_name ]]; then
+		insmod $modpath/kernel/drivers/usb/dwc3/$venus_usb_module_name.ko $venus_usb_module_para
+	fi
+}
+
+#---- Create the Gadgets
+function create_gadget() 
+{
+	modprobe libcomposite
+	mount -t configfs none $configfs_home
+	result=`mount | grep "none on $configfs_home type configfs"`
+	if [ "${result}" == "" ]; then
+		echo "mount failure"
+		exit
+	fi
+	
+	mkdir -p $gadgetdir
+	cd $gadgetdir
+	
+	echo $bcdUsb > bcdUSB
+	echo $bcdDevice > bcdDevice
+	echo $idVendor > idVendor
+	echo $idProduct > idProduct
+	
+	mkdir -p strings/$lang
+	echo $ProductName > strings/$lang/product
+	echo $SerialNumber > strings/$lang/serialnumber
+	echo $Manufacture > strings/$lang/manufacturer
+}
+
+#---- Create the Configurations
+function create_configuration() {
+
+	cd $gadgetdir
+	
+	if [ $BusPower -eq 1 ]; then
+		mkdir -p configs/c.1
+		echo $BUS_MAXPOWR > configs/c.1/MaxPower
+		echo $BUS_ATTR > configs/c.1/bmAttributes
+		echo $BUS_MAXPOWR_SS > configs/c.1/MaxPowerSS
+		mkdir -p configs/c.2
+		echo $SELF_MAXPOWR > configs/c.2/MaxPower
+		echo $SELF_ATTR > configs/c.2/bmAttributes
+		echo $SELF_MAXPOWR_SS > configs/c.2/MaxPowerSS
+	fi
+
+	if [ $BusPower -ne 1 ]; then
+		mkdir -p configs/c.1
+		echo $SELF_MAXPOWR  > configs/c.1/MaxPower
+		echo $SELF_ATTR > configs/c.1/bmAttributes
+		echo $SELF_MAXPOWR_SS > configs/c.1/MaxPowerSS
+	fi
+
+	echo $bDeviceClass > bDeviceClass
+	echo $bDeviceSubClass > bDeviceSubClass
+	echo $bDeviceProtocol > bDeviceProtocol
+	
+}
+
+
+#---- Create the Functions
+function create_function() {
+
+	cd $gadgetdir
+
+	mkdir -p functions/$FunctionName.$InterfaceName
+	ln -s functions/$FunctionName.$InterfaceName/ configs/c.1/
+	if [ $BusPower -eq 1 ]; then
+		ln -s functions/$FunctionName.$InterfaceName/ configs/c.2/
+	fi
+
+	if [ -n "$StringDesc" ]; then
+		mkdir -p configs/c.1/strings/$lang
+		echo $StringDesc > configs/c.1/strings/$lang/configuration
+	fi
+}
+
+
+#---- Umount the Functions
+function umount_function() {
+	umount $1
+	i=1
+	while [ $i -lt 10 ]
+	do
+		result=`mount | grep "none on $configfs_home type $2"`
+		if [ "${result}" == "" ]; then
+			echo "umount $1 success"
+			break
+		fi
+#		i=`expr $i + 1`
+		i=$(( i + 1 ))
+		echo "umount check $i"
+	done
+}
+
+
+#---- Rmmod the Functions
+function rmmod_function() {
+	rmmod $1
+	i=1
+	while [ $i -lt 10 ]
+	do
+		result=`lsmod | grep "$1"`
+		if [ "${result}" == "" ]; then
+			echo "rmmod $1 success"
+			break
+		fi
+#		i=`expr $i + 1`
+		i=$(( i + 1 ))
+		echo "rmmod $1 check $i"
+	done
+}
+
+
+#---- Delete the Functions
+function del_function() {
+	cd $gadgetdir
+
+	rm configs/c.1/$FunctionName.$InterfaceName
+	if [ $BusPower -eq 1 ]; then
+		rm configs/c.2/$FunctionName.$InterfaceName
+	fi
+	rmdir functions/$FunctionName.$InterfaceName
+	
+	rmmod_function $ModuleName
+
+	if [ -d ./configs/c.1/strings/$lang ]; then
+		rmdir configs/c.1/strings/$lang
+	fi
+	
+	rmdir configs/c.1
+	if [ $BusPower -eq 1 ]; then
+		rmdir configs/c.2
+	fi
+	rmdir strings/$lang
+
+	cd ..
+	rmdir g1
+	cd ..
+	cd ..
+
+	umount_function $configfs_home "configfs"
+
+	rmmod_function $serial_module_name
+	rmmod_function $composite_module_name
+	rmmod_function $configfs_module_name
+	if [[ -n $venus_usb_module_name ]]; then
+		rmmod_function $venus_usb_module_name
+	fi
+	rmmod_function $usb3_module_name
+	rmmod_function $usb_mem_module_name
+}
+
+#---- Create the FunctionFs
+function create_ffs() {
+	mkdir $ffsmntpt/$InterfaceName
+	result=`mount -t functionfs $1 $ffsmntpt/$1`
+	if [ "${result}" != "" ]; then
+		echo "mount failure"
+		exit
+	fi
+}
+
+#---- Delete the FunctionFs
+function del_ffs() {
+	umount -f $ffsmntpt/$InterfaceName
+}
+
+#---- Start 
+function start_device() {
+	start_usb_driver
+	create_gadget
+	create_configuration
+	create_function
+	
+	if [ $UseFFS -eq 1 ]; then
+		create_ffs $InterfaceName
+		insmod $modpath/extra/$usb_mem_module_name.ko
+	fi
+	
+	echo "[ OK ]"
+}
+
+#---- Stop 
+function stop_device() {
+	if [ $UseFFS -eq 1 ]; then
+		del_ffs $InterfaceName
+	fi
+	stop_test_packet
+	del_function
+}
+
+#---- Test Packet Start
+function start_test_packet() {
+	result=`mount -t debugfs none $debugfs_home`
+	if [ "${result}" != "" ]; then
+		echo "mount failure"
+		exit
+	fi
+
+	TEST_MODE_FILE="$debugfs_home/`ls /sys/class/udc/`/testmode"
+	echo "test_packet" > $TEST_MODE_FILE
+	result=`cat $TEST_MODE_FILE`
+	if [ "${result}" != "test_packet" ]; then
+		echo "test_packet failure"
+		exit
+	fi
+}
+
+#---- Test Packet Stop
+function stop_test_packet() {
+	result=`mount | grep "none on $debugfs_home type debugfs"`
+	if [ "${result}" != "" ]; then
+		umount_function $debugfs_home "debugfs"
+	fi
+}
+
+#
+#---- Entry Point
+#
+
+echo $prefix
+
+case $1 in
+
+'start')
+	if [ $# -ne 2 ]; then
+		echo "too few parameters($#)"
+		echo "usage: $0 start config_path"
+		exit
+	fi
+
+	. $2 #load configfile
+
+	start_device
+	;;
+
+'stop')
+	if [ $# -ne 2 ]; then
+		echo "too few parameters($#)"
+		echo "usage: $0 stop config_path"
+		exit
+	fi
+
+	. $2 #load configfile
+	
+	stop_device
+	;;
+
+'test_packet')
+	start_test_packet
+	;;
+
+*)
+	echo "usage: $0 [start or stop] [config path]"
+	;;
+esac
+

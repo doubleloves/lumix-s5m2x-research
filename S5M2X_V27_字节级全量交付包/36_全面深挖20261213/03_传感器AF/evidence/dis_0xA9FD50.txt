@@ -1,0 +1,50 @@
+===== A9FD50_pat file 0xA9FD50 VA 0x11D4D5D50
+00A9FD50  f37bbfa9 stp      x19, x30, [sp, #-0x10]!
+00A9FD54  331c0012 and      w19, w1, #0xff
+00A9FD58  7f020171 cmp      w19, #0x40
+00A9FD5C  89030054 b.ls     #0x11d4d5dcc
+00A9FD60  00000090 adrp     x0, #0x11d4d5000
+00A9FD64  000c47f9 ldr      x0, [x0, #0xe18]
+00A9FD68  000040b9 ldr      w0, [x0]
+00A9FD6C  a0020036 tbz      w0, #0, #0x11d4d5dc0
+00A9FD70  00000090 adrp     x0, #0x11d4d5000
+00A9FD74  001047f9 ldr      x0, [x0, #0xe20]
+00A9FD78  000040f9 ldr      x0, [x0]
+00A9FD7C  00004079 ldrh     w0, [x0]
+00A9FD80  00021036 tbz      w0, #2, #0x11d4d5dc0
+00A9FD84  d682d597 bl       #0x11ca368dc
+00A9FD88  e70300aa mov      x7, x0
+00A9FD8C  a00100b4 cbz      x0, #0x11d4d5dc0
+00A9FD90  e603132a mov      w6, w19
+00A9FD94  00000090 adrp     x0, #0x11d4d5000
+00A9FD98  051447f9 ldr      x5, [x0, #0xe28]
+00A9FD9C  04cf8352 mov      w4, #0x1e78
+00A9FDA0  00000090 adrp     x0, #0x11d4d5000
+00A9FDA4  031847f9 ldr      x3, [x0, #0xe30]
+00A9FDA8  00000090 adrp     x0, #0x11d4d5000
+00A9FDAC  021c47f9 ldr      x2, [x0, #0xe38]
+00A9FDB0  e103042a mov      w1, w4
+00A9FDB4  00000090 adrp     x0, #0x11d4d5000
+00A9FDB8  002047f9 ldr      x0, [x0, #0xe40]
+00A9FDBC  e0003fd6 blr      x7
+00A9FDC0  40008052 mov      w0, #2
+00A9FDC4  f37bc1a8 ldp      x19, x30, [sp], #0x10
+00A9FDC8  c0035fd6 ret      
+00A9FDCC  d3010034 cbz      w19, #0x11d4d5e04
+00A9FDD0  631c0012 and      w3, w3, #0xff
+00A9FDD4  83010034 cbz      w3, #0x11d4d5e04
+00A9FDD8  423c0012 and      w2, w2, #0xffff
+00A9FDDC  4108d31a udiv     w1, w2, w19
+00A9FDE0  2288131b msub     w2, w1, w19, w2
+00A9FDE4  02010034 cbz      w2, #0x11d4d5e04
+00A9FDE8  03088052 mov      w3, #0x40
+00A9FDEC  6100024b sub      w1, w3, w2
+00A9FDF0  0124c19a lsr      x1, x0, x1
+00A9FDF4  7300134b sub      w19, w3, w19
+00A9FDF8  3320d39a lsl      x19, x1, x19
+00A9FDFC  0020c29a lsl      x0, x0, x2
+00A9FE00  600200aa orr      x0, x19, x0
+00A9FE04  800000f9 str      x0, [x4]
+00A9FE08  00008052 mov      w0, #0
+00A9FE0C  f37bc1a8 ldp      x19, x30, [sp], #0x10
+00A9FE10  c0035fd6 ret      

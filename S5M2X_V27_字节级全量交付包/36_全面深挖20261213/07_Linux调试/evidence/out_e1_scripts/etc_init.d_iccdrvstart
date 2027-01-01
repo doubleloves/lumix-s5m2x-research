@@ -1,0 +1,10 @@
+#!/bin/sh
+
+cd /usr/pvc/bin
+mknod --mode=666 /dev/gcdrv c 241 1
+export LD_LIBRARY_PATH=/usr/pvc/lib/:/usr/lib/
+
+echo iefwcpuiccdrv start
+insmod /lib/modules/4.19.124/extra/iefwcpuiccdrv.ko
+echo iefwcpuicsmdrv start
+insmod /lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko

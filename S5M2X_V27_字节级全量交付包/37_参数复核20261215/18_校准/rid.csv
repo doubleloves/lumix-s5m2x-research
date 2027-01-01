@@ -1,0 +1,194 @@
+rid,test,result,detail,source
+EEB-0001,校准表小端字段、长度或边界,吻合,V27长度131072，摘要前16位43a58802a3a37536。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0003,校准表小端字段、长度或边界,差异,"A [0x14b94,0x16e20) 长8844，非零4158，熵3.524，间隔至少16零字节分66簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0004,校准表小端字段、长度或边界,差异,候选网格首址间隔658 B。原称连续4个u16=0x12重复13次，实际按原字节图案命中0次。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0005,校准表小端字段、长度或边界,吻合,"6×30 B一致，首向量=64,128,128,30,128,40,276,276,16,128,16,16,16,6,28",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0006,校准表小端字段、长度或边界,吻合,16 B间隔非零0。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0007,校准表小端字段、长度或边界,未决,0x14d96−0x14c62=308=14×22，亦覆盖三份18字节键数组。仅长度可分解。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0008,校准表小端字段、长度或边界,限定,"两种数组各3份，首组1,2,3,4,10,1152,1856,2944,4288，次组1,2,3,4,20,1152,1984,3072,4480",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0009,校准表小端字段、长度或边界,差异,12×658+394=8290。0x16e20−0x16c96=394，原写420。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0010,校准表小端字段、长度或边界,差异,"偏移+8已为第一个数列，13项依次0,0,0,1,1,1,1,3,4,14,16,32,48，旧表第5个头字固定零不成立。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0011,校准表小端字段、长度或边界,差异,按+8取5点，首0/1/1/2/5，末48/83/119/160/322。旧+0xa会带入后续键，且第3→4档末点18降12。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0012,校准表小端字段、长度或边界,限定,"+8起每组18 B，首档0,1,1,2,5,1152,1984,3072,4480。分组见A档格，未证通道含义。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0013,校准表小端字段、长度或边界,差异,V11/12相对V27各差5713 B，V13至V27共11个版本逐字节同，原计10。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EEB-0014,校准表小端字段、长度或边界,限定,"6组向量复现及658 B网格支持参数区。A [0x14b94,0x16e20) 长8844，非零4158，熵3.524，间隔至少16零字节分66簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0015,校准表小端字段、长度或边界,未决,同序号5点并非全列单调，字段分档轴未定。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0017,校准表小端字段、长度或边界,吻合,"B [0x16e20,0x17b00) 长3296，非零1261，熵2.966，间隔至少16零字节分14簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0018,校准表小端字段、长度或边界,限定,"模式表指针@0x1e8edb8→0x16e20,0x172c4，0x1e90db8→0x17520,0x17522",work/compress_pr_app.bin
+EEB-0019,校准表小端字段、长度或边界,限定,"9节点区抽样：400,0,0,0,0,0,0,0。仅验证内容。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0020,校准表小端字段、长度或边界,限定,"0x814428起8个指针依次落在0x1791e,0x17900,0x179a4,0x17986,0x17960,0x17942,0x179e6,0x179c8。",work/compress_pr_app.bin
+EEB-0021,校准表小端字段、长度或边界,限定,"首非零在奇址0x17901，指针引用0x17900。按对齐u16读取为512,768,1280,2304,4352,8448,12544,16383，原非对齐序列不能认作键。",work/upd_tools/out/v27_plain/18_eep_fix.bin + work/compress_pr_app.bin @0x814430
+EEB-0022,校准表小端字段、长度或边界,吻合,V11/12相对V27分别差1535/1536 B，V13起逐字节同。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EEB-0023,校准表小端字段、长度或边界,差异,"C [0x1a000,0x1b200) 长4608，非零1729，熵3.505，间隔至少16零字节分20簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0024,校准表小端字段、长度或边界,限定,"134个两字节记录，奇字节有124种值，缺0,2,3,19。不据此定ASCII。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0025,校准表小端字段、长度或边界,限定,0x1a46a处回跳，前后53与81条。只验证切点。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0026,校准表小端字段、长度或边界,差异,"230起十点应从0x1a838读。0x1a83a起实际十点=435,640,844,1049,1254,1459,1664,1868,2048,128",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0027,校准表小端字段、长度或边界,吻合,"键数组=128,332,537,742,947,1152,1356,1561,1766,1945",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0028,校准表小端字段、长度或边界,差异,10项键连续，值指针第9项与第10项均指0x1a84a=2048，故非10个连续值指针。,work/upd_tools/out/v27_plain/18_eep_fix.bin + work/compress_pr_app.bin @0x1148d70
+EEB-0029,校准表小端字段、长度或边界,吻合,六项逐槽核对，键值从90→280至1500→60，键增值减。,work/upd_tools/out/v27_plain/18_eep_fix.bin + work/compress_pr_app.bin @0x1e8bba0
+EEB-0030,校准表小端字段、长度或边界,限定,"0x1b000起float32前六值=0.8,0.25,0.08,3.0,3.0,0.0004。用途未定。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0031,校准表小端字段、长度或边界,限定,app 0x3e8bf8槽值为F基址，0x3e8aa8加0x1a000后读+0xd64，静态u16=33,work/compress_pr_app.bin + work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0032,校准表小端字段、长度或边界,限定,app 0x3e8bf8槽值为F基址，0x3e8aa8加0x1a000后读+0xd64，静态u16=33,work/compress_pr_app.bin + work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0033,校准表小端字段、长度或边界,吻合,"V26→27 C区差5 B，0x1ad8e/92两u32=500,500，0x1af79=125","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EEB-0034,校准表小端字段、长度或边界,吻合,"V20→21变更偏移0x1ad66,0x1ad68","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EEB-0035,校准表小端字段、长度或边界,限定,混合数据中十点描述表与六组键值可核，字符用途仍未决。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0036,校准表小端字段、长度或边界,限定,"0x1d5c6b0起144个u64的引用范围0x1ba00,0x1bb7c。",work/compress_pr_app.bin
+EEB-0037,校准表小端字段、长度或边界,差异,"D [0x4a00,0x5600) 长3072，非零1145，熵2.880，间隔至少16零字节分17簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0038,校准表小端字段、长度或边界,限定,"D [0x4a00,0x5600) 长3072，非零1145，熵2.880，间隔至少16零字节分17簇。各簇长度见分簇表。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0039,校准表小端字段、长度或边界,限定,"0x5200首8个u16=0xe12b,0xe12b,0xe12b,0xe12b,0xe12b,0xe12b,0xe12b,0xe12b",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0040,校准表小端字段、长度或边界,吻合,"相邻版本变化（版本、变化字节数）[(24, 186)]","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EEB-0042,校准表小端字段、长度或边界,差异,"E [0x6600,0x7c00) 长5632，非零1911，熵3.056，间隔至少16零字节分36簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0043,校准表小端字段、长度或边界,限定,"E [0x6600,0x7c00) 长5632，非零1911，熵3.056，间隔至少16零字节分36簇。各簇长度见分簇表。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0044,校准表小端字段、长度或边界,限定,"0x6810首8个u16=40,800,128,166,4000,10,80,1000",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEB-0045,校准表小端字段、长度或边界,差异,"相邻版本变化（版本、变化字节数）[(20, 209), (22, 5)]","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EEPR-0001,校准表小端字段、长度或边界,吻合,V27长度131072，摘要前16位43a58802a3a37536。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0004,校准表小端字段、长度或边界,吻合,"归档U/A/F/K/X长度分别为131072,131072,131072,524288,65536，合计960 KiB。",work/eeprom_sd/
+EEPR-0005,校准表小端字段、长度或边界,限定,U归档长度131072 B，对应静态组件eep_ow_a长度131072 B。仅比尺寸。,work/eeprom_sd/S5M2XU.bin + work/upd_tools/out/v27_plain/15_eep_ow_a.bin
+EEPR-0006,校准表小端字段、长度或边界,限定,A归档长度131072 B，对应静态组件eep_adj长度131072 B。仅比尺寸。,work/eeprom_sd/S5M2XA.bin + work/upd_tools/out/v27_plain/17_eep_adj.bin
+EEPR-0007,校准表小端字段、长度或边界,限定,F归档长度131072 B，对应静态组件eep_fix长度131072 B。仅比尺寸。,work/eeprom_sd/S5M2XF.bin + work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0008,校准表小端字段、长度或边界,限定,K归档长度524288 B，对应静态组件kizu_data长度524288 B。仅比尺寸。,work/eeprom_sd/S5M2XK.bin + work/upd_tools/out/v27_plain/31_kizu_data.bin
+EEPR-0009,校准表小端字段、长度或边界,限定,X归档长度65536 B，对应静态组件xtk长度131072 B。仅比尺寸。,work/eeprom_sd/S5M2XX.bin + work/upd_tools/out/v27_plain/40_xtk.bin
+EEPR-0010,校准表小端字段、长度或边界,吻合,"归档U/A/F/K/X长度分别为131072,131072,131072,524288,65536，合计960 KiB。",work/eeprom_sd/
+EEPR-0014,校准表小端字段、长度或边界,限定,"归档A [0x200,0x900) 1792 B，非零916 B。",work/eeprom_sd/S5M2XA.bin
+EEPR-0015,校准表小端字段、长度或边界,限定,"归档A 0x7400起6个330B窗口，步长512，非零字节数=330,329,329,330,329,252。单位未证。",work/eeprom_sd/S5M2XA.bin
+EEPR-0016,校准表小端字段、长度或边界,限定,"归档A [0x18800,0x19a00) 4608 B，非零253 B。",work/eeprom_sd/S5M2XA.bin
+EEPR-0017,校准表小端字段、长度或边界,限定,归档K 按u16对分669和1467项。X范围35..6045，Y范围72..4084。,work/eeprom_sd/S5M2XK.bin
+EEPR-0018,校准表小端字段、长度或边界,限定,"归档K [0x28000,0x2809d) 157 B，非零95 B。",work/eeprom_sd/S5M2XK.bin
+EEPR-0019,校准表小端字段、长度或边界,差异,K非零8419字节。原称0x2a74..0x28000全零，实际含第二段，非零5722字节。,work/eeprom_sd/S5M2XK.bin
+EEPR-0021,校准表小端字段、长度或边界,限定,"[0x16000,0x16b68) 与模板逐字节差=0",work/eeprom_sd/S5M2XU.bin + work/upd_tools/out/v27_plain/15_eep_ow_a.bin
+EEPR-0026,校准表小端字段、长度或边界,限定,"归档X [0x0,0x32d4) 13012 B，非零4783 B。",work/eeprom_sd/S5M2XX.bin
+EEPR-0027,校准表小端字段、长度或边界,限定,"归档X在0x400..4bf每64 B前后半非零字节数[(28, 0), (28, 0), (28, 0)]",work/eeprom_sd/S5M2XX.bin
+EEPR-0028,校准表小端字段、长度或边界,限定,"归档X [0x3300,0x10000) 52480 B，非零0 B。",work/eeprom_sd/S5M2XX.bin
+EEPR-0029,校准表小端字段、长度或边界,限定,"[0x0,0x200) 长512 非零0 FF=0 摘要076a27c7。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0030,校准表小端字段、长度或边界,限定,"两列长度/首末/严格递增=[(16, 1261, 2966, True), (16, 996, 2399, True)]",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0031,校准表小端字段、长度或边界,限定,"[0x240,0x300) 长192 非零159 FF=0 摘要05a1bf59。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0032,校准表小端字段、长度或边界,限定,"两列长度/首末/严格递增=[(27, 1158, 2602, True), (27, 799, 2294, True)]",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0033,校准表小端字段、长度或边界,限定,"[0x380,0x3a0) 长32 非零16 FF=0 摘要91529519。[0x3c0,0x3e4) 长36 非零36 FF=0 摘要8b379439。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0034,校准表小端字段、长度或边界,限定,"[0x44c,0x46c) 长32 非零23 FF=0 摘要2a38be08。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0035,校准表小端字段、长度或边界,限定,"[0x46c,0x4a0) 长52 非零26 FF=6 摘要1cc32026。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0036,校准表小端字段、长度或边界,限定,"[0x5e0,0x981) 长929 非零367 FF=12 摘要b332003e。[0xa80,0xacf) 长79 非零16 FF=0 摘要ba16917b。[0xb00,0xc20) 长288 非零119 FF=0 摘要c2391398。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0037,校准表小端字段、长度或边界,差异,"0x690..0x6a0跨度16B，其中首6B三个u16为3000,3600,4200。原跨度与6B不符。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0038,校准表小端字段、长度或边界,限定,"[0xc00,0xc20) 长32 非零32 FF=0 摘要95b5ac06。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0039,校准表小端字段、长度或边界,差异,原列全零区0x1c060..0x1d080实含41个非零字节，其中R4有31个。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0040,校准表小端字段、长度或边界,限定,"[0x1600,0x1800) 长512 非零71 FF=7 摘要e6764dce。[0x2600,0x2d00) 长1792 非零613 FF=35 摘要295d2701。[0x3400,0x3900) 长1280 非零365 FF=126 摘要3aa0d6ce。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0041,校准表小端字段、长度或边界,限定,@0x56a0静态u16=80，已有归档=65。快照非出厂统一值。,work/upd_tools/out/v27_plain/18_eep_fix.bin + work/eeprom_sd/S5M2XF.bin
+EEPR-0042,校准表小端字段、长度或边界,限定,"[0x5800,0x5ae0) 长736 非零410 FF=6 摘要8703f6c9。[0x581c,0x5ad6) 长698 非零410 FF=6 摘要d9051e18。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0043,校准表小端字段、长度或边界,限定,@0x5c26静态u16=800，已有归档=1800。快照非出厂统一值。,work/upd_tools/out/v27_plain/18_eep_fix.bin + work/eeprom_sd/S5M2XF.bin
+EEPR-0044,校准表小端字段、长度或边界,限定,"[0x6600,0x7c00) 长5632 非零1911 FF=51 摘要2157e15f。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0045,校准表小端字段、长度或边界,限定,"[0x7c00,0x7c66) 长102 非零60 FF=4 摘要3ae9621b。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0046,校准表小端字段、长度或边界,限定,"[0x4a00,0x5600) 长3072 非零1145 FF=65 摘要432b4f69。[0x4e00,0x5198) 长920 非零388 FF=0 摘要9d090dcb。[0x5200,0x5370) 长368 非零303 FF=17 摘要e9f32a77。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0047,校准表小端字段、长度或边界,限定,"[0x9000,0x9250) 长592 非零62 FF=10 摘要43ce22f2。[0xa240,0xc000) 长7616 非零393 FF=10 摘要4afe2f67。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0048,校准表小端字段、长度或边界,限定,"[0xc000,0xc200) 长512 非零138 FF=1 摘要68a3298a。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0049,校准表小端字段、长度或边界,限定,"[0xc200,0xc800) 长1536 非零7 FF=2 摘要a8ae2638。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0050,校准表小端字段、长度或边界,限定,"[0xc800,0xd800) 长4096 非零2109 FF=80 摘要89ecfd69。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0051,校准表小端字段、长度或边界,限定,"[0xd800,0xe800) 长4096 非零2262 FF=252 摘要b0b59c52。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0052,校准表小端字段、长度或边界,限定,"[0xe800,0xea68) 长616 非零286 FF=14 摘要b3b135d6。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0053,校准表小端字段、长度或边界,限定,"[0xea68,0xeb40) 长216 非零42 FF=4 摘要85029b36。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0054,校准表小端字段、长度或边界,限定,"[0xeb40,0xfb1c) 长4060 非零1687 FF=350 摘要682f80f7。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0055,校准表小端字段、长度或边界,限定,"[0xfb1e,0xfd60) 长578 非零177 FF=19 摘要3476be98。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0056,校准表小端字段、长度或边界,限定,"[0xfd60,0x10b0c) 长3500 非零1371 FF=350 摘要05fd904d。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0057,校准表小端字段、长度或边界,限定,"[0x10b0c,0x10d20) 长532 非零141 FF=12 摘要dfd1e31d。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0058,校准表小端字段、长度或边界,限定,"[0x10d20,0x11acc) 长3500 非零1416 FF=350 摘要ff0471a8。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0059,校准表小端字段、长度或边界,限定,"[0x11acc,0x11ce2) 长534 非零151 FF=12 摘要90ae7793。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0060,校准表小端字段、长度或边界,限定,"[0x11ce2,0x125a2) 长2240 非零826 FF=126 摘要c1570dce。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0061,校准表小端字段、长度或边界,限定,"[0x125a2,0x127a0) 长510 非零269 FF=0 摘要718f8fc0。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0062,校准表小端字段、长度或边界,限定,"[0x127a0,0x1282c) 长140 非零140 FF=0 摘要75b1306b。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0063,校准表小端字段、长度或边界,限定,"[0x1282c,0x129f8) 长460 非零293 FF=0 摘要b56310cf。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0064,校准表小端字段、长度或边界,限定,"[0x129f8,0x12ba0) 长424 非零315 FF=0 摘要fe7e2d58。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0065,校准表小端字段、长度或边界,限定,"[0x12ba0,0x12c40) 长160 非零7 FF=0 摘要b13cd381。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0066,校准表小端字段、长度或边界,限定,"[0x12c40,0x14b94) 长8020 非零3297 FF=364 摘要c8d261a3。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0067,校准表小端字段、长度或边界,限定,"[0x14b94,0x16e20) 长8844 非零4158 FF=39 摘要4a3b4f2a。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0068,校准表小端字段、长度或边界,限定,"[0x16e20,0x17800) 长2528 非零910 FF=63 摘要5266c4fa。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0069,校准表小端字段、长度或边界,限定,"[0x17800,0x17b00) 长768 非零351 FF=81 摘要4b16ac30。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0070,校准表小端字段、长度或边界,限定,"[0x17b00,0x17e00) 长768 非零318 FF=9 摘要c1160ca0。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0072,校准表小端字段、长度或边界,限定,"[0x18800,0x19000) 长2048 非零542 FF=41 摘要66e066b6。[0x19000,0x19a00) 长2560 非零826 FF=11 摘要ca2882a0。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0073,校准表小端字段、长度或边界,差异,0x1a400表变化码位于奇地址，u16小端高字节。0x1ad8e/92=500，0x1af79=125。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0076,校准表小端字段、长度或边界,限定,"[0x1e400,0x1e700) 长768 非零395 FF=0 摘要84295b3e。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0077,校准表小端字段、长度或边界,限定,"[0x1e700,0x20000) 长6400 非零200 FF=0 摘要21cec88a。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0078,校准表小端字段、长度或边界,限定,0x12c40−0xc200=27200 B。对齐后单独核CNR/3DNR/WNR/YSPR，不能由单一布局断言各段意义。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0079,校准表小端字段、长度或边界,限定,"[0x12c40,0x14b94) 长8020 非零3297 FF=364 摘要c8d261a3。仅核区间及内容量。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0080,校准表小端字段、长度或边界,限定,@0x5c26静态u16=800，已有归档=1800。快照非出厂统一值。,work/upd_tools/out/v27_plain/18_eep_fix.bin + work/eeprom_sd/S5M2XF.bin
+EEPR-0082,校准表小端字段、长度或边界,限定,"0x17d22和0x17d30各7个u16，分别0,178,203,228,76,25,3及0,64,192,306,592,788,910",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0083,校准表小端字段、长度或边界,吻合,"0x144ac在13版的u16依次为16,16,32,32,32,32,32,32,32,32,32,32,32","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EEPR-0085,校准表小端字段、长度或边界,未决,导出64 KiB，模板128 KiB，剩余部分无法据此判断。,work/eeprom_sd/S5M2XX.bin
+EEPR-0086,校准表小端字段、长度或边界,未决,两个模板内容一致=True，无法确定归属。,work/upd_tools/out/v27_plain/*_eep_ow_*.bin
+EEPR-0087,校准表小端字段、长度或边界,未决,键描述符和混合浮点字段俱在，整块的唯一含义未定。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EEPR-0088,校准表小端字段、长度或边界,未决,658 B网格及6×30 B向量已定位，物理分档轴未定。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0001,校准表小端字段、长度或边界,限定,"R1 [0x17e00,0x18000) 长512，非零0，熵-0.000，间隔至少16零字节分0簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0002,校准表小端字段、长度或边界,限定,"R2 [0x18200,0x1a000) 长7680，非零1428，熵1.758，间隔至少16零字节分34簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0003,校准表小端字段、长度或边界,吻合,"[0x18200,0x18800) 长1536 非零0 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0004,校准表小端字段、长度或边界,限定,"[0x18800,0x189d0) 长464 非零173 B。开头u16=0,0,500,12288,0,0,0,0,273,5",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0005,校准表小端字段、长度或边界,限定,"[0x189d0,0x18a40) 长112 非零4 B。开头u16=0,0,0,0,0,0,0,0,0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0006,校准表小端字段、长度或边界,限定,"[0x18a40,0x18ac4) 长132 非零78 B。首5组小端四元组，全部704×960。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0007,校准表小端字段、长度或边界,吻合,"[0x18ac4,0x18b00) 长60 非零0 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0008,校准表小端字段、长度或边界,限定,"[0x18b00,0x18b24) 长36 非零0 B。V15非零28 B，V20清零。","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EET-0009,校准表小端字段、长度或边界,限定,"[0x18b40,0x18b70) 长48 非零20 B。开头u16=64,80,64,80,64,80,0,0,19,27",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0010,校准表小端字段、长度或边界,差异,"[0x18bc0,0x18c10) 长80 非零17 B。0x18bfc从0变为20发生于V21→V22，非V24。","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EET-0011,校准表小端字段、长度或边界,差异,"[0x18c20,0x18d76) 长342 非零193 B。8条32B记录。只有6条具有旧称固定七字尾。第6/7条尾前三字44,9,1及40,11,1。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0012,校准表小端字段、长度或边界,限定,"[0x18de0,0x18eb4) 长212 非零45 B。开头u16=16,16,32,64,128,224,384,80,80,80",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0013,校准表小端字段、长度或边界,限定,"[0x19000,0x190b0) 长176 非零81 B。开头u16=198,22,0,65295,0,65,32000,32000,85,140",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0014,校准表小端字段、长度或边界,限定,"[0x190d2,0x19104) 长50 非零17 B。开头u16=32,2,81,3,43,160,48,1,0,798",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0015,校准表小端字段、长度或边界,限定,"[0x19112,0x191ec) 长218 非零106 B。开头u16=528,0,0,0,0,0,2000,0,1,5",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0016,校准表小端字段、长度或边界,限定,"[0x19200,0x19212) 长18 非零10 B。开头u16=15,5,65535,65535,12,4,16,5,0",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0018,校准表小端字段、长度或边界,限定,"[0x19400,0x19593) 长403 非零260 B。开头u16=779,657,975,729,737,750,750,849,849,975",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0019,校准表小端字段、长度或边界,限定,"[0x19600,0x19800) 长512 非零272 B。0x19700起32个8B组均为617,626,0,0。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0020,校准表小端字段、长度或边界,限定,"[0x19800,0x19890) 长144 非零43 B。开头u16=100,850,963,30,1,50,6000,10,0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0021,校准表小端字段、长度或边界,差异,"[0x19a00,0x19e30) 长1072 非零0 B。原文1088 B，实为1072 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0022,校准表小端字段、长度或边界,限定,"[0x19e30,0x19e9d) 长109 非零60 B。开头u16=174,360,360,331,236,331,0,0,169,350",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0023,校准表小端字段、长度或边界,限定,@0x3e8bf8 指针相对F基址偏移=0x0,work/compress_pr_app.bin
+EET-0024,校准表小端字段、长度或边界,限定,0x10a610页偏移0x18000加0x1020得到0x19020。只抽核该条半字读取。原统计481个引用仍未重建。,work/compress_pr_app.bin @0x10a610
+EET-0026,校准表小端字段、长度或边界,限定,"@0x71bf60 指针相对F基址偏移=0x18c20,0x18c40,0x18c60,0x18c80,0x18ca0,0x18cc0,0x18ce0,0x18d00",work/compress_pr_app.bin
+EET-0027,校准表小端字段、长度或边界,未决,"0x1c920起两个u16=500,500。无法仅由静态字确定门限含义。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0028,校准表小端字段、长度或边界,限定,@0x4478c8 指针相对F基址偏移=0x1bc00,work/compress_pr_app.bin
+EET-0029,校准表小端字段、长度或边界,限定,已核0x155d10加0x1e000后读取半字并乘1000。未重计全部地址。,work/compress_pr_app.bin @0x155d10
+EET-0030,校准表小端字段、长度或边界,限定,PB1中指向0x1e000的qword数量=1,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+EET-0032,校准表小端字段、长度或边界,限定,"R3 [0x1bc00,0x1c000) 长1024，非零0，熵-0.000，间隔至少16零字节分0簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0033,校准表小端字段、长度或边界,限定,"R4 [0x1c100,0x1d000) 长3840，非零31，熵0.096，间隔至少16零字节分6簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0034,校准表小端字段、长度或边界,吻合,"[0x1c100,0x1c400) 长768 非零0 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0035,校准表小端字段、长度或边界,限定,"[0x1c400,0x1c420) 长32 非零3 B。开头u16=0,12,1,0,0,0,0,0,0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0037,校准表小端字段、长度或边界,限定,"[0x1c900,0x1c925) 长37 非零8 B。开头u16=3,3,10,10,0,0,0,0,0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0038,校准表小端字段、长度或边界,差异,"[0x1cc00,0x1cc3c) 长60 非零15 B。四个16B记录需要64 B，第四项的末4 B在原区间外。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0039,校准表小端字段、长度或边界,限定,"R5 [0x1d200,0x1e400) 长4608，非零44，熵0.118，间隔至少16零字节分5簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0040,校准表小端字段、长度或边界,差异,"[0x1e000,0x1e003) 长3 非零1 B。读u32=180需要4 B，原区间只有3 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0041,校准表小端字段、长度或边界,差异,"[0x1e038,0x1e06c) 长52 非零20 B。原列54 B，跨度52 B。第9字为9，原序列多列1个0。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0042,校准表小端字段、长度或边界,限定,"[0x1e140,0x1e15a) 长26 非零17 B。有符号序列70,70,-55,-85,70,-60,-90,500,60,4,0,36,4",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0043,校准表小端字段、长度或边界,限定,"[0x1e1e0,0x1e200) 长32 非零6 B。开头u16=30,200,0,0,0,0,0,0,0,0",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0044,校准表小端字段、长度或边界,限定,"R6 [0x1e400,0x20000) 长7168，非零595，熵0.916，间隔至少16零字节分11簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0045,校准表小端字段、长度或边界,限定,"[0x1e420,0x1e430) 长16 非零10 B。开头u16=960,540,144,122,256,162,160,90",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0046,校准表小端字段、长度或边界,差异,"[0x1e440,0x1e578) 长312 非零186 B。19个16 B后尚余8 B，原长度304。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0047,校准表小端字段、长度或边界,差异,"[0x1e580,0x1e658) 长216 非零138 B。原长度208。0x1e604起5个16 B记录，目标尺寸为源的7/8。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0048,校准表小端字段、长度或边界,差异,"[0x1e660,0x1e690) 长48 非零32 B。原长度40 B。5个四元组占40 B，余8 B为零。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0049,校准表小端字段、长度或边界,差异,"[0x1e6a0,0x1e6d0) 长48 非零29 B。原长度40 B。5个四元组占40 B，余8 B为零。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0050,校准表小端字段、长度或边界,限定,"[0x1e9c6,0x1e9ca) 长4 非零3 B。开头u16=3341,13",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0051,校准表小端字段、长度或边界,差异,"[0x1e9f8,0x1eac0) 长200 非零111 B。原长199 B。尺寸对含1920×1080、2048×1080。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0052,校准表小端字段、长度或边界,差异,"[0x1eb40,0x1ebdd) 长157 非零60 B。原长141 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0053,校准表小端字段、长度或边界,差异,"[0x1ed24,0x1ed3f) 长27 非零20 B。旧举例7组4 B=28 B，末字节已超出27 B区间。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0054,校准表小端字段、长度或边界,吻合,"[0x1ed40,0x20000) 长4800 非零0 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0055,校准表小端字段、长度或边界,吻合,R1/R3/R4/R5/R6五区13版分别逐字节相同。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EET-0056,校准表小端字段、长度或边界,差异,"R2改动（版本、字节数）[(13, 18), (20, 28), (21, 5), (22, 1)]。0x18bfc变化发生在V22而非V24，旧文字与其摘要分组冲突。","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EET-0057,校准表小端字段、长度或边界,限定,"六个普通参数窗口与既有归档各差0,0,0,0,0,0 B。",work/upd_tools/out/v27_plain/18_eep_fix.bin + work/eeprom_sd/S5M2XF.bin
+EET-0058,校准表小端字段、长度或边界,吻合,"R4 [0x1c100,0x1d000) 长3840，非零31，熵0.096，间隔至少16零字节分6簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0059,校准表小端字段、长度或边界,吻合,"R5 [0x1d200,0x1e400) 长4608，非零44，熵0.118，间隔至少16零字节分5簇。",work/upd_tools/out/v27_plain/18_eep_fix.bin
+EET-0061,校准表小端字段、长度或边界,吻合,V22/23的实际文件名均为17_eep_fix.bin。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+EET-0062,校准表小端字段、长度或边界,限定,@0x447938 指针相对F基址偏移=0x1bc00,work/compress_pr_app.bin
+EET-0063,校准表小端字段、长度或边界,限定,V27长度131072，摘要前16位43a58802a3a37536。,work/upd_tools/out/v27_plain/18_eep_fix.bin
+VDSEM-0016,普通校准版本差分,限定,六对整区相邻差字节依次20378/9/264/8/8/15。V27含五个C区变化字节。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0017,普通校准版本差分,限定,7版A区仅V23→24有1字节变化，0x18843为255→15。含义未定。,work/upd_tools/out/v{21..27}_plain/*_eep_adj.bin
+VDSEM-0032,普通校准版本差分,限定,按5键和常量20/64扫描两个对应窗口，各有35个匹配头，30个相邻间隔由30变34 B。中间另有表，不能直接当连续41项。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0033,普通校准版本差分,限定,V22的0..0xbfff差31字节，0xc000..0xc1ff差138字节。0x18bfc同版0→20。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0034,普通校准版本差分,吻合,V23与22差9字节，均在版本窗口。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0035,普通校准版本差分,限定,V24与23共264 B差异，0..0xbfff差251 B，D区占186 B。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0036,普通校准版本差分,吻合,V25与26相对前一版均只差8 B，均在版本窗口。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0037,普通校准版本差分,限定,V27共15 B差异，0x619c/9e分别40/50→65/75。C区5个变化字节。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0038,普通校准版本差分,限定,7版A区仅V23→24有1字节变化，0x18843为255→15。含义未定。,work/upd_tools/out/v{21..27}_plain/*_eep_adj.bin
+VDSEM-0039,普通校准版本差分,吻合,"0x181e2/4双版本字依次0x215,0x225,0x234,0x246,0x252,0x261,0x274，0x181f2按u32递增，日月BCD取0x181e6/7。","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0064,普通校准版本差分,限定,0x5c26/40/7e及0x5db8，V21..23为0/800/800/0，V24..27为800/1800/1800/100。实际影响未证。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0065,普通校准版本差分,限定,"V24起0x5c22/28/6e/9c=800,12850,5,500，未证具体用途。","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0082,普通校准版本差分,限定,13版×8个明示窗口共104个比较，V21及以前加512 B后与V27一致104个。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0087,普通校准版本差分,限定,按5键和常量20/64扫描两个对应窗口，各有35个匹配头，30个相邻间隔由30变34 B。中间另有表，不能直接当连续41项。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0088,普通校准版本差分,限定,V21到22的CNR有512 B偏移，而0x14b94起A块同址不变。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0089,普通校准版本差分,吻合,0x5c00..0x5dc0两态摘要182a16e9、40ddfb8b，仅V24变化。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0095,普通校准版本差分,吻合,"0x181e2/4双版本字依次0x215,0x225,0x234,0x246,0x252,0x261,0x274，0x181f2按u32递增，日月BCD取0x181e6/7。","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0102,普通校准版本差分,未决,0x5c26/40/7e及0x5db8，V21..23为0/800/800/0，V24..27为800/1800/1800/100。旧值0的运行语义未证。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0103,普通校准版本差分,未决,"0x2b00首8个i16=-1400,-1400,594,594,-1400,-1400,405,405。V23→24的D区变化186 B，无法把变化都归给AF。","work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"
+VDSEM-0104,普通校准版本差分,未决,V27 0x619c/9e各增加25，0x1ad8e/92各0→500，0x1af79为125，参数单位未知。,"work/upd_tools/out/v{11..15,20..27}_plain/*_eep_fix.bin"

@@ -1,0 +1,134 @@
+#!/bin/sh
+# chkconfig: 2345 55 45
+### BEGIN INIT INFO
+# Provides:          lighttpd
+# Required-Start:    $network
+# Required-Stop:     $network
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Start lighttpd at boot time
+# Description:       Enable service provided by lighttpd.
+# X-Start-Before:    
+# X-Stop-After:      
+# X-Timesys-Start-Number:  55
+# X-Timesys-Stop-Number:  45
+### END INIT INFO
+
+umask 022
+
+prefix=/usr
+piddir=/var/run
+config=/etc/lighttpd.conf
+config_json=/etc/lighttpd_json_ssl.conf
+config_ssl=/etc/lighttpd_ssl.conf
+
+LIGHTTPD=$prefix/sbin/lighttpd
+PIDFILE=$piddir/lighttpd.pid
+
+stop_service() {
+    if [  -r $PIDFILE  -a  ! -z ${PIDFILE}  ]; then
+	    PID=`cat ${PIDFILE}`
+    fi
+    if [  ${PID:=0} -gt 1 -a  ! "X$PID" = "X "  ]; then
+	    kill ${PID}
+    else
+	    echo "Unable to read PID file"
+    fi
+}
+
+start_common() {
+
+    mkdir -p $piddir
+    mkdir -p /var/srv/www/htdocs/
+    mkdir -p /var/log/lighttpd/ 
+    mkdir -p /var/volatile/tmp
+
+}
+
+start_service() {
+
+    # Start lighttpd
+    printf "Starting $LIGHTTPD: "         ; $LIGHTTPD -f $config
+
+    lighttpd_rc=$?
+    if [ $lighttpd_rc -ne 0 ]; then
+            echo "[FAIL]"
+	    echo "$0: Error ${lighttpd_rc} starting ${LIGHTTPD}... bailing."
+	    exit $lighttpd_rc
+    fi
+    echo "[ OK ]"
+}
+
+start_service_json() {
+
+    # Start lighttpd
+    printf "Starting $LIGHTTPD: "         ; $LIGHTTPD -f $config_json
+
+    lighttpd_rc=$?
+    if [ $lighttpd_rc -ne 0 ]; then
+            echo "[FAIL]"
+	    echo "$0: Error ${lighttpd_rc} starting ${LIGHTTPD}... bailing."
+	    exit $lighttpd_rc
+    fi
+    echo "[ OK ]"
+}
+
+start_service_ssl() {
+
+    # Start lighttpd
+    printf "Starting $LIGHTTPD: "         ; $LIGHTTPD -f $config_ssl
+
+    lighttpd_rc=$?
+    if [ $lighttpd_rc -ne 0 ]; then
+            echo "[FAIL]"
+	    echo "$0: Error ${lighttpd_rc} starting ${LIGHTTPD}... bailing."
+	    exit $lighttpd_rc
+    fi
+    echo "[ OK ]"
+}
+
+check_servicemode() {
+
+	NETUTIL=/tmp/NETUTIL_Config_ServiceMode
+	if [ -e $NETUTIL ]; then
+		ENABLE=`cat ${NETUTIL}`
+		if [ ${ENABLE} == 1 ]; then
+			echo "ServiceMode [ ON ]"
+			config=/etc/lighttpd_servicemode.conf
+		fi
+	fi
+}
+
+check_servicemode
+
+case $1 in
+
+'start')
+    start_common
+    start_service
+    ;;
+
+'start_json')
+    start_common
+    start_service_json
+    ;;
+    
+'start_ssl')
+    start_common
+    start_service_ssl
+    ;;
+
+'stop')
+    stop_service
+    ;;
+
+'restart')
+    stop_service
+    start_common
+    start_service
+    ;;
+
+*)
+    echo "Usage: $0 [start|stop|restart]"
+    ;;
+esac

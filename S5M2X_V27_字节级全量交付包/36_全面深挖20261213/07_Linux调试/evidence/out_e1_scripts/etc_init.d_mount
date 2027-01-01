@@ -1,0 +1,46 @@
+#!/bin/sh
+# chkconfig: 2345 02 98
+### BEGIN INIT INFO
+# Provides:          mount local_fs
+# Required-Start:    
+# Required-Stop:     
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: Start mount at boot time
+# Description:       Enable service provided by mount.
+# X-Start-Before:    
+# X-Stop-After:      
+# X-Timesys-Start-Number:  02
+# X-Timesys-Stop-Number:  98
+### END INIT INFO
+
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin
+
+case "$1" in
+	start)
+		mount -t proc -n proc /proc 2>/dev/null
+		mount -t sysfs -n sysfs /sys  2>/dev/null
+		mount -a
+		swapon -a
+
+#	/*
+#	 *  For writable file in etc {
+#	 *  - Mount the /usr/pvc/etc by tmpfs.
+#	 *    If need, create the link target under the /usr/pvc/etc .
+#	 *    - sub-directory         : create dir "mkdir" .
+#	 *    - file without contents : create empty file "touch" or "echo -n".
+#	 *    - file with any contents: copy the source file.
+#	 */
+		mount -n -t tmpfs tmpfs	/usr/pvc/etc
+		mkdir -p		/usr/pvc/etc/network/run
+#		echo -n >		/usr/pvc/etc/network/run/ifstate
+#		echo -n >		/usr/pvc/etc/resolv.conf
+#	/*  } */
+
+		dmesg 2>/dev/null > /var/log/dmesg 
+		touch /var/log/wtmp 2>/dev/null
+	;;
+	*)
+	;;
+esac
+

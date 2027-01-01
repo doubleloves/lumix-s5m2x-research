@@ -1,0 +1,68 @@
+bb5d80 stp x19, x20, [sp, #-0x80]!
+bb5d84 stp x21, x22, [sp, #0x10]
+bb5d88 mov x0, #1
+bb5d8c movk x0, #2, lsl #32
+bb5d90 mov x19, #0
+bb5d94 adrp x22, #0x11d5eb000
+bb5d98 add x21, sp, #0x38
+bb5d9c add x20, sp, #0x50
+bb5da0 str x30, [sp, #0x20]
+bb5da4 str x0, [sp, #0x38]
+bb5da8 mov x0, #4
+bb5dac movk x0, #8, lsl #32
+bb5db0 str x0, [sp, #0x40]
+bb5db4 b #0x11d5ebdc4
+bb5db8 add x19, x19, #1
+bb5dbc cmp x19, #0x1c0
+bb5dc0 b.eq #0x11d5ebe44
+bb5dc4 add x1, sp, #0x48
+bb5dc8 mov w0, w19
+bb5dcc bl #0x11d606380
+bb5dd0 ldrb w1, [sp, #0x4c]
+bb5dd4 eor w1, w1, #1
+bb5dd8 cmp w0, #0
+bb5ddc cset w0, eq
+bb5de0 tst w0, w1
+bb5de4 b.eq #0x11d5ebdb8
+bb5de8 ldr x0, [x22, #0xe70]
+bb5dec str xzr, [x0, x19, lsl #3]
+bb5df0 mov x1, x20
+bb5df4 ldr x0, [sp, #0x60]
+bb5df8 ldr w0, [x21, x0, lsl #2]
+bb5dfc str x0, [sp, #0x60]
+bb5e00 mov w0, w19
+bb5e04 bl #0x11ca368fc
+bb5e08 cbnz w0, #0x11d5ebe58
+bb5e0c mov w0, w19
+bb5e10 ldr w1, [sp, #0x6c]
+bb5e14 bl #0x11ca37454
+bb5e18 mov w0, w19
+bb5e1c ldr w1, [sp, #0x70]
+bb5e20 bl #0x11d5ebd20
+bb5e24 cbnz w0, #0x11d5ebe58
+bb5e28 ldr w0, [sp, #0x68]
+bb5e2c cbnz w0, #0x11d5ebdb8
+bb5e30 mov w0, w19
+bb5e34 bl #0x11d5ebc20
+bb5e38 add x19, x19, #1
+bb5e3c cmp x19, #0x1c0
+bb5e40 b.ne #0x11d5ebdc4
+bb5e44 mov w0, #0
+bb5e48 ldp x21, x22, [sp, #0x10]
+bb5e4c ldr x30, [sp, #0x20]
+bb5e50 ldp x19, x20, [sp], #0x80
+bb5e54 ret 
+bb5e58 mov w0, #9
+bb5e5c ldp x21, x22, [sp, #0x10]
+bb5e60 ldr x30, [sp, #0x20]
+bb5e64 ldp x19, x20, [sp], #0x80
+bb5e68 ret 
+bb5e6c nop 
+bb5e70 b #0x11b8c7a50
+bb5e74 udf #1
+bb5e78 udf #0
+bb5e7c udf #0
+--- literal pool ---
+literal@0xbb5e70=0x1178b6ef8
+literal@0xbb5f70=0xd000000
+literal@0xbb5f78=0x11ebbaa18

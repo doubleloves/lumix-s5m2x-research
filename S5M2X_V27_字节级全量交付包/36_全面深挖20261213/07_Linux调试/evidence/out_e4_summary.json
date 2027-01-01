@@ -1,0 +1,44 @@
+{
+ "dts_uarts": 8,
+ "aliases": {
+  "serial0": "e700010",
+  "serial1": "e700070"
+ },
+ "bootargs": "rdinit=/sbin/finit root=/dev/mtdblock0 slram=slram0,0x4012A0000,+0x00400000,slram1,0x4016A0000,+0x02060000 rootwait nr_cpu=1 nokaslr loglevel=0 console=null",
+ "stdout_path": "serial1:115200n8",
+ "uart_driver": {
+  "owner": 0,
+  "driver_name": 0,
+  "dev_name": 0,
+  "major": 0,
+  "minor": 0,
+  "nr": 4,
+  "cons": 0
+ },
+ "uart_driver_addrs": {
+  "va": "0xffffff8008d39c80",
+  "file_off": "0xcb9c80"
+ },
+ "uart_driver_relocs": [
+  {
+   "struct_off": "0x08",
+   "addend": "0xffffff8008a21cf2",
+   "string": "mlb-usio-uart",
+   "rela_file_off": "0xb86290"
+  },
+  {
+   "struct_off": "0x10",
+   "addend": "0xffffff8008a21ec8",
+   "string": "ttyUSI",
+   "rela_file_off": "0xb862a8"
+  },
+  {
+   "struct_off": "0x28",
+   "addend": "0xffffff8008d39b70",
+   "string": "ttyUSI",
+   "rela_file_off": "0xb862c0"
+  }
+ ],
+ "kernel_sym_rows": 430,
+ "log_rows": 10
+}

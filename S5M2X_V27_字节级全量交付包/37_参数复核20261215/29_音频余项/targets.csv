@@ -1,0 +1,129 @@
+﻿rid,module,offset,topic
+AAC-0004,pb3,0x14b0d4,AAC 函数身份
+AAC-0020,pb3,0x5246c8,AAC PTS setter
+AAC-0022,pb3,0x524790,AAC 编码参数入口
+AAC-0023,pb3,0x524800,AAC 编码参数出口
+AAC-0025,pb3,0x524320,AAC 内存注入
+AAC-0026,pb3,0x5b79d0,AVD 缓冲上报
+AAC-0027,pb3,0x5794d8,环形缓冲基元
+AAC-0028,pb3,0x274020,环形指针代码
+AAC-0029,pb3,0x553680,封装侧时间源
+AAC-0030,pb3,0x16d28c,PTS 计算库
+AAC-0031,pb3,0x53c018,PTS 延迟表
+AAC-0032,app,0x1538bb0,A/V 同步寄存器
+AAC-0045,app,0x15375c0,BCLK 公式
+AUD2-0002,app,0x3eda14,AVIO 主控复位
+AUD2-0003,app,0x3d78a0,AVIO 主控窗口
+AUD2-0004,app,0x3d7860,AVIO 数据窗口
+AUD2-0005,app,0x3dbe20,AVIO 通道循环
+AUD2-0006,app,0x3e42e0,AVIO 通道 FIFO
+AUD2-0008,app,0x3dbe20,AVIO ADU 读取
+AUD2-0009,app,0x3d7840,AVIO dump
+AUD2-0010,app,0x3d7dfc,AVIO 总开关
+AUD2-0017,rtos,0x0,RTOS MMIO 扫描
+AUD2-0022,app,0x1005370,IOS 设备号
+AUD2-0023,app,0x1004d20,IOS 表基址
+AUD2-0024,app,0x0,IOS 表运行期
+AUD2-0025,app,0x748540,Codec 总线
+AUD2-0026,app,0x2179cc8,I2C 基址表
+AUD2-0237,app,0x3d0850,HDMI 音频输出
+AUD2-0238,app,0x3e77a0,录音初始化
+AUD2-0239,app,0x3e7980,回放初始化
+AUD2-0241,app,0x1537770,AVIO 格式/时钟名
+AUDMAP-0007,work/videos,0x0,AAC 实测样片
+AUDMAP-0008,work/videos,0x0,LPCM 实测样片
+AUDMAP-0009,app,0x3dbea0,AVIO 基址
+AUDMAP-0010,app,0x3dbe20,AVIO 通道子块
+AUDMAP-0011,app,0x3dbf88,AVIO 通道窗口
+AUDMAP-0012,app,0x3e42e0,AVIO 通道 FIFO
+AUDMAP-0013,app,0x3d78a0,AVIO 主控窗口
+AUDMAP-0014,app,0x3d7860,AVIO 数据窗口
+AUDMAP-0015,app,0x3eda14,AVIO 复位
+AUDMAP-0016,app,0xaff060,AVIO 时钟使能
+AUDMAP-0017,app,0xaff020,AVIO 时钟配置
+AUDMAP-0018,app,0xaff040,AVIO 复位脉冲
+AUDMAP-0019,app,0xaff0a0,AVIO 时钟输出
+AUDMAP-0020,app,0xaff080,AVIO 时钟输出
+AUDMAP-0021,app,0xaff130,AVIO 状态回读
+AUDMAP-0022,app,0xaff0c0,AVIO 时钟门控
+AUDMAP-0023,app,0x99d120,AVIO 时钟全开
+AUDMAP-0024,app,0x1040b20,AVIO 时钟关闭
+AUDMAP-0025,app,0x99d668,AVIO 批量装载
+AUDMAP-0026,app,0x3d7840,AVIO dump
+AUDMAP-0027,app,0x3dbe20,AVIO 通道读取
+AUDMAP-0028,app,0x3dbc38,AVIO 状态打包
+AUDMAP-0029,app,0x15375c0,AVIO 名表
+AUDMAP-0030,app,0x3d4db0,AVIO 名字对
+AUDMAP-0031,app,0x15375c0,AVIO 时钟字段
+AUDMAP-0032,app,0x1537630,AVIO 分频枚举
+AUDMAP-0033,rtos,0x0,RTOS AVIO 负结果
+AUDMAP-0034,app,0x0,AVIO 访问点统计
+AUDMAP-0036,app,0x748640,Codec 设备号
+AUDMAP-0037,app,0x1004d30,IOS 设备表结构
+AUDMAP-0038,app,0x1005370,IOS 请求 API
+AUDMAP-0039,app,0x1005370,IOS 请求结构
+AUDMAP-0040,app,0x748640,AudioICIf 调用点
+AUDMAP-0042,app,0x2179cc8,I2C 否定证据
+AUDMAP-0043,app,0x1004de0,IOS 总线路由
+AUDMAP-0051,app,0x15375c0,BCLK 公式
+AUDMAP-0053,app,0x1537610,DIVE 分频使能
+AUDMAP-0054,pb3,0x521d10,录音取缓冲
+AUDMAP-0055,pb3,0x522298,转码取缓冲
+AUDMAP-0056,pb3,0x522408,输入音频帧
+AUDMAP-0057,pb3,0x5b79d0,AVD 缓冲上报
+AUDMAP-0058,pb3,0x5246c8,AAC 编码器封装
+AUDMAP-0059,pb3,0x5536c0,AAC 编码器实例
+AUDMAP-0064,loader1,0x4ac000038,PCM 环
+AUDMAP-0065,rtos,0xa9af0,AUD 任务
+AUDMAP-0066,rtos,0xa8430,AUD 设备表
+AUDMAP-0067,pb3,0x521d10,AAC 端到端
+AUDMAP-0068,pb3,0x521d10,LPCM 端到端
+AUDMAP-0069,app,0x1538bb0,A/V 同步控制
+AUDMAP-0070,app,0x3d7e20,AVIO 名与偏移
+AUDMAP-0071,app,0x15375c0,Codec 料号
+AUDMAP-0072,app,0x153d760,music NAND
+MED-0029,pb3,0x14ad10,AAC 链
+MED-0115,dtb,0x0,DTB audio 描述符
+MED-0116,dtb,0x0,DTB shared_commem 状态
+MED-1051,app,0x3e0170,Codec ROUTE2 写序列
+MED-1052,app,0x3e1120,Codec ROUTE1 写序列
+MED-1053,app,0x3e0620,Codec 0x4xx 分组
+MED-1054,app,0x748cf0,Codec 直写/音量路径
+MED-1061,app,0x7486b0,Codec 读接口
+MED-1062,app,0x7f3d50,IOS 传输层
+MED-1063,app,0x1dba5a0,Audio IC 接口归属
+MED-1064,app,0x1dba600,Audio IC 接口错误码
+MED-1065,app,0x153c300,Codec 调试命令
+MED-1070,app,0x2179cc8,I2C 基址表
+MED-1071,dtb,0x0,I2C ch0
+MED-1072,dtb,0x0,I2C ch1
+MED-1073,dtb,0x0,I2C ch2
+MED-1074,app,0x2179da8,I3C 基址
+MED-1075,app,0xaf0780,I2C 通道映射
+MED-1076,app,0xaf07a8,I2C 基址载入
+MED-1077,linux,0x0,Linux 音频禁用
+MED-1079,app,0x1e8ba80,Codec SPI 物理层
+MED-1111,rtos,0xa9af0,AUD 任务对象
+MED-1113,app,0x1531220,耳机输出 API
+MED-1114,app,0x153a4e0,Codec 写日志
+MED-1115,app,0x153c320,AudioICIf 错误日志
+MED4-0001,app,0x1530fa8,MIC 输入
+MED4-0003,app,0x3dff00,I2S 主从
+MED4-0004,app,0x3dff00,DSP 功能
+MED4-0007,pb3,0x14ad10,AAC 编码参数
+MED4-0008,pb3,0x521d10,封装复用
+MED4-0009,app,0x1538bb0,A/V 同步
+MED4-0011,app,0x748cf0,DAC/耳机输出
+MED4-0012,app,0x749404,音量/静音
+MED4-0013,pb3,0x14af30,48k/16bit 默认
+MED5-0039,linux,0x0,Linux 音频栈
+MED5-0040,app,0x153a230,Audio IC 启动
+MED5-0041,app,0x1530f08,HDMI 音频 API
+MED5-0043,app,0x1531088,SDI 音频 API
+CODEC-0003,app,0x153a680,Codec 分组标题
+CODEC-0008,linux,0x120,Codec 寄存器族
+CODEC-0212,app,0x3e0170,EQ1/EQ2 系数与混音
+CPLL-0024,linux,0x0,Codec GPIO 容量
+MISC-0101,app,0x153d760,music 消费者
+MISC-0102,app,0x7d2110,更新器名表
+MISC-0103,app,0x153d748,music NAND 读取

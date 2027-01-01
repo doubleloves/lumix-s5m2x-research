@@ -1,0 +1,8 @@
+svc_sites_total=146
+svc_imm_dist={"6": 86, "9": 1, "7": 3, "8": 52, "4": 4}
+code_sites=87 valid_84=84 dead=['0x1000311', '0x210301', '0x10000109']
+valid_distinct_codes=84
+argc_dist={"2": 39, "1": 33, "0": 4, "3": 5, "4": 2, "5": 1}
+handler_table_entries=127 base_file=0x342F0 va=0x10F95A2F0
+handler_table_head=(0, '0x342f0', '0x10f95a2f0', '0x10f95a2e8') tail=(126, '0x346e0', '0x10f95a6e0', '0x10f97e7b0')
+dispatch_compare_literal_file=0x34CB0 value=0xFFFF807E

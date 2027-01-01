@@ -1,0 +1,18 @@
+﻿FMT-0001 va_ok False pa_ok False old 0x1_1D05D0E4 0x4_1D05D0E4 new 0x1da930e4 0x31da930e4
+FMT-0002 va_ok False pa_ok False old 0x1_1D05D0EC 0x4_1D05D0EC new 0x1da930ec 0x31da930ec
+FMT-0003 va_ok False pa_ok False old 0x1_1D05D0CC 0x4_1D05D0CC new 0x1da930cc 0x31da930cc
+FMT-0004 va_ok False pa_ok False old 0x1_1D05D0C4 0x4_1D05D0C4 new 0x1da930c4 0x31da930c4
+FMT-0005 va_ok False pa_ok False old 0x1_1D05D0FC 0x4_1D05D0FC new 0x1da930fc 0x31da930fc
+FMT-0006 va_ok False pa_ok False old 0x1_1D05D108 0x4_1D05D108 new 0x1da93108 0x31da93108
+FMT-0007 va_ok False pa_ok False old 0x1_1D05D120 0x4_1D05D120 new 0x1da93120 0x31da93120
+FMT-0008 va_ok False pa_ok False old 0x1_1D05E0B0 0x4_1D05E0B0 new 0x1da940b0 0x31da940b0
+FMT-0009 va_ok False pa_ok False old 0x1_1D05E0E4 0x4_1D05E0E4 new 0x1da940e4 0x31da940e4
+FMT-0010 va_ok False pa_ok False old 0x1_1D05ECA0 0x4_1D05ECA0 new 0x1da94ca0 0x31da94ca0
+FMT-0011 va_ok False pa_ok False old 0x1_1D060C78 0x4_1D060C78 new 0x1da96c78 0x31da96c78
+FMT-0012 va_ok False pa_ok False old 0x1_1D060C78 0x4_1D060C78 new 0x1da96c78 0x31da96c78
+FMT-0013 va_ok False pa_ok False old 0x1_1D060B9C 0x4_1D060B9C new 0x1da96b9c 0x31da96b9c
+FMT-0014 va_ok False pa_ok False old 0x1_1D060BA4 0x4_1D060BA4 new 0x1da96ba4 0x31da96ba4
+FMT-0015 va_ok False pa_ok False old 0x1_1D01D5E0 0x4_1D01D5E0 new 0x1da535e0 0x31da535e0
+FMT-0016 va_ok False pa_ok False old 0x1_1D05D2F0 0x4_1D05D2F0 new 0x1da932f0 0x31da932f0
+FMT-0019 va_ok False pa_ok False old 0x1_1D060BA8 0x4_1D060BA8 new 0x1da96ba8 0x31da96ba8
+rows with va 17

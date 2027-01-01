@@ -1,0 +1,133 @@
+{
+ "schema": "a12w_sdm10/v1",
+ "date": "20261216",
+ "offline": true,
+ "camera_connected": false,
+ "installed": false,
+ "variant": "g3thr_100",
+ "base": "round11_baseline(361A/B+T0+A0+SDM18+0x8E+NOP-1+NOP-2) + v95nx; additive single variable (备选轮，不与 v6gate_skip 同轮)",
+ "semantics": {
+  "note": "G3 阈值 150->100 的 8B 代码补丁：把 f0/f1 的阈值 ldrb 0xC50/0xC56 换成 mov wN,#100。x4[0x10](sp68)/x4[0x18](sp74) 同源同改；G3 两支判据 (0x714B04 cmp sp68,w16; b.hs fail / 0x714BAC cmp sp74,w16; b.lo pass) 通过需 w16>阈值 -> 阈值 100（w16==100 仍 fail）。",
+  "single_variable": "2 desc / 8B: 0x37B460 (f0) + 0x37B4F4 (f1)；--flags 1（代码写）",
+  "old_new": "0x37B460 01407139 ldrb w1,[x0,#0xc50] -> 810c8052 mov w1,#0x64 ; 0x37B4F4 22587139 ldrb w2,[x1,#0xc56] -> 820c8052 mov w2,#0x64",
+  "why": "v6gate_skip 后 g3fail 仍 490,987 = 87.0% w27p（最大剩余门）；w16 桶 100-149 很大（742,741 vs 150-199 28,286）。G3 阈值由 EEP 0x5C50/0x5C56=150 给出；把读改成 100 后，w16>100 的池应大量通过 G3。",
+  "expect": "g3p 73,324 大幅↑、g3fail 490,987 大幅↓；下游 vap/vcp/v6e 也会随之↑（G3 后还有 vA/vC/delta/t/v6）；nb7c 会涨但在 v6 阈值=1 下只放行 v6==0 部分；npatB 可能随 pool 变大；u32 invalid 看变化。",
+  "caveat": "w16 桶合计 817,180 != w27p 564,311（v95nx 已知 warning，两份 read 都有）→ 桶值只作方向、不作精确 what-if；state==9 路径走 0xC70 覆盖（0x37B47C），本包只改 state!=9 的常态（state=5）。w26(0x5C51/57=100)/v6(0x5C4F/55=1)/窗口(sp60/sp64) 未改。",
+  "read_first": "投前 readback_g3thr_100.py --apply --expect old（两 site 均 01407139/22587139）",
+  "rollback": "stage_pkg.py --pkg work/g3thr_100/build_g3thr_100.json --apply --revert --flags 1 （写回两 old），或拔电池冷启动（DRAM 清空）。电源周期不是回滚。",
+  "warning": "诊断性单变量：放行 w16 100..149 的较低分元素。可能与 v6gate_skip 有交互 -> 本轮只测 G3（或明确按新基线叠加），不把它与 v6gate_skip 同轮当两个变量判读。"
+ },
+ "app": {
+  "path": "work/compress_pr_app.bin",
+  "sha256": "75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333",
+  "len": 36160000,
+  "va_base": "0x11ca36000",
+  "pa_base": "0x41ca36000"
+ },
+ "gates": {
+  "t0_42": {
+   "stock": 18,
+   "new": 18
+  },
+  "t0_46": {
+   "stock": 7,
+   "new": 10
+  },
+  "t0_63": {
+   "stock": 65535,
+   "new": 10
+  },
+  "sdm10_f0c": {
+   "new": 4
+  },
+  "sdm10_o13": {
+   "new": 1
+  },
+  "sdm10_f28": {
+   "new": 4
+  },
+  "sdm10_o23": {
+   "new": 1
+  },
+  "last_sdm_pa": "0x40fa66970",
+  "last_sdm_forbidden": 10
+ },
+ "windows": {
+  "win0": [
+   "0x4_1CDB1000",
+   "0x4_1CDB3000"
+  ],
+  "win1": [
+   "0x4_1CDB1000",
+   "0x4_1CDB3000"
+  ]
+ },
+ "descs": [
+  {
+   "name": "g3thr_f0",
+   "file": 0,
+   "file_off": "0x37b460",
+   "va": "0x1_1cdb1460",
+   "pa": 17663988832,
+   "len": 4,
+   "old_hex": "01407139",
+   "new_hex": "810c8052",
+   "old_insn": "ldrb w1, [x0, #0xc50]",
+   "new_insn": "mov w1, #0x64",
+   "face": "f0"
+  },
+  {
+   "name": "g3thr_f1",
+   "file": 0,
+   "file_off": "0x37b4f4",
+   "va": "0x1_1cdb14f4",
+   "pa": 17663988980,
+   "len": 4,
+   "old_hex": "22587139",
+   "new_hex": "820c8052",
+   "old_insn": "ldrb w2, [x1, #0xc56]",
+   "new_insn": "mov w2, #0x64",
+   "face": "f1"
+  }
+ ],
+ "batches": [
+  {
+   "tag": "A",
+   "names": [
+    "g3thr_f0",
+    "g3thr_f1"
+   ],
+   "payload_len": 8
+  }
+ ],
+ "declared_bytes": 8,
+ "payload_new_sha256": "bc975831595409539f9e46d535e55ba3f6e51672c10cc524ba070b64a5d11eaa",
+ "patched_app_sha256": "e211c29f0fa2b6d39754382f16ac19553f0f357ad88864d1b03911cb5b8df8ce",
+ "effective_diff": 8,
+ "judge": "g3p↑ / g3fail↓ / w16 100-149 pool; 下游 vap/vcp/v6e ↑; nb7c↑ 但 v6 阈值=1 只放 v6==0; 详见 README",
+ "meta": {
+  "address": {
+   "f0": {
+    "file_off": "0x37b460",
+    "va": "0x1_1cdb1460",
+    "pa": "0x4_1cdb1460",
+    "pa_dec": 17663988832
+   },
+   "f1": {
+    "file_off": "0x37b4f4",
+    "va": "0x1_1cdb14f4",
+    "pa": "0x4_1cdb14f4",
+    "pa_dec": 17663988980
+   },
+   "window": "0x4_1CDB1000..0x4_1CDB3000",
+   "va_rule": "VA = 0x1_1CA36000 + file_off; PA = VA + 0x3_00000000"
+  },
+  "xref": {
+   "direct_branch_inbound": 0,
+   "literal_refs": 0,
+   "note": "两 site 均无直接分支入边/字面量；改后 gate 仍由 0x714B04/0x714BAC 比较，仅阈值立即数化 100"
+  },
+  "eep": "0x5C50=0x5C56=150 (static eep_fix 与 realF 一致)；0x5C51/0x5C57=100; 0x5C4F/0x5C55=1",
+  "stage_order": "独立轮（不投 v6gate_skip）；或在新基线（v6gate_skip 已生效）上叠加 -> 需按新基线重新定义为单变量"
+ }
+}

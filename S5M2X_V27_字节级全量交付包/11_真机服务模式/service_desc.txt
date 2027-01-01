@@ -1,0 +1,11 @@
+device 04da:2370 bcdUSB=0x210 class=0/0/0 mps0=64
+config 1 total=39 ifaces=1 attr=0x80 power=250
+  interface 0 alt=0 class=0xff sub=0xa0 proto=0xb0 eps=3
+    ep 0x01 attr=0x02 mps=512 interval=0
+    ep 0x81 attr=0x02 mps=512 interval=0
+    ep 0x82 attr=0x03 mps=64 interval=16
+config 2 total=39 ifaces=1 attr=0xc0 power=0
+  interface 0 alt=0 class=0xff sub=0xa0 proto=0xb0 eps=3
+    ep 0x01 attr=0x02 mps=512 interval=0
+    ep 0x81 attr=0x02 mps=512 interval=0
+    ep 0x82 attr=0x03 mps=64 interval=16

@@ -1,0 +1,67 @@
+rid,module,offset,topic
+AWB2-0054,pb1,0x3c,postboot1 导入跳板首项
+AWB2-0054,pb1,0x11edb6000,postboot1 运行映射基址 p4
+BOOT-0009,bootrom,-,BootROM/PMIC 不在离线包内
+BOOT-0010,bootrom,-,BootROM 信任链不在离线包内
+MCEISR-0040,rtos,0x351a8,IRQ_HANDLER_TABLE 指针字面量
+MCEISR-0040,rtos,0x5a2d8,0x117D2CA98 字面量池
+MCEISR-0040,rtos,0x59fd0,irq_attach 安装者 0x10F97FFD0
+MCEISR-0040,rtos,0x5f9b0,表清零 0x10F9859B0
+MCEISR-0040,rtos,0x5f870,单槽安装 0x10F985870
+MCEISR-0041,rtos,0x1866f0,448 项 INTID 描述符表 0x10FAAC6F0
+MCEISR-0041,rtos,0x1887f8,INTID151 描述符项
+MCEISR-0041,app,0xbb5d80,external_irq 安装器
+MCEISR-0041,app,0xbb7db0,INTID32 通用 wrapper
+MCEISR-0041,app,0x10cc830,INTID34 回调 thunk
+MF4-0043,app,0x209ebb8,18×16B 容器头
+MF4-0043,app,0x209d8f8,row109/110 共享参数块
+MF4-0043,app,0x20a04a8,list1[109] 行（f4=14）
+VCL2-0066,pb3,0x5246c8,SetEndPts 签名
+VCL2-0066,pb3,0x524700,SetAudioMemoryInfo 签名
+VCL2-0066,pb3,0x524748,CreateComponent 签名
+VCL2-0066,pb3,0x524790,SetInitParamSource 签名
+VCL2-0066,pb3,0x524800,SetInitParamEncode 签名
+VCLVT-0037,pb3,0x520fb0,VCL 名字池首串
+VCLVT-0037,pb3,0x5246c8,VclAudioEncodeManager 签名
+VCLVT-0067,pb3,0x521190,Callback1stVSync 签名串
+VCLVT-0068,pb3,0x5211c8,Callback2ndVSync 签名串
+VCLVT-0069,pb3,0x521200,onAsyncCallback 签名串
+VCLVT-0070,pb3,0x521250,GetManageInfo 签名串
+VCLVT-0071,pb3,0x521298,setInstanceList 签名串
+VCLVT-0072,pb3,0x5212c8,setVSyncCallback 签名串
+VCLVT-0070,pb3,0x5a1650,VclAVInputManager vtable 0x11F9B7650
+AAC-0033,pb3,0x147a20,SetEndPts 入口 0x11F55DA20
+AAC-0033,pb3,0x166190,SetEndPts 直接 BL 调用点
+AAC-0033,pb3,0x16beb8,doStop 内 SetEndPts 调用点
+AAC-0033,pb3,0x16bcd0,VclDirectorEncMov::calcEndPts
+AAC-0033,pb3,0x16bd90,VclDirectorEncMov::doStop
+AAC-0033,pb3,0x52eee0,calcEndPts 签名串
+AAC-0033,pb3,0x159920,90kHz 换算 helper f_56F920
+AAC-0033,pb3,0x5a6408,onStop vtable slot64 指针
+AAC-0048,app,0x3dff00,AIF1/AIF2 初始化写序
+AAC-0048,app,0x3e1c80,AIF 初始化调用者
+AAC-0056,rtos,0xa9af0,AUD_IN 任务记录
+AAC-0056,rtos,0xa9b58,AUD_OUT 任务记录
+AAC-0056,pb3,0x5b79d0,AVD_getAudioBufferInfo 串
+AUDMAP-0070,app,0x3d7e20,AVIO dump 族入口
+AUDMAP-0070,app,0x15375c0,AVIO 名字首串
+AUDMAP-0072,app,0x153d748,audio_slideshow/soundplay 串族
+AUDMAP-0072,app,0x153db90,music 相关串族末尾
+CODEC-0216,app,0x3dff00,Codec 初始化写 0x100=0x42
+CPLL-0025,app,0x3dff00,FLL1/AIF 初始化写序
+CPLL-0025,app,0x3e1c80,采样率/时钟档位调用者
+CPLL-0027,app,0x3dff00,FLL1/AIF 初始化写序
+CPLL-0030,app,0x3dff00,AVIO/Codec 时钟寄存器写序
+MED4-0002,app,0x3dff00,采样率相关初始化（ADC 独立寄存器未定位）
+MED4-0009,app,0x1538bb0,AudioVDSyncControl 名称串
+MED4-0009,pb3,0x16bd90,doStop
+MED4-0009,pb3,0x16bcd0,calcEndPts
+MED4-0009,pb3,0x553680,getEncodeTime 名称区
+MISC-0103,app,0x153d748,audio_slideshow/soundplay 串族
+MISC-0103,app,0x153db90,music 相关串族末尾
+MED-0117,loader1,0x4ac000038,IPC 描述块 audio-addr 字段
+MED-0117,loader1,0xc94,loader1 写 IPC 描述块现场
+MED-0117,app,0x9abdd0,AUD_IN 任务入口
+MED-0117,app,0x9af8a0,AUD_OUT 任务入口
+MISC-0119,pkg,0x0,"49_grid_data.bin 全零 2,359,296B"
+MISC-0119,app,0x1e2d080,更新器组件名表 grid_data

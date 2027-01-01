@@ -1,0 +1,100 @@
+[
+ {
+  "workflow": "WF09",
+  "title": "视频录制：模式表→采集→编码→封装→写卡",
+  "summary": "菜单/容器行(18×516)→T0..T4→SDM(24)→CE/ISP 采集→RCP 参数与编码器上下文→VCL(AAC/HEVC/AVC)/码流环→postboot3 MP4/MOV 封装→存储写卡；row109(row66) 的“同一 1080p59.94 两容器行”按未闭环处理。",
+  "lanes": ["HOST", "HW", "RTOS", "USER", "EL3", "STORAGE"],
+  "nodes": [
+   {"id": "wf09-01", "lane": "USER", "seq": 1, "label": "18 容器 × 516 行模式表", "sub": "file 0x209EBB8/0x209ECD8；{key,f4,eSM,fps,param}", "addr": "file 0x209EBB8", "kind": "data", "rows": ["DEEP-05-0001", "DEEP-05-0002", "DEEP-05-0005"]},
+   {"id": "wf09-02", "lane": "USER", "seq": 2, "label": "T0..T4 + T1b/aux 表", "sub": "eSM→SDM/fps；GOT 槽 0x83BD20..; getter 0x83CCFC 等", "addr": "file 0x209E810", "kind": "data", "rows": ["DEEP-05-0011", "DEEP-05-0012", "DEEP-05-0013", "DEEP-05-0014", "DEEP-05-0015", "DEEP-05-0018"]},
+   {"id": "wf09-03", "lane": "USER", "seq": 3, "label": "SDM7 / SDM18（2×2 读出）", "sub": "file 0x20C3A20/0x20C3960；desc slot12/11", "addr": "file 0x20C3A20", "kind": "data", "rows": ["DEEP-05-0020", "DEEP-05-0021"]},
+   {"id": "wf09-04", "lane": "HW", "seq": 4, "label": "CE/ISP 采集", "sub": "SEN/CE 前端 → B2B/B2R；h=2 合并", "addr": "0x16000000 / 0x16200000", "kind": "hw", "rows": ["DEEP-05-0020"]},
+   {"id": "wf09-05", "lane": "USER", "seq": 5, "label": "RCP 名表/参数（1358 档）", "sub": "0x14DFA0 指针数组 + 串池 0x11F7DD8；MP4/MOV/HEVC 族", "addr": "file 0x14DFA0", "kind": "data", "rows": ["DEEP-05-0023", "DEEP-05-0024", "DEEP-05-0025", "DEEP-05-0026"]},
+   {"id": "wf09-06", "lane": "USER", "seq": 6, "label": "编码器上下文 5×0x1268", "sub": "base 0x1_150CE178（20 字面量槽）；分配 0x1CB86AA0/消费 0x1CB87270", "addr": "VA 0x1_150CE178", "kind": "data", "rows": ["MED-0034"]},
+   {"id": "wf09-07", "lane": "USER", "seq": 7, "label": "VCL 编码（AVC/HEVC/ProRes）", "sub": "postboot3；GOP/IDR 由编码档位决定", "addr": "postboot3 VA 0x1_1F416000", "kind": "fw", "rows": ["DEEP-05-0027", "DEEP-05-0028"]},
+   {"id": "wf09-08", "lane": "EL3", "seq": 8, "label": "video 码流环 180 MiB", "sub": "loader1 描述符 +0x28/+0x30：0x4_C27E0000 / 0xB400000", "addr": "PA 0x4_C27E0000", "kind": "data", "rows": ["MED-0032", "MED-0033"]},
+   {"id": "wf09-09", "lane": "USER", "seq": 9, "label": "逐帧 ustream 头 + PTS", "sub": "12 B 头 E0 视频/C0 音频；StcRing 读", "addr": "PA 0x4_C27E0000", "kind": "data", "rows": ["MED-0032"]},
+   {"id": "wf09-10", "lane": "USER", "seq": 10, "label": "MP4/MOV 封装（postboot3）", "sub": "ftyp/moov/mdat/stss/stts/stsd 写入点（pb3 0x3161BC…）", "addr": "file 0x5D77F8", "kind": "fw", "rows": ["DEEP-05-0027", "DEEP-05-0029", "MED-0030", "MED-0031"]},
+   {"id": "wf09-11", "lane": "STORAGE", "seq": 11, "label": "写卡", "sub": "DFS/SD；文件样本：MP4 45.4 MB / MOV 169–217 MB", "addr": "sd", "kind": "data", "rows": ["DEEP-05-0029"]},
+   {"id": "wf09-12", "lane": "USER", "seq": 12, "label": "row109↔row66 冲突（未闭环）", "sub": "f4=14(MP4)→SDM7 vs f4=13(MOV)→SDM18", "addr": "file 0x20A04A8 / 0x20A00A0", "kind": "data", "rows": ["DEEP-05-0006", "DEEP-05-0008", "MED-0035", "MED-0036"]}
+  ],
+  "edges": [
+   {"from": "wf09-01", "to": "wf09-02", "label": "eSM"},
+   {"from": "wf09-02", "to": "wf09-03", "label": "T0[eSM]"},
+   {"from": "wf09-03", "to": "wf09-04", "label": "SDM 几何"},
+   {"from": "wf09-04", "to": "wf09-05", "label": "格式族/帧率"},
+   {"from": "wf09-05", "to": "wf09-06", "label": "RCP 参数块"},
+   {"from": "wf09-06", "to": "wf09-07", "label": "编码上下文"},
+   {"from": "wf09-07", "to": "wf09-08", "label": "码流写入"},
+   {"from": "wf09-08", "to": "wf09-09", "label": "帧头/PTS"},
+   {"from": "wf09-09", "to": "wf09-10", "label": "样本表"},
+   {"from": "wf09-10", "to": "wf09-11", "label": "写文件"},
+   {"from": "wf09-01", "to": "wf09-12", "label": "两行并存"}
+  ]
+ },
+ {
+  "workflow": "WF10",
+  "title": "取景与显示：CE→MONI→VIF→DISP→LCD/HDMI/OSD",
+  "summary": "CE/ISP 前端 → MONI 监视 → VIF T 描述符(crop/stride) → DISP0/1 ch1 层寄存器(LIDT/LISIZE/pitch/FHSIZE/THSIZE) + OVSIZE/OHSIZE → LCD；并行 HDMI-TX1/TX2 与 OSD/FDL(gamma/LUT) 路径。",
+  "lanes": ["HW", "RTOS", "USER"],
+  "nodes": [
+   {"id": "wf10-01", "lane": "HW", "seq": 1, "label": "CE/ISP 前端（SEN/CE）", "sub": "0x16000000 起的 16 页真机基线", "addr": "0x16000000", "kind": "hw", "rows": ["MED-0065"]},
+   {"id": "wf10-02", "lane": "HW", "seq": 2, "label": "MONI 监视块", "sub": "0x16002C00+4×0x100：MONIVD/MONIHD/MONIEPF…", "addr": "0x16002C00", "kind": "hw", "rows": ["MED-0065"]},
+   {"id": "wf10-03", "lane": "RTOS", "seq": 3, "label": "VIF T 描述符", "sub": "0x4_17CE84B8：Y/C 地址 + stride 0x600 + W/H 960/640 + crop 960/640", "addr": "PA 0x4_17CE84B8", "kind": "data", "rows": ["MED-0066", "MED-0067", "MED-0068"]},
+   {"id": "wf10-04", "lane": "RTOS", "seq": 4, "label": "VIF D 描述符（菜单态未初始化）", "sub": "0x4_17CE8688：仅 +0x04=1", "addr": "PA 0x4_17CE8688", "kind": "data", "rows": ["MED-0069"]},
+   {"id": "wf10-05", "lane": "HW", "seq": 5, "label": "DISP1 ch1 层寄存器", "sub": "0x16484200：LIDT 0x203/0x5220、LISIZE 0x028003C0、pitch 0x600、FHSIZE0 0x400", "addr": "0x16484200", "kind": "hw", "rows": ["MED-0050", "MED-0051", "MED-0052", "MED-0053", "MED-0054", "MED-0056"]},
+   {"id": "wf10-06", "lane": "USER", "seq": 6, "label": "DISP setter 函数", "sub": "Set_Input_Data_Transfer/Set_Input_Size/Set_Display_Position/Set_Color_Bar/Ctrl_Output", "addr": "file 0x105CB00/0x105CC00/0x105E0B0/0x105ECA0/0x1060BA0", "kind": "fw", "rows": ["MED-0060", "MED-0061", "MED-0062", "MED-0063", "MED-0064"]},
+   {"id": "wf10-07", "lane": "HW", "seq": 7, "label": "输出窗口 OVSIZE/OHSIZE", "sub": "0x16485328/0x1648532C = 640/960（真机两工件）", "addr": "0x16485328", "kind": "hw", "rows": ["MED-0058"]},
+   {"id": "wf10-08", "lane": "HW", "seq": 8, "label": "LCD（ch1）", "sub": "960×640 输出；ch0/ch2 未活动", "addr": "LCD", "kind": "hw", "rows": ["MED-0057", "MED-0065"]},
+   {"id": "wf10-09", "lane": "HW", "seq": 9, "label": "HDMI-TX1 / TX2", "sub": "0x16496000（74 非零）/0x16497000（150 非零）；IEFW 资源表登记", "addr": "0x16496000 / 0x16497000", "kind": "hw", "rows": ["MED-0070", "MED-0071", "MED-0072"]},
+   {"id": "wf10-10", "lane": "USER", "seq": 10, "label": "OSD / FDL gamma-LUT 描述符", "sub": "file 0x11499C8：src=DISP ch+0xA80、dst=0x16C8C000/D000/E000", "addr": "file 0x11499C8", "kind": "data", "rows": ["MED-0073", "MED-0074"]},
+   {"id": "wf10-11", "lane": "USER", "seq": 11, "label": "VdOut 消费者（crop 结构）", "sub": "0x97E190：GOT 0x97EDA0→VdOut 表，24×44 B 匹配→栈上 crop→0x98B440", "addr": "file 0x97E190", "kind": "fw", "rows": ["MED-0075", "MED-0076", "MED-0077"]},
+   {"id": "wf10-12", "lane": "HW", "seq": 12, "label": "CLBDT / Color Bar", "sub": "0x16485440：CLBDT[0]=0x00808000", "addr": "0x16485440", "kind": "hw", "rows": ["MED-0059"]}
+  ],
+  "edges": [
+   {"from": "wf10-01", "to": "wf10-02", "label": "stat"},
+   {"from": "wf10-01", "to": "wf10-03", "label": "帧数据"},
+   {"from": "wf10-03", "to": "wf10-04", "label": "T/D 配对"},
+   {"from": "wf10-03", "to": "wf10-05", "label": "取景帧"},
+   {"from": "wf10-06", "to": "wf10-05", "label": "写层寄存器"},
+   {"from": "wf10-05", "to": "wf10-07", "label": "输出通道"},
+   {"from": "wf10-07", "to": "wf10-08", "label": "LCD 输出"},
+   {"from": "wf10-06", "to": "wf10-12", "label": "CLBDT 写"},
+   {"from": "wf10-05", "to": "wf10-09", "label": "HDMI 取源"},
+   {"from": "wf10-10", "to": "wf10-08", "label": "gamma/LUT"},
+   {"from": "wf10-11", "to": "wf10-03", "label": "crop/VIF 提交"}
+  ]
+ },
+ {
+  "workflow": "WF11",
+  "title": "音频：MIC→ADC→DSP→PCM/AAC→封装",
+  "summary": "内置/XLR/HDMI 音源 → Cirrus Codec（SPI 控制 + I2S 数据）→ AVIO 0x0E200000 → PCM 环 0x4_ACF08000(1.5 MiB, loader1/DTB) → RTOS AUD_IN/AUD_OUT → AAC(postboot3) 或 LPCM → MP4/MOV 封装。",
+  "lanes": ["HW", "USER", "RTOS", "EL3"],
+  "nodes": [
+   {"id": "wf11-01", "lane": "HW", "seq": 1, "label": "MIC / XLR / HDMI 音源", "sub": "内置 mic、XLR、HDMI 音频", "addr": "hw", "kind": "hw", "rows": ["MED-0113"]},
+   {"id": "wf11-02", "lane": "HW", "seq": 2, "label": "Cirrus SmartCodec（CS47L90 系）", "sub": "AIF1/2、BCLK_Ctrl 0x500/0x540=0xD→0xF、AIF TX/RX=3", "addr": "codec", "kind": "hw", "rows": ["MED-0105", "MED-0106"]},
+   {"id": "wf11-03", "lane": "USER", "seq": 3, "label": "Codec SPI 控制（app）", "sub": "AudioICIf_SendData 0x748540；CRUS_Initialize 0x3DFE80 写序 220 条", "addr": "file 0x748540", "kind": "fw", "rows": ["MED-0105", "MED-0106"]},
+   {"id": "wf11-04", "lane": "HW", "seq": 4, "label": "AVIO 0x0E200000", "sub": "40 非零页 + 33 个访问地址 0x004..0x094；主控 +0x100=1", "addr": "0x0E200000", "kind": "hw", "rows": ["MED-0100", "MED-0101", "MED-0102", "MED-0103"]},
+   {"id": "wf11-05", "lane": "EL3", "seq": 5, "label": "PCM/audio 环 1.5 MiB", "sub": "loader1 描述符 +0x38/+0x40：0x4_ACF08000 / 0x180000；DTB audio-addr/size 互证", "addr": "PA 0x4_ACF08000", "kind": "data", "rows": ["MED-0114", "MED-0115", "MED-0116"]},
+   {"id": "wf11-06", "lane": "RTOS", "seq": 6, "label": "AUD_IN / AUD_OUT 任务", "sub": "设备 class0x41 id 0xBA/0xBB；任务 prio 27/56、栈 0x3000/0x8000", "addr": "rtos file 0xA8420/0xA9B40", "kind": "fw", "rows": ["MED-0118", "MED-0119"]},
+   {"id": "wf11-07", "lane": "USER", "seq": 7, "label": "AAC 编码（postboot3）", "sub": "convAudioBitrate 0x14AD10（bps=枚举×1000）/SamplingRate 0x14AF30；1024 样本/帧", "addr": "pb3 file 0x14AD10", "kind": "fw", "rows": ["MED-0109", "MED-0110", "MED-0111", "MED-0112", "MED-0120"]},
+   {"id": "wf11-08", "lane": "USER", "seq": 8, "label": "LPCM 4ch（MOV 路径）", "sub": "P1061690/91.MOV：4 条 lpcm 轨（24-bit/48 kHz）", "addr": "work/videos/*.MOV", "kind": "data", "rows": ["MED-0113"]},
+   {"id": "wf11-09", "lane": "USER", "seq": 9, "label": "MP4/MOV 封装", "sub": "MP4=AAC 2ch(mp42)/MOV=LPCM 4 轨(qt)", "addr": "postboot3 封装器", "kind": "fw", "rows": ["MED-0111", "MED-0113", "MED-0120"]},
+   {"id": "wf11-10", "lane": "RTOS", "seq": 10, "label": "PCM 环消费者（未定位）", "sub": "app/rtos/pb3 对 0x4_ACF08000 均 0 字面量 ⇒ 未闭环", "addr": "PA 0x4_ACF08000", "kind": "data", "rows": ["MED-0117"]},
+   {"id": "wf11-11", "lane": "HW", "seq": 11, "label": "I2S / BCLK 时钟", "sub": "AIF Format=2(I2S)；L_JUST/R_JUST/I2S 枚举；BCLK 值 0xD→0xF", "addr": "codec 0x500/0x504", "kind": "hw", "rows": ["MED-0107", "MED-0108"]}
+  ],
+  "edges": [
+   {"from": "wf11-01", "to": "wf11-02", "label": "模拟"},
+   {"from": "wf11-03", "to": "wf11-02", "label": "SPI 配置"},
+   {"from": "wf11-02", "to": "wf11-04", "label": "I2S"},
+   {"from": "wf11-04", "to": "wf11-05", "label": "PCM 写环"},
+   {"from": "wf11-05", "to": "wf11-06", "label": "读写指针"},
+   {"from": "wf11-06", "to": "wf11-07", "label": "PCM 样本"},
+   {"from": "wf11-06", "to": "wf11-08", "label": "LPCM 直出"},
+   {"from": "wf11-07", "to": "wf11-09", "label": "AAC 帧"},
+   {"from": "wf11-08", "to": "wf11-09", "label": "LPCM 轨"},
+   {"from": "wf11-05", "to": "wf11-10", "label": "消费者?"},
+   {"from": "wf11-11", "to": "wf11-02", "label": "时钟"}
+  ]
+ }
+]

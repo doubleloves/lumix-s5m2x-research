@@ -1,0 +1,81 @@
+{
+ "schema": "a12w_sdm10/v1",
+ "date": "20261215",
+ "offline": true,
+ "camera_connected": false,
+ "installed": false,
+ "variant": "sdm18_8e",
+ "base": "stock+361raw+T0",
+ "semantics": {
+  "note": "A0: SDM10 area out1[5]=6064,out1[6]=334,out2[6]=334 (old=361+T0 state); H=334 -> w26=1368064<=4MiB"
+ },
+ "app": {
+  "path": "work/compress_pr_app.bin",
+  "sha256": "75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333",
+  "len": 36160000,
+  "va_base": "0x11ca36000",
+  "pa_base": "0x41ca36000"
+ },
+ "gates": {
+  "t0_42": {
+   "stock": 18,
+   "new": 18
+  },
+  "t0_46": {
+   "stock": 7,
+   "new": 10
+  },
+  "t0_63": {
+   "stock": 65535,
+   "new": 10
+  },
+  "sdm10_f0c": {
+   "new": 4
+  },
+  "sdm10_o13": {
+   "new": 1
+  },
+  "sdm10_f28": {
+   "new": 4
+  },
+  "sdm10_o23": {
+   "new": 1
+  },
+  "last_sdm_pa": "0x40fa66970",
+  "last_sdm_forbidden": 10
+ },
+ "windows": {
+  "win0": [
+   "0x4_1EAF9000",
+   "0x4_1EAFB000"
+  ],
+  "win1": [
+   "0x4_1EAF9000",
+   "0x4_1EAFB000"
+  ]
+ },
+ "descs": [
+  {
+   "name": "sdm18_8e",
+   "file": 0,
+   "pa": 17694693870,
+   "len": 1,
+   "old_hex": "00",
+   "new_hex": "01"
+  }
+ ],
+ "batches": [
+  {
+   "tag": "A",
+   "names": [
+    "sdm18_8e"
+   ],
+   "payload_len": 1
+  }
+ ],
+ "declared_bytes": 6,
+ "payload_new_sha256": "c26ef809a531ccf32fb3df2b7aec517551a4c30dfdcd3824fcfd1fb8554efca7",
+ "patched_app_sha256": "dd4b67c57dd994b3a49e5c89f2019bc0691df9458e326681e80b202f6be90b4d",
+ "effective_diff": 6,
+ "judge": "A0/A2: see README"
+}

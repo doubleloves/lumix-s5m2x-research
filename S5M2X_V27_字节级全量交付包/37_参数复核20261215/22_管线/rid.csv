@@ -1,0 +1,510 @@
+rid,test,result,detail,source
+B2-0001,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0002,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0003,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0004,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0005,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0006,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0007,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0009,实例0地址和数量,限定,B2R 匹配247个打印点，IO_B2R[0].AKICK.AKSR.word @ 0x16220000，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE32820
+B2-0010,实例0地址和数量,限定,B2R 匹配247个打印点，IO_B2R[0].AKICK.AKSR.word @ 0x16220000，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE32820
+B2-0011,实例0地址和数量,限定,B2R 匹配247个打印点，IO_B2R[0].AKICK.AKSR.word @ 0x16220000，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE32820
+B2-0053,实例0地址和数量,限定,B2R 匹配10个打印点，IO_B2R[0].YBRAXCTL.word @ 0x16220A00，实例步长0x1000。旧计数10,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE38894
+B2-0054,实例0地址和数量,限定,B2R 匹配2个打印点，IO_B2R[0].YBINTE.word @ 0x16220A40，实例步长0x1000。旧计数2,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE38EF4
+B2-0055,实例0地址和数量,限定,B2R 匹配6个打印点，IO_B2R[0].DINSEL.word @ 0x16220A48，实例步长0x1000。旧计数6,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39114
+B2-0056,实例0地址和数量,限定,B2R 匹配9个打印点，IO_B2R[0].YBRTRG.word @ 0x16220A80，实例步长0x1000。旧计数9,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39774
+B2-0057,实例0地址和数量,限定,B2R 匹配8个打印点，IO_B2R[0].DINCTL.word @ 0x16220AB0，实例步长0x1000。旧计数8,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE3A104
+B2-0058,实例0地址和数量,限定,B2R 匹配5个打印点，IO_B2R[0].RSZMODE.word @ 0x16220B00，实例步长0x1000。旧计数5,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE3A984
+B2-0059,实例0地址和数量,限定,B2R 匹配3个打印点，IO_B2R[0].RGBSFT1.word @ 0x16220B20，实例步长0x1000。旧计数3,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE3AED4
+B2-0060,实例0地址和数量,限定,B2R 匹配19个打印点，IO_B2R[0].YBWTRG.word @ 0x16220C00，实例步长0x1000。旧计数19,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE3B204
+B2-0061,实例0地址和数量,限定,B2R 匹配2个打印点，IO_B2R[0].MDCUS.word @ 0x16220D08，实例步长0x1000。旧计数2,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE3BDB4
+B2-0062,实例0地址和数量,限定,B2R 匹配1个打印点，IO_B2R[0].RSZBCS.word @ 0x16220E00，实例步长0x1000。旧计数1,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE3BFD4
+B2-0063,实例0地址和数量,限定,B2R 匹配8个打印点，IO_B2R[0].RSZQK0[0].word @ 0x16220E20，实例步长0x1000。旧计数8,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE35FA4
+B2-0064,实例0地址和数量,限定,B2R 匹配17个打印点，IO_B2R[0].RSZQK1[0].word @ 0x16220E80，实例步长0x1000。旧计数17,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE36364
+B2-0065,实例0地址和数量,限定,B2R 匹配16个打印点，IO_B2R[0].RSZQK2[0].word @ 0x16220F00，实例步长0x1000。旧计数16,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE36A94
+B2-0066,实例0地址和数量,限定,B2R 匹配16个打印点，IO_B2R[0].RSZQK3[0].word @ 0x16220F80，实例步长0x1000。旧计数16,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE381C4
+B2-0067,实例0地址和数量,限定,B2B 匹配1个打印点，IO_PRO.B2B[0].B2BTOP.B2BTOPCTL1.word @ 0x16200008，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14C08
+B2-0068,实例0地址和数量,限定,B2B 匹配1个打印点，IO_PRO.B2B[0].B2BTOP.CHOUTCTL.word @ 0x16200040，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14F44
+B2-0069,实例0地址和数量,限定,B2B 匹配1个打印点，IO_PRO.B2B[0].LGM.LGMTRG.word @ 0x16202000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE2EB70
+B2-0070,实例0地址和数量,限定,B2B 匹配1个打印点，IO_PRO.B2B[0].MTX.MTXTRG.word @ 0x16202400，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE31544
+B2-0071,名字负结果,未决,B2B打印项无完全相同子串ELFS，不能确认原命名,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv
+B2-0072,实例0地址和数量,限定,B2B 匹配1个打印点，IO_PRO.B2B[0].AKICK.AKSR.word @ 0x16207800，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE22148
+B2-0073,实例0地址和数量,限定,B2B 匹配7个打印点，IO_PRO.B2B[0].PRCH[0].PRCHTRG.word @ 0x16203600，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE1D0F4
+B2-0074,实例0地址和数量,限定,B2B 匹配64个打印点，IO_PRO.B2B[0].P2M[0].P2MTRG.word @ 0x16202500，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE16644
+B2-0075,实例0地址和数量,限定,B2B 匹配84个打印点，IO_PRO.B2B[0].PWCH[0].PWCHTRG.word @ 0x16202A00，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE18384
+B2-0076,实例0地址和数量,限定,B2B 匹配48个打印点，IO_PRO.B2B[0].M2P[0].M2PTRG.word @ 0x16202F00，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE1A884
+B2-0077,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0078,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0079,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0080,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0081,实例0地址和数量,未决,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0082,实例0地址和数量,限定,B2R 匹配1个打印点，IO_B2R[0].LUTAEN.word @ 0x16220A5C，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39664
+B2-0083,实例0地址和数量,限定,B2R 匹配1个打印点，IO_B2R[0].B2RMODE.word @ 0x16220A4C，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39224
+B2-0084,实例0地址和数量,限定,B2R 匹配1个打印点，IO_B2R[0].DINSEL.word @ 0x16220A48，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39114
+B2-0085,实例0地址和数量,未决,B2R 匹配1个打印点，IO_B2R[0].ELNLV.word @ 0x16220A50，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39334
+B2-0086,实例0地址和数量,限定,B2R 匹配1个打印点，IO_B2R[0].EXOSEL.word @ 0x16220A54，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39444
+B2-0087,实例0地址和数量,限定,B2R 匹配1个打印点，IO_B2R[0].EXALMSL.word @ 0x16220A58，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE39554
+B2-0088,名字负结果,未决,B2R打印项无完全相同子串FCNTL，不能确认原命名,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv
+B2-0089,实例0地址和数量,限定,B2R 匹配1个打印点，IO_B2R[0].F_B2R.WBHCTL.word @ 0x1622084C，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE34424
+B2-0090,实例0地址和数量,限定,B2R 匹配36个打印点，IO_B2R[0].F_B2R.HFACTL.word @ 0x16220900，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE34794
+B2-0091,实例0地址和数量,限定,B2R 匹配58个打印点，IO_B2R[0].RSZQK0[0].word @ 0x16220E20，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE35FA4
+B2-0092,实例0地址和数量,限定,B2R 匹配247个打印点，IO_B2R[0].AKICK.AKSR.word @ 0x16220000，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE32820
+B2-0093,实例0地址和数量,限定,B2R 匹配247个打印点，IO_B2R[0].AKICK.AKSR.word @ 0x16220000，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE32820
+B2-0094,实例0地址和数量,未决,B2R 匹配1个打印点，IO_B2R[0].CDCUS.word @ 0x16220D0C，实例步长0x1000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE3BEC4
+B2-0095,实例0地址和数量,限定,B2B 匹配966个打印点，IO_PRO.B2B[0].B2BTOP.SR.word @ 0x16200000，实例步长0x8000。未据此确认算法语义,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2-0096,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0097,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0098,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0099,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0100,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0101,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0102,LUTL元组,未决,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0103,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2-0104,LUTL元组,限定,LUTL 0x16484A80..0x16484A94 差20 B，LUTE 0x16488A80..0x16488A94 差20 B，LUTT 0x16480A80..0x16480A94 差20 B。字段宽度、源表内容与使用条件未定,work/compress_pr_app.bin 0x11499C8
+B2BIT-0004,B2B名字与类型,限定,dump_funcs 匹配966条，dword后缀169，首项IO_PRO.B2B[0].B2BTOP.SR.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2BIT-0005,B2B名字与类型,限定,mask 匹配966条，dword后缀169，首项IO_PRO.B2B[0].B2BTOP.SR.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2BIT-0007,B2B名字与类型,限定,fieldnames 匹配966条，dword后缀169，首项IO_PRO.B2B[0].B2BTOP.SR.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2BIT-0008,B2B名字与类型,限定,79 匹配966条，dword后缀169，首项IO_PRO.B2B[0].B2BTOP.SR.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2BIT-0009,打印项计数,限定,ELF包含匹配227条，以实例0打印明细为限,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv
+B2BIT-0010,打印项计数,限定,LGM包含匹配105条，以实例0打印明细为限,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv
+B2BIT-0011,打印项计数,限定,AKICK包含匹配84条，以实例0打印明细为限,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv
+B2BIT-0012,B2B名字与类型,限定,LGM 匹配105条，dword后缀0，首项IO_PRO.B2B[0].LGM.LGMTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE2EB70
+B2BIT-0013,B2B名字与类型,限定,MTX 匹配18条，dword后缀1，首项IO_PRO.B2B[0].MTX.MTXTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE31544
+B2BIT-0014,B2B名字与类型,限定,FF 匹配34条，dword后缀0，首项IO_PRO.B2B[0].FF[0].FFTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE156A4
+B2BIT-0015,B2B名字与类型,限定,PGAIN2 匹配30条，dword后缀0，首项IO_PRO.B2B[0].PGAIN2.PGAINTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE2DD54
+B2BIT-0016,B2B名字与类型,限定,FSHD 匹配43条，dword后缀0，首项IO_PRO.B2B[0].FSHD.FSHDTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE2CBB4
+B2BIT-0017,B2B名字与类型,限定,PZSFTA 匹配8条，dword后缀0，首项IO_PRO.B2B[0].PZSFTA1.PZSFTTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE256A8
+B2BIT-0018,B2B名字与类型,限定,P2M 匹配64条，dword后缀8，首项IO_PRO.B2B[0].P2M[0].P2MTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE16644
+B2BIT-0019,B2B名字与类型,限定,PWCH 匹配84条，dword后缀32，首项IO_PRO.B2B[0].PWCH[0].PWCHTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE18384
+B2BIT-0020,B2B名字与类型,限定,M2P 匹配48条，dword后缀0，首项IO_PRO.B2B[0].M2P[0].M2PTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE1A884
+B2BIT-0021,B2B名字与类型,限定,PRCH 匹配147条，dword后缀56，首项IO_PRO.B2B[0].PRCH[0].PRCHTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE1D0F4
+B2BIT-0022,B2B名字与类型,限定,AKICK 匹配84条，dword后缀48，首项IO_PRO.B2B[0].AKICK.AKSR.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE22148
+B2BIT-0023,B2B名字与类型,限定,B2BTOP 匹配18条，dword后缀0，首项IO_PRO.B2B[0].B2BTOP.SR.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2BIT-1028,跨组件名字池,吻合,59×50 B，空13/14/15，共56名,work/compress_pr_app.bin 0xE31F78 | work/unpacked/rtos/rtos.bin 0x18DD20
+B2BIT-1029,WNR编号和名称,限定,[0] WNR_FUNC_SW 字段步长4 B，按原低位基址得0x172A2000。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DD20 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1030,WNR编号和名称,限定,[1] WNR_RANDOM_SEED_PDS0 字段步长4 B，按原低位基址得0x172A2004。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DD52 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1031,WNR编号和名称,限定,[2] WNR_RANDOM_SEED_PDS1 字段步长4 B，按原低位基址得0x172A2008。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DD84 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1032,WNR编号和名称,限定,[3] WNR_EDNR_CNT_SW 字段步长4 B，按原低位基址得0x172A200C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DDB6 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1033,WNR编号和名称,限定,[4] WNR_CNT_TH_LVL1_G 字段步长4 B，按原低位基址得0x172A2010。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DDE8 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1034,WNR编号和名称,限定,[5] WNR_CNT_TH_LVL1_RB 字段步长4 B，按原低位基址得0x172A2014。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DE1A | work/compress_pr_app.bin 0xE31F78
+B2BIT-1035,WNR编号和名称,限定,[6] WNR_RAWNR_ALPHA 字段步长4 B，按原低位基址得0x172A2018。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DE4C | work/compress_pr_app.bin 0xE31F78
+B2BIT-1036,WNR编号和名称,限定,[7] WNR_RAM_SLP 字段步长4 B，按原低位基址得0x172A201C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DE7E | work/compress_pr_app.bin 0xE31F78
+B2BIT-1037,WNR编号和名称,限定,[8] WNR_RAM_CE 字段步长4 B，按原低位基址得0x172A2020。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DEB0 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1038,WNR编号和名称,限定,[9] WNR_CLK_MASK_OFF_SW 字段步长4 B，按原低位基址得0x172A2024。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DEE2 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1039,WNR编号和名称,限定,[10] WNR_VAL_H_START_END 字段步长4 B，按原低位基址得0x172A2028。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DF14 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1040,WNR编号和名称,限定,[11] WNR_VAL_V_START_END 字段步长4 B，按原低位基址得0x172A202C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DF46 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1041,WNR编号和名称,限定,[12] WNR_PATH_SW 字段步长4 B，按原低位基址得0x172A2030。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18DF78 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1042,WNR编号和名称,限定,[16] WNR_OUT 字段步长4 B，按原低位基址得0x172A2040。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E040 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1043,WNR编号和名称,限定,[17] WNR_LVL_SW 字段步长4 B，按原低位基址得0x172A2044。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E072 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1044,WNR编号和名称,限定,[18] WNR_CHDNSW 字段步长4 B，按原低位基址得0x172A2048。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E0A4 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1045,WNR编号和名称,限定,[19] WNR_CHTH_STP_LVL1 字段步长4 B，按原低位基址得0x172A204C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E0D6 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1046,WNR编号和名称,限定,[20] WNR_CHTH_STP_LVL2 字段步长4 B，按原低位基址得0x172A2050。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E108 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1047,WNR编号和名称,限定,[21] WNR_CHTH_STP_LVL3 字段步长4 B，按原低位基址得0x172A2054。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E13A | work/compress_pr_app.bin 0xE31F78
+B2BIT-1048,WNR编号和名称,限定,[22] WNR_CHTH_STP_LVL4 字段步长4 B，按原低位基址得0x172A2058。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E16C | work/compress_pr_app.bin 0xE31F78
+B2BIT-1049,WNR编号和名称,限定,[23] WNR_CHTH_STP_LVL5 字段步长4 B，按原低位基址得0x172A205C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E19E | work/compress_pr_app.bin 0xE31F78
+B2BIT-1050,WNR编号和名称,限定,[24] WNR_CHTH_STP_LVL6 字段步长4 B，按原低位基址得0x172A2060。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E1D0 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1051,WNR编号和名称,限定,[25] WNR_CORE_MODE_SEL 字段步长4 B，按原低位基址得0x172A2064。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E202 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1052,WNR编号和名称,限定,[26] WNR_LDP_DIVSEL 字段步长4 B，按原低位基址得0x172A2068。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E234 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1053,WNR编号和名称,限定,[27] WNR_LDP_GAIN0_3 字段步长4 B，按原低位基址得0x172A206C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E266 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1054,WNR编号和名称,限定,[28] WNR_LDP_GAIN4_7 字段步长4 B，按原低位基址得0x172A2070。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E298 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1055,WNR编号和名称,限定,[29] WNR_LDP_GAIN8_11 字段步长4 B，按原低位基址得0x172A2074。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E2CA | work/compress_pr_app.bin 0xE31F78
+B2BIT-1056,WNR编号和名称,限定,[30] WNR_LDP_GAIN12_15 字段步长4 B，按原低位基址得0x172A2078。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E2FC | work/compress_pr_app.bin 0xE31F78
+B2BIT-1057,WNR编号和名称,限定,[31] WNR_LDP_GAIN16 字段步长4 B，按原低位基址得0x172A207C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E32E | work/compress_pr_app.bin 0xE31F78
+B2BIT-1058,WNR编号和名称,限定,[32] WNR_CORE_LVL12_G 字段步长4 B，按原低位基址得0x172A2080。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E360 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1059,WNR编号和名称,限定,[33] WNR_CORE_LVL34_G 字段步长4 B，按原低位基址得0x172A2084。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E392 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1060,WNR编号和名称,限定,[34] WNR_CORE_LVL56_G 字段步长4 B，按原低位基址得0x172A2088。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E3C4 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1061,WNR编号和名称,限定,[35] WNR_CORE_LVL12_R 字段步长4 B，按原低位基址得0x172A208C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E3F6 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1062,WNR编号和名称,限定,[36] WNR_CORE_LVL34_R 字段步长4 B，按原低位基址得0x172A2090。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E428 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1063,WNR编号和名称,限定,[37] WNR_CORE_LVL56_R 字段步长4 B，按原低位基址得0x172A2094。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E45A | work/compress_pr_app.bin 0xE31F78
+B2BIT-1064,WNR编号和名称,限定,[38] WNR_CORE_LVL12_B 字段步长4 B，按原低位基址得0x172A2098。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E48C | work/compress_pr_app.bin 0xE31F78
+B2BIT-1065,WNR编号和名称,限定,[39] WNR_CORE_LVL34_B 字段步长4 B，按原低位基址得0x172A209C。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E4BE | work/compress_pr_app.bin 0xE31F78
+B2BIT-1066,WNR编号和名称,限定,[40] WNR_CORE_LVL56_B 字段步长4 B，按原低位基址得0x172A20A0。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E4F0 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1067,WNR编号和名称,限定,[41] WNR_CORE_GAIN_G 字段步长4 B，按原低位基址得0x172A20A4。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E522 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1068,WNR编号和名称,限定,[42] WNR_CORE_GAIN_R 字段步长4 B，按原低位基址得0x172A20A8。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E554 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1069,WNR编号和名称,限定,[43] WNR_CORE_GAIN_B 字段步长4 B，按原低位基址得0x172A20AC。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E586 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1070,WNR编号和名称,限定,[44] WNR_CNT_TH_LVL23_G 字段步长4 B，按原低位基址得0x172A20B0。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E5B8 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1071,WNR编号和名称,限定,[45] WNR_CNT_TH_SEL_LVL4_G 字段步长4 B，按原低位基址得0x172A20B4。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E5EA | work/compress_pr_app.bin 0xE31F78
+B2BIT-1072,WNR编号和名称,限定,[46] WNR_CNT_TH_LVL56_G 字段步长4 B，按原低位基址得0x172A20B8。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E61C | work/compress_pr_app.bin 0xE31F78
+B2BIT-1073,WNR编号和名称,限定,[47] WNR_CNT_TH_LVL23_R 字段步长4 B，按原低位基址得0x172A20BC。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E64E | work/compress_pr_app.bin 0xE31F78
+B2BIT-1074,WNR编号和名称,限定,[48] WNR_CNT_TH_SEL_LVL4_R 字段步长4 B，按原低位基址得0x172A20C0。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E680 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1075,WNR编号和名称,限定,[49] WNR_CNT_TH_LVL56_R 字段步长4 B，按原低位基址得0x172A20C4。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E6B2 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1076,WNR编号和名称,限定,[50] WNR_CNT_TH_LVL23_B 字段步长4 B，按原低位基址得0x172A20C8。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E6E4 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1077,WNR编号和名称,限定,[51] WNR_CNT_TH_SEL_LVL4_B 字段步长4 B，按原低位基址得0x172A20CC。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E716 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1078,WNR编号和名称,限定,[52] WNR_CNT_TH_LVL56_B 字段步长4 B，按原低位基址得0x172A20D0。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E748 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1079,WNR编号和名称,限定,[53] WNR_EDGE_TH_G 字段步长4 B，按原低位基址得0x172A20D4。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E77A | work/compress_pr_app.bin 0xE31F78
+B2BIT-1080,WNR编号和名称,限定,[54] WNR_NORIKAE_TH_G 字段步长4 B，按原低位基址得0x172A20D8。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E7AC | work/compress_pr_app.bin 0xE31F78
+B2BIT-1081,WNR编号和名称,限定,[55] WNR_EDGE_TH_R 字段步长4 B，按原低位基址得0x172A20DC。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E7DE | work/compress_pr_app.bin 0xE31F78
+B2BIT-1082,WNR编号和名称,限定,[56] WNR_NORIKAE_TH_R 字段步长4 B，按原低位基址得0x172A20E0。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E810 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1083,WNR编号和名称,限定,[57] WNR_EDGE_TH_B 字段步长4 B，按原低位基址得0x172A20E4。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E842 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1084,WNR编号和名称,限定,[58] WNR_NORIKAE_TH_B 字段步长4 B，按原低位基址得0x172A20E8。原register列只填基址，名称实际在RTOS,work/unpacked/rtos/rtos.bin 0x18E874 | work/compress_pr_app.bin 0xE31F78
+B2BIT-1086,B2B名字与类型,未决,FF 匹配34条，dword后缀0，首项IO_PRO.B2B[0].FF[0].FFTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE156A4
+B2BIT-1087,B2B名字与类型,未决,LGM 匹配105条，dword后缀0，首项IO_PRO.B2B[0].LGM.LGMTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE2EB70
+B2BIT-1088,B2B名字与类型,未决,MTX 匹配18条，dword后缀1，首项IO_PRO.B2B[0].MTX.MTXTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE31544
+B2BIT-1089,B2B名字与类型,未决,FSHD 匹配43条，dword后缀0，首项IO_PRO.B2B[0].FSHD.FSHDTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE2CBB4
+B2BIT-1090,B2B名字与类型,未决,P2M 匹配64条，dword后缀8，首项IO_PRO.B2B[0].P2M[0].P2MTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE16644
+B2BIT-1091,B2B名字与类型,未决,chmap 匹配966条，dword后缀169，首项IO_PRO.B2B[0].B2BTOP.SR.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE14B50
+B2BIT-1092,B2B名字与类型,未决,PGAIN2R 匹配15条，dword后缀0，首项IO_PRO.B2B[0].PGAIN2R.PGAINTRG.word。打印跨度不能推断位域、物理用途和通道绑定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/unit0.csv | work/compress_pr_app.bin 0xE2E404
+CEC-0001,原区间反汇编与伪代码,限定,0xA61C60 原跨度10336 B，起点stp，直接BL编码99处，伪代码722行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA61C60 | work/check443_1215/native/app/0xA61C60.c
+CEC-0002,原区间反汇编与伪代码,限定,0xA61C60 原跨度10336 B，起点stp，直接BL编码99处，伪代码722行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA61C60 | work/check443_1215/native/app/0xA61C60.c
+CEC-0003,原区间反汇编与伪代码,限定,0xA61C60 原跨度10336 B，起点stp，直接BL编码99处，伪代码722行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA61C60 | work/check443_1215/native/app/0xA61C60.c
+CEC-0004,原区间反汇编与伪代码,限定,0xA65CA0 原跨度1632 B，起点stp，直接BL编码16处，伪代码251行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA65CA0 | work/check443_1215/native/app/0xA65CA0.c
+CEC-0005,原区间反汇编与伪代码,限定,0xA65CA0 原跨度1632 B，起点stp，直接BL编码16处，伪代码251行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA65CA0 | work/check443_1215/native/app/0xA65CA0.c
+CEC-0006,原区间反汇编与伪代码,限定,0xA65CA0 原跨度1632 B，起点stp，直接BL编码16处，伪代码251行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA65CA0 | work/check443_1215/native/app/0xA65CA0.c
+CEC-0007,原区间反汇编与伪代码,限定,0xA67D80 原跨度3296 B，起点stp，直接BL编码34处，伪代码386行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA67D80 | work/check443_1215/native/app/0xA67D80.c
+CEC-0008,原区间反汇编与伪代码,限定,0xA67D80 原跨度3296 B，起点stp，直接BL编码34处，伪代码386行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA67D80 | work/check443_1215/native/app/0xA67D80.c
+CEC-0009,原区间反汇编与伪代码,限定,0xA67D80 原跨度3296 B，起点stp，直接BL编码34处，伪代码386行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA67D80 | work/check443_1215/native/app/0xA67D80.c
+CEC-0010,原区间反汇编与伪代码,限定,0xA68A60 原跨度752 B，起点sub，直接BL编码6处，伪代码62行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA68A60 | work/check443_1215/native/app/0xA68A60.c
+CEC-0011,原区间反汇编与伪代码,限定,0xA68A60 原跨度752 B，起点sub，直接BL编码6处，伪代码62行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA68A60 | work/check443_1215/native/app/0xA68A60.c
+CEC-0012,原区间反汇编与伪代码,限定,0xA69790 原跨度13056 B，起点sub，直接BL编码139处，伪代码1568行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA69790 | work/check443_1215/native/app/0xA69790.c
+CEC-0013,原区间反汇编与伪代码,限定,0xA69790 原跨度13056 B，起点sub，直接BL编码139处，伪代码1568行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA69790 | work/check443_1215/native/app/0xA69790.c
+CEC-0014,原区间反汇编与伪代码,限定,0xA69790 原跨度13056 B，起点sub，直接BL编码139处，伪代码1568行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA69790 | work/check443_1215/native/app/0xA69790.c
+CEC-0015,原区间反汇编与伪代码,限定,0xA6CA90 原跨度8464 B，起点stp，直接BL编码102处，伪代码1032行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA6CA90 | work/check443_1215/native/app/0xA6CA90.c
+CEC-0016,原区间反汇编与伪代码,限定,0xA6CA90 原跨度8464 B，起点stp，直接BL编码102处，伪代码1032行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA6CA90 | work/check443_1215/native/app/0xA6CA90.c
+CEC-0017,原区间反汇编与伪代码,限定,0xA6CA90 原跨度8464 B，起点stp，直接BL编码102处，伪代码1032行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA6CA90 | work/check443_1215/native/app/0xA6CA90.c
+CEC-0018,原区间反汇编与伪代码,限定,0xA6EBA0 原跨度11536 B，起点sub，直接BL编码146处，伪代码38行。范围可能含池，参数含义另核,work/compress_pr_app.bin 0xA6EBA0 | work/check443_1215/native/app/0xA6EBA0.c
+CEC-0019,原证据代码点,限定,"0x9C5BC0 mov w0, w26，0x9C606C mov w0, w26，0x9C5BC4 bl #0xa6eba0。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0x9C5BC0
+CEC-0020,原证据代码点,限定,0xA6F3B0 bl #0xa61c60，0xA6F374 bl #0xa644c0，0xA6F6AC bl #0xa65ca0。仅核所列访问，结构含义需逐分支确认,work/compress_pr_app.bin 0xA6F3B0
+CEC-0021,原证据代码点,限定,"0xA68C70 bl #0xa67d80，0xA67D80 stp x19, x20, [sp, #-0x90]!，0x9D9A50 stp x19, x30, [sp, #-0x10]!。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA68C70
+CEC-0022,原证据代码点,限定,"0xA71E28 ldrsh x1, [x0]，0xA71E40 bl #0xa6ca90，0xA72004 ldrsh x1, [x1, #2]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA71E28
+CEC-0023,原证据代码点,限定,0xA633B8 b #0xfffffffffec39898，0xA6C548 b #0xfffffffffec42a28，0xA6EA68 b #0xfffffffffec44f48。仅核所列访问，结构含义需逐分支确认,work/compress_pr_app.bin 0xA633B8
+CEC-0024,原证据代码点,限定,"0xA6F318 ldrsh w4, [x9, #4]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA6F318
+CEC-0025,原证据代码点,限定,"0xA61CA8 ldr w25, [x0, #8]，0xA6EBD8 ldr w19, [x0, #8]，0xA697E4 ldrb w23, [x19, #8]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA61CA8
+CEC-0026,原证据代码点,限定,"0xA61EFC ldr x1, [x20, #0x28]，0xA65D8C ldr x0, [x19, #0x28]，0xA67DB8 ldr x21, [x19, #0x28]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA61EFC
+CEC-0027,原证据代码点,限定,"0xA68AAC ldrh w2, [x19, #0x48]，0xA68AB0 cmp w2, w0。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA68AAC
+CEC-0028,原证据代码点,限定,"0xA68A98 ldrh w0, [x19, #0x50]，0xA6F3D8 ldrh w0, [x19, #0x50]，0xA69884 ldrh w0, [x19, #0x50]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA68A98
+CEC-0029,原证据代码点,限定,"0xA67DE0 ldr w1, [x0, #0x7c]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA67DE0
+CEC-0030,原证据代码点,限定,"0xA61CB0 ldrb w2, [x0, #0x124]，0xA61CB4 cmp w2, #2，0xA66010 strb w1, [x19, #0x124]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA61CB0
+CEC-0031,原证据代码点,限定,"0xA6F38C ldr w1, [x0, #0x134]，0xA6F390 ldr w0, [x0, #0x130]，0xA6F350 ldr w1, [x9, #0x130]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA6F38C
+CEC-0032,原证据代码点,限定,"0xA6603C strb wzr, [x0, #0x139]，0xA66160 strb w26, [x0, #0x139]，0xA67FD4 strb w1, [x0, #0x139]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA6603C
+CEC-0033,原证据代码点,限定,"0xA61CA8 ldr w25, [x0, #8]，0xA697E4 ldrb w23, [x19, #8]，0xA6EBD8 ldr w19, [x0, #8]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA61CA8
+CEC-0034,原证据代码点,限定,"0xA661AC strb w0, [x1, #0x264]，0xA66178 str wzr, [x19, #0x274]，0xA661C4 strb w26, [x23, #0x279]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA661AC
+CEC-0035,原证据代码点,限定,"0xA68AA0 ldrsh w0, [x0, #0x2b0]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA68AA0
+CEC-0036,原证据代码点,限定,"0xA66790 stp x19, x20, [sp, #-0xa0]!。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA66790
+CEC-0037,原证据代码点,限定,"0xA61CA8 ldr w25, [x0, #8]，0xA697E4 ldrb w23, [x19, #8]，0xA6EBD8 ldr w19, [x0, #8]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA61CA8
+CEC-0038,原证据代码点,限定,"0xA680EC strb w0, [x21, #0x198]，0xA680F4 strb w0, [x21, #0x199]，0xA68100 stp x2, x3, [x21, #0x1a0]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA680EC
+CEC-0039,原证据代码点,限定,"0xA6E75C ldr x1, [x19, #0x1f0]，0xA6E88C ldr x1, [x19, #0x1f8]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA6E75C
+CEC-0040,原证据代码点,未决,"0xA6AB54 strh w0, [sp, #0x1ce]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA6AB54
+CEC-0041,原证据代码点,限定,"0x900000 add w1, w1, #1，0xAC0000 adrp x0, #0xac0000，0x801C10 stp x19, x20, [sp, #-0xa0]!。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0x900000
+CEC-0042,原证据代码点,限定,"0xA61CA8 ldr w25, [x0, #8]，0xA697E4 ldrb w23, [x19, #8]，0xA6EBD8 ldr w19, [x0, #8]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA61CA8
+CEC-0043,原证据代码点,限定,"0xA681B8 ldr x1, [x26, #0xa10]，0xA681BC strb wzr, [x1]，0xA68240 ldr x1, [x26, #0xa10]。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA681B8
+CEC-0044,原证据代码点,限定,"0xA68A08 b #0xfffffffff9668a08，0xA68198 lsl x27, x19, #0x13，0xA681A0 add x0, x0, #8, lsl #12。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA68A08
+CEC-0045,原证据代码点,限定,"0xA68A7C ldr x21, [x0, #0xcf0]，0xA68CF0 b #0xfffffffffd600c70，0xA68A90 mov x22, #0x2e0。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA68A7C
+CEC-0046,原证据代码点,限定,"0xA67D80 stp x19, x20, [sp, #-0x90]!，0xA6CA90 stp x19, x20, [sp, #-0x90]!，0xA68A60 sub sp, sp, #0x50。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA67D80
+CEC-0047,原证据代码点,限定,"0xA6ECA4 adrp x0, #0xa71000，0xA6ECAC ldrh w0, [x0, w21, uxtw #1]，0xA6ECB4 add x0, x1, w0, sxth #2。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0xA6ECA4
+CEC-0048,分支与近端调用,限定,ID0→0xA6F6A4 近端0xa65ca0。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0049,分支与近端调用,限定,ID1→0xA6F4E8 近端0x184c 0xa66790 0xa664d0 0x8dc 0xa66ce0。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0050,分支与近端调用,限定,ID2→0xA6ED60 近端未见BL，ID4→0xA6ED60 近端未见BL，ID9→0xA6ED60 近端未见BL，ID10→0xA6ED60 近端未见BL。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0051,分支与近端调用,限定,ID3→0xA6F4D4 近端0xa664d0。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0052,分支与近端调用,限定,ID5→0xA6F440 近端0xa66300。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0053,分支与近端调用,限定,ID6→0xA6F380 近端0xa61c60 0xa69790 0x9df610 0x8dc。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0054,分支与近端调用,限定,ID7→0xA6F344 近端0xa644c0。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0055,分支与近端调用,限定,ID8→0xA6F2DC 近端0x8dc。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0056,分支与近端调用,限定,ID11→0xA6F6CC 近端0xa66ff0。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0057,分支与近端调用,限定,ID12→0xA6F6B8 近端0x9d5a20。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0058,分支与近端调用,限定,ID13→0xA6F8B4 近端0xa68a60。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0059,分支与近端调用,限定,ID14→0xA6F7E0 近端0x184c 0xa68d50 0x172c 0x8dc。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0060,分支与近端调用,限定,ID15→0xA6F23C 近端0x184c 0xa67320 0x172c。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0061,分支与近端调用,限定,ID16→0xA6F218 近端0x9d5790 0x9d5790，ID17→0xA6F074 近端0x9d5790。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0062,分支与近端调用,限定,ID18→0xA6F060 近端0x9d5870，ID24→0xA6EECC 近端0x9d5480，ID25→0xA6EE40 近端0x9d5480。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0063,分支与近端调用,限定,ID19→0xA6F088 近端0xa68a60。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0064,分支与近端调用,限定,ID20→0xA6EF30 近端0x184c 0xa66ff0 0xa67320 0xa67710 0xa664d0 0xa68d50 0x9d5a20 0x172c 0x8dc。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0065,分支与近端调用,限定,ID21→0xA6F09C 近端0x10a4。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0066,分支与近端调用,限定,ID22→0xA6ECBC 近端0x8dc。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0067,分支与近端调用,限定,ID23→0xA6EF04 近端0x9d52b0。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0068,分支与近端调用,限定,ID26→0xA6ED68 近端0x67c 0x8dc，ID27→0xA6ED68 近端0x67c 0x8dc。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0069,分支与近端调用,限定,ID28→0xA6F6E0 近端0x184c 0x172c，ID35→0xA6F7CC 近端0xa65ca0。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0070,分支与近端调用,限定,ID29→0xA6EC78 近端未见BL，ID30→0xA6EC78 近端未见BL，ID31→0xA6EC78 近端未见BL，ID32→0xA6EC78 近端未见BL，ID33→0xA6EC78 近端未见BL，ID34→0xA6EC78 近端未见BL。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0071,分支与近端调用,限定,ID36→0xA6F450 近端0x8dc。共享尾与间接路径未展开,work/compress_pr_app.bin 0x20F1370
+CEC-0072,原证据代码点,限定,"0x9C5A10 sub sp, sp, #0x80，0x9C5DB0 sub sp, sp, #0xa0，0x9C5BC0 mov w0, w26。仅核所列访问，结构含义需逐分支确认",work/compress_pr_app.bin 0x9C5A10
+CEC-0073,七段算术,差异,按原七段长度求和=0xBFB0，49072 B，含池,work/compress_pr_app.bin 0xA61C60..0xA718B0
+CERG-0001,命名范围,限定,全镜像ce_imgpipe_字面出现854处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CERG-0002,命名范围,限定,全镜像ce_imgpipe_字面出现854处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CERG-0003,命名范围,限定,全镜像ce_imgpipe_字面出现854处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CERG-0004,命名范围,差异,全镜像iefw_字面出现81处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CERG-0005,命名范围,限定,全镜像ce_imgpipe_字面出现854处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CERG-0006,函数或调用点复读,限定,file 0xA6EBA0，首条sub，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA6EBA0
+CERG-0007,两级分派,限定,模块13字节项48/60，0x9C5BC4与0x9C6070均调用0xA6EBA0。37槽中6项同指向0xA6EC78,work/compress_pr_app.bin 0x20D9974 / 0x20D998C / 0x20F1370
+CERG-0008,两级分派,限定,模块13字节项48/60，0x9C5BC4与0x9C6070均调用0xA6EBA0。37槽中6项同指向0xA6EC78,work/compress_pr_app.bin 0x20D9974 / 0x20D998C / 0x20F1370
+CERG-0009,两级分派,限定,模块13字节项48/60，0x9C5BC4与0x9C6070均调用0xA6EBA0。37槽中6项同指向0xA6EC78,work/compress_pr_app.bin 0x20D9974 / 0x20D998C / 0x20F1370
+CERG-0010,两级分派,限定,模块13字节项48/60，0x9C5BC4与0x9C6070均调用0xA6EBA0。37槽中6项同指向0xA6EC78,work/compress_pr_app.bin 0x20D9974 / 0x20D998C / 0x20F1370
+CERG-0011,两级分派,限定,模块13字节项48/60，0x9C5BC4与0x9C6070均调用0xA6EBA0。37槽中6项同指向0xA6EC78,work/compress_pr_app.bin 0x20D9974 / 0x20D998C / 0x20F1370
+CERG-0012,有符号消息跳表,吻合,ID0 s16=634，0xA6ECBC+4×634→0xA6F6A4。近端直接调用['0xa65ca0']，只核目标,work/compress_pr_app.bin 0x20F1370
+CERG-0013,有符号消息跳表,吻合,"ID1 s16=523，0xA6ECBC+4×523→0xA6F4E8。近端直接调用['0x184c', '0xa66790', '0xa664d0', '0x8dc', '0xa66ce0']，只核目标",work/compress_pr_app.bin 0x20F1372
+CERG-0014,有符号消息跳表,吻合,ID2 s16=41，0xA6ECBC+4×41→0xA6ED60。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F1374
+CERG-0015,有符号消息跳表,吻合,ID3 s16=518，0xA6ECBC+4×518→0xA6F4D4。近端直接调用['0xa664d0']，只核目标,work/compress_pr_app.bin 0x20F1376
+CERG-0016,有符号消息跳表,吻合,ID4 s16=41，0xA6ECBC+4×41→0xA6ED60。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F1378
+CERG-0017,有符号消息跳表,吻合,ID5 s16=481，0xA6ECBC+4×481→0xA6F440。近端直接调用['0xa66300']，只核目标,work/compress_pr_app.bin 0x20F137A
+CERG-0018,有符号消息跳表,吻合,"ID6 s16=433，0xA6ECBC+4×433→0xA6F380。近端直接调用['0xa61c60', '0xa69790', '0x9df610', '0x8dc']，只核目标",work/compress_pr_app.bin 0x20F137C
+CERG-0019,有符号消息跳表,吻合,ID7 s16=418，0xA6ECBC+4×418→0xA6F344。近端直接调用['0xa644c0']，只核目标,work/compress_pr_app.bin 0x20F137E
+CERG-0020,有符号消息跳表,吻合,ID8 s16=392，0xA6ECBC+4×392→0xA6F2DC。近端直接调用['0x8dc']，只核目标,work/compress_pr_app.bin 0x20F1380
+CERG-0021,有符号消息跳表,吻合,ID9 s16=41，0xA6ECBC+4×41→0xA6ED60。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F1382
+CERG-0022,有符号消息跳表,吻合,ID10 s16=41，0xA6ECBC+4×41→0xA6ED60。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F1384
+CERG-0023,有符号消息跳表,吻合,ID11 s16=644，0xA6ECBC+4×644→0xA6F6CC。近端直接调用['0xa66ff0']，只核目标,work/compress_pr_app.bin 0x20F1386
+CERG-0024,有符号消息跳表,吻合,ID12 s16=639，0xA6ECBC+4×639→0xA6F6B8。近端直接调用['0x9d5a20']，只核目标,work/compress_pr_app.bin 0x20F1388
+CERG-0025,有符号消息跳表,吻合,ID13 s16=766，0xA6ECBC+4×766→0xA6F8B4。近端直接调用['0xa68a60']，只核目标,work/compress_pr_app.bin 0x20F138A
+CERG-0026,有符号消息跳表,吻合,"ID14 s16=713，0xA6ECBC+4×713→0xA6F7E0。近端直接调用['0x184c', '0xa68d50', '0x172c', '0x8dc']，只核目标",work/compress_pr_app.bin 0x20F138C
+CERG-0027,有符号消息跳表,吻合,"ID15 s16=352，0xA6ECBC+4×352→0xA6F23C。近端直接调用['0x184c', '0xa67320', '0x172c']，只核目标",work/compress_pr_app.bin 0x20F138E
+CERG-0028,有符号消息跳表,吻合,"ID16 s16=343，0xA6ECBC+4×343→0xA6F218。近端直接调用['0x9d5790', '0x9d5790']，只核目标",work/compress_pr_app.bin 0x20F1390
+CERG-0029,有符号消息跳表,吻合,ID17 s16=238，0xA6ECBC+4×238→0xA6F074。近端直接调用['0x9d5790']，只核目标,work/compress_pr_app.bin 0x20F1392
+CERG-0030,有符号消息跳表,吻合,ID18 s16=233，0xA6ECBC+4×233→0xA6F060。近端直接调用['0x9d5870']，只核目标,work/compress_pr_app.bin 0x20F1394
+CERG-0031,有符号消息跳表,吻合,ID19 s16=243，0xA6ECBC+4×243→0xA6F088。近端直接调用['0xa68a60']，只核目标,work/compress_pr_app.bin 0x20F1396
+CERG-0032,有符号消息跳表,吻合,"ID20 s16=157，0xA6ECBC+4×157→0xA6EF30。近端直接调用['0x184c', '0xa66ff0', '0xa67320', '0xa67710', '0xa664d0', '0xa68d50', '0x9d5a20', '0x172c', '0x8dc']，只核目标",work/compress_pr_app.bin 0x20F1398
+CERG-0033,有符号消息跳表,吻合,ID21 s16=248，0xA6ECBC+4×248→0xA6F09C。近端直接调用['0x10a4']，只核目标,work/compress_pr_app.bin 0x20F139A
+CERG-0034,有符号消息跳表,吻合,ID22 s16=0，0xA6ECBC+4×0→0xA6ECBC。近端直接调用['0x8dc']，只核目标,work/compress_pr_app.bin 0x20F139C
+CERG-0035,有符号消息跳表,吻合,ID23 s16=146，0xA6ECBC+4×146→0xA6EF04。近端直接调用['0x9d52b0']，只核目标,work/compress_pr_app.bin 0x20F139E
+CERG-0036,有符号消息跳表,吻合,ID24 s16=132，0xA6ECBC+4×132→0xA6EECC。近端直接调用['0x9d5480']，只核目标,work/compress_pr_app.bin 0x20F13A0
+CERG-0037,有符号消息跳表,吻合,ID25 s16=97，0xA6ECBC+4×97→0xA6EE40。近端直接调用['0x9d5480']，只核目标,work/compress_pr_app.bin 0x20F13A2
+CERG-0038,有符号消息跳表,吻合,"ID26 s16=43，0xA6ECBC+4×43→0xA6ED68。近端直接调用['0x67c', '0x8dc']，只核目标",work/compress_pr_app.bin 0x20F13A4
+CERG-0039,有符号消息跳表,吻合,"ID27 s16=43，0xA6ECBC+4×43→0xA6ED68。近端直接调用['0x67c', '0x8dc']，只核目标",work/compress_pr_app.bin 0x20F13A6
+CERG-0040,有符号消息跳表,吻合,"ID28 s16=649，0xA6ECBC+4×649→0xA6F6E0。近端直接调用['0x184c', '0x172c']，只核目标",work/compress_pr_app.bin 0x20F13A8
+CERG-0041,有符号消息跳表,吻合,ID29 s16=-17，0xA6ECBC+4×-17→0xA6EC78。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F13AA
+CERG-0042,有符号消息跳表,吻合,ID30 s16=-17，0xA6ECBC+4×-17→0xA6EC78。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F13AC
+CERG-0043,有符号消息跳表,吻合,ID31 s16=-17，0xA6ECBC+4×-17→0xA6EC78。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F13AE
+CERG-0044,有符号消息跳表,吻合,ID32 s16=-17，0xA6ECBC+4×-17→0xA6EC78。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F13B0
+CERG-0045,有符号消息跳表,吻合,ID33 s16=-17，0xA6ECBC+4×-17→0xA6EC78。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F13B2
+CERG-0046,有符号消息跳表,吻合,ID34 s16=-17，0xA6ECBC+4×-17→0xA6EC78。近端直接调用[]，只核目标,work/compress_pr_app.bin 0x20F13B4
+CERG-0047,有符号消息跳表,吻合,ID35 s16=708，0xA6ECBC+4×708→0xA6F7CC。近端直接调用['0xa65ca0']，只核目标,work/compress_pr_app.bin 0x20F13B6
+CERG-0048,有符号消息跳表,吻合,ID36 s16=485，0xA6ECBC+4×485→0xA6F450。近端直接调用['0x8dc']，只核目标,work/compress_pr_app.bin 0x20F13B8
+CERG-0049,函数或调用点复读,限定,file 0xA6F2DC，首条adrp，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA6F2DC
+CERG-0050,函数或调用点复读,限定,file 0xA6F380，首条ldr，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA6F380
+CERG-0051,函数或调用点复读,限定,file 0xA67D80，首条stp，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA67D80
+CERG-0052,函数或调用点复读,限定,file 0xA61C60，首条stp，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA61C60
+CERG-0053,函数或调用点复读,限定,file 0xA644C0，首条stp，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA644C0
+CERG-0054,函数或调用点复读,限定,file 0xA65CA0，首条stp，通知区内直接调用此址2处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA65CA0
+CERG-0055,函数或调用点复读,限定,file 0xA66300，首条stp，通知区内直接调用此址2处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA66300
+CERG-0056,函数或调用点复读,限定,file 0xA664D0，首条stp，通知区内直接调用此址3处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA664D0
+CERG-0057,函数或调用点复读,限定,file 0xA66790，首条stp，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA66790
+CERG-0058,函数或调用点复读,限定,file 0xA66CE0，首条sub，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA66CE0
+CERG-0059,函数或调用点复读,限定,file 0xA66FF0，首条stp，通知区内直接调用此址2处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA66FF0
+CERG-0060,函数或调用点复读,限定,file 0xA67320，首条stp，通知区内直接调用此址2处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA67320
+CERG-0061,函数或调用点复读,限定,file 0xA67710，首条sub，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA67710
+CERG-0062,函数或调用点复读,限定,file 0xA68A60，首条sub，通知区内直接调用此址2处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA68A60
+CERG-0063,函数或调用点复读,限定,file 0xA68D50，首条stp，通知区内直接调用此址2处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA68D50
+CERG-0064,函数或调用点复读,限定,file 0xA68EB0，首条stp，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA68EB0
+CERG-0065,函数或调用点复读,限定,file 0xA69010，首条stp，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA69010
+CERG-0066,函数或调用点复读,限定,file 0xA69790，首条sub，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA69790
+CERG-0067,函数或调用点复读,限定,file 0xA6CA90，首条stp，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA6CA90
+CERG-0068,函数或调用点复读,限定,file 0xA72570，首条sub，通知区内直接调用此址0处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA72570
+CERG-0069,函数或调用点复读,限定,file 0x9DF610，首条and，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0x9DF610
+CERG-0070,函数或调用点复读,限定,file 0xA61C60，首条stp，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA61C60
+CERG-0071,函数或调用点复读,限定,file 0xA69790，首条sub，通知区内直接调用此址1处。内联标签不充当独立入口,work/compress_pr_app.bin 0xA69790
+CERG-0072,命名范围,限定,全镜像ce_imgpipe_r2y_字面出现50处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CERG-0073,命名范围,限定,全镜像ce_imgpipe_r2y_字面出现50处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CERG-0074,命名范围,限定,全镜像ce_imgpipe_r2y_字面出现50处，单凭字符串无法确认注册方式,work/compress_pr_app.bin
+CNRI-0001,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0004,原证据代码点,限定,"0x1072D60 cbz x0, #0x1073b18，0x1073B14 ret，0x1072EF0 str w2, [x1, #0x414]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D60
+CNRI-0005,原证据代码点,限定,"0x107379C ldrsh w2, [x2, #0x1a0]，0x1072EF0 str w2, [x1, #0x414]，0x1072D60 cbz x0, #0x1073b18。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x107379C
+CNRI-0006,原证据代码点,限定,"0x1072D60 cbz x0, #0x1073b18。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D60
+CNRI-0007,原证据代码点,限定,"0x1073B10 mov w0, #0，0x1073B14 ret，0x1073B18 adrp x0, #0x1073000。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1073B10
+CNRI-0008,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0009,原证据代码点,限定,"0x1073AF0 adrp x1, #0x1073000，0x1073B0C str w1, [x0]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1073AF0
+CNRI-0010,原证据代码点,限定,"0x1072D70 adrp x1, #0x1073000，0x1073000 bfxil w2, w3, #0, #5，0x1072D74 ldr x1, [x1, #0xb78]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D70
+CNRI-0011,原证据代码点,限定,"0x1072D78 str w2, [x1, #0x10]，0x1073AEC str w2, [x1, #0x7bc]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D78
+CNRI-0012,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0013,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0014,原证据代码点,限定,"0xA281FC bl #0x1072d60，0x1072D60 cbz x0, #0x1073b18。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0xA281FC
+CNRI-0015,原证据代码点,限定,"0xA28A98 .byte 0x80, 0xea, 0xb1, 0x1e，0xA28AA0 .byte 0x40, 0xee, 0xb1, 0x1e，0xA28AE8 .byte 0x00, 0xeb, 0xb1, 0x1e。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0xA28A98
+CNRI-0016,原证据代码点,限定,"0xA281A8 ldr x0, [x1, #0xa90]，0xA281F8 str w1, [x0, #0x100]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0xA281A8
+CNRI-0017,原证据代码点,限定,"0xA281E8 adrp x1, #0xa28000，0xA281F0 str x1, [x0, #0xf8]，0xA28AB8 .byte 0xe0, 0xf8, 0x45, 0x1d。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0xA281E8
+CNRI-0018,原证据代码点,限定,"0xA281F4 and w1, w23, #0xffff，0xA281F8 str w1, [x0, #0x100]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0xA281F4
+CNRI-0019,原证据代码点,限定,"0x1072D60 cbz x0, #0x1073b18，0x1073B14 ret，0xA28000 cbz w0, #0xa28534。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D60
+CNRI-0020,原证据代码点,限定,"0x1072D70 adrp x1, #0x1073000，0x1072D78 str w2, [x1, #0x10]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D70
+CNRI-0021,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0022,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0023,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0024,原证据代码点,限定,"0x1073BA4 adrp x22, #0x1073000，0x1073D04 adrp x1, #0x1073000，0x1073DE4 adrp x0, #0x1073000。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1073BA4
+CNRI-0025,原证据代码点,限定,"0x1051000 bl #0x104c760，0x10519A8 adrp x0, #0x1051000，0x10519AC ldr x0, [x0, #0xb28]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1051000
+CNRI-0026,原证据代码点,限定,"0x1051940 stp x19, x30, [sp, #-0x10]!，0x10519B0 add x0, x0, x19, lsl #12，0x10519B4 str w2, [x0, #0x1080]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1051940
+CNRI-0027,原证据代码点,限定,"0x10519B4 str w2, [x0, #0x1080]，0x1051AA4 str w2, [x0, #0x1014]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x10519B4
+CNRI-0028,原证据代码点,限定,"0x10529B0 .byte 0x50, 0x53, 0xc8, 0x1e，0x10529B8 .byte 0x90, 0x53, 0xc8, 0x1e，0x10529C0 b #0xfffffffffa0529c0。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x10529B0
+CNRI-0029,原证据代码点,限定,"0x1052AF0 .byte 0x18, 0x49, 0xc8, 0x1e。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1052AF0
+CNRI-0030,原证据代码点,限定,"0xA06EA8 bl #0x10563d0，0x10563D0 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0xA06EA8
+CNRI-0031,原证据代码点,限定,"0x1056420 ubfiz x19, x19, #0xc, #8，0x1056444 ret。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1056420
+CNRI-0032,原证据代码点,限定,0x1051B28 b #0xfffffffffa051b28，0x1051C90 b #0xfffffffffa051c90，0x10529C0 b #0xfffffffffa0529c0。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000,work/compress_pr_app.bin 0x1051B28
+CNRI-0033,原证据代码点,限定,"0x1051B18 .byte 0x68, 0x46, 0xc8, 0x1e，0x1052620 .byte 0xb8, 0x47, 0xc8, 0x1e，0x1052AF0 .byte 0x18, 0x49, 0xc8, 0x1e。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1051B18
+CNRI-0034,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0035,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0036,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0037,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0038,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0039,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0040,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0041,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0042,RTOS设备名与常量核对,限定,CNROFL名字4处，0x16400000精确u32命中4处。无直接字面量不能排除计算寻址,work/unpacked/rtos/rtos.bin
+CNRI-0043,原证据代码点,限定,"0x1072D60 cbz x0, #0x1073b18。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D60
+CNRI-0044,原证据代码点,未决,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0045,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x107379C ldrsh w2, [x2, #0x1a0]，0x1072D60 cbz x0, #0x1073b18。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0046,原证据代码点,限定,0x1051B28 b #0xfffffffffa051b28。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000,work/compress_pr_app.bin 0x1051B28
+CNRI-0047,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0048,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0049,原证据代码点,限定,"0x1072EF0 str w2, [x1, #0x414]，0x1051940 stp x19, x30, [sp, #-0x10]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072EF0
+CNRI-0050,原证据代码点,限定,"0x1072D60 cbz x0, #0x1073b18。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1072D60
+CNRI-0052,原证据代码点,限定,"0x803C24 b #0x801c10，0x801C10 stp x19, x20, [sp, #-0xa0]!，0x803A20 stp x19, x20, [sp, #-0x70]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x803C24
+CNRI-0053,原证据代码点,限定,"0x803A40 ldrb w0, [x0]，0x803A60 sub w0, w20, #8，0x803B24 cmp w0, #9。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x803A40
+CNRI-0054,原证据代码点,限定,"0x803A3C ldr w20, [x0, #0xab0]，0x803A6C mov w21, #0x9a00。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x803A3C
+CNRI-0055,原证据代码点,限定,"0x803FC8 adr x0, #0x7945c8，0x803FD8 b #0xfffffffffc0f1b28，0x803FE0 add w24, w4, #0x9da, lsl #12。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x803FC8
+CNRI-0056,原证据代码点,限定,"0x803B6C mov x2, #0xd100，0x803BF4 mov x3, #0x8ff8，0x803BFC add x1, x2, x1。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x803B6C
+CNRI-0057,原证据代码点,限定,0x80408C bl #0x803a20，0x9914F4 bl #0x803a20，0x992554 bl #0x803a20。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000,work/compress_pr_app.bin 0x80408C
+CNRI-0058,原证据代码点,限定,"0x1052640 stp x19, x30, [sp, #-0x10]!，0x10529B0 .byte 0x50, 0x53, 0xc8, 0x1e，0x10529B8 .byte 0x90, 0x53, 0xc8, 0x1e。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1052640
+CNRI-0059,原证据代码点,限定,"0x105269C adrp x0, #0x1052000，0x1052000 strb wzr, [x4, #1]，0x10526A0 ldr x0, [x0, #0x9c0]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x105269C
+CNRI-0060,原证据代码点,限定,"0x10526A8 str w2, [x0, #0x1000]，0x105295C str w2, [x0, #0x11d4]。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x10526A8
+CNRI-0061,原证据代码点,限定,"0x1052640 stp x19, x30, [sp, #-0x10]!，0x801484 bl #0x1052640，0x8016AC bl #0x1052640。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1052640
+CNRI-0062,原证据代码点,限定,"0x8013A8 mov x19, x1，0x10531E0 stp x19, x30, [sp, #-0x20]!，0x1053550 stp x19, x30, [sp, #-0x20]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x8013A8
+CNRI-0063,原证据代码点,限定,"0x1052690 mov w2, #0，0x1052960 mov w0, #0。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x1052690
+CNRI-0064,原证据代码点,未决,"0x8013A0 stp x19, x20, [sp, #-0x50]!。HDR打包与CNR写者分开，CNR槽0x1051B28=0x16400000",work/compress_pr_app.bin 0x8013A0
+ELFB-0001,ELF构造器代码点,限定,"0x8114F0 stp x19, x20, [sp, #-0x110]!，0x811BA0 ret，0x812588 lsr w3, w0, #8，0x814424 b #0x812588。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0002,ELF构造器代码点,限定,"0x8114F0 stp x19, x20, [sp, #-0x110]!，0x811BA0 ret，0x812588 lsr w3, w0, #8，0x814424 b #0x812588。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0003,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0004,ELF构造器代码点,限定,"0x8115B4 add x20, x28, #0x900，0x811688 add x20, x28, #0x900。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0005,ELF构造器代码点,限定,"0x8115B4 add x20, x28, #0x900。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0006,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0007,ELF构造器代码点,限定,0x81159C bl #0x808b80。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0008,ELF构造器代码点,限定,"0x811594 add x1, x28, #0x318，0x811598 mov x0, #0，0x81159C bl #0x808b80，0x8115AC adrp x0, #0x814000。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0009,ELF构造器代码点,限定,"0x8115A4 ldr w0, [x21, #0xab4]，0x8115A8 tbz w0, #0xa, #0x811684，0x811684 strb wzr, [x19, #0x28]，0x811688 add x20, x28, #0x900。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0010,ELF构造器代码点,限定,"0x81154C ldr w1, [x0, #0xab4]，0x811550 tbz w1, #0xb, #0x811578，0x811578 strb wzr, [x19, #3]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0011,ELF构造器代码点,限定,"0x811580 ldr w0, [x21, #0xab4]，0x811584 tbnz w0, #0xc, #0x811808，0x811808 ldrh w0, [x21, #0x222]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0012,ELF构造器代码点,限定,"0x8119A8 tbnz w0, #0xf, #0x811bec，0x8119B8 tbnz w0, #0xf, #0x811c10，0x8119C4 tbnz w0, #0xf, #0x811c4c，0x8119D0 tbz w0, #0xf, #0x811ba4。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0013,ELF构造器代码点,限定,"0x8115AC adrp x0, #0x814000，0x8115B0 ldr d0, [x0, #0x668]，0x8115BC str d0, [x28, #0x900]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0014,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0015,ELF构造器代码点,限定,"0x8115C8 str w0, [x20, #8]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0016,ELF构造器代码点,限定,"0x8115C0 strh wzr, [x20, #0xe]，0x8115CC mov w0, #0x100，0x8115D0 strh w0, [x20, #0xc]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0017,ELF构造器代码点,限定,"0x8115C4 mvni v0.2s, #0，0x8115D4 str d0, [x28, #0x910]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0018,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0019,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0020,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0021,ELF构造器代码点,未决,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0022,ELF构造器代码点,限定,"0x8115D8 ldrb w0, [x21, #0xa8b]，0x8115DC str w0, [x20, #0x1c]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0023,ELF构造器代码点,限定,"0x8115E0 mov x0, #0xe3da，0x8115F0 str x0, [x28, #0x920]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0024,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0025,ELF构造器代码点,限定,"0x8115F4 mov x0, #0x19fc，0x811604 str x0, [x28, #0x928]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0026,ELF构造器代码点,限定,"0x811608 mov w0, #0xffff，0x81160C str w0, [x28, #0x930]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0027,ELF构造器代码点,限定,"0x811610 str wzr, [x20, #0x34]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0028,ELF构造器代码点,限定,"0x811614 ldrb w0, [x21, #0xa8c]，0x81161C movi v0.2s, #0，0x8117D4 movi v0.4h, #1, lsl #8。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0029,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0030,ELF构造器代码点,限定,"0x81162C str wzr, [x20, #0x40]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0031,ELF构造器代码点,限定,"0x811628 movi v0.4h, #0x10，0x811630 stur d0, [x0, #-0xbc]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0032,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0033,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0034,ELF构造器代码点,限定,"0x8114F0 stp x19, x20, [sp, #-0x110]!。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0035,ELF构造器代码点,限定,"0x811728 ubfx x0, x0, #2, #1，0x811C84 ubfx x0, x0, #2, #1，0x811CA4 ubfx x3, x0, #1, #0x10，0x812228 ubfx x0, x0, #2, #0x10。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0036,ELF构造器代码点,限定,"0x811728 ubfx x0, x0, #2, #1，0x811C84 ubfx x0, x0, #2, #1，0x811CA4 ubfx x3, x0, #1, #0x10，0x812228 ubfx x0, x0, #2, #0x10。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0037,ELF构造器代码点,限定,"0x811728 ubfx x0, x0, #2, #1，0x811C84 ubfx x0, x0, #2, #1，0x811CA4 ubfx x3, x0, #1, #0x10，0x812228 ubfx x0, x0, #2, #0x10。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0038,ELF构造器代码点,限定,"0x811728 ubfx x0, x0, #2, #1，0x811C84 ubfx x0, x0, #2, #1，0x811CA4 ubfx x3, x0, #1, #0x10，0x812228 ubfx x0, x0, #2, #0x10。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0039,ELF构造器代码点,限定,"0x811728 ubfx x0, x0, #2, #1，0x811C84 ubfx x0, x0, #2, #1，0x811CA4 ubfx x3, x0, #1, #0x10，0x812228 ubfx x0, x0, #2, #0x10。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0040,ELF构造器代码点,限定,"0x811560 adrp x5, #0x814000，0x811568 ldr x3, [x5, #0x468]，0x811FD0 ldr x0, [x5, #0x468]，0x8123CC ldr x0, [x5, #0x468]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0041,EEP首字段,限定,偏移0x11CE0，首u16=0。仅核原始字段，不推定映射,work/eeprom/eep_fix.bin 0x11CE0
+ELFB-0042,EEP首字段,限定,偏移0x125D0，首u16=3080。仅核原始字段，不推定映射,work/eeprom/eep_fix.bin 0x125D0
+ELFB-0043,EEP首字段,限定,偏移0xB5DE，首u16=15。仅核原始字段，不推定映射,work/eeprom/eep_fix.bin 0xB5DE
+ELFB-0044,EEP首字段,限定,偏移0x13EC0，首u16=11。仅核原始字段，不推定映射,work/eeprom/eep_fix.bin 0x13EC0
+ELFB-0045,EEP首字段,限定,偏移0x16DD6，首u16=1。仅核原始字段，不推定映射,work/eeprom/eep_fix.bin 0x16DD6
+ELFB-0046,EEP首字段,限定,偏移0x17982，首u16=64768。仅核原始字段，不推定映射,work/eeprom/eep_fix.bin 0x17982
+ELFB-0047,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0048,ELF构造器代码点,限定,"0x811820 add x20, x28, #0x768。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0049,ELF构造器代码点,限定,"0x81190C mov x0, x20，0x811910 bl #0x808b30。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0050,ELF构造器代码点,限定,"0x8118B4 mov x2, x20。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0051,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0052,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0053,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0054,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0055,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0056,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0057,ELF构造器代码点,限定,"0x811650 str w0, [x28, #0x12ec]，0x811664 str w0, [x28, #0x12e8]，0x812094 str w0, [x28, #0x12e8]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0058,ELF构造器代码点,限定,"0x811638 str xzr, [x28, #0x1c8]，0x81163C str w0, [x28, #0x1d0]，0x811644 ldr d0, [x0, #0x670]。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0059,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0060,ELF构造器代码点,限定,"0x811728 ubfx x0, x0, #2, #1，0x811C84 ubfx x0, x0, #2, #1，0x811CA4 ubfx x3, x0, #1, #0x10，0x812228 ubfx x0, x0, #2, #0x10。3022槽中bfi=0 ubfx=23，未推断算法位义",work/compress_pr_app.bin 0x8114F0..0x814428
+ELFB-0061,ELF构造器代码点,限定,ELF相关目的字段访问 。3022槽中bfi=0 ubfx=23，未推断算法位义,work/compress_pr_app.bin 0x8114F0..0x814428
+MPROD-0001,模式置换和菜单引用,限定,SDM0 槽0 窗6084×4070 有效6064×4040 h/v=1/1 class=14 stride=3072，516行引用0。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3120 / 0x20C44B0 / 0x209EBB8 / 0x209E810
+MPROD-0002,模式置换和菜单引用,限定,SDM1 槽1 窗6084×4070 有效6064×4040 h/v=1/1 class=12 stride=3072，516行引用70。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C31E0 / 0x20C44D8 / 0x209EBB8 / 0x209E810
+MPROD-0003,模式置换和菜单引用,未决,SDM2 槽2 窗4164×2190 有效4160×2160 h/v=1/1 class=12 stride=2112，516行引用0。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C32A0 / 0x20C4500 / 0x209EBB8 / 0x209E810
+MPROD-0004,模式置换和菜单引用,未决,SDM3 槽3 窗4164×2190 有效4160×2160 h/v=1/1 class=11 stride=2112，516行引用0。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3360 / 0x20C4528 / 0x209EBB8 / 0x209E810
+MPROD-0005,模式置换和菜单引用,限定,SDM23 槽4 窗6084×1352 有效6064×1342 h/v=1/3 class=12 stride=3072，516行引用18。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3420 / 0x20C4550 / 0x209EBB8 / 0x209E810
+MPROD-0006,模式置换和菜单引用,未决,SDM4 槽5 窗2028×1352 有效2020×1342 h/v=3/3 class=12 stride=1024，516行引用1。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C34E0 / 0x20C4578 / 0x209EBB8 / 0x209E810
+MPROD-0007,模式置换和菜单引用,限定,SDM15 槽6 窗2028×960 有效2020×952 h/v=3/3 class=11 stride=1024，516行引用6。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C35A0 / 0x20C45A0 / 0x209EBB8 / 0x209E810
+MPROD-0008,模式置换和菜单引用,限定,SDM16 槽7 窗2028×1164 有效2020×1156 h/v=3/3 class=11 stride=1024，516行引用24。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3660 / 0x20C45C8 / 0x209EBB8 / 0x209E810
+MPROD-0009,模式置换和菜单引用,未决,SDM17 槽8 窗2028×1146 有效2020×1138 h/v=3/3 class=11 stride=1024，516行引用0。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3720 / 0x20C45F0 / 0x209EBB8 / 0x209E810
+MPROD-0010,模式置换和菜单引用,未决,SDM5 槽9 窗2028×1352 有效2020×1342 h/v=3/3 class=11 stride=1024，516行引用29。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C37E0 / 0x20C4618 / 0x209EBB8 / 0x209E810
+MPROD-0011,模式置换和菜单引用,未决,SDM6 槽10 窗2028×676 有效2020×672 h/v=3/6 class=11 stride=1024，516行引用1。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C38A0 / 0x20C4640 / 0x209EBB8 / 0x209E810
+MPROD-0012,模式置换和菜单引用,限定,SDM18 槽11 窗3042×1718 有效3032×1708 h/v=2/2 class=12 stride=1536，516行引用54。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3960 / 0x20C4668 / 0x209EBB8 / 0x209E810
+MPROD-0013,模式置换和菜单引用,限定,SDM7 槽12 窗3042×2026 有效3032×2012 h/v=2/2 class=12 stride=1536，516行引用26。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3A20 / 0x20C4690 / 0x209EBB8 / 0x209E810
+MPROD-0014,模式置换和菜单引用,限定,SDM19 槽13 窗3042×962 有效3032×952 h/v=2/2 class=11 stride=1536，516行引用6。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3AE0 / 0x20C46B8 / 0x209EBB8 / 0x209E810
+MPROD-0015,模式置换和菜单引用,差异,"SDM20 槽14 窗3042×1162 有效3032×1152 h/v=2/2 class=11 stride=1536，516行引用18。正文缺少相同表述 3032×1152,6064×2304",work/compress_pr_app.bin 0x20C3BA0 / 0x20C46E0 / 0x209EBB8 / 0x209E810
+MPROD-0016,模式置换和菜单引用,差异,"SDM21 槽15 窗3042×1122 有效3032×1112 h/v=2/2 class=11 stride=1536，516行引用0。正文缺少相同表述 3032×1112,6064×2224",work/compress_pr_app.bin 0x20C3C60 / 0x20C4708 / 0x209EBB8 / 0x209E810
+MPROD-0017,模式置换和菜单引用,差异,"SDM22 槽16 窗3042×1186 有效3032×1176 h/v=2/2 class=11 stride=1536，516行引用4。正文缺少相同表述 3032×1176,6064×2352",work/compress_pr_app.bin 0x20C3D20 / 0x20C4730 / 0x209EBB8 / 0x209E810
+MPROD-0018,模式置换和菜单引用,差异,"SDM8 槽17 窗3042×2026 有效3032×2012 h/v=2/2 class=11 stride=1536，516行引用0。正文缺少相同表述 3032×2012,6064×4024",work/compress_pr_app.bin 0x20C3DE0 / 0x20C4758 / 0x209EBB8 / 0x209E810
+MPROD-0019,模式置换和菜单引用,未决,SDM9 槽18 窗2028×336 有效2020×336 h/v=3/12 class=11 stride=1024，516行引用0。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3EA0 / 0x20C4780 / 0x209EBB8 / 0x209E810
+MPROD-0020,模式置换和菜单引用,未决,SDM10 槽19 窗6084×4070 有效6064×4040 h/v=1/1 class=11 stride=3072，516行引用0。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C3F60 / 0x20C47A8 / 0x209EBB8 / 0x209E810
+MPROD-0021,模式置换和菜单引用,限定,SDM11 槽20 窗6084×2388 有效6064×2360 h/v=1/1 class=11 stride=3072，516行引用9。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C4020 / 0x20C47D0 / 0x209EBB8 / 0x209E810
+MPROD-0022,模式置换和菜单引用,限定,SDM12 槽21 窗4164×2800 有效4160×2772 h/v=1/1 class=12 stride=2112，516行引用36。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C40E0 / 0x20C47F8 / 0x209EBB8 / 0x209E810
+MPROD-0023,模式置换和菜单引用,限定,SDM13 槽22 窗4164×2348 有效4160×2320 h/v=1/1 class=12 stride=2112，516行引用214。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C41A0 / 0x20C4820 / 0x209EBB8 / 0x209E810
+MPROD-0024,模式置换和菜单引用,未决,SDM14 槽23 窗4164×2800 有效4160×2772 h/v=1/1 class=11 stride=2112，516行引用0。仅证读出和静态引用，不由零引用指定用途,work/compress_pr_app.bin 0x20C4260 / 0x20C4848 / 0x209EBB8 / 0x209E810
+XCOL-0001,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0006,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0007,跨镜像逐字节,吻合,S5M2X 镜像长度36160000 B，按文件偏移对照,work/compress_pr_app.bin
+XCOL-0008,跨镜像逐字节,吻合,S5M2 镜像长度36029824 B，按文件偏移对照,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0009,跨镜像逐字节,吻合,G9M2 镜像长度37607008 B，按文件偏移对照,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0010,跨镜像逐字节,吻合,S1R2 镜像长度37857360 B，按文件偏移对照,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0011,跨镜像逐字节,吻合,S9 镜像长度36127440 B，按文件偏移对照,work/s9unpack/compress_pr.app.bin
+XCOL-0012,跨镜像逐字节,未决,S5 镜像长度16674816 B，按文件偏移对照,work/s5_all/03_program.bin
+XCOL-0013,跨镜像逐字节,吻合,S5M2X RCG 64 B 命中1处，首偏移0x1E8F8A0,work/compress_pr_app.bin
+XCOL-0014,跨镜像逐字节,吻合,S5M2 RCG 64 B 命中1处，首偏移0x1E6FCC0,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0015,跨镜像逐字节,吻合,G9M2 RCG 64 B 命中1处，首偏移0x1EFFA30,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0016,跨镜像逐字节,吻合,S1R2 RCG 64 B 命中1处，首偏移0x1FEFD30,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0017,跨镜像逐字节,吻合,S9 RCG 64 B 命中1处，首偏移0x1E89730,work/s9unpack/compress_pr.app.bin
+XCOL-0018,跨镜像逐字节,未决,S5 RCG 64 B 命中0处，首偏移无,work/s5_all/03_program.bin
+XCOL-0019,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0022,跨镜像逐字节,限定,S5M2X LUT 707472 B全体定位0x1E91FB0，256 B前缀1处，装载方式未定,work/compress_pr_app.bin
+XCOL-0023,跨镜像逐字节,限定,S5M2 LUT 707472 B全体定位0x1E723D0，256 B前缀1处，装载方式未定,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0024,跨镜像逐字节,限定,S9 LUT 707472 B全体定位0x1F92F00，256 B前缀1处，装载方式未定,work/s9unpack/compress_pr.app.bin
+XCOL-0025,跨镜像逐字节,未决,G9M2 LUT 707472 B全体定位未命中，256 B前缀0处，装载方式未定,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0026,跨镜像逐字节,未决,S1R2 LUT 707472 B全体定位未命中，256 B前缀0处，装载方式未定,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0027,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0028,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0029,跨镜像逐字节,限定,S5M2X GM原入口首64 B相同=True,work/compress_pr_app.bin
+XCOL-0030,跨镜像逐字节,限定,S5M2 GM原入口首64 B相同=False,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0031,跨镜像逐字节,未决,G9M2 基准GM前64 B匹配0处，入口未定,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0032,跨镜像逐字节,限定,S1R2 GM原入口首64 B相同=False,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0033,跨镜像逐字节,限定,S9 GM原入口首64 B相同=False,work/s9unpack/compress_pr.app.bin
+XCOL-0034,跨镜像逐字节,限定,S5M2X 按原126条×208 B，摘要前16位5e5858dcb224d9e1，长度边界由原表给定,work/compress_pr_app.bin
+XCOL-0035,跨镜像逐字节,限定,S5M2 按原126条×208 B，摘要前16位5e5858dcb224d9e1，长度边界由原表给定,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0036,跨镜像逐字节,差异,S9 按原129条×208 B，摘要前16位d0dc72c7415f1b14，长度边界由原表给定,work/s9unpack/compress_pr.app.bin
+XCOL-0037,跨镜像逐字节,差异,G9M2 按原129条×208 B，摘要前16位48f081937ce61afe，长度边界由原表给定,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0038,跨镜像逐字节,差异,S1R2 按原139条×208 B，摘要前16位419c7dfaa6d80fff，长度边界由原表给定,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0039,跨镜像逐字节,限定,S5M2X 同索引109 file 0x1D12A30 Y最大771，摘要f36a5875b1fb09f9。同索引不证明同风格,work/compress_pr_app.bin
+XCOL-0040,跨镜像逐字节,限定,S5M2 同索引109 file 0x1CF2FA0 Y最大771，摘要f36a5875b1fb09f9。同索引不证明同风格,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0041,跨镜像逐字节,限定,S9 同索引109 file 0x1D378E0 Y最大771，摘要f36a5875b1fb09f9。同索引不证明同风格,work/s9unpack/compress_pr.app.bin
+XCOL-0042,跨镜像逐字节,限定,G9M2 同索引109 file 0x1D37F68 Y最大710，摘要96d4f2ebe1be27f4。同索引不证明同风格,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0043,跨镜像逐字节,限定,S1R2 同索引109 file 0x1E966C0 Y最大1023，摘要703e1f5f7d193645。同索引不证明同风格,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0044,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0045,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0046,跨镜像逐字节,限定,S5M2X MC区0x5B88 B助记符同位相同5858/5858，操作数及系数另核,work/compress_pr_app.bin
+XCOL-0047,跨镜像逐字节,限定,S5M2 MC区0x5B88 B助记符同位相同5858/5858，操作数及系数另核,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0048,跨镜像逐字节,限定,G9M2 MC区0x5B88 B助记符同位相同5858/5858，操作数及系数另核,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0049,跨镜像逐字节,限定,S1R2 MC区0x5B88 B助记符同位相同5858/5858，操作数及系数另核,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0050,跨镜像逐字节,限定,S9 MC区0x5B88 B助记符同位相同5858/5858，操作数及系数另核,work/s9unpack/compress_pr.app.bin
+XCOL-0051,跨镜像逐字节,未决,S5 基准23432 B 完整片段命中0处，老平台结构未定,work/s5_all/03_program.bin
+XCOL-0052,五机型同序比较,未决,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0053,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0054,跨镜像逐字节,限定,S5M2X 按0x424步长+0x0取64 B，同序号逐字节相同20/20。未对风格重排,work/compress_pr_app.bin
+XCOL-0055,跨镜像逐字节,限定,S5M2 按0x424步长+0x0取64 B，同序号逐字节相同20/20。未对风格重排,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0056,跨镜像逐字节,限定,S9 按0x424步长+0x0取64 B，同序号逐字节相同7/20。未对风格重排,work/s9unpack/compress_pr.app.bin
+XCOL-0057,跨镜像逐字节,限定,G9M2 按0x424步长+0x0取64 B，同序号逐字节相同0/20。未对风格重排,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0058,跨镜像逐字节,限定,S1R2 按0x424步长+0x0取64 B，同序号逐字节相同0/19。未对风格重排,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0059,跨镜像逐字节,未决,S5 基准64 B 完整片段命中0处，老平台结构未定,work/s5_all/03_program.bin
+XCOL-0060,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0061,跨镜像逐字节,限定,S5M2X 按0x424步长+0x400取36 B，同序号逐字节相同20/20。未对风格重排,work/compress_pr_app.bin
+XCOL-0062,跨镜像逐字节,限定,S5M2 按0x424步长+0x400取36 B，同序号逐字节相同20/20。未对风格重排,work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0063,跨镜像逐字节,限定,S9 按0x424步长+0x400取36 B，同序号逐字节相同17/20。未对风格重排,work/s9unpack/compress_pr.app.bin
+XCOL-0064,跨镜像逐字节,限定,G9M2 按0x424步长+0x400取36 B，同序号逐字节相同0/20。未对风格重排,work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0065,跨镜像逐字节,限定,S1R2 按0x424步长+0x400取36 B，同序号逐字节相同0/19。未对风格重排,work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0066,跨镜像逐字节,未决,S5 基准36 B 完整片段命中0处，老平台结构未定,work/s5_all/03_program.bin
+XCOL-0067,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0068,跨镜像逐字节,限定,"S5M2 RCG命中1次，同序CC0/CC2相同数[20, 20]，MC助记符5858/5858",work/keytest2/compare/s5m2_v37_app.bin
+XCOL-0069,跨镜像逐字节,限定,"S9 RCG命中1次，同序CC0/CC2相同数[7, 17]，MC助记符5858/5858",work/s9unpack/compress_pr.app.bin
+XCOL-0070,跨镜像逐字节,限定,"G9M2 RCG命中1次，同序CC0/CC2相同数[0, 0]，MC助记符5858/5858",work/af-global/w4a/g9m2_v27_app.bin
+XCOL-0071,跨镜像逐字节,限定,"S1R2 RCG命中1次，同序CC0/CC2相同数[0, 0]，MC助记符5858/5858",work/crackflow/s1r2_compress_pr_app.bin
+XCOL-0072,跨镜像逐字节,未决,S5 基准64 B 完整片段命中0处，老平台结构未定,work/s5_all/03_program.bin
+XCOL-0073,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0074,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0075,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0076,五机型同序比较,限定,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin
+XCOL-0077,五机型同序比较,未决,"五镜像RCG命中5，LUT全体命中3，CC0/CC2相同数[(20, 20), (20, 20), (0, 0), (0, 0), (7, 17)]。MC系数未确定",cross.csv | work/compress_pr_app.bin

@@ -1,0 +1,270 @@
+﻿rid,test,result,detail,source
+BASE-0001,头字段边界及取值,吻合,UPD 结束于 NUL,fw/S5m2XV27.bin@0x0
+BASE-0002,头字段边界及取值,吻合,u32 LE = 0x200 (512),fw/S5m2XV27.bin@0x4
+BASE-0003,头字段边界及取值,吻合,u32 LE = 0x200 (512),fw/S5m2XV27.bin@0x8
+BASE-0004,头字段边界及取值,吻合,MC8223X,fw/S5m2XV27.bin@0xC
+BASE-0005,头字段边界及取值,吻合,u16 LE = 0x274 (628),fw/S5m2XV27.bin@0x1C
+BASE-0006,头字段边界及取值,吻合,u16 LE = 0x274 (628),fw/S5m2XV27.bin@0x1E
+BASE-0007,头字段边界及取值,吻合,u32 LE = 0x10004 (65540),fw/S5m2XV27.bin@0x20
+BASE-0008,头字段边界及取值,吻合,u32 LE = 0x2102019 (34611225),fw/S5m2XV27.bin@0x24
+BASE-0009,头字段边界及取值,吻合,u32 LE = 0x0 (0),fw/S5m2XV27.bin@0x28
+BASE-0010,头字段边界及取值,吻合,u32 LE = 0x3 (3),fw/S5m2XV27.bin@0x2C
+BASE-0011,头字段边界及取值,吻合,u32 LE = 0x0 (0),fw/S5m2XV27.bin@0x30
+BASE-0012,头字段边界及取值,吻合,u32 LE = 0x3 (3),fw/S5m2XV27.bin@0x34
+BASE-0013,头字段边界及取值,吻合,u32 LE = 0x200 (512),fw/S5m2XV27.bin@0x38
+BASE-0014,头字段边界及取值,吻合,u32 LE = 0xAAE7A00 (179206656),fw/S5m2XV27.bin@0x3C
+BASE-0015,头字段边界及取值,吻合,u32 LE = 0x752E308D (1965961357),fw/S5m2XV27.bin@0x40
+BASE-0016,头字段边界及取值,吻合,panasonic,fw/S5m2XV27.bin@0x200
+BASE-0017,头字段边界及取值,吻合,64 B 签名区的 SHA-256 前16为 c30f5afbfca41fff,fw/S5m2XV27.bin@0x220
+BASE-0018,头字段边界及取值,吻合,64 B 全零,fw/S5m2XV27.bin@0x260
+BASE-0019,头字段边界及取值,吻合,首 64 B 副本,fw/S5m2XV27.bin@0x2A0
+BASE-0020,头字段边界及取值,吻合,u32 LE = 0x1600 (5632),fw/S5m2XV27.bin@0x2E0
+BASE-0021,头字段边界及取值,吻合,u32 LE = 0xAAE6400 (179201024),fw/S5m2XV27.bin@0x2E4
+BASE-0022,头字段边界及取值,吻合,u32 LE = 0x3A (58),fw/S5m2XV27.bin@0x2E8
+BASE-0023,头字段边界及取值,吻合,首条 boot，58×92=5336 B，末端不含 0x17C4。92 B 布局已有字段仅列至第76字节,fw/S5m2XV27.bin@0x2EC
+BOOT3-0001,头字段边界及取值,吻合,UPD 结束于 NUL,fw/S5m2XV27.bin@0x0
+BOOT3-0002,头字段边界及取值,吻合,头和对齐皆为 512 B,fw/S5m2XV27.bin@0x4
+BOOT3-0003,头字段边界及取值,吻合,MC8223X,fw/S5m2XV27.bin@0xC
+BOOT3-0004,头字段边界及取值,差异,两处连续版本共4 B，另两处位于头副本。6 B 覆盖了后续格式号的低16位,fw/S5m2XV27.bin@0x1C
+BOOT3-0005,头字段边界及取值,吻合,u32 LE = 0x10004 (65540),fw/S5m2XV27.bin@0x20
+BOOT3-0006,头字段边界及取值,吻合,u32 LE = 0x2102019 (34611225),fw/S5m2XV27.bin@0x24
+BOOT3-0007,头字段边界及取值,吻合,u32 LE = 0x3 (3),fw/S5m2XV27.bin@0x2C
+BOOT3-0008,头字段边界及取值,吻合,u32 LE = 0x3 (3),fw/S5m2XV27.bin@0x34
+BOOT3-0009,头字段边界及取值,吻合,u32 LE = 0xAAE7A00 (179206656),fw/S5m2XV27.bin@0x3C
+BOOT3-0010,头字段边界及取值,吻合,u32 LE = 0x752E308D (1965961357),fw/S5m2XV27.bin@0x40
+BOOT3-0011,头字段边界及取值,吻合,panasonic,fw/S5m2XV27.bin@0x200
+BOOT3-0012,头字段边界及取值,限定,64 B 签名区的 SHA-256 前16为 c30f5afbfca41fff。旧列给的是原字节前缀，两种口径需分开,fw/S5m2XV27.bin@0x220
+BOOT3-0013,头字段边界及取值,吻合,首 64 B 副本,fw/S5m2XV27.bin@0x2A0
+BOOT3-0014,头字段边界及取值,吻合,u32 LE = 0x1600 (5632),fw/S5m2XV27.bin@0x2E0
+BOOT3-0015,头字段边界及取值,吻合,u32 LE = 0xAAE6400 (179201024),fw/S5m2XV27.bin@0x2E4
+BOOT3-0016,头字段边界及取值,吻合,u32 LE = 0x3A (58),fw/S5m2XV27.bin@0x2E8
+BOOT3-0017,头字段边界及取值,吻合,首条 boot，58×92=5336 B，末端不含 0x17C4。92 B 布局已有字段仅列至第76字节,fw/S5m2XV27.bin@0x2EC
+BOOT3-0018,头字段边界及取值,吻合,首条 boot，58×92=5336 B，末端不含 0x17C4。92 B 布局已有字段仅列至第76字节,fw/S5m2XV27.bin@0x2EC
+DEEP-01-0001,头字段边界及取值,吻合,整包长度 179207168,fw/S5m2XV27.bin@0x0
+DEEP-01-0002,头字段边界及取值,吻合,UPD 结束于 NUL,fw/S5m2XV27.bin@0x0
+DEEP-01-0003,头字段边界及取值,吻合,u32 LE = 0x200 (512),fw/S5m2XV27.bin@0x4
+DEEP-01-0004,头字段边界及取值,吻合,u32 LE = 0x200 (512),fw/S5m2XV27.bin@0x8
+DEEP-01-0005,头字段边界及取值,吻合,MC8223X,fw/S5m2XV27.bin@0xC
+DEEP-01-0006,头字段边界及取值,吻合,u16 LE = 0x274 (628),fw/S5m2XV27.bin@0x1C
+DEEP-01-0007,头字段边界及取值,吻合,u16 LE = 0x274 (628),fw/S5m2XV27.bin@0x1E
+DEEP-01-0008,头字段边界及取值,吻合,u32 LE = 0x10004 (65540),fw/S5m2XV27.bin@0x20
+DEEP-01-0009,头字段边界及取值,吻合,u32 LE = 0x2102019 (34611225),fw/S5m2XV27.bin@0x24
+DEEP-01-0010,头字段边界及取值,吻合,u32 LE = 0x3 (3),fw/S5m2XV27.bin@0x2C
+DEEP-01-0011,头字段边界及取值,吻合,u32 LE = 0x3 (3),fw/S5m2XV27.bin@0x34
+DEEP-01-0012,头字段边界及取值,吻合,u32 LE = 0x200 (512),fw/S5m2XV27.bin@0x38
+DEEP-01-0013,头字段边界及取值,吻合,u32 LE = 0xAAE7A00 (179206656),fw/S5m2XV27.bin@0x3C
+DEEP-01-0014,头字段边界及取值,吻合,u32 LE = 0x752E308D (1965961357),fw/S5m2XV27.bin@0x40
+DEEP-01-0015,头字段边界及取值,吻合,panasonic,fw/S5m2XV27.bin@0x200
+DEEP-01-0016,头字段边界及取值,限定,64 B 签名区的 SHA-256 前16为 c30f5afbfca41fff。旧列给的是原字节前缀，两种口径需分开,fw/S5m2XV27.bin@0x220
+DEEP-01-0017,头字段边界及取值,吻合,首 64 B 副本,fw/S5m2XV27.bin@0x2A0
+DEEP-01-0018,头字段边界及取值,吻合,u32 LE = 0x1600 (5632),fw/S5m2XV27.bin@0x2E0
+DEEP-01-0019,头字段边界及取值,吻合,u32 LE = 0xAAE6400 (179201024),fw/S5m2XV27.bin@0x2E4
+DEEP-01-0020,头字段边界及取值,吻合,u32 LE = 0x3A (58),fw/S5m2XV27.bin@0x2E8
+DEEP-01-0021,头字段边界及取值,吻合,首条 boot，58×92=5336 B，末端不含 0x17C4。92 B 布局已有字段仅列至第76字节,fw/S5m2XV27.bin@0x2EC
+DEEP-01-0022,头字段边界及取值,吻合,60 B 全零,fw/S5m2XV27.bin@0x17C4
+BASE-0024,58 条记录的位置及宽度,吻合,组件名 位于记录+0x0，宽 12 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0019,58 条记录的位置及宽度,吻合,组件名 位于记录+0x0，宽 12 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BASE-0025,58 条记录的位置及宽度,吻合,数据区相对偏移 位于记录+0xC，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0020,58 条记录的位置及宽度,吻合,数据区相对偏移 位于记录+0xC，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BASE-0026,58 条记录的位置及宽度,吻合,长度 位于记录+0x10，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0021,58 条记录的位置及宽度,吻合,长度 位于记录+0x10，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BASE-0027,58 条记录的位置及宽度,吻合,逻辑位置 位于记录+0x14，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0022,58 条记录的位置及宽度,吻合,逻辑位置 位于记录+0x14，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BASE-0028,58 条记录的位置及宽度,吻合,记录属性 位于记录+0x18，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0023,58 条记录的位置及宽度,吻合,记录属性 位于记录+0x18，宽 4 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BASE-0029,58 条记录的位置及宽度,吻合,组件内容摘要 位于记录+0x1C，宽 32 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0024,58 条记录的位置及宽度,吻合,组件内容摘要 位于记录+0x1C，宽 32 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BASE-0030,58 条记录的位置及宽度,吻合,16 B 槽 位于记录+0x3C，宽 16 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0025,58 条记录的位置及宽度,吻合,16 B 槽 位于记录+0x3C，宽 16 B，记录末尾另有16 B,fw/S5m2XV27.bin
+BOOT3-0027,独立解读 TOC,吻合,#0 boot 相对 0x1600，绝对 0x1800，0 B，logical=0x0，标记 2,fw/S5m2XV27.bin@0x2EC
+BOOT3-0028,独立解读 TOC,吻合,#1 loader1 相对 0x1600，绝对 0x1800，131072 B，logical=0x0，标记 3,fw/S5m2XV27.bin@0x348
+BASE-0031,目录偏移及载荷长度,差异,#1 loader1 相对 0x1600，绝对 0x1800，131072 B，logical=0x0，标记 3。结构字段可对回，但原文所标 ARM32 与 AArch64 入口证据冲突,fw/S5m2XV27.bin@0x348
+BOOT3-0029,独立解读 TOC,吻合,#2 loader2 相对 0x21600，绝对 0x21800，0 B，logical=0x20000，标记 2,fw/S5m2XV27.bin@0x3A4
+BOOT3-0030,独立解读 TOC,吻合,#3 loader3 相对 0x21600，绝对 0x21800，0 B，logical=0x20000，标记 2,fw/S5m2XV27.bin@0x400
+BOOT3-0031,独立解读 TOC,吻合,#4 storage 相对 0x21600，绝对 0x21800，0 B，logical=0x80000，标记 2,fw/S5m2XV27.bin@0x45C
+BOOT3-0032,独立解读 TOC,吻合,#5 program 相对 0x21600，绝对 0x21800，46923776 B，logical=0x80000，标记 3,fw/S5m2XV27.bin@0x4B8
+BASE-0032,目录偏移及载荷长度,吻合,#5 program 相对 0x21600，绝对 0x21800，46923776 B，logical=0x80000，标记 3,fw/S5m2XV27.bin@0x4B8
+BOOT3-0033,独立解读 TOC,吻合,#6 compress_pr 相对 0x2CE1600，绝对 0x2CE1800，16777216 B，logical=0x2D40000，标记 3,fw/S5m2XV27.bin@0x514
+BASE-0033,目录偏移及载荷长度,吻合,#6 compress_pr 相对 0x2CE1600，绝对 0x2CE1800，16777216 B，logical=0x2D40000，标记 3,fw/S5m2XV27.bin@0x514
+BOOT3-0034,独立解读 TOC,吻合,#7 postboot1_r 相对 0x3CE1600，绝对 0x3CE1800，6553600 B，logical=0x3D40000，标记 3,fw/S5m2XV27.bin@0x570
+BASE-0034,目录偏移及载荷长度,吻合,#7 postboot1_r 相对 0x3CE1600，绝对 0x3CE1800，6553600 B，logical=0x3D40000，标记 3,fw/S5m2XV27.bin@0x570
+BOOT3-0035,独立解读 TOC,吻合,#8 postboot2_r 相对 0x4321600，绝对 0x4321800，131072 B，logical=0x4380000，标记 3,fw/S5m2XV27.bin@0x5CC
+BASE-0035,目录偏移及载荷长度,吻合,#8 postboot2_r 相对 0x4321600，绝对 0x4321800，131072 B，logical=0x4380000，标记 3,fw/S5m2XV27.bin@0x5CC
+BOOT3-0036,独立解读 TOC,吻合,#9 postboot3_r 相对 0x4341600，绝对 0x4341800，8257536 B，logical=0x43A0000，标记 3,fw/S5m2XV27.bin@0x628
+BASE-0036,目录偏移及载荷长度,吻合,#9 postboot3_r 相对 0x4341600，绝对 0x4341800，8257536 B，logical=0x43A0000，标记 3,fw/S5m2XV27.bin@0x628
+BOOT3-0037,独立解读 TOC,吻合,#10 postboot4_r 相对 0x4B21600，绝对 0x4B21800，131072 B，logical=0x4B80000，标记 3,fw/S5m2XV27.bin@0x684
+BASE-0037,目录偏移及载荷长度,吻合,#10 postboot4_r 相对 0x4B21600，绝对 0x4B21800，131072 B，logical=0x4B80000，标记 3,fw/S5m2XV27.bin@0x684
+BOOT3-0038,独立解读 TOC,吻合,#11 postboot5_r 相对 0x4B41600，绝对 0x4B41800，1835008 B，logical=0x4BA0000，标记 3,fw/S5m2XV27.bin@0x6E0
+BASE-0038,目录偏移及载荷长度,吻合,#11 postboot5_r 相对 0x4B41600，绝对 0x4B41800，1835008 B，logical=0x4BA0000，标记 3,fw/S5m2XV27.bin@0x6E0
+BOOT3-0039,独立解读 TOC,吻合,#12 postboot1_r#2 相对 0x4D01600，绝对 0x4D01800，6160384 B，logical=0x4D60000，标记 3,fw/S5m2XV27.bin@0x73C
+BASE-0039,目录偏移及载荷长度,吻合,#12 postboot1_r#2 相对 0x4D01600，绝对 0x4D01800，6160384 B，logical=0x4D60000，标记 3,fw/S5m2XV27.bin@0x73C
+BOOT3-0040,独立解读 TOC,吻合,#13 postboot3_r#2 相对 0x52E1600，绝对 0x52E1800，13893632 B，logical=0x5340000，标记 3,fw/S5m2XV27.bin@0x798
+BASE-0040,目录偏移及载荷长度,吻合,#13 postboot3_r#2 相对 0x52E1600，绝对 0x52E1800，13893632 B，logical=0x5340000，标记 3,fw/S5m2XV27.bin@0x798
+BOOT3-0041,独立解读 TOC,吻合,#14 postboot5_r#2 相对 0x6021600，绝对 0x6021800，1703936 B，logical=0x6080000，标记 3,fw/S5m2XV27.bin@0x7F4
+BASE-0041,目录偏移及载荷长度,吻合,#14 postboot5_r#2 相对 0x6021600，绝对 0x6021800，1703936 B，logical=0x6080000，标记 3,fw/S5m2XV27.bin@0x7F4
+BOOT3-0042,独立解读 TOC,吻合,#15 eep_ow_a 相对 0x61C1600，绝对 0x61C1800，131072 B，logical=0x6220000，标记 3,fw/S5m2XV27.bin@0x850
+BASE-0042,目录偏移及载荷长度,吻合,#15 eep_ow_a 相对 0x61C1600，绝对 0x61C1800，131072 B，logical=0x6220000，标记 3,fw/S5m2XV27.bin@0x850
+BOOT3-0043,独立解读 TOC,吻合,#16 eep_ow_b 相对 0x61E1600，绝对 0x61E1800，131072 B，logical=0x6240000，标记 3,fw/S5m2XV27.bin@0x8AC
+BASE-0043,目录偏移及载荷长度,吻合,#16 eep_ow_b 相对 0x61E1600，绝对 0x61E1800，131072 B，logical=0x6240000，标记 3,fw/S5m2XV27.bin@0x8AC
+BOOT3-0044,独立解读 TOC,吻合,#17 eep_adj 相对 0x6201600，绝对 0x6201800，131072 B，logical=0x6260000，标记 3,fw/S5m2XV27.bin@0x908
+BASE-0044,目录偏移及载荷长度,吻合,#17 eep_adj 相对 0x6201600，绝对 0x6201800，131072 B，logical=0x6260000，标记 3,fw/S5m2XV27.bin@0x908
+BOOT3-0045,独立解读 TOC,吻合,#18 eep_fix 相对 0x6221600，绝对 0x6221800，131072 B，logical=0x6280000，标记 3,fw/S5m2XV27.bin@0x964
+BASE-0045,目录偏移及载荷长度,吻合,#18 eep_fix 相对 0x6221600，绝对 0x6221800，131072 B，logical=0x6280000，标记 3,fw/S5m2XV27.bin@0x964
+BOOT3-0046,独立解读 TOC,吻合,#19 eep_act_a 相对 0x6241600，绝对 0x6241800，512 B，logical=0x62A0000，标记 3,fw/S5m2XV27.bin@0x9C0
+BASE-0046,目录偏移及载荷长度,吻合,#19 eep_act_a 相对 0x6241600，绝对 0x6241800，512 B，logical=0x62A0000，标记 3,fw/S5m2XV27.bin@0x9C0
+BOOT3-0047,独立解读 TOC,吻合,#20 eep_act_b 相对 0x6241800，绝对 0x6241A00，512 B，logical=0x62C0000，标记 3,fw/S5m2XV27.bin@0xA1C
+BASE-0047,目录偏移及载荷长度,吻合,#20 eep_act_b 相对 0x6241800，绝对 0x6241A00，512 B，logical=0x62C0000，标记 3,fw/S5m2XV27.bin@0xA1C
+BOOT3-0048,独立解读 TOC,吻合,#21 eep_exp_a 相对 0x6241A00，绝对 0x6241C00，12288 B，logical=0x62E0000，标记 3,fw/S5m2XV27.bin@0xA78
+BASE-0048,目录偏移及载荷长度,吻合,#21 eep_exp_a 相对 0x6241A00，绝对 0x6241C00，12288 B，logical=0x62E0000，标记 3,fw/S5m2XV27.bin@0xA78
+BOOT3-0049,独立解读 TOC,吻合,#22 eep_exp_b 相对 0x6244A00，绝对 0x6244C00，12288 B，logical=0x6300000，标记 3,fw/S5m2XV27.bin@0xAD4
+BASE-0049,目录偏移及载荷长度,吻合,#22 eep_exp_b 相对 0x6244A00，绝对 0x6244C00，12288 B，logical=0x6300000，标记 3,fw/S5m2XV27.bin@0xAD4
+BOOT3-0050,独立解读 TOC,吻合,#23 history 相对 0x6247A00，绝对 0x6247C00，262144 B，logical=0x6320000，标记 3,fw/S5m2XV27.bin@0xB30
+BASE-0050,目录偏移及载荷长度,吻合,#23 history 相对 0x6247A00，绝对 0x6247C00，262144 B，logical=0x6320000，标记 3,fw/S5m2XV27.bin@0xB30
+BOOT3-0051,独立解读 TOC,吻合,#24 lens_hist 相对 0x6287A00，绝对 0x6287C00，393216 B，logical=0x6360000，标记 2,fw/S5m2XV27.bin@0xB8C
+BASE-0051,目录偏移及载荷长度,吻合,#24 lens_hist 相对 0x6287A00，绝对 0x6287C00，393216 B，logical=0x6360000，标记 2,fw/S5m2XV27.bin@0xB8C
+BOOT3-0052,独立解读 TOC,吻合,#25 music 相对 0x62E7A00，绝对 0x62E7C00，3538944 B，logical=0x63C0000，标记 3,fw/S5m2XV27.bin@0xBE8
+BASE-0052,目录偏移及载荷长度,吻合,#25 music 相对 0x62E7A00，绝对 0x62E7C00，3538944 B，logical=0x63C0000，标记 3,fw/S5m2XV27.bin@0xBE8
+BOOT3-0053,独立解读 TOC,吻合,#26 osdover 相对 0x6647A00，绝对 0x6647C00，16252928 B，logical=0x6720000，标记 3,fw/S5m2XV27.bin@0xC44
+BASE-0053,目录偏移及载荷长度,吻合,#26 osdover 相对 0x6647A00，绝对 0x6647C00，16252928 B，logical=0x6720000，标记 3,fw/S5m2XV27.bin@0xC44
+BOOT3-0054,独立解读 TOC,吻合,#27 osddata 相对 0x75C7A00，绝对 0x75C7C00，18612224 B，logical=0x76A0000，标记 3,fw/S5m2XV27.bin@0xCA0
+BASE-0054,目录偏移及载荷长度,吻合,#27 osddata 相对 0x75C7A00，绝对 0x75C7C00，18612224 B，logical=0x76A0000，标记 3,fw/S5m2XV27.bin@0xCA0
+BOOT3-0055,独立解读 TOC,吻合,#28 wifi_info 相对 0x8787A00，绝对 0x8787C00，131072 B，logical=0x8860000，标记 2,fw/S5m2XV27.bin@0xCFC
+BASE-0055,目录偏移及载荷长度,吻合,#28 wifi_info 相对 0x8787A00，绝对 0x8787C00，131072 B，logical=0x8860000，标记 2,fw/S5m2XV27.bin@0xCFC
+BOOT3-0056,独立解读 TOC,吻合,#29 wifi2_info 相对 0x87A7A00，绝对 0x87A7C00，262144 B，logical=0x8880000，标记 2,fw/S5m2XV27.bin@0xD58
+BASE-0056,目录偏移及载荷长度,吻合,#29 wifi2_info 相对 0x87A7A00，绝对 0x87A7C00，262144 B，logical=0x8880000，标记 2,fw/S5m2XV27.bin@0xD58
+BOOT3-0057,独立解读 TOC,吻合,#30 menu_save 相对 0x87E7A00，绝对 0x87E7C00，262144 B，logical=0x88C0000，标记 2,fw/S5m2XV27.bin@0xDB4
+BASE-0057,目录偏移及载荷长度,吻合,#30 menu_save 相对 0x87E7A00，绝对 0x87E7C00，262144 B，logical=0x88C0000，标记 2,fw/S5m2XV27.bin@0xDB4
+BOOT3-0058,独立解读 TOC,吻合,#31 kizu_data 相对 0x8827A00，绝对 0x8827C00，524288 B，logical=0x8900000，标记 2,fw/S5m2XV27.bin@0xE10
+BASE-0058,目录偏移及载荷长度,吻合,#31 kizu_data 相对 0x8827A00，绝对 0x8827C00，524288 B，logical=0x8900000，标记 2,fw/S5m2XV27.bin@0xE10
+BOOT3-0059,独立解读 TOC,吻合,#32 vkizu_data 相对 0x88A7A00，绝对 0x88A7C00，6291456 B，logical=0x8980000，标记 2,fw/S5m2XV27.bin@0xE6C
+BASE-0059,目录偏移及载荷长度,吻合,#32 vkizu_data 相对 0x88A7A00，绝对 0x88A7C00，6291456 B，logical=0x8980000，标记 2,fw/S5m2XV27.bin@0xE6C
+BOOT3-0060,独立解读 TOC,吻合,#33 usbcharge 相对 0x8EA7A00，绝对 0x8EA7C00，131072 B，logical=0x8F80000，标记 3,fw/S5m2XV27.bin@0xEC8
+BASE-0060,目录偏移及载荷长度,吻合,#33 usbcharge 相对 0x8EA7A00，绝对 0x8EA7C00，131072 B，logical=0x8F80000，标记 3,fw/S5m2XV27.bin@0xEC8
+BOOT3-0061,独立解读 TOC,吻合,#34 hm_c_ddr 相对 0x8EC7A00，绝对 0x8EC7C00，3145728 B，logical=0x8FA0000，标记 3,fw/S5m2XV27.bin@0xF24
+BASE-0061,目录偏移及载荷长度,吻合,#34 hm_c_ddr 相对 0x8EC7A00，绝对 0x8EC7C00，3145728 B，logical=0x8FA0000，标记 3,fw/S5m2XV27.bin@0xF24
+BOOT3-0062,独立解读 TOC,吻合,#35 hm_d_ddr 相对 0x91C7A00，绝对 0x91C7C00，1048576 B，logical=0x92A0000，标记 3,fw/S5m2XV27.bin@0xF80
+BASE-0062,目录偏移及载荷长度,吻合,#35 hm_d_ddr 相对 0x91C7A00，绝对 0x91C7C00，1048576 B，logical=0x92A0000，标记 3,fw/S5m2XV27.bin@0xF80
+BOOT3-0063,独立解读 TOC,吻合,#36 hr_c_prog 相对 0x92C7A00，绝对 0x92C7C00，65536 B，logical=0x93A0000，标记 3,fw/S5m2XV27.bin@0xFDC
+BASE-0063,目录偏移及载荷长度,吻合,#36 hr_c_prog 相对 0x92C7A00，绝对 0x92C7C00，65536 B，logical=0x93A0000，标记 3,fw/S5m2XV27.bin@0xFDC
+BOOT3-0064,独立解读 TOC,吻合,#37 hr_d_prog 相对 0x92D7A00，绝对 0x92D7C00，524288 B，logical=0x93C0000，标记 3,fw/S5m2XV27.bin@0x1038
+BASE-0064,目录偏移及载荷长度,吻合,#37 hr_d_prog 相对 0x92D7A00，绝对 0x92D7C00，524288 B，logical=0x93C0000，标记 3,fw/S5m2XV27.bin@0x1038
+BOOT3-0065,独立解读 TOC,吻合,#38 hr_c_ddr 相对 0x9357A00，绝对 0x9357C00，524288 B，logical=0x9440000，标记 3,fw/S5m2XV27.bin@0x1094
+BASE-0065,目录偏移及载荷长度,吻合,#38 hr_c_ddr 相对 0x9357A00，绝对 0x9357C00，524288 B，logical=0x9440000，标记 3,fw/S5m2XV27.bin@0x1094
+BOOT3-0066,独立解读 TOC,吻合,#39 pzm_data 相对 0x93D7A00，绝对 0x93D7C00，65536 B，logical=0x94C0000，标记 3,fw/S5m2XV27.bin@0x10F0
+BASE-0066,目录偏移及载荷长度,吻合,#39 pzm_data 相对 0x93D7A00，绝对 0x93D7C00，65536 B，logical=0x94C0000，标记 3,fw/S5m2XV27.bin@0x10F0
+BOOT3-0067,独立解读 TOC,吻合,#40 xtk 相对 0x93E7A00，绝对 0x93E7C00，131072 B，logical=0x94E0000，标记 2,fw/S5m2XV27.bin@0x114C
+BASE-0067,目录偏移及载荷长度,吻合,#40 xtk 相对 0x93E7A00，绝对 0x93E7C00，131072 B，logical=0x94E0000，标记 2,fw/S5m2XV27.bin@0x114C
+BOOT3-0068,独立解读 TOC,吻合,#41 lut_data 相对 0x9407A00，绝对 0x9407C00，2228224 B，logical=0x9500000，标记 2,fw/S5m2XV27.bin@0x11A8
+BASE-0068,目录偏移及载荷长度,吻合,#41 lut_data 相对 0x9407A00，绝对 0x9407C00，2228224 B，logical=0x9500000，标记 2,fw/S5m2XV27.bin@0x11A8
+BOOT3-0069,独立解读 TOC,吻合,#42 lut2_data 相对 0x9627A00，绝对 0x9627C00，8781824 B，logical=0x9720000，标记 2,fw/S5m2XV27.bin@0x1204
+BASE-0069,目录偏移及载荷长度,吻合,#42 lut2_data 相对 0x9627A00，绝对 0x9627C00，8781824 B，logical=0x9720000，标记 2,fw/S5m2XV27.bin@0x1204
+BOOT3-0070,独立解读 TOC,吻合,#43 dsp_kizu_c 相对 0x9E87A00，绝对 0x9E87C00，65536 B，logical=0x9F80000，标记 3,fw/S5m2XV27.bin@0x1260
+BASE-0070,目录偏移及载荷长度,吻合,#43 dsp_kizu_c 相对 0x9E87A00，绝对 0x9E87C00，65536 B，logical=0x9F80000，标记 3,fw/S5m2XV27.bin@0x1260
+BOOT3-0071,独立解读 TOC,吻合,#44 dsp_kizu_d 相对 0x9E97A00，绝对 0x9E97C00，65536 B，logical=0x9F90000，标记 3,fw/S5m2XV27.bin@0x12BC
+BASE-0071,目录偏移及载荷长度,吻合,#44 dsp_kizu_d 相对 0x9E97A00，绝对 0x9E97C00，65536 B，logical=0x9F90000，标记 3,fw/S5m2XV27.bin@0x12BC
+BOOT3-0072,独立解读 TOC,吻合,#45 dsp_eisldc_ 相对 0x9EA7A00，绝对 0x9EA7C00，65536 B，logical=0x9FA0000，标记 3,fw/S5m2XV27.bin@0x1318
+BASE-0072,目录偏移及载荷长度,吻合,#45 dsp_eisldc_ 相对 0x9EA7A00，绝对 0x9EA7C00，65536 B，logical=0x9FA0000，标记 3,fw/S5m2XV27.bin@0x1318
+BOOT3-0073,独立解读 TOC,吻合,#46 dsp_eisldc_#2 相对 0x9EB7A00，绝对 0x9EB7C00，65536 B，logical=0x9FB0000，标记 3,fw/S5m2XV27.bin@0x1374
+BASE-0073,目录偏移及载荷长度,吻合,#46 dsp_eisldc_#2 相对 0x9EB7A00，绝对 0x9EB7C00，65536 B，logical=0x9FB0000，标记 3,fw/S5m2XV27.bin@0x1374
+BOOT3-0074,独立解读 TOC,吻合,#47 raw_kizu_c 相对 0x9EC7A00，绝对 0x9EC7C00，65536 B，logical=0x9FC0000，标记 3,fw/S5m2XV27.bin@0x13D0
+BASE-0074,目录偏移及载荷长度,吻合,#47 raw_kizu_c 相对 0x9EC7A00，绝对 0x9EC7C00，65536 B，logical=0x9FC0000，标记 3,fw/S5m2XV27.bin@0x13D0
+BOOT3-0075,独立解读 TOC,吻合,#48 raw_kizu_d 相对 0x9ED7A00，绝对 0x9ED7C00，65536 B，logical=0x9FD0000，标记 3,fw/S5m2XV27.bin@0x142C
+BASE-0075,目录偏移及载荷长度,吻合,#48 raw_kizu_d 相对 0x9ED7A00，绝对 0x9ED7C00，65536 B，logical=0x9FD0000，标记 3,fw/S5m2XV27.bin@0x142C
+BOOT3-0076,独立解读 TOC,吻合,#49 grid_data 相对 0x9EE7A00，绝对 0x9EE7C00，2359296 B，logical=0x9FE0000，标记 2,fw/S5m2XV27.bin@0x1488
+BASE-0076,目录偏移及载荷长度,吻合,#49 grid_data 相对 0x9EE7A00，绝对 0x9EE7C00，2359296 B，logical=0x9FE0000，标记 2,fw/S5m2XV27.bin@0x1488
+BOOT3-0077,独立解读 TOC,吻合,#50 hm_d_nw_1st 相对 0xA127A00，绝对 0xA127C00，1441792 B，logical=0xA220000，标记 3,fw/S5m2XV27.bin@0x14E4
+BASE-0077,目录偏移及载荷长度,吻合,#50 hm_d_nw_1st 相对 0xA127A00，绝对 0xA127C00，1441792 B，logical=0xA220000，标记 3,fw/S5m2XV27.bin@0x14E4
+BOOT3-0078,独立解读 TOC,吻合,#51 hm_d_nw_2nd 相对 0xA287A00，绝对 0xA287C00，1441792 B，logical=0xA380000，标记 3,fw/S5m2XV27.bin@0x1540
+BASE-0078,目录偏移及载荷长度,吻合,#51 hm_d_nw_2nd 相对 0xA287A00，绝对 0xA287C00，1441792 B，logical=0xA380000，标记 3,fw/S5m2XV27.bin@0x1540
+BOOT3-0079,独立解读 TOC,吻合,#52 hm_d_nw_3rd 相对 0xA3E7A00，绝对 0xA3E7C00，1441792 B，logical=0xA4E0000，标记 3,fw/S5m2XV27.bin@0x159C
+BASE-0079,目录偏移及载荷长度,吻合,#52 hm_d_nw_3rd 相对 0xA3E7A00，绝对 0xA3E7C00，1441792 B，logical=0xA4E0000，标记 3,fw/S5m2XV27.bin@0x159C
+BOOT3-0080,独立解读 TOC,吻合,#53 hm_d_nw_4th 相对 0xA547A00，绝对 0xA547C00，1441792 B，logical=0xA640000，标记 3,fw/S5m2XV27.bin@0x15F8
+BASE-0080,目录偏移及载荷长度,吻合,#53 hm_d_nw_4th 相对 0xA547A00，绝对 0xA547C00，1441792 B，logical=0xA640000，标记 3,fw/S5m2XV27.bin@0x15F8
+BOOT3-0081,独立解读 TOC,吻合,#54 hm_d_nw_5th 相对 0xA6A7A00，绝对 0xA6A7C00，1441792 B，logical=0xA7A0000，标记 3,fw/S5m2XV27.bin@0x1654
+BASE-0081,目录偏移及载荷长度,吻合,#54 hm_d_nw_5th 相对 0xA6A7A00，绝对 0xA6A7C00，1441792 B，logical=0xA7A0000，标记 3,fw/S5m2XV27.bin@0x1654
+BOOT3-0082,独立解读 TOC,吻合,#55 hm_d_nw_6th 相对 0xA807A00，绝对 0xA807C00，1441792 B，logical=0xA900000，标记 3,fw/S5m2XV27.bin@0x16B0
+BASE-0082,目录偏移及载荷长度,吻合,#55 hm_d_nw_6th 相对 0xA807A00，绝对 0xA807C00，1441792 B，logical=0xA900000，标记 3,fw/S5m2XV27.bin@0x16B0
+BOOT3-0083,独立解读 TOC,吻合,#56 hm_d_nw_7th 相对 0xA967A00，绝对 0xA967C00，1441792 B，logical=0xAA60000，标记 3,fw/S5m2XV27.bin@0x170C
+BASE-0083,目录偏移及载荷长度,吻合,#56 hm_d_nw_7th 相对 0xA967A00，绝对 0xA967C00，1441792 B，logical=0xAA60000，标记 3,fw/S5m2XV27.bin@0x170C
+BOOT3-0084,独立解读 TOC,吻合,#57 mbr_dummy_d 相对 0xAAC7A00，绝对 0xAAC7C00，131072 B，logical=0xABC0000，标记 2,fw/S5m2XV27.bin@0x1768
+BASE-0084,目录偏移及载荷长度,吻合,#57 mbr_dummy_d 相对 0xAAC7A00，绝对 0xAAC7C00，131072 B，logical=0xABC0000，标记 2,fw/S5m2XV27.bin@0x1768
+DEEP-01-0023,目录逐项复算,吻合,当地58个组件全量摘要与原始记录一致,fw/S5m2XV27.bin
+DEEP-01-0024,目录逐项复算,吻合,4 空，11 非空明文，43 其它,fw/S5m2XV27.bin
+DEEP-01-0025,目录逐项复算,差异,原例混用坐标。首组相对0x1600、绝对0x1800，第二组相对0x21600、绝对0x21800,fw/S5m2XV27.bin
+DEEP-01-0026,目录逐项复算,吻合,"同名记录按出现次序区分。postboot1_r,postboot3_r,postboot5_r,dsp_eisldc_",fw/S5m2XV27.bin
+DEEP-01-0027,目录逐项复算,限定,全部按64 KiB对齐，不能单凭整除关系确定物理擦除粒度,fw/S5m2XV27.bin
+DEEP-01-0028,目录逐项复算,吻合,"不满足128 KiB对齐的为 dsp_kizu_d,dsp_eisldc_#2,raw_kizu_d",fw/S5m2XV27.bin
+DEEP-01-0029,目录逐项复算,限定,小记录实际长度不等于相邻起点间隔，间距不证明写入粒度,fw/S5m2XV27.bin
+DEEP-01-0030,目录逐项复算,吻合,"64 KiB 间隔 [('hr_c_prog', 'hr_d_prog', 65536), ('pzm_data', 'xtk', 65536)]",fw/S5m2XV27.bin
+DEEP-01-0031,目录逐项复算,限定,逻辑末尾 0xABE0000 即 171.875 MiB。若按 250 MiB 计算余 78.125 MiB,fw/S5m2XV27.bin
+BOOT3-0026,记录分类,吻合,4 空、11 非空明文、43 其它,fw/S5m2XV27.bin
+MISC-0008,按原包重算坐标,吻合,osdover=0x6647C00，osddata=0x75C7C00，lut_data=0x9407C00，lut2_data=0x9627C00,fw/S5m2XV27.bin
+DEEP-01-0035,逐项解码起始扇区和扇区数,差异,描述符+0x0，start=0x1，count=0xD2D，数据起点 0x200，长度 1726976 B。旧 start=0xD2D 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0x0
+BASE-0085,载荷起点、长度与摘要,吻合,描述符+0x0，start=0x1，count=0xD2D，数据起点 0x200，长度 1726976 B，SHA 前16 d5560d157761dd32,v27_plain/05_program.bin@0x0
+BOOT3-0103,T1 字段值,吻合,load=0x40F926000。本次只证静态字段,v27_plain/05_program.bin@0x0
+BOOT3-0104,T1 字段值,吻合,entry=0x40F926000。本次只证静态字段,v27_plain/05_program.bin@0x0
+BOOT3-0105,T1 字段值,吻合,size=1726976;sectors=3373。本次只证静态字段,v27_plain/05_program.bin@0x0
+BOOT3-0106,T1 字段值,吻合,alt_start=1535，alt_count=1839。本次只证静态字段,v27_plain/05_program.bin@0x0
+DEEP-01-0046,独立文件与切片比较,吻合,描述符+0x0，start=0x1，count=0xD2D，数据起点 0x200，长度 1726976 B，独立文件 work/unpacked/rtos/rtos.bin,v27_plain/05_program.bin@0x0
+DEEP-01-0036,逐项解码起始扇区和扇区数,差异,描述符+0x20，start=0xD2E，count=0x0，数据起点 0x1A5C00，长度 0 B。旧 start=0x0 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0x20
+BASE-0086,载荷起点、长度与摘要,吻合,描述符+0x20，start=0xD2E，count=0x0，数据起点 0x1A5C00，长度 0 B，SHA 前16 e3b0c44298fc1c14,v27_plain/05_program.bin@0x20
+BOOT3-0107,T1 字段值,吻合,load=0x403700000。本次只证静态字段,v27_plain/05_program.bin@0x20
+BOOT3-0108,T1 字段值,吻合,entry=0x0。本次只证静态字段,v27_plain/05_program.bin@0x20
+BOOT3-0109,T1 字段值,吻合,size=0;sectors=0。本次只证静态字段,v27_plain/05_program.bin@0x20
+BOOT3-0110,T1 字段值,吻合,alt_start=3374，alt_count=0。本次只证静态字段,v27_plain/05_program.bin@0x20
+DEEP-01-0037,逐项解码起始扇区和扇区数,差异,描述符+0x40，start=0xD2E，count=0x25C，数据起点 0x1A5C00，长度 309248 B。旧 start=0x25C 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0x40
+BASE-0087,载荷起点、长度与摘要,吻合,描述符+0x40，start=0xD2E，count=0x25C，数据起点 0x1A5C00，长度 309248 B，SHA 前16 db60b0cc65e40d79,v27_plain/05_program.bin@0x40
+BOOT3-0111,T1 字段值,吻合,load=0x400180000。本次只证静态字段,v27_plain/05_program.bin@0x40
+BOOT3-0112,T1 字段值,吻合,entry=0x0。本次只证静态字段,v27_plain/05_program.bin@0x40
+BOOT3-0113,T1 字段值,吻合,size=309248;sectors=604。本次只证静态字段,v27_plain/05_program.bin@0x40
+BOOT3-0114,T1 字段值,吻合,alt_start=3374，alt_count=604。本次只证静态字段,v27_plain/05_program.bin@0x40
+DEEP-01-0047,独立文件与切片比较,吻合,描述符+0x40，start=0xD2E，count=0x25C，数据起点 0x1A5C00，长度 309248 B，独立文件 work/unpacked/uboot/uboot.bin,v27_plain/05_program.bin@0x40
+DEEP-01-0038,逐项解码起始扇区和扇区数,差异,描述符+0x60，start=0xF8A，count=0x2AEC，数据起点 0x1F1400，长度 5625856 B。旧 start=0x2AEC 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0x60
+BASE-0088,载荷起点、长度与摘要,吻合,描述符+0x60，start=0xF8A，count=0x2AEC，数据起点 0x1F1400，长度 5625856 B，SHA 前16 d3bba1ce60b6fed1,v27_plain/05_program.bin@0x60
+BOOT3-0115,T1 字段值,吻合,load=0x400200000。本次只证静态字段,v27_plain/05_program.bin@0x60
+BOOT3-0116,T1 字段值,吻合,entry=0x0。本次只证静态字段,v27_plain/05_program.bin@0x60
+BOOT3-0117,T1 字段值,吻合,size=5625856;sectors=10988。本次只证静态字段,v27_plain/05_program.bin@0x60
+BOOT3-0118,T1 字段值,吻合,alt_start=3978，alt_count=10988。本次只证静态字段,v27_plain/05_program.bin@0x60
+DEEP-01-0050,gzip 实际长度及内容,吻合,还原长度 13834248 B，SHA前16 671b7dcf63fb1f46,v27_plain/05_program.bin@0x60
+DEEP-01-0039,逐项解码起始扇区和扇区数,差异,描述符+0x80，start=0x3A76，count=0x34，数据起点 0x74EC00，长度 26624 B。旧 start=0x34 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0x80
+BASE-0089,载荷起点、长度与摘要,吻合,描述符+0x80，start=0x3A76，count=0x34，数据起点 0x74EC00，长度 26624 B，SHA 前16 d7d5db723a62833f,v27_plain/05_program.bin@0x80
+BOOT3-0119,T1 字段值,吻合,load=0x401290000。本次只证静态字段,v27_plain/05_program.bin@0x80
+BOOT3-0120,T1 字段值,吻合,entry=0x0。本次只证静态字段,v27_plain/05_program.bin@0x80
+BOOT3-0121,T1 字段值,吻合,size=26624;sectors=52。本次只证静态字段,v27_plain/05_program.bin@0x80
+BOOT3-0122,T1 字段值,吻合,alt_start=14966，alt_count=52。本次只证静态字段,v27_plain/05_program.bin@0x80
+DEEP-01-0048,独立文件与切片比较,吻合,描述符+0x80，start=0x3A76，count=0x34，数据起点 0x74EC00，长度 26624 B，独立文件 work/unpacked/dtb/devicetree.dtb,v27_plain/05_program.bin@0x80
+DEEP-01-0040,逐项解码起始扇区和扇区数,差异,描述符+0xA0，start=0x3AAA，count=0x1AB0，数据起点 0x755400，长度 3497984 B。旧 start=0x1AB0 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0xA0
+BASE-0090,载荷起点、长度与摘要,吻合,描述符+0xA0，start=0x3AAA，count=0x1AB0，数据起点 0x755400，长度 3497984 B，SHA 前16 e4823a3eabd08623,v27_plain/05_program.bin@0xA0
+BOOT3-0123,T1 字段值,吻合,load=0x4012A0000。本次只证静态字段,v27_plain/05_program.bin@0xA0
+BOOT3-0124,T1 字段值,吻合,entry=0x0。本次只证静态字段,v27_plain/05_program.bin@0xA0
+BOOT3-0125,T1 字段值,吻合,size=3497984;sectors=6832。本次只证静态字段,v27_plain/05_program.bin@0xA0
+BOOT3-0126,T1 字段值,吻合,alt_start=15018，alt_count=6832。本次只证静态字段,v27_plain/05_program.bin@0xA0
+DEEP-01-0051,SquashFS 超块,吻合,使用 3494565 B，块 131072 B，inode 985，余 3419 B,v27_plain/05_program.bin@0xA0
+DEEP-01-0041,逐项解码起始扇区和扇区数,差异,描述符+0xC0，start=0x555A，count=0x92B0，数据起点 0xAAB400，长度 19226624 B。旧 start=0x92B0 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0xC0
+BASE-0091,载荷起点、长度与摘要,吻合,描述符+0xC0，start=0x555A，count=0x92B0，数据起点 0xAAB400，长度 19226624 B，SHA 前16 9ef31ad1b3b27b0b,v27_plain/05_program.bin@0xC0
+BOOT3-0127,T1 字段值,吻合,load=0x4016A0000。本次只证静态字段,v27_plain/05_program.bin@0xC0
+BOOT3-0128,T1 字段值,吻合,entry=0x0。本次只证静态字段,v27_plain/05_program.bin@0xC0
+BOOT3-0129,T1 字段值,吻合,size=19226624;sectors=37552。本次只证静态字段,v27_plain/05_program.bin@0xC0
+BOOT3-0130,T1 字段值,吻合,alt_start=21850，alt_count=37552。本次只证静态字段,v27_plain/05_program.bin@0xC0
+DEEP-01-0052,SquashFS 超块,吻合,使用 19226570 B，块 131072 B，inode 548，余 54 B,v27_plain/05_program.bin@0xC0
+DEEP-01-0042,逐项解码起始扇区和扇区数,差异,描述符+0xE0，start=0xE80A，count=0x250，数据起点 0x1D01400，长度 303104 B。旧 start=0x250 重复了 count。32 B 是描述符长度,v27_plain/05_program.bin@0xE0
+BASE-0092,载荷起点、长度与摘要,吻合,描述符+0xE0，start=0xE80A，count=0x250，数据起点 0x1D01400，长度 303104 B，SHA 前16 3a589041a7fab384,v27_plain/05_program.bin@0xE0
+BOOT3-0131,T1 字段值,吻合,load=0x0。本次只证静态字段,v27_plain/05_program.bin@0xE0
+BOOT3-0132,T1 字段值,吻合,entry=0x0。本次只证静态字段,v27_plain/05_program.bin@0xE0
+BOOT3-0133,T1 字段值,吻合,size=303104;sectors=592。本次只证静态字段,v27_plain/05_program.bin@0xE0
+BOOT3-0134,T1 字段值,吻合,alt_start=59402，alt_count=592。本次只证静态字段,v27_plain/05_program.bin@0xE0
+DEEP-01-0049,独立文件与切片比较,吻合,描述符+0xE0，start=0xE80A，count=0x250，数据起点 0x1D01400，长度 303104 B，独立文件 work/unpacked/image7/image7.bin,v27_plain/05_program.bin@0xE0
+BASE-0093,核对最后一个载荷后的填充值,吻合,"[0x1D4B400,0x2CC0000) 共16206848 B 全 FF",v27_plain/05_program.bin
+BOOT3-0090,核对最后一个载荷后的填充值,吻合,"[0x1D4B400,0x2CC0000) 共16206848 B 全 FF",v27_plain/05_program.bin
+DEEP-01-0045,核对最后一个载荷后的填充值,吻合,"[0x1D4B400,0x2CC0000) 共16206848 B 全 FF",v27_plain/05_program.bin
+DEEP-01-0032,核对 program 布局,吻合,程序组件长度和摘要与目录相同,v27_plain/05_program.bin
+DEEP-01-0033,核对 program 布局,吻合,8×32=256 B。各项先两列64位再四列32位,v27_plain/05_program.bin
+DEEP-01-0034,核对 program 布局,吻合,0x100..0x1FF 全0,v27_plain/05_program.bin
+DEEP-01-0043,核对 program 布局,吻合,8段连续，含1条0字节占位,v27_plain/05_program.bin
+DEEP-01-0044,核对 program 布局,吻合,首项 alt_start+alt_count 等于下一项 start，其余7项两组扇区值相同,v27_plain/05_program.bin
+BOOT3-0093,T1 子字段起点和宽度,吻合,描述符+0x0，8 B，8 项原值见 T1逐字段,v27_plain/05_program.bin
+BOOT3-0094,T1 子字段起点和宽度,吻合,描述符+0x8，8 B，8 项原值见 T1逐字段,v27_plain/05_program.bin
+BOOT3-0095,T1 子字段起点和宽度,吻合,描述符+0x10，4 B，8 项原值见 T1逐字段,v27_plain/05_program.bin
+BOOT3-0096,T1 子字段起点和宽度,吻合,描述符+0x14，4 B，8 项原值见 T1逐字段,v27_plain/05_program.bin
+BOOT3-0097,T1 子字段起点和宽度,吻合,描述符+0x18，4 B，8 项原值见 T1逐字段,v27_plain/05_program.bin
+BOOT3-0098,T1 子字段起点和宽度,吻合,描述符+0x1C，4 B，8 项原值见 T1逐字段,v27_plain/05_program.bin

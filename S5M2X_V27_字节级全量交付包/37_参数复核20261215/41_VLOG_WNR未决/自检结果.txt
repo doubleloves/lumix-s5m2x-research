@@ -1,0 +1,99 @@
+== 41_VLOG_WNR未决 静态复核自检 ==
+app bytes=36160000 sha256[:16]=75a4946f2b762f0b
+eep bytes=131072 sha256[:16]=43a58802a3a37536
+[PASS] 母表筛选 14 条 n=14
+[PASS] rid.csv 五列/14 RID 全覆盖 
+结果分布: {'未决': 9, '差异': 2, '限定': 3}
+[PASS] result 取值合法 
+[PASS] detail/source 非空 
+app 反汇编: 4328448 条（含数据占位）
+[PASS] EA68 首 8 u16 = 4,1,0,14,0,14,0,57344 [4, 1, 0, 14, 0, 14, 0, 57344]
+[PASS] EA68 区长 216 B（0xEA68–0xEB40） 
+[PASS] app 无 [0xEA68,0xEB40) eep u64 指针 hits=0
+[PASS] app 无 #0xEA68 立即数 sites=0
+EA68 区块 sha256[:16]=85029b36b5149555
+[PASS] V-Log rec0 key=683, hw6(BLDOF4)=255 key=683 hw6=255
+[PASS] 普通 rec0 key=0, hw10(BLDOF4)=255 hw10=255
+[PASS] TDNR 寄存器名含 BLDOF/BLDBD n=20
+  0x162C0470: IO_TDNR[0].BLDOF.word[0]
+  0x162C0474: IO_TDNR[0].BLDOF.word[1]
+  0x162C0478: IO_TDNR[0].BLDOF.word[2]
+  0x162C0490: IO_TDNR[0].BLDBD.word
+[PASS] V-Log 分支入口 style&~8==7 ldrb w0, [x19, #0x1ce]
+[PASS] +0x13E0=2（非 1023） 
+[PASS] +0x14CC=0（非 1024） 
+[PASS] +0x14DC=1023 
+[PASS] +0x13E4=0x80 
+[PASS] 0x400 在分支外写 +0x1660/+0x1662 w0, #0x400
+  0x163013E0: IO_R2Y[0].F_R2Y.MCK0G4[4]
+  0x163014CC: IO_R2Y[0].F_R2Y.MCK0I3[4]
+  0x163014DC: IO_R2Y[0].F_R2Y.MCK0I4[3]
+[PASS] R2Y 同址寄存器为 MCK* 
+[PASS] MC setter 写 +0x13E0/+0x14CC/+0x14DC（源不同偏移） 
+[PASS] x25 = slot+0x6978（param_3+0xe0） 0x803BB4/0x803BB8/0x803BCC + 0x82AB20/0x82AB48
+[PASS] 49 = A5 + B7 + C7 + G2-G7(30) 
+[PASS] A 键梯 768..2816 [768, 1536, 2048, 2304, 2816]
+[PASS] B/C 键 0..2048 [0, 512, 1024, 1280, 1536, 1792, 2048]
+  A/B/C 槽指针: ['0x11e8c6c88', '0x11e8c6d48', '0x11e8c6cd8']
+[PASS] A/B/C 槽指向 0x11E8C6C88/D48/CD8 
+[PASS] 0x81FE60 调 0x81EA20 两次（w3=0/1） 
+[PASS] 0x81F658 槽存在 slot value=0x11E8C6D48
+  0x81CF10 子块偏移: ['0x26', '0x48', '0xb8', '0x514', '0x970', '0xdd4', '0xde4', '0xe64', '0xea0', '0xed4', '0xeec', '0xf42']
+[PASS] 0x81CF10 含 CLPF/NR/SLPF/EG 等 offsets（CLPF +0 隐式 x1=x19） 
+[PASS] mode 常量记录 10 条（rec0 0x40、其后步长 0x32；6/9 同址） mode6=mode9=0x11ACE, A=0x11B0E
+[PASS] builder1 读 ctx[0xA74] 
+[PASS] reader 0x801C34 tst #0xfffffff7 
+[PASS] 0x81FE90 tst #0xfffffff7 
+  reader 前段 ctx 读: [('0x801c2c', '0x1fa'), ('0x801c30', '0xa74'), ('0x801c50', '0xb98'), ('0x801cd0', '0x1330'), ('0x801cd8', '0x12dc'), ('0x801ce0', '0x12e0'), ('0x801ce8', '0x1308'), ('0x801cf0', '0x132e')]
+[PASS] reader 读 ctx[0x1FA]/ctx[0xA74] 
+[PASS] R353 记 MakeYC 滑杆路径与 CNR 4KB 分离 
+[PASS] 0x10AFC1C 写 TOP+0x14（FGRCTL） 
+[PASS] 0x10AFC70 写 TOP+0x18（SECCTL） 
+[PASS] 0x10AFD10 写 +0x8000（AKICK.AKSR，非 CNTL） 
+  u64 0x16300000 槽数: 129
+  0x16300000 adrp+ldr 站点: 136
+[PASS] 0x16300000 槽数/站点与 82 号报告同量级 slots=129 loads=136
+[PASS] WNR builder 写 dest+0x768 
+[PASS] 无 0x6DA0/0x6F38 读取点 load6da0=0 load6f38=0
+  #0x6DA0 立即数站点: ['0x3baa84', '0x66b970']
+  B2B 基址槽 4521 处；污点后真 B2B store 28 个
+    0x9f68c4 B2B+0x88: w0, [x19, #0x88]
+    0x9f6988 B2B+0x88: w0, [x19, #0x88]
+    0xa99bf8 B2B+0x88: w2, [x22, #0x88]
+    0x107ef8c B2B+0xce0: w1, [x0, #0xce0]
+    0x107efe4 B2B+0xce0: w1, [x0, #0xce0]
+    0x107f0ec B2B+0x4: w2, [x0, #4]
+    0x107f1a4 B2B+0x8: w2, [x3, #8]
+    0x107f1ac B2B+0x88: w1, [x0, #0x88]
+    0x107f25c B2B+0x8: w6, [x2, #8]
+    0x107f27c B2B+0xc: w4, [x2, #0xc]
+    0x107f280 B2B+0x44: w3, [x0, #0x44]
+    0x107f320 B2B+0x0: w5, [x1]
+    0x107f328 B2B+0x4: w5, [x1, #4]
+    0x107f360 B2B+0x20: w0, [x1, #0x20]
+    0x107f3f4 B2B+0x8: w2, [x0, #8]
+    0x107f450 B2B+0x10: w2, [x0, #0x10]
+    0x107f584 B2B+0x1c: w1, [x0, #0x1c]
+    0x107f588 B2B+0x24: w3, [x0, #0x24]
+    0x107f58c B2B+0x20: w2, [x0, #0x20]
+    0x107f590 B2B+0x80: w5, [x0, #0x80]
+    0x107f88c B2B+0x60: w5, [x4, #0x60]
+    0x107f8c4 B2B+0x64: w3, [x0, #0x64]
+    0x1080170 B2B+0x81c: w1, [x0, #0x81c]
+    0x108364c B2B+0x24: w2, [x1, #0x24]
+    0x108366c B2B+0x0: w3, [x1]
+    0x10836fc B2B+0x24: w2, [x1, #0x24]
+    0x108371c B2B+0x0: w3, [x1]
+    0x108381c B2B+0x8: w0, [x2, #8]
+[PASS] app 有 B2B 直接写者（含 ELF.RBKSEL +0x81C，B2BTOP +0x0/+0x4/+0x8/+0x10/+0x24/+0x88） ELF 写点=[('0x107ef8c', '0xce0'), ('0x107efe4', '0xce0'), ('0x1080170', '0x81c')]
+[PASS] 0x1083600/0x10836B0 写 B2B+0x24 与 +0x0 0x108364C=36, 0x108366C=0
+[PASS] 0x107F0C0 写 B2B+0x4（CLKSTP） 
+[PASS] 0x107F3C0 写 B2B+0x8/+0x10 
+  eep 0x125D0 17×u16 前8: [3080, 6162, 8478, 7712, 6172, 4372, 2830, 1544]
+[PASS] eep 0x125D0 辅助块可读 
+[PASS] builder 写 dest+0x768 且无 0x768 reader 
+[PASS] 17 三段样片均非 V-Log；63 号记 V-Log 文件终端未找到 17 样片命中=3
+[PASS] 09f-io 无 V-Log 命中 hits=0
+
+自检项 47，PASS 47，FAIL 0
+rid.csv 结果分布: {'未决': 9, '差异': 2, '限定': 3}

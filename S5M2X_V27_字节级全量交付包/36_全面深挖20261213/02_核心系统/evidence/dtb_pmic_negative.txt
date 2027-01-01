@@ -1,0 +1,6 @@
+nodes_total=131
+pmic_or_regulator_nodes=0 []
+clk_node_clock_frequencies:
+  uclk48xi=02dc6c00
+  aumclk=0baeb900
+  genclk=019bfcc0

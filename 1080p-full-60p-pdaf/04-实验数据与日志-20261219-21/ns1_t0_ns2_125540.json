@@ -1,0 +1,214 @@
+{
+ "ts": "2026-12-18 12:55:40",
+ "tag": "ns2",
+ "R": "0x10fd90fb0",
+ "rs": 5,
+ "Punit0": "0x10fe02760",
+ "Punit8": "0x10fe05bf8",
+ "curslot": 3,
+ "nextslot": 4,
+ "head": 0,
+ "dedup_key": "0x48dc",
+ "W5C03": 0,
+ "pdctx0": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "R_byte0": 0,
+ "R_key": "0x583e",
+ "ROI": [
+  0,
+  0,
+  41,
+  19
+ ],
+ "K": 150733,
+ "w0": 34,
+ "anchor": 13542,
+ "copy_AC": "0x48e3",
+ "copy_6C": "0x583e",
+ "copy_A0": 0,
+ "copy_B0": 0,
+ "copy_74": 19,
+ "copy_s16_face0_nvalid": 0,
+ "copy_s16_face0_sample": [],
+ "copy_s16_face1_nvalid": 0,
+ "copy_s16_face1_sample": [],
+ "copy_cover_nz": 779,
+ "copy_roi_b1_head": [
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  41,
+  19,
+  0,
+  114,
+  2
+ ],
+ "copy_AC_match_slot": null,
+ "slots": {
+  "3": {
+   "head0": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    41,
+    19,
+    0,
+    114,
+    2,
+    193,
+    1,
+    0,
+    0
+   ],
+   "head1": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    41,
+    19,
+    0,
+    114,
+    2,
+    193,
+    1,
+    0,
+    0
+   ],
+   "roi0": [
+    0,
+    0,
+    41,
+    19
+   ],
+   "roi1": [
+    0,
+    0,
+    41,
+    19
+   ],
+   "s16_0_nvalid": 0,
+   "s16_0_sample": [],
+   "s16_1_nvalid": 0,
+   "s16_1_sample": [],
+   "u32_0_hist": {
+    "3": 779
+   },
+   "u32_1_hist": {
+    "3": 779
+   },
+   "bit0_nz": 0,
+   "bit1_nz": 0,
+   "bit0_pop": 0,
+   "bit1_pop": 0,
+   "flags": {
+    "flag0": 1,
+    "recval0": 0,
+    "flag1": 1,
+    "recval1": 2
+   },
+   "second_tbl_155F_nz": 779
+  },
+  "6": {
+   "head0": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    41,
+    19,
+    0,
+    114,
+    2,
+    193,
+    1,
+    0,
+    0
+   ],
+   "head1": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    41,
+    19,
+    0,
+    114,
+    2,
+    193,
+    1,
+    0,
+    0
+   ],
+   "roi0": [
+    0,
+    0,
+    41,
+    19
+   ],
+   "roi1": [
+    0,
+    0,
+    41,
+    19
+   ],
+   "s16_0_nvalid": 0,
+   "s16_0_sample": [],
+   "s16_1_nvalid": 0,
+   "s16_1_sample": [],
+   "u32_0_hist": {
+    "3": 779
+   },
+   "u32_1_hist": {
+    "3": 779
+   },
+   "bit0_nz": 0,
+   "bit1_nz": 0,
+   "bit0_pop": 0,
+   "bit1_pop": 0,
+   "flags": {
+    "flag0": 1,
+    "recval0": 0,
+    "flag1": 1,
+    "recval1": 2
+   },
+   "second_tbl_155F_nz": 779
+  }
+ },
+ "W5C03_bit0": 0,
+ "cam_CC4_desc_idx": 7,
+ "desc8_flag0": 1,
+ "desc8_recval0": 0,
+ "desc8_flag1": 1,
+ "desc8_recval1": 2,
+ "last_DTO": "0x1171b8c40",
+ "last_slot": 10,
+ "DTO_A074": 0,
+ "DTO_ADE0_flags": "010000000000000001000000",
+ "R_after": "0x10fd90fb0",
+ "R_changed": false
+}

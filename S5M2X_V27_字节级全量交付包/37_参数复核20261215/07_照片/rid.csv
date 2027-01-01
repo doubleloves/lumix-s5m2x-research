@@ -1,0 +1,510 @@
+rid,test,result,detail,source
+CIFT-0001,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1000 type=0x101×1，inline @0x6E4，值=0，x21+0x20。候选名未据单帧确证,work/photos/P1074777.RW2@0x6DC + work/compress_pr_app.bin@0x99AE14
+CIFT-0002,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1002 type=0x101×1，inline @0x6FC，值=0，x21+0x29。候选名未据单帧确证,work/photos/P1074777.RW2@0x6F4 + work/compress_pr_app.bin@0x99AE54
+CIFT-0003,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1104 type=0x8×1，inline @0x72C，值=0，x21+0x1da。候选名未据单帧确证,work/photos/P1074777.RW2@0x724 + work/compress_pr_app.bin@0x99AED4
+CIFT-0004,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1106 type=0x4×1，inline @0x744，值=390，x21+0x1e0。候选名未据单帧确证,work/photos/P1074777.RW2@0x73C + work/compress_pr_app.bin@0x99AF14
+CIFT-0005,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1204 type=0x101×1，inline @0x780，值=1，x21+0x1f0。候选名未据单帧确证,work/photos/P1074777.RW2@0x778 + work/compress_pr_app.bin@0x99AFB4
+CIFT-0006,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1205 type=0x3×1，inline @0x78C，值=2163，x21+0x1f2。候选名未据单帧确证,work/photos/P1074777.RW2@0x784 + work/compress_pr_app.bin@0x99AFD4
+CIFT-0007,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1300 type=0x8×1，inline @0x798，值=1650，x21+0x1f4。候选名未据单帧确证,work/photos/P1074777.RW2@0x790 + work/compress_pr_app.bin@0x99AFF4
+CIFT-0008,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1304 type=0x8×1，inline @0x7C8，值=0，x21+0x200。候选名未据单帧确证,work/photos/P1074777.RW2@0x7C0 + work/compress_pr_app.bin@0x99B074
+CIFT-0009,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1306 type=0x8×1，inline @0x7E0，值=0，x21+0x1fc。候选名未据单帧确证,work/photos/P1074777.RW2@0x7D8 + work/compress_pr_app.bin@0x99B0B4
+CIFT-0010,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1307 type=0x8×1，inline @0x7EC，值=0，x21+0x1fe。候选名未据单帧确证,work/photos/P1074777.RW2@0x7E4 + work/compress_pr_app.bin@0x99B0D4
+CIFT-0011,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1308 type=0x101×1，inline @0x7F8，值=1，x21+0x208。候选名未据单帧确证,work/photos/P1074777.RW2@0x7F0 + work/compress_pr_app.bin@0x99B0F4
+CIFT-0012,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1400 type=0x101×1，inline @0x804，值=0，x21+0x238。候选名未据单帧确证,work/photos/P1074777.RW2@0x7FC + work/compress_pr_app.bin@0x99B114
+CIFT-0013,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1401 type=0x101×1，inline @0x810，值=0，x21+0x239。候选名未据单帧确证,work/photos/P1074777.RW2@0x808 + work/compress_pr_app.bin@0x99B134
+CIFT-0014,核对值、位置和源操作数，保留原语义等级,限定,tag=0x140B type=0x3×1，inline @0x81C，值=0，sp+0x32。写出来源是栈内常量，物理单位待证,work/photos/P1074777.RW2@0x814 + work/compress_pr_app.bin@0x99B154
+CIFT-0015,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1410 type=0x3×1，inline @0x828，值=306，x21+0x24a。候选名未据单帧确证,work/photos/P1074777.RW2@0x820 + work/compress_pr_app.bin@0x99B174
+CIFT-0016,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1411 type=0x3×8，data @0xDE4，值=2048 2048 2048 2048 2048 2048 2048 2048，sp+0x40。写出来源是栈内常量，物理单位待证,work/photos/P1074777.RW2@0x82C + work/compress_pr_app.bin@0x99B194
+CIFT-0017,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1413 type=0x1×1，inline @0x84C，值=1，x21+0x17。候选名未据单帧确证,work/photos/P1074777.RW2@0x844 + work/compress_pr_app.bin@0x99B1D4
+CIFT-0018,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1500 type=0x1×1，inline @0x858，值=3，x21+0x24d。候选名未据单帧确证,work/photos/P1074777.RW2@0x850 + work/compress_pr_app.bin@0x99B1F4
+CIFT-0019,核对值、位置和源操作数，保留原语义等级,限定,tag=0x150D type=0x3×1，inline @0x864，值=256，x21+0x266。候选名未据单帧确证,work/photos/P1074777.RW2@0x85C + work/compress_pr_app.bin@0x99B214
+CIFT-0020,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1512 type=0x3×4，data @0xDF4，值=6 6 6 5，x21+0x24e。候选名未据单帧确证,work/photos/P1074777.RW2@0x868 + work/compress_pr_app.bin@0x99B234
+CIFT-0021,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1513 type=0x8×4，data @0xDFC，值=147 -224 -2034 -3882，x21+0x256。候选名未据单帧确证,work/photos/P1074777.RW2@0x874 + work/compress_pr_app.bin@0x99B254
+CIFT-0022,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1514 type=0x8×4，data @0xE04，值=283 1340 4635 7737，x21+0x25e。候选名未据单帧确证,work/photos/P1074777.RW2@0x880 + work/compress_pr_app.bin@0x99B274
+CIFT-0023,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1515 type=0x1×2，inline @0x894，值=2 2，x21+0x268。候选名未据单帧确证,work/photos/P1074777.RW2@0x88C + work/compress_pr_app.bin@0x99B294
+CIFT-0024,核对值、位置和源操作数，保留原语义等级,限定,tag=0x1516 type=0x1×2，inline @0x8A0，值=32 32，x21+0x26a。候选名未据单帧确证,work/photos/P1074777.RW2@0x898 + work/compress_pr_app.bin@0x99B2B4
+CIFT-0025,核对值、位置和源操作数，保留原语义等级,限定,tag=0x2009 type=0x3×8，data @0xE0C，值=2048 2048 2048 2048 2048 2048 2048 2048，sp+0x50。写出来源是栈内常量，物理单位待证,work/photos/P1074777.RW2@0x8A4 + work/compress_pr_app.bin@0x99B2D4
+CIFT-0026,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3000 type=0x3×1，inline @0x8B8，值=1522，x21+0xaf0。候选名未据单帧确证,work/photos/P1074777.RW2@0x8B0 + work/compress_pr_app.bin@0x99B2F4
+CIFT-0027,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3001 type=0x3×1，inline @0x8C4，值=2557，x21+0xaf2。候选名未据单帧确证,work/photos/P1074777.RW2@0x8BC + work/compress_pr_app.bin@0x99B314
+CIFT-0028,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3002 type=0x3×1，inline @0x8D0，值=2146，x21+0xaf4。候选名未据单帧确证,work/photos/P1074777.RW2@0x8C8 + work/compress_pr_app.bin@0x99B334
+CIFT-0029,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3003 type=0x3×1，inline @0x8DC，值=1694，x21+0xaf6。候选名未据单帧确证,work/photos/P1074777.RW2@0x8D4 + work/compress_pr_app.bin@0x99B354
+CIFT-0030,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3004 type=0x3×1，inline @0x8E8，值=1523，x21+0xaf8。候选名未据单帧确证,work/photos/P1074777.RW2@0x8E0 + work/compress_pr_app.bin@0x99B374
+CIFT-0031,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3005 type=0x3×1，inline @0x8F4，值=2563，x21+0xafa。候选名未据单帧确证,work/photos/P1074777.RW2@0x8EC + work/compress_pr_app.bin@0x99B394
+CIFT-0032,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3006 type=0x3×1，inline @0x900，值=2142，x21+0xafc。候选名未据单帧确证,work/photos/P1074777.RW2@0x8F8 + work/compress_pr_app.bin@0x99B3B4
+CIFT-0033,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3007 type=0x3×1，inline @0x90C，值=1696，x21+0xafe。候选名未据单帧确证,work/photos/P1074777.RW2@0x904 + work/compress_pr_app.bin@0x99B3D4
+CIFT-0034,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3100 type=0x3×1，inline @0x918，值=1519，x21+0xb00。候选名未据单帧确证,work/photos/P1074777.RW2@0x910 + work/compress_pr_app.bin@0x99B3F4
+CIFT-0035,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3101 type=0x3×1，inline @0x924，值=2555，x21+0xb02。候选名未据单帧确证,work/photos/P1074777.RW2@0x91C + work/compress_pr_app.bin@0x99B414
+CIFT-0036,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3102 type=0x3×1，inline @0x930，值=2133，x21+0xb04。候选名未据单帧确证,work/photos/P1074777.RW2@0x928 + work/compress_pr_app.bin@0x99B434
+CIFT-0037,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3103 type=0x3×1，inline @0x93C，值=1695，x21+0xb06。候选名未据单帧确证,work/photos/P1074777.RW2@0x934 + work/compress_pr_app.bin@0x99B454
+CIFT-0038,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3104 type=0x3×1，inline @0x948，值=1523，x21+0xb08。候选名未据单帧确证,work/photos/P1074777.RW2@0x940 + work/compress_pr_app.bin@0x99B474
+CIFT-0039,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3105 type=0x3×1，inline @0x954，值=2561，x21+0xb0a。候选名未据单帧确证,work/photos/P1074777.RW2@0x94C + work/compress_pr_app.bin@0x99B494
+CIFT-0040,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3106 type=0x3×1，inline @0x960，值=2141，x21+0xb0c。候选名未据单帧确证,work/photos/P1074777.RW2@0x958 + work/compress_pr_app.bin@0x99B4B4
+CIFT-0041,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3107 type=0x3×1，inline @0x96C，值=1696，x21+0xb0e。候选名未据单帧确证,work/photos/P1074777.RW2@0x964 + work/compress_pr_app.bin@0x99B4D4
+CIFT-0042,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3108 type=0x3×1，inline @0x978，值=1523，x21+0xb10。候选名未据单帧确证,work/photos/P1074777.RW2@0x970 + work/compress_pr_app.bin@0x99B4F4
+CIFT-0043,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3109 type=0x3×1，inline @0x984，值=2551，x21+0xb12。候选名未据单帧确证,work/photos/P1074777.RW2@0x97C + work/compress_pr_app.bin@0x99B514
+CIFT-0044,核对值、位置和源操作数，保留原语义等级,限定,tag=0x310A type=0x3×1，inline @0x990，值=2143，x21+0xb14。候选名未据单帧确证,work/photos/P1074777.RW2@0x988 + work/compress_pr_app.bin@0x99B534
+CIFT-0045,核对值、位置和源操作数，保留原语义等级,限定,tag=0x310B type=0x3×1，inline @0x99C，值=1691，x21+0xb16。候选名未据单帧确证,work/photos/P1074777.RW2@0x994 + work/compress_pr_app.bin@0x99B554
+CIFT-0046,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3400 type=0x3×1，inline @0x9B4，值=2385，x21+0xb1a。候选名未据单帧确证,work/photos/P1074777.RW2@0x9AC + work/compress_pr_app.bin@0x99B594
+CIFT-0047,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3401 type=0x3×1，inline @0x9C0，值=2175，x21+0xb1c。候选名未据单帧确证,work/photos/P1074777.RW2@0x9B8 + work/compress_pr_app.bin@0x99B5B4
+CIFT-0048,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3410 type=0x3×1，inline @0x9CC，值=0，x21+0xb1e。候选名未据单帧确证,work/photos/P1074777.RW2@0x9C4 + work/compress_pr_app.bin@0x99B5D4
+CIFT-0049,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3411 type=0x3×1，inline @0x9D8，值=0，x21+0xb20。候选名未据单帧确证,work/photos/P1074777.RW2@0x9D0 + work/compress_pr_app.bin@0x99B5F4
+CIFT-0050,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3500 type=0x4×1，inline @0x9FC，值=322，x21+0xb28。候选名未据单帧确证,work/photos/P1074777.RW2@0x9F4 + work/compress_pr_app.bin@0x99B654
+CIFT-0051,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3502 type=0x101×1，inline @0xA14，值=0，x21+0xb2d。候选名未据单帧确证,work/photos/P1074777.RW2@0xA0C + work/compress_pr_app.bin@0x99B694
+CIFT-0052,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3503 type=0x101×1，inline @0xA20，值=0，x21+0xb2e。候选名未据单帧确证,work/photos/P1074777.RW2@0xA18 + work/compress_pr_app.bin@0x99B6B4
+CIFT-0053,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3504 type=0x8×1，inline @0xA2C，值=1352，x21+0xb30。候选名未据单帧确证,work/photos/P1074777.RW2@0xA24 + work/compress_pr_app.bin@0x99B6D4
+CIFT-0054,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3505 type=0x3×1，inline @0xA38，值=1650，x21+0xb32。与 0x1300 本帧等值，不能推定所有模式恒等,work/photos/P1074777.RW2@0xA30 + work/compress_pr_app.bin@0x99B6F4
+CIFT-0055,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3506 type=0x4×1，inline @0xA44，值=322，x21+0xb34。与 0x3500 本帧等值，不能推定所有模式恒等,work/photos/P1074777.RW2@0xA3C + work/compress_pr_app.bin@0x99B714
+CIFT-0056,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3601 type=0x4×1，inline @0xA5C，值=0，x21+0xb3c。候选名未据单帧确证,work/photos/P1074777.RW2@0xA54 + work/compress_pr_app.bin@0x99B754
+CIFT-0057,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3700 type=0x1×1，inline @0xA68，值=0，x21+0xb40。候选名未据单帧确证,work/photos/P1074777.RW2@0xA60 + work/compress_pr_app.bin@0x99B774
+CIFT-0058,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3701 type=0x101×1，inline @0xA74，值=0，x21+0xb41。候选名未据单帧确证,work/photos/P1074777.RW2@0xA6C + work/compress_pr_app.bin@0x99B794
+CIFT-0059,核对值、位置和源操作数，保留原语义等级,限定,tag=0x3702 type=0x101×1，inline @0xA80，值=0，x21+0xb42。候选名未据单帧确证,work/photos/P1074777.RW2@0xA78 + work/compress_pr_app.bin@0x99B7B4
+CIFT-0060,核对值、位置和源操作数，保留原语义等级,差异,tag=0x3703 type=0x3×1，inline @0xA8C，值=0，x21+0xb44。原表来源 x21+0xb43 错。file 0x99B7D4 调用前的 x6 取 x21+0xb44，与 EXIF2-0085 一致。样本值一致。,work/photos/P1074777.RW2@0xA84 + work/compress_pr_app.bin@0x99B7D4
+CIFT-0061,核对值、位置和源操作数，保留原语义等级,差异,tag=0x3704 type=0x1×1，inline @0xA98，值=128，x21+0xb46。原表来源 x21+0xb44 错。file 0x99B7F4 调用前的 x6 取 x21+0xb46，与 EXIF2-0086 一致。样本值一致。,work/photos/P1074777.RW2@0xA90 + work/compress_pr_app.bin@0x99B7F4
+CIFT-0062,核对值、位置和源操作数，保留原语义等级,差异,tag=0x3705 type=0x1×1，inline @0xAA4，值=0，x21+0xb47。原表来源 x21+0xb45 错。file 0x99B814 调用前的 x6 取 x21+0xb47，与 EXIF2-0087 一致。样本值一致。,work/photos/P1074777.RW2@0xA9C + work/compress_pr_app.bin@0x99B814
+CIFT-0063,核对值、位置和源操作数，保留原语义等级,差异,tag=0x3706 type=0x1×1，inline @0xAB0，值=0，x21+0xb48。原表来源 x21+0xb46 错。file 0x99B834 调用前的 x6 取 x21+0xb48，与 EXIF2-0088 一致。样本值一致。,work/photos/P1074777.RW2@0xAA8 + work/compress_pr_app.bin@0x99B834
+CIFT-0064,核对值、位置和源操作数，保留原语义等级,差异,tag=0x3707 type=0x101×1，inline @0xABC，值=0，x21+0xb49。原表来源 x21+0xb47 错。file 0x99B854 调用前的 x6 取 x21+0xb49，与 EXIF2-0089 一致。样本值一致。,work/photos/P1074777.RW2@0xAB4 + work/compress_pr_app.bin@0x99B854
+CIFT-0065,核对值、位置和源操作数，保留原语义等级,差异,tag=0x3708 type=0x101×1，inline @0xAC8，值=0，x21+0xb4a。原表来源 x21+0xb48 错。file 0x99B874 调用前的 x6 取 x21+0xb4a，与 EXIF2-0090 一致。样本值一致。,work/photos/P1074777.RW2@0xAC0 + work/compress_pr_app.bin@0x99B874
+CIFT-0066,核对值、位置和源操作数，保留原语义等级,差异,tag=0x3709 type=0x3×1，inline @0xAD4，值=0，x21+0xb4c。原表来源 x21+0xb49 错。file 0x99B894 调用前的 x6 取 x21+0xb4c，与 EXIF2-0091 一致。样本值一致。,work/photos/P1074777.RW2@0xACC + work/compress_pr_app.bin@0x99B894
+CIFT-0067,核对值、位置和源操作数，保留原语义等级,限定,tag=0x4000 type=0x102×1，inline @0xAE0，值=0，x21+0x228。候选名未据单帧确证,work/photos/P1074777.RW2@0xAD8 + work/compress_pr_app.bin@0x99B8B4
+CIFT-0068,核对值、位置和源操作数，保留原语义等级,限定,tag=0x4001 type=0x102×1，inline @0xAEC，值=3，x21+0x22c。候选名未据单帧确证,work/photos/P1074777.RW2@0xAE4 + work/compress_pr_app.bin@0x99B8D4
+CIFT-0069,核对值、位置和源操作数，保留原语义等级,限定,tag=0x4002 type=0x102×1，inline @0xAF8，值=3，x21+0x230。候选名未据单帧确证,work/photos/P1074777.RW2@0xAF0 + work/compress_pr_app.bin@0x99B8F4
+CIFT-0070,核对值、位置和源操作数，保留原语义等级,限定,tag=0x4003 type=0x102×1，inline @0xB04，值=4，x21+0x234。候选名未据单帧确证,work/photos/P1074777.RW2@0xAFC + work/compress_pr_app.bin@0x99B914
+CIFV-0001,小端解析 12 B 项并核对原表值,吻合,tag=0x1000 type=0x101×1，inline @0x6E4，值=0,work/photos/P1074777.RW2@0x6DC
+CIFV-0002,小端解析 12 B 项并核对原表值,吻合,tag=0x1001 type=0x101×1，inline @0x6F0，值=0,work/photos/P1074777.RW2@0x6E8
+CIFV-0003,小端解析 12 B 项并核对原表值,吻合,tag=0x1002 type=0x101×1，inline @0x6FC，值=0,work/photos/P1074777.RW2@0x6F4
+CIFV-0004,小端解析 12 B 项并核对原表值,吻合,tag=0x1100 type=0x3×1，inline @0x708，值=246,work/photos/P1074777.RW2@0x700
+CIFV-0005,小端解析 12 B 项并核对原表值,吻合,tag=0x1101 type=0x3×1，inline @0x714，值=78,work/photos/P1074777.RW2@0x70C
+CIFV-0006,小端解析 12 B 项并核对原表值,吻合,tag=0x1102 type=0x101×1，inline @0x720，值=0,work/photos/P1074777.RW2@0x718
+CIFV-0007,小端解析 12 B 项并核对原表值,吻合,tag=0x1104 type=0x8×1，inline @0x72C，值=0,work/photos/P1074777.RW2@0x724
+CIFV-0008,小端解析 12 B 项并核对原表值,吻合,tag=0x1105 type=0x4×1，inline @0x738，值=246,work/photos/P1074777.RW2@0x730
+CIFV-0009,小端解析 12 B 项并核对原表值,吻合,tag=0x1106 type=0x4×1，inline @0x744，值=390,work/photos/P1074777.RW2@0x73C
+CIFV-0010,小端解析 12 B 项并核对原表值,吻合,tag=0x1200 type=0x101×1，inline @0x750，值=1,work/photos/P1074777.RW2@0x748
+CIFV-0011,小端解析 12 B 项并核对原表值,吻合,tag=0x1201 type=0x102×1，inline @0x75C，值=257,work/photos/P1074777.RW2@0x754
+CIFV-0012,小端解析 12 B 项并核对原表值,吻合,tag=0x1202 type=0x3×1，inline @0x768，值=16395,work/photos/P1074777.RW2@0x760
+CIFV-0013,小端解析 12 B 项并核对原表值,吻合,tag=0x1203 type=0x3×1，inline @0x774，值=25,work/photos/P1074777.RW2@0x76C
+CIFV-0014,小端解析 12 B 项并核对原表值,吻合,tag=0x1204 type=0x101×1，inline @0x780，值=1,work/photos/P1074777.RW2@0x778
+CIFV-0015,小端解析 12 B 项并核对原表值,吻合,tag=0x1205 type=0x3×1，inline @0x78C，值=2163,work/photos/P1074777.RW2@0x784
+CIFV-0016,小端解析 12 B 项并核对原表值,吻合,tag=0x1300 type=0x8×1，inline @0x798，值=1650,work/photos/P1074777.RW2@0x790
+CIFV-0017,小端解析 12 B 项并核对原表值,吻合,tag=0x1301 type=0x8×1，inline @0x7A4，值=1015,work/photos/P1074777.RW2@0x79C
+CIFV-0018,小端解析 12 B 项并核对原表值,吻合,tag=0x1302 type=0x8×1，inline @0x7B0，值=1536,work/photos/P1074777.RW2@0x7A8
+CIFV-0019,小端解析 12 B 项并核对原表值,吻合,tag=0x1303 type=0x8×1，inline @0x7BC，值=1174,work/photos/P1074777.RW2@0x7B4
+CIFV-0020,小端解析 12 B 项并核对原表值,吻合,tag=0x1304 type=0x8×1，inline @0x7C8，值=0,work/photos/P1074777.RW2@0x7C0
+CIFV-0021,小端解析 12 B 项并核对原表值,吻合,tag=0x1305 type=0x3×1，inline @0x7D4，值=0,work/photos/P1074777.RW2@0x7CC
+CIFV-0022,小端解析 12 B 项并核对原表值,吻合,tag=0x1306 type=0x8×1，inline @0x7E0，值=0,work/photos/P1074777.RW2@0x7D8
+CIFV-0023,小端解析 12 B 项并核对原表值,吻合,tag=0x1307 type=0x8×1，inline @0x7EC，值=0,work/photos/P1074777.RW2@0x7E4
+CIFV-0024,小端解析 12 B 项并核对原表值,吻合,tag=0x1308 type=0x101×1，inline @0x7F8，值=1,work/photos/P1074777.RW2@0x7F0
+CIFV-0025,小端解析 12 B 项并核对原表值,吻合,tag=0x1400 type=0x101×1，inline @0x804，值=0,work/photos/P1074777.RW2@0x7FC
+CIFV-0026,小端解析 12 B 项并核对原表值,吻合,tag=0x1401 type=0x101×1，inline @0x810，值=0,work/photos/P1074777.RW2@0x808
+CIFV-0027,小端解析 12 B 项并核对原表值,吻合,tag=0x140B type=0x3×1，inline @0x81C，值=0,work/photos/P1074777.RW2@0x814
+CIFV-0028,小端解析 12 B 项并核对原表值,吻合,tag=0x1410 type=0x3×1，inline @0x828，值=306,work/photos/P1074777.RW2@0x820
+CIFV-0029,小端解析 12 B 项并核对原表值,吻合,tag=0x1411 type=0x3×8，data @0xDE4，值=2048 2048 2048 2048 2048 2048 2048 2048,work/photos/P1074777.RW2@0x82C
+CIFV-0030,小端解析 12 B 项并核对原表值,吻合,tag=0x1412 type=0x1×1，inline @0x840，值=0,work/photos/P1074777.RW2@0x838
+CIFV-0031,小端解析 12 B 项并核对原表值,吻合,tag=0x1413 type=0x1×1，inline @0x84C，值=1,work/photos/P1074777.RW2@0x844
+CIFV-0032,小端解析 12 B 项并核对原表值,吻合,tag=0x1500 type=0x1×1，inline @0x858，值=3,work/photos/P1074777.RW2@0x850
+CIFV-0033,小端解析 12 B 项并核对原表值,吻合,tag=0x150D type=0x3×1，inline @0x864，值=256,work/photos/P1074777.RW2@0x85C
+CIFV-0034,小端解析 12 B 项并核对原表值,吻合,tag=0x1512 type=0x3×4，data @0xDF4，值=6 6 6 5,work/photos/P1074777.RW2@0x868
+CIFV-0035,小端解析 12 B 项并核对原表值,吻合,tag=0x1513 type=0x8×4，data @0xDFC，值=147 -224 -2034 -3882,work/photos/P1074777.RW2@0x874
+CIFV-0036,小端解析 12 B 项并核对原表值,吻合,tag=0x1514 type=0x8×4，data @0xE04，值=283 1340 4635 7737,work/photos/P1074777.RW2@0x880
+CIFV-0037,小端解析 12 B 项并核对原表值,吻合,tag=0x1515 type=0x1×2，inline @0x894，值=2 2,work/photos/P1074777.RW2@0x88C
+CIFV-0038,小端解析 12 B 项并核对原表值,吻合,tag=0x1516 type=0x1×2，inline @0x8A0，值=32 32,work/photos/P1074777.RW2@0x898
+CIFV-0039,小端解析 12 B 项并核对原表值,吻合,tag=0x2009 type=0x3×8，data @0xE0C，值=2048 2048 2048 2048 2048 2048 2048 2048,work/photos/P1074777.RW2@0x8A4
+CIFV-0040,小端解析 12 B 项并核对原表值,吻合,tag=0x3000 type=0x3×1，inline @0x8B8，值=1522,work/photos/P1074777.RW2@0x8B0
+CIFV-0041,小端解析 12 B 项并核对原表值,吻合,tag=0x3001 type=0x3×1，inline @0x8C4，值=2557,work/photos/P1074777.RW2@0x8BC
+CIFV-0042,小端解析 12 B 项并核对原表值,吻合,tag=0x3002 type=0x3×1，inline @0x8D0，值=2146,work/photos/P1074777.RW2@0x8C8
+CIFV-0043,小端解析 12 B 项并核对原表值,吻合,tag=0x3003 type=0x3×1，inline @0x8DC，值=1694,work/photos/P1074777.RW2@0x8D4
+CIFV-0044,小端解析 12 B 项并核对原表值,吻合,tag=0x3004 type=0x3×1，inline @0x8E8，值=1523,work/photos/P1074777.RW2@0x8E0
+CIFV-0045,小端解析 12 B 项并核对原表值,吻合,tag=0x3005 type=0x3×1，inline @0x8F4，值=2563,work/photos/P1074777.RW2@0x8EC
+CIFV-0046,小端解析 12 B 项并核对原表值,吻合,tag=0x3006 type=0x3×1，inline @0x900，值=2142,work/photos/P1074777.RW2@0x8F8
+CIFV-0047,小端解析 12 B 项并核对原表值,吻合,tag=0x3007 type=0x3×1，inline @0x90C，值=1696,work/photos/P1074777.RW2@0x904
+CIFV-0048,小端解析 12 B 项并核对原表值,吻合,tag=0x3100 type=0x3×1，inline @0x918，值=1519,work/photos/P1074777.RW2@0x910
+CIFV-0049,小端解析 12 B 项并核对原表值,吻合,tag=0x3101 type=0x3×1，inline @0x924，值=2555,work/photos/P1074777.RW2@0x91C
+CIFV-0050,小端解析 12 B 项并核对原表值,吻合,tag=0x3102 type=0x3×1，inline @0x930，值=2133,work/photos/P1074777.RW2@0x928
+CIFV-0051,小端解析 12 B 项并核对原表值,吻合,tag=0x3103 type=0x3×1，inline @0x93C，值=1695,work/photos/P1074777.RW2@0x934
+CIFV-0052,小端解析 12 B 项并核对原表值,吻合,tag=0x3104 type=0x3×1，inline @0x948，值=1523,work/photos/P1074777.RW2@0x940
+CIFV-0053,小端解析 12 B 项并核对原表值,吻合,tag=0x3105 type=0x3×1，inline @0x954，值=2561,work/photos/P1074777.RW2@0x94C
+CIFV-0054,小端解析 12 B 项并核对原表值,吻合,tag=0x3106 type=0x3×1，inline @0x960，值=2141,work/photos/P1074777.RW2@0x958
+CIFV-0055,小端解析 12 B 项并核对原表值,吻合,tag=0x3107 type=0x3×1，inline @0x96C，值=1696,work/photos/P1074777.RW2@0x964
+CIFV-0056,小端解析 12 B 项并核对原表值,吻合,tag=0x3108 type=0x3×1，inline @0x978，值=1523,work/photos/P1074777.RW2@0x970
+CIFV-0057,小端解析 12 B 项并核对原表值,吻合,tag=0x3109 type=0x3×1，inline @0x984，值=2551,work/photos/P1074777.RW2@0x97C
+CIFV-0058,小端解析 12 B 项并核对原表值,吻合,tag=0x310A type=0x3×1，inline @0x990，值=2143,work/photos/P1074777.RW2@0x988
+CIFV-0059,小端解析 12 B 项并核对原表值,吻合,tag=0x310B type=0x3×1，inline @0x99C，值=1691,work/photos/P1074777.RW2@0x994
+CIFV-0060,小端解析 12 B 项并核对原表值,吻合,tag=0x3300 type=0x1×1，inline @0x9A8，值=0,work/photos/P1074777.RW2@0x9A0
+CIFV-0061,小端解析 12 B 项并核对原表值,吻合,tag=0x3400 type=0x3×1，inline @0x9B4，值=2385,work/photos/P1074777.RW2@0x9AC
+CIFV-0062,小端解析 12 B 项并核对原表值,吻合,tag=0x3401 type=0x3×1，inline @0x9C0，值=2175,work/photos/P1074777.RW2@0x9B8
+CIFV-0063,小端解析 12 B 项并核对原表值,吻合,tag=0x3410 type=0x3×1，inline @0x9CC，值=0,work/photos/P1074777.RW2@0x9C4
+CIFV-0064,小端解析 12 B 项并核对原表值,吻合,tag=0x3411 type=0x3×1，inline @0x9D8，值=0,work/photos/P1074777.RW2@0x9D0
+CIFV-0065,小端解析 12 B 项并核对原表值,吻合,tag=0x3420 type=0x3×1，inline @0x9E4，值=2564,work/photos/P1074777.RW2@0x9DC
+CIFV-0066,小端解析 12 B 项并核对原表值,吻合,tag=0x3421 type=0x3×1，inline @0x9F0，值=1560,work/photos/P1074777.RW2@0x9E8
+CIFV-0067,小端解析 12 B 项并核对原表值,吻合,tag=0x3500 type=0x4×1，inline @0x9FC，值=322,work/photos/P1074777.RW2@0x9F4
+CIFV-0068,小端解析 12 B 项并核对原表值,吻合,tag=0x3501 type=0x1×1，inline @0xA08，值=1,work/photos/P1074777.RW2@0xA00
+CIFV-0069,小端解析 12 B 项并核对原表值,吻合,tag=0x3502 type=0x101×1，inline @0xA14，值=0,work/photos/P1074777.RW2@0xA0C
+CIFV-0070,小端解析 12 B 项并核对原表值,吻合,tag=0x3503 type=0x101×1，inline @0xA20，值=0,work/photos/P1074777.RW2@0xA18
+CIFV-0071,小端解析 12 B 项并核对原表值,吻合,tag=0x3504 type=0x8×1，inline @0xA2C，值=1352,work/photos/P1074777.RW2@0xA24
+CIFV-0072,小端解析 12 B 项并核对原表值,吻合,tag=0x3505 type=0x3×1，inline @0xA38，值=1650,work/photos/P1074777.RW2@0xA30
+CIFV-0073,小端解析 12 B 项并核对原表值,吻合,tag=0x3506 type=0x4×1，inline @0xA44，值=322,work/photos/P1074777.RW2@0xA3C
+CIFV-0074,小端解析 12 B 项并核对原表值,吻合,tag=0x3600 type=0x1×1，inline @0xA50，值=0,work/photos/P1074777.RW2@0xA48
+CIFV-0075,小端解析 12 B 项并核对原表值,吻合,tag=0x3601 type=0x4×1，inline @0xA5C，值=0,work/photos/P1074777.RW2@0xA54
+CIFV-0076,小端解析 12 B 项并核对原表值,吻合,tag=0x3700 type=0x1×1，inline @0xA68，值=0,work/photos/P1074777.RW2@0xA60
+CIFV-0077,小端解析 12 B 项并核对原表值,吻合,tag=0x3701 type=0x101×1，inline @0xA74，值=0,work/photos/P1074777.RW2@0xA6C
+CIFV-0078,小端解析 12 B 项并核对原表值,吻合,tag=0x3702 type=0x101×1，inline @0xA80，值=0,work/photos/P1074777.RW2@0xA78
+CIFV-0079,小端解析 12 B 项并核对原表值,吻合,tag=0x3703 type=0x3×1，inline @0xA8C，值=0,work/photos/P1074777.RW2@0xA84
+CIFV-0080,小端解析 12 B 项并核对原表值,吻合,tag=0x3704 type=0x1×1，inline @0xA98，值=128,work/photos/P1074777.RW2@0xA90
+CIFV-0081,小端解析 12 B 项并核对原表值,吻合,tag=0x3705 type=0x1×1，inline @0xAA4，值=0,work/photos/P1074777.RW2@0xA9C
+CIFV-0082,小端解析 12 B 项并核对原表值,吻合,tag=0x3706 type=0x1×1，inline @0xAB0，值=0,work/photos/P1074777.RW2@0xAA8
+CIFV-0083,小端解析 12 B 项并核对原表值,吻合,tag=0x3707 type=0x101×1，inline @0xABC，值=0,work/photos/P1074777.RW2@0xAB4
+CIFV-0084,小端解析 12 B 项并核对原表值,吻合,tag=0x3708 type=0x101×1，inline @0xAC8，值=0,work/photos/P1074777.RW2@0xAC0
+CIFV-0085,小端解析 12 B 项并核对原表值,吻合,tag=0x3709 type=0x3×1，inline @0xAD4，值=0,work/photos/P1074777.RW2@0xACC
+CIFV-0086,小端解析 12 B 项并核对原表值,吻合,tag=0x4000 type=0x102×1，inline @0xAE0，值=0,work/photos/P1074777.RW2@0xAD8
+CIFV-0087,小端解析 12 B 项并核对原表值,吻合,tag=0x4001 type=0x102×1，inline @0xAEC，值=3,work/photos/P1074777.RW2@0xAE4
+CIFV-0088,小端解析 12 B 项并核对原表值,吻合,tag=0x4002 type=0x102×1，inline @0xAF8，值=3,work/photos/P1074777.RW2@0xAF0
+CIFV-0089,小端解析 12 B 项并核对原表值,吻合,tag=0x4003 type=0x102×1，inline @0xB04，值=4,work/photos/P1074777.RW2@0xAFC
+DNGCIF-0001,重读构造器和实际头部,吻合,file 0x99ADE4–0x99AE00 合成 II* 头和偏移 8。实物块 0x6D2 内 89 项。容器链接位于外层 0x692。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+DNGCIF-0002,取局部调用指令并按 file 坐标计算目标,限定,file 0x4AA45C BL→0x99AD90，本项只确认静态调用边，未核全局唯一性或运行触发。,work/compress_pr_app.bin
+DNGCIF-0004,取局部调用指令并按 file 坐标计算目标,限定,file 0x3C6CF0 BL→0x4AA2C0，本项只确认静态调用边，未核全局唯一性或运行触发。,work/compress_pr_app.bin
+DNGCIF-0006,取局部调用指令并按 file 坐标计算目标,限定,file 0x3C95D8 BL→0x3C6B00，本项只确认静态调用边，未核全局唯一性或运行触发。,work/compress_pr_app.bin
+DNGCIF-0008,取局部调用指令并按 file 坐标计算目标,限定,file 0x3C9654 BL→0x3C9460，本项只确认静态调用边，未核全局唯一性或运行触发。,work/compress_pr_app.bin
+DNGCIF-0011,复查各模式表实际乘数,差异,4 处先检查 (mode−8)≤253。前三处乘 (mode−8)，步长 0xE34/0x128/0x28。0x4AC300 实际乘原 mode×0x5C，未减 8。,work/compress_pr_app.bin
+DNGCIF-0012,重建输出表寻址,吻合,file 0x4AC040，基址+(mode−8)×0x128+0x68。,work/compress_pr_app.bin
+DNGCIF-0016,检查比例码与调用次序,限定,0x4AA2E8 取码，0x4AA45C 已调用 CameraIFD，0x4AA4C8/D8/E8 再对三路做 Q10 缩放。,work/compress_pr_app.bin
+DNGCIF-0018,遍历顶层及 Exif,吻合,IFD0@0x18 共 59 项，第 46 项 0x0064。IFD0 与 Exif 31 项均无直接 0x0120。,work/photos/P1074777.RW2
+DNGCIF-0019,复读 0x0064 条目,限定,entry@0x236，value@0x23E=0x684。只核实物链接，未复核外部工具。,work/photos/P1074777.RW2
+DNGCIF-0020,解析子目录及两处后继指针,吻合,0x684 起 6 项，0x0038/0120/0121/0122/0124/0125。顶层 0x2DE 和子目录 0x6CE 后继均 0。,work/photos/P1074777.RW2
+DNGCIF-0021,读取子目录 0x0120,吻合,entry@0x692，type=7 count=2048，指向 0x6D2。,work/photos/P1074777.RW2
+DNGCIF-0022,核私有长度与文件实际长度,吻合,0x0122 type=4×1，0x1FC4200=33309184 B，等于文件大小。,work/photos/P1074777.RW2
+DNGCIF-0023,交叉计算上下左右边界,吻合,0x0125 在 0xED2 的两项 u32 为 6000×4000。顶层 6004−4=6000，4004−4=4000，与第二 JPEG 同尺寸。,work/photos/P1074777.RW2
+DNGCIF-0024,计数与类型直方图,吻合,89 项，count 1/2/4/8 对应 82/2/3/2 项，类型 1/3/4/8/257/258 对应 12/41/5/11/15/5 项。,work/photos/P1074777.RW2 + work/compress_pr_app.bin
+DNGCIF-0025,区分目录尾、数据尾与槽尾,限定,0x6D2+10+89×12=0xB08 仅为条目尾。5 段外置值至 0xE1C，整个槽止于 0xED2。,work/photos/P1074777.RW2
+DNGCIF-0027,复核 E28 两层指针,吻合,顶层无直接 0x0120。经 0x0064→0x684→0x0120 可达 0x6D2。,work/photos/P1074777.RW2
+DNGCIF-0043,以现有 RW2 检验模式断言,限定,0x0121 与 0x1001 均为 0，此帧有间接 0x0120。仅 1 个 RW2 样本，不能据此涵盖所有模式或高分辨率取值。,work/photos/P1074777.RW2
+DNGCIF-0044,以现有 RW2 检验模式断言,限定,0x0121 与 0x1001 均为 0，此帧有间接 0x0120。仅 1 个 RW2 样本，不能据此涵盖所有模式或高分辨率取值。,work/photos/P1074777.RW2
+DNGCIF-0045,以现有 RW2 检验模式断言,限定,0x0121 与 0x1001 均为 0，此帧有间接 0x0120。仅 1 个 RW2 样本，不能据此涵盖所有模式或高分辨率取值。,work/photos/P1074777.RW2
+DNGR-0028,按组件分别计数,限定,Adobe 在 pb1 为 88 次，app 为 0 次。本次未将该字符串当作 DNG 写出证据。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/compress_pr_app.bin
+EXIF2-0001,重读构造器和实际头部,吻合,file 0x99ADE4–0x99AE00 合成 II* 头和偏移 8。实物块 0x6D2 内 89 项。容器链接位于外层 0x692。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+EXIF2-0002,回填指令与目录项长,吻合,file 0x99B934 写 +8，0x99B940 比较 150。实物 (0xB08−0x6DC)/12=89。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+EXIF2-0003,读取长度比较与分支,吻合,0x999648 取宽度，0x999650 乘计数，0x999658 比 4。实物有 84 项内联、5 项外置。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+EXIF2-0004,复查 12 次字节存储和游标步幅,限定,+0/+2/+4/+8 对应 tag/type/count/value。0x999544 只写 count 低字节，+5..7 写零，当前实物 count 最大 8。,work/compress_pr_app.bin@0x999520 + work/photos/P1074777.RW2
+EXIF2-0005,按实际 cmp 与条件分支逐类型取宽,吻合,类型 1/3/4/6/8/9/0x101/0x102 对应 1/2/4/1/2/4/1/4 B。实物私有类型各 15、5 项。,work/compress_pr_app.bin@0x999580 + work/photos/P1074777.RW2
+EXIF2-0006,取局部调用指令并按 file 坐标计算目标,限定,file 0x4AA45C BL→0x99AD90，本项只确认静态调用边，未核全局唯一性或运行触发。,work/compress_pr_app.bin
+EXIF2-0007,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AE14，来源 x21+0x20，每元素 1 B。tag=0x1000 type=0x101×1，inline @0x6E4，值=0,work/compress_pr_app.bin@0x99AE14 + work/photos/P1074777.RW2@0x6DC
+EXIF2-0008,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AE34，来源 x21+0x28，每元素 1 B。tag=0x1001 type=0x101×1，inline @0x6F0，值=0,work/compress_pr_app.bin@0x99AE34 + work/photos/P1074777.RW2@0x6E8
+EXIF2-0009,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AE54，来源 x21+0x29，每元素 1 B。tag=0x1002 type=0x101×1，inline @0x6FC，值=0,work/compress_pr_app.bin@0x99AE54 + work/photos/P1074777.RW2@0x6F4
+EXIF2-0010,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AE74，来源 x21+0x1d4，每元素 2 B。tag=0x1100 type=0x3×1，inline @0x708，值=246,work/compress_pr_app.bin@0x99AE74 + work/photos/P1074777.RW2@0x700
+EXIF2-0011,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AE94，来源 x21+0x1d6，每元素 2 B。tag=0x1101 type=0x3×1，inline @0x714，值=78,work/compress_pr_app.bin@0x99AE94 + work/photos/P1074777.RW2@0x70C
+EXIF2-0012,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AEB4，来源 x21+0x1d8，每元素 1 B。tag=0x1102 type=0x101×1，inline @0x720，值=0,work/compress_pr_app.bin@0x99AEB4 + work/photos/P1074777.RW2@0x718
+EXIF2-0013,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AED4，来源 x21+0x1da，每元素 2 B。tag=0x1104 type=0x8×1，inline @0x72C，值=0,work/compress_pr_app.bin@0x99AED4 + work/photos/P1074777.RW2@0x724
+EXIF2-0014,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AEF4，来源 x21+0x1dc，每元素 4 B。tag=0x1105 type=0x4×1，inline @0x738，值=246,work/compress_pr_app.bin@0x99AEF4 + work/photos/P1074777.RW2@0x730
+EXIF2-0015,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AF14，来源 x21+0x1e0，每元素 4 B。tag=0x1106 type=0x4×1，inline @0x744，值=390,work/compress_pr_app.bin@0x99AF14 + work/photos/P1074777.RW2@0x73C
+EXIF2-0016,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AF34，来源 x21+0x1e4，每元素 1 B。tag=0x1200 type=0x101×1，inline @0x750，值=1,work/compress_pr_app.bin@0x99AF34 + work/photos/P1074777.RW2@0x748
+EXIF2-0017,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AF54，来源 x21+0x1e8，每元素 4 B。tag=0x1201 type=0x102×1，inline @0x75C，值=257,work/compress_pr_app.bin@0x99AF54 + work/photos/P1074777.RW2@0x754
+EXIF2-0018,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AF74，来源 x21+0x1ec，每元素 2 B。tag=0x1202 type=0x3×1，inline @0x768，值=16395,work/compress_pr_app.bin@0x99AF74 + work/photos/P1074777.RW2@0x760
+EXIF2-0019,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AF94，来源 x21+0x1ee，每元素 2 B。tag=0x1203 type=0x3×1，inline @0x774，值=25,work/compress_pr_app.bin@0x99AF94 + work/photos/P1074777.RW2@0x76C
+EXIF2-0020,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AFB4，来源 x21+0x1f0，每元素 1 B。tag=0x1204 type=0x101×1，inline @0x780，值=1,work/compress_pr_app.bin@0x99AFB4 + work/photos/P1074777.RW2@0x778
+EXIF2-0021,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AFD4，来源 x21+0x1f2，每元素 2 B。tag=0x1205 type=0x3×1，inline @0x78C，值=2163,work/compress_pr_app.bin@0x99AFD4 + work/photos/P1074777.RW2@0x784
+EXIF2-0022,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99AFF4，来源 x21+0x1f4，每元素 2 B。tag=0x1300 type=0x8×1，inline @0x798，值=1650,work/compress_pr_app.bin@0x99AFF4 + work/photos/P1074777.RW2@0x790
+EXIF2-0023,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B014，来源 x21+0x1f6，每元素 2 B。tag=0x1301 type=0x8×1，inline @0x7A4，值=1015,work/compress_pr_app.bin@0x99B014 + work/photos/P1074777.RW2@0x79C
+EXIF2-0024,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B034，来源 x21+0x1f8，每元素 2 B。tag=0x1302 type=0x8×1，inline @0x7B0，值=1536,work/compress_pr_app.bin@0x99B034 + work/photos/P1074777.RW2@0x7A8
+EXIF2-0025,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B054，来源 x21+0x1fa，每元素 2 B。tag=0x1303 type=0x8×1，inline @0x7BC，值=1174,work/compress_pr_app.bin@0x99B054 + work/photos/P1074777.RW2@0x7B4
+EXIF2-0026,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B074，来源 x21+0x200，每元素 2 B。tag=0x1304 type=0x8×1，inline @0x7C8，值=0,work/compress_pr_app.bin@0x99B074 + work/photos/P1074777.RW2@0x7C0
+EXIF2-0027,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B094，来源 x21+0x202，每元素 2 B。tag=0x1305 type=0x3×1，inline @0x7D4，值=0,work/compress_pr_app.bin@0x99B094 + work/photos/P1074777.RW2@0x7CC
+EXIF2-0028,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B0B4，来源 x21+0x1fc，每元素 2 B。tag=0x1306 type=0x8×1，inline @0x7E0，值=0,work/compress_pr_app.bin@0x99B0B4 + work/photos/P1074777.RW2@0x7D8
+EXIF2-0029,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B0D4，来源 x21+0x1fe，每元素 2 B。tag=0x1307 type=0x8×1，inline @0x7EC，值=0,work/compress_pr_app.bin@0x99B0D4 + work/photos/P1074777.RW2@0x7E4
+EXIF2-0030,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B0F4，来源 x21+0x208，每元素 1 B。tag=0x1308 type=0x101×1，inline @0x7F8，值=1,work/compress_pr_app.bin@0x99B0F4 + work/photos/P1074777.RW2@0x7F0
+EXIF2-0031,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B114，来源 x21+0x238，每元素 1 B。tag=0x1400 type=0x101×1，inline @0x804，值=0,work/compress_pr_app.bin@0x99B114 + work/photos/P1074777.RW2@0x7FC
+EXIF2-0032,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B134，来源 x21+0x239，每元素 1 B。tag=0x1401 type=0x101×1，inline @0x810，值=0,work/compress_pr_app.bin@0x99B134 + work/photos/P1074777.RW2@0x808
+EXIF2-0033,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B154，来源 sp+0x32，每元素 2 B。tag=0x140B type=0x3×1，inline @0x81C，值=0,work/compress_pr_app.bin@0x99B154 + work/photos/P1074777.RW2@0x814
+EXIF2-0034,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B174，来源 x21+0x24a，每元素 2 B。tag=0x1410 type=0x3×1，inline @0x828，值=306,work/compress_pr_app.bin@0x99B174 + work/photos/P1074777.RW2@0x820
+EXIF2-0035,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B194，来源 sp+0x40，每元素 2 B。tag=0x1411 type=0x3×8，data @0xDE4，值=2048 2048 2048 2048 2048 2048 2048 2048,work/compress_pr_app.bin@0x99B194 + work/photos/P1074777.RW2@0x82C
+EXIF2-0036,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B1B4，来源 x21+0x24c，每元素 1 B。tag=0x1412 type=0x1×1，inline @0x840，值=0,work/compress_pr_app.bin@0x99B1B4 + work/photos/P1074777.RW2@0x838
+EXIF2-0037,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B1D4，来源 x21+0x17，每元素 1 B。tag=0x1413 type=0x1×1，inline @0x84C，值=1,work/compress_pr_app.bin@0x99B1D4 + work/photos/P1074777.RW2@0x844
+EXIF2-0038,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B1F4，来源 x21+0x24d，每元素 1 B。tag=0x1500 type=0x1×1，inline @0x858，值=3,work/compress_pr_app.bin@0x99B1F4 + work/photos/P1074777.RW2@0x850
+EXIF2-0039,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B214，来源 x21+0x266，每元素 2 B。tag=0x150D type=0x3×1，inline @0x864，值=256,work/compress_pr_app.bin@0x99B214 + work/photos/P1074777.RW2@0x85C
+EXIF2-0040,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B234，来源 x21+0x24e，每元素 2 B。tag=0x1512 type=0x3×4，data @0xDF4，值=6 6 6 5,work/compress_pr_app.bin@0x99B234 + work/photos/P1074777.RW2@0x868
+EXIF2-0041,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B254，来源 x21+0x256，每元素 2 B。tag=0x1513 type=0x8×4，data @0xDFC，值=147 -224 -2034 -3882,work/compress_pr_app.bin@0x99B254 + work/photos/P1074777.RW2@0x874
+EXIF2-0042,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B274，来源 x21+0x25e，每元素 2 B。tag=0x1514 type=0x8×4，data @0xE04，值=283 1340 4635 7737,work/compress_pr_app.bin@0x99B274 + work/photos/P1074777.RW2@0x880
+EXIF2-0043,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B294，来源 x21+0x268，每元素 1 B。tag=0x1515 type=0x1×2，inline @0x894，值=2 2,work/compress_pr_app.bin@0x99B294 + work/photos/P1074777.RW2@0x88C
+EXIF2-0044,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B2B4，来源 x21+0x26a，每元素 1 B。tag=0x1516 type=0x1×2，inline @0x8A0，值=32 32,work/compress_pr_app.bin@0x99B2B4 + work/photos/P1074777.RW2@0x898
+EXIF2-0045,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B2D4，来源 sp+0x50，每元素 2 B。tag=0x2009 type=0x3×8，data @0xE0C，值=2048 2048 2048 2048 2048 2048 2048 2048,work/compress_pr_app.bin@0x99B2D4 + work/photos/P1074777.RW2@0x8A4
+EXIF2-0046,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B2F4，来源 x21+0xaf0，每元素 2 B。tag=0x3000 type=0x3×1，inline @0x8B8，值=1522,work/compress_pr_app.bin@0x99B2F4 + work/photos/P1074777.RW2@0x8B0
+EXIF2-0047,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B314，来源 x21+0xaf2，每元素 2 B。tag=0x3001 type=0x3×1，inline @0x8C4，值=2557,work/compress_pr_app.bin@0x99B314 + work/photos/P1074777.RW2@0x8BC
+EXIF2-0048,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B334，来源 x21+0xaf4，每元素 2 B。tag=0x3002 type=0x3×1，inline @0x8D0，值=2146,work/compress_pr_app.bin@0x99B334 + work/photos/P1074777.RW2@0x8C8
+EXIF2-0049,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B354，来源 x21+0xaf6，每元素 2 B。tag=0x3003 type=0x3×1，inline @0x8DC，值=1694,work/compress_pr_app.bin@0x99B354 + work/photos/P1074777.RW2@0x8D4
+EXIF2-0050,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B374，来源 x21+0xaf8，每元素 2 B。tag=0x3004 type=0x3×1，inline @0x8E8，值=1523,work/compress_pr_app.bin@0x99B374 + work/photos/P1074777.RW2@0x8E0
+EXIF2-0051,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B394，来源 x21+0xafa，每元素 2 B。tag=0x3005 type=0x3×1，inline @0x8F4，值=2563,work/compress_pr_app.bin@0x99B394 + work/photos/P1074777.RW2@0x8EC
+EXIF2-0052,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B3B4，来源 x21+0xafc，每元素 2 B。tag=0x3006 type=0x3×1，inline @0x900，值=2142,work/compress_pr_app.bin@0x99B3B4 + work/photos/P1074777.RW2@0x8F8
+EXIF2-0053,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B3D4，来源 x21+0xafe，每元素 2 B。tag=0x3007 type=0x3×1，inline @0x90C，值=1696,work/compress_pr_app.bin@0x99B3D4 + work/photos/P1074777.RW2@0x904
+EXIF2-0054,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B3F4，来源 x21+0xb00，每元素 2 B。tag=0x3100 type=0x3×1，inline @0x918，值=1519,work/compress_pr_app.bin@0x99B3F4 + work/photos/P1074777.RW2@0x910
+EXIF2-0055,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B414，来源 x21+0xb02，每元素 2 B。tag=0x3101 type=0x3×1，inline @0x924，值=2555,work/compress_pr_app.bin@0x99B414 + work/photos/P1074777.RW2@0x91C
+EXIF2-0056,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B434，来源 x21+0xb04，每元素 2 B。tag=0x3102 type=0x3×1，inline @0x930，值=2133,work/compress_pr_app.bin@0x99B434 + work/photos/P1074777.RW2@0x928
+EXIF2-0057,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B454，来源 x21+0xb06，每元素 2 B。tag=0x3103 type=0x3×1，inline @0x93C，值=1695,work/compress_pr_app.bin@0x99B454 + work/photos/P1074777.RW2@0x934
+EXIF2-0058,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B474，来源 x21+0xb08，每元素 2 B。tag=0x3104 type=0x3×1，inline @0x948，值=1523,work/compress_pr_app.bin@0x99B474 + work/photos/P1074777.RW2@0x940
+EXIF2-0059,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B494，来源 x21+0xb0a，每元素 2 B。tag=0x3105 type=0x3×1，inline @0x954，值=2561,work/compress_pr_app.bin@0x99B494 + work/photos/P1074777.RW2@0x94C
+EXIF2-0060,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B4B4，来源 x21+0xb0c，每元素 2 B。tag=0x3106 type=0x3×1，inline @0x960，值=2141,work/compress_pr_app.bin@0x99B4B4 + work/photos/P1074777.RW2@0x958
+EXIF2-0061,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B4D4，来源 x21+0xb0e，每元素 2 B。tag=0x3107 type=0x3×1，inline @0x96C，值=1696,work/compress_pr_app.bin@0x99B4D4 + work/photos/P1074777.RW2@0x964
+EXIF2-0062,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B4F4，来源 x21+0xb10，每元素 2 B。tag=0x3108 type=0x3×1，inline @0x978，值=1523,work/compress_pr_app.bin@0x99B4F4 + work/photos/P1074777.RW2@0x970
+EXIF2-0063,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B514，来源 x21+0xb12，每元素 2 B。tag=0x3109 type=0x3×1，inline @0x984，值=2551,work/compress_pr_app.bin@0x99B514 + work/photos/P1074777.RW2@0x97C
+EXIF2-0064,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B534，来源 x21+0xb14，每元素 2 B。tag=0x310A type=0x3×1，inline @0x990，值=2143,work/compress_pr_app.bin@0x99B534 + work/photos/P1074777.RW2@0x988
+EXIF2-0065,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B554，来源 x21+0xb16，每元素 2 B。tag=0x310B type=0x3×1，inline @0x99C，值=1691,work/compress_pr_app.bin@0x99B554 + work/photos/P1074777.RW2@0x994
+EXIF2-0066,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B574，来源 x21+0xb18，每元素 1 B。tag=0x3300 type=0x1×1，inline @0x9A8，值=0,work/compress_pr_app.bin@0x99B574 + work/photos/P1074777.RW2@0x9A0
+EXIF2-0067,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B594，来源 x21+0xb1a，每元素 2 B。tag=0x3400 type=0x3×1，inline @0x9B4，值=2385,work/compress_pr_app.bin@0x99B594 + work/photos/P1074777.RW2@0x9AC
+EXIF2-0068,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B5B4，来源 x21+0xb1c，每元素 2 B。tag=0x3401 type=0x3×1，inline @0x9C0，值=2175,work/compress_pr_app.bin@0x99B5B4 + work/photos/P1074777.RW2@0x9B8
+EXIF2-0069,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B5D4，来源 x21+0xb1e，每元素 2 B。tag=0x3410 type=0x3×1，inline @0x9CC，值=0,work/compress_pr_app.bin@0x99B5D4 + work/photos/P1074777.RW2@0x9C4
+EXIF2-0070,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B5F4，来源 x21+0xb20，每元素 2 B。tag=0x3411 type=0x3×1，inline @0x9D8，值=0,work/compress_pr_app.bin@0x99B5F4 + work/photos/P1074777.RW2@0x9D0
+EXIF2-0071,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B614，来源 x21+0xb22，每元素 2 B。tag=0x3420 type=0x3×1，inline @0x9E4，值=2564,work/compress_pr_app.bin@0x99B614 + work/photos/P1074777.RW2@0x9DC
+EXIF2-0072,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B634，来源 x21+0xb24，每元素 2 B。tag=0x3421 type=0x3×1，inline @0x9F0，值=1560,work/compress_pr_app.bin@0x99B634 + work/photos/P1074777.RW2@0x9E8
+EXIF2-0073,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B654，来源 x21+0xb28，每元素 4 B。tag=0x3500 type=0x4×1，inline @0x9FC，值=322,work/compress_pr_app.bin@0x99B654 + work/photos/P1074777.RW2@0x9F4
+EXIF2-0074,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B674，来源 x21+0xb2c，每元素 1 B。tag=0x3501 type=0x1×1，inline @0xA08，值=1,work/compress_pr_app.bin@0x99B674 + work/photos/P1074777.RW2@0xA00
+EXIF2-0075,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B694，来源 x21+0xb2d，每元素 1 B。tag=0x3502 type=0x101×1，inline @0xA14，值=0,work/compress_pr_app.bin@0x99B694 + work/photos/P1074777.RW2@0xA0C
+EXIF2-0076,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B6B4，来源 x21+0xb2e，每元素 1 B。tag=0x3503 type=0x101×1，inline @0xA20，值=0,work/compress_pr_app.bin@0x99B6B4 + work/photos/P1074777.RW2@0xA18
+EXIF2-0077,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B6D4，来源 x21+0xb30，每元素 2 B。tag=0x3504 type=0x8×1，inline @0xA2C，值=1352,work/compress_pr_app.bin@0x99B6D4 + work/photos/P1074777.RW2@0xA24
+EXIF2-0078,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B6F4，来源 x21+0xb32，每元素 2 B。tag=0x3505 type=0x3×1，inline @0xA38，值=1650,work/compress_pr_app.bin@0x99B6F4 + work/photos/P1074777.RW2@0xA30
+EXIF2-0079,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B714，来源 x21+0xb34，每元素 4 B。tag=0x3506 type=0x4×1，inline @0xA44，值=322,work/compress_pr_app.bin@0x99B714 + work/photos/P1074777.RW2@0xA3C
+EXIF2-0080,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B734，来源 x21+0xb38，每元素 1 B。tag=0x3600 type=0x1×1，inline @0xA50，值=0,work/compress_pr_app.bin@0x99B734 + work/photos/P1074777.RW2@0xA48
+EXIF2-0081,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B754，来源 x21+0xb3c，每元素 4 B。tag=0x3601 type=0x4×1，inline @0xA5C，值=0,work/compress_pr_app.bin@0x99B754 + work/photos/P1074777.RW2@0xA54
+EXIF2-0082,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B774，来源 x21+0xb40，每元素 1 B。tag=0x3700 type=0x1×1，inline @0xA68，值=0,work/compress_pr_app.bin@0x99B774 + work/photos/P1074777.RW2@0xA60
+EXIF2-0083,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B794，来源 x21+0xb41，每元素 1 B。tag=0x3701 type=0x101×1，inline @0xA74，值=0,work/compress_pr_app.bin@0x99B794 + work/photos/P1074777.RW2@0xA6C
+EXIF2-0084,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B7B4，来源 x21+0xb42，每元素 1 B。tag=0x3702 type=0x101×1，inline @0xA80，值=0,work/compress_pr_app.bin@0x99B7B4 + work/photos/P1074777.RW2@0xA78
+EXIF2-0085,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B7D4，来源 x21+0xb44，每元素 2 B。tag=0x3703 type=0x3×1，inline @0xA8C，值=0,work/compress_pr_app.bin@0x99B7D4 + work/photos/P1074777.RW2@0xA84
+EXIF2-0086,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B7F4，来源 x21+0xb46，每元素 1 B。tag=0x3704 type=0x1×1，inline @0xA98，值=128,work/compress_pr_app.bin@0x99B7F4 + work/photos/P1074777.RW2@0xA90
+EXIF2-0087,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B814，来源 x21+0xb47，每元素 1 B。tag=0x3705 type=0x1×1，inline @0xAA4，值=0,work/compress_pr_app.bin@0x99B814 + work/photos/P1074777.RW2@0xA9C
+EXIF2-0088,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B834，来源 x21+0xb48，每元素 1 B。tag=0x3706 type=0x1×1，inline @0xAB0，值=0,work/compress_pr_app.bin@0x99B834 + work/photos/P1074777.RW2@0xAA8
+EXIF2-0089,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B854，来源 x21+0xb49，每元素 1 B。tag=0x3707 type=0x101×1，inline @0xABC，值=0,work/compress_pr_app.bin@0x99B854 + work/photos/P1074777.RW2@0xAB4
+EXIF2-0090,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B874，来源 x21+0xb4a，每元素 1 B。tag=0x3708 type=0x101×1，inline @0xAC8，值=0,work/compress_pr_app.bin@0x99B874 + work/photos/P1074777.RW2@0xAC0
+EXIF2-0091,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B894，来源 x21+0xb4c，每元素 2 B。tag=0x3709 type=0x3×1，inline @0xAD4，值=0,work/compress_pr_app.bin@0x99B894 + work/photos/P1074777.RW2@0xACC
+EXIF2-0092,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B8B4，来源 x21+0x228，每元素 4 B。tag=0x4000 type=0x102×1，inline @0xAE0，值=0,work/compress_pr_app.bin@0x99B8B4 + work/photos/P1074777.RW2@0xAD8
+EXIF2-0093,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B8D4，来源 x21+0x22c，每元素 4 B。tag=0x4001 type=0x102×1，inline @0xAEC，值=3,work/compress_pr_app.bin@0x99B8D4 + work/photos/P1074777.RW2@0xAE4
+EXIF2-0094,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B8F4，来源 x21+0x230，每元素 4 B。tag=0x4002 type=0x102×1，inline @0xAF8，值=3,work/compress_pr_app.bin@0x99B8F4 + work/photos/P1074777.RW2@0xAF0
+EXIF2-0095,逐调用解码 w1/w2/w3/x6，与 RW2 按序比对,吻合,BL @0x99B914，来源 x21+0x234，每元素 4 B。tag=0x4003 type=0x102×1，inline @0xB04，值=4,work/compress_pr_app.bin@0x99B914 + work/photos/P1074777.RW2@0xAFC
+EXIF2-0096,逐分支还原内部头构造器,限定,selector 低 16 位为 0 时清 0x400 B 并填头，1..44 选预置块，超过 44 返回 0。实拍 RW2 未见两个固定键值串。,work/compress_pr_app.bin@0x833900 + work/photos/P1074777.RW2
+EXIF2-0097,内部头逐项复读存储或复制指令,限定,file 0x8339B0，头 +0x0，2 B。0xB400，等于外层累计长度。,work/compress_pr_app.bin
+EXIF2-0098,内部头逐项复读存储或复制指令,吻合,file 0x8339D4，头 +0x2，2 B。x4 的 bit 0..15。,work/compress_pr_app.bin
+EXIF2-0099,内部头逐项复读存储或复制指令,吻合,file 0x8339D8，头 +0x4，2 B。x4 的 bit 32..47。,work/compress_pr_app.bin
+EXIF2-0100,内部头逐项复读存储或复制指令,吻合,file 0x8339DC，头 +0x6，2 B。x5 的 bit 0..15。,work/compress_pr_app.bin
+EXIF2-0101,内部头逐项复读存储或复制指令,吻合,file 0x8339B4，头 +0x8，2 B。x5 的 bit 32..47。,work/compress_pr_app.bin
+EXIF2-0102,内部头逐项复读存储或复制指令,吻合,file 0x8339B8，头 +0xA，2 B。x3 的 bit 0..15。,work/compress_pr_app.bin
+EXIF2-0103,内部头逐项复读存储或复制指令,吻合,file 0x8339BC，头 +0xC，2 B。x3 的 bit 32..47。,work/compress_pr_app.bin
+EXIF2-0104,内部头逐项复读存储或复制指令,限定,file 0x833A10，头 +0xE，5 B。第一 CFA 串由对象子表 +8 选择。,work/compress_pr_app.bin
+EXIF2-0105,内部头逐项复读存储或复制指令,吻合,file 0x833A64，头 +0x13，1 B。状态字节 +0x138 是否为 1。,work/compress_pr_app.bin
+EXIF2-0106,内部头逐项复读存储或复制指令,吻合,file 0x833A68，头 +0x14，1 B。w6 低 8 位。,work/compress_pr_app.bin
+EXIF2-0107,内部头逐项复读存储或复制指令,限定,file 0x833A78，头 +0x15，1 B。0x82 + (w7 低 8 位非零)。,work/compress_pr_app.bin
+EXIF2-0108,内部头逐项复读存储或复制指令,吻合,file 0x833A94，头 +0x16，2 B。0x48。,work/compress_pr_app.bin
+EXIF2-0109,内部头逐项复读存储或复制指令,吻合,file 0x833A9C，头 +0x18，2 B。0x400。,work/compress_pr_app.bin
+EXIF2-0110,内部头逐项复读存储或复制指令,吻合,file 0x833AA4，头 +0x1A，2 B。0xFFFF。,work/compress_pr_app.bin
+EXIF2-0111,内部头逐项复读存储或复制指令,吻合,file 0x833AA8，头 +0x1C，2 B。0xFFFF。,work/compress_pr_app.bin
+EXIF2-0112,内部头逐项复读存储或复制指令,吻合,file 0x833AB8，头 +0x1E，8 B。4 个 u16 分别写 +0x1E..+0x24。,work/compress_pr_app.bin
+EXIF2-0113,内部头逐项复读存储或复制指令,吻合,file 0x833AD8，头 +0x26，2 B。0xB400。,work/compress_pr_app.bin
+EXIF2-0114,内部头逐项复读存储或复制指令,吻合,file 0x833AE0，头 +0x28，1 B。0x10。,work/compress_pr_app.bin
+EXIF2-0115,内部头逐项复读存储或复制指令,吻合,file 0x833AE4，头 +0x2A，2 B。配置对象 +0xA8。,work/compress_pr_app.bin
+EXIF2-0116,内部头逐项复读存储或复制指令,吻合,file 0x833AE8，头 +0x2C，2 B。配置对象 +0xAA。,work/compress_pr_app.bin
+EXIF2-0117,内部头逐项复读存储或复制指令,吻合,file 0x833AF4，头 +0x32，2 B。配置对象 +0x40。,work/compress_pr_app.bin
+EXIF2-0118,内部头逐项复读存储或复制指令,吻合,file 0x833AFC，头 +0x34，2 B。配置对象 +0x42。,work/compress_pr_app.bin
+EXIF2-0119,内部头逐项复读存储或复制指令,限定,file 0x833C78，头 +0x38，5 B。第二 CFA 串由对象子表 +0 选择。,work/compress_pr_app.bin
+EXIF2-0120,内部头逐项复读存储或复制指令,吻合,file 0x833B04，头 +0x40，4 B。0x3FF。,work/compress_pr_app.bin
+EXIF2-0121,内部头逐项复读存储或复制指令,吻合,file 0x833B0C，头 +0x44，4 B。0xFFF。,work/compress_pr_app.bin
+EXIF2-0122,内部头逐项复读存储或复制指令,吻合,file 0x833B1C，头 +0x48，17 B。厂商名键含末零。,work/compress_pr_app.bin
+EXIF2-0123,内部头逐项复读存储或复制指令,吻合,file 0x833B2C，头 +0x68，10 B。Panasonic 含末零。,work/compress_pr_app.bin
+EXIF2-0124,内部头逐项复读存储或复制指令,吻合,file 0x833B3C，头 +0x88，12 B。相机名键含末零。,work/compress_pr_app.bin
+EXIF2-0125,内部头逐项复读存储或复制指令,吻合,file 0x833B50，头 +0xA8，26 B。memcpy 长 26 B。,work/compress_pr_app.bin
+EXIF2-0126,内部头逐项复读存储或复制指令,吻合,file 0x833B60，头 +0xC8，15 B。格式键含末零。,work/compress_pr_app.bin
+EXIF2-0127,内部头逐项复读存储或复制指令,差异,file 0x833B70，头 +0xE8，22 B。21 个字符，加终止符共写 22 B。原 length=21 只计字符。,work/compress_pr_app.bin
+EXIF2-0128,内部头逐项复读存储或复制指令,差异,file 0x833B80，头 +0x108，2 B。分配 0x90 栈帧后取 sp+0x98，即入口 sp+8。调用者另在入口 sp 放第一个栈参，按通用参数位置该项是第 10 个。,work/compress_pr_app.bin
+EXIF2-0129,内部头逐项复读存储或复制指令,吻合,file 0x833B88，头 +0x10C，4 B。入参 w2。,work/compress_pr_app.bin
+EXIF2-0130,内部头逐项复读存储或复制指令,吻合,file 0x833B8C，头 +0x1EC，4 B。状态对象 +0x94。,work/compress_pr_app.bin
+EXIF2-0131,内部头逐项复读存储或复制指令,吻合,file 0x833B94，头 +0x1F0，4 B。状态对象 +0x130。,work/compress_pr_app.bin
+EXIF2-0132,内部头逐项复读存储或复制指令,吻合,file 0x833B9C，头 +0x1F4，2 B。状态对象 +0xA4。,work/compress_pr_app.bin
+EXIF2-0133,内部头逐项复读存储或复制指令,吻合,file 0x833BA4，头 +0x1F6，2 B。状态对象 +0xB4。,work/compress_pr_app.bin
+EXIF2-0134,内部头逐项复读存储或复制指令,吻合,file 0x833BAC，头 +0x1F8，2 B。状态对象 +0xBC。,work/compress_pr_app.bin
+EXIF2-0135,内部头逐项复读存储或复制指令,吻合,"file 0x833BBC，头 +0x1FA，2 B。min(状态 +0x2F0,65535)。",work/compress_pr_app.bin
+EXIF2-0136,内部头逐项复读存储或复制指令,吻合,file 0x833BC8，头 +0x1FC，4 B。0x02000000。,work/compress_pr_app.bin
+EXIF2-0137,内部头逐项复读存储或复制指令,吻合,file 0x833BD0，头 +0x200，512 B。0x200 B 状态副本。,work/compress_pr_app.bin
+EXIF2-0138,按无符号立即数与分支算组数,吻合,1..8、9..40、41..44 三组各 8/32/4 块，每块步长及拷贝量均 0x400 B。,work/compress_pr_app.bin@0x833918
+EXIF2-0139,复读三个指针,限定,0x833DA0 起依次 0x10F810000、0x10F850000、0x115D5FEF0，未核运行期对象身份。,work/compress_pr_app.bin
+EXIF2-0140,还原上下游调用与循环,限定,0x73B2D4 调用返回后累计长度并递增 selector，0..44 返回 0x400，45 返回 0。累计 45×1024=46080=0xB400。不能由此认定落在最终 RW2 条带。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+EXIF2-0141,解引用源名,吻合,0x833D60 指向 file 0x209C888 的 rec_cam_rawheader.c。,work/compress_pr_app.bin
+EXIF2-0142,CFA 字符串与分支交叉,吻合,0x1D19C80 起四串每条步长 8。第一 CFA 域按选择 0..3 映射 BGGR/GRBG/GBRG/RGGB。,work/compress_pr_app.bin
+EXIF2-0143,复读指针池并回查字面值,吻合,0x833D30/38 取两组全局对象，0x833D40..58 取 CFA，0x833D70..98 取键值或运行指针。,work/compress_pr_app.bin
+EXIF2-0144,逐字节比对字面串,限定,file 0x1D19C48 可读 COMPRESSED_DNG，仅证字面量，未验证运行期使用或内存分配。,work/compress_pr_app.bin
+EXIF2-0145,对比字符串起点与子串,限定,raw_compress 子串实际自 0x21A4EA7 起，比所引 0x21A4E90 晚 23 B。该址是日志上下文。,work/compress_pr_app.bin
+EXIF2-0146,逐字节比对字面串,限定,file 0x2187888 可读 STL_DNG_RAW_ENCODE，仅证字面量，未验证运行期使用或内存分配。,work/compress_pr_app.bin
+EXIF2-0147,逐字节比对字面串,限定,file 0x21878A0 可读 STL_DNG_RAW_DECODE，仅证字面量，未验证运行期使用或内存分配。,work/compress_pr_app.bin
+EXIF2-0148,复读 raw worker 选择器,限定,0xD81174 开始装参，0xD81180 比 4。相等则 0x18，否则 0x19，写 +8 的半字。不能判断产品可达性。,work/compress_pr_app.bin
+EXIF2-0149,行宽换算与位移核对,吻合,0xD814A4..AC 比较 2×((width+31)&~31) 与行距，按宽 6008 试算为 12032 B。,work/compress_pr_app.bin
+EXIF2-0150,全 app 逐字节搜主表指定字符串,限定,36160000 B 内 12 个大小写敏感 token 均为 0。不能由此断言所有固件路径或编码器均不存在。,work/compress_pr_app.bin
+EXIF2-0151,仅核 app 字面标记,吻合,IIU、II*、大端 TIFF 的完整四字节标记各 0。0x99ADE4..E8 以两条指令合成小端 TIFF。,work/compress_pr_app.bin
+EXIF2-0152,逐字节比对字面串,限定,file 0x592E08 可读 .DNG，仅证字面量，未验证运行期使用或内存分配。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+EXIF2-0153,逐字节比对字面串,限定,file 0x139220 可读 <format>dng</format>，仅证字面量，未验证运行期使用或内存分配。,work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+EXIF2-0154,逐字节比对字面串,限定,file 0x119A10 可读 /DO%s.DNG，仅证字面量，未验证运行期使用或内存分配。,work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+EXIF2-0155,逐字节比对字面串,限定,file 0x20B6318 可读 RAW_DNG，仅证字面量，未验证运行期使用或内存分配。,work/compress_pr_app.bin
+EXIF2-0156,按组件分别计数,限定,Adobe 在 pb1 为 88 次，app 为 0 次。本次未将该字符串当作 DNG 写出证据。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/compress_pr_app.bin
+EXIF2-0157,按完整 JPEG 包含的 Exif 目录计数,吻合,pb1 23 张、pb5 9 张，其中 30 张 IFD0 计数为零，2 张有 IFD1 缩略图。旧附表 jpeg_size 列实际取 SOS 结束游标+2。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+EXIF2-0158,主模板 SOI 与 APP1,吻合,0x315DA0，SOI 后 FFE1，长度 0x1350，标识 Exif。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0159,主模板 TIFF 头,吻合,0x315DAC，小端 magic=42，IFD0 相对 +8。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0160,读取 IFD1 的缩略图指针,吻合,0x315F70 的 0x0201 值 0x1FC，加 TIFF 基址得 0x315FA8。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0161,读取 IFD1 的缩略图长度,吻合,0x315F7C 的 0x0202 值 0x114C=4428 B。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0162,沿 IFD1 读取并扫描内图至 EOI,吻合,"file [0x315FA8,0x3170F4) 4428 B，160×120，完整 JPEG。",work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0163,第二完整模板起止与 IFD1,吻合,0x567940 起 36342 B，主图 240×240，缩略图相对 +0x20E，11105 B，160×120。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0164,读 getter 三指令及 literal,吻合,pb1+0x8A670 返回 [0x8A680]=0x11F0CBDA0，减模块基址 0x11EDB6000 得 0x315DA0。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0165,getter 与实测 EOI 比对,吻合,0x8A690 返回 0x249E，等于 JPEG 完整长度 9374 B。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0166,跨模块 BL 与复制长度,吻合,0x94434/44 读取地址及 9374 B 长度，+0x1BB78 取缓冲指针，0x944A4 转 app 0x758390。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/compress_pr_app.bin
+EXIF2-0167,复原调用者栈帧起点,差异,0x8B804 确为 BL 0x94410。上层函数序言从 0x8B660 分配栈 0x310，旧称起点 0x8B700 已在函数中段。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0168,还原对象子基址,限定,0x8B738 先加 0x18000，0x8B78C/790 存子对象 +0x3B78/+0x3B80，等于完整 ctx +0x1BB78/+0x1BB80。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+EXIF2-0172,缩略图读侧路径,吻合,0x758588、594 搜 SOI 与 APP1，0x7585D0 比对 6 B 标识，再扫 12 B 项。实物提取长度 5421 B。,work/compress_pr_app.bin + work/photos/P1074903.JPG
+EXIF2-0173,缩略图读侧路径,吻合,0x758588、594 搜 SOI 与 APP1，0x7585D0 比对 6 B 标识，再扫 12 B 项。实物提取长度 5421 B。,work/compress_pr_app.bin + work/photos/P1074903.JPG
+EXIF2-0174,核缩略图长度读取,吻合,0x7586D0 比 0x0202，0x7586DC 取项 +8，0x7586E4 写输出长度。,work/compress_pr_app.bin
+EXIF2-0175,代回实际 APP1 标志坐标,差异,0x758638 取 x23=APP1 标志+2−4，随后加 12。指针实际为 APP1 标志+10+offset。本帧 2+10+32244=32256。原 +12 表达式多 2 B。,work/compress_pr_app.bin + work/photos/P1074903.JPG
+EXIF2-0176,复读 SOI 校验,吻合,0x75875C 置比较常量 0xFFD8，0x758760 执行比较。实物缩略图 0x7E00 命中。,work/compress_pr_app.bin + work/photos/P1074903.JPG
+EXIF2-0177,核对 SOF0 读取及采样立即数,吻合,先检查 0xDB/0xC4/0xC0，SOF0 +5 取高、+7 取宽，检查 3 分量和 0x11/0x21/0x22。,work/compress_pr_app.bin
+EXIF2-0178,解引用片段指针并核长度,吻合,pb3 0x4B9BE0 取 B3 0x89B4E0，SOI 长度 2 B。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/sdlogic/upd_v27_plain/13_postboot3_r_2.bin
+EXIF2-0179,解引用片段指针并核长度,吻合,pb3 0x4B9C00 取 B3 0x89B4B0，APP1 长度 2 B。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/sdlogic/upd_v27_plain/13_postboot3_r_2.bin
+EXIF2-0180,解引用片段指针并核长度,吻合,pb3 0x4B9C20 取 B3 0x89B4B8，APP2 长度 2 B。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/sdlogic/upd_v27_plain/13_postboot3_r_2.bin
+EXIF2-0181,解引用片段指针并核长度,吻合,pb3 0x4B9C40 取 B3 0x89B4C8，Exif 长度 6 B。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/sdlogic/upd_v27_plain/13_postboot3_r_2.bin
+EXIF2-0182,解引用片段指针并核长度,吻合,pb3 0x4B9C60 取 B3 0x89B4D8，MPF 长度 4 B。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/sdlogic/upd_v27_plain/13_postboot3_r_2.bin
+EXIF2-0183,复核访问器和拷贝调用,吻合,pb3 0x4C3B30 调 0x4B9BE0 获取 SOI，长度 2 B，调用 file 0x15C 并写回长度。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+EXIF2-0184,复核访问器和拷贝调用,吻合,pb3 0x4C3BA0 调 0x4B9C00 获取 APP1，长度 2 B，调用 file 0x15C 并写回长度。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+EXIF2-0185,复核访问器和拷贝调用,吻合,pb3 0x4C3C10 调 0x4B9C20 获取 APP2，长度 2 B，调用 file 0x15C 并写回长度。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+EXIF2-0186,复核访问器和拷贝调用,吻合,pb3 0x4C3C80 调 0x4B9C40 获取 Exif，长度 6 B，调用 file 0x15C 并写回长度。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+EXIF2-0187,复核访问器和拷贝调用,吻合,pb3 0x4C3CF0 调 0x4B9C60 获取 MPF，长度 4 B，调用 file 0x15C 并写回长度。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+EXIF2-0190,解析 JFIF 无 Exif 占位图,吻合,0x11C0D0，1587 B，SOF0@0x11C16E，320×180，无 Exif。,work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+EXIF2-0191,解析 JFIF 空 Exif 占位图,吻合,0x11C710，1551 B，SOF0@0x11C7C6，240×240，APP1 长 22，IFD0 无项。,work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+EXIF2-0192,全 app 检索标识与绝对指针,吻合,Exif 标识仅在 0x1DBAA60，邻接 0x1DBAA68 的源名，唯一对应 qword 指针在 0x7587D0。,work/compress_pr_app.bin
+EXIF2-0193,全 app 检索标识与绝对指针,吻合,Exif 标识仅在 0x1DBAA60，邻接 0x1DBAA68 的源名，唯一对应 qword 指针在 0x7587D0。,work/compress_pr_app.bin
+EXIF2-0194,分别核常量、提取器与片段写入,未决,app 标准 TIFF 头字面量 0，Exif 标识 1 个，由读取器引用。仍无法确定量产 JPEG IFD0 逐项动态写出位置。,work/compress_pr_app.bin
+EXIF2-0196,独立 TIFF 目录,限定,小端 TIFF 头在 0x1E2740，13 项，未见 0x8769 或 Exif 标识。其确切用途未证。,work/sdlogic/upd_v27_plain/12_postboot1_r_2.bin
+EXIF2-0198,追踪两处调用入参和目的区间,差异,0x4C3D60 比较间隙长度，两次按需用 0xFF 填充，0x4C3DD8/DEC 调 0x4CB0E0。此段未见写 APP 长度字段的指令。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+EXIF2-0201,将完整模板与独立 TIFF 分开,限定,pb1 两张完整模板分别 160×120、240×240。独立 TIFF 另计 13 项。实拍动态填充点未由模板定位。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/sdlogic/upd_v27_plain/12_postboot1_r_2.bin
+EXIF2-0202,核五个片段装配入口,限定,0x4C3B30 起五处步长 0x70，分别取得 SOI/APP1/APP2/Exif/MPF，未由此证明整套 JPEG 动态写入链。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin + work/sdlogic/upd_v27_plain/13_postboot3_r_2.bin
+EXIF2-0203,描述符与实物交叉,限定,配置 0x10F/110/111/112 等八个编号，取 2 或 4。但实物 0x112 type 3 且 0x111 缺失，不能认定描述符 +2 为原样 TIFF 类型。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+EXIF2-0204,重读查找及写条件,限定,按 0x10 B 步长找 u16 编号，遇 0xFFFF 结束。命中后仅在原 +2 非零时写 1 B，字段语义待证。,work/compress_pr_app.bin@0x29D9D0
+EXIF2-0205,复读描述符指针,限定,0x1192E8 小端 qword 为 0x10FA080C0，表内容及动态身份未验证。,work/compress_pr_app.bin
+EXIF2-0206,核对旧表有名集合与样本,限定,旧表有名 19/89，MakerNote 与 CameraIFD 的 tag 交集 0。经私有子目录取 0x0120，外部名称只沿用旧映射。,work/photos/P1074777.RW2 + analysis/443-data/39-cameraifd/cif.csv
+EXIF2-0207,遍历顶层并解析两条预览,限定,本帧无 0x0111/0x0117。0x002E 和 0x0127 各含完整 JPEG，0x0118=4664832 恰为第二槽末端。写出代码未由文件证实。,work/photos/P1074777.RW2
+EXIF2-0208,遍历顶层并解析两条预览,限定,本帧无 0x0111/0x0117。0x002E 和 0x0127 各含完整 JPEG，0x0118=4664832 恰为第二槽末端。写出代码未由文件证实。,work/photos/P1074777.RW2
+EXIF2-0209,比对文件头与内部块,限定,RW2 开头 u16=0x4949，+2 为 0x55，和 0xB400 不同。仅核实文件头，内部块是否实际落盘未决。,work/photos/P1074777.RW2
+MED-0801,主模板 SOI 与 APP1,吻合,0x315DA0，SOI 后 FFE1，长度 0x1350，标识 Exif。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0802,主模板 TIFF 头,吻合,0x315DAC，小端 magic=42，IFD0 相对 +8。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0803,主模板目录计数或后继指针,吻合,file 0x315DB4，2 B 小端=10。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0804,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x10F ASCII×10，entry=0x315DB6，数据@0x315E32，Panasonic。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0805,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x110 ASCII×15，entry=0x315DC2，数据@0x315E3C，PHOTOfunSTUDIO。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0806,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x112 SHORT×1，entry=0x315DCE，数据@0x315DD6，1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0807,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x11A RATIONAL×1，entry=0x315DDA，数据@0x315E4C，72/1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0808,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x11B RATIONAL×1，entry=0x315DE6，数据@0x315E54，72/1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0809,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x128 SHORT×1，entry=0x315DF2，数据@0x315DFA，2。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0810,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x131 ASCII×9，entry=0x315DFE，数据@0x315E5C，2.01L013。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0811,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x132 ASCII×20，entry=0x315E0A，数据@0x315E66，模板时间字段内部相同。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0812,静态模板逐项解析并比对偏移、类型、计数及值,差异,IFD0 0x213 SHORT×1，entry=0x315E16，数据@0x315E1E，2。值 2 表示 co-sited，原表标成居中，居中值为 1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0813,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD0 0x8769 LONG×1，entry=0x315E22，数据@0x315E2A，206。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0814,主模板目录计数或后继指针,吻合,file 0x315E2E，4 B 小端=390。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0815,主模板目录计数或后继指针,吻合,file 0x315E7A，2 B 小端=9。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0816,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0x9000 UNDEF×4，entry=0x315E7C，数据@0x315E84，0210。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0817,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0x9003 ASCII×20，entry=0x315E88，数据@0x315EEC，模板时间字段内部相同。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0818,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0x9004 ASCII×20，entry=0x315E94，数据@0x315F00，模板时间字段内部相同。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0819,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0x9101 UNDEF×4，entry=0x315EA0，数据@0x315EA8，分量序列 1/2/3/0。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0820,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0xA000 UNDEF×4，entry=0x315EAC，数据@0x315EB4，0100。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0821,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0xA001 SHORT×1，entry=0x315EB8，数据@0x315EC0，1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0822,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0xA002 LONG×1，entry=0x315EC4，数据@0x315ECC，160。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0823,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0xA003 LONG×1，entry=0x315ED0，数据@0x315ED8，120。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0824,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Exif 0xA005 LONG×1，entry=0x315EDC，数据@0x315EE4，360。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0825,主模板目录计数或后继指针,吻合,file 0x315EE8，4 B 小端=0。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0826,主模板目录计数或后继指针,吻合,file 0x315F14，2 B 小端=2。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0827,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Interop 0x1 ASCII×4，entry=0x315F16，数据@0x315F1E，R98。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0828,静态模板逐项解析并比对偏移、类型、计数及值,吻合,Interop 0x2 UNDEF×4，entry=0x315F22，数据@0x315F2A，0100。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0829,主模板目录计数或后继指针,吻合,file 0x315F32，2 B 小端=8。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0830,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x103 SHORT×1，entry=0x315F34，数据@0x315F3C，6。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0831,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x112 SHORT×1，entry=0x315F40，数据@0x315F48，1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0832,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x11A RATIONAL×1，entry=0x315F4C，数据@0x315F98，72/1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0833,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x11B RATIONAL×1，entry=0x315F58，数据@0x315FA0，72/1。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0834,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x128 SHORT×1，entry=0x315F64，数据@0x315F6C，2。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0835,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x201 LONG×1，entry=0x315F70，数据@0x315F78，508。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0836,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x202 LONG×1，entry=0x315F7C，数据@0x315F84，4428。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0837,静态模板逐项解析并比对偏移、类型、计数及值,吻合,IFD1 0x213 SHORT×1，entry=0x315F88，数据@0x315F90，2。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0838,主模板目录计数或后继指针,吻合,file 0x315F94，4 B 小端=0。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0839,沿 IFD1 读取并扫描内图至 EOI,吻合,"file [0x315FA8,0x3170F4) 4428 B，160×120，完整 JPEG。",work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0840,检查 APP1 后主码流,吻合,0x3170F4 起为 FFDB。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0841,扫描主图至 EOI,吻合,0x315DA0 至 0x31823C 的 EOI 末尾共 9374 B。Exif 目录 10/9/2/8 项。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0842,读 getter 三指令及 literal,吻合,pb1+0x8A670 返回 [0x8A680]=0x11F0CBDA0，减模块基址 0x11EDB6000 得 0x315DA0。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0843,getter 与实测 EOI 比对,吻合,0x8A690 返回 0x249E，等于 JPEG 完整长度 9374 B。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0844,重建复制目的地址,差异,0x9443C 先加 0x18000，再从 +0x3B78 取指针。相对传入 ctx 是 +0x1BB78，原表少 0x18000。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-0846,复读扫描步数和返回点,限定,0x7582EC 置 100，匹配时 0x758358 返回标志起点 +2，即标志后的长度位置。,work/compress_pr_app.bin
+MED-0847,核对 SOF0 读取及采样立即数,吻合,先检查 0xDB/0xC4/0xC0，SOF0 +5 取高、+7 取宽，检查 3 分量和 0x11/0x21/0x22。,work/compress_pr_app.bin
+MED-0848,SOF0 字段与固件占位图交叉,吻合,pb5 0x11C16E 的 +5 为 180，+7 为 320。app 0x7583FC/40C 分别写 out+4 与 out。,work/compress_pr_app.bin + work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+MED-0849,核 SOF0 分量描述三元组,差异,"+0xA/D/10 为分量编号 1/2/3。采样在 +0xB/E/11，实物为 0x21,0x11,0x11。",work/compress_pr_app.bin@0x75841C + work/photos/P1074903.JPG
+MED-0851,全 app 检索标识与绝对指针,吻合,Exif 标识仅在 0x1DBAA60，邻接 0x1DBAA68 的源名，唯一对应 qword 指针在 0x7587D0。,work/compress_pr_app.bin
+MED-0852,重读构造器和实际头部,吻合,file 0x99ADE4–0x99AE00 合成 II* 头和偏移 8。实物块 0x6D2 内 89 项。容器链接位于外层 0x692。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0853,回填指令与目录项长,吻合,file 0x99B934 写 +8，0x99B940 比较 150。实物 (0xB08−0x6DC)/12=89。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0854,读取长度比较与分支,吻合,0x999648 取宽度，0x999650 乘计数，0x999658 比 4。实物有 84 项内联、5 项外置。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0855,复查 12 次字节存储和游标步幅,限定,+0/+2/+4/+8 对应 tag/type/count/value。0x999544 只写 count 低字节，+5..7 写零，当前实物 count 最大 8。,work/compress_pr_app.bin@0x999520 + work/photos/P1074777.RW2
+MED-0856,按实际 cmp 与条件分支逐类型取宽,吻合,类型 1/3/4/6/8/9/0x101/0x102 对应 1/2/4/1/2/4/1/4 B。实物私有类型各 15、5 项。,work/compress_pr_app.bin@0x999580 + work/photos/P1074777.RW2
+MED-0857,首字段与实物交叉,限定,0x99AE14 写 0x1000 type 0x101×1，x21+0x20，本帧 0，未证字符串或版本。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0858,末字段与实物交叉,吻合,0x99B914 写第 89 项 0x4003 type 0x102×1，x21+0x234。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0859,逐支还原比例常量,差异,格式码 0/0x55/0xAB/0x100 对应 0x400/0x32D/0x285/0x200。旧表后三项错位。先保存基线再将 +0x58/68/78 写 0x200。,work/compress_pr_app.bin@0x4AA2C0
+MED-0860,取局部调用指令并按 file 坐标计算目标,限定,file 0x4AA45C BL→0x99AD90，本项只确认静态调用边，未核全局唯一性或运行触发。,work/compress_pr_app.bin
+MED-0861,追溯 86 个 x21 源,吻合,0x99AE04/08 取 file 0x99B9A0 的指针 0x111F92D88，另有 3 个栈内源。,work/compress_pr_app.bin
+MED-0862,描述符与实物交叉,限定,配置 0x10F/110/111/112 等八个编号，取 2 或 4。但实物 0x112 type 3 且 0x111 缺失，不能认定描述符 +2 为原样 TIFF 类型。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0863,检查选择器双分支与文件类型,限定,0x10F 在 0x1191E4/0x1192C8 传参 2/4，实物 TIFF type=2。描述符字节不宜直接命名为 TIFF type。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0864,检查选择器双分支与文件类型,限定,0x110 在 0x119284/0x119214 传参 2/4，实物 TIFF type=2。描述符字节不宜直接命名为 TIFF type。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0865,检查选择器双分支与文件类型,限定,0x111 在 0x1191F4/0x1192D8 传参 2/4，本帧无该项。描述符字节不宜直接命名为 TIFF type。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0866,检查选择器双分支与文件类型,限定,0x112 在 0x119294/0x119224 传参 2/4，实物 TIFF type=3。描述符字节不宜直接命名为 TIFF type。,work/compress_pr_app.bin + work/photos/P1074777.RW2
+MED-0867,重读查找及写条件,限定,按 0x10 B 步长找 u16 编号，遇 0xFFFF 结束。命中后仅在原 +2 非零时写 1 B，字段语义待证。,work/compress_pr_app.bin@0x29D9D0
+MED-0868,复读描述符指针,限定,0x1192E8 小端 qword 为 0x10FA080C0，表内容及动态身份未验证。,work/compress_pr_app.bin
+MED-0869,计算直接调用目的,吻合,0x1191FC 调用 file 0x5E65E0，加 app 基址得 0x11D01C5E0，结果关联 0x0110 和 0x0112。,work/compress_pr_app.bin
+MED-0870,逐分支还原内部头构造器,限定,selector 低 16 位为 0 时清 0x400 B 并填头，1..44 选预置块，超过 44 返回 0。实拍 RW2 未见两个固定键值串。,work/compress_pr_app.bin@0x833900 + work/photos/P1074777.RW2
+MED-0871,CFA 字符串与分支交叉,吻合,0x1D19C80 起四串每条步长 8。第一 CFA 域按选择 0..3 映射 BGGR/GRBG/GBRG/RGGB。,work/compress_pr_app.bin
+MED-0872,按目的偏移复读三处字符串拷贝,吻合,+0x48/+0x68/+0x88 存厂商键、Panasonic 和相机名键，+0xA8 另拷 26 B。,work/compress_pr_app.bin
+MED-0873,格式串与复制点,吻合,+0xC8 为格式键，+0xE8 有 21 字符，加终止符共 22 B。,work/compress_pr_app.bin
+MED-0874,追踪 memcpy 参数 x2,差异,0x833B78 置 x2=0x200，0x833BCC 取 dst+0x200，0x833BD0 拷 512 B。主表称复制 0x400 B，与 EXIF2-0137 冲突。,work/compress_pr_app.bin
+MED-0875,复读指针池并回查字面值,吻合,0x833D30/38 取两组全局对象，0x833D40..58 取 CFA，0x833D70..98 取键值或运行指针。,work/compress_pr_app.bin
+MED-0876,逐字节比对字面串,限定,"file 0x21A4EA7 可读 raw_compress = %d (0:uncomp, 4:dng)，仅证字面量，未验证运行期使用或内存分配。",work/compress_pr_app.bin
+MED-0877,复读 raw worker 选择器,限定,0xD81174 开始装参，0xD81180 比 4。相等则 0x18，否则 0x19，写 +8 的半字。不能判断产品可达性。,work/compress_pr_app.bin
+MED-0878,行宽换算与位移核对,吻合,0xD814A4..AC 比较 2×((width+31)&~31) 与行距，按宽 6008 试算为 12032 B。,work/compress_pr_app.bin
+MED-0879,逐字节比对字面串,限定,file 0x2187888 可读 STL_DNG_RAW_ENCODE，仅证字面量，未验证运行期使用或内存分配。,work/compress_pr_app.bin
+MED-0880,逐字节比对字面串,限定,file 0x1D19C48 可读 COMPRESSED_DNG，仅证字面量，未验证运行期使用或内存分配。,work/compress_pr_app.bin
+MED-0881,全 app 逐字节搜主表指定字符串,限定,36160000 B 内 12 个大小写敏感 token 均为 0。不能由此断言所有固件路径或编码器均不存在。,work/compress_pr_app.bin
+MED-0882,逐字节比对字面串,限定,file 0x592E08 可读 .DNG，仅证字面量，未验证运行期使用或内存分配。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+MED-0883,逐字节比对字面串,限定,file 0x139220 可读 <format>dng</format>，仅证字面量，未验证运行期使用或内存分配。,work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+MED-0884,逐字节比对字面串,限定,file 0x20B6318 可读 RAW_DNG，仅证字面量，未验证运行期使用或内存分配。,work/compress_pr_app.bin
+MED-0888,检查类型与文本,限定,0x57FF58 附近为 makeJpegHeader 签名，无法单凭字符地址指定可执行函数。,work/sdlogic/upd_v27_plain/09_postboot3_r.bin
+MED-0889,区分源名、日志和函数地址,限定,ce_jpeg.c@0x21694EB，CE_JPEG_Encode_Start@0x21694FE。只是文本，不能直接推断编码入口或复用关系。,work/compress_pr_app.bin
+MED-0891,解析 JFIF 无 Exif 占位图,吻合,0x11C0D0，1587 B，SOF0@0x11C16E，320×180，无 Exif。,work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+MED-0892,解析 JFIF 空 Exif 占位图,吻合,0x11C710，1551 B，SOF0@0x11C7C6，240×240，APP1 长 22，IFD0 无项。,work/sdlogic/upd_v27_plain/11_postboot5_r.bin
+MED-0894,分别核常量、提取器与片段写入,未决,app 标准 TIFF 头字面量 0，Exif 标识 1 个，由读取器引用。仍无法确定量产 JPEG IFD0 逐项动态写出位置。,work/compress_pr_app.bin
+MED-0895,核对旧表有名集合与样本,限定,旧表有名 19/89，MakerNote 与 CameraIFD 的 tag 交集 0。经私有子目录取 0x0120，外部名称只沿用旧映射。,work/photos/P1074777.RW2 + analysis/443-data/39-cameraifd/cif.csv
+MED-0896,遍历顶层并解析两条预览,限定,本帧无 0x0111/0x0117。0x002E 和 0x0127 各含完整 JPEG，0x0118=4664832 恰为第二槽末端。写出代码未由文件证实。,work/photos/P1074777.RW2
+MED-8003,区分源名、日志和函数地址,限定,ce_jpeg.c@0x21694EB，CE_JPEG_Encode_Start@0x21694FE。只是文本，不能直接推断编码入口或复用关系。,work/compress_pr_app.bin
+MED-8010,解析 8 B 文件头,吻合,小端 magic=0x55，首目录偏移 0x18。,work/photos/P1074777.RW2
+MED-8011,遍历顶层及 Exif,吻合,IFD0@0x18 共 59 项，第 46 项 0x0064。IFD0 与 Exif 31 项均无直接 0x0120。,work/photos/P1074777.RW2
+MED-8012,解析子目录及两处后继指针,吻合,0x684 起 6 项，0x0038/0120/0121/0122/0124/0125。顶层 0x2DE 和子目录 0x6CE 后继均 0。,work/photos/P1074777.RW2
+MED-8013,从 89 个 BL 重新解码实参并逐项核对,吻合,0x6D2 的 2048 B 块含 89 项，顺序、tag、type、count 全部吻合。,work/photos/P1074777.RW2 + work/compress_pr_app.bin@0x99AD90
+MED-8014,从标签到 JPEG EOI,吻合,0x002E→0x1800，1920×1280，SOI 至 EOI 466711 B，与 count 相等。,work/photos/P1074777.RW2
+MED-8015,区分预留槽和 EOI,限定,0x0127→0x73800，槽长 4191744 B，6000×4000 JPEG 到 EOI 为 4191269 B，其后 475 B 用途未定。,work/photos/P1074777.RW2
+MED-8016,遍历顶层并解析两条预览,限定,本帧无 0x0111/0x0117。0x002E 和 0x0127 各含完整 JPEG，0x0118=4664832 恰为第二槽末端。写出代码未由文件证实。,work/photos/P1074777.RW2
+MED-8020,SOI 后读取 APP1,吻合,file 0x2 是 FFE1，长度字段 51612，Exif 标识后 TIFF@0xC。,work/photos/P1074903.JPG
+MED-8021,沿 Exif 指针与后继目录读取计数,吻合,IFD0/Exif/Interop/IFD1 分别 15/45/2/8 项。,work/photos/P1074903.JPG
+MED-8022,解析 Exif 0x927C,吻合,file 0x5CA 起 29268 B，+12 读到 197。,work/photos/P1074903.JPG
+MED-8023,两种基址下逐 u16 重算,差异,0x0021 实际 file 0x1816，6664/12292 非零，范围 0..65535。0x1DD4 错址可复现旧 6815。,work/photos/P1074903.JPG + analysis/443-data/18-makernote/makernote_197.csv
+MED-8024,排列 47 个外置区间并验证首尾相接,差异,"12+2+197×12+26890=29268。47 段恰好覆盖 file [0xF14,0x781E)，无多余 2 B，也无 4 B 后继指针。",work/photos/P1074903.JPG
+MED-8025,IFD1 指针、SOF 与缩略图逐字节比对,吻合,file 0x7E00 起 5421 B，160×120，与另存缩略图逐字节相等。,work/photos/P1074903.JPG + work/photos/thumb_P1074903.jpg
+MED-8030,从 89 个 BL 重新解码实参并逐项核对,吻合,0x6D2 的 2048 B 块含 89 项，顺序、tag、type、count 全部吻合。,work/photos/P1074777.RW2 + work/compress_pr_app.bin@0x99AD90
+MED-8031,按原始等级和标签集合复点,限定,19 有名 + 28 可提名 + 1 仅镜像候选（0x3506）+ 41 未明=89。70 项原等级为 1◆、28◇、41○。,work/photos/P1074777.RW2 + analysis/443-data/92-cif-tags/section.md §①
+MED-8032,按实际 cmp 与条件分支逐类型取宽,吻合,类型 1/3/4/6/8/9/0x101/0x102 对应 1/2/4/1/2/4/1/4 B。实物私有类型各 15、5 项。,work/compress_pr_app.bin@0x999580 + work/photos/P1074777.RW2
+MED-8040,扫描主图至 EOI,吻合,0x315DA0 至 0x31823C 的 EOI 末尾共 9374 B。Exif 目录 10/9/2/8 项。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-8041,主模板 IFD0 与实物对照,吻合,10 项，模板标注 PHOTOfunSTUDIO，实拍为 DC-S5M2X，二者分列。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin + work/photos/P1074903.JPG
+MED-8042,沿 IFD1 读取并扫描内图至 EOI,吻合,"file [0x315FA8,0x3170F4) 4428 B，160×120，完整 JPEG。",work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-8043,读 getter 三指令及 literal,吻合,pb1+0x8A670 返回 [0x8A680]=0x11F0CBDA0，减模块基址 0x11EDB6000 得 0x315DA0。,work/sdlogic/upd_v27_plain/07_postboot1_r.bin
+MED-8044,分别核常量、提取器与片段写入,未决,app 标准 TIFF 头字面量 0，Exif 标识 1 个，由读取器引用。仍无法确定量产 JPEG IFD0 逐项动态写出位置。,work/compress_pr_app.bin
+MED-8050,全 app 逐字节搜主表指定字符串,限定,36160000 B 内 12 个大小写敏感 token 均为 0。不能由此断言所有固件路径或编码器均不存在。,work/compress_pr_app.bin
+MED-8051,复读 raw worker 选择器,限定,0xD81174 开始装参，0xD81180 比 4。相等则 0x18，否则 0x19，写 +8 的半字。不能判断产品可达性。,work/compress_pr_app.bin
+MED-8052,核大写扩展名字面量,限定,app 内大写 .JPG 和 .RW2 分别 0 次，无法反推出落盘命名实现。,work/compress_pr_app.bin
+PH-0001,独立解析目录及相关字段,吻合,IFD0 0x010F=Panasonic。,work/photos/P1074903.JPG
+PH-0002,独立解析目录及相关字段,吻合,IFD0 0x0110=DC-S5M2X，0x0131=Ver.2.7。仅核机型及版本。,work/photos/P1074903.JPG
+PH-0003,独立解析目录及相关字段,吻合,TIFF 基址 0xC。ExifIFD +708，45 项。IFD1 +30776，8 项。,work/photos/P1074903.JPG
+PH-0004,独立解析目录及相关字段,吻合,Exif 0x829A=10/600=1/60 s。,work/photos/P1074903.JPG
+PH-0005,独立解析目录及相关字段,吻合,Exif 0x829D=36/10=F3.6。,work/photos/P1074903.JPG
+PH-0006,独立解析目录及相关字段,吻合,0x8827=400，0x8830=1。,work/photos/P1074903.JPG
+PH-0007,独立解析目录及相关字段,吻合,0x920A=210/10 mm，0xA405=21 mm。,work/photos/P1074903.JPG
+PH-0008,独立解析目录及相关字段,吻合,0xA002/0xA003 与 SOF0 均 6000×4000。,work/photos/P1074903.JPG
+PH-0009,独立解析目录及相关字段,吻合,0xA434 为 61 B，LUMIX S 20-60/F3.5-5.6，与 MN 0x51 去填充后相等。,work/photos/P1074903.JPG
+PH-0010,独立解析目录及相关字段,吻合,IFD1 0x0201=32244 加 TIFF 起点 12 得 file 0x7E00，0x0202=5421 B，SOI/EOI 完整。,work/photos/P1074903.JPG
+PH-0011,独立解析目录及相关字段,吻合,Exif 0x927C 为 29268 B，file 0x5CA 起有 Panasonic 标识。,work/photos/P1074903.JPG
+PH-0012,独立解析目录及相关字段,吻合,33309184 B，IIU 小端头，IFD0@0x18。私有 0x0002/3=6008×4008，0x002E 指完整预览。,work/photos/P1074777.RW2
+PH-0013,独立解析目录及相关字段,吻合,12 B 标识后 u16=197，12 B/项，共 150 内联、47 外置。,work/photos/P1074903.JPG
+PH-0014,复现旧读法并比对正确起点,差异,0x0021 是 type 7、24584 B。旧前缀来自错址 0x1DD4，TIFF 基址 0xC 加 0x180A 得 0x1816。未确认 AF 语义。,work/photos/P1074903.JPG + work/photos/build_mn_map.py
+PH-0015,核对相邻外置与内联值,差异,0x0025 在 file 0xF14，16 B 中 13 B 非零。旧错址 0x14D2 才全零。0x0026 内联的四字节仍吻合。,work/photos/P1074903.JPG + work/photos/build_mn_map.py

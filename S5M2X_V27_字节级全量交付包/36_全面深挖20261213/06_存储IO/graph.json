@@ -1,0 +1,1230 @@
+[
+ {
+  "workflow": "WF12",
+  "title": "存储（NAND/DFS/SD/UHS-II/exFAT/USB SSD）",
+  "summary": "运行期 DTB 只有 mmc0=WiFi SDIO 主机；两个用户 SD 槽由 sdd.ko 直驱 0x19820000/0x19824000 提供 /dev/sdd0-1（UHS-II 自实现）；root 在 slram RAM；Linux 无 NAND 写者；DFS 管 SD/USB SSD 并给 ua 提供 BOT 后端。",
+  "lanes": [
+   "HOST",
+   "HW",
+   "RTOS",
+   "LINUX",
+   "USER",
+   "STORAGE"
+  ],
+  "nodes": [
+   {
+    "id": "wf12-01",
+    "lane": "HW",
+    "seq": 1,
+    "label": "DTB 存储节点",
+    "sub": "3 行 · HW",
+    "addr": "0x19830000",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0001",
+     "DEEP-06-0002",
+     "DEEP-06-0003"
+    ]
+   },
+   {
+    "id": "wf12-02",
+    "lane": "LINUX",
+    "seq": 1,
+    "label": "Linux 根文件系统视图",
+    "sub": "2 行 · LINUX",
+    "addr": "slram0/slram1",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0004",
+     "DEEP-06-0008"
+    ]
+   },
+   {
+    "id": "wf12-03",
+    "lane": "HW",
+    "seq": 1,
+    "label": "NAND 与 Linux 边界",
+    "sub": "3 行 · HW/LINUX",
+    "addr": "0x19800000/0x19000000",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0005",
+     "DEEP-06-0006",
+     "DEEP-06-0007"
+    ]
+   },
+   {
+    "id": "wf12-04",
+    "lane": "HW",
+    "seq": 2,
+    "label": "UHS-II 控制器布局",
+    "sub": "3 行 · HW",
+    "addr": "0x19820000/0x19828000/0x19824000/0x1982c000",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0009",
+     "DEEP-06-0010",
+     "DEEP-06-0011"
+    ]
+   },
+   {
+    "id": "wf12-05",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "sdd.ko 寄存器窗口",
+    "sub": "10 行 · LINUX",
+    "addr": "0x19820000",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0012",
+     "DEEP-06-0013",
+     "DEEP-06-0014",
+     "DEEP-06-0015",
+     "DEEP-06-0016",
+     "DEEP-06-0017",
+     "DEEP-06-0018",
+     "DEEP-06-0019",
+     "DEEP-06-0020",
+     "DEEP-06-0021"
+    ]
+   },
+   {
+    "id": "wf12-06",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "SD 时钟门",
+    "sub": "3 行 · LINUX",
+    "addr": "CCU+0x9C+4*n",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0022",
+     "DEEP-06-0023",
+     "DEEP-06-0024"
+    ]
+   },
+   {
+    "id": "wf12-07",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "sdd 双通道模型",
+    "sub": "2 行 · LINUX",
+    "addr": "0x1660",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0025",
+     "DEEP-06-0026"
+    ]
+   },
+   {
+    "id": "wf12-08",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "sdd 设备面",
+    "sub": "1 行 · LINUX",
+    "addr": "char dev sdd",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0027"
+    ]
+   },
+   {
+    "id": "wf12-09",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "sdd 时钟档位表",
+    "sub": "1 行 · LINUX",
+    "addr": "0x2E2A0",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0028"
+    ]
+   },
+   {
+    "id": "wf12-10",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "sdd UHS-II 实现",
+    "sub": "2 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0029",
+     "DEEP-06-0030"
+    ]
+   },
+   {
+    "id": "wf12-11",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "SD 时钟选择",
+    "sub": "1 行 · LINUX",
+    "addr": "CCU+0x0",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0112"
+    ]
+   },
+   {
+    "id": "wf12-12",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "exsint 判据",
+    "sub": "1 行 · LINUX",
+    "addr": "0x1BA00000(debounce)/0x1BA01000(INTSTAT)",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0113"
+    ]
+   },
+   {
+    "id": "wf12-13",
+    "lane": "LINUX",
+    "seq": 4,
+    "label": "sdhci-milbeaut 寄存器面",
+    "sub": "1 行 · LINUX",
+    "addr": "vendor regs",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0031"
+    ]
+   },
+   {
+    "id": "wf12-14",
+    "lane": "LINUX",
+    "seq": 4,
+    "label": "sdhci-milbeaut 时钟计划",
+    "sub": "1 行 · LINUX",
+    "addr": "clk_table",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0032"
+    ]
+   },
+   {
+    "id": "wf12-15",
+    "lane": "LINUX",
+    "seq": 4,
+    "label": "sdhci-milbeaut UHS2 参数",
+    "sub": "1 行 · LINUX",
+    "addr": "MLB_CR_SET2(0x224)",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0033"
+    ]
+   },
+   {
+    "id": "wf12-16",
+    "lane": "LINUX",
+    "seq": 4,
+    "label": "sdhci-milbeaut quirks",
+    "sub": "1 行 · LINUX",
+    "addr": "host->quirks",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0034"
+    ]
+   },
+   {
+    "id": "wf12-17",
+    "lane": "LINUX",
+    "seq": 4,
+    "label": "mmc0 角色判定",
+    "sub": "2 行 · LINUX",
+    "addr": "netdevstart $4",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0035",
+     "DEEP-06-0036"
+    ]
+   },
+   {
+    "id": "wf12-18",
+    "lane": "USER",
+    "seq": 5,
+    "label": "DFS 驱动装载",
+    "sub": "2 行 · USER/LINUX",
+    "addr": "0x17fe0/0x18000",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0037",
+     "DEEP-06-0038"
+    ]
+   },
+   {
+    "id": "wf12-19",
+    "lane": "USER",
+    "seq": 5,
+    "label": "DFS 设备面",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0039"
+    ]
+   },
+   {
+    "id": "wf12-20",
+    "lane": "USER",
+    "seq": 5,
+    "label": "DFS 套接字",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0040"
+    ]
+   },
+   {
+    "id": "wf12-21",
+    "lane": "USER",
+    "seq": 5,
+    "label": "DFS USB SSD 特殊路径",
+    "sub": "2 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0041",
+     "DEEP-06-0042"
+    ]
+   },
+   {
+    "id": "wf12-22",
+    "lane": "USER",
+    "seq": 5,
+    "label": "DFS EEPROM",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0043"
+    ]
+   },
+   {
+    "id": "wf12-23",
+    "lane": "LINUX",
+    "seq": 6,
+    "label": "exFAT 内核支持",
+    "sub": "1 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0044"
+    ]
+   },
+   {
+    "id": "wf12-24",
+    "lane": "LINUX",
+    "seq": 6,
+    "label": "exFAT 挂载选项",
+    "sub": "1 行 · LINUX",
+    "addr": "Opt_discard",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0045"
+    ]
+   },
+   {
+    "id": "wf12-25",
+    "lane": "LINUX",
+    "seq": 7,
+    "label": "ipcufs 协议",
+    "sub": "3 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0046",
+     "DEEP-06-0047",
+     "DEEP-06-0048"
+    ]
+   },
+   {
+    "id": "wf12-26",
+    "lane": "LINUX",
+    "seq": 8,
+    "label": "NVM 设备（纠错）",
+    "sub": "3 行 · LINUX",
+    "addr": "PCI XQD/CFexpress",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0049",
+     "DEEP-06-0050",
+     "DEEP-06-0051"
+    ]
+   },
+   {
+    "id": "wf12-27",
+    "lane": "RTOS",
+    "seq": 8,
+    "label": "NAND 写入边界",
+    "sub": "2 行 · RTOS/EL3",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0052",
+     "DEEP-06-0053"
+    ]
+   },
+   {
+    "id": "wf12-28",
+    "lane": "LINUX",
+    "seq": 9,
+    "label": "USB 设备侧 Mass Storage",
+    "sub": "6 行 · LINUX/USER",
+    "addr": "idVendor/idProduct",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0054",
+     "DEEP-06-0055",
+     "DEEP-06-0056",
+     "DEEP-06-0057",
+     "DEEP-06-0058",
+     "DEEP-06-0059"
+    ]
+   },
+   {
+    "id": "wf12-29",
+    "lane": "USER",
+    "seq": 9,
+    "label": "USB 主机侧 SSD",
+    "sub": "3 行 · USER/LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0060",
+     "DEEP-06-0061",
+     "DEEP-06-0062"
+    ]
+   },
+   {
+    "id": "wf12-30",
+    "lane": "HW",
+    "seq": 10,
+    "label": "汇总：SD 槽归属",
+    "sub": "1 行 · HW",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0114"
+    ]
+   },
+   {
+    "id": "wf12-31",
+    "lane": "LINUX",
+    "seq": 10,
+    "label": "汇总：NAND 边界",
+    "sub": "1 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0115"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf12-01",
+    "to": "wf12-02",
+    "label": ""
+   },
+   {
+    "from": "wf12-02",
+    "to": "wf12-03",
+    "label": ""
+   },
+   {
+    "from": "wf12-03",
+    "to": "wf12-04",
+    "label": ""
+   },
+   {
+    "from": "wf12-04",
+    "to": "wf12-05",
+    "label": ""
+   },
+   {
+    "from": "wf12-05",
+    "to": "wf12-06",
+    "label": ""
+   },
+   {
+    "from": "wf12-06",
+    "to": "wf12-07",
+    "label": ""
+   },
+   {
+    "from": "wf12-07",
+    "to": "wf12-08",
+    "label": ""
+   },
+   {
+    "from": "wf12-08",
+    "to": "wf12-09",
+    "label": ""
+   },
+   {
+    "from": "wf12-09",
+    "to": "wf12-10",
+    "label": ""
+   },
+   {
+    "from": "wf12-10",
+    "to": "wf12-11",
+    "label": ""
+   },
+   {
+    "from": "wf12-11",
+    "to": "wf12-12",
+    "label": ""
+   },
+   {
+    "from": "wf12-12",
+    "to": "wf12-13",
+    "label": ""
+   },
+   {
+    "from": "wf12-13",
+    "to": "wf12-14",
+    "label": ""
+   },
+   {
+    "from": "wf12-14",
+    "to": "wf12-15",
+    "label": ""
+   },
+   {
+    "from": "wf12-15",
+    "to": "wf12-16",
+    "label": ""
+   },
+   {
+    "from": "wf12-16",
+    "to": "wf12-17",
+    "label": ""
+   },
+   {
+    "from": "wf12-17",
+    "to": "wf12-18",
+    "label": ""
+   },
+   {
+    "from": "wf12-18",
+    "to": "wf12-19",
+    "label": ""
+   },
+   {
+    "from": "wf12-19",
+    "to": "wf12-20",
+    "label": ""
+   },
+   {
+    "from": "wf12-20",
+    "to": "wf12-21",
+    "label": ""
+   },
+   {
+    "from": "wf12-21",
+    "to": "wf12-22",
+    "label": ""
+   },
+   {
+    "from": "wf12-22",
+    "to": "wf12-23",
+    "label": ""
+   },
+   {
+    "from": "wf12-23",
+    "to": "wf12-24",
+    "label": ""
+   },
+   {
+    "from": "wf12-24",
+    "to": "wf12-25",
+    "label": ""
+   },
+   {
+    "from": "wf12-25",
+    "to": "wf12-26",
+    "label": ""
+   },
+   {
+    "from": "wf12-26",
+    "to": "wf12-27",
+    "label": ""
+   },
+   {
+    "from": "wf12-27",
+    "to": "wf12-28",
+    "label": ""
+   },
+   {
+    "from": "wf12-28",
+    "to": "wf12-29",
+    "label": ""
+   },
+   {
+    "from": "wf12-29",
+    "to": "wf12-30",
+    "label": ""
+   },
+   {
+    "from": "wf12-30",
+    "to": "wf12-31",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "workflow": "WF13",
+  "title": "USB/PTP/网络（gadget/描述符/PTP/IP/HTTP/RTSP/WiFi）",
+  "summary": "usbd 用 7x32B 身份表+运行期 ICC 身份建 FunctionFS gadget；PTP 应答器在 postboot5_r（opcode 树 file 0x105520）；PTP/IP 由 ptpip 转发（15740/TLS1.2）；HTTP/HTTPS/RTSP/DLNA/WiFi 由 nwa->net/psm/lighttpd/cam.fcgi 链驱动。",
+  "lanes": [
+   "HOST",
+   "HW",
+   "RTOS",
+   "LINUX",
+   "USER"
+  ],
+  "nodes": [
+   {
+    "id": "wf13-01",
+    "lane": "USER",
+    "seq": 1,
+    "label": "usbd 功能身份表",
+    "sub": "2 行 · USER",
+    "addr": "0x408F78",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0063",
+     "DEEP-06-0064"
+    ]
+   },
+   {
+    "id": "wf13-02",
+    "lane": "USER",
+    "seq": 1,
+    "label": "usbd 身份结构",
+    "sub": "2 行 · USER",
+    "addr": "0x4047D8-0x404940",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0065",
+     "DEEP-06-0066"
+    ]
+   },
+   {
+    "id": "wf13-03",
+    "lane": "USER",
+    "seq": 1,
+    "label": "usbd 启动动作",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0067"
+    ]
+   },
+   {
+    "id": "wf13-04",
+    "lane": "USER",
+    "seq": 1,
+    "label": "configfs gadget 脚本",
+    "sub": "1 行 · USER",
+    "addr": "idVendor/idProduct",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0068"
+    ]
+   },
+   {
+    "id": "wf13-05",
+    "lane": "USER",
+    "seq": 1,
+    "label": "FunctionFS 描述符",
+    "sub": "1 行 · USER",
+    "addr": "magic/length/flags",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0069"
+    ]
+   },
+   {
+    "id": "wf13-06",
+    "lane": "LINUX",
+    "seq": 1,
+    "label": "PHYADDR_REMAP",
+    "sub": "2 行 · LINUX",
+    "addr": "FUNCTIONFS_PHYADDR_REMAP",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0070",
+     "DEEP-06-0071"
+    ]
+   },
+   {
+    "id": "wf13-07",
+    "lane": "HOST",
+    "seq": 1,
+    "label": "PID 人格表",
+    "sub": "1 行 · HOST",
+    "addr": "VID:PID",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0072"
+    ]
+   },
+   {
+    "id": "wf13-08",
+    "lane": "LINUX",
+    "seq": 2,
+    "label": "ptpip 监听",
+    "sub": "2 行 · LINUX",
+    "addr": "sockaddr_in",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0073",
+     "DEEP-06-0074"
+    ]
+   },
+   {
+    "id": "wf13-09",
+    "lane": "LINUX",
+    "seq": 2,
+    "label": "ptpip 报文分派",
+    "sub": "1 行 · LINUX",
+    "addr": "type table",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0075"
+    ]
+   },
+   {
+    "id": "wf13-10",
+    "lane": "LINUX",
+    "seq": 2,
+    "label": "ptpip 转发层",
+    "sub": "1 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0076"
+    ]
+   },
+   {
+    "id": "wf13-11",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "PTP 容器布局",
+    "sub": "2 行 · RTOS",
+    "addr": "0x105520",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0077",
+     "DEEP-06-0078"
+    ]
+   },
+   {
+    "id": "wf13-12",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "PTP opcode 分发",
+    "sub": "1 行 · RTOS",
+    "addr": "0x105520",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0079"
+    ]
+   },
+   {
+    "id": "wf13-13",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "PTP property 分发",
+    "sub": "1 行 · RTOS",
+    "addr": "0x100824",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0080"
+    ]
+   },
+   {
+    "id": "wf13-14",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "PTP 0x94xx handler",
+    "sub": "2 行 · RTOS",
+    "addr": "0x105CF8",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0081",
+     "DEEP-06-0082"
+    ]
+   },
+   {
+    "id": "wf13-15",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "PTP 广告面 vs 实现面",
+    "sub": "1 行 · RTOS",
+    "addr": "0x105520",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0083"
+    ]
+   },
+   {
+    "id": "wf13-16",
+    "lane": "HOST",
+    "seq": 2,
+    "label": "DeviceInfo",
+    "sub": "1 行 · HOST",
+    "addr": "0x00B/0x035/0x061/0x06B",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0084"
+    ]
+   },
+   {
+    "id": "wf13-17",
+    "lane": "HOST",
+    "seq": 2,
+    "label": "StorageIDs",
+    "sub": "1 行 · HOST",
+    "addr": "0",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0085"
+    ]
+   },
+   {
+    "id": "wf13-18",
+    "lane": "RTOS",
+    "seq": 2,
+    "label": "AF Info 边界",
+    "sub": "1 行 · RTOS",
+    "addr": "0xB4228",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0086"
+    ]
+   },
+   {
+    "id": "wf13-19",
+    "lane": "USER",
+    "seq": 3,
+    "label": "网络启动链",
+    "sub": "2 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0087",
+     "DEEP-06-0088"
+    ]
+   },
+   {
+    "id": "wf13-20",
+    "lane": "USER",
+    "seq": 3,
+    "label": "网络运行期配置",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0089"
+    ]
+   },
+   {
+    "id": "wf13-21",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "HTTP 服务",
+    "sub": "1 行 · LINUX",
+    "addr": "server.port",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0090"
+    ]
+   },
+   {
+    "id": "wf13-22",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "HTTPS 服务",
+    "sub": "2 行 · LINUX",
+    "addr": "server socket :443",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0091",
+     "DEEP-06-0092"
+    ]
+   },
+   {
+    "id": "wf13-23",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "CGI 后端",
+    "sub": "2 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0093",
+     "DEEP-06-0094"
+    ]
+   },
+   {
+    "id": "wf13-24",
+    "lane": "USER",
+    "seq": 3,
+    "label": "证书生成",
+    "sub": "4 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0095",
+     "DEEP-06-0096",
+     "DEEP-06-0097",
+     "DEEP-06-0098"
+    ]
+   },
+   {
+    "id": "wf13-25",
+    "lane": "USER",
+    "seq": 3,
+    "label": "WiFi AP 配置",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0099"
+    ]
+   },
+   {
+    "id": "wf13-26",
+    "lane": "USER",
+    "seq": 3,
+    "label": "WiFi STA 配置",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0100"
+    ]
+   },
+   {
+    "id": "wf13-27",
+    "lane": "USER",
+    "seq": 3,
+    "label": "DHCP",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0101"
+    ]
+   },
+   {
+    "id": "wf13-28",
+    "lane": "USER",
+    "seq": 3,
+    "label": "防火墙",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0102"
+    ]
+   },
+   {
+    "id": "wf13-29",
+    "lane": "USER",
+    "seq": 3,
+    "label": "RTSP",
+    "sub": "2 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0103",
+     "DEEP-06-0104"
+    ]
+   },
+   {
+    "id": "wf13-30",
+    "lane": "USER",
+    "seq": 3,
+    "label": "DLNA",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0105"
+    ]
+   },
+   {
+    "id": "wf13-31",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "WiFi 驱动",
+    "sub": "1 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0106"
+    ]
+   },
+   {
+    "id": "wf13-32",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "WiFi 固件",
+    "sub": "1 行 · LINUX",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0107"
+    ]
+   },
+   {
+    "id": "wf13-33",
+    "lane": "USER",
+    "seq": 3,
+    "label": "WiFi 启停",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0108"
+    ]
+   },
+   {
+    "id": "wf13-34",
+    "lane": "USER",
+    "seq": 3,
+    "label": "USB 网共享",
+    "sub": "2 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0109",
+     "DEEP-06-0110"
+    ]
+   },
+   {
+    "id": "wf13-35",
+    "lane": "USER",
+    "seq": 3,
+    "label": "USB WiFi dongle",
+    "sub": "1 行 · USER",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0111"
+    ]
+   },
+   {
+    "id": "wf13-36",
+    "lane": "HOST",
+    "seq": 4,
+    "label": "汇总：PID 人格",
+    "sub": "1 行 · HOST",
+    "addr": "",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0116"
+    ]
+   },
+   {
+    "id": "wf13-37",
+    "lane": "RTOS",
+    "seq": 4,
+    "label": "汇总：PTP 分发器定位",
+    "sub": "1 行 · RTOS",
+    "addr": "0x105520",
+    "kind": "stage",
+    "rows": [
+     "DEEP-06-0117"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf13-01",
+    "to": "wf13-02",
+    "label": ""
+   },
+   {
+    "from": "wf13-02",
+    "to": "wf13-03",
+    "label": ""
+   },
+   {
+    "from": "wf13-03",
+    "to": "wf13-04",
+    "label": ""
+   },
+   {
+    "from": "wf13-04",
+    "to": "wf13-05",
+    "label": ""
+   },
+   {
+    "from": "wf13-05",
+    "to": "wf13-06",
+    "label": ""
+   },
+   {
+    "from": "wf13-06",
+    "to": "wf13-07",
+    "label": ""
+   },
+   {
+    "from": "wf13-07",
+    "to": "wf13-08",
+    "label": ""
+   },
+   {
+    "from": "wf13-08",
+    "to": "wf13-09",
+    "label": ""
+   },
+   {
+    "from": "wf13-09",
+    "to": "wf13-10",
+    "label": ""
+   },
+   {
+    "from": "wf13-10",
+    "to": "wf13-11",
+    "label": ""
+   },
+   {
+    "from": "wf13-11",
+    "to": "wf13-12",
+    "label": ""
+   },
+   {
+    "from": "wf13-12",
+    "to": "wf13-13",
+    "label": ""
+   },
+   {
+    "from": "wf13-13",
+    "to": "wf13-14",
+    "label": ""
+   },
+   {
+    "from": "wf13-14",
+    "to": "wf13-15",
+    "label": ""
+   },
+   {
+    "from": "wf13-15",
+    "to": "wf13-16",
+    "label": ""
+   },
+   {
+    "from": "wf13-16",
+    "to": "wf13-17",
+    "label": ""
+   },
+   {
+    "from": "wf13-17",
+    "to": "wf13-18",
+    "label": ""
+   },
+   {
+    "from": "wf13-18",
+    "to": "wf13-19",
+    "label": ""
+   },
+   {
+    "from": "wf13-19",
+    "to": "wf13-20",
+    "label": ""
+   },
+   {
+    "from": "wf13-20",
+    "to": "wf13-21",
+    "label": ""
+   },
+   {
+    "from": "wf13-21",
+    "to": "wf13-22",
+    "label": ""
+   },
+   {
+    "from": "wf13-22",
+    "to": "wf13-23",
+    "label": ""
+   },
+   {
+    "from": "wf13-23",
+    "to": "wf13-24",
+    "label": ""
+   },
+   {
+    "from": "wf13-24",
+    "to": "wf13-25",
+    "label": ""
+   },
+   {
+    "from": "wf13-25",
+    "to": "wf13-26",
+    "label": ""
+   },
+   {
+    "from": "wf13-26",
+    "to": "wf13-27",
+    "label": ""
+   },
+   {
+    "from": "wf13-27",
+    "to": "wf13-28",
+    "label": ""
+   },
+   {
+    "from": "wf13-28",
+    "to": "wf13-29",
+    "label": ""
+   },
+   {
+    "from": "wf13-29",
+    "to": "wf13-30",
+    "label": ""
+   },
+   {
+    "from": "wf13-30",
+    "to": "wf13-31",
+    "label": ""
+   },
+   {
+    "from": "wf13-31",
+    "to": "wf13-32",
+    "label": ""
+   },
+   {
+    "from": "wf13-32",
+    "to": "wf13-33",
+    "label": ""
+   },
+   {
+    "from": "wf13-33",
+    "to": "wf13-34",
+    "label": ""
+   },
+   {
+    "from": "wf13-34",
+    "to": "wf13-35",
+    "label": ""
+   },
+   {
+    "from": "wf13-35",
+    "to": "wf13-36",
+    "label": ""
+   },
+   {
+    "from": "wf13-36",
+    "to": "wf13-37",
+    "label": ""
+   }
+  ]
+ }
+]

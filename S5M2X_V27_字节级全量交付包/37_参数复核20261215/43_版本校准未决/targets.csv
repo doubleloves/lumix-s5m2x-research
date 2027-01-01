@@ -1,0 +1,37 @@
+rid,module,offset,topic
+EEB-0015,eep_fix,0x14DBE,308 B前置块首
+EEB-0015,eep_fix,0x14EF2,12条658 B记录首（RTOS指针目标0）
+EEB-0015,eep_fix,0x16DCA,末条记录结束/86 B尾起
+EEB-0015,rtos,0x1372D0,eep+0x14C60头指针
+EEB-0015,rtos,0x1372D8,12条记录指针表首（V27）
+EEB-0015,05_program,0x1374D8,同一指针表（RTOS@+0x200）
+EEPR-0085,eep_xtk,0x0,13版xtk全零模板
+EEPR-0085,X_export,0x0,X 64 KiB导出（0x40周期结构）
+EEPR-0086,eep_ow,0x0,13版A/B模板逐字节相同
+EEPR-0086,app,0x0,"eep_ow_a字面量1,891处/eep_ow_b 1处"
+EEPR-0086,postboot1_r,0x0,eep_ow_a字面量19处
+EEPR-0086,postboot3_r,0x0,eep_ow_a字面量51处
+EEPR-0086,postboot5_r,0x0,eep_ow_a 23处/eep_ow_b 2处
+EET-0066,eep_fix,0x1E400,R6首
+EET-0066,eep_fix,0x20000,R6尾
+VDSEM-0101,eep_fix,0x5C26,V20–V23=0；V24–V27=800
+VDSEM-0101,eep_fix,0x5C40,V20–V23=800；V24–V27=1800
+VDSEM-0101,eep_fix,0x5C7E,V20–V23=800；V24–V27=1800
+VDSEM-0101,eep_fix,0x5DB8,V20–V23=0；V24–V27=100
+VDSEM-0103,eep_fix,0x2B00,V2.3→V2.4新增8×i16
+VDSEM-0103,eep_fix,0x5021,奇数偏移184处置0x80（至0x5197；0x50D9/DB/DD/DF为0）
+VDSEM-0103,eep_fix,0x6130,新增字节段至0x613A
+VDSEM-0103,eep_fix,0x1D044,u16 1000→244
+VDSEM-0103,eep_adj,0x18843,FF→0F
+VDSEM-0107,app,0x0,"V2.4→V2.5 +16,640 B；V2.5→V2.6 −61,056 B"
+VDSEM-0107,eep_fix,0x181E2,V2.4→V2.6仅版本窗口8 B
+VDC-0288,kernel,0xAE9D98,.rela.dyn首（__per_cpu_end）
+VDC-0288,kernel,0xC1DEE0,"52,579条0x403有效项末尾"
+VDC-0288,kernel,0xC4CF20,"__rela_size结束（含8,024条零槽）"
+VDC-0288,kernel,0x6EA2B4,__relocate_kernel
+VDC-0288,kernel,0x6EA310,__rela_offset=0xB69D98字面量
+VDC-0288,kernel,0x6EA314,__rela_size=0x163188字面量
+VDC-0288,kernel,0x6EA000,首条r_offset（kimage_vaddr）
+VDC-0288,kernel,0x6EA318,__secondary_switched字面量
+VDC-0288,kernel,0x6EA320,__primary_switched字面量
+VDC-0288,kernel,0xC50000,_data/__init_end对齐终点

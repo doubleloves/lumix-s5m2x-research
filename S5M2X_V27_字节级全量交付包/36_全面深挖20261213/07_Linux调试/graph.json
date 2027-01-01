@@ -1,0 +1,587 @@
+[
+ {
+  "workflow": "WF15",
+  "title": "Linux 用户态：点火器→事件总线→进程树",
+  "summary": "rootfs0 点火（init/finit/S02/S03/S10/nwa）→ RTOS 事件 0x5004 → netstart 挂 rfs2 → net 11 子进程 / usbd / dfs / uha；ICC/ICSM 内核面与悬空依赖、V2.6→V2.7 差分。",
+  "lanes": [
+   "HOST",
+   "HW",
+   "BOOTROM",
+   "EL3",
+   "RTOS",
+   "LINUX",
+   "USER",
+   "STORAGE"
+  ],
+  "nodes": [
+   {
+    "id": "wf15-01",
+    "lane": "LINUX",
+    "seq": 1,
+    "label": "rootfs0 点火器",
+    "sub": "238 实体 / 121 设备 / 540 链接",
+    "addr": "PA 0x4_012A0000",
+    "kind": "fw",
+    "rows": [
+     "LD-0001",
+     "LD-0003"
+    ]
+   },
+   {
+    "id": "wf15-02",
+    "lane": "LINUX",
+    "seq": 2,
+    "label": "inittab→finit",
+    "sub": "fini::sysinit:/sbin/finit",
+    "addr": "0x401038",
+    "kind": "fw",
+    "rows": [
+     "LD-0005",
+     "LD-0007"
+    ]
+   },
+   {
+    "id": "wf15-03",
+    "lane": "LINUX",
+    "seq": 3,
+    "label": "rc.local→S02/S03/S10",
+    "sub": "原厂仅 3 个 S 脚本",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0011",
+     "LD-0012",
+     "LD-0014"
+    ]
+   },
+   {
+    "id": "wf15-04",
+    "lane": "LINUX",
+    "seq": 4,
+    "label": "ICC/ICSM 驱动就绪",
+    "sub": "S03 modprobe 2 个跨核驱动",
+    "addr": "123:0/124:0",
+    "kind": "fw",
+    "rows": [
+     "LD-0013",
+     "LD-0059"
+    ]
+   },
+   {
+    "id": "wf15-05",
+    "lane": "LINUX",
+    "seq": 5,
+    "label": "nwa 事件总线",
+    "sub": "ICC open 0xFFFFC001 → /dev/icc1",
+    "addr": "0x40198C",
+    "kind": "fw",
+    "rows": [
+     "LD-0016",
+     "LD-0017",
+     "LD-0018"
+    ]
+   },
+   {
+    "id": "wf15-06",
+    "lane": "RTOS",
+    "seq": 6,
+    "label": "RTOS 事件 0x5004",
+    "sub": "NET_EVT_MODEL_CONFIG",
+    "addr": "ICC unit1",
+    "kind": "fw",
+    "rows": [
+     "LD-0018"
+    ]
+   },
+   {
+    "id": "wf15-07",
+    "lane": "LINUX",
+    "seq": 7,
+    "label": "nwa 执行 netstart",
+    "sub": "mount rfs2 + ./net&",
+    "addr": "0x402040",
+    "kind": "fw",
+    "rows": [
+     "LD-0003",
+     "LD-0018"
+    ]
+   },
+   {
+    "id": "wf15-08",
+    "lane": "LINUX",
+    "seq": 8,
+    "label": "net 11 子进程",
+    "sub": "picm/link/psm/lvdp/nws/bt/…",
+    "addr": ".data 0x411070",
+    "kind": "fw",
+    "rows": [
+     "LD-0025"
+    ]
+   },
+   {
+    "id": "wf15-09",
+    "lane": "LINUX",
+    "seq": 9,
+    "label": "psm 控制面",
+    "sub": "ptpip/dlna/overnat/ust + socket",
+    "addr": "0x40465C",
+    "kind": "fw",
+    "rows": [
+     "LD-0027",
+     "LD-0028",
+     "LD-0029"
+    ]
+   },
+   {
+    "id": "wf15-10",
+    "lane": "LINUX",
+    "seq": 10,
+    "label": "usbd 设备面",
+    "sub": "system 控制 5 个 init.d 脚本",
+    "addr": "0x401BCC",
+    "kind": "fw",
+    "rows": [
+     "LD-0031"
+    ]
+   },
+   {
+    "id": "wf15-11",
+    "lane": "LINUX",
+    "seq": 11,
+    "label": "dfs 存储面",
+    "sub": "rootfs0 内唯一存储实体",
+    "addr": "0x401F8C",
+    "kind": "fw",
+    "rows": [
+     "LD-0032"
+    ]
+   },
+   {
+    "id": "wf15-12",
+    "lane": "LINUX",
+    "seq": 12,
+    "label": "link/nws/uha/lvdp",
+    "sub": "Wi-Fi/USB host/取景",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0033",
+     "LD-0034",
+     "LD-0035"
+    ]
+   },
+   {
+    "id": "wf15-13",
+    "lane": "LINUX",
+    "seq": 13,
+    "label": "suspend/resume",
+    "sub": "dev_stop + /sys/power/state",
+    "addr": "0x402310",
+    "kind": "fw",
+    "rows": [
+     "LD-0022"
+    ]
+   },
+   {
+    "id": "wf15-14",
+    "lane": "LINUX",
+    "seq": 14,
+    "label": "失败分支",
+    "sub": "rfs2 悬空/MTK 缺失/无守护",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0036",
+     "LD-0037",
+     "LD-0038"
+    ]
+   },
+   {
+    "id": "wf15-15",
+    "lane": "LINUX",
+    "seq": 15,
+    "label": "V2.6→V2.7 差分",
+    "sub": "脚本 0 变/2 二进制+2 模块变",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0042",
+     "LD-0043"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf15-01",
+    "to": "wf15-02",
+    "label": ""
+   },
+   {
+    "from": "wf15-02",
+    "to": "wf15-03",
+    "label": ""
+   },
+   {
+    "from": "wf15-03",
+    "to": "wf15-04",
+    "label": ""
+   },
+   {
+    "from": "wf15-04",
+    "to": "wf15-05",
+    "label": ""
+   },
+   {
+    "from": "wf15-05",
+    "to": "wf15-06",
+    "label": ""
+   },
+   {
+    "from": "wf15-06",
+    "to": "wf15-07",
+    "label": ""
+   },
+   {
+    "from": "wf15-07",
+    "to": "wf15-08",
+    "label": ""
+   },
+   {
+    "from": "wf15-08",
+    "to": "wf15-09",
+    "label": ""
+   },
+   {
+    "from": "wf15-09",
+    "to": "wf15-10",
+    "label": ""
+   },
+   {
+    "from": "wf15-10",
+    "to": "wf15-11",
+    "label": ""
+   },
+   {
+    "from": "wf15-11",
+    "to": "wf15-12",
+    "label": ""
+   },
+   {
+    "from": "wf15-12",
+    "to": "wf15-13",
+    "label": ""
+   },
+   {
+    "from": "wf15-13",
+    "to": "wf15-14",
+    "label": ""
+   },
+   {
+    "from": "wf15-14",
+    "to": "wf15-15",
+    "label": ""
+   }
+  ]
+ },
+ {
+  "workflow": "WF17",
+  "title": "调试与服务模式：04DA:2370 / EL3 写桩 / UART",
+  "summary": "服务模式 USB 描述符(FF/A0/B0)→两级 prepare 事务→0x9B/0x9C/0x5C/0x48/0x4A 帧与预算→EL3 写桩邮箱；UART 8×USIO/ttyUSI0 驱动/console=null/两条调试通道；rootfs 安全姿态。",
+  "lanes": [
+   "HOST",
+   "HW",
+   "BOOTROM",
+   "EL3",
+   "RTOS",
+   "LINUX",
+   "USER",
+   "STORAGE"
+  ],
+  "nodes": [
+   {
+    "id": "wf17-01",
+    "lane": "HOST",
+    "seq": 1,
+    "label": "服务模式入口",
+    "sub": "04DA:2370 / bcdUSB 0x210",
+    "addr": "04da:2370",
+    "kind": "hw",
+    "rows": [
+     "LD-0060"
+    ]
+   },
+   {
+    "id": "wf17-02",
+    "lane": "HOST",
+    "seq": 2,
+    "label": "接口 FF/A0/B0",
+    "sub": "EP 01/81/82",
+    "addr": "iface0",
+    "kind": "hw",
+    "rows": [
+     "LD-0061"
+    ]
+   },
+   {
+    "id": "wf17-03",
+    "lane": "HOST",
+    "seq": 3,
+    "label": "事务骨架",
+    "sub": "ctrl 0x40×2 + bulk EP1/EP81",
+    "addr": "",
+    "kind": "hw",
+    "rows": [
+     "LD-0062"
+    ]
+   },
+   {
+    "id": "wf17-04",
+    "lane": "HOST",
+    "seq": 4,
+    "label": "帧格式",
+    "sub": "0x9B/0x9C/0x5C/0x48/0x4A",
+    "addr": "",
+    "kind": "hw",
+    "rows": [
+     "LD-0063",
+     "LD-0064",
+     "LD-0065",
+     "LD-0066",
+     "LD-0067"
+    ]
+   },
+   {
+    "id": "wf17-05",
+    "lane": "HOST",
+    "seq": 5,
+    "label": "应答码",
+    "sub": "0x36/0x49/0x05/0x01",
+    "addr": "",
+    "kind": "hw",
+    "rows": [
+     "LD-0069"
+    ]
+   },
+   {
+    "id": "wf17-06",
+    "lane": "HOST",
+    "seq": 6,
+    "label": "预算/节奏",
+    "sub": "420 req / cap48 190 / 3 ms",
+    "addr": "",
+    "kind": "hw",
+    "rows": [
+     "LD-0070",
+     "LD-0071",
+     "LD-0072",
+     "LD-0073"
+    ]
+   },
+   {
+    "id": "wf17-07",
+    "lane": "EL3",
+    "seq": 7,
+    "label": "EL3 写桩",
+    "sub": "PA 0x0820C300 / switch 0x0820CC2C",
+    "addr": "0x0820C300",
+    "kind": "fw",
+    "rows": [
+     "LD-0076"
+    ]
+   },
+   {
+    "id": "wf17-08",
+    "lane": "EL3",
+    "seq": 8,
+    "label": "写桩邮箱",
+    "sub": "0x08404F00 REQ/SEQ/STATUS/DONE",
+    "addr": "0x08404F00",
+    "kind": "fw",
+    "rows": [
+     "LD-0077"
+    ]
+   },
+   {
+    "id": "wf17-09",
+    "lane": "EL3",
+    "seq": 9,
+    "label": "DONE 判据",
+    "sub": "0x5A5AA5A5 / APPLIED=2",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0078"
+    ]
+   },
+   {
+    "id": "wf17-10",
+    "lane": "LINUX",
+    "seq": 10,
+    "label": "USIO 8 节点",
+    "sub": "仅 e700010 okay",
+    "addr": "0xE700010",
+    "kind": "fw",
+    "rows": [
+     "LD-0079",
+     "LD-0080"
+    ]
+   },
+   {
+    "id": "wf17-11",
+    "lane": "LINUX",
+    "seq": 11,
+    "label": "ttyUSI0 驱动/console",
+    "sub": "mlb-usio-uart/ttyUSI nr=4 major 246",
+    "addr": "0xcb9c80",
+    "kind": "fw",
+    "rows": [
+     "LD-0082",
+     "LD-0083"
+    ]
+   },
+   {
+    "id": "wf17-12",
+    "lane": "LINUX",
+    "seq": 12,
+    "label": "console=null/loglevel=0",
+    "sub": "出厂串口静默 + 日志面",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0081",
+     "LD-0085"
+    ]
+   },
+   {
+    "id": "wf17-13",
+    "lane": "LINUX",
+    "seq": 13,
+    "label": "ttyUSI1 潜伏 shell",
+    "sub": "serial1 disabled；使能即 root",
+    "addr": "0xE700070",
+    "kind": "fw",
+    "rows": [
+     "LD-0084"
+    ]
+   },
+   {
+    "id": "wf17-14",
+    "lane": "LINUX",
+    "seq": 14,
+    "label": "USB-C ACM 控制台",
+    "sub": "改装件 v9.3a 04da:2380",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0086"
+    ]
+   },
+   {
+    "id": "wf17-15",
+    "lane": "LINUX",
+    "seq": 15,
+    "label": "安全姿态",
+    "sub": "SUID 0/root 空口令/39×0666",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0087",
+     "LD-0088",
+     "LD-0089"
+    ]
+   },
+   {
+    "id": "wf17-16",
+    "lane": "HOST",
+    "seq": 16,
+    "label": "勘误/边界",
+    "sub": "net 11 / console / EP 0x81 / 0x5C07",
+    "addr": "",
+    "kind": "fw",
+    "rows": [
+     "LD-0092",
+     "LD-0093",
+     "LD-0094",
+     "LD-0095"
+    ]
+   }
+  ],
+  "edges": [
+   {
+    "from": "wf17-01",
+    "to": "wf17-02",
+    "label": ""
+   },
+   {
+    "from": "wf17-02",
+    "to": "wf17-03",
+    "label": ""
+   },
+   {
+    "from": "wf17-03",
+    "to": "wf17-04",
+    "label": ""
+   },
+   {
+    "from": "wf17-04",
+    "to": "wf17-05",
+    "label": ""
+   },
+   {
+    "from": "wf17-05",
+    "to": "wf17-06",
+    "label": ""
+   },
+   {
+    "from": "wf17-06",
+    "to": "wf17-07",
+    "label": ""
+   },
+   {
+    "from": "wf17-07",
+    "to": "wf17-08",
+    "label": ""
+   },
+   {
+    "from": "wf17-08",
+    "to": "wf17-09",
+    "label": ""
+   },
+   {
+    "from": "wf17-09",
+    "to": "wf17-10",
+    "label": ""
+   },
+   {
+    "from": "wf17-10",
+    "to": "wf17-11",
+    "label": ""
+   },
+   {
+    "from": "wf17-11",
+    "to": "wf17-12",
+    "label": ""
+   },
+   {
+    "from": "wf17-12",
+    "to": "wf17-13",
+    "label": ""
+   },
+   {
+    "from": "wf17-13",
+    "to": "wf17-14",
+    "label": ""
+   },
+   {
+    "from": "wf17-14",
+    "to": "wf17-15",
+    "label": ""
+   },
+   {
+    "from": "wf17-15",
+    "to": "wf17-16",
+    "label": ""
+   }
+  ]
+ }
+]

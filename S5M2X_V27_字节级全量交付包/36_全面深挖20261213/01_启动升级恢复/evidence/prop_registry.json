@@ -1,0 +1,87 @@
+{
+ "app": "<workspace>/work/compress_pr_app.bin",
+ "app_sha256": "75a4946f2b762f0bee32fcd501fcdac0ff7e00f4ba31ab46fa84e2b69eb3b333",
+ "prop_entry": "0x11d228c80",
+ "tables": {
+  "value_u32": "0x1e8ad20",
+  "descriptor_3b": "0x2248160",
+  "ptr_u64": "0x22487a8",
+  "invert_u8": "0x1e8b200"
+ },
+ "formula": "prop(id) = [invert_table[id] ? !bit : bit]( index&0xF, u32@ptr_table[index>>4] ), index = value_table[id]",
+ "resolved": {
+  "0x40": {
+   "prop": 64,
+   "idx": 100,
+   "desc": "000036",
+   "kind": "bit",
+   "ptr": 219484188,
+   "bit": 4,
+   "invert": 0,
+   "rawword": 3983,
+   "prop_value": 0
+  },
+  "0x43": {
+   "prop": 67,
+   "idx": 103,
+   "desc": "01003e",
+   "kind": "bit",
+   "ptr": 219484188,
+   "bit": 7,
+   "invert": 0,
+   "rawword": 3983,
+   "prop_value": 1
+  },
+  "0x78": {
+   "prop": 120,
+   "idx": 176,
+   "desc": "000036",
+   "kind": "bit",
+   "ptr": 219484208,
+   "bit": 0,
+   "invert": 0,
+   "rawword": 1982,
+   "prop_value": 0
+  },
+  "0x7c": {
+   "prop": 124,
+   "idx": 180,
+   "desc": "000036",
+   "kind": "bit",
+   "ptr": 219484208,
+   "bit": 4,
+   "invert": 0,
+   "rawword": 1982,
+   "prop_value": 1
+  },
+  "0x89": {
+   "prop": 137,
+   "idx": 197,
+   "desc": "01003e",
+   "kind": "bit",
+   "ptr": 219484212,
+   "bit": 5,
+   "invert": 1,
+   "rawword": 83,
+   "prop_value": 1
+  },
+  "0x8a": {
+   "prop": 138,
+   "idx": 198,
+   "desc": "03003f",
+   "kind": "bit",
+   "ptr": 219484212,
+   "bit": 6,
+   "invert": 0,
+   "rawword": 83,
+   "prop_value": 1
+  }
+ },
+ "realtime_page": "<workspace>/analysis/443-S5M2X_V27_交付包/11_真机服务模式/page_0D151000.bin",
+ "realtime_words": {
+  "0xd15101c": 3983,
+  "0xd151030": 1982,
+  "0xd151034": 83
+ },
+ "notes": "真机页来自 443 交付包 11_真机服务模式（普通模式单会话只读）。prop(0x89)=!bit5(0xD151034)=1；prop(0x43)=bit7(0xD15101C)=1 ⇒ 盲刷条件2 在普通模式不成立。"
+}

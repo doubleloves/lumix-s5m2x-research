@@ -1,0 +1,40 @@
+000c64 str x30, [sp, #-0x10]!
+000c68 bl #0x82003a0
+000c6c str x30, [sp, #-0x10]!
+000c70 adrp x0, #0xd150000
+000c74 add x0, x0, #0
+000c78 adrp x1, #0xdff4000
+000c7c add x1, x1, #0
+000c80 ldr w0, [x0, #0x1014]
+000c84 ubfx x0, x0, #0xa, #3
+000c88 str w0, [x1, #4]
+000c8c orr w0, w0, #0x10000
+000c90 str w0, [x1, #4]
+000c94 mov x0, #0xac000000
+000c98 movk x0, #4, lsl #32
+000c9c mov x1, #4
+000ca0 str x1, [x0]
+000ca4 mov x1, #0xac100000
+000ca8 movk x1, #4, lsl #32
+000cac str x1, [x0, #8]
+000cb0 mov x1, #0xc0000
+000cb4 str x1, [x0, #0x10]
+000cb8 mov x1, #0xac1c0000
+000cbc movk x1, #4, lsl #32
+000cc0 str x1, [x0, #0x18]
+000cc4 mov x1, #0x60
+000cc8 str x1, [x0, #0x20]
+000ccc mov x1, #0xc27e0000
+000cd0 movk x1, #4, lsl #32
+000cd4 str x1, [x0, #0x28]
+000cd8 mov x1, #0xb400000
+000cdc str x1, [x0, #0x30]
+000ce0 mov x1, #0x8000
+000ce4 movk x1, #0xacf0, lsl #16
+000ce8 movk x1, #4, lsl #32
+000cec str x1, [x0, #0x38]
+000cf0 mov x1, #0x180000
+000cf4 str x1, [x0, #0x40]
+000cf8 dsb sy
+000cfc mov x2, #0x10
+000d00 mov w1, #0

@@ -1,0 +1,28 @@
+id,topic,old_claim,new_claim,evidence,confidence,affected
+C01,交付统计,"README 顶部/目录树仍写 235 文件、7,834 行、548 ○、936 KB/3.86 MB/1.76 MB","本次审计快照：245 文件、31,808,959 B、主表 20,063 行、○=761；目录树混入 443-data 子目录名",work/deep443/audit_package.json；package_inventory.csv,◆,README/目录树
+C02,数据模型,master 声称严格 18 列、17 WF、地址全覆盖,"18 列与 rid 合法，但 lane 非枚举 12,230 行、layer 非枚举 12,330 行；flow 3,151 行（QA 文档写 729）",schema_diagnostics.csv；master_rows.csv,◆,05_数据/master_rows.csv、04_QA
+C02b,源数据重复,"master 20,063 = 全部源数据行","140 份源 rows.csv 共 20,072 行；FDLG-0001..0009 各重复 1 次，去重后 20,063；master 无重复，但源 CSV 不能直接作为交付数据",全部 443-data/*/rows.csv 复算,◆,443-data/0x 源目录
+C03,写者/读者,主表按 18 列已足够回答“谁写谁读”,"同时含写者/读者的只有 66/20,063 行；WF01/07/14 为 0，WF05 为 4/5",writer_reader_gap.csv,◆,全库
+C04,证据可核,QA 称核心证据文件 0 缺失,"7,593 条路径引用可解析，421 条引用因复合文本/行号/中文标点不能机器解析；另有 8 个旧路径已迁移",work/deep443/audit_package.py,◆,04_QA、全库 evidence
+C05,h=1 集合,"728a：h=1 的 SDM={1,10,11,12,13,14,23} 共 7 个","raw192 实为 10 个 {0,1,2,3,10,11,12,13,14,23}；漏 0/2/3",738a §3.1（raw192 复读）,◆,728a/03/42/97
+C06,TG23/TG7,728a：TG23 与 TG7 的 616/616/2600 linebase 200 逐字节相同,仅 HD/HD2/VD/linebase 4 个时序值相同；flag_a/ext_ptr/flag_b 不同（sha 4832e2d1… vs 6b7fd816…）,738a §3.5,◆,728a/342/345
+C07,SDM tail,09o：tail[14] 只有 SDM23 非 0；585 又写仅 SDM23,"tail 非 0 集 = {1,12,13,23}，与 +0x8E=1、PDAF 集重合，是 PD 的第二个独立字节标记",738a §0/§3.1,◆,09o/585/728a
+C08,PD 生产者,728a：443 的 PAS/PD 只到消费者,09e-af 已有 app 侧 PD 参数构建链：0x8A5B80→0xA1DE20→0xA13770、DSP 0xA23B40、pattern 0xA9FD50、sdc_pdaf_enable 0x5CC650、per-mode 0x205808；但这些函数体内 0 条 MMIO，全部经 PLT 调外部模块 ⇒ 应写成“参数构建在 app、硬件写在 app 外”，不能写成“app 已写 SRO 寄存器”,738a §4 U4；deep-sensor-af §0/§3,◆,728a/651/653/03
+C09,PAS/PD 全链,443 已闭环视频链，缺的只是 AF 门,443 只闭环“读出一侧”（SDM/TG/VdOut/ims/ISP/编码）；视频请求→capture ctx→PAS buffer→StatPas→CE/PD 产品段不在 443,651 §2.2；653 §7；652,◆,03/09g/17
+C10,SDM23 tail,"585：tail=(37,4,4,0,6055,1333,13,37,4,4,0,6055,1333,1)，可直接搬",该值是 S5 id23 的 3:2 模板；S9 id24 / S1M2E mode29 的 16:9 area 块为 25×u16，f0c/f28=8/13；两者不能混用,778b §三；738a §3.5,◆/◇,585/598/P6/A9
+C11,bigcfg slot,585 初版：SDM7→slot7、SDM23→slot23,588：按物理地址序编号，SDM7→slot12、SDM23→slot4、SDM10→slot19；585 顶部已加勘误,585 勘误；588；598 §一,◆,585/598
+C12,S9→S5 布局,可按同偏移直搬 S9 的 SDM 结构,S9 几何区比 S5 早 4 B（+0x10 起 vs +0x14 起）；同偏移直搬会错 12 个几何字段；P6 包已重排,738a §3.6,◆,728c/P6/736b
+C13,443 内 S9,443 含 S9 对照数据,443 只有 3 处 S9 间接证据（93 AF schema/106 色彩/56 哈希），无 S9 SDM/TG/VdOut/ims；S9 数据只能取 work/s9unpack 或 457,738a §0.9/§3.6,◆,728a/457
+C14,PD 硬件面,443 只到 AF 消费者，AFPB/STAT.AF 值未读,443 字典已有 AFPB[0..3] 6 regs（含 AFPBLPD）+ STAT.AF[0/1] 各 513 regs；17_ISP 16 页与 448 都不含这两段，故真机值仍缺,738a §4 U1；P:23 registers_clean,◆名/○值,17/23/448
+C15,收尾含义,513：443 增补收尾完成,该结论只覆盖文档/副本/zip 一致性，不是技术饱和；728a/738a 已证明仍有未消化证据、错解与未读硬件面,513 §9；728a/738a,◆,513/458/README
+C16,版本表位置,443 的 SDM/T0 表偏移可跨版通用,表区不跨版本冻结（V2.1.5@0x20E190C→V2.7.4@0x20C3120）；任何补丁/重打包必须对版本,07_版本差分 VDB-0131..0140/0166..0172,◆,07/06 修改索引
+C17,PTP 看 PD,AF Info 4936B 可判断 PDAF 有无,PTP AF Info 在 FF/APS-C FHD60 与静照对照中逐字节相同、PDAF=0、PDAFFrame 全 0；该接口既不能证有也不能证无,148/182；738a U7；93-af-tlv,◆,148/182/93
+C18,合规边界,包已 0 命中可对外,包内仍有构建机用户名 12 处、SSH 工具路径 1 处（本地允许，上传必须脱敏）；公网 IP 扫描命中均为数据手册节号/驱动版本/SSDP 组播，不是凭据,audit_package.json compliance,◆,README/460/09_审计
+C19,证据分层,◆/◇/○ 足以表达证据,旧包把“静态/实测/模拟器”塞进 layer，且 ○ 与 gap 混用；本次增补新增 evidence_kind/writer/reader/condition 维度，旧行不改,schema_diagnostics.csv,◆,05_数据
+C20,FULL60 路径,旧包 T0[42]/SDM18 单链解释 60p,443 后证据把 60p 拆成模式行/请求/ctx/PAS/StatPas/CE/PD/行归属至少 8 层；旧包只覆盖模式/SDM/TG/VdOut/ims 层。app-only 小补丁基本证伪，但全新建/折中未穷尽,651/652/653/724/779,◆/◇,03/09o/09g
+C21,nvmd 安全边界,AGENTS/旧口径：/dev/nvmd0 是真实 NAND 写入面，666 全可写,`nvmd.ko` 的 modinfo/PCI alias/符号层证明它是 XQD/CFexpress（PCIe）驱动（◆）；但 `/dev/nvmd0` 运行期节点到底绑定谁，静态未证（○）。**操作红线不放宽**：真机只读确认节点身份前，不尝试写；不得用本条去论证“NAND 可写/不可写”。,deep-io §2.5；06-io/rows IO7-0049..0051；AGENTS 红线,◆驱动/○节点,06-io/AGENTS 交叉
+C22,UART console,ttyUSI0 0xE700010 = 控制台（常被理解为内核 console 已开）,DTB serial0(e700010)=okay、serial1(e700070)=disabled；但 cmdline `console=null loglevel=0`，内核默认静默。ttyUSI0 是注册的 serial0/tty，不是默认 console；模型里加 init=/bin/sh 才可拿 shell。,deep-linux-debug §4；500/521,◆,AGENTS #9/521/07-sw
+C23,ipcu 消息头,IPC 邮箱消息 0x38B,实际是 0x38 B（56 B）`ipcu_mng` 消息头；443 的“448 项 × 0x38B”是 `448 × 0x38 B` 排版粘连,02-core §0；443 §20/§10,◆,02-core/443 §20
+C24,loader1 装载范围,loader1 读 program T1 并 DMA 8 个子镜像（443 §2.3/09d §3.3）,loader1 0x082020A8 只载 T1[0]（rtos）+ compress_pr；T1[1..7] 在该函数内无消费者。U-Boot/kernel/DTB/rootfs 由后续 app/loader 负责。框图与“8 镜像一次性 DMA”表述需改。,deep-boot §0/BOOT-0084；01-boot/evidence/dis_boot_chain.txt,◆,443 §2.3/09d/AGENTS #5 图示
+C25,盲刷 prop 门,prop(0x89) 物理含义未定，盲刷条件1 不可判,prop 解码为“id→下标→3B 描述符→指针表→MMIO 位（可反相）”；真机普通模式页 `0xD151034=0x53` ⇒ prop(0x89)=1（条件1 成立），但 `0xD15101C=0xF8F` ⇒ prop(0x43)=1 否决条件2。**只证明普通模式该页不满足；服务模式/拨盘态未测**，盲刷可达性仍 ○。,deep-boot §0/BOOT-0128..0132；01-boot/section.md,◆页/○可达,01-boot/WF16
+C26,UPD TOC 形态,TOC 固定 92 B/条,`data_align>0x1FF` 用 92 B/条；否则用 **24 B 紧凑记录**（无 flags/SHA/IV）。V2.7 走 92 B；解析器需按字段分支。,deep-boot §0/BOOT-0107..0108,◆,01-boot/WF01

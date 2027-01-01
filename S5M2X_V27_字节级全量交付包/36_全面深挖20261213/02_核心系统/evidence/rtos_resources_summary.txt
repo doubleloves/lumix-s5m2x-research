@@ -1,0 +1,3 @@
+table_base_file=0xA6728 count=330 stride=0x28 sentinel_after=0xA9AB8
+pmucrsc_idx=184 file=0xA83E8 name_file=0xA8408 flags=0x100000041
+flags_0x100000041=293

@@ -1,0 +1,42 @@
+{
+ "iefwcpuiccdrv": {
+  "ko": "<workspace>/work/alldiff/rootfs/v27_r0_x/lib/modules/4.19.124/extra/iefwcpuiccdrv.ko",
+  "fops": [
+   "iccdrv_fops"
+  ],
+  "has_ioctl": true
+ },
+ "iefwcpuicsmdrv": {
+  "ko": "<workspace>/work/alldiff/rootfs/v27_r0_x/lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko",
+  "fops": [
+   "icsm_fops"
+  ],
+  "has_ioctl": true
+ },
+ "pvc_eepromdrv": {
+  "ko": "<workspace>/work/alldiff/rootfs/v27_r0_x/lib/modules/4.19.124/extra/pvc_eepromdrv.ko",
+  "fops": [
+   "pvc_eeprom_fops"
+  ],
+  "has_ioctl": true
+ },
+ "usb_mem": {
+  "ko": "<workspace>/work/alldiff/rootfs/v27_r0_x/lib/modules/4.19.124/extra/usb_mem.ko",
+  "fops": [
+   "usb_mem_fops"
+  ],
+  "has_ioctl": true
+ },
+ "scullp": {
+  "ko": "<workspace>/work/alldiff/rootfs/v27_r1_x/lib/modules/4.19.124/kernel/drivers/pvc/buffer/scullp.ko",
+  "fops": [
+   "scullp_fops"
+  ],
+  "has_ioctl": true
+ },
+ "uhadev": {
+  "ko": "<workspace>/work/alldiff/rootfs/v27_r1_x/lib/modules/4.19.124/kernel/drivers/char/uha/uhadev.ko",
+  "fops": [],
+  "has_ioctl": false
+ }
+}

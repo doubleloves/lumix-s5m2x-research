@@ -1,0 +1,96 @@
+
+void F_12F020(xunknown8 *param_1,xunknown8 param_2)
+
+{
+  xunknown8 *pxVar1;
+  xunknown8 xVar2;
+  xunknown8 xVar3;
+  xunknown8 *pxVar5;
+  xunknown8 *pxVar4;
+  
+  func_0x00011f58b0e0();
+  param_1[2] = 0;
+  param_1[3] = 0;
+  *param_1 = 0x11f9b7650;
+  param_1[1] = param_2;
+  param_1[4] = 0;
+  param_1[5] = 0;
+  param_1[6] = 0;
+  param_1[7] = 0;
+  param_1[8] = 0;
+  param_1[9] = 0;
+  pxVar1 = param_1 + 0xbd;
+  func_0x00011f41611c(param_1 + 10,0,0x3e0);
+  *(xunknown4 *)(param_1 + 0x86) = 0;
+  *(xunknown1 *)((int8)param_1 + 0x434) = 0;
+  *(xunknown1 *)((int8)param_1 + 0x435) = 0;
+  param_1[0x88] = 0;
+  param_1[0x87] = 0;
+  *(xunknown4 *)(param_1 + 0x89) = 0;
+  *(xunknown4 *)((int8)param_1 + 0x44c) = 0;
+  *(xunknown1 *)(param_1 + 0x8a) = 0;
+  *(xunknown1 *)((int8)param_1 + 0x451) = 0;
+  *(xunknown1 *)((int8)param_1 + 0x452) = 0;
+  *(xunknown1 *)((int8)param_1 + 0x453) = 0;
+  pxVar4 = param_1 + 0x8b;
+  do {
+    *pxVar4 = 0;
+    *(xunknown4 *)(pxVar4 + 1) = 0;
+    pxVar4[2] = 0;
+    pxVar4[3] = 0;
+    *(xunknown4 *)(pxVar4 + 4) = 0;
+    *(xunknown4 *)((int8)pxVar4 + 0x24) = 0;
+    pxVar4 = pxVar4 + 5;
+  } while (pxVar1 != pxVar4);
+  pxVar4 = pxVar1;
+  do {
+    pxVar5 = pxVar4 + 2;
+    pxVar4[1] = 0;
+    *pxVar4 = 0;
+    xVar3 = xRam000000011f9b75a8;
+    xVar2 = xRam000000011f9b75a0;
+    pxVar4 = pxVar5;
+  } while (param_1 + 0xdd != pxVar5);
+  param_1[0xde] = 0;
+  param_1[0xdd] = 0;
+  param_1[0xe0] = 0;
+  param_1[0xdf] = 0;
+  *(xunknown4 *)(param_1 + 0xe1) = 0;
+  *(xunknown4 *)((int8)param_1 + 0x70c) = 0;
+  *(xunknown1 *)(param_1 + 0xe2) = 0;
+  *(xunknown1 *)((int8)param_1 + 0x711) = 0;
+  *(xunknown1 *)((int8)param_1 + 0x712) = 0;
+  param_1[0xe3] = 0;
+  param_1[0xe4] = 0;
+  *(xunknown4 *)(param_1 + 0xe5) = 0;
+  *(xunknown8 *)((int8)param_1 + 0x734) = xVar3;
+  *(xunknown8 *)((int8)param_1 + 0x72c) = xVar2;
+  *(xunknown8 *)((int8)param_1 + 0x744) = 0;
+  *(xunknown8 *)((int8)param_1 + 0x73c) = 0;
+  *(xunknown8 *)((int8)param_1 + 0x754) = 0;
+  *(xunknown8 *)((int8)param_1 + 0x74c) = 0;
+  *(xunknown4 *)((int8)param_1 + 0x75c) = 0;
+  *(xunknown4 *)(param_1 + 0xec) = 0;
+  func_0x00011f585a90(param_1 + 0xed);
+  func_0x00011f58ab80(param_1 + 0xf6);
+  func_0x00011f597a40(param_1 + 0xfc,0xffff);
+  *(xunknown4 *)(param_1 + 0xfe) = 0;
+  xVar2 = xRam000000011f9ac6a0;
+  param_1[0x100] = xRam000000011f9ac6a8;
+  param_1[0xff] = xVar2;
+  *(xunknown1 *)(param_1 + 0x101) = 0;
+  *(xunknown4 *)((int8)param_1 + 0x80c) = 0;
+  param_1[0x102] = 1;
+  *(xunknown1 *)(param_1 + 0x103) = 0;
+  *(xunknown8 *)((int8)param_1 + 0x81c) = 0;
+  func_0x00011f41611c(param_1 + 8,0,0x10);
+  func_0x00011f41611c(param_1 + 10,0,0x3e0);
+  func_0x00011f41611c(param_1 + 0x86,0,0x24);
+  func_0x00011f41611c(param_1 + 0xe4,0,0xc);
+  func_0x00011f41611c(param_1 + 2,0,0x30);
+  func_0x00011f41611c(param_1 + 0x8b,0,400);
+  func_0x00011f41611c(pxVar1,0,0x100);
+  func_0x00011f41611c(param_1 + 0xdd,0,0x10);
+  func_0x00011f41611c((int8)param_1 + 0x754,0,0xc);
+  return;
+}

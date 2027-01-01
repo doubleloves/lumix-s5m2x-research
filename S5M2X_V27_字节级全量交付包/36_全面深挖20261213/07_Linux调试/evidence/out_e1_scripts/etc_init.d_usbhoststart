@@ -1,0 +1,22 @@
+#!/bin/sh
+# usb-host start script
+
+export LD_LIBRARY_PATH=/usr/pvc/lib
+export PATH=/bin:/sbin:/usr/bin:/usr/sbin:/usr/pvc/bin
+
+echo "054c:0cfe:u" > /sys/module/usb_storage/parameters/quirks
+
+modprobe xhci-plat-hcd
+RET=$?
+if test 0 -ne $RET; then
+	echo "xhci-plat-hcd : modprobe failed($RET)"
+	exit 255
+fi
+
+modprobe dwc3-milbeaut hostmode=1
+RET=$?
+if test 0 -ne $RET; then
+	modprobe -r xhci-plat-hcd
+	echo "dwc3-milbeaut : modprobe failed($RET)"
+	exit 255
+fi

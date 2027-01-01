@@ -1,0 +1,346 @@
+rid,test,result,detail,source
+GPU-0001,基址与IRQ,限定,0xB1EBD8基址0x16E00000，默认IRQ 151，窗口字面量0x1000，版本未确证,work/compress_pr_app.bin 0xB1E930
+GPU-0002,长度换算,差异,提交长度=((size+7)>>3)&0xffff，单位8 B。+0x98决定高位标记，+0x8C为0/1时控制偏移分别0x658/0x3A4,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPU-0003,TCB快照,吻合,GPUS000 505 0xB31F80，GPUU000 506 0xB2E510，GPUU001 507 0xB1BAE0，GPUS001 508 0xB4D800，GPUU002 509 0xB0DAD0,work/rtosdump/tcb_pool.bin
+GPU-0004,时钟登记,限定,"门控 aclk_gpu2d STOP8 bit6,hclk_gpu2d STOP8 bit4,gpu2dclk STOP8 bit0。历史快照不等于当前频率",analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/gates.csv
+GPU-0005,原始ASCII全镜像计数,限定,OpenVG=0，EGL=181，vgDrawPath=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+GPU-0006,原始ASCII全镜像计数,未决,npu=1227，neural=0，tensor=0。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+GPUDE-0001,GPU配置与读路径,吻合,默认配置起点0xB1EBD0，第三字0x16E00000,work/compress_pr_app.bin 0xB1E930 / 0xB32540
+GPUDE-0002,GPU配置与读路径,限定,0xB1E974有0x1000，默认向量第四字0x800，不能由最大读偏移证明窗口长度,work/compress_pr_app.bin 0xB1E930 / 0xB32540
+GPUDE-0003,GPU配置与读路径,限定,默认配置0xB1E93C含151，静态描述符同号。未证为Linux SPI相对号,work/compress_pr_app.bin 0xB1E930 / 0xB32540
+GPUDE-0004,GPU配置与读路径,限定,0xB1EBD0四字含0与0x16E00000，单独基址是否使用仍要运行证据,work/compress_pr_app.bin 0xB1E930 / 0xB32540
+GPUDE-0005,GPU配置与读路径,限定,0xB32540/0xB32600是两套辅助访问入口之一。另有0xB325C0读入口,work/compress_pr_app.bin 0xB1E930 / 0xB32540
+GPUDE-0006,GPU配置与读路径,限定,0xB32540/0xB32600是两套辅助访问入口之一。另有0xB325C0读入口,work/compress_pr_app.bin 0xB1E930 / 0xB32540
+GPUDE-0007,GPU读写辅助函数参数,差异,0x0..0x0 直接参数命中43处。0x0 43处，例W 0xB22B24。仅核静态参数，位义与运行值另证。register填的是CCU门控，GPU相对偏移0的地址为0x16E00000,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0008,GPU读写辅助函数参数,限定,0x4..0x4 直接参数命中10处。0x4 10处，例R 0xB22C04。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0009,GPU读写辅助函数参数,限定,0x8..0x8 直接参数命中1处。0x8 1处，例W 0xB2A87C。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0010,GPU读写辅助函数参数,限定,0x10..0x10 直接参数命中2处。0x10 2处，例R 0xB24720。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0011,GPU读写辅助函数参数,限定,0x14..0x14 直接参数命中4处。0x14 4处，例W 0xB23D54。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0012,GPU读写辅助函数参数,限定,0x18..0x18 直接参数命中3处。0x18 3处，例R 0xB2214C。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0013,GPU读写辅助函数参数,限定,0x1C..0x1C 直接参数命中2处。0x1C 2处，例R 0xB22180。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0014,GPU读写辅助函数参数,限定,0x20..0x20 直接参数命中3处。0x20 3处，例R 0xB221D8。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0015,GPU读写辅助函数参数,限定,0x24..0x24 直接参数命中3处。0x24 3处，例R 0xB221F0。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0016,GPU读写辅助函数参数,限定,0x28..0x28 直接参数命中2处。0x28 2处，例R 0xB231B8。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0017,GPU读写辅助函数参数,限定,0x2C..0x2C 直接参数命中2处。0x2C 2处，例R 0xB23A10。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0018,GPU读写辅助函数参数,限定,0x34..0x34 直接参数命中2处。0x34 2处，例R 0xB22218。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0019,GPU读写辅助函数参数,限定,0x3C..0x3C 直接参数命中8处。0x3C 8处，例W 0xB283BC。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0020,GPU读写辅助函数参数,限定,0x74..0x74 直接参数命中2处。0x74 2处，例R 0xB22248。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0021,GPU读写辅助函数参数,限定,0xA8..0xA8 直接参数命中2处。0xA8 2处，例R 0xB23894。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0022,GPU读写辅助函数参数,限定,0x18C..0x18C 直接参数命中2处。0x18C 2处，例R 0xB29FB0。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0023,GPU读写辅助函数参数,限定,0x388..0x3A8 直接参数命中14处。0x3A8 3处，例W 0xB22C60，0x3A4 3处，例W 0xB23DC4，0x388 2处，例R 0xB2A0A0，0x38C 1处，例W 0xB2A0CC。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0024,GPU读写辅助函数参数,限定,0x400..0x42C 直接参数命中27处。0x42C 1处，例W 0xB1CADC，0x400 2处，例W 0xB29F0C，0x410 2处，例W 0xB29F24，0x404 2处，例W 0xB29F3C。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0025,GPU读写辅助函数参数,限定,0x438..0x480 直接参数命中257处。0x470 43处，例R 0xB23330，0x438 5处，例R 0xB25A08，0x454 4处，例R 0xB25BA0，0x450 8处，例R 0xB25F44。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0026,GPU读写辅助函数参数,限定,0xB23D30使用0x654与0x658/0x3A4。0x500/0x504缺该路径支持,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0027,GPU读写辅助函数参数,限定,0x558..0x574 直接参数命中20处。0x558 1处，例W 0xB23654，0x55C 1处，例W 0xB237DC，0x56C 1处，例R 0xB284D8，0x570 1处，例R 0xB2850C。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0028,GPU读写辅助函数参数,限定,0x654..0x654 直接参数命中4处。0x654 4处，例W 0xB23D6C。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0029,GPU读写辅助函数参数,差异,提交长度=((size+7)>>3)&0xffff，单位8 B。+0x98决定高位标记，+0x8C为0/1时控制偏移分别0x658/0x3A4,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0030,GPU读写辅助函数参数,限定,0x660..0x664 直接参数命中16处。0x664 12处，例R 0xB24890，0x660 4处，例R 0xB29394。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0031,GPU读写辅助函数参数,限定,0x668..0x66C 直接参数命中4处。0x668 2处，例R 0xB294FC，0x66C 2处，例R 0xB29534。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0032,GPU读写辅助函数参数,限定,0x7DC..0x7E4 直接参数命中4处。0x7E4 2处，例R 0xB247DC，0x7DC 1处，例W 0xB2C350，0x7E0 1处，例W 0xB2C378。仅核静态参数，位义与运行值另证,work/compress_pr_app.bin 0xB1B000..0xB35000
+GPUDE-0033,原始ASCII全镜像计数,未决,6.2.4.=0，galcore=11。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+GPUDE-0034,原始ASCII全镜像计数,限定,vgCreateImage=4，vgDrawPath=1，OpenVG=0。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+GPUDE-0035,提交参数与条件,限定,提交长度=((size+7)>>3)&0xffff，单位8 B。+0x98决定高位标记，+0x8C为0/1时控制偏移分别0x658/0x3A4,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0036,公共FE与VG范围,未决,GPL中CMD_VG_HEADER_OPCODE同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0037,公共FE与VG范围,未决,GPL中VG_OP_END同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0038,公共FE与VG范围,未决,GPL中VG_OP_SEMAPHORE同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0039,公共FE与VG范围,未决,GPL中VG_OP_STALL同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0040,公共FE与VG范围,未决,GPL中VG_OP_LOAD_STATE同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0041,公共FE与VG范围,未决,GPL中VG_OP_DATA同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0042,公共FE与VG范围,未决,GPL中VG_OP_LINK同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0043,公共FE与VG范围,未决,GPL中VG_OP_CALL同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0044,公共FE与VG范围,未决,GPL中VG_OP_RETURN同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0045,公共FE与VG范围,未决,GPL中VG_OP_NOP同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0046,公共FE与VG范围,未决,GPL中VG_OP_RESTART同名出现0次。仅能复核5位FE定义，缺此4位VG编码的独立固件样本,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0047,GPL 5位字段,限定,LOAD_STATE 右移27位得1。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0048,GPL 5位字段,限定,END 右移27位得2。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0049,GPL 5位字段,限定,NOP 右移27位得3。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0050,GPL 5位字段,限定,DRAW_2D 右移27位得4。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0051,GPL 5位字段,限定,DRAW_PRIMITIVES 右移27位得5。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0052,GPL 5位字段,限定,DRAW_INDEXED_PRIMITIVES 右移27位得6。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0053,GPL 5位字段,限定,WAIT 右移27位得7。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0054,GPL 5位字段,限定,LINK 右移27位得8。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0055,GPL 5位字段,限定,STALL 右移27位得9。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0056,GPL 5位字段,限定,CALL 右移27位得10。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0057,GPL 5位字段,限定,RETURN 右移27位得11。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0058,GPL 5位字段,限定,DRAW_INSTANCED 右移27位得12。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0059,GPL 5位字段,限定,CHIP_SELECT 右移27位得13。公开FE格式，不能外推为本机VG实现,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/cmdstream.xml.h
+GPUDE-0060,提交参数与条件,未决,提交函数可见0x654/0x658，未能确认命令载荷内0x2800..0x3804的含义,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0061,提交参数与条件,未决,0xB23D30接收运行期地址，示例不能替代帧样本,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0062,提交参数与条件,未决,0xB23D30接收运行期地址，示例不能替代帧样本,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0063,提交参数与条件,差异,提交长度=((size+7)>>3)&0xffff，单位8 B。+0x98决定高位标记，+0x8C为0/1时控制偏移分别0x658/0x3A4,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0064,提交参数与条件,限定,备用路径0xB248DC后有控制分支，普通路径长度换算不能套用固定值,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0065,实采TCB,吻合,GPUS000 TID505 pri=93 app file 0xB31F80，仅核入口和数值,work/rtosdump/tcb_pool.bin 0x292E0
+GPUDE-0066,实采TCB,吻合,GPUS001 TID508 pri=93 app file 0xB4D800，仅核入口和数值,work/rtosdump/tcb_pool.bin 0x296D0
+GPUDE-0067,实采TCB,吻合,GPUU000 TID506 pri=94 app file 0xB2E510，仅核入口和数值,work/rtosdump/tcb_pool.bin 0x29430
+GPUDE-0068,实采TCB,吻合,GPUU001 TID507 pri=94 app file 0xB1BAE0，仅核入口和数值,work/rtosdump/tcb_pool.bin 0x29580
+GPUDE-0069,实采TCB,吻合,GPUU002 TID509 pri=94 app file 0xB0DAD0，仅核入口和数值,work/rtosdump/tcb_pool.bin 0x29820
+GPUDE-0070,提交参数与条件,限定,提交长度=((size+7)>>3)&0xffff，单位8 B。+0x98决定高位标记，+0x8C为0/1时控制偏移分别0x658/0x3A4,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0071,提交参数与条件,限定,0xB23D9C附近直调0xB32D00，未证事件含义,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0072,提交参数与条件,差异,+0x228加一，+0x22C保存第二参数，后者没有作计数递增,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0073,提交参数与条件,未决,可观察的0xB23D30走直接辅助函数，vtable身份不足,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0074,提交参数与条件,未决,五个任务入口均有TCB证据，缺完整间接调用集合，不能用无名称证明无绘制,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUDE-0075,GPU事件归属,差异,描述符151回调链落在0xB2E820。0xB246F0只证实另一条通知逻辑,work/compress_pr_app.bin 0xB2E820 / 0xB246F0 | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h
+GPUDE-0076,GPU事件归属,限定,两个路径都读偏移0x10。读后清除未由静态证据确认,work/compress_pr_app.bin 0xB2E820 / 0xB246F0 | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h
+GPUDE-0077,GPU事件归属,限定,0xB24738判断bit29，限备用通知路径,work/compress_pr_app.bin 0xB2E820 / 0xB246F0 | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h
+GPUDE-0078,GPU事件归属,限定,bit30和31按公开定义分列，未证实际触发,work/compress_pr_app.bin 0xB2E820 / 0xB246F0 | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h
+GPUDE-0079,GPU事件归属,未决,公共向量低30位，bit29另行处理。实际事件号映射未决,work/compress_pr_app.bin 0xB2E820 / 0xB246F0 | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h
+GPUDE-0080,GPU事件归属,吻合,偏移0x20为CHIP_MODEL，ACK路径为0x10,work/compress_pr_app.bin 0xB2E820 / 0xB246F0 | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h
+GPUDE-0081,提交参数与条件,限定,仅核固件提交路径用0x654和0x658/0x3A4。未使用模拟数据,work/compress_pr_app.bin 0xB23D30 | work/check443_1215/native/app/0xB23D30.c L10–42
+GPUI-0001,GPU描述符与调用链,限定,0xBB5D80为静态安装循环入口，是否执行未证,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0002,GPU描述符与调用链,吻合,0xBB5E04直调0x8FC，第二点bl #0x8fc,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0003,GPU描述符与调用链,吻合,桥接到RTOS 0x335C0，0x335D8服务码0x80430200,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0004,GPU描述符与调用链,吻合,桥接到RTOS 0x335C0，0x335D8服务码0x80430200,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0005,GPU描述符与调用链,限定,0x34D88→0x10F95A2F0，分派表起点file 0x342F0,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0006,GPU描述符与调用链,限定,0x34D88→0x10F95A2F0，分派表起点file 0x342F0,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0007,GPU描述符与调用链,吻合,索引0x43，槽0x34508，目标VA 0x10F97FFD0,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0008,GPU描述符与调用链,吻合,索引0x43，槽0x34508，目标VA 0x10F97FFD0,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0009,GPU描述符与调用链,吻合,448×56 B，0x1866F0+151×56=0x1887F8，首字151,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0010,GPU描述符与调用链,吻合,448×56 B，0x1866F0+151×56=0x1887F8，首字151,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0011,GPU描述符与调用链,吻合,448×56 B，0x1866F0+151×56=0x1887F8，首字151,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0012,第151项原始字段,吻合,+0x0原值0x97，宽8 B。用途按字段单独裁定,work/unpacked/rtos/rtos.bin 0x1887F8
+GPUI-0013,第151项原始字段,限定,+0x8原值0x20001，宽8 B。用途按字段单独裁定,work/unpacked/rtos/rtos.bin 0x188800
+GPUI-0014,第151项原始字段,吻合,+0x10原值0x11D5F4D40，宽8 B。用途按字段单独裁定,work/unpacked/rtos/rtos.bin 0x188808
+GPUI-0015,第151项原始字段,限定,+0x18原值0x0，宽8 B。用途按字段单独裁定,work/unpacked/rtos/rtos.bin 0x188810
+GPUI-0016,GPU描述符与调用链,限定,+4为0，属于静态安装候选,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0017,GPU描述符与调用链,未决,静态表内第151项非零，缺启动时序观测,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0018,第151项原始字段,限定,+0x20原值0x0，宽8 B。用途按字段单独裁定,work/unpacked/rtos/rtos.bin 0x188818
+GPUI-0019,第151项原始字段,限定,+0x28原值0x3，宽8 B。用途按字段单独裁定,work/unpacked/rtos/rtos.bin 0x188820
+GPUI-0020,第151项原始字段,吻合,+0x30原值0x11DB02E90，宽8 B。用途按字段单独裁定,work/unpacked/rtos/rtos.bin 0x188828
+GPUI-0021,GPU描述符与调用链,吻合,外层file 0xBBED40，内层0xBBED10，回调0x10CCE90直达0xB1BAB0,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0022,GPU描述符与调用链,吻合,外层file 0xBBED40，内层0xBBED10，回调0x10CCE90直达0xB1BAB0,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0023,GPU描述符与调用链,吻合,外层file 0xBBED40，内层0xBBED10，回调0x10CCE90直达0xB1BAB0,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0024,GPU描述符与调用链,限定,0xB1BAD0字面量=0x1178B5C90，分支到0xB2E820,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0025,GPU描述符与调用链,限定,0xB2E820调用0xB2DF40，以索引9与偏移0x10进入0xB325C0。掩去bit0后按8位环索引入队，未证bit0物理事件,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0026,GPU描述符与调用链,限定,0xB2E820调用0xB2DF40，以索引9与偏移0x10进入0xB325C0。掩去bit0后按8位环索引入队，未证bit0物理事件,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0027,GPU描述符与调用链,限定,0xB2E820调用0xB2DF40，以索引9与偏移0x10进入0xB325C0。掩去bit0后按8位环索引入队，未证bit0物理事件,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0028,GPU描述符与调用链,限定,0xB2E820调用0xB2DF40，以索引9与偏移0x10进入0xB325C0。掩去bit0后按8位环索引入队，未证bit0物理事件,work/unpacked/rtos/rtos.bin 0x1887F8 / 0x34508 | work/compress_pr_app.bin 0xBB5D80 / 0xB2E820
+GPUI-0029,通知代码点与调用条件,限定,file 0xB24720前18条，首条bl，调用2处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB24720
+GPUI-0030,通知代码点与调用条件,未决,file 0xB246F0前18条，首条stp，调用1处。注册回调为0x10CCE90，0xB246F0的VA指针出现0次，不能排除间接引用,work/compress_pr_app.bin 0xB246F0
+GPUI-0031,通知代码点与调用条件,限定,file 0xB24738前18条，首条tbnz，调用2处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB24738
+GPUI-0032,通知代码点与调用条件,限定,file 0xB24850前18条，首条mov，调用2处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB24850
+GPUI-0033,通知代码点与调用条件,未决,file 0xB24874前18条，首条mov，调用2处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB24874
+GPUI-0034,通知代码点与调用条件,限定,file 0xB248DC前18条，首条bl，调用3处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB248DC
+GPUI-0035,通知代码点与调用条件,未决,file 0xB248DC前18条，首条bl，调用3处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB248DC
+GPUI-0036,通知代码点与调用条件,限定,file 0xB24930前18条，首条ldr，调用1处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB24930
+GPUI-0037,通知代码点与调用条件,未决,file 0xB247A0前18条，首条add，调用2处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB247A0
+GPUI-0038,通知代码点与调用条件,限定,file 0xB24764前18条，首条mov，调用2处。0xB246F0分支可见+0x10读取及bit29判断，未见本路径绑定到151,work/compress_pr_app.bin 0xB24764
+GPUI-0039,通知代码点与调用条件,限定,file 0xB21550前18条，首条str，调用1处。0xB21550经0xB32AE0转发，含ret共6条,work/compress_pr_app.bin 0xB21550
+GPUI-0040,通知代码点与调用条件,未决,file 0xB32AE0前18条，首条str，调用2处。0xB21570中0xB215E0判断bit30，公共寄存器位宽不等于已启用队列数,work/compress_pr_app.bin 0xB32AE0
+GPUI-0041,通知代码点与调用条件,限定,file 0xB21570前18条，首条stp，调用1处。0xB21570中0xB215E0判断bit30，公共寄存器位宽不等于已启用队列数,work/compress_pr_app.bin 0xB21570
+GPUI-0042,通知代码点与调用条件,限定,file 0xB21570前18条，首条stp，调用1处。0xB21570中0xB215E0判断bit30，公共寄存器位宽不等于已启用队列数,work/compress_pr_app.bin 0xB21570
+GPUI-0043,通知代码点与调用条件,未决,file 0xB21570前18条，首条stp，调用1处。0xB21570中0xB215E0判断bit30，公共寄存器位宽不等于已启用队列数,work/compress_pr_app.bin 0xB21570
+GPUI-0044,通知代码点与调用条件,限定,file 0xB215E0前18条，首条tbz，调用0处。0xB21570中0xB215E0判断bit30，公共寄存器位宽不等于已启用队列数,work/compress_pr_app.bin 0xB215E0
+GPUI-0045,通知代码点与调用条件,未决,file 0xB21570前18条，首条stp，调用1处。0xB21570中0xB215E0判断bit30，公共寄存器位宽不等于已启用队列数,work/compress_pr_app.bin 0xB21570
+GPUI-0046,通知代码点与调用条件,未决,file 0xB2166C前18条，首条add，调用1处。0xB21570中0xB215E0判断bit30，公共寄存器位宽不等于已启用队列数,work/compress_pr_app.bin 0xB2166C
+GPUI-0047,GPL中断字段,限定,公共驱动定义0x10，位宽1。不据此判定本机事件语义,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h L110–120
+GPUI-0048,GPL中断字段,限定,公共驱动定义0x3FFFFFFF，位宽30。不据此判定本机事件语义,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h L110–120
+GPUI-0049,GPL中断字段,限定,公共驱动定义0x40000000，位宽1。不据此判定本机事件语义,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h L110–120
+GPUI-0050,GPL中断字段,限定,公共驱动定义0x80000000，位宽1。不据此判定本机事件语义,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h L110–120
+GPUI-0051,GPU位名和条件,限定,GPL读取ACK，不能确认与本机同一处理顺序,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/etnaviv_gpu.c | work/compress_pr_app.bin 0xB2DF40
+GPUI-0052,GPU位名和条件,限定,公共向量30位，备用通知路径独判bit29。绑定到151的入口先掩去bit0,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/etnaviv_gpu.c | work/compress_pr_app.bin 0xB2DF40
+GPUI-0053,GPU位名和条件,未决,本机环形队列使用8位索引，不能外推为VG事件号低5位,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/etnaviv_gpu.c | work/compress_pr_app.bin 0xB2DF40
+GPUI-0054,GPU位名和条件,吻合,+0x20为CHIP_MODEL，ACK读取使用+0x10,research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/state_hi.xml.h | research/oss/S5M2X/linux/linux-4.19.124/drivers/gpu/drm/etnaviv/etnaviv_gpu.c | work/compress_pr_app.bin 0xB2DF40
+IPU-0001,原始ASCII全镜像计数,限定,IPU_DCE=29，R2Y1=55。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0002,原始ASCII全镜像计数,限定,GMCTL=3，TCCTL=2。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0003,原始ASCII全镜像计数,限定,TDLCNTL0=2，TDLGAIN=2。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0004,原始ASCII全镜像计数,限定,CC0CTL=4，CC1CTL=2，CC2CTL=2，YBLEND=2。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0005,原始ASCII全镜像计数,限定,EGSMCTL=2，EGHWCTL=2，SLPFCTL=2，CLPFCTL=2。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0006,原始ASCII全镜像计数,限定,DRCCTL=2，LTM1=3。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0007,原始ASCII全镜像计数,限定,IO_IPU=0，IM_IPU=0，IPU0=4，IPU1=9。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0008,R2Y打印槽/字符串,限定,正文完整地址2个，核到2处。0x16300000 IO_R2Y[0].F_R2Y.CNTL，0x16380000 IO_R2Y[1].F_R2Y.CNTL。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0009,R2Y打印槽/字符串,限定,正文完整地址4个，核到4处。0x16302220 IO_R2Y[0].F_R2Y.GMCTL，0x16302200 IO_R2Y[0].F_R2Y.GMRNDCTL，0x16302210 IO_R2Y[0].F_R2Y.GMRNDSD[0]，0x1630221C IO_R2Y[0].F_R2Y.GMRNDSD[3]。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0010,R2Y打印槽/字符串,限定,正文完整地址15个，核到15处。0x16302400 IO_R2Y[0].F_R2Y.GMALX[0]，0x16302480 IO_R2Y[0].F_R2Y.GMALY[0]，0x16302500 IO_R2Y[0].F_R2Y.GMALR[0]，0x16302600 IO_R2Y[0].F_R2Y.GMRX[0]，0x16302680 IO_R2Y[0].F_R2Y.GMRY[0]，0x16302700 IO_R2Y[0].F_R2Y.GMRR[0]，0x16302800 IO_R2Y[0].F_R2Y.GMGX[0]，0x16302880 IO_R2Y[0].F_R2Y.GMGY[0]。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0011,R2Y打印槽/字符串,限定,正文完整地址4个，核到4处。0x16300110 IO_R2Y[0].F_R2Y.TDLCNTL0，0x16300114 IO_R2Y[0].F_R2Y.TDLCNTL1，0x16300118 IO_R2Y[0].F_R2Y.TDLOFST，0x1630011C IO_R2Y[0].F_R2Y.TDLGAIN。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0012,R2Y打印槽/字符串,限定,正文完整地址5个，核到5处。0x16302100 IO_R2Y[0].F_R2Y.TCCTL，0x16302104 IO_R2Y[0].F_R2Y.TCKRGB，0x16302108 IO_R2Y[0].F_R2Y.TCCLPR，0x16302020 IO_R2Y[0].F_R2Y.TCOF[0]，0x16302028 IO_R2Y[0].F_R2Y.TCTCTL。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0013,R2Y打印槽/字符串,限定,正文完整地址4个，核到4处。0x16300080 IO_R2Y[0].F_R2Y.CC0CTL，0x163000A0 IO_R2Y[0].F_R2Y.CC0K[0]，0x163000B0 IO_R2Y[0].F_R2Y.CC0K[4]，0x163000D8 IO_R2Y[0].F_R2Y.CCYC。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0014,R2Y打印槽/字符串,限定,正文完整地址4个，核到4处。0x16302180 IO_R2Y[0].F_R2Y.CC1CTL，0x163021A0 IO_R2Y[0].F_R2Y.CC1K[0]，0x163021B0 IO_R2Y[0].F_R2Y.CC1K[4]，0x163021C0 IO_R2Y[0].F_R2Y.CC1CLPR。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0015,R2Y打印槽/字符串,限定,正文完整地址4个，核到4处。0x16302E00 IO_R2Y[0].F_R2Y.CC2CTL，0x16302E20 IO_R2Y[0].F_R2Y.CC2K[0]，0x16302E30 IO_R2Y[0].F_R2Y.CC2K[4]，0x16302E40 IO_R2Y[0].F_R2Y.CC2CLPR。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0016,R2Y打印槽/字符串,限定,正文完整地址3个，核到3处。0x16302000 IO_R2Y[0].F_R2Y.WGTCTL，0x16302EA0 IO_R2Y[0].F_R2Y.YBLEND，0x16302E80 IO_R2Y[0].F_R2Y.YC[0]。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0017,R2Y打印槽/字符串,限定,正文完整地址3个，核到3处。0x16302EC0 IO_R2Y[0].F_R2Y.DRCCTL，0x16302EC4 IO_R2Y[0].F_R2Y.DRCYOFGA，0x16302EC8 IO_R2Y[0].F_R2Y.DRCYCLP。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0018,R2Y打印槽/字符串,限定,正文完整地址4个，核到4处。0x16302F00 IO_R2Y[0].F_R2Y.NRCTL，0x16302F08 IO_R2Y[0].F_R2Y.NROF[0]，0x16302F10 IO_R2Y[0].F_R2Y.NRGA[0]，0x16302F18 IO_R2Y[0].F_R2Y.NRBD[0]。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0019,R2Y打印槽/字符串,限定,正文完整地址7个，核到7处。0x16302F40 IO_R2Y[0].F_R2Y.EGSMCTL，0x16302F80 IO_R2Y[0].F_R2Y.EGHWCTL，0x16303000 IO_R2Y[0].F_R2Y.EGMWCTL，0x16303080 IO_R2Y[0].F_R2Y.EGLWCTL，0x16303100 IO_R2Y[0].F_R2Y.EGDTCTL，0x16303180 IO_R2Y[0].F_R2Y.EGCMPCTL，0x16303288 IO_R2Y[0].F_R2Y.EGCRVCCTL。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0020,R2Y打印槽/字符串,限定,正文完整地址3个，核到3处。0x16303300 IO_R2Y[0].F_R2Y.SLPFCTL，0x16303400 IO_R2Y[0].F_R2Y.CLPFCTL，0x16303480 IO_R2Y[0].F_R2Y.CSYCTL。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0021,R2Y打印槽/字符串,限定,正文完整地址2个，核到2处。0x16309054 IO_R2Y[0].R2YMODE，0x16309058 IO_R2Y[0].RAMAEN。不据寄存器名判定运算顺序,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/calls.csv | work/compress_pr_app.bin
+IPU-0022,地址字面量,限定,0x16300000 u64出现129处，首处file 0xA68A08。不由常量存在推定算法归属,work/compress_pr_app.bin
+IPU-0023,地址字面量,限定,0x16B00000 u64出现14处，首处file 0x10AD628。不由常量存在推定算法归属,work/compress_pr_app.bin
+IPU-0024,36个表指针,限定,36槽中36个在app映射内，去重36个，维度不由指针数决定,work/compress_pr_app.bin 0x827BD0
+IPU-0025,setter锚点,限定,0x10A0680首指令类别str，VA=0x11DAD6680，功能未以符号确证,work/compress_pr_app.bin 0x10A0680
+IPU-0026,原始ASCII全镜像计数,限定,IO_CNR=2124，OTF_CSPR=345，OFL_CSPR=1680。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0027,原始ASCII全镜像计数,限定,IO_RSZ=2035。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0028,原始ASCII全镜像计数,限定,IO_IPU=0，IM_IPU=0，dump_IPU=0。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0029,原始ASCII全镜像计数,限定,ce_imgpipe_ipu_=38。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0030,原始ASCII全镜像计数,限定,[IPU (Input)]=1，ipu_in=339。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0031,原始ASCII全镜像计数,限定,[IPU (Result)]=1，ipu_res=21。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0032,原始ASCII全镜像计数,限定,STL_R2Y_TO_IPU1_Y=1，STL_CNROFL_TO_IPU1_C=1，STL_R2Y1_TO_RSZ_1CORE_DROP_IPU=1，STL_R2Y1_TO_RSZ_2CORE_DROP_IPU=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0033,原始ASCII全镜像计数,限定,IPU Blend=1，YDecomp IPU=2。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0034,原始ASCII全镜像计数,限定,IPU 3.1 [ES2] driver=1，IPUWRAP_Open=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0035,PD名称,吻合,PD10 IPU_DCE0/1，0x1D2D338为PD12 R2Y1,work/compress_pr_app.bin 0x1D2D318
+IPU-0036,原始ASCII全镜像计数,限定,D_IM_NOC_BRIDGE_ID_ISP_IPU=1。字段名仅支持存在性或范围，不能判定运行使能,work/unpacked/rtos/rtos.bin
+IPU-0037,wrapper地址,差异,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/compress_pr_app.bin 0x10CDCC0/0x10CDD50
+IPU-0038,RTOS枚举索引,差异,IPU0..IPU3在RTOS，当前索引为14..17，类字段后24 B读到下项。索引不能充当INTID,work/unpacked/rtos/rtos.bin 0xA5658 / 0x121A0
+IPU-0039,RTOS枚举索引,差异,IPU0..IPU3EX在RTOS，当前索引为218..229，类字段后24 B读到下项。索引不能充当INTID,work/unpacked/rtos/rtos.bin 0xA8948 / 0x121A0
+IPU-0040,RTOS枚举索引,差异,IPUI0..IPUI3在RTOS，当前索引为81..84，类字段后24 B读到下项。索引不能充当INTID,work/unpacked/rtos/rtos.bin 0xA4FF0 / 0x121A0
+IPU-0041,RTOS枚举索引,差异,IPU0PRC..IPU3PRC在RTOS，当前索引为16..19，类字段后24 B读到下项。索引不能充当INTID,work/unpacked/rtos/rtos.bin 0xA5F18 / 0x121A0
+IPU-0042,小端名字,吻合,0xA5668四字节解释为IPU0，小端整数0x30555049,work/unpacked/rtos/rtos.bin 0xA5668
+IPU-0043,历史任务快照,吻合,IPUM0 TID=46 pri=23，IPUM1 TID=47 pri=23，IPUM2 TID=48 pri=23，IPUM3 TID=49 pri=23，IPUI0 TID=50 pri=12，IPUI1 TID=51 pri=12，IPUI2 TID=52 pri=12，IPUI3 TID=53 pri=12,work/rtosdump/tcb_pool.bin
+IPU-0044,原始ASCII全镜像计数,限定,IO_CNR=2124，IO_RSZ=2035，IO_IPU=0。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0045,地址字面量,限定,0x16C80000 u64出现16处，首处file 0x1063E08。不由常量存在推定算法归属,work/compress_pr_app.bin
+IPU-0046,原始ASCII全镜像计数,未决,GMCTL=3，TCCTL=2，WGTCTL=2，CC2CTL=2。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPU-0047,原始ASCII全镜像计数,限定,STL_R2Y_TO_IPU1_Y=1，STL_CNROFL_TO_IPU1_C=1，STL_R2Y1_TO_RSZ_1CORE_DROP_IPU=1，STL_R2Y1_TO_RSZ_2CORE_DROP_IPU=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUF-0001,函数调用与常量,差异,原37区间中第20/21项需合并，按这一修正剩36候选。未证明恰有36个函数,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0002,入口与区间复读,限定,file 0xA2C350，首指令类别 sub，原区间592 B，区内直调候选0，区间ret=1,work/compress_pr_app.bin 0xA2C350 | work/check443_1215/native/app/0xA2C350.c
+IPUF-0003,入口与区间复读,限定,file 0xA2C5A0，首指令类别 sub，原区间1120 B，区内直调候选0，区间ret=1,work/compress_pr_app.bin 0xA2C5A0 | work/check443_1215/native/app/0xA2C5A0.c
+IPUF-0004,入口与区间复读,限定,file 0xA2CA00，首指令类别 and，原区间144 B，区内直调候选2，区间ret=3,work/compress_pr_app.bin 0xA2CA00 | work/check443_1215/native/app/0xA2CA00.c
+IPUF-0005,入口与区间复读,限定,file 0xA2CA90，首指令类别 adrp，原区间256 B，区内直调候选16，区间ret=3,work/compress_pr_app.bin 0xA2CA90 | work/check443_1215/native/app/0xA2CA90.c
+IPUF-0006,入口与区间复读,限定,file 0xA2CB90，首指令类别 sub，原区间816 B，区内直调候选2，区间ret=3,work/compress_pr_app.bin 0xA2CB90 | work/check443_1215/native/app/0xA2CB90.c
+IPUF-0007,入口与区间复读,限定,file 0xA2CEC0，首指令类别 stp，原区间304 B，区内直调候选2，区间ret=2,work/compress_pr_app.bin 0xA2CEC0 | work/check443_1215/native/app/0xA2CEC0.c
+IPUF-0008,入口与区间复读,限定,file 0xA2CFF0，首指令类别 stp，原区间496 B，区内直调候选3，区间ret=3,work/compress_pr_app.bin 0xA2CFF0 | work/check443_1215/native/app/0xA2CFF0.c
+IPUF-0009,入口与区间复读,限定,file 0xA2D1E0，首指令类别 sub，原区间4032 B，区内直调候选1，区间ret=1,work/compress_pr_app.bin 0xA2D1E0 | work/check443_1215/native/app/0xA2D1E0.c
+IPUF-0010,入口与区间复读,限定,file 0xA2E1A0，首指令类别 sub，原区间1168 B，区内直调候选2，区间ret=2,work/compress_pr_app.bin 0xA2E1A0 | work/check443_1215/native/app/0xA2E1A0.c
+IPUF-0011,入口与区间复读,限定,file 0xA2E630，首指令类别 sub，原区间432 B，区内直调候选0，区间ret=0,work/compress_pr_app.bin 0xA2E630
+IPUF-0012,入口与区间复读,限定,file 0xA2E7E0，首指令类别 stp，原区间2752 B，区内直调候选1，区间ret=2,work/compress_pr_app.bin 0xA2E7E0 | work/check443_1215/native/app/0xA2E7E0.c
+IPUF-0013,入口与区间复读,限定,file 0xA2F2A0，首指令类别 sub，原区间2464 B，区内直调候选1，区间ret=3,work/compress_pr_app.bin 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c
+IPUF-0014,入口与区间复读,限定,file 0xA2FC40，首指令类别 stp，原区间1328 B，区内直调候选1，区间ret=2,work/compress_pr_app.bin 0xA2FC40 | work/check443_1215/native/app/0xA2FC40.c
+IPUF-0015,入口与区间复读,限定,file 0xA30170，首指令类别 stp，原区间1472 B，区内直调候选3，区间ret=2,work/compress_pr_app.bin 0xA30170 | work/check443_1215/native/app/0xA30170.c
+IPUF-0016,入口与区间复读,限定,file 0xA30730，首指令类别 sub，原区间4272 B，区内直调候选2，区间ret=3,work/compress_pr_app.bin 0xA30730 | work/check443_1215/native/app/0xA30730.c
+IPUF-0017,入口与区间复读,限定,file 0xA317E0，首指令类别 sub，原区间1600 B，区内直调候选2，区间ret=2,work/compress_pr_app.bin 0xA317E0 | work/check443_1215/native/app/0xA317E0.c
+IPUF-0018,入口与区间复读,限定,file 0xA31E20，首指令类别 stp，原区间688 B，区内直调候选2，区间ret=2,work/compress_pr_app.bin 0xA31E20 | work/check443_1215/native/app/0xA31E20.c
+IPUF-0019,入口与区间复读,限定,file 0xA320D0，首指令类别 sub，原区间1408 B，区内直调候选4，区间ret=1,work/compress_pr_app.bin 0xA320D0 | work/check443_1215/native/app/0xA320D0.c
+IPUF-0020,入口与区间复读,限定,file 0xA32650，首指令类别 stp，原区间208 B，区内直调候选4，区间ret=2,work/compress_pr_app.bin 0xA32650 | work/check443_1215/native/app/0xA32650.c
+IPUF-0021,入口与区间复读,差异,file 0xA32720，首指令类别 stp，原区间2360 B，区内直调候选5，区间ret=1。0xA33058是日志参数准备，属于0xA32720主循环内部,work/compress_pr_app.bin 0xA32720 | work/check443_1215/native/app/0xA32720.c
+IPUF-0022,入口与区间复读,差异,file 0xA33058，首指令类别 adrp，原区间996 B，区内直调候选0，区间ret=0。0xA33058是日志参数准备，属于0xA32720主循环内部,work/compress_pr_app.bin 0xA33058
+IPUF-0023,入口与区间复读,限定,file 0xA34430，首指令类别 sub，原区间896 B，区内直调候选2，区间ret=2,work/compress_pr_app.bin 0xA34430 | work/check443_1215/native/app/0xA34430.c
+IPUF-0024,入口与区间复读,限定,file 0xA347B0，首指令类别 sub，原区间4368 B，区内直调候选1，区间ret=3,work/compress_pr_app.bin 0xA347B0 | work/check443_1215/native/app/0xA347B0.c
+IPUF-0025,入口与区间复读,限定,file 0xA358C0，首指令类别 sub，原区间12320 B，区内直调候选0，区间ret=1。实际37槽，0xA386A0为指针,work/compress_pr_app.bin 0xA358C0 | work/check443_1215/native/app/0xA358C0.c
+IPUF-0026,入口与区间复读,限定,file 0xA388E0，首指令类别 sub，原区间608 B，区内直调候选0，区间ret=1。实采TCB TID=46入口匹配,work/compress_pr_app.bin 0xA388E0 | work/check443_1215/native/app/0xA388E0.c
+IPUF-0027,入口与区间复读,限定,file 0xA38B40，首指令类别 sub，原区间624 B，区内直调候选0，区间ret=1。实采TCB TID=47入口匹配,work/compress_pr_app.bin 0xA38B40 | work/check443_1215/native/app/0xA38B40.c
+IPUF-0028,入口与区间复读,限定,file 0xA38DB0，首指令类别 sub，原区间624 B，区内直调候选0，区间ret=1。实采TCB TID=48入口匹配,work/compress_pr_app.bin 0xA38DB0 | work/check443_1215/native/app/0xA38DB0.c
+IPUF-0029,入口与区间复读,限定,file 0xA39020，首指令类别 sub，原区间624 B，区内直调候选0，区间ret=1。实采TCB TID=49入口匹配,work/compress_pr_app.bin 0xA39020 | work/check443_1215/native/app/0xA39020.c
+IPUF-0030,入口与区间复读,限定,file 0xA39290，首指令类别 stp，原区间384 B，区内直调候选0，区间ret=1。实采TCB TID=50入口匹配,work/compress_pr_app.bin 0xA39290 | work/check443_1215/native/app/0xA39290.c
+IPUF-0031,入口与区间复读,限定,file 0xA39410，首指令类别 stp，原区间384 B，区内直调候选0，区间ret=1。实采TCB TID=51入口匹配,work/compress_pr_app.bin 0xA39410 | work/check443_1215/native/app/0xA39410.c
+IPUF-0032,入口与区间复读,限定,file 0xA39590，首指令类别 stp，原区间384 B，区内直调候选0，区间ret=1。实采TCB TID=52入口匹配,work/compress_pr_app.bin 0xA39590 | work/check443_1215/native/app/0xA39590.c
+IPUF-0033,入口与区间复读,限定,file 0xA39710，首指令类别 stp，原区间384 B，区内直调候选0，区间ret=1。实采TCB TID=53入口匹配,work/compress_pr_app.bin 0xA39710 | work/check443_1215/native/app/0xA39710.c
+IPUF-0034,入口与区间复读,限定,file 0xA39890，首指令类别 sub，原区间5488 B，区内直调候选0，区间ret=1,work/compress_pr_app.bin 0xA39890 | work/check443_1215/native/app/0xA39890.c
+IPUF-0035,入口与区间复读,限定,file 0xA3AE00，首指令类别 sub，原区间1984 B，区内直调候选0，区间ret=2,work/compress_pr_app.bin 0xA3AE00 | work/check443_1215/native/app/0xA3AE00.c
+IPUF-0036,入口与区间复读,限定,file 0xA3B5C0，首指令类别 stp，原区间368 B，区内直调候选0，区间ret=2,work/compress_pr_app.bin 0xA3B5C0 | work/check443_1215/native/app/0xA3B5C0.c
+IPUF-0037,入口与区间复读,限定,file 0xA3B730，首指令类别 stp，原区间528 B，区内直调候选0，区间ret=2,work/compress_pr_app.bin 0xA3B730 | work/check443_1215/native/app/0xA3B730.c
+IPUF-0038,入口与区间复读,限定,file 0xA3B940，首指令类别 sub，原区间1728 B，区内直调候选0，区间ret=2,work/compress_pr_app.bin 0xA3B940 | work/check443_1215/native/app/0xA3B940.c
+IPUF-0039,函数调用与常量,差异,app 0xA37E88直调0x10CDBB0，初始访问覆盖x0，返回0x1000000或0x1000001。两处返回均计入，代码长44 B,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0040,函数调用与常量,吻合,app 0xA37E88直调0x10CDBB0，初始访问覆盖x0，返回0x1000000或0x1000001。两处返回均计入，代码长44 B,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0041,函数调用与常量,限定,app 0xA37E88直调0x10CDBB0，初始访问覆盖x0，返回0x1000000或0x1000001。两处返回均计入，代码长44 B,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0042,函数调用与常量,限定,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0043,函数调用与常量,吻合,0xA2EDC4调用SetWrapper，指针0xA2F278→0x11736C178,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0044,函数调用与常量,限定,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0045,函数调用与常量,限定,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0046,函数调用与常量,限定,0x10CDCD0先取低8位，标志为1时单元0选择+0，1/2选择+4，大于2走错误返回。只触及bit0,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0047,函数调用与常量,限定,0x4170所见0x1E80000C比较0x310，独立于wrapper地址。版本含义仍为候选,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0048,函数调用与常量,限定,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0049,函数调用与常量,限定,Sys_Addr_IPU_SetNocDdr 字符串出现5次，日志不足以锁定实现,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0050,函数调用与常量,限定,"0x9C5BD4和0x9C6080调用目标 #0xa358c0,#0xa358c0。0x204BDA8编码落到中段，不能作直接调用凭证",work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0051,函数调用与常量,吻合,0xA35888和0xA38790均指向file 0xA2E630,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0052,函数调用与常量,吻合,0xA2C000后0x350 B均为零，另0xA3343C后0xFF4 B均为零,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0053,函数调用与常量,限定,只在0x10CDCC0和0x10CDD50见wrapper 64位常量，IPU上层64 KiB未含该常量,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUF-0054,函数调用与常量,吻合,64 KiB 范围VA=0x11D462000..0x11D472000半开,work/compress_pr_app.bin 0xA2C000..0xA3C000 / 0x10CDBB0..0x10CDD50
+IPUO-0001,IPU层次及窗口,吻合,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0002,IPU层次及窗口,限定,app 0xA37E88直调0x10CDBB0，初始访问覆盖x0，返回0x1000000或0x1000001。两处返回均计入，代码长44 B,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0003,IPU层次及窗口,限定,0x4170所见0x1E80000C比较0x310，独立于wrapper地址。版本含义仍为候选,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0004,IPU层次及窗口,限定,RTOS类别11指向0x1668C000。app全镜像该u32字面量0处，不能排除地址运算。iefw_isp_common_ipu.c在app/RTOS分别1/0处,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0005,IPU层次及窗口,限定,RTOS类别11指向0x1668C000。app全镜像该u32字面量0处，不能排除地址运算。iefw_isp_common_ipu.c在app/RTOS分别1/0处,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0006,IPU层次及窗口,差异,RTOS类别11指向0x1668C000。app全镜像该u32字面量0处，不能排除地址运算。iefw_isp_common_ipu.c在app/RTOS分别1/0处,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0007,IPU层次及窗口,吻合,0xA32720起到0xA33364日志与循环相连，0xA33058首指令为页寻址，非独立入口。若含末条共3144 B,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0008,IPU层次及窗口,差异,0xA32720起到0xA33364日志与循环相连，0xA33058首指令为页寻址，非独立入口。若含末条共3144 B,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0009,IPU层次及窗口,吻合,0xA32720起到0xA33364日志与循环相连，0xA33058首指令为页寻址，非独立入口。若含末条共3144 B,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0010,IPU层次及窗口,未决,0x204BDA8的指令解码为bl #0xa33058，目标在主循环内部，可达性未证,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0011,IPU层次及窗口,吻合,0xA32E30直调0xA2F2A0,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0012,IPU层次及窗口,限定,0xA2F2A0为直调目标，区间末点按原区间保留,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0013,DCE描述符/格式,吻合,每单元720 B，描述符24 B，包括4×u32和1×u64,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUO-0014,DCE描述符/格式,限定,+0由0xA2CA00返回值构成，参数为格式字和分量号,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUO-0015,DCE描述符/格式,限定,+4/+8/+12源为3个u16，目标槽各为u32。+8存在右移分支,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUO-0016,DCE描述符/格式,限定,0xA2FBD0/8指向0x11736C048/0x11736C0B0，按8 B索引，地址内容未取证,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUO-0017,DCE描述符/格式,差异,掩码0xF0后比较0x10/0x30，提取后等于1/3。分量1且0x10时第二几何值减半。0x12000分支另需低5位12或22才加2,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUO-0018,DCE描述符/格式,限定,0x3C10含32位count的1..65535检查，x4非零且16 B对齐,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUO-0019,DCE描述符/格式,限定,+0x90原始字段传count，不能仅据此判定条带数,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUO-0020,双路配置与掩码,吻合,指针0xA2F278→0x11736C178，18字×4 B,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0021,双路配置与掩码,差异,另一分支明确赋值+0和+8。SetWrapper只清前两字最低位，不保证整字为零,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0022,双路配置与掩码,限定,+4保留bit0，更新bit1。+5更新低2位。另一分支为+0/+1,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0023,双路配置与掩码,限定,+12更新0–2和4–5位。另一分支为+8,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0024,双路配置与掩码,限定,+20低7位，+21清bit1，+22低4位为1。另一分支为+16..18,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0025,双路配置与掩码,限定,+28低14位，保留高2位。源含+0x90的低14位。另一分支为+24,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0026,双路配置与掩码,限定,+36更新0/4/5位，+37清低2位。另一分支为+32/+33,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0027,双路配置与掩码,限定,+48低14位=(v+15)&0x3FF0，含截位，不是任意范围无损对齐。另一分支为+40,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0028,双路配置与掩码,限定,+50/52/54低14位为1，高2位保留。另一分支为+42/44/46,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0029,双路配置与掩码,差异,+64固定0x0FE00000，+68另一路也可能为0x0FE00000，0x0FEF0000非恒定。另一组位于+56/60,work/compress_pr_app.bin 0xA2EC40..0xA2EDC4 | work/check443_1215/native/app/0xA2E7E0.c L222–279
+IPUO-0030,IPU层次及窗口,吻合,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0031,IPU层次及窗口,限定,0x10CDCD0先取低8位，标志为1时单元0选择+0，1/2选择+4，大于2走错误返回。只触及bit0,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0032,跳表与指针,限定,0xA358C0 起，分派基点0xA359CC，直到0xA3866F为候选代码区,work/compress_pr_app.bin 0xA359B4 / 0xA386A0
+IPUO-0033,跳表与指针,吻合,槽0xA386A0存VA 0x11EB1F69C，表体file 0x20E969C,work/compress_pr_app.bin 0xA359B4 / 0xA386A0
+IPUO-0034,跳表与指针,吻合,表体37×2=74 B，最后一项file 0x20E96E4,work/compress_pr_app.bin 0xA359B4 / 0xA386A0
+IPUO-0035,跳表与指针,吻合,0..36含上界，ID 8 对应0xA35AE4，原无独立case行,work/compress_pr_app.bin 0xA359B4 / 0xA386A0
+IPUO-0036,跳表与指针,吻合,29..34的s16均为−18，指向0xA35984,work/compress_pr_app.bin 0xA359B4 / 0xA386A0
+IPUO-0037,跳表与指针,限定,2/4/9/10的s16均为3，指向0xA359D8，未据此推定系统无副作用,work/compress_pr_app.bin 0xA359B4 / 0xA386A0
+IPUO-0038,s16分派槽,限定,0→0xA36394 近端调用=0x9d5a20。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E969C
+IPUO-0039,s16分派槽,限定,1→0xA364CC 近端调用=0x184c 0xa2cff0。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E969E
+IPUO-0040,s16分派槽,限定,3→0xA35D1C 近端调用=0xa2cff0。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96A2
+IPUO-0041,s16分派槽,限定,5→0xA35D08 近端调用=0xa2cec0。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96A6
+IPUO-0042,s16分派槽,限定,6→0xA359E4 近端调用=0xa30730 0xa347b0 0xa2e7e0。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96A8
+IPUO-0043,s16分派槽,限定,7→0xA35A9C 近端调用=0xa30730。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96AA
+IPUO-0044,s16分派槽,限定,11→0xA35CA0 近端调用=0xa32650。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96B2
+IPUO-0045,s16分派槽,限定,12→0xA35CB8 近端调用=0x9d5a20。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96B4
+IPUO-0046,s16分派槽,限定,13→0xA35CD0 近端调用=0xa2e1a0 0xa34430。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96B6
+IPUO-0047,s16分派槽,限定,14→0xA35FB4 近端调用=0x184c 0xa31e20 0x172c。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96B8
+IPUO-0048,s16分派槽,限定,15→0xA36058 近端调用=0x184c 0xa30170 0x172c 0x8dc。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96BA
+IPUO-0049,s16分派槽,限定,16→0xA36138 近端调用=0x9d5790 0x9d5790，17→0xA36160 近端调用=0x9d5790。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96BC
+IPUO-0050,s16分派槽,限定,18→0xA36178 近端调用=0x9d5870。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96C0
+IPUO-0051,s16分派槽,限定,19→0xA36190 近端调用=0xa2e1a0 0xa34430。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96C2
+IPUO-0052,s16分派槽,限定,20→0xA361B0 近端调用=0x67c 0x184c。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96C4
+IPUO-0053,s16分派槽,限定,21→0xA364B8 近端调用=0xa2d1e0。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96C6
+IPUO-0054,s16分派槽,限定,22→0xA35E2C 近端调用=0xa2cb90。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96C8
+IPUO-0055,s16分派槽,差异,23→0xA35E44 近端调用=0x9d52b0，24→0xA35EE4 近端调用=0x9d5480，25→0xA35F28 近端调用=0x9d5480 0x8dc。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96CA
+IPUO-0056,s16分派槽,限定,26→0xA35D34 近端调用=0xa2ca90 0x67c，27→0xA35D34 近端调用=0xa2ca90 0x67c。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96D0
+IPUO-0057,s16分派槽,限定,28→0xA35B9C 近端调用=0x184c 0xa2ca90。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96D4
+IPUO-0058,s16分派槽,限定,35→0xA35B58 近端调用=0xa2fc40。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96E2
+IPUO-0059,s16分派槽,限定,36→0xA35CF0 近端调用=0xa2cb90。用途仍需完整路径支持,work/compress_pr_app.bin 0x20E96E4
+IPUO-0060,IPU层次及窗口,限定,RTOS类别11指向0x1668C000。app全镜像该u32字面量0处，不能排除地址运算。iefw_isp_common_ipu.c在app/RTOS分别1/0处,work/compress_pr_app.bin 0x10CDBB0 / 0xA32720 | work/unpacked/rtos/rtos.bin 0xAF2F8
+IPUO-0061,原始ASCII全镜像计数,限定,IPU Blend=1，ucCompositeFrame=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0062,原始ASCII全镜像计数,限定,Bm_=59，MvDet=4，ucMoveCorrectionSW=1，ucHandHeldModeSW=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0063,原始ASCII全镜像计数,限定,nDistG0=1，unDistDCpix=1，unDistCenterX=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0064,原始ASCII全镜像计数,限定,STL_R2Y_TO_IPU1_Y=1，STL_CNROFL_TO_IPU1_C=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0065,原始ASCII全镜像计数,限定,IO_R2Y=2882，IO_IPU=0，IM_IPU=0，GMCTL=3。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0066,原始ASCII全镜像计数,限定,ulInputRawAdr0=1，ulInputRawAdr5=1，ulInputRawAdr10=1，ulInputRawAdr15=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0067,原始ASCII全镜像计数,限定,STL_R2Y_TO_IPU1_Y=1，STL_CNROFL_TO_IPU1_C=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0068,原始ASCII全镜像计数,限定,MOV_IPU0_TO_RSZ_1CORE=1，MOV_IPU0_TO_RSZ_2CORE=1，MOV_IPU0_TO_RSZ_3CORE=1，MOV_IPU0_TO_RSZ_4CORE=1，MOV_IPU1_TO_RSZ_1CORE=1，MOV_IPU1_TO_RSZ_2CORE=1，MOV_IPU1_TO_RSZ_3CORE=1，MOV_IPU1_TO_RSZ_4CORE=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0069,原始ASCII全镜像计数,限定,STL_R2Y1_TO_RSZ_1CORE_DROP_IPU=1，STL_R2Y1_TO_RSZ_2CORE_DROP_IPU=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0070,原始ASCII全镜像计数,限定,MOV_R2Y0_TO_RSZ_1CORE=1，MOV_R2Y0_TO_RSZ_2CORE=1，MOV_R2Y0_TO_RSZ_3CORE=1，MOV_R2Y0_TO_RSZ_4CORE=1，MOV_R2Y1_TO_RSZ_1CORE=1，MOV_R2Y1_TO_RSZ_2CORE=1，MOV_R2Y1_TO_RSZ_3CORE=1，MOV_R2Y1_TO_RSZ_4CORE=1。字段名仅支持存在性或范围，不能判定运行使能,work/compress_pr_app.bin
+IPUO-0071,路由表与运行选择,未决,DROP相邻名字指针对13组，JudgeIpuSkipConfig串1处。名字表无法证明实际模式及默认路线,work/compress_pr_app.bin 0x21879D8 | analysis/443-data/87-drop-ipu/section.md
+IPUO-0072,路由表与运行选择,未决,DROP相邻名字指针对13组，JudgeIpuSkipConfig串1处。名字表无法证明实际模式及默认路线,work/compress_pr_app.bin 0x21879D8 | analysis/443-data/87-drop-ipu/section.md
+IPUO-0073,DCE描述符/格式,限定,0xA2FBD0/8指向0x11736C048/0x11736C0B0，按8 B索引，地址内容未取证,work/compress_pr_app.bin 0x3C10 / 0xA2F2A0 | work/check443_1215/native/app/0xA2F2A0.c L88–130/192
+IPUW-0001,地址层次与类别核对,差异,两处字面量0x10CDCC0/0x10CDD50均为0x1EC00000。Open标志为1时配置函数连续18个u32，首两字清bit0，共72 B,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0002,地址层次与类别核对,限定,RTOS类别11指向0x1668C000。app全镜像该u32字面量0处，不能排除地址运算。iefw_isp_common_ipu.c在app/RTOS分别1/0处,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0003,地址层次与类别核对,限定,类别名指针基址为0x10F926000，载入PA与其差0x300000000,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0004,地址层次与类别核对,差异,16×8 B，0xAF208..0xAF288半开，VA=0x10F9D5208，原VA列采用PA,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0005,地址层次与类别核对,差异,16×8 B，0xAF2A0..0xAF320半开，末槽0xAF318。原VA取了PA,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0006,地址层次与类别核对,吻合,"类别5..8为DISP，地址0x16680000,0x16682000,0x16684000,0x16686000",work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0007,地址层次与类别核对,吻合,"类别14/15为CENTRAL2/3，地址0x16692000,0x16694000",work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0008,地址层次与类别核对,吻合,E_IM_COMP_CATEGORY_DECOMP_YUV_IPU=0x1668C000,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0009,地址层次与类别核对,差异,0xAF528的VA为0x10F9D5528，旧VA填成PA,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0010,地址层次与类别核对,限定,上层64 KiB内第一个非零位置0xA2C350，wrapper函数实际位于0x10CDBxx,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0011,字符串组件归属,差异,原component填rtos.bin，file 0x20EAA88超其长度，app该处字符串有效，NUL前62 B,work/compress_pr_app.bin 0x20EAA88
+IPUW-0012,地址层次与类别核对,限定,app 0xA37E88直调0x10CDBB0，初始访问覆盖x0，返回0x1000000或0x1000001。两处返回均计入，代码长44 B,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0013,字符串组件归属,差异,原component填rtos.bin，file 0x20EA990超其长度，app该处字符串有效，NUL前66 B,work/compress_pr_app.bin 0x20EA990
+IPUW-0014,字符串组件归属,差异,原component填rtos.bin，file 0x20EAFC8超其长度，app该处字符串有效，NUL前68 B,work/compress_pr_app.bin 0x20EAFC8
+IPUW-0015,字符串组件归属,差异,原component填rtos.bin，file 0x20EA048超其长度，app该处字符串有效，NUL前80 B,work/compress_pr_app.bin 0x20EA048
+IPUW-0016,字符串组件归属,差异,原component填rtos.bin，file 0x20EAAC8超其长度，app该处字符串有效，NUL前85 B,work/compress_pr_app.bin 0x20EAAC8
+IPUW-0017,字符串组件归属,差异,原component填rtos.bin，file 0x114CA70超其长度，app该处字符串有效，NUL前30 B,work/compress_pr_app.bin 0x114CA70
+IPUW-0018,地址层次与类别核对,未决,版本串绝对VA指针出现0处，间接引用未决,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0019,地址层次与类别核对,限定,该64 KiB中0x1EC00000的u64为0处，全app有2处,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0020,对齐常量去重,限定,8 B对齐、4 KiB页首0x16xx区间共93个地址，0x16000000计644次,work/compress_pr_app.bin
+IPUW-0021,地址层次与类别核对,限定,RTOS中0x16640000的u32精确出现10次，含类别表,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0022,原始ASCII全镜像计数,限定,addrconv=38，%09lx=4。字段名仅支持存在性或范围，不能判定运行使能,work/unpacked/rtos/rtos.bin
+IPUW-0023,原始ASCII全镜像计数,限定,D_IM_NOC_BRIDGE_ID_ISP_IPU=1。字段名仅支持存在性或范围，不能判定运行使能,work/unpacked/rtos/rtos.bin
+IPUW-0024,地址层次与类别核对,吻合,"0xADE28起5个u32=(5000, 5625, 6250, 10000, 7500)，物理单位未决",work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0025,地址层次与类别核对,差异,按0x1149A40+24读出0x16480000，非合法app名字指针，连续99项等步长口径不成立,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0026,地址层次与类别核对,吻合,"类别5为E_IM_COMP_CATEGORY_DECOMP_YUV_DISP_0, 0x16680000",work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0027,地址层次与类别核对,限定,PD10 IPU_DCE0/1。电源命名不等于实时门控,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0028,地址层次与类别核对,差异,A2索引14..17，A4索引218..229，旧读数取到了下项，缺INTID配对证据,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0029,地址层次与类别核对,限定,app 0xA37E88直调0x10CDBB0，初始访问覆盖x0，返回0x1000000或0x1000001。两处返回均计入，代码长44 B,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40
+IPUW-0030,地址层次与类别核对,未决,0xADE40名称前五字含5000/5625/6250/10000/7500，字面值无单位，不得指定NoC端口ID,work/unpacked/rtos/rtos.bin 0xAF208 / 0xAF2A0 | work/compress_pr_app.bin 0x10CDCC0 / 0x1149A40

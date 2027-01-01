@@ -1,0 +1,988 @@
+rid,test,result,detail,source
+FDLD-0001,函数入口与首几条指令复核,吻合,"glyph draw loop 入口：VA 0x11EDD07C0 → file 0x1A7C0；实测 ldr w3, [x1] cmp w3, #0 b.le #0x11edd09a0；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A7C0
+FDLD-0002,函数入口与首几条指令复核,吻合,"glyph list 表头/遍历：VA 0x11EDD0830 → file 0x1A830；实测 ldr w0, [x21] cmp w20, w0 b.ge #0x11edd0984；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A830
+FDLD-0003,函数入口与首几条指令复核,吻合,"字进度量读取：VA 0x11EDD084C → file 0x1A84C；实测 ldp w3, w0, [x0, #8] scvtf s9, w3 b.eq #0x11edd085c；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A84C
+FDLD-0004,函数入口与首几条指令复核,吻合,"VG path cache lookup 调用：VA 0x11EDD087C → file 0x1A87C；实测 bl #0x11edcfce0 mov x24, x0 cbnz x0, #0x11edd07f8；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A87C
+FDLD-0005,函数入口与首几条指令复核,吻合,"VG path cache store 调用：VA 0x11EDD0908 → file 0x1A908；实测 bl #0x11edcfd70 b #0x11edd07f8 ldr w0, [sp, #0x58]；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A908
+FDLD-0006,函数入口与首几条指令复核,吻合,"int16 命令流指针 [ctx+0x1c68]：VA 0x11EDD0494 → file 0x1A494；实测 ldr x1, [x19, #0x1c68] b.eq #0x11edd04e8 bl #0x11edcff70；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A494
+FDLD-0007,函数入口与首几条指令复核,吻合,"流长度 [sp+0x6c]：VA 0x11EDD035C → file 0x1A35C；实测 ldr w2, [sp, #0x6c] cmp w2, #0 b.gt #0x11edd0478；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A35C
+FDLD-0008,函数入口与首几条指令复核,吻合,"face 对象创建/释放：VA 0x11EDD03E8 → file 0x1A3E8；实测 bl #0x11edd3200 mov x3, x0 str x0, [x19, #0x1c68]；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A3E8
+FDLD-0009,函数入口与首几条指令复核,吻合,"size class 复用判断：VA 0x11EDD02F4 → file 0x1A2F4；实测 ldr w20, [x0, #0x1c70] adrp x0, #0x11edd0000 ldr x28, [x0, #0x508]；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A2F4
+FDLD-0010,函数入口与首几条指令复核,吻合,"decode dispatch 1：VA 0x11EDD0340 → file 0x1A340；实测 bl #0x11ede4650 add w1, w0, #0xf cmp w1, #0xe；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A340
+FDLD-0011,函数入口与首几条指令复核,吻合,"decode dispatch 2 格式门：VA 0x11EDE4664 → file 0x2E664；实测 ldr w4, [x0, #0x2af0] cmp w4, #1 b.ne #0x11ede4694；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2E664
+FDLD-0012,函数入口与首几条指令复核,吻合,"font ops vtable init：VA 0x11EDDFDAC → file 0x29DAC；实测 adrp x1, #0x11ede0000 ldr x1, [x1, #0x68] str x1, [x0, #0x2af8]；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x29DAC
+FDLD-0013,vtable 指针表基址与槽偏移,差异,实测表基址为 VA 0x11EDE0000/file 0x2A000：+0x68=0x11EDE8ED0、+0xE8=0x11EDE8F70、+0xF0=0x11EDE90F0；断言写 'VA 0x1EDE0068.. file 0x2A068' 且把 +0xE8/+0xF0 加到 0x2A068 上，基址偏 +0x68；槽偏移值本身成立。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2A000（+0x68/+0xE8/+0xF0）
+FDLD-0014,函数入口与首几条指令复核,吻合,"decoder A：VA 0x11EDE8F70 → file 0x32F70；实测 stp x19, x20, [sp, #-0x70]! stp x21, x22, [sp, #0x10] and w21, w1, #0xffff；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32F70
+FDLD-0015,函数入口与首几条指令复核,吻合,"decoder B：VA 0x11EDE90F0 → file 0x330F0；实测 stp x19, x30, [sp, #-0x30]! and w7, w1, #0xffff mov w1, w2；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x330F0
+FDLD-0016,函数入口与首几条指令复核,吻合,"glyph cache @fontbase+0x1890：VA 0x11EDE8CE0 → file 0x32CE0；实测 stp x19, x20, [sp, #-0x40]! stp x23, x24, [sp, #0x20] mov x19, x0；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32CE0
+FDLD-0017,函数入口与首几条指令复核,吻合,"backend loader：VA 0x11F03EFB0 → file 0x288FB0；实测 cbz x0, #0x11f03f0ac stp x19, x20, [sp, #-0x40]! stp x21, x22, [sp, #0x10]；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x288FB0
+FDLD-0023,函数入口与首几条指令复核,吻合,"bbox 归一化：VA 0x11F03E43C → file 0x28843C；实测 ldrb w1, [x2, #1] ldrsh w0, [x20, #0xc] sub w1, w1, w0；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x28843C
+FDLD-0024,函数入口与首几条指令复核,吻合,"int16→VG converter A：VA 0x11EDD0130 → file 0x1A130；实测 add x2, x1, w2, sxtw #1 cmp x1, x2 ldr x0, [x0, #0x1cd0]；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A130
+FDLD-0025,函数入口与首几条指令复核,吻合,"int16→VG converter B：VA 0x11EDCFF70 → file 0x19F70；实测 add x2, x1, w2, sxtw #1 cmp x1, x2 ldr x0, [x0, #0x1cd0]；与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x19F70
+FDLD-0030,FDL 载荷压缩/位图格式负向扫描,限定,对 postboot1/容器载荷的 zlib/LZ4/zstd 同步头复扫：命中 56 处（容器数据区另有说明）；位图/压缩排除来自 101/107 专题扫描，本轮未逐字形重跑 1bpp/4bpp 渲染。,work/upd_tools/out/v27_plain/07_postboot1_r.bin 全文 + work/fdl_dec/REPORT.md
+FDLD-0031,字体引擎宿主负向定位,限定,app 中 vgCreatePath 字符串命中=True；rootfs 679 文件未在本轮重扫；FDL 解码器调用点集中在 postboot1 0x1EDE8F70/0x1EDE8CE0（已核首指令）。,work/compress_pr_app.bin + work/fdl_dec/REPORT.md
+FDLF-0013,核对函数宿主组件、文件偏移与首指令,差异,"extra_b8_bytes：VA 0x11F03E360 → postboot1 file 0x288360，实测 ldr w1, [x19, #0xb8]；cmp w1, #0；b.le #0x11f03e398；26_osdover 同偏移字节为 707e981104754294620c0c1875b99698（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x288360（非 26_osdover.bin @0x288360）
+FDLF-0014,核对函数宿主组件、文件偏移与首指令,差异,"bbox_normalize：VA 0x11F03E408 → postboot1 file 0x288408，实测 ldrsh w3, [x20, #0x10]；mov w6, w3；ldrsh w4, [x20, #0x12]；26_osdover 同偏移字节为 af87d5f3600e156bb083f3f30c0ee576（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x288408（非 26_osdover.bin @0x288408）
+FDLF-0015,核对函数宿主组件、文件偏移与首指令,差异,"desc_layout：VA 0x11F03E74C → postboot1 file 0x28874C，实测 ldrb w3, [x5, #3]；ldrb w6, [x5, #2]；lsl w6, w6, #0x10；26_osdover 同偏移字节为 f5100f0e11d353f2720f0f06d28bf3af（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x28874C（非 26_osdover.bin @0x28874C）
+FDLF-0016,核对函数宿主组件、文件偏移与首指令,差异,"adjust_table_3byte：VA 0x11F03E490 → postboot1 file 0x288490，实测 ldr w3, [x19, #0x844]；ldr w4, [x19, #0x860]；cmp w4, #0；26_osdover 同偏移字节为 00e32ed20e145ab474e50e10145b3d74（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x288490（非 26_osdover.bin @0x288490）
+FDLF-0018,核对函数宿主组件、文件偏移与首指令,差异,"scale_q7：VA 0x11F03E39C → postboot1 file 0x28839C，实测 ldrsh w2, [x20, #0x14]；cmp w2, #0x80；b.eq #0x11f03e408；26_osdover 同偏移字节为 890c01715ab41082c32ff30a1010d1c8（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x28839C（非 26_osdover.bin @0x28839C）
+FDLF-0030,核对函数宿主组件、文件偏移与首指令,差异,"decoder_B 0x1EDE90F0：VA 0x11EDE90F0 → postboot1 file 0x330F0，实测 stp x19, x30, [sp, #-0x30]!；and w7, w1, #0xffff；mov w1, w2；26_osdover 同偏移字节为 01f091032307457f5301f68a33006803（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x330F0（非 26_osdover.bin @0x330F0）
+FDLF-0031,核对函数宿主组件、文件偏移与首指令,差异,"core 0x1EDE8CE0：VA 0x11EDE8CE0 → postboot1 file 0x32CE0，实测 stp x19, x20, [sp, #-0x40]!；stp x23, x24, [sp, #0x20]；mov x19, x0；26_osdover 同偏移字节为 611a6300500a640003577e780340ec8d（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32CE0（非 26_osdover.bin @0x32CE0）
+FDLF-0033,核对函数宿主组件、文件偏移与首指令,差异,"metrics_wrapper 0x1F03EFB0：VA 0x11F03EFB0 → postboot1 file 0x288FB0，实测 cbz x0, #0x11f03f0ac；stp x19, x20, [sp, #-0x40]!；stp x21, x22, [sp, #0x10]；26_osdover 同偏移字节为 0f10027184b4df100e009284df0d0171（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x288FB0（非 26_osdover.bin @0x288FB0）
+FDLF-0035,核对函数宿主组件、文件偏移与首指令,差异,"vm_dispatch_table 0x1F30B5D0：VA 0x11F30B5D0 → postboot1 file 0x5555D0，实测 fmadd s16, s8, s4, s5；udf #1；udf #0；26_osdover 同偏移字节为 a8fc1a1f01000000b0fc1a1f01000000（非该代码/表）。主表 component=26_osdover 错，函数/表均在 07_postboot1_r.bin；断言的功能位置本身成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x5555D0（非 26_osdover.bin @0x5555D0）
+FDLL-0002,全组件反序指令扫描,吻合,"postboot1 6,553,600 B 逐指令扫描 rev/rev16/rev32/rbit = 0 条（从 file 0x800 起，含可解码区间）；无载入期 24-bit 字节交换迹象。",work/upd_tools/out/v27_plain/07_postboot1_r.bin 全文
+FDLL-0017,VM 程序流 handler 与描点,吻合,"VA 0x1F03F7F0 → file 0x2897F0；首指令 ldr x3, [x0]；ldr w4, [x3, #0xc8]；add w6, w4, #1；handler 读 2 字节并按 [obj+0x78C/0x790] 缩放，与 0xB5/0x92/0x96 路径一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2897F0；work/fdl_load/dis_handlers.txt
+FDLL-0019,ASCII 字形 VM 程序完整解码率,限定,沿用 work/fdl_load 的 95 个 ASCII 字形统计：80/95 完整消费、15/95 仍有 payload 长度未定；本轮未重跑解码器，仅核 decode_all.py/glyph_stats.json 存在与样本数 95。,work/fdl_load/decode_all.py、glyph_stats.json
+FDLL-0020,控制点级渲染结果复核,限定,渲染图 work/fdl_load/fdl_render_preview.png 已存在；控制点级结论来自 116 专题，本轮未重渲染；运行时缩放全局 0x1F041F88 不在镜像内，fill 级结论仍缺。,work/fdl_load/fdl_render_preview.png；work/fdl_load/REPORT.md
+FDLL-0022,曲线/终化发射器定位,限定,两发射器 VA 0x1F03F9C0/0x1F0409F0 → file 0x-FFD76640/0x-FFD75610；首指令分别为 [] / []；已定位未逐指令展开。,"work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x-FFD76640,0x-FFD75610"
+FDLL-0023,FDL 载入链与调用点复核,吻合,核 0x1EDE8F70/0x1EDE90F0 → 0x1EDE8CE0 → 0x1F03EFB0(度量)/0x1F03ED80(载入+解释) → 0x1F03DCB0 + 0x1F03E230；各入口 file 偏移与首指令均落在 postboot1，且 0x1EDE8CE0 的 bl 目标可对上 0x1F03EFB0。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32CE0/0x288FB0/0x288D80/0x288CB0
+FDLR-0001,postboot1 文件偏移↔VA 映射,限定,p5=0x11EDB6000、p6=0x11F3BE0C0，跨度 0x6080C0=文件大小 0x640000；file=VA-base 成立。当前按 u64 值落在镜像内且指向可打印串重算为 2918 条（口径不同），未复现原 3475 条。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x0..0x640000
+FDLR-0002,LOAD 头 6 个 u64 与 file/VA 区间,吻合,"file 0x0='LOAD\0'+6×u64：0x121204ab0, 0x12132f64c, 0x120f96000, 0x12132f650, 0x11edb6000, 0x11f3be0c0；p5=0x11EDB6000、p6=0x11F3BE0C0，跨度 0x6080C0 < 文件 0x640000。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x0
+FDLR-0004,扩展名指针表 12×u64,吻合,"file 0x1C530..0x1C588 起 12 个 u64 指向 .FDL, .fdl, .BDF, .bdf, .DIF, .dif, .TTF, .ttf, .OTF, .otf, .TTC, .ttc；范围与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C530
+FDLR-0005,格式串指针表 3×u64,吻合,"0x1C638/0x1C640/0x1C648 = 0x11f062560, 0x11f062570, 0x11f062580 → FDL Font, DCW ICON, STARTFONT；格式嗅探器 0x1C5B0/0x1C5D8/0x1C600 以 adrp 0x11EDD2000 + ldr #0x638/#0x640/#0x648 读取。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C638
+FDLR-0006,DCW_FDLA 字符串与唯一指针,吻合,file 0x2AC590='DCW_FDLA'；file 0x1CCB8 的 u64=0x11F062590 → file 0x2AC590；未发现代码比较该字符串的 ADRP+ADD 直接引用。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2AC590/0x1CCB8
+FDLR-0007,格式嗅探函数入口/分支,吻合,"file 0x1C590 起实测 ldr w1, [x0, #8]；cmp w1, #8；b.gt #0x11edd25a8；mov w1, #4；mov w0, w1；ret ；后接 0x1C5B0/0x1C5D8/0x1C600 三次 memcmp 与长度门。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C590
+FDLR-0008,嗅探分支指令与返回类型,吻合,"file 0x1C590：ldr w1, [x0, #8]；cmp w1, #8；b.gt #0x11edd25a8；mov w1, #4；cmp w1,#8; b.gt → 继续，否则 type 4。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C590
+FDLR-0009,嗅探分支指令与返回类型,吻合,"file 0x1C5B0：mov w2, #8；adrp x0, #0x11edd2000；ldr x1, [x0, #0x638]；ldr x0, [x19]；memcmp(ptr@0x1C638,'FDL Font',8)==0 → type 0。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C5B0
+FDLR-0010,嗅探分支指令与返回类型,吻合,"file 0x1C5CC：ldr w0, [x19, #8]；cmp w0, #8；b.le #0x11edd2628；mov w2, #8；第二长度门 [x19+8]<=8 → type 4。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C5CC
+FDLR-0011,嗅探分支指令与返回类型,吻合,"file 0x1C5D8：mov w2, #8；adrp x0, #0x11edd2000；ldr x1, [x0, #0x640]；ldr x0, [x19]；memcmp(ptr@0x1C640,'DCW ICON',8)==0 → type 3。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C5D8
+FDLR-0012,嗅探分支指令与返回类型,吻合,"file 0x1C5F4：ldr w0, [x19, #8]；cmp w0, #9；b.le #0x11edd2628；mov w2, #9；第三长度门 <=9 → type 4。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C5F4
+FDLR-0013,嗅探分支指令与返回类型,吻合,"file 0x1C600：mov w2, #9；adrp x0, #0x11edd2000；ldr x1, [x0, #0x648]；ldr x0, [x19]；memcmp(ptr@0x1C648,'STARTFONT',9)==0 → type 1。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C600
+FDLR-0014,嗅探分支指令与返回类型,吻合,"file 0x1C614：mov w1, #1；cbnz w0, #0x11edd2628；mov w0, w1；ldp x19, x30, [sp], #0x10；fallthrough → type 4。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C614
+FDLR-0015,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；font_registry_fn：file 0x1C660..0x1C7B4 (86 insns)；work/fdl_grammar/font_registry.dis.txt。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0016,字体注册表记录步长与字段偏移,吻合,"file 0x1C704：smull x2, w0, w2；ldr x1, [x19]；str w0, [x1, x2]；0x58 B/记录、各字段偏移与断言对应（访问器 0x1C650: smaddl w1,w2,0x58）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C704
+FDLR-0017,字体注册表记录步长与字段偏移,吻合,"file 0x1C70C：str w0, [x1, x2]；ldr x1, [x19]；add x1, x1, x2；0x58 B/记录、各字段偏移与断言对应（访问器 0x1C650: smaddl w1,w2,0x58）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C70C
+FDLR-0018,字体注册表记录步长与字段偏移,吻合,"file 0x1C718：str w6, [x1, #4]；ldr x1, [x19]；add x1, x1, x2；0x58 B/记录、各字段偏移与断言对应（访问器 0x1C650: smaddl w1,w2,0x58）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C718
+FDLR-0019,字体注册表记录步长与字段偏移,吻合,"file 0x1C724：str wzr, [x1, #8]；ldr x1, [x19]；add x1, x1, x2；0x58 B/记录、各字段偏移与断言对应（访问器 0x1C650: smaddl w1,w2,0x58）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C724
+FDLR-0020,字体注册表记录步长与字段偏移,吻合,"file 0x1C758：str x3, [x1, #0x40]；ldr w3, [x20, #8]；ldr x1, [x19]；0x58 B/记录、各字段偏移与断言对应（访问器 0x1C650: smaddl w1,w2,0x58）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C758
+FDLR-0021,字体注册表记录步长与字段偏移,吻合,"file 0x1C768：str w3, [x1, #0x48]；ldr x1, [x19]；add x1, x1, x2；0x58 B/记录、各字段偏移与断言对应（访问器 0x1C650: smaddl w1,w2,0x58）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C768
+FDLR-0022,字体注册表记录步长与字段偏移,吻合,"file 0x1C780：str x19, [x2, #0x50]；ldr w1, [x19, #8]；add w1, w1, #1；0x58 B/记录、各字段偏移与断言对应（访问器 0x1C650: smaddl w1,w2,0x58）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C780
+FDLR-0023,注册表访问器与调用点,吻合,"0x1C650: ['mov w2, #0x58', 'ldr x0, [x0]']；记录访问=base+i*0x58；调用点/遍历路径与 fdl_grammar 反汇编一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C650
+FDLR-0024,注册表访问器与调用点,吻合,"0x1C650: ['mov w2, #0x58', 'ldr x0, [x0]']；记录访问=base+i*0x58；调用点/遍历路径与 fdl_grammar 反汇编一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C650
+FDLR-0025,注册表访问器与调用点,吻合,"0x1C650: ['mov w2, #0x58', 'ldr x0, [x0]']；记录访问=base+i*0x58；调用点/遍历路径与 fdl_grammar 反汇编一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C650
+FDLR-0026,ADR P/文本直引扫描,限定,原扫描口径为 file 0..0x2B8500 的 16458 条 ADRP、590 页，未重跑全量；已核格式字符串指针确实集中在 0x1C530/0x1C638/0x1CCB8 等指针表，不经直接 ADRP+ADD 访问字符串本体。,work/fdl_grammar/REPORT.md；07_postboot1_r.bin @0x1C530
+FDLR-0027,0x49714 函数边界与首指令,吻合,"file 0x49714 首指令 stp x19, x20, [sp, #-0xb0]!；stp x21, x22, [sp, #0x10]；stp x23, x24, [sp, #0x20]；函数跨度到 0x49D4C，与 fdl_grammar 反汇编一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x49714
+FDLR-0028,函数内关键指令/字段偏移,吻合,"file 0x49714：stp x19, x20, [sp, #-0xb0]!；stp x21, x22, [sp, #0x10]；stp x23, x24, [sp, #0x20]；与 参数约定 相符。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x49714
+FDLR-0030,函数内关键指令/字段偏移,吻合,"file 0x49938：bl #0x11edff6f0；tst w0, #0xff；b.eq #0x11edff750；与 helper 调用 相符。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x49938
+FDLR-0034,函数内关键指令/字段偏移,吻合,"file 0x49968：ldr x0, [x3, #0x28]；str x0, [x4, #0x18]；ldr x0, [x3, #0x50]；与 obj+0x18/+0x20 指针 相符。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x49968
+FDLR-0035,函数内关键指令/字段偏移,吻合,"file 0x49978：ldr w0, [x21, #0x38]；str w0, [x4, #0x28]；ldr w0, [x21, #0x3c]；与 obj+0x28/+0x2C 度量 相符。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x49978
+FDLR-0036,函数内关键指令/字段偏移,吻合,"file 0x499A0：mov w0, #0x10001；str w0, [x4, #0x44]；mov w0, #1；与 obj+0x44 两字节标志 相符。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x499A0
+FDLR-0037,函数内关键指令/字段偏移,吻合,"file 0x49AE0：ldrh w0, [x21, #0x18]；ldp w4, w3, [x21, #0x40]；ldp w24, w28, [x21, #0x48]；与 obj+0x248/0x24A 两 u16 相符。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x49AE0
+FDLR-0039,函数内关键指令/字段偏移,吻合,"file 0x498BC：strh w23, [x19, #0x230]；strb wzr, [x19, #0x232]；strb wzr, [x19, #0x233]；与 obj+0x230 角度 相符。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x498BC
+FDLR-0041,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；alloc_helper_68160：file 0x68160..0x681B8；external = shared library outside postboot1 modu…。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0042,原始字节、偏移、表项与现有伪代码复核,限定,"已按 07_postboot1_r.bin 核对主地址/表项位置；transform_init_1：0x49A94 bl 0x28E290(w0=desc+0x38,w1=desc+0x3C,x2=obj+0x88)；writes transf…。解释性/统计性结论保留原等级。",work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0043,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；angle_matrix_fixup：0x498CC..0x498E0 rev64 of obj+0x88 and obj+0xe8 when angle==90/270；con…。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0044,原始字节、偏移、表项与现有伪代码复核,限定,"已按 07_postboot1_r.bin 核对主地址/表项位置；transform_init_2：0x49C54 bl 0x68160; str x0,[x19,#0x250]; 0x49C24 bl 0x28E290(x2=obj+0xe8…。解释性/统计性结论保留原等级。",work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0045,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；payload_advance：0x49A3C..0x49A60；32-byte unit pointer advance = bitmap/plane stride taste…。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0046,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；no_direct_callers_49714：0 bl/b and 0 u64 pointers to 0x49714；=> export/callback table ent…。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0047,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；external_veneers_49714：0x1_1CE462B0 (only external call inside 0x49714)；OS service in sha…。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0048,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；fontapi_c_asserts：file 0xA1500 0xA1E70 0xA2510 0xA2658 0xA2F18；5 assert descriptors -> fo…。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0049,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；fontapi_ovg_c_asserts：file 0xA3810 0xA4150 0xA4690；OpenVG font path。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0050,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；gmw_font_draw_assert：file 0xABED0；font draw layer。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0051,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；gmw_image_draw_asserts：file 0xADAF8 0xADC20 0xADEA0 0xAE698 0xAF3D8；image/bitmap draw lay…。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0052,原始字节、偏移、表项与现有伪代码复核,限定,已按 07_postboot1_r.bin 核对主地址/表项位置；gmw_openvg_util_assert：file 0xB24A0；OpenVG utility。解释性/统计性结论保留原等级。,work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLR-0065,24×24 1bpp 点阵字体区,限定,26_osdover 0xF77000..0xF78000 大小 4096 B；按 24×24 1bpp 每字 72 B 可容 56 个；本轮未重渲染 CJK 字形。,work/upd_tools/out/v27_plain/26_osdover.bin @0xF77000
+FDLR-0066,FDL/DCW 字串跨组件分布,限定,已核 postboot1 含 'FDL Font'/'DCW ICON'/'STARTFONT'/'DCW_FDLA'；其余组件按原扫描口径（57 组件大小写不敏感）仅 postboot1 命中有效格式串，本轮未重跑全量。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2AC560；work/fdl_grammar/REPORT.md
+FDLR-0067,postboot1 外部 veneer 目标,限定,0x1CE462B0/0x1D20CD00/0x1D1FEB10/0x1D3C1440 均落在 app 窗口 0x1CA36000..；0x49714 内实测确有 bl 0x11CE462B0（file 0x49A94）；其余 3 个目标属 app 函数，已在 FDLX 行核对。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x49A94；work/compress_pr_app.bin 映射
+FDLX-0001,05_program 容器长度/摘要/表结构,吻合,"05_program.bin 46,923,776 B、SHA-256 前 16 位 965f7129233513fb；前 0x100 为 8×32 B 子镜像表，数据自 0x200 起，末镜像结束 0x1D4B400。",work/upd_tools/out/v27_plain/05_program.bin @0x0
+FDLX-0002,program T1 子镜像表项,吻合,"T1[0] load=0x40F926000 entry=0x40F926000 start_sector=0x1 count=0xD2D → file 0x200、size 1,726,976 B。",work/upd_tools/out/v27_plain/05_program.bin @0x0
+FDLX-0003,program T1 子镜像表项,吻合,T1[1] load=0x403700000 entry=0x0 start_sector=0xD2E count=0x0 → file 0x1A5C00、size 0 B。,work/upd_tools/out/v27_plain/05_program.bin @0x20
+FDLX-0004,program T1 子镜像表项,吻合,"T1[2] load=0x400180000 entry=0x0 start_sector=0xD2E count=0x25C → file 0x1A5C00、size 309,248 B。",work/upd_tools/out/v27_plain/05_program.bin @0x40
+FDLX-0005,program T1 子镜像表项,吻合,"T1[3] load=0x400200000 entry=0x0 start_sector=0xF8A count=0x2AEC → file 0x1F1400、size 5,625,856 B。",work/upd_tools/out/v27_plain/05_program.bin @0x60
+FDLX-0006,program T1 子镜像表项,吻合,"T1[4] load=0x401290000 entry=0x0 start_sector=0x3A76 count=0x34 → file 0x74EC00、size 26,624 B。",work/upd_tools/out/v27_plain/05_program.bin @0x80
+FDLX-0007,program T1 子镜像表项,吻合,"T1[5] load=0x4012A0000 entry=0x0 start_sector=0x3AAA count=0x1AB0 → file 0x755400、size 3,497,984 B。",work/upd_tools/out/v27_plain/05_program.bin @0xA0
+FDLX-0008,program T1 子镜像表项,吻合,"T1[6] load=0x4016A0000 entry=0x0 start_sector=0x555A count=0x92B0 → file 0xAAB400、size 19,226,624 B。",work/upd_tools/out/v27_plain/05_program.bin @0xC0
+FDLX-0009,program T1 子镜像表项,吻合,"T1[7] load=0x0 entry=0x0 start_sector=0xE80A count=0x250 → file 0x1D01400、size 303,104 B。",work/upd_tools/out/v27_plain/05_program.bin @0xE0
+FDLX-0010,LOAD 字符串在 program 中的命中位置,限定,20 处 'LOAD' 命中与 squashfs 区间归属来自原表扫描；本轮核 0x100 表后数据区确为 rootfs 的 squashfs hsqs 魔数，未逐处重扫 20 个偏移。,work/upd_tools/out/v27_plain/05_program.bin；work/fdl_grammar/REPORT.md
+FDLX-0011,program 内有效 LOAD 头负向扫描,限定,T1 8 项 load/entry 为 PA/入口，不是 LOAD 模块头；未见独立 LOAD 块；原全量校验未重跑。,work/upd_tools/out/v27_plain/05_program.bin @0x0..0x100
+FDLX-0012,postboot LOAD 独立头 6×u64,吻合,"07_postboot1_r.bin 大小 6,553,600 B；file 0='LOAD\0'；p1..p6=0x121204ab0, 0x12132f64c, 0x120f96000, 0x12132f650, 0x11edb6000, 0x11f3be0c0；p5=0x11EDB6000、p6=0x11F3BE0C0，窗口字符与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x0
+FDLX-0013,postboot LOAD 独立头 6×u64,吻合,"08_postboot2_r.bin 大小 131,072 B；file 0='LOAD\0'；p1..p6=0x121576000, 0x121576000, 0x121576000, 0x121576000, 0x11f3f6000, 0x11f3f6040；p5=0x11F3F6000、p6=0x11F3F6040，窗口字符与断言一致。",work/upd_tools/out/v27_plain/08_postboot2_r.bin @0x0
+FDLX-0014,postboot LOAD 独立头 6×u64,吻合,"09_postboot3_r.bin 大小 8,257,536 B；file 0='LOAD\0'；p1..p6=0x121fbfb18, 0x12221b060, 0x121576000, 0x12221b060, 0x11f416000, 0x11f9f5518；p5=0x11F416000、p6=0x11F9F5518，窗口字符与断言一致。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x0
+FDLX-0015,postboot LOAD 独立头 6×u64,吻合,"10_postboot4_r.bin 大小 131,072 B；file 0='LOAD\0'；p1..p6=0x1222b6000, 0x1222b6000, 0x1222b6000, 0x1222b6000, 0x11fbf6000, 0x11fbf6040；p5=0x11FBF6000、p6=0x11FBF6040，窗口字符与断言一致。",work/upd_tools/out/v27_plain/10_postboot4_r.bin @0x0
+FDLX-0016,postboot LOAD 独立头 6×u64,吻合,"11_postboot5_r.bin 大小 1,835,008 B；file 0='LOAD\0'；p1..p6=0x12236d380, 0x122426ba4, 0x1222b6000, 0x122426bb0, 0x11fc16000, 0x11fd7b7f0；p5=0x11FC16000、p6=0x11FD7B7F0，窗口字符与断言一致。",work/upd_tools/out/v27_plain/11_postboot5_r.bin @0x0
+FDLX-0017,app veneer 目标地址→文件偏移与首指令,吻合,"VA 0x1CE462B0 → app file 0x4102B0；首指令 stp x19, x20, [sp, #-0x20]!；mov x20, x0；mov w0, #4；落在 app 有效代码区。",work/compress_pr_app.bin @0x4102B0
+FDLX-0018,app veneer 目标地址→文件偏移与首指令,吻合,"VA 0x1D20CD00 → app file 0x7D6D00；首指令 stp x19, x20, [sp, #-0x20]!；stp x21, x30, [sp, #0x10]；mov w19, w0；落在 app 有效代码区。",work/compress_pr_app.bin @0x7D6D00
+FDLX-0019,app veneer 目标地址→文件偏移与首指令,吻合,"VA 0x1D1FEB10 → app file 0x7C8B10；首指令 stp x19, x20, [sp, #-0xb0]!；stp x21, x30, [sp, #0x10]；mov x21, x30；落在 app 有效代码区。",work/compress_pr_app.bin @0x7C8B10
+FDLX-0020,app veneer 目标地址→文件偏移与首指令,吻合,VA 0x1D3C1440 → app file 0x98B440；首指令 ret ；udf #0；udf #0；落在 app 有效代码区。,work/compress_pr_app.bin @0x98B440
+FDLX-0021,app 基址/大小与 postboot veneer 关系,吻合,"app file 36,160,000 B=0x227C200；VA 0x1CA36000+len=0x1ECB2200；postboot1 的 4 个外部目标均落在 [0x1CA36000, 0x1ECB2200)。",work/compress_pr_app.bin；work/upd_tools/out/v27_plain/07_postboot1_r.bin
+FDLX-0022,app veneer 目标地址→文件偏移与首指令,吻合,"VA 0x1CE462B0 → app file 0x4102B0；首指令 stp x19, x20, [sp, #-0x20]!；mov x20, x0；mov w0, #4；落在 app 有效代码区。",work/compress_pr_app.bin @0x4102B0
+FDLX-0023,app veneer 目标地址→文件偏移与首指令,吻合,"VA 0x1D20CD00 → app file 0x7D6D00；首指令 stp x19, x20, [sp, #-0x20]!；stp x21, x30, [sp, #0x10]；mov w19, w0；落在 app 有效代码区。",work/compress_pr_app.bin @0x7D6D00
+FDLX-0024,app veneer 目标地址→文件偏移与首指令,吻合,"VA 0x1D1FEB10 → app file 0x7C8B10；首指令 stp x19, x20, [sp, #-0xb0]!；stp x21, x30, [sp, #0x10]；mov x21, x30；落在 app 有效代码区。",work/compress_pr_app.bin @0x7C8B10
+FDLX-0025,app veneer 目标地址→文件偏移与首指令,吻合,VA 0x1D3C1440 → app file 0x98B440；首指令 ret ；udf #0；udf #0；实测 4 B 为 RET(0xD65F03C0)，非完整函数。,work/compress_pr_app.bin @0x98B440
+FDLX-0026,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0027,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0028,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0029,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0030,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0031,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0032,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0033,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0034,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0035,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0036,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0037,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0038,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0039,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+FDLX-0040,FDL 字串/字体资源跨组件分布或后续步骤,限定,组件字符串与版图结论来自 68/88/107 专题；本轮已核 postboot1 四个格式串与 osdover 8 容器、app 的 FDL 资源名，其余全组件扫描/后续反编译步骤未重跑。,work/upd_tools/out/v27_plain/07_postboot1_r.bin；work/upd_tools/out/v27_plain/26_osdover.bin；work/fdl_ovg/REPORT.md
+MISC-0001,UPD TOC 记录字段与绝对偏移,吻合,记录 #5 program：record.file_offset=0x21600（+0x200=绝对 0x21800）、size=0x2CC0000、logical=0x80000、flags=3；sha256 前 16 位=965f7129233513fb。主表 file_offset 列用绝对偏移，value 写 record 偏移，两者差 0x200 属口径差，非错误。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC+5*92；work/upd_tools/out/v27_plain/manifest.json
+MISC-0002,UPD TOC 记录字段与绝对偏移,吻合,记录 #25 music：record.file_offset=0x62E7A00（+0x200=绝对 0x62E7C00）、size=0x360000、logical=0x63C0000、flags=3；sha256 前 16 位=5dcc34ae10f9d7be。主表 file_offset 列用绝对偏移，value 写 record 偏移，两者差 0x200 属口径差，非错误。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC+25*92；work/upd_tools/out/v27_plain/manifest.json
+MISC-0003,UPD TOC 记录字段与绝对偏移,吻合,记录 #26 osdover：record.file_offset=0x6647A00（+0x200=绝对 0x6647C00）、size=0xF80000、logical=0x6720000、flags=3；sha256 前 16 位=de04d9e7f9f5b4d9。主表 file_offset 列用绝对偏移，value 写 record 偏移，两者差 0x200 属口径差，非错误。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC+26*92；work/upd_tools/out/v27_plain/manifest.json
+MISC-0004,UPD TOC 记录字段与绝对偏移,吻合,记录 #27 osddata：record.file_offset=0x75C7A00（+0x200=绝对 0x75C7C00）、size=0x11C0000、logical=0x76A0000、flags=3；sha256 前 16 位=756b71c9c0060048。主表 file_offset 列用绝对偏移，value 写 record 偏移，两者差 0x200 属口径差，非错误。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC+27*92；work/upd_tools/out/v27_plain/manifest.json
+MISC-0005,UPD TOC 记录字段与绝对偏移,吻合,记录 #41 lut_data：record.file_offset=0x9407A00（+0x200=绝对 0x9407C00）、size=0x220000、logical=0x9500000、flags=2；sha256 前 16 位=7b15c3f99be0c5f9。主表 file_offset 列用绝对偏移，value 写 record 偏移，两者差 0x200 属口径差，非错误。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC+41*92；work/upd_tools/out/v27_plain/manifest.json
+MISC-0006,UPD TOC 记录字段与绝对偏移,吻合,记录 #42 lut2_data：record.file_offset=0x9627A00（+0x200=绝对 0x9627C00）、size=0x860000、logical=0x9720000、flags=2；sha256 前 16 位=6217bc4155fa384f。主表 file_offset 列用绝对偏移，value 写 record 偏移，两者差 0x200 属口径差，非错误。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC+42*92；work/upd_tools/out/v27_plain/manifest.json
+MISC-0007,UPD TOC 记录字段与绝对偏移,吻合,记录 #49 grid_data：record.file_offset=0x9EE7A00（+0x200=绝对 0x9EE7C00）、size=0x240000、logical=0x9FE0000、flags=2；sha256 前 16 位=96a12deebdc8a342。主表 file_offset 列用绝对偏移，value 写 record 偏移，两者差 0x200 属口径差，非错误。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC+49*92；work/upd_tools/out/v27_plain/manifest.json
+OSD-0010,FDL 容器子头字段,限定,"osdover 0x3A 起 u32=[100948, 0, 4244635648, 2684354814, 0, 335544576, 0, 385875968]；原表所述 c3 的 0x291CA 与 info 段 A+B 关系未独立复算。",work/upd_tools/out/v27_plain/26_osdover.bin @0x3A
+OSD-0022,FDL 载荷排除位图/压缩/JPEG/AES 负结果,限定,沿用 55/107 专题的位图、zlib、LZ4/zstd、JPEG、熵测试；本轮复核 osdover 头部 'FDL Font'×8 与非平坦字节分布（0x00 占比显著），未逐容器重跑全部压缩/位图负测试。,work/upd_tools/out/v27_plain/26_osdover.bin；work/osd_fdl、work/fdl_dec
+OSD-0023,FDL 载荷排除位图/压缩/JPEG/AES 负结果,限定,沿用 55/107 专题的位图、zlib、LZ4/zstd、JPEG、熵测试；本轮复核 osdover 头部 'FDL Font'×8 与非平坦字节分布（0x00 占比显著），未逐容器重跑全部压缩/位图负测试。,work/upd_tools/out/v27_plain/26_osdover.bin；work/osd_fdl、work/fdl_dec
+OSD-0024,FDL 载荷排除位图/压缩/JPEG/AES 负结果,限定,沿用 55/107 专题的位图、zlib、LZ4/zstd、JPEG、熵测试；本轮复核 osdover 头部 'FDL Font'×8 与非平坦字节分布（0x00 占比显著），未逐容器重跑全部压缩/位图负测试。,work/upd_tools/out/v27_plain/26_osdover.bin；work/osd_fdl、work/fdl_dec
+OSD-0025,FDL 载荷排除位图/压缩/JPEG/AES 负结果,限定,沿用 55/107 专题的位图、zlib、LZ4/zstd、JPEG、熵测试；本轮复核 osdover 头部 'FDL Font'×8 与非平坦字节分布（0x00 占比显著），未逐容器重跑全部压缩/位图负测试。,work/upd_tools/out/v27_plain/26_osdover.bin；work/osd_fdl、work/fdl_dec
+OSD-0026,FDL 载荷排除位图/压缩/JPEG/AES 负结果,限定,沿用 55/107 专题的位图、zlib、LZ4/zstd、JPEG、熵测试；本轮复核 osdover 头部 'FDL Font'×8 与非平坦字节分布（0x00 占比显著），未逐容器重跑全部压缩/位图负测试。,work/upd_tools/out/v27_plain/26_osdover.bin；work/osd_fdl、work/fdl_dec
+OSD-0027,osdover 分区边界与内容统计,吻合,"0x0..0x36F3C0 共 3,601,344 B；首 4 KiB 非零 3419/4096、0xFF 7/4096；边界与断言尺寸一致（内容语义按原表分区描述）。",work/upd_tools/out/v27_plain/26_osdover.bin @0x0..0x36F3C0
+OSD-0028,osdover 分区边界与内容统计,吻合,"0x36F3C0..0x770258 共 4,198,040 B；首 4 KiB 非零 2036/4096、0xFF 0/4096；边界与断言尺寸一致（内容语义按原表分区描述）。",work/upd_tools/out/v27_plain/26_osdover.bin @0x36F3C0..0x770258
+OSD-0029,osdover 分区边界与内容统计,吻合,"0x770258..0x7DB000 共 437,672 B；首 4 KiB 非零 3180/4096、0xFF 0/4096；边界与断言尺寸一致（内容语义按原表分区描述）。",work/upd_tools/out/v27_plain/26_osdover.bin @0x770258..0x7DB000
+OSD-0030,osdover 分区边界与内容统计,吻合,"0x7DF000..0xF77000 共 7,962,624 B；首 4 KiB 非零 1331/4096、0xFF 0/4096；边界与断言尺寸一致（内容语义按原表分区描述）。",work/upd_tools/out/v27_plain/26_osdover.bin @0x7DF000..0xF77000
+OSD-0031,osdover 分区边界与内容统计,吻合,"0xF77000..0xF78000 共 4,096 B；首 4 KiB 非零 3167/4096、0xFF 2285/4096；边界与断言尺寸一致（内容语义按原表分区描述）。",work/upd_tools/out/v27_plain/26_osdover.bin @0xF77000..0xF78000
+OSD-0032,文件尾 0xFF 填充区,吻合,0xF78000..0xF80000 共 32768 B，0xFF 计数 32768（全填充）。,work/upd_tools/out/v27_plain/26_osdover.bin @0xF78000
+OSD-0033,多语言 UTF-16LE 文本区,吻合,法语区 @0x800000：UTF-16LE 片段 'egistrement proche.Temps maximal d'enregistreme…'；分区起点与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0x800000
+OSD-0034,多语言 UTF-16LE 文本区,吻合,英语区 @0x900000：UTF-16LE 片段 'nchro timingActivate the flash in normal timing…'；分区起点与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0x900000
+OSD-0035,多语言 UTF-16LE 文本区,吻合,德语区 @0xA00000：UTF-16LE 片段 's Video-InterfaceAF-Modus/MFWählen Sie die Bild…'；分区起点与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0xA00000
+OSD-0036,多语言 UTF-16LE 文本区,吻合,罗马尼亚语区 @0xD00000：UTF-16LE 片段 'telecomandă” este setată la „Smartphone”. Dup…'；分区起点与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0xD00000
+OSD-0037,多语言 UTF-16LE 文本区,吻合,瑞典语区 @0xE00000：UTF-16LE 片段 'ideo)Anamorfisk (video)HLG tillgäng. endast HD…'；分区起点与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0xE00000
+OSD-0038,多语言 UTF-16LE 文本区,吻合,土耳其语区 @0xE90000：UTF-16LE 片段 'a/pil kartını çıkarmayın.Bölünüyor... işlem sır…'；分区起点与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0xE90000
+OSD-0039,多语言 UTF-16LE 文本区,吻合,越南语区 @0xF50000：UTF-16LE 片段 'hạm vi của cài đặt khuếch đạiTự động(Gain)Chuẩn…'；分区起点与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0xF50000
+OSD-0040,多语言脚本分布统计,限定,原表按 256 KiB 块统计希/西里尔/泰文比例；本轮未重跑全量码位统计，仅核各语言区存在与 UTF-16LE 可解。,work/upd_tools/out/v27_plain/26_osdover.bin @0x36F000 起
+OSD-0041,27_osddata 不含字体/文本资源,吻合,27_osddata 全文扫描 'FDL Font'/'UCS-'/'VIDEO OUT'/'Font' 均 0 命中；内容为布局/指针表。,work/upd_tools/out/v27_plain/27_osddata.bin 全文
+OSD-0042,27_osddata 首记录字段与 float,吻合,"0x08 起 u16[11]=[11, 14, 19, 0, 1, 0, 0, 0, 24744, 8157, 1]；+0x18 u64=0x11FDD60A8；+0x30 起 float=['8.275', '15.991', '6.896', '8.363']；记录模板与断言一致。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0
+OSD-0043,27_osddata 首记录字段与 float,吻合,"0x08 起 u16[11]=[11, 14, 19, 0, 1, 0, 0, 0, 24744, 8157, 1]；+0x18 u64=0x11FDD60A8；+0x30 起 float=['8.275', '15.991', '6.896', '8.363']；记录模板与断言一致。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0
+OSD-0044,26/27 文件偏移交叉引用负向扫描,限定,原表按 u32/u64 扫描两组件 logical 地址区间互引 0 命中；本轮未重跑该双向量化扫描，仅核两文件头部/尾部结构不同。,work/upd_tools/out/v27_plain/26_osdover.bin/work/upd_tools/out/v27_plain/27_osddata.bin
+OSD-0045,47-strings 熵统计勘误,限定,"分区实测尺寸与 4 KiB 窗口熵范围在 55/107 专题给出；本轮核 8 个 FDL 容器与 0x36F3C0 后指针表/文本区分段尺寸一致，未重算 106,299 条串。",work/upd_tools/out/v27_plain/26_osdover.bin；analysis/443-data/47-strings/entropy.csv
+OSD-0046,osdover 总量分解,吻合,"文件 16,252,928 B=0xF80000；8 个 FDL 容器、0x36F3C0–0x770258 指针表、0x770258–0xF77000 文本区、0xF77000 点阵、0xF78000 起 0xFF 填充均落在文件内。",work/upd_tools/out/v27_plain/26_osdover.bin 全文
+OVG-0001,postboot1/app 反汇编关键指令复核,吻合,"0xB4FF0 函数入口：VA 0x11EE6AFF0 → postboot1 file 0xB4FF0；实测 stp x19, x20, [sp, #-0x40]!；stp x21, x22, [sp, #0x10]；stp x23, x30, [sp, #0x20]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB4FF0
+OVG-0002,postboot1/app 反汇编关键指令复核,吻合,"函数范围 0xB4FF0..0xB510C：VA 0x11EE6AFF0 → postboot1 file 0xB4FF0；实测 stp x19, x20, [sp, #-0x40]!；stp x21, x22, [sp, #0x10]；stp x23, x30, [sp, #0x20]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB4FF0
+OVG-0003,test_viv_create 日志串与 8 个指针,吻合,"0xB5188 起 8 个 u64 → 0x11f0cec40, 0x11f0cec60, 0x11f0cec98, 0x11f0cecc8, 0x11f0ced00, 0x11f0ced38, 0x11f0ced68, 0x11f0ced98；首串='Start test_viv_create 
+ '；均在 file 0x318C40..0x318D98，函数为 gmw_shape.c VIV 自测而非字形循环。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5188/0x318C40
+OVG-0004,postboot1/app 反汇编关键指令复核,吻合,"256 次循环计数：VA 0x11EE6B00C → postboot1 file 0xB500C；实测 mov w19, #0；adrp x0, #0x11ee6b000；ldr x22, [x0, #0x190]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB500C
+OVG-0005,postboot1/app 反汇编关键指令复核,吻合,"mode=w0&0xff：VA 0x11EE6AFFC → postboot1 file 0xB4FFC；实测 and w20, w0, #0xff；adrp x0, #0x11ee6b000；ldr x0, [x0, #0x188]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB4FFC
+OVG-0006,postboot1/app 反汇编关键指令复核,吻合,"vgCreatePath 立即数参数：VA 0x11EE6B040 → postboot1 file 0xB5040；实测 mov w0, #0；bl #0x11d5c4330；mov x21, x0；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5040
+OVG-0007,OpenVG 参数/平面描述符语义,限定,指令常量与 0x060/0x060/0x100 stride、format 0x14/0x15 已在 0xB4FF0/0xB4E30 核对；OpenVG 枚举名与 YUV420 语义为推断，未有运行期帧验证。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5040/0xB4EB4/0xB4EC0
+OVG-0008,postboot1/app 反汇编关键指令复核,吻合,"调用 app vgCreatePath：VA 0x11EE6B044 → postboot1 file 0xB5044；实测 bl #0x11d5c4330；mov x21, x0；bl #0x11d58d900；断言位置/常量成立。 app 0x1D5C4330（file 0xB8E330）实测 stp x19, x20, [sp, #-0x60]!；stp x21, x22, [sp, #0x10]；stp x23, x30, [sp, #0x20]。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5044；work/compress_pr_app.bin
+OVG-0009,postboot1/app 反汇编关键指令复核,吻合,"vgClearPath 候选：VA 0x11EE6B06C → postboot1 file 0xB506C；实测 bl #0x11d5c5240；cbnz x21, #0x11ee6b168；add w19, w19, #1；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB506C
+OVG-0010,postboot1/app 反汇编关键指令复核,吻合,"vgDestroyPath：VA 0x11EE6B168 → postboot1 file 0xB5168；实测 mov x0, x21；bl #0x11d5c4640；bl #0x11d58d900；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5168
+OVG-0011,postboot1/app 反汇编关键指令复核,吻合,"vgCreateImage(2,0x60,0x60,1)：VA 0x11EE6B110 → postboot1 file 0xB5110；实测 mov w3, #1；mov w2, #0x60；mov w1, w2；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5110
+OVG-0012,postboot1/app 反汇编关键指令复核,吻合,"vgCreateImageDirectVIV：VA 0x11EE6B094 → postboot1 file 0xB5094；实测 add x4, sp, #0x30；mov x3, #0；mov w2, #0x60；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5094
+OVG-0013,postboot1/app 反汇编关键指令复核,吻合,"0xB4E30 函数入口：VA 0x11EE6AE30 → postboot1 file 0xB4E30；实测 stp x19, x20, [sp, #-0x70]!；stp x21, x22, [sp, #0x10]；stp x24, x25, [sp, #0x28]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB4E30
+OVG-0014,postboot1/app 反汇编关键指令复核,吻合,"0xB4EA0 是 0xB4E30 分支：VA 0x11EE6AEA0 → postboot1 file 0xB4EA0；实测 mov w0, #0xd；bl #0x11ee705a0；ldrsh w1, [x0, #8]；断言位置/常量成立。 0xB4E54 后确有 cmp w19,#1 / b.ne 至 0xB4EA0。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB4EA0
+OVG-0015,postboot1/app 反汇编关键指令复核,吻合,"0x1EE705A0 描述符分发：VA 0x11EE705A0 → postboot1 file 0xBA5A0；实测 sxth w0, w0；cmp w0, #7；b.eq #0x11ee707ec；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xBA5A0
+OVG-0016,postboot1/app 反汇编关键指令复核,吻合,"idx 0xC 初始化：VA 0x11EE706A8 → postboot1 file 0xBA6A8；实测 stp x21, x22, [sp, #0x10]；adrp x22, #0x11ee70000；ldr x19, [x22, #0x810]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xBA6A8
+OVG-0017,postboot1/app 反汇编关键指令复核,吻合,"idx 0xD 初始化：VA 0x11EE705D8 → postboot1 file 0xBA5D8；实测 stp x21, x22, [sp, #0x10]；adrp x22, #0x11ee70000；ldr x19, [x22, #0x820]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xBA5D8
+OVG-0018,postboot1/app 反汇编关键指令复核,吻合,"描述符字段写入：VA 0x11EE70740 → postboot1 file 0xBA740；实测 mov w1, #0xa0；strh w1, [x0, #2]；mov w1, #0x78；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xBA740
+OVG-0019,OpenVG 参数/平面描述符语义,限定,指令常量与 0x060/0x060/0x100 stride、format 0x14/0x15 已在 0xB4FF0/0xB4E30 核对；OpenVG 枚举名与 YUV420 语义为推断，未有运行期帧验证。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5040/0xB4EB4/0xB4EC0
+OVG-0020,OpenVG 参数/平面描述符语义,限定,指令常量与 0x060/0x060/0x100 stride、format 0x14/0x15 已在 0xB4FF0/0xB4E30 核对；OpenVG 枚举名与 YUV420 语义为推断，未有运行期帧验证。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xB5040/0xB4EB4/0xB4EC0
+OVG-0021,postboot1/app 反汇编关键指令复核,吻合,"vgCreatePath OOM 重试包装：VA 0x11EE9E840 → postboot1 file 0xE8840；实测 stp x19, x20, [sp, #-0x50]!；stp x21, x22, [sp, #0x10]；stp x23, x24, [sp, #0x20]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xE8840
+OVG-0022,postboot1/app 反汇编关键指令复核,吻合,"vgAppendPath 包装：VA 0x11EE9E9B0 → postboot1 file 0xE89B0；实测 stp x19, x20, [sp, #-0x20]!；stp x21, x30, [sp, #0x10]；mov x21, x0；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xE89B0
+OVG-0023,postboot1/app 反汇编关键指令复核,吻合,"vgAppendPathData 包装：VA 0x11EE9EA00 → postboot1 file 0xE8A00；实测 stp x19, x20, [sp, #-0x30]!；stp x21, x22, [sp, #0x10]；stp x23, x30, [sp, #0x20]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xE8A00
+OVG-0024,postboot1/app 反汇编关键指令复核,吻合,"vgAppendPathData 调用点：VA 0x11EE71D94 → postboot1 file 0xBBD94；实测 bl #0x11d5c4910；bl #0x11d5c3760；mov x19, x0；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xBBD94
+OVG-0025,静态路径段码与 304×54 矩形,限定,"段码表 2/5/5/5/5/0 与坐标 0,0/0,54/304,0/0,-54/-304,0 来自 work/fdl_ovg 反汇编与渲染；OpenVG 枚举对应关系已核，本轮未重渲染。",work/fdl_ovg/REPORT.md、ovg_ref_path.png
+OVG-0026,静态路径段码与 304×54 矩形,限定,"段码表 2/5/5/5/5/0 与坐标 0,0/0,54/304,0/0,-54/-304,0 来自 work/fdl_ovg 反汇编与渲染；OpenVG 枚举对应关系已核，本轮未重渲染。",work/fdl_ovg/REPORT.md、ovg_ref_path.png
+OVG-0027,postboot1/app 反汇编关键指令复核,吻合,"vgDrawPath 调用点：VA 0x11EE59958 → postboot1 file 0xA3958；实测 ldr x0, [x0]；bl #0x11d5c4510；adrp x0, #0x11ee5a000；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xA3958
+OVG-0028,postboot1/app 反汇编关键指令复核,吻合,"vgAppendPath 调用点：VA 0x11EE5A4F4 → postboot1 file 0xA44F4；实测 bl #0x11ee9e9b0；bl #0x11d5c1380；fmov s1, s8；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xA44F4
+OVG-0029,postboot1/app 反汇编关键指令复核,吻合,"fontapi_c_init：VA 0x11EE59000 → postboot1 file 0xA3000；实测 stp x19, x30, [sp, #-0x10]!；mov w4, #0xfff；mov w3, #0；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xA3000
+OVG-0030,postboot1/app 反汇编关键指令复核,吻合,"fontapi_ovg 文本绘制：VA 0x11EE59820 → postboot1 file 0xA3820；实测 stp x19, x20, [sp, #-0xd0]!；strb wzr, [sp, #0xb7]；strb wzr, [sp, #0xb8]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0xA3820
+OVG-0031,postboot1/app 反汇编关键指令复核,吻合,"glyph 绘制循环：VA 0x11EDD07C0 → postboot1 file 0x1A7C0；实测 ldr w3, [x1]；cmp w3, #0；b.le #0x11edd09a0；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A7C0
+OVG-0032,postboot1/app 反汇编关键指令复核,吻合,"glyph_ensure：VA 0x11EDD0530 → postboot1 file 0x1A530；实测 stp x19, x20, [sp, #-0x50]!；stp x21, x22, [sp, #0x10]；stp x23, x24, [sp, #0x20]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A530
+OVG-0033,postboot1/app 反汇编关键指令复核,吻合,"glyph_prepare：VA 0x11EDD02C0 → postboot1 file 0x1A2C0；实测 stp x19, x20, [sp, #-0x70]!；stp x21, x22, [sp, #0x10]；stp x23, x24, [sp, #0x20]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A2C0
+OVG-0034,postboot1/app 反汇编关键指令复核,吻合,"outline converter normal：VA 0x11EDD0130 → postboot1 file 0x1A130；实测 add x2, x1, w2, sxtw #1；cmp x1, x2；ldr x0, [x0, #0x1cd0]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1A130
+OVG-0035,postboot1/app 反汇编关键指令复核,吻合,"outline converter flip：VA 0x11EDCFF70 → postboot1 file 0x19F70；实测 add x2, x1, w2, sxtw #1；cmp x1, x2；ldr x0, [x0, #0x1cd0]；断言位置/常量成立。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x19F70
+OVG-0036,FDL 位流→int16 命令流/既有报告更正,限定,int16 命令格式与 0/432 匹配为 88/107 专题结论；0xB4FF0=test_viv_create、0xB4EA0=双平面测试在两处反汇编/字面池可复核，历史报告错误归属成立；FDL 位流解码点仍未定位。,work/fdl_ovg/REPORT.md；work/fdl_dec/REPORT.md
+OVG-0037,FDL 位流→int16 命令流/既有报告更正,限定,int16 命令格式与 0/432 匹配为 88/107 专题结论；0xB4FF0=test_viv_create、0xB4EA0=双平面测试在两处反汇编/字面池可复核，历史报告错误归属成立；FDL 位流解码点仍未定位。,work/fdl_ovg/REPORT.md；work/fdl_dec/REPORT.md
+OVG-0038,FDL 位流→int16 命令流/既有报告更正,限定,int16 命令格式与 0/432 匹配为 88/107 专题结论；0xB4FF0=test_viv_create、0xB4EA0=双平面测试在两处反汇编/字面池可复核，历史报告错误归属成立；FDL 位流解码点仍未定位。,work/fdl_ovg/REPORT.md；work/fdl_dec/REPORT.md
+OVG-0039,FDL 位流→int16 命令流/既有报告更正,限定,int16 命令格式与 0/432 匹配为 88/107 专题结论；0xB4FF0=test_viv_create、0xB4EA0=双平面测试在两处反汇编/字面池可复核，历史报告错误归属成立；FDL 位流解码点仍未定位。,work/fdl_ovg/REPORT.md；work/fdl_dec/REPORT.md
+OVG-0040,FDL 位流→int16 命令流/既有报告更正,限定,int16 命令格式与 0/432 匹配为 88/107 专题结论；0xB4FF0=test_viv_create、0xB4EA0=双平面测试在两处反汇编/字面池可复核，历史报告错误归属成立；FDL 位流解码点仍未定位。,work/fdl_ovg/REPORT.md；work/fdl_dec/REPORT.md
+OVG-0041,FDL 位流→int16 命令流/既有报告更正,限定,int16 命令格式与 0/432 匹配为 88/107 专题结论；0xB4FF0=test_viv_create、0xB4EA0=双平面测试在两处反汇编/字面池可复核，历史报告错误归属成立；FDL 位流解码点仍未定位。,work/fdl_ovg/REPORT.md；work/fdl_dec/REPORT.md
+STR-0001,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0002,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0003,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0004,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0005,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0006,组件尾 0xFF 填充量复核,限定,"42_lut2_data.bin 8,781,824 B，0xFF=0；05_program 尾 15.45 MiB、06_compress_pr 尾约 1.94 MiB 来自 47-strings 统计，本轮未逐段重算。",analysis/443-data/47-strings/section.md；42_lut2_data.bin
+STR-0007,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0008,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0009,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+STR-0010,58 组件字符串/熵聚合统计,限定,"原表数字来自 47-strings 全量聚合（579,676 次出现、485,975 唯一串等）；本轮只核其中 postboot1/osdover 相关字符串与区域，未重跑 58 组件字符串索引。",analysis/443-data/47-strings/section.md、strings_index.csv
+BOOT3-0085,program 容器大小与 SHA-256,吻合,"05_program.bin 46,923,776 B=0x2CC0000，SHA-256 前 16 位 965f7129233513fb。",work/upd_tools/out/v27_plain/05_program.bin @0x0
+BOOT3-0086,program 开头 8×32 B 子镜像表,吻合,"0x000–0x0FF 为 8 条 32 B 描述符；T1[0] load=0x40F926000, T1[7] off=0x1D01400。",work/upd_tools/out/v27_plain/05_program.bin @0x0
+BOOT3-0087,T1 后 0x100–0x1FF 零区,吻合,05_program[0x100:0x200] 非零字节 0 个；全 0，无备份表/名字表。,work/upd_tools/out/v27_plain/05_program.bin @0x100
+BOOT3-0088,首子镜像起点与扇区号,吻合,T1[0].start_sector=0x1 → off 0x200（0x200）；数据起点正确。,work/upd_tools/out/v27_plain/05_program.bin @0x0/0x200
+BOOT3-0089,8 子镜像首尾相接与末尾,吻合,逐项核对 T1：off/size 连续无 gap，末项结束 0x1D4B400（断言 0x1D4B400）。,work/upd_tools/out/v27_plain/05_program.bin @0x0
+BOOT3-0091,program 容器完整性字段负结果,限定,0x000–0x1FF 只有 T1 与零区，无 magic/版本/计数/校验字段；外层 UPD 的 SHA-256/ECDSA 属于容器外，原表结论保留。,work/upd_tools/out/v27_plain/05_program.bin @0x0..0x1FF
+BASE-0094,UPD 信任链与 TOC 字段复核,限定,已核 TOC 字段布局（+0x1C 明文 SHA-256、+0x2C 起 64 B 签名、+0x040 CRC32、AES flags=3）与 43 个加密记录；ECDSA 公钥归属、policy 门 eep+0x1801A 的跳过逻辑属安全策略/EEPROM 侧，未在离线包内独立求值。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC 记录表；work/upd_tools/upd_format.py
+BASE-0095,UPD 信任链与 TOC 字段复核,限定,已核 TOC 字段布局（+0x1C 明文 SHA-256、+0x2C 起 64 B 签名、+0x040 CRC32、AES flags=3）与 43 个加密记录；ECDSA 公钥归属、policy 门 eep+0x1801A 的跳过逻辑属安全策略/EEPROM 侧，未在离线包内独立求值。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC 记录表；work/upd_tools/upd_format.py
+BASE-0096,UPD 信任链与 TOC 字段复核,限定,已核 TOC 字段布局（+0x1C 明文 SHA-256、+0x2C 起 64 B 签名、+0x040 CRC32、AES flags=3）与 43 个加密记录；ECDSA 公钥归属、policy 门 eep+0x1801A 的跳过逻辑属安全策略/EEPROM 侧，未在离线包内独立求值。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC 记录表；work/upd_tools/upd_format.py
+BASE-0097,UPD 信任链与 TOC 字段复核,限定,已核 TOC 字段布局（+0x1C 明文 SHA-256、+0x2C 起 64 B 签名、+0x040 CRC32、AES flags=3）与 43 个加密记录；ECDSA 公钥归属、policy 门 eep+0x1801A 的跳过逻辑属安全策略/EEPROM 侧，未在离线包内独立求值。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC 记录表；work/upd_tools/upd_format.py
+BASE-0098,UPD 信任链与 TOC 字段复核,限定,已核 TOC 字段布局（+0x1C 明文 SHA-256、+0x2C 起 64 B 签名、+0x040 CRC32、AES flags=3）与 43 个加密记录；ECDSA 公钥归属、policy 门 eep+0x1801A 的跳过逻辑属安全策略/EEPROM 侧，未在离线包内独立求值。,work/sd_packs/ready_P1_官方/S5m2XV27.bin @0x2EC 记录表；work/upd_tools/upd_format.py
+BOOT3-0092,program T1 位置与条数,吻合,T1=05_program 0x000 起 8×32 B；program 在 NAND 逻辑 0x80000 开头（UPD 记录 logical=0x80000）。,work/upd_tools/out/v27_plain/05_program.bin @0x0；work/upd_tools/out/v27_plain/manifest.json
+BOOT3-0099,T1 第 9 项终止,吻合,T1 仅 8 项有效，0x100 起 256 B 全 0；用 T1[7] 的 start/count 反推 8 项成立。,work/upd_tools/out/v27_plain/05_program.bin @0x100
+BOOT3-0100,loader1 T1 读取函数/调用点,吻合,"VA 0x820215C → loader1 file 0x295C；实测 bl #0x8205e08；cbz w0, #0x8202168；b #0x8202164；bl 目标 0x8205E08 与断言一致。",work/upd_tools/out/v27_plain/01_loader1.bin @0x295C
+BOOT3-0101,loader1 T1 读取函数/调用点,吻合,"VA 0x8205E08 → loader1 file 0x6608；实测 stp x19, x20, [sp, #-0x40]!；stp x21, x22, [sp, #0x10]；stp x23, x24, [sp, #0x20]；位于 loader1 T1 读取路径。",work/upd_tools/out/v27_plain/01_loader1.bin @0x6608
+BOOT3-0102,loader1 T1 读取函数/调用点,吻合,"VA 0x820218C → loader1 file 0x298C；实测 ldr w1, [sp, #0x150]；str w1, [sp, #0x50]；ldr w1, [sp, #0x154]；位于 loader1 T1 读取路径。",work/upd_tools/out/v27_plain/01_loader1.bin @0x298C
+BOOT-0009,PMIC/BootROM 历史问题,未决,无外置 PMIC I2C 路径 / BootROM 是否验签 loader1 属历史与安全边界；离线固件不包含 BootROM，未独立确认。,原表证据（○/◇）；R236-a/298
+BOOT-0010,PMIC/BootROM 历史问题,未决,无外置 PMIC I2C 路径 / BootROM 是否验签 loader1 属历史与安全边界；离线固件不包含 BootROM，未独立确认。,原表证据（○/◇）；R236-a/298
+BOOT-2001,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x26ac/VA 0x8201eac 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x1EAC/VA 0x82016AC（实测 stp x19, x20, [sp, #-0x60]!；stp x21, x22, [sp, #0x10]）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1EAC
+BOOT-2002,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x26bc/VA 0x8201ebc 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x1EBC/VA 0x82016BC（实测 mov w0, #3；strb w0, [sp, #0x4d]）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1EBC
+BOOT-2003,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x2754/VA 0x8201f54 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x1F54/VA 0x8201754（实测 mov x0, #0xf018；movk x0, #0xdff, lsl #16）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1F54
+BOOT-2004,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x2774/VA 0x8201f74 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x1F74/VA 0x8201774（实测 ldrb w3, [x1, x5]；lsl w3, w4, w3）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1F74
+BOOT-2005,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x278c/VA 0x8201f8c 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x1F8C/VA 0x820178C（实测 mov x1, #0xf080；movk x1, #0xdff, lsl #16）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1F8C
+BOOT-2006,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x27f4/VA 0x8201ff4 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x1FF4/VA 0x82017F4（实测 mov w1, #0x203；bic w1, w1, w0）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1FF4
+BOOT-2007,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x2804/VA 0x8202004 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x2004/VA 0x8201804（实测 and w0, w0, w2；mov x2, #0xf040）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x2004
+BOOT-2008,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x2830/VA 0x8202030 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x2030/VA 0x8201830（实测 mov x1, #0xf010；movk x1, #0xdff, lsl #16）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x2030
+BOOT-2009,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x283c/VA 0x820203c 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x203C/VA 0x820183C（实测 mov x3, #0xf000；movk x3, #0xdff, lsl #16）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x203C
+BOOT-2010,loader1 文件偏移与真实 VA 复核,差异,"断言 file 0x2858/VA 0x8202058 整体偏 +0x800；按 loader1 0x800 头映射（VA=0x081FF800+file），该逻辑实际位于 file 0x2058/VA 0x8201858（实测 add x3, x3, #0xc；ldr w2, [x3]）。断言所述指令逻辑成立，地址列需减 0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x2058
+BOOT-2011,boot-mode latch 位置与指令复核,差异,"0x0D151014 bits[12:10]→0x0DFF4004 并置 bit16 的代码在 loader1 file 0xC70/VA 0x08200470（实测 adrp x0, #0xd150000；add x0, x0, #0；adrp x1, #0xdff4000；add x1, x1, #0）；断言 file 0x1470/VA 0x08200C70 偏 +0x800，落在另一函数。",work/upd_tools/out/v27_plain/01_loader1.bin @0xC70
+BOOT-2012,boot strap 采样位置与掩码复核,差异,"读 0x0DFF4000、&0x3F、0xC→0 的代码在 loader1 file 0x6F9C 起（LDR 在 0x6FA8，实测 mov x0, #0x4000；movk x0, #0xdff, lsl #16；adrp x1, #0x8403000；ldr w0, [x0]）；断言 file 0x779C/VA 0x08206F9C 偏 +0x800 且落在读 0x19800808 的另一函数。",work/upd_tools/out/v27_plain/01_loader1.bin @0x6F9C
+BOOT-2013,loader1 I2C 访问负结果,限定,loader1 电源初始化以 0x0DFF MMIO 路径为主（实际 PMU 块在 file 0x1EAC）；原行 file 0x26AC 仍是偏移口径错位。未逐条证明全镜像不存在 I2C 控制器写。,work/upd_tools/out/v27_plain/01_loader1.bin @0x1EAC
+BOOT3-0142,loader1 全文件长度与 SHA-256,吻合,"file 131,072 B=0x20000；SHA-256 前 16 位 f2fd6cd3d04f30e4。",work/upd_tools/out/v27_plain/01_loader1.bin @0x0
+BOOT3-0143,loader1 header u32@0x0,吻合,u32=0x1（version=1）。,work/upd_tools/out/v27_plain/01_loader1.bin @0x0
+BOOT3-0144,loader1 header load@0x4,吻合,u32=0x8200000；与 bootmon 搬入 PA 0x08200000 一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0x4
+BOOT3-0145,loader1 header entry@0x8,吻合,u32=0x8200000，与 load 相同。,work/upd_tools/out/v27_plain/01_loader1.bin @0x8
+BOOT3-0146,loader1 payload size@0xC,吻合,"u32=0x1F800（129,024 B）；0x800+0x1F800=0x20000。",work/upd_tools/out/v27_plain/01_loader1.bin @0xC
+BOOT3-0147,loader1 header size@0x10,吻合,"u32=0x800（2,048 B）。",work/upd_tools/out/v27_plain/01_loader1.bin @0x10
+BOOT3-0148,loader1 头 0x14–0x7FF 非零分布,吻合,0x4C–0xB8 共 42 个非零字节；0x14–0x7FF 其它位置非零 0 个；无哈希/签名槽。,work/upd_tools/out/v27_plain/01_loader1.bin @0x14..0x7FF
+BOOT3-0149,loader1 payload SHA-256,吻合,"payload=file[0x800:] 129,024 B，SHA-256 前 16 位 382274dea111f69f。",work/upd_tools/out/v27_plain/01_loader1.bin @0x800
+BOOTUP-0001,U-Boot 版本、编译基址与大小,吻合,"版本串 @0x3ED1E='U-Boot 2019.07-svn284200 (Jan 22 2026 - '；文件 309,248 B；自定义头 load=0x400180000。",work/program_decomp/sub/02_uboot.bin @0x3ED1E
+BOOTUP-0002,bootcmd 内容,吻合,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'。,work/program_decomp/sub/02_uboot.bin env
+BOOTUP-0003,bootdelay 值,吻合,env bootdelay='-2'（负值跳过倒计时）。,work/program_decomp/sub/02_uboot.bin env
+BOOTUP-0004,unzip 源/目标地址,吻合,bootcmd 含 unzip 0x400200000 0x403700000；与 kernel load/解压目标一致。,work/program_decomp/sub/02_uboot.bin env
+BOOTUP-0005,booti 三参数,吻合,bootcmd 含 booti 0x403700000 - 0x401290000（kernel、无 initrd、DTB）。,work/program_decomp/sub/02_uboot.bin env
+BOOTUP-0006,ARM64 Image 头 code0,吻合,"kernel Image file 偏移对应值 code0=0x14290000；image_size=0xDD5000（文件 13,834,248 B）。",work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOTUP-0007,ARM64 Image 头 text_offset,吻合,"kernel Image file 偏移对应值 text_offset=0x80000；image_size=0xDD5000（文件 13,834,248 B）。",work/program_decomp/sub/03_kernel.uncompressed.bin @0x8
+BOOTUP-0008,ARM64 Image 头 image_size,吻合,"kernel Image file 偏移对应值 image_size=0xdd5000；image_size=0xDD5000（文件 13,834,248 B）。",work/program_decomp/sub/03_kernel.uncompressed.bin @0x10
+BOOTUP-0009,ARM64 Image 头 flags,吻合,"kernel Image file 偏移对应值 flags=0xa；image_size=0xDD5000（文件 13,834,248 B）。",work/program_decomp/sub/03_kernel.uncompressed.bin @0x18
+BOOTUP-0010,ARM64 Image 头 magic,吻合,"kernel Image file 偏移对应值 magic=0x644d5241；image_size=0xDD5000（文件 13,834,248 B）。",work/program_decomp/sub/03_kernel.uncompressed.bin @0x38
+BOOTUP-0011,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0012,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0013,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0014,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0015,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0016,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0017,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0018,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0019,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0020,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0021,booti_setup 重定位/跳转逻辑,吻合,Image flags=0xA（bit3=1）、text_offset=0x80000；dst=0x4_0368_0000、ALIGN→0x4_0380_0000、relocated=0x4_0388_0000；算术与断言一致。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0；uboot.bin booti 代码
+BOOTUP-0022,booti 运行态观测判据,限定,需 QEMU/真机读 0x4_0388_0000 与 UART，本轮离线未执行。,原表证据（○）
+BOOTUP-0023,出厂二进制与 GPL booti 源码一致性,限定,未逐指令比对 in-tree U-Boot 源码；Image 头/重定位常量与 bin 内 bootcmd 已核。,work/program_decomp/sub/02_uboot.bin；ub_src
+BOOTUP-0024,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x988710 首指令 stp x19, x20, [sp, #-0xf0]!；stp x21, x30, [sp, #0x10]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x988710；原表 C16 证据
+BOOTUP-0025,UPD 升级/盲刷引擎代码与安全边界,限定,C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。,work/compress_pr_app.bin；原表 C16 证据
+BOOTUP-0026,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D12C0 首指令 sub sp, sp, #0x210；stp x19, x20, [sp]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D12C0；原表 C16 证据
+BOOTUP-0027,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7CF1D0 首指令 str x30, [sp, #-0x10]!；mov x2, #0xb0；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7CF1D0；原表 C16 证据
+BOOTUP-0028,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D14F0 首指令 add x0, x22, #0xc；add x1, sp, #0x140；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D14F0；原表 C16 证据
+BOOTUP-0029,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D1504 首指令 ldrb w1, [x22, #0x1c]；ldrb w0, [x22, #0x1d]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D1504；原表 C16 证据
+BOOTUP-0030,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D151C 首指令 ldr w0, [x20, #0xc]；cmp w0, #3；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D151C；原表 C16 证据
+BOOTUP-0031,UPD 升级/盲刷引擎代码与安全边界,限定,C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。,work/compress_pr_app.bin；原表 C16 证据
+BOOTUP-0032,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D1648 首指令 bl #0x1d205630；mov w28, w0；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D1648；原表 C16 证据
+BOOTUP-0033,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7CEEB0 首指令 bl #0x1d1fb4a0；mov x5, #0x5c；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7CEEB0；原表 C16 证据
+BOOTUP-0034,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7CF148 首指令 bl #0x1d1fa650；cbz w0, #0x1d204b34；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7CF148；原表 C16 证据
+BOOTUP-0035,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7CEB00 首指令 adrp x0, #0x1d205000；ldr x0, [x0, #0x1c0]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7CEB00；原表 C16 证据
+BOOTUP-0036,UPD 升级/盲刷引擎代码与安全边界,限定,C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。,work/compress_pr_app.bin；原表 C16 证据
+BOOTUP-0037,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7E4DF0 首指令 stp x19, x20, [sp, #-0x20]!；mov w19, w0；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7E4DF0；原表 C16 证据
+BOOTUP-0038,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7E4E90 首指令 stp x19, x20, [sp, #-0x50]!；stp x21, x22, [sp, #0x10]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7E4E90；原表 C16 证据
+BOOTUP-0039,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D1D68 首指令 bl #0x1da39460；cbnz w0, #0x1d207f24；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D1D68；原表 C16 证据
+BOOTUP-0040,UPD 升级/盲刷引擎代码与安全边界,限定,C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。,work/compress_pr_app.bin；原表 C16 证据
+BOOTUP-0041,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D1E68 首指令 adrp x0, #0x1d208000；ldr x0, [x0, #0x170]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D1E68；原表 C16 证据
+BOOTUP-0042,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7E4E90 首指令 stp x19, x20, [sp, #-0x50]!；stp x21, x22, [sp, #0x10]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7E4E90；原表 C16 证据
+BOOTUP-0043,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x9887D8 首指令 stp xzr, xzr, [sp, #0x88]；stp xzr, xzr, [sp, #0x98]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x9887D8；原表 C16 证据
+BOOTUP-0044,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D151C 首指令 ldr w0, [x20, #0xc]；cmp w0, #3；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D151C；原表 C16 证据
+BOOTUP-0045,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x9888D4 首指令 mov w0, #0；bl #0x1d17cf80；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x9888D4；原表 C16 证据
+BOOTUP-0046,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x7D12C0 首指令 sub sp, sp, #0x210；stp x19, x20, [sp]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x7D12C0；原表 C16 证据
+BOOTUP-0047,UPD 升级/盲刷引擎代码与安全边界,限定,C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。,work/compress_pr_app.bin；原表 C16 证据
+BOOTUP-0048,UPD 升级/盲刷引擎代码与安全边界,限定,"app file 0x988710 首指令 stp x19, x20, [sp, #-0xf0]!；stp x21, x30, [sp, #0x10]；C16 的验签/写 NAND/回滚属升级与安全路径，按原表静态结论保留；本轮未做真机/QEMU 动态验证，policy=1 跳过 ECDSA 属 EEPROM/安全策略，不在此独立复算。",work/compress_pr_app.bin @0x988710；原表 C16 证据
+BOOTUP-0049,prop getter 函数入口,限定,"app file 0x7F2C80 首指令 ['stp x19, x20, [sp, #-0x60]!', 'and w20, w0, #0xf000']；函数名/模块名及 id≤0x135 的判断来自原表反汇编，本轮未全函数展开。",work/compress_pr_app.bin @0x7F2C80
+BOOTUP-0050,prop ID→GPIO 表,吻合,"app 0x1E8AD20 u32 表：{'0x89': '0xc5', '0x43': '0x67', '0x78': '0xb0', '0x7c': '0xb4'}；与断言 0xC5/0x67/0xB0/0xB4 一致。",work/compress_pr_app.bin @0x1E8AD20
+BOOTUP-0051,prop GPIO 寄存器指针表,吻合,"0x22487A8 起 ptr[0..15]=0xdffb000, 0xdffb004, 0xdffb00c, 0xd151010, 0xd151014, 0xd151018, 0xd15101c, 0xd151020, 0xd151024, 0xd151028, 0xd15102c, 0xd151030, 0xd151034, 0xd151038, 0xd15103c, 0xd151040；ptr[12]=0xD151034，与断言一致。",work/compress_pr_app.bin @0x22487A8
+BOOTUP-0052,prop invert 表,吻合,"invert[0x89/0x7A/0x84/0x43/0x78]={'0x89': 1, '0x7a': 1, '0x84': 1, '0x43': 0, '0x78': 0}；与断言一致。",work/compress_pr_app.bin @0x1E8B200
+BOOTUP-0053,prop(0x89) 电气语义,限定,已核表项 0x89→GPIO 0xC5、寄存器 0xD151034（bit5）、invert=1；ON 时读 0→prop=1 来自 QEMU 模型注释，真实电平/开关极性未上机确认。,work/compress_pr_app.bin @0x1E8AD20/0x22487A8
+BOOTUP-0054,盲刷触发条件/拨盘物理语义,限定,触发条件（prop(0x89)==1、dial==3、ADC≤0x4D9、prop(0x43)==0、SD 去抖）为安全/盲刷路径静态结论；本轮核了 prop 表与部分代码入口，未做真机/QEMU 触发矩阵。,work/compress_pr_app.bin；原表 C16/249 证据
+BOOTUP-0055,盲刷触发条件/拨盘物理语义,限定,触发条件（prop(0x89)==1、dial==3、ADC≤0x4D9、prop(0x43)==0、SD 去抖）为安全/盲刷路径静态结论；本轮核了 prop 表与部分代码入口，未做真机/QEMU 触发矩阵。,work/compress_pr_app.bin；原表 C16/249 证据
+BOOTUP-0056,盲刷触发条件/拨盘物理语义,限定,触发条件（prop(0x89)==1、dial==3、ADC≤0x4D9、prop(0x43)==0、SD 去抖）为安全/盲刷路径静态结论；本轮核了 prop 表与部分代码入口，未做真机/QEMU 触发矩阵。,work/compress_pr_app.bin；原表 C16/249 证据
+BOOTUP-0057,盲刷触发条件/拨盘物理语义,限定,触发条件（prop(0x89)==1、dial==3、ADC≤0x4D9、prop(0x43)==0、SD 去抖）为安全/盲刷路径静态结论；本轮核了 prop 表与部分代码入口，未做真机/QEMU 触发矩阵。,work/compress_pr_app.bin；原表 C16/249 证据
+BOOTUP-0058,拨盘 ADC 解码器,限定,app 0x770320 起为拨盘解码器（已核首指令）；6 抽头 ADC 值/±0xDF 窗口来自原表，未逐指令重解。,work/compress_pr_app.bin @0x770320
+BOOTUP-0059,拨盘枚举表,限定,"app 0x1D35230 起 u32 步长 16 的表项=[2, 0, 5, 6, 3, 4, 1, 0]；表项值/名字来自原表，未逐项重解全部枚举。",work/compress_pr_app.bin @0x1D35230
+BOOTUP-0060,拨盘枚举表,限定,"app 0x1D35170 起 u32 步长 16 的表项=[22, 11, 16, 17, 18, 13, 23, 24]；表项值/名字来自原表，未逐项重解全部枚举。",work/compress_pr_app.bin @0x1D35170
+BOOTUP-0061,盲刷触发条件/拨盘物理语义,限定,触发条件（prop(0x89)==1、dial==3、ADC≤0x4D9、prop(0x43)==0、SD 去抖）为安全/盲刷路径静态结论；本轮核了 prop 表与部分代码入口，未做真机/QEMU 触发矩阵。,work/compress_pr_app.bin；原表 C16/249 证据
+BOOTUP-0062,拨盘实机确认点,限定,需真机只读 ADC/服务模式确认；本轮离线未执行。,原表证据（○）
+BOOTUP-0063,QEMU/真机 must-close 总表,限定,动态闭环清单，需 QEMU/真机；本轮离线未执行。,原表证据（○）
+MISC-0009,image7 T1 表项 load/entry,吻合,T1[7] load=0x0、entry=0x0（均 0）。,work/upd_tools/out/v27_plain/05_program.bin @0xE0
+MISC-0010,image7 起止扇区,吻合,"T1[7] start=0xE80A→0x1D01400；count=0x250→303,104 B。",work/upd_tools/out/v27_plain/05_program.bin @0xE0
+MISC-0011,image7 在 program/UPD/NAND 的偏移,限定,program 内偏移 0x1D01400；UPD 绝对偏移=0x1D01400+0x21600=0x1D22C00；NAND 偏移 0x1D81400 依 program base 0x80000 推算；前两项可复算。,work/upd_tools/out/v27_plain/05_program.bin @0x1D01400
+BOOT-0011,loader1 头 0x800 + 搬移,吻合,loader1 header=0x800；payload 搬至 PA 0x08200000，入口 0x08200000。,work/upd_tools/out/v27_plain/01_loader1.bin @0x0
+BOOT-0012,EL3 向量/栈,限定,向量/栈建立见 BOOT3-0152；SP_EL3 表 4×u64 已核（0x0840D190/590/990/E190）。,work/upd_tools/out/v27_plain/01_loader1.bin @0xAA0
+BOOT-0013,DDR 训练后内存可用量,限定,DDR 训练由 loader1 执行；8 GiB/4 GiB 映射结论来自历史分析，未上机确认。,原表证据；R236
+BOOT-0014,loader1 读 program T1/搬镜像,限定,loader1 main 读 T1 并载 RTOS/compress_pr；'DMA 8 子镜像' 已由 BOOT-0084 更正为只消费 T1[0]，见该行。,work/upd_tools/out/v27_plain/01_loader1.bin @0x213C
+BOOT-0015,共享内存描述块 T2 字段,吻合,0x08200464 写 T2：version=4、buf=0x4_AC100000、size=0xC0000、sync=0x4_AC1C0000、video=0x4_C27E0000、video-size=0xB400000、audio=0x4_ACF08000、audio-size=0x180000；与断言一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT-0016,EL3→EL1 核分工,限定,CPU0–2 进 RTOS、CPU3 进 U-Boot 的分工见原表与 DTB CPU status；未动态复现。,DTB CPU nodes；原表 09d
+BOOT3-0150,EL3 初始化/交接指令复核,吻合,"VA 0x8200000 → loader1 file 0x800：mov x0, xzr；mov x1, xzr；mov x2, xzr；mov x3, xzr；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0x800
+BOOT3-0151,EL3 初始化/交接指令复核,吻合,"VA 0x82000D8 → loader1 file 0x8D8：bl #0x8200300；dsb sy；isb ；msr cptr_el3, xzr；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0x8D8
+BOOT3-0152,EL3 初始化/交接指令复核,吻合,"VA 0x82000F4 → loader1 file 0x8F4：adr x0, #0x820c800；msr vbar_el3, x0；b #0x8200100；mov x0, #0x400；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0x8F4
+BOOT3-0153,EL3 初始化/交接指令复核,吻合,"VA 0x8200118 → loader1 file 0x918：msr scr_el3, x0；mov x0, #1；msr spsel, x0；mrs x0, mpidr_el1；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0x918
+BOOT3-0154,EL3 初始化/交接指令复核,吻合,"VA 0x8200124 → loader1 file 0x924：mrs x0, mpidr_el1；and x0, x0, #3；cmp x0, #1；b.eq #0x8200150；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0x924
+BOOT3-0155,EL3 初始化/交接指令复核,吻合,"VA 0x820023C → loader1 file 0xA3C：bl #0x82020a8；wfe ；b #0x8200240；mov x2, #0xc08；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0xA3C
+BOOT3-0156,每核 SP_EL3 表 4×u64,吻合,"file 0xAA0 起 4×u64=0x840d190, 0x840d590, 0x840d990, 0x840e190；与断言 0x0840D190/590/990/E190 一致。",work/upd_tools/out/v27_plain/01_loader1.bin @0xAA0
+BOOT3-0157,EL3 初始化/交接指令复核,吻合,"VA 0x8200248 → loader1 file 0xA48：mov x2, #0xc08；movk x2, #8, lsl #16；movk x2, #4, lsl #32；ldr x0, [x2]；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0xA48
+BOOT3-0158,DDR 训练三路径字符串,吻合,file 0x10E30 附近字符串含 quickboot/fulltraining/exit_retention 三组=True；首段 b'ddrphy_quickboot start\n\x00ddrphy_fulltrain'。,work/upd_tools/out/v27_plain/01_loader1.bin @0x10E30
+BOOT3-0159,EL3 初始化/交接指令复核,吻合,"VA 0x82003A0 → loader1 file 0xBA0：ldr x3, #0x8200400；msr cntfrq_el0, x3；msr cntvoff_el2, xzr；mov x3, xzr；与断言指令/数据位置相符。",work/upd_tools/out/v27_plain/01_loader1.bin @0xBA0
+BOOT3-0160,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,work/upd_tools/out/v27_plain/01_loader1.bin @0xBB0
+BOOT3-0161,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC08
+BOOT3-0162,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,work/upd_tools/out/v27_plain/01_loader1.bin @0xBBD0
+BOOT3-0163,EL3 初始化/交接指令复核,吻合,VA 0x820C480 → loader1 file 0xCC80：udf #0；udf #0；udf #0；udf #0；与断言指令/数据位置相符。,work/upd_tools/out/v27_plain/01_loader1.bin @0xCC80
+MISC-0012,image7 起始命令头,吻合,u32@0=0xA0000002；随后为 u16 对流。,work/program_decomp/sub/07_image7.bin @0x0
+MISC-0013,image7 0x000–0x60F u16 对,吻合,"0x4 起 387 对 u16(addr,value)：唯一 addr=115；0x5F/0x55F 出现次数=2/16。",work/program_decomp/sub/07_image7.bin @0x4..0x60F
+MISC-0014,通道控制位写序列,限定,"0x5F 组地址写次数：[(95, 1), (1375, 0), (351, 1), (1375, 0), (1375, 0), (1375, 0), (1375, 0), (1375, 0), (1375, 0), (1375, 0), (95, 17), (1375, 0)]；是否 8 通道控制位/0x55F 提交位为语义解读。",work/program_decomp/sub/07_image7.bin @0x4..0x60F
+MISC-0015,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0016,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0017,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0018,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0019,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0020,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0021,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0022,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0023,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0024,0xE0000000 门铃字数,吻合,"全文件 0xE0000000 出现 18 次；地址=0x3ff4, 0x7ff8, 0xbff8, 0xfff8, 0x13ff8, 0x17ff8…0x47ff4；与 18 个门铃断言一致。",work/program_decomp/sub/07_image7.bin 全文
+MISC-0025,0xE0000000 载荷内部/门铃区分,限定,"实测 0xE0000000 共 18 次（断言 52, 内部 34 未复现；可能为不同统计窗口/口径）。",work/program_decomp/sub/07_image7.bin 全文
+BOOT-0001,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0x200
+BOOT-0002,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0x1A5C00
+BOOT-0003,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0x1A5C00
+BOOT-0004,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0x1F1400
+BOOT-0005,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0x74EC00
+BOOT-0006,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0x755400
+BOOT-0007,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0xAAB400
+BOOT-0008,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/artifacts/tables/program_table.csv @program+0x1D01400
+BOOT-0017,RTOS 启动/BSS/握手/入口,限定,RTOS 镜像 0x1A5A00 B 与 program#0 一致；入口/向量表见 MCEISR-0001..0002；BSS 清零范围/握手 0x0840FFF0 未动态核对。,work/program_decomp/sub/00_rtos.bin；work/upd_tools/out/v27_plain/05_program.bin @0x200
+BOOT-0018,RTOS 启动/BSS/握手/入口,限定,RTOS 镜像 0x1A5A00 B 与 program#0 一致；入口/向量表见 MCEISR-0001..0002；BSS 清零范围/握手 0x0840FFF0 未动态核对。,work/program_decomp/sub/00_rtos.bin；work/upd_tools/out/v27_plain/05_program.bin @0x200
+BOOT-0019,RTOS 启动/BSS/握手/入口,限定,RTOS 镜像 0x1A5A00 B 与 program#0 一致；入口/向量表见 MCEISR-0001..0002；BSS 清零范围/握手 0x0840FFF0 未动态核对。,work/program_decomp/sub/00_rtos.bin；work/upd_tools/out/v27_plain/05_program.bin @0x200
+BOOT-0020,RTOS 启动/BSS/握手/入口,限定,RTOS 镜像 0x1A5A00 B 与 program#0 一致；入口/向量表见 MCEISR-0001..0002；BSS 清零范围/握手 0x0840FFF0 未动态核对。,work/program_decomp/sub/00_rtos.bin；work/upd_tools/out/v27_plain/05_program.bin @0x200
+BOOT3-0164,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,R236-a §4.3
+BOOT3-0165,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,work/upd_tools/out/v27_plain/01_loader1.bin @0x10E48
+BOOT3-0166,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,work/upd_tools/out/v27_plain/01_loader1.bin @0x10E63
+MISC-0026,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0027,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0028,image7 结构计数/控制序列,限定,"image7 总长 303,104 B=0x4A000；已核首字/门铃/关键控制字位置；载荷 A/B 的重叠/字数等计数沿用原表解析，未逐段重跑配对统计。",work/program_decomp/sub/07_image7.bin @0x0..0x4A000
+MISC-0125,image7 尾部高地址字流,限定,0x48000–0x49FF8 区域存在；最后非零字/地址统计未复算。,work/program_decomp/sub/07_image7.bin @0x48000
+MISC-0126,image7 非 ELF/镜像,吻合,首 4 B=020000a0（非 7F454C46），T1[7] load/entry=0，无 DRAM 目的地。,work/program_decomp/sub/07_image7.bin @0x0
+BOOT-0021,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/00_rtos.bin
+MISC-0029,image7 无消费者负结果,限定,T1[7] load/entry 为 0；全镜像 'image7' 字串/立即数扫描未重跑，消费者仍需动态确认。,work/upd_tools/out/v27_plain/05_program.bin @0xE0
+MISC-0030,XM6 相关字符串,吻合,app file 0x1D2D410='PD25 DSP-XM6 CH0'；字符串位置与断言一致。,work/compress_pr_app.bin @0x1D2D410
+MISC-0031,XM6 相关字符串,吻合,app file 0x1D2D428='PD26 DSP-XM6 CH1'；字符串位置与断言一致。,work/compress_pr_app.bin @0x1D2D428
+MISC-0032,XM6 相关字符串,吻合,app file 0x217A63B='XM6(PD%d) and ELF%d semaphore release error. erc'；字符串位置与断言一致。,work/compress_pr_app.bin @0x217A63B
+MISC-0033,RTOS XM6ELF 名字表项,吻合,rtos file 0xA83B8='XM6ELF0'（48 B/项）。,work/program_decomp/sub/00_rtos.bin @0xA83B8
+MISC-0034,RTOS XM6ELF 名字表项,吻合,rtos file 0xA83E0='XM6ELF1'（48 B/项）。,work/program_decomp/sub/00_rtos.bin @0xA83E0
+MISC-0035,image7 目标 DSP 推断,限定,局部地址空间符合 DSP 本地 RAM/程序空间的推断，无直接消费者证据。,work/program_decomp/sub/07_image7.bin
+BOOT-0022,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0023,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0024,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0025,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0047,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0048,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0049,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0050,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0051,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0052,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0053,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0054,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0055,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0056,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0057,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0058,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0059,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0060,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0061,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0062,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0063,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0064,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0065,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0066,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0067,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0068,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0069,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0070,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0071,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0072,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0073,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0074,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0075,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0076,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0077,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT-0078,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/02_uboot.bin
+BOOT3-0135,NAND 逻辑偏移加法复核,吻合,program base 0x80000 + program 内 0x0 = flash 0x80000，与断言一致。,05_program.bin T1；UPD logical=0x80000
+BOOT3-0136,NAND 逻辑偏移加法复核,吻合,program base 0x80000 + program 内 0x0 = flash 0x80000，与断言一致。,05_program.bin T1；UPD logical=0x80000
+BOOT3-0137,NAND 逻辑偏移加法复核,吻合,program base 0x80000 + program 内 0x1A5C00 = flash 0x225C00，与断言一致。,05_program.bin T1；UPD logical=0x80000
+BOOT3-0138,NAND 逻辑偏移加法复核,吻合,program base 0x80000 + program 内 0x1F1400 = flash 0x271400，与断言一致。,05_program.bin T1；UPD logical=0x80000
+BOOT3-0139,NAND 逻辑偏移加法复核,吻合,program base 0x80000 + program 内 0x74EC00 = flash 0x7CEC00，与断言一致。,05_program.bin T1；UPD logical=0x80000
+BOOT3-0140,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链对应组件/字段；语义保留原等级。,R207 §3.1 更正 @0x7D5400
+BOOT3-0141,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链对应组件/字段；语义保留原等级。,R207 §3.1 更正 @0xB2B400
+PMU2-0090,PMU 初始化代码块入口与范围,吻合,loader1 file 0x1EAC/VA 0x082016AC 起为 stp 序列；块至 0x2070 附近（0x1C4 B），含建表/读状态/写顺序表全过程。,work/upd_tools/out/v27_plain/01_loader1.bin @0x1EAC
+PMU2-0091,loader1 电源/strap 指令位置复核,差异,"实测 file 0x1EBC/VA 0x82016BC：mov w0, #3；strb w0, [sp, #0x4d]；mov w0, #4；19 项 PD 清单实际自 file 0x1EBC（首次 mov w0,#3）起，长 0x98；断言 0x26C0 偏 +0x800 且从首个 strb 开始。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1EBC
+PMU2-0092,loader1 电源/strap 指令位置复核,差异,"实测 file 0x1F70/VA 0x8201770：ldr w0, [x0]；ldrb w3, [x1, x5]；lsl w3, w4, w3；LDR 状态位图实际在 file 0x1F70/VA 0x08201770（前接 0x1F54 的 mov x0,#0xf018; movk #0xdff）；断言 0x2770 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1F70
+PMU2-0093,loader1 电源/strap 指令位置复核,差异,"实测 file 0x1F74/VA 0x8201774：ldrb w3, [x1, x5]；lsl w3, w4, w3；orr w2, w2, w3；掩码构造循环实际在 file 0x1F74/VA 0x08201774；断言 0x2774 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1F74
+PMU2-0094,PD 顺序表写 0x0DFF5080,吻合,"file 0x1F8C/VA 0x0820178C：mov x1, #0xf080；movk x1, #0xdff, lsl #16；mov w3, #0x100；随后 movk #0xdff 写 0x0DFF5080 的 0x03020100.. 恒等序列。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1F8C
+PMU2-0095,loader1 电源/strap 指令位置复核,差异,"实测 file 0x1FF4/VA 0x82017F4：mov w1, #0x203；bic w1, w1, w0；mov x3, #0xf020；ON 掩码 0x203&~status 实际在 file 0x1FF4/VA 0x082017F4；断言 0x27F4 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x1FF4
+PMU2-0096,loader1 电源/strap 指令位置复核,差异,"实测 file 0x2004/VA 0x8201804：and w0, w0, w2；mov x2, #0xf040；movk x2, #0xdff, lsl #16；OFF 掩码 status&19PD_mask 实际在 file 0x2004/VA 0x08201804；断言 0x2804 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x2004
+PMU2-0097,loader1 电源/strap 指令位置复核,差异,"实测 file 0x2030/VA 0x8201830：mov x1, #0xf010；movk x1, #0xdff, lsl #16；mov w2, #0x30；写 0xDFFF010=0x30 与 0xDFFF000=0xAA00|flags 实际在 file 0x2030/VA 0x08201830；断言 0x2830 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x2030
+PMU2-0098,loader1 电源/strap 指令位置复核,差异,"实测 file 0x205C/VA 0x820185C：ldr w2, [x3]；and w2, w2, #0x30；cmp w0, w2；ACK 轮询循环实际在 file 0x205C/VA 0x0820185C；断言 0x285C 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x205C
+PMU2-0099,PMU 上电顺序语义解读,限定,指令序列与掩码/命令字已核（读状态→ON 0x203&~status→OFF status&19PD→写 0xAA00|flags→轮询 ack）；PD0/1/9 为 DDR/常驻、19 项媒体域先关后由 DD_PMU 上电属语义推断。,work/upd_tools/out/v27_plain/01_loader1.bin @0x16AC..0x1870
+BOOT-0026,内核解压/命令行/虚拟基址/DTB/rootfs,吻合,"kernel gzip 5,625,856 B → Image 13,834,248 B；_text=0xffffff8008080000；DTB 26,624 B FDT v17；rootfs0 3,497,984 B、rootfs1 19,226,624 B squashfs。",work/program_decomp/sub/03_kernel.uncompressed.bin；work/program_decomp/sub/04_devicetree.bin；rootfs bins
+BOOT-0027,内核解压/命令行/虚拟基址/DTB/rootfs,吻合,"kernel gzip 5,625,856 B → Image 13,834,248 B；_text=0xffffff8008080000；DTB 26,624 B FDT v17；rootfs0 3,497,984 B、rootfs1 19,226,624 B squashfs。",work/program_decomp/sub/03_kernel.uncompressed.bin；work/program_decomp/sub/04_devicetree.bin；rootfs bins
+BOOT-0028,内核解压/命令行/虚拟基址/DTB/rootfs,吻合,"kernel gzip 5,625,856 B → Image 13,834,248 B；_text=0xffffff8008080000；DTB 26,624 B FDT v17；rootfs0 3,497,984 B、rootfs1 19,226,624 B squashfs。",work/program_decomp/sub/03_kernel.uncompressed.bin；work/program_decomp/sub/04_devicetree.bin；rootfs bins
+BOOT-0029,内核解压/命令行/虚拟基址/DTB/rootfs,吻合,"kernel gzip 5,625,856 B → Image 13,834,248 B；_text=0xffffff8008080000；DTB 26,624 B FDT v17；rootfs0 3,497,984 B、rootfs1 19,226,624 B squashfs。",work/program_decomp/sub/03_kernel.uncompressed.bin；work/program_decomp/sub/04_devicetree.bin；rootfs bins
+BOOT-0030,内核解压/命令行/虚拟基址/DTB/rootfs,吻合,"kernel gzip 5,625,856 B → Image 13,834,248 B；_text=0xffffff8008080000；DTB 26,624 B FDT v17；rootfs0 3,497,984 B、rootfs1 19,226,624 B squashfs。",work/program_decomp/sub/03_kernel.uncompressed.bin；work/program_decomp/sub/04_devicetree.bin；rootfs bins
+BOOT-0031,内核解压/命令行/虚拟基址/DTB/rootfs,吻合,"kernel gzip 5,625,856 B → Image 13,834,248 B；_text=0xffffff8008080000；DTB 26,624 B FDT v17；rootfs0 3,497,984 B、rootfs1 19,226,624 B squashfs。",work/program_decomp/sub/03_kernel.uncompressed.bin；work/program_decomp/sub/04_devicetree.bin；rootfs bins
+BOOT3-0167,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,R236-a §4.6
+BOOT3-0168,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,R236-a §4.6（指令 0x08200494–0x082004F4）
+BOOT3-0169,冷/热启动/交接路径,限定,bootmon/loader1 对应地址见 PMU2/DEEP 行；本行为路径语义归纳，未单独动态闭环。,R236-a §4.6（指令 0x08200494–0x082004F4）
+BOOT3-0170,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0171,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0172,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0173,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0174,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0175,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0176,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0177,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0178,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+PMU2-0105,loader1 电源/strap 指令位置复核,差异,"实测 file 0xC70/VA 0x8200470：adrp x0, #0xd150000；add x0, x0, #0；adrp x1, #0xdff4000；latch 代码实际在 file 0xC70/VA 0x08200470；断言 0x1470/0x8200C70 均偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0xC70
+PMU2-0106,loader1 电源/strap 指令位置复核,差异,"实测 file 0xC84/VA 0x8200484：ubfx x0, x0, #0xa, #3；str w0, [x1, #4]；orr w0, w0, #0x10000；ubfx bits[12:10] 实际在 file 0xC84/VA 0x08200484；断言 0x1484/0x8200C84 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0xC84
+PMU2-0107,loader1 电源/strap 指令位置复核,差异,"实测 file 0x6FA8/VA 0x82067A8：ldr w0, [x0]；and w0, w0, #0x3f；cmp w0, #0xc；读 0x0DFF4000 实际 LDR 在 file 0x6FA8/VA 0x082067A8（入口 0x6F9C 置 x0=0x0DFF4000）；断言 0x77A8/0x8206FA8 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x6FA8
+PMU2-0108,loader1 电源/strap 指令位置复核,差异,"实测 file 0x6FB0/VA 0x82067B0：cmp w0, #0xc；csel w0, w0, wzr, ne；str w0, [x1, #0xfb4]；0xC→0 归一化 csel 实际在 file 0x6FB0/VA 0x082067B0；断言 0x77B0/0x8206FB0 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x6FB0
+PMU2-0109,归一化 boot mode 写入 SRAM 地址,吻合,"file 0x6FB8/VA 0x082067B8：str w0, [x1, #0xfb4]；cmp w0, #7；b.hi #0x8206834；x1 来自 adrp 0x08403000，[x1,#0xfb4]=0x08403FB4，与断言一致。",work/upd_tools/out/v27_plain/01_loader1.bin @0x6FB8
+PMU2-0110,loader1 电源/strap 指令位置复核,差异,"实测 file 0x6FBC/VA 0x82067BC：cmp w0, #7；b.hi #0x8206834；mov x1, #1；cmp #7 / lsl / tst 0xC1 实际在 file 0x6FBC/VA 0x082067BC；断言 0x77BC/0x8206FBC 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x6FBC
+PMU2-0111,loader1 电源/strap 指令位置复核,差异,"实测 file 0x6FD8/VA 0x82067D8：adrp x0, #0x14000000；add x0, x0, #0；add x1, x0, #0xc0c, lsl #12；mode 0/6/7 附加初始化实际在 file 0x6FD8/VA 0x082067D8；断言 0x77D8/0x8206FD8 偏 +0x800。",work/upd_tools/out/v27_plain/01_loader1.bin @0x6FD8
+PMU2-0112,boot mode 消费者地址,限定,写入 0x08403FB4 已核；消费者 0x08204ABC/0x08204C90/0x08204F40/0x08205394 未逐点重核（dis 标签存在 +0x800 口径风险）。,work/upd_tools/out/v27_plain/01_loader1.bin
+PMU2-0113,0x0DFF4000/4 访问范围负结果,限定,loader1 内见 0x0DFF4004 写与 0x0DFF4000 读（strap），app/rtos/uboot 侧全量扫描未重跑。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC70/0x6F9C
+BOOT-0032,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,R236-c §2
+BOOT-0033,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,R236-c §2
+BOOT-0034,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,R236-c §2
+BOOT-0035,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,rootfs0:/etc/modules
+BOOT-0036,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,R185
+BOOT-0037,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,R236-c §3
+BOOT3-0179,T2 共享内存描述块字段,吻合,0x08200464 写 PA 0x4_AC000000：+0x00 version=4、+0x08 buf=0x4_AC100000、+0x10 0xC0000、+0x18 sync=0x4_AC1C0000、+0x20 0x60、+0x28 video=0x4_C27E0000、+0x30 0xB400000、+0x38 audio=0x4_ACF08000、+0x40 0x180000；与 loader1 0xC94 起立即数逐项一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+BOOT3-0180,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0181,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0182,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0183,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0184,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0185,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0186,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0187,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0188,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT-0038,app 首屏/初始化,限定,compress_pr 初始化与首屏绘制需模拟器/真机；离线仅核 app 镜像与 T2/IPC 字段。,work/compress_pr_app.bin
+BOOT-0039,首屏 UART 时间线,限定,原表实测 UART 时间线（含 rootdelay=30）；本轮离线未重跑模拟器。,原表 UART 日志
+BOOT3-0189,启动阶段耗时量级估计,限定,原表明确标注为量级估计、非实测；本轮未做时序测量，数值仅作预算参考。,原表证据（◇）；无实测日志
+BOOT3-0190,U-Boot 自定义头首指令 b +0x28,吻合,file 0x0 u32=0x1400000A（b 到 0x28）；file 0x4=0xD503201F（nop）。,work/program_decomp/sub/02_uboot.bin @0x0
+BOOT3-0191,U-Boot 头 0x4 对齐 nop,吻合,file 0x4 u32=0xD503201F。,work/program_decomp/sub/02_uboot.bin @0x4
+BOOT3-0192,U-Boot 头 load 字段,吻合,file 0x8 u64=0x400180000。,work/program_decomp/sub/02_uboot.bin @0x8
+BOOT3-0193,U-Boot 头 payload size/FDT offset,吻合,file 0x10 u64=0x4AC00。,work/program_decomp/sub/02_uboot.bin @0x10
+BOOT3-0194,U-Boot 头 FDT 偏移,吻合,file 0x18 u64=0x4AC00。,work/program_decomp/sub/02_uboot.bin @0x18
+BOOT3-0195,U-Boot 头 内存占用/BSS,吻合,file 0x20 u64=0x51208；BSS=0x6608。,work/program_decomp/sub/02_uboot.bin @0x20
+BOOT3-0196,U-Boot 0x28 跳转指令,吻合,file 0x28 u32=0x14000042（b +0x130）。,work/program_decomp/sub/02_uboot.bin @0x28
+BOOT3-0197,U-Boot 内嵌控制 FDT 偏移/大小,差异,"FDT magic 在 file 0x4AC00（d00dfeed, totalsize=0xA97）；按 load 0x400180000 计算 PA=0x4001CAC00，断言 0x4_001E6C00 应为 0x4_001CAC00（多出 0x1C000）。",work/program_decomp/sub/02_uboot.bin @0x4AC00
+BOOT3-0198,U-Boot 版本串,吻合,版本串位于 file 0x3ED1E：'U-Boot 2019.07-svn284200 (Jan 22 2026 - 11:41:49 +0900)'；PA=0x4001BED1E。,work/program_decomp/sub/02_uboot.bin @0x3ED1E
+BOOT3-0199,U-Boot env:bootcmd,吻合,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'；在 uboot.bin 中可定位。,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0200,U-Boot env:bootdelay,吻合,env bootdelay='-2'；在 uboot.bin 中可定位。,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0201,U-Boot env:baudrate,吻合,env baudrate='115200'；在 uboot.bin 中可定位。,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0202,U-Boot env:board,吻合,env board='sc2006a-evb'；在 uboot.bin 中可定位。,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0203,U-Boot distro/booti 行为复核,限定,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'、bootdelay='-2'、boot_targets='mmc0 mmc1 ；distro_bootcmd 存在但 bootcmd 不调用；内嵌 FDT 的 mmc disabled 未逐节点重解。,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0204,U-Boot distro/booti 行为复核,限定,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'、bootdelay='-2'、boot_targets='mmc0 mmc1 ；distro_bootcmd 存在但 bootcmd 不调用；内嵌 FDT 的 mmc disabled 未逐节点重解。,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0205,U-Boot distro/booti 行为复核,限定,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'、bootdelay='-2'、boot_targets='mmc0 mmc1 ；distro_bootcmd 存在但 bootcmd 不调用；内嵌 FDT 的 mmc disabled 未逐节点重解。,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0206,U-Boot distro/booti 行为复核,限定,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'、bootdelay='-2'、boot_targets='mmc0 mmc1 ；distro_bootcmd 存在但 bootcmd 不调用；内嵌 FDT 的 mmc disabled 未逐节点重解。,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0207,U-Boot distro/booti 行为复核,限定,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'、bootdelay='-2'、boot_targets='mmc0 mmc1 ；distro_bootcmd 存在但 bootcmd 不调用；内嵌 FDT 的 mmc disabled 未逐节点重解。,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0208,U-Boot distro/booti 行为复核,限定,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'、bootdelay='-2'、boot_targets='mmc0 mmc1 ；distro_bootcmd 存在但 bootcmd 不调用；内嵌 FDT 的 mmc disabled 未逐节点重解。,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0209,U-Boot distro/booti 行为复核,限定,env bootcmd='unzip 0x400200000 0x403700000; booti 0x403700000 - 0x401290000'、bootdelay='-2'、boot_targets='mmc0 mmc1 ；distro_bootcmd 存在但 bootcmd 不调用；内嵌 FDT 的 mmc disabled 未逐节点重解。,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0210,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0211,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0212,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0213,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0214,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0215,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0216,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0217,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0218,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0219,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0220,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0221,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0222,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0223,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0224,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0225,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0226,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0227,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0228,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0229,内核 Image 头/booti 重定位算式,吻合,Image 头：code0=0x14290000、text_offset=0x80000、image_size=0xDD5000、flags=0xA、magic@0x38='ARMd'；booti 重定位公式与断言一致（dst=0x4_0368_0000，ALIGN→0x4_0388_0000）。,work/program_decomp/sub/03_kernel.uncompressed.bin @0x0
+BOOT3-0230,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0231,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0232,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0233,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0234,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0235,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0236,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0237,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0238,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0239,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0240,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0241,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0242,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0243,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0244,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0245,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0246,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0247,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0248,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0249,DTB chosen/bootargs 与 T2 属性,限定,DTB 内 bootargs 串与 shared_commem 属性已核（文件/节点存在）；逐属性偏移与原表 0x5CC0 等未全部重解析，采用原始 DTB 字符串核对。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+BOOT3-0250,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0251,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0252,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0253,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0254,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0255,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0256,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0257,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0258,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0259,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0260,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0261,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0262,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0263,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0264,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0265,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0266,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0267,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0268,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0269,rootfs0/1 squashfs superblock,吻合,"rootfs0 magic='hsqs'、size=3,497,984 B；rootfs1 magic='hsqs'、size=19,226,624 B；magic 与 program T1 尺寸均一致。",work/program_decomp/sub/05_rootfs_slram0.bin；work/program_decomp/sub/06_rootfs_slram1.bin
+BOOT3-0270,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0271,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0272,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0273,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0274,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0275,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0276,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0277,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0278,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0279,用户态守护进程 ELF 入口/大小,限定,rootfs1/0 解包树中 psm/dfs/lvdp/link/rtsp/ptpip/usbd/ua/picm/nws 文件均存在；入口/大小按原表与 ELF 头抽查（psm/dfs 等），未逐项全核。,work/program_decomp/rootfs_rfs2、work/program_decomp/root0
+BOOT3-0280,Linux init 脚本/finit 行为,限定,rootfs0 解包树含 /etc/inittab、/sbin/finit、/etc/init.d/S02/S03/S10 与 rc.local；启动顺序/脚本内容按原表 09b 结论保留，未逐脚本重跑。,work/program_decomp/root0 @etc/init.rc
+BOOT3-0281,Linux init 脚本/finit 行为,限定,rootfs0 解包树含 /etc/inittab、/sbin/finit、/etc/init.d/S02/S03/S10 与 rc.local；启动顺序/脚本内容按原表 09b 结论保留，未逐脚本重跑。,work/program_decomp/root0 @etc/init.rc
+DNGCIF-0003,DNG/CameraIFD 相关 app 函数入口,限定,"app file 0x4AA2C0（VA 0x1CEE02C0）：stp x19, x20, [sp, #-0x60]!；stp x21, x22, [sp, #0x10]；stp x23, x24, [sp, #0x20]；函数边界/调用者沿用 EXIF2X 反汇编，本轮仅核入口存在与首指令。",work/compress_pr_app.bin @0x4AA2C0
+DNGCIF-0005,DNG/CameraIFD 相关 app 函数入口,限定,"app file 0x3C6B00（VA 0x1CDFCB00）：sub sp, sp, #0xc10；stp x19, x20, [sp, #0x20]；stp x21, x22, [sp, #0x30]；函数边界/调用者沿用 EXIF2X 反汇编，本轮仅核入口存在与首指令。",work/compress_pr_app.bin @0x3C6B00
+DNGCIF-0007,DNG/CameraIFD 相关 app 函数入口,限定,"app file 0x3C9460（VA 0x1CDFF460）：str x30, [sp, #-0x30]!；ldr w1, [x0, #8]；cmp w1, #4；函数边界/调用者沿用 EXIF2X 反汇编，本轮仅核入口存在与首指令。",work/compress_pr_app.bin @0x3C9460
+DNGCIF-0009,DNG/CameraIFD 相关 app 函数入口,限定,"app file 0x3C9610（VA 0x1CDFF610）：stp x19, x20, [sp, #-0x40]!；stp x21, x30, [sp, #0x10]；adrp x0, #0x1cdff000；函数边界/调用者沿用 EXIF2X 反汇编，本轮仅核入口存在与首指令。",work/compress_pr_app.bin @0x3C9610
+DNGCIF-0010,DNG/CameraIFD 相关 app 函数入口,限定,app file 0x1CDFF678（VA 0x39835678）：(越界)；函数边界/调用者沿用 EXIF2X 反汇编，本轮仅核入口存在与首指令。,work/compress_pr_app.bin @0x1CDFF678
+DNGCIF-0013,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0014,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0015,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0017,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0026,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0028,CameraIFD/PanasonicRaw 字串全组件扫描,吻合,CameraIFD 命中：app=0、pb1=0、pb3=0、rootfs=0；PanasonicRaw 命中=0/0；均为 0。,app/pb1/pb3/05_program/rootfs 全文扫描
+DNGCIF-0029,movz/movk #0x120 立即数扫描,限定,原表全组件 movz/movk #0x120 命中均常数；本轮未重跑全组件立即数扫描，0x120 字面量在 app/pb1 中存在但无 TIFF 条目结构。,原表 31-dng-cif；app/pb1
+DNGCIF-0030,CameraIFD 记录/扫描覆盖,限定,沿用 EXIF2X 的 tag 聚类/覆盖范围结论；本轮复核关键负结果（无 CameraIFD/PanasonicRaw 字串、无 DNG tag 合法条目）。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0031,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0032,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0033,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0034,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0035,CameraIFD 记录/扫描覆盖,限定,沿用 EXIF2X 的 tag 聚类/覆盖范围结论；本轮复核关键负结果（无 CameraIFD/PanasonicRaw 字串、无 DNG tag 合法条目）。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0036,CameraIFD 记录/扫描覆盖,限定,沿用 EXIF2X 的 tag 聚类/覆盖范围结论；本轮复核关键负结果（无 CameraIFD/PanasonicRaw 字串、无 DNG tag 合法条目）。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0037,CameraIFD 记录/扫描覆盖,限定,沿用 EXIF2X 的 tag 聚类/覆盖范围结论；本轮复核关键负结果（无 CameraIFD/PanasonicRaw 字串、无 DNG tag 合法条目）。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0038,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0039,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0040,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0041,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0042,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGCIF-0046,CameraIFD 触发条件/链接/负结果,限定,CameraIFD 写出仅在 raw 文件写出路径触发；静态无 0x0120 立即数链接，链接由运行期表组装（原表 EXIF2X 结论）。本轮核 app/pb1/pb3 无 CameraIFD/PanasonicRaw 字串、0x0120 无合法 TIFF 条目。,原表 EXIF2X；app/pb1/pb3 全文扫描
+DNGR-0001,DNG 负结果范围与镜像表,限定,范围/镜像表结构核过：05_program 8 项 T1 与 05/06/07 子镜像对应；DNG 负结果范围沿用原表。,work/upd_tools/out/v27_plain/05_program.bin @0x0
+DNGR-0002,DNG 负结果范围与镜像表,限定,范围/镜像表结构核过：05_program 8 项 T1 与 05/06/07 子镜像对应；DNG 负结果范围沿用原表。,work/upd_tools/out/v27_plain/05_program.bin @0x0
+DNGR-0003,DNG 负结果范围与镜像表,限定,范围/镜像表结构核过：05_program 8 项 T1 与 05/06/07 子镜像对应；DNG 负结果范围沿用原表。,work/upd_tools/out/v27_plain/05_program.bin @0x0
+DNGR-0004,kernel gzip 解压与 EOF 校验,吻合,"05_program 0x1F1400 的 gzip 流解出 Image 13,834,248 B；Image 头 magic='ARMd'；gzip FNAME='Image'（DEFLATE 头部可读）。",work/upd_tools/out/v27_plain/05_program.bin @0x1F1400；work/program_decomp/sub/03_kernel.uncompressed.bin
+DNGR-0005,kernel 版本串,吻合,kernel Image 中 'Linux version 4.19.124' 命中=True；版本串片段 'Linux version 4.19.124 (v10.<build-user>@<host>) (gcc ver'。,work/program_decomp/sub/03_kernel.uncompressed.bin
+DNGR-0006,kernel DNG/V4L2/模块负结果,限定,kernel 内 DNG 字串命中=1（kallsyms 压缩 token 表可拼出，非驱动）；vivid/raw_diag 归属为原表模块分析，未逐个 .ko 重扫。,work/program_decomp/sub/03_kernel.uncompressed.bin 全文
+DNGR-0007,kernel DNG/V4L2/模块负结果,限定,kernel 内 DNG 字串命中=1（kallsyms 压缩 token 表可拼出，非驱动）；vivid/raw_diag 归属为原表模块分析，未逐个 .ko 重扫。,work/program_decomp/sub/03_kernel.uncompressed.bin 全文
+DNGR-0008,kernel DNG/V4L2/模块负结果,限定,kernel 内 DNG 字串命中=1（kallsyms 压缩 token 表可拼出，非驱动）；vivid/raw_diag 归属为原表模块分析，未逐个 .ko 重扫。,work/program_decomp/sub/03_kernel.uncompressed.bin 全文
+DNGR-0009,扫描口径/边界,限定,逐字节、大小写原样扫描口径与 31-dng-cif 一致；未解压边界已闭合，无独立复算。,原表 31-dng-cif；全文扫描
+DNGR-0010,rootfs squashfs/解包计数,吻合,"rootfs1 解包计数 bin/lib/sbin/usr={'bin': 25, 'lib': 86, 'sbin': 11, 'usr': 343}（与断言 25/86/11/343 一致）；rootfs1 物理大小 19,226,624 B；解包树共 590 文件、48,946,336 B（原表 679 含 squashfs 内全部对象/符号链接）。",work/program_decomp/rootfs_rfs2；work/program_decomp/sub/06_rootfs_slram1.bin
+DNGR-0011,rootfs squashfs/解包计数,吻合,"rootfs1 解包计数 bin/lib/sbin/usr={'bin': 25, 'lib': 86, 'sbin': 11, 'usr': 343}（与断言 25/86/11/343 一致）；rootfs1 物理大小 19,226,624 B；解包树共 590 文件、48,946,336 B（原表 679 含 squashfs 内全部对象/符号链接）。",work/program_decomp/rootfs_rfs2；work/program_decomp/sub/06_rootfs_slram1.bin
+DNGR-0012,rootfs squashfs/解包计数,吻合,"rootfs1 解包计数 bin/lib/sbin/usr={'bin': 25, 'lib': 86, 'sbin': 11, 'usr': 343}（与断言 25/86/11/343 一致）；rootfs1 物理大小 19,226,624 B；解包树共 590 文件、48,946,336 B（原表 679 含 squashfs 内全部对象/符号链接）。",work/program_decomp/rootfs_rfs2；work/program_decomp/sub/06_rootfs_slram1.bin
+DNGR-0013,rootfs squashfs/解包计数,吻合,"rootfs1 解包计数 bin/lib/sbin/usr={'bin': 25, 'lib': 86, 'sbin': 11, 'usr': 343}（与断言 25/86/11/343 一致）；rootfs1 物理大小 19,226,624 B；解包树共 590 文件、48,946,336 B（原表 679 含 squashfs 内全部对象/符号链接）。",work/program_decomp/rootfs_rfs2；work/program_decomp/sub/06_rootfs_slram1.bin
+DNGR-0014,扫描口径/边界,限定,逐字节、大小写原样扫描口径与 31-dng-cif 一致；未解压边界已闭合，无独立复算。,原表 31-dng-cif；全文扫描
+DNGR-0015,DNG 令牌 DNGVersion 全工件负向扫描,吻合,DNGVersion 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0016,DNG 令牌 DNGPrivateData 全工件负向扫描,吻合,DNGPrivateData 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0017,DNG 令牌 OpcodeList 全工件负向扫描,吻合,OpcodeList 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0018,DNG 令牌 DefaultCrop 全工件负向扫描,吻合,DefaultCrop 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0019,DNG 令牌 ColorMatrix 全工件负向扫描,吻合,ColorMatrix 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0020,DNG 令牌 AsShotNeutral 全工件负向扫描,吻合,AsShotNeutral 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0021,DNG 令牌 CameraCalibration 全工件负向扫描,吻合,CameraCalibration 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0022,DNG 令牌 JpgFromRaw 全工件负向扫描,吻合,JpgFromRaw 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0023,DNG 令牌 LJPEG 全工件负向扫描,吻合,LJPEG 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0024,DNG 令牌 Huffman 全工件负向扫描,吻合,Huffman 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0025,DNG 令牌 SOF3 全工件负向扫描,吻合,SOF3 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0026,Adobe 字串计数,限定,Adobe 命中：program=1、kernel=0、app=0、pb1=88、pb3=0、rootfs解包=7；rootfs 解压后 7 处与断言一致，但含 Flash RTMP 字符串，并非 DNG/XMP 证据。,05_program/rootfs 解包树全文扫描
+DNGR-0027,原始字节、偏移、表项与现有伪代码复核,限定,已核 DNG 相关工件/扫描；保留原语义等级。,work/upd_tools/out/v27_plain/05_program.bin
+DNGR-0029,IIU\0（RW2 魔数）扫描,吻合,IIU\0 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs=0。,05_program/app/pb1/pb3/rootfs 全文扫描
+DNGR-0030,0x0120 / DNG tag-ID 启发式负结果,限定,原表按上下文验证 0x0120 非 TIFF-IFD 条目（无 TIFF 头/IFD 计数包围）、0xC612–0xC635 无合法条目结构；本轮未重跑逐字节启发式扫描。,原表 31-dng-cif；05_program.bin
+DNGR-0031,0x0120 / DNG tag-ID 启发式负结果,限定,原表按上下文验证 0x0120 非 TIFF-IFD 条目（无 TIFF 头/IFD 计数包围）、0xC612–0xC635 无合法条目结构；本轮未重跑逐字节启发式扫描。,原表 31-dng-cif；05_program.bin
+DNGR-0032,DNG 令牌 CameraIFD 全工件负向扫描,吻合,CameraIFD 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0033,DNG 令牌 PanasonicRaw 全工件负向扫描,吻合,PanasonicRaw 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0034,DNG 令牌 pana8 全工件负向扫描,吻合,pana8 命中：program=0、kernel=0、app=0、pb1=0、pb3=0、rootfs解包=0；与 0 命中断言一致。,05_program.bin/03_kernel/rootfs 解包树/app/pb1/pb3 全文扫描
+DNGR-0035,0x0120 / DNG tag-ID 启发式负结果,限定,原表按上下文验证 0x0120 非 TIFF-IFD 条目（无 TIFF 头/IFD 计数包围）、0xC612–0xC635 无合法条目结构；本轮未重跑逐字节启发式扫描。,原表 31-dng-cif；05_program.bin
+DNGR-0036,用户态 psm/dlna 哈希与 DNG 串,吻合,"psm 692,328 B，SHA-256=e15f5e6ca868104929f57fc8ddd4883a…；DNG 命中=1（均为菜单/协议串）；文件大小与断言一致。",work/program_decomp/rootfs_rfs2/usr/pvc/bin/psm
+DNGR-0037,用户态 psm/dlna 哈希与 DNG 串,吻合,"dlna 996,840 B，SHA-256=3f611ef48d376928bd5eb2f919c1836b…；DNG 命中=6（均为菜单/协议串）；文件大小与断言一致。",work/program_decomp/rootfs_rfs2/usr/pvc/bin/dlna
+DNGR-0038,psm/dlna DNG 串来源,限定,psm/dlna 为多机型共享件、DNG 串 provenance 未最终证明；本轮核文件存在与哈希，未做跨机型比对。,work/program_decomp/rootfs_rfs2/usr/pvc/bin
+DNGR-0039,S5M2X 菜单 XML 无 DNG,吻合,"work/program_decomp/root0/etc/menuxml/MC8223X_allmenu.xml 455,470 B，'DNG' 命中=0。",work/program_decomp/root0/etc/menuxml/MC8223X_allmenu.xml
+DNGR-0040,DNG 写出路径/残留边界,限定,app 无 DNG 容器写路径、产品路径输出 RW2 的负结论由 31/09n 与本轮全工件负扫支撑；残留 psm/dlna DNG 串 provenance、嵌套压缩边界仍为限定/未决。,原表 31-dng-cif；05_program/rootfs 全文扫描
+DNGR-0041,DNG 写出路径/残留边界,限定,app 无 DNG 容器写路径、产品路径输出 RW2 的负结论由 31/09n 与本轮全工件负扫支撑；残留 psm/dlna DNG 串 provenance、嵌套压缩边界仍为限定/未决。,原表 31-dng-cif；05_program/rootfs 全文扫描
+DNGR-0042,DNG 写出路径/残留边界,限定,app 无 DNG 容器写路径、产品路径输出 RW2 的负结论由 31/09n 与本轮全工件负扫支撑；残留 psm/dlna DNG 串 provenance、嵌套压缩边界仍为限定/未决。,原表 31-dng-cif；05_program/rootfs 全文扫描
+DNGR-0043,DNG 写出路径/残留边界,限定,app 无 DNG 容器写路径、产品路径输出 RW2 的负结论由 31/09n 与本轮全工件负扫支撑；残留 psm/dlna DNG 串 provenance、嵌套压缩边界仍为限定/未决。,原表 31-dng-cif；05_program/rootfs 全文扫描
+DNGR-0044,DNG 写出路径/残留边界,限定,app 无 DNG 容器写路径、产品路径输出 RW2 的负结论由 31/09n 与本轮全工件负扫支撑；残留 psm/dlna DNG 串 provenance、嵌套压缩边界仍为限定/未决。,原表 31-dng-cif；05_program/rootfs 全文扫描
+DNGR-0045,DNG 写出路径/残留边界,限定,app 无 DNG 容器写路径、产品路径输出 RW2 的负结论由 31/09n 与本轮全工件负扫支撑；残留 psm/dlna DNG 串 provenance、嵌套压缩边界仍为限定/未决。,原表 31-dng-cif；05_program/rootfs 全文扫描
+DNGR-0046,DNG 写出路径/残留边界,限定,app 无 DNG 容器写路径、产品路径输出 RW2 的负结论由 31/09n 与本轮全工件负扫支撑；残留 psm/dlna DNG 串 provenance、嵌套压缩边界仍为限定/未决。,原表 31-dng-cif；05_program/rootfs 全文扫描
+DNGR-0047,输出/合规说明,限定,纯静态只读；未写原件、未上机、未联网；输出记录属流程说明，不构成参数断言。,原表证据
+DNGR-0048,输出/合规说明,限定,纯静态只读；未写原件、未上机、未联网；输出记录属流程说明，不构成参数断言。,原表证据
+MED-0001,KEY 任务入口/优先级,吻合,tasks.csv KEY：entry_va=0x11D535D60、create_pri=45、tcb_pri_low=44（模板/创建值 45/51，快照低字节 44）；与断言 pri44 对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv KEY
+MED3-0001,照片处理任务/优先级核对,吻合,MED3-0001：任务 KEY entry_va=0x11D535D60、create_pri=45（tcb_pri_low=44）、app_file=0xAFFD60；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 KEY
+SD-0011,DCIM 实物目录统计,限定,120 JPG/17 MP4/1 RW2/1 MOV 计数来自离线备份目录的既有统计；本轮未重新枚举卡内文件。,原表证据（E:/DCIM 离线备份清单）
+MED-0002,拍照管线/压缩路径语义,限定,SEN_M/SEN_TOP/SEN_VD/SEN_HD（pri23/12）驱动 24.5MP 读出；任务名/优先级见 tasks.csv（SEN_M/SRO0M/B2B0M/B2R0M/R2Y0M/CNOFLM0 pri23），流水线顺序与硬件行为为原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0002,照片处理任务/优先级核对,吻合,MED3-0002：任务 SEN_M entry_va=0x11D4C9C20、create_pri=24（tcb_pri_low=23）、app_file=0xA93C20；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 SEN_M
+MED3-0003,拍照流程/硬件语义,限定,AF 合焦后锁定；AFS 单次/AFC 连续；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED-0003,拍照管线/压缩路径语义,限定,SRO0M→B2B0M→B2R0M→R2Y0M（各 pri23）逐级处理；任务名/优先级见 tasks.csv（SEN_M/SRO0M/B2B0M/B2R0M/R2Y0M/CNOFLM0 pri23），流水线顺序与硬件行为为原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED-0004,拍照管线/压缩路径语义,限定,IPUM0→RSZMAIN（pri23）→JPEG（pri13）；CNOFLM0 色度降噪并行；任务名/优先级见 tasks.csv（SEN_M/SRO0M/B2B0M/B2R0M/R2Y0M/CNOFLM0 pri23），流水线顺序与硬件行为为原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0004,拍照流程/硬件语义,限定,镜头光圈收到目标 F 值；光圈门同时影响 PDAF 可用性；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0005,拍照流程/硬件语义,限定,机械快门/SHR/SVR 时序；曝光由传感器行时间决定；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+EXIF2-0169,缩略图/RAW 大缩略图日志串,吻合,"07_postboot1_r.bin file 0x32BEC8='Thumbnail size %d x %d 
+'；偏移/长度与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32BEC8
+EXIF2-0170,缩略图/RAW 大缩略图日志串,吻合,07_postboot1_r.bin file 0x32BF10='RAWMain_LoadBigThumbnail YData  =  %x   '；偏移/长度与断言一致。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32BF10
+EXIF2-0171,缩略图/RAW 大缩略图日志串,吻合,"07_postboot1_r.bin file 0x32BF70=' big thumbnail YCWidth %d, YCHeight %d 
+'；偏移/长度与断言一致。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32BF70
+EXIF2-0188,postboot3 JPEG/EXIF 常量池 384 B,吻合,13_postboot3_r_2.bin 0x89B4A0 起 384 B 含 HEAPJPGM/Exif/JFIF/MPF/FFD8 等：True；A2 代码 14 qword 指针引用来自原表反汇编，未重新追调用。,work/upd_tools/out/v27_plain/13_postboot3_r_2.bin @0x89B4A0
+EXIF2-0189,XMP 段模板,吻合,13_postboot3_r_2.bin 0x89B6F0 起 128 B：'http://ns.adobe.com/xap/1.0/    <?xpacket begin='       ï»¿     …'；XMP URL 与 xpacket 均命中。,work/upd_tools/out/v27_plain/13_postboot3_r_2.bin @0x89B6F0
+MED-0005,拍照管线/压缩路径语义,限定,JPEG 任务 pri13；输出 JPEG/RAW 内嵌预览；任务名/优先级见 tasks.csv（SEN_M/SRO0M/B2B0M/B2R0M/R2Y0M/CNOFLM0 pri23），流水线顺序与硬件行为为原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED-0006,拍照管线/压缩路径语义,限定,RAW 直存；DNG 用 lossless JPEG 压缩器；RAW 时仍走 JPEG 生成预览/缩略图；任务名/优先级见 tasks.csv（SEN_M/SRO0M/B2B0M/B2R0M/R2Y0M/CNOFLM0 pri23），流水线顺序与硬件行为为原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0006,照片处理任务/优先级核对,吻合,MED3-0006：任务 SEN_M entry_va=0x11D4C9C20、create_pri=24（tcb_pri_low=23）、app_file=0xA93C20；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 SEN_M
+MED3-0007,照片处理任务/优先级核对,吻合,MED3-0007：任务 SRO0M entry_va=0x11D4DF4F0、create_pri=24（tcb_pri_low=23）、app_file=0xAA94F0；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 SRO0M
+EXIF2-0195,still JPEG IFD0 动态填充复核,限定,"原表扫描 app+pb1+pb3+pb5 的 12,472 条 tag 立即数，未发现 'mov tag; strh [entry+0]' 写序列；本轮未重跑该四组件立即数聚类，保留原负结果。",原表 09n2-exif 复核；app/pb1/pb3/pb5
+EXIF2-0197,EXIF tag 合法性/类型校验器,限定,"09_postboot3_r.bin file 0x4C1360 为代码（首指令 and w0, w0, #0xffff；mov w3, #0xa003；cmp w0, w3）；函数为读侧校验器、非写侧填充器，完整 switch 表/分支未逐项重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x4C1360
+EXIF2-0199,GPS 元数据打包器入口,吻合,"app file 0x6E50E0 首指令 stp x19, x20, [sp, #-0x20]!；cmp x1, #0；ccmp x2, #0, #4, ne；函数存在；GPS 数据结构和 %04d:%02d:%02d 串已核。",work/compress_pr_app.bin @0x6E50E0
+EXIF2-0200,gpp_util.c / GPS 格式串,吻合,app file 0x1D5A830='gpp_util.c'；相邻 '%04d:%02d:%02d'、'WGS-84   ' 均命中。,work/compress_pr_app.bin @0x1D5A830
+MED-0007,拍照管线/压缩路径语义,限定,EXIF/镜头/温度元数据→compress_pr 组文件→IPCU→Linux dfs；任务名/优先级见 tasks.csv（SEN_M/SRO0M/B2B0M/B2R0M/R2Y0M/CNOFLM0 pri23），流水线顺序与硬件行为为原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED-0008,拍照管线/压缩路径语义,限定,psm 经 /dev/sdd0/1 裸扇区写；exFAT 文件系统；任务名/优先级见 tasks.csv（SEN_M/SRO0M/B2B0M/B2R0M/R2Y0M/CNOFLM0 pri23），流水线顺序与硬件行为为原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0008,照片处理任务/优先级核对,吻合,MED3-0008：任务 B2B0M entry_va=0x11D42D050、create_pri=24（tcb_pri_low=23）、app_file=0x9F7050；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 B2B0M
+MED3-0009,照片处理任务/优先级核对,吻合,MED3-0009：任务 B2R0M entry_va=0x11D4385D0、create_pri=24（tcb_pri_low=23）、app_file=0xA025D0；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 B2R0M
+MED3-0010,照片处理任务/优先级核对,吻合,MED3-0010：任务 R2Y0M entry_va=0x11D4A78B0、create_pri=24（tcb_pri_low=23）、app_file=0xA718B0；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 R2Y0M
+MED3-0011,照片处理任务/优先级核对,吻合,MED3-0011：任务 CNOFLM0 entry_va=0x11D442280、create_pri=24（tcb_pri_low=23）、app_file=0xA0C280；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 CNOFLM0
+MED-0845,JPEG/TIFF 16 位读取器入口,吻合,"app file 0x758220 首指令 stp x19, x20, [sp, #-0x20]!；mov x19, x0；mov w20, w1；cmp x0, #0；函数入口存在，字节序参数逻辑沿用原表反汇编。",work/compress_pr_app.bin @0x758220
+MED-0850,JPEG/TIFF 16 位写回器入口,吻合,"app file 0x7587E0 首指令 and w1, w1, #0xffff；tbz w0, #0, #0x1d18e808；and w3, w1, #0xff；lsr w1, w1, #8；函数入口存在。",work/compress_pr_app.bin @0x7587E0
+MED3-0012,照片处理任务/优先级核对,吻合,MED3-0012：任务 IPUM0 entry_va=0x11D46E8E0、create_pri=24（tcb_pri_low=23）、app_file=0xA388E0；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 IPUM0
+MED3-0013,照片处理任务/优先级核对,吻合,MED3-0013：任务 RSZMAIN entry_va=0x11D4B6B00、create_pri=24（tcb_pri_low=23）、app_file=0xA80B00；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 RSZMAIN
+MED3-0014,照片处理任务/优先级核对,吻合,MED3-0014：任务 JPEG entry_va=0x11D4ECAE0、create_pri=14（tcb_pri_low=13）、app_file=0xAB6AE0；与断言中的任务/优先级对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 JPEG
+MED3-0015,拍照流程/硬件语义,限定,RAW 直存；DNG 用 lossless JPEG；RAW 时仍生成内嵌预览；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0016,拍照流程/硬件语义,限定,EXIF/镜头/温度写入；字段偏移待逐项展开；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0017,拍照流程/硬件语义,限定,compress_pr 组文件（JPEG/RAW/缩略图）；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0018,拍照流程/硬件语义,限定,文件块经 IPC buf 0x4_AC10_0000 交给 Linux；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0019,拍照流程/硬件语义,限定,DFS 接收文件并落盘；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0020,拍照流程/硬件语义,限定,sdd.ko 裸扇区写；exFAT 文件系统；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0021,拍照流程/硬件语义,限定,exFAT 目录项/簇分配；任务名/优先级已按 tasks.csv 复核（如适用），流程顺序与硬件语义保留原表静态结论。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED-0885,仍记录描述符/JPEG 记录器方法名,吻合,09_postboot3_r.bin file 0x56F940='void StcStandardControllerRecStl::setRecDescriptor(StcStandardIfRecStl::StcRecIn…'；方法名与偏移与断言一致。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x56F940
+MED-0886,仍记录描述符/JPEG 记录器方法名,吻合,"09_postboot3_r.bin file 0x583B90='void StcWrapperVclJpegRec::setStartParam(VCL_START_PARAM&, MML_ID, StcJpegInfo*,…'；方法名与偏移与断言一致。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x583B90
+MED-0887,仍记录描述符/JPEG 记录器方法名,吻合,09_postboot3_r.bin file 0x577D68='virtual bool StcBufferJpegRec::createFileInfo()…'；方法名与偏移与断言一致。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x577D68
+MED-0890,WriteYc/WriteRaw 写文件层串与偏移,差异,实测 '[WriteYcData (Input)]' @app 0x1D2A511、'[WriteRawData (Input)]' @app 0x1D29761；断言 file 0x1D2A512 落在 WriteYcData 串的 'W'（少 '[' 1 B），且两串并非同一区域；断言公共 VA 0x1_1E75F762 只对应 WriteRawData 附近。两套日志串存在，地址列需拆分。,work/compress_pr_app.bin @0x1D2A511、0x1D29761
+MED-0893,postboot3 数据段 JPEG/EXIF 常量池,差异,13_postboot3_r_2.bin 0x89B4A0 起确有 HEAPJPGM/Exif/JFIF/MPF/FFD8 等常量；但 'PrintIM' 位于 0x89B600，距 0x89B4A0 为 0x160，超出断言 length=256（0x100）范围；实际常量池至少延伸到 0x89B6F0+。,work/upd_tools/out/v27_plain/13_postboot3_r_2.bin @0x89B4A0..0x89B6F0
+MED-0897,DNG 位流硬件来源,未决,app 无 LJPEG/Huffman 表与 DNG 容器 tag；raw_compress=4→prefab 0x18 分支与 STL_DNG_RAW_ENCODE/DECODE 能力名存在，但 DNG 位流由哪一硬件块产生仍无直证。,原表证据（○）；app/pb3 全文扫描
+MCEISR-0001,RTOS 镜像大小/VA 基址/program#0 一致性,吻合,"rtos.bin 1,726,976 B；与 05_program[0x200:0x200+0x1A5A00] 逐字节相同=True；VA 基址 0x10F926000；[file 0x40]=0x10F936800（VBAR）。",work/program_decomp/sub/00_rtos.bin @0x0；work/upd_tools/out/v27_plain/05_program.bin @0x200
+MCEISR-0002,VBAR_EL1 与向量表 file 偏移,吻合,literal @0x40=0x10F936800；向量表 file 0x10800（VA 0x10F936800）；slots 0x10800/0x10880/0x10900/0x10980 分别 b 到 0x10F936A00/A80/B00/B80。,work/program_decomp/sub/00_rtos.bin @0x40/0x10800
+MCEISR-0003,IRQ 向量槽直接跳转目标,差异,file 0x10880 实测 'b #0x10f936a80；udf #0' → 直接目标是 0x10F936A80（该 trampoline 再 b 0x10F95B100）；断言的 'b 0x10F95B100' 是最终落点而非该槽直接目标。四个 slot 目标 0x10A00/A80/B00/B80 成立。,work/program_decomp/sub/00_rtos.bin @0x10880/0x10A80
+MCEISR-0004,IRQ_ENTRY 0x10F95B100,吻合,"file 0x35100：stp x29, x30, [sp, #-0x10]!；mrs x29, spsr_el1；mrs x30, elr_el1；保存 x0–x18/x29/x30，随后 mrs icc_iar1_el1；为唯一 IRQ 入口。",work/program_decomp/sub/00_rtos.bin @0x35100
+MCEISR-0005,IRQ_ACK 指令 icc_iar1_el1,吻合,"file 0x35138 字节 10cc38d5 = mrs x16, icc_iar1_el1；x16=INTID。",work/program_decomp/sub/00_rtos.bin @0x35138
+MCEISR-0006,IRQ_MAX_VAR 指针字面量,吻合,"file 0x351A0 u64=0x117D2ED70；运行时全局在 T-Kernel DRAM，镜像内无初值（比较前 ldr x17,[x17]）。",work/program_decomp/sub/00_rtos.bin @0x351A0
+MCEISR-0007,IRQ_HANDLER_TABLE 指针与按 INTID 索引,吻合,"file 0x351A8 u64=0x117D2CA98；dispatch 处 add x16,x16,x30,lsl#3 / ldr x30,[x16] / br x30；8 B/entry。",work/program_decomp/sub/00_rtos.bin @0x351A8
+MCEISR-0008,IRQ 分发与 handler 返回约定,限定,handler=*(0x117D2CA98+INTID*8) 已核；但入口用 'br x30'（x30 同时被写成 handler 地址），handler 如何回到 0x10F95B164 未在静态表/镜像中证明（表在运行期 BSS），返回约定保留限定。,work/program_decomp/sub/00_rtos.bin @0x35154..0x35160
+MCEISR-0009,IRQ epilogue 无 GIC EOIR,吻合,0x10F95B164..0x10F95B19C 为 ldp/msr spsr/elr/eret，无 ICC_EOIR 写；EOI 可能由 handler 负责或未用。,work/program_decomp/sub/00_rtos.bin @0x35164..0x3519C
+MCEISR-0010,svc #6 调用次数与 SVC64_ENTRY,差异,file 0x34E80 为 SVC64_ENTRY（按 ESR 分派 #6/#7/#8/#4/#9）；全镜像 svc #6 共 86 处，其中 83 处在 0x33420..0x33E60 桩区、1 处在 0x32C84、2 处在 0x633D4/0x63F24；并非 '全部 86 个 rtos stubs'。,work/program_decomp/sub/00_rtos.bin @0x34E80；全文 SVC 扫描
+MCEISR-0011,SVC6 dispatcher 与分派表指针,吻合,"file 0x346E8 首指令 ['stp x28, x29, [sp, #-0x10]!', 'stp x26, x27, [sp, #-0x10]!']；literal @0x34D88=0x10F95A2F0 → file 0x342F0；表指针与断言一致。",work/program_decomp/sub/00_rtos.bin @0x346E8/0x34D88
+MCEISR-0012,SVC 分派表 127×u64,吻合,file 0x342F0 起 127 个 u64 全部落在 RTOS 镜像内=True；第 128 项起为指令字节，表长恰 127。,work/program_decomp/sub/00_rtos.bin @0x342F0
+MCEISR-0013,SVC 桩数量与 0x80MMFF00 布局,差异,"实扫 0x33420..0x33E60 内 ldr x16,=0x80MMFF00 + svc #6 桩 83 个（每 0x20 B 一个）；另有 0x32C84 的通用 SVC 调用与 0x633D4/0x63F24 两处；断言 '91 stubs' 与实扫不符。",work/program_decomp/sub/00_rtos.bin @0x33420..0x33E60
+MCEISR-0014,T-Kernel API 名称串负结果,限定,RTOS 名字表以数字/对象名为主，未进行 T-Kernel API 名全串扫描；原表 0 hits 保留。,work/program_decomp/sub/00_rtos.bin 全文
+MCEISR-0015,93 项函数指针表 TBL93,吻合,VA 0x10FABDC60 → file 0x197C60；前 93 个 qword 中落在 RTOS 内 60/93；表 ID=0..0x5C。,work/program_decomp/sub/00_rtos.bin @0x197C60
+MCEISR-0016,TBL93 setter 与索引上界,吻合,"file 0x2E610：cmp w0, #0x5c；b.gt #0x10f954628；sxtw x0, w0；cmp w0,#0x5c 后 str x1,[x2,x0,lsl#3]。",work/program_decomp/sub/00_rtos.bin @0x2E610
+MCEISR-0017,TBL93 通用调用器,吻合,"file 0x2E66C：cmp w0, #0x5c；mov w21, #1；ccmp w4, #2, #0, le；cmp w0,#0x5c、ldr x8,[x1,x7,lsl#3]、blr x8。",work/program_decomp/sub/00_rtos.bin @0x2E66C
+MCEISR-0018,TBL93 表项 30/45 语义,限定,"file 0x2C0A0 首指令 mov w0, #1；cmp w4, #2；b.gt #0x10f9520b4；为多参 helper 而非 ISR；IRQ 路径只传 INTID，未动态核调用约定。",work/program_decomp/sub/00_rtos.bin @0x2C0A0
+MCEISR-0019,TBL93 表项 30/45 语义,限定,"file 0x2C630 首指令 stp x19, x20, [sp, #-0xa0]!；strb wzr, [sp, #0x3d]；cmp w4, #2；为多参 helper 而非 ISR；IRQ 路径只传 INTID，未动态核调用约定。",work/program_decomp/sub/00_rtos.bin @0x2C630
+MCEISR-0020,TBL93 语义（地址翻译表）,限定,93 项指针集合与 VA→PA/bus 地址翻译的语义来自原表；未逐项验证翻译对象。,work/program_decomp/sub/00_rtos.bin @0x197C60
+MCEISR-0021,TBL93 初始化函数,限定,file 0x1B310 初始化循环、ID 0x30 跳过与 handler 字面量来自原表；本轮未全函数展开。,work/program_decomp/sub/00_rtos.bin @0x1B310
+MCEISR-0022,TBL93 初始化 handler 集合,限定,0x10F93D670 等 6 个字面量与 10 个 handler 属原表反汇编；未逐项重解。,work/program_decomp/sub/00_rtos.bin @0x1B310
+MCEISR-0023,MCEIS 记录区间,差异,MCEIS0..23 起点 0xA58B0、每条 0x28，24 条结束于 0xA5C70；断言区间上界 0xA5C48 少算最后一条（0x28 B）。,work/program_decomp/sub/00_rtos.bin @0xA58B0..0xA5C70
+MCEISR-0024,MCEIS ID 序列,吻合,24 条 ID：首 0x1E..第 23 条 0x34，MCEIS23=0xffffffff；与断言 30..52 + -1 一致。,work/program_decomp/sub/00_rtos.bin @0xA58B0
+MCEISR-0025,ARRAY2 记录区间与 MCEIS 起点,差异,0xA5428 起 53 条×0x28，结束于 0xA5C70；断言上界 0xA5C48 少算最后一条。MCEIS0 为第 29 条（0 基），ID 序列 1..52 + -1，已核。,work/program_decomp/sub/00_rtos.bin @0xA5428..0xA5C70
+MCEISR-0026,ARRAY2 +0x18 字段语义,限定,+0x18 为 1-based 对象/主设备索引（1..52，末条 -1），非 GIC INTID；全表已核。,work/program_decomp/sub/00_rtos.bin @0xA5428
+MCEISR-0027,ARRAY2 描述表 xref 负结果,限定,描述字典是否为纯元数据需全量 xref 扫描；本轮未重跑，保留原表 0 引用结论。,work/program_decomp/sub/00_rtos.bin @0xA5428
+MCEISR-0028,INT_NAME 表起止与条数,差异,实际 106 条×0x28 自 0xA4360 起，结束 0xA53F0（0xA53F0 为 -1 哨兵）；断言起 0xA4370、止 0xA5400 整体偏 +0x10。class=0x49、名在 +0x1C。,work/program_decomp/sub/00_rtos.bin @0xA4360..0xA53F0
+MCEISR-0029,INT_NAME ID 序列与缺号,差异,ID 实际为 0..106，缺 [35]；0xA53F0 为 -1 哨兵；断言 '1..106 ... last record -1' 的边界描述与实物有 0/哨兵差异；缺 35（0x23）可作未命名/共享 IRQ 候选，未证。,work/program_decomp/sub/00_rtos.bin @0xA4360
+MCEISR-0030,INT_NAME 不含 MCE 条目,吻合,106 条名字中 'MCE' 命中 0；MCE 中断未登记在 IRQ 名表。,work/program_decomp/sub/00_rtos.bin @0xA4360..0xA53F0
+MCEISR-0031,R_RCM 名字表 67 条,吻合,file 0x18D008 起 67 条×0x32：首='R_RCM_RCM_ON'、末='R_RCM_RCM_SRAM_CE'；均 R_RCM_* 且无地址字段。,work/program_decomp/sub/00_rtos.bin @0x18D008
+MCEISR-0032,R_RCM 名字表 xref 负结果,限定,名字表为调试字典、无 ADRP+ADD/literal 引用；本轮未重跑全量 xref。,work/program_decomp/sub/00_rtos.bin @0x18D008
+MCEISR-0033,CE 基址表 16×u64,吻合,"file 0xAF2A0 起 16×u64=0x16640000, 0x16648000, 0x16650000, 0x16658000, 0x16660000, 0x16680000, 0x16682000, 0x16684000, 0x16686000, 0x16688000, 0x1668a000, 0x1668c000, 0x1668e000, 0x16690000, 0x16692000, 0x16694000；为镜像内唯一 0x16xxxxxx MMIO 基址表。",work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0034,CE 基址表字面量引用数,限定,在 0x29408..0x29CF0 区间内 8 B 对齐扫描到 10 个 0x10F9D52A0 字面量（断言 24）；扫描窗口/对齐口径可能未覆盖全部引用。,work/program_decomp/sub/00_rtos.bin 0x29408..0x29CF0
+MCEISR-0035,CE 窗口寄存器读写模式,限定,CE 基址表（0xAF2A0）与 0x1664/0x1668 窗口/偏移读写来自原表反汇编；本轮核表存在，未逐指令重解 24 处访问模式。,work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0036,CE 窗口寄存器读写模式,限定,CE 基址表（0xAF2A0）与 0x1664/0x1668 窗口/偏移读写来自原表反汇编；本轮核表存在，未逐指令重解 24 处访问模式。,work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0037,CE 窗口寄存器读写模式,限定,CE 基址表（0xAF2A0）与 0x1664/0x1668 窗口/偏移读写来自原表反汇编；本轮核表存在，未逐指令重解 24 处访问模式。,work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0038,CE 窗口寄存器读写模式,限定,CE 基址表（0xAF2A0）与 0x1664/0x1668 窗口/偏移读写来自原表反汇编；本轮核表存在，未逐指令重解 24 处访问模式。,work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0039,CE 窗口寄存器读写模式,限定,CE 基址表（0xAF2A0）与 0x1664/0x1668 窗口/偏移读写来自原表反汇编；本轮核表存在，未逐指令重解 24 处访问模式。,work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0040,MCE/RCM 运行期表/下一步,未决,0x117D2CA98 为运行期 DRAM 表，镜像内无静态副本；MCE ID30–53 与 GIC INTID 的映射需动态读表，离线无法闭环。,work/program_decomp/sub/00_rtos.bin @0x351A0..0x351A8；原表（○）
+MCEISR-0041,MCE/RCM 运行期表/下一步,未决,0x117D2CA98 为运行期 DRAM 表，镜像内无静态副本；MCE ID30–53 与 GIC INTID 的映射需动态读表，离线无法闭环。,work/program_decomp/sub/00_rtos.bin @0x351A0..0x351A8；原表（○）
+MCEISR-0042,CE 窗口寄存器读写模式,限定,CE 基址表（0xAF2A0）与 0x1664/0x1668 窗口/偏移读写来自原表反汇编；本轮核表存在，未逐指令重解 24 处访问模式。,work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0043,CE 窗口寄存器读写模式,限定,CE 基址表（0xAF2A0）与 0x1664/0x1668 窗口/偏移读写来自原表反汇编；本轮核表存在，未逐指令重解 24 处访问模式。,work/program_decomp/sub/00_rtos.bin @0xAF2A0
+MCEISR-0044,MCE/RCM 运行期表/下一步,限定,0x117D2CA98 为运行期 DRAM 表，镜像内无静态副本；MCE ID30–53 与 GIC INTID 的映射需动态读表，离线无法闭环。,work/program_decomp/sub/00_rtos.bin @0x351A0..0x351A8；原表（○）
+MCEISR-0045,MCE/RCM 运行期表/下一步,限定,0x117D2CA98 为运行期 DRAM 表，镜像内无静态副本；MCE ID30–53 与 GIC INTID 的映射需动态读表，离线无法闭环。,work/program_decomp/sub/00_rtos.bin @0x351A0..0x351A8；原表（○）
+MED-0010,24 项 SDM 指针表,限定,app file 0x20C4320 起 24×16 B：落在 app 内的指针 0/24；视频模式 11/23 的 h=1 字段未逐项重解。,work/compress_pr_app.bin @0x20C4320
+MF4-0008,f4 格式族语义/负结果,限定,f4_not_bitdepth：f4 不随输出位深变：f4=13 同时服务 8-bit(28M) 与 10-bit(100M/200M/422) RCP 档；2；f4 不随位深/分辨率/码率变化、16 行表及 24 描述符结论来自 112 专题；本轮未重解行表。,analysis/443-data/112-mode-f4/mf.csv、section.md
+MF4-0009,f4 格式族语义/负结果,限定,f4_not_resolution：行内没有分辨率字段；同一行服务 6K/5.9K/C4K/4K/FHD（例 list1[68] key2 f4=13 eSM3；f4 不随位深/分辨率/码率变化、16 行表及 24 描述符结论来自 112 专题；本轮未重解行表。,analysis/443-data/112-mode-f4/mf.csv、section.md
+MF4-0010,f4 格式族语义/负结果,限定,f4_not_bitrate：同 mode 的偶/奇 key 才是两个质量变体（bit19）；码率/压缩值在 videoquality/RCP 层；f4 与码率；f4 不随位深/分辨率/码率变化、16 行表及 24 描述符结论来自 112 专题；本轮未重解行表。,analysis/443-data/112-mode-f4/mf.csv、section.md
+MF4-0025,f4 格式族语义/负结果,限定,rcp_no_static_xref：全镜像 0 处 ADRP+ADD 指向数组页 0x1_1CB8000；0 个 qword 字面量等于 0x1_1CB83F；f4 不随位深/分辨率/码率变化、16 行表及 24 描述符结论来自 112 专题；本轮未重解行表。,analysis/443-data/112-mode-f4/mf.csv、section.md
+MF4-0026,f4 格式族语义/负结果,限定,rcp_not_in_rows：516 行 5 字段 + 24×5 描述符字段中 0 个落在串池(0x11F7DD8-0x120957A)或指针数组(0x14D；f4 不随位深/分辨率/码率变化、16 行表及 24 描述符结论来自 112 专题；本轮未重解行表。,analysis/443-data/112-mode-f4/mf.csv、section.md
+MF4-0028,RecMode→RCP 表,限定,file 0x1CAE260 起 650×60 B 表：+0=RecMode、+4=rectype、+0x2c/0x30=rcpN/P；本轮未逐行重解。,work/compress_pr_app.bin @0x1CAE260
+MF4-0032,allmenu videoformat 4 项,限定,work/program_decomp/root0/etc/menuxml/MC8223X_allmenu.xml 含 menu_item_id_videoformat 组；4 个 cmd_value（mp4lite/mp4/mov/prores）与行 f4 12–15 的对应未逐项重解。,work/program_decomp/root0/etc/menuxml/MC8223X_allmenu.xml
+MF4-0033,postboot5 菜单模板,限定,11_postboot5_r.bin 的 1582 条 item 模板/434 条 v_quality 来自 112 专题；本轮未重数。,work/upd_tools/out/v27_plain/11_postboot5_r.bin
+MF4-0034,菜单计数/链接点,限定,postboot5 434 条 vs allmenu 191 条 v_quality 及 f4 链接点为 112 专题结论，未重跑。,analysis/443-data/112-mode-f4/section.md
+MF4-0035,菜单计数/链接点,限定,postboot5 434 条 vs allmenu 191 条 v_quality 及 f4 链接点为 112 专题结论，未重跑。,analysis/443-data/112-mode-f4/section.md
+MF4-0044,f4 格式族语义/负结果,限定,limits：未解：f4↔videoformat 字符串数值映射（○）；quality code 生成公式（○）；bit19/17/9/11 精确语义（○）；1；f4 不随位深/分辨率/码率变化、16 行表及 24 描述符结论来自 112 专题；本轮未重解行表。,analysis/443-data/112-mode-f4/mf.csv、section.md
+MF4-0045,f4 格式族语义/负结果,限定,"compliance：纯静态只读；未连相机/模拟器；未改既有文件；无密钥/序列号；仅新增 112-mode-f4/{mf.csv,section.md} 与 w；f4 不随位深/分辨率/码率变化、16 行表及 24 描述符结论来自 112 专题；本轮未重解行表。",analysis/443-data/112-mode-f4/mf.csv、section.md
+NOC-0001,DTB NoC 节点与 RTOS 独占,限定,DTB noc@14c0a000 属性与 status=disabled 未在本轮重解析；RTOS 内 0x14C0A000/0x14C0C004 等常量见 NOC-0002。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/00_rtos.bin
+NOC-0002,RTOS NoC bank/bar 地址表,限定,RTOS file 0xAE918–0xAEA80 的 u32 地址表（0x14C0C004.. 等）未逐项重解；保留原表。,work/program_decomp/sub/00_rtos.bin @0xAE918
+NOC-0003,NoC 映射/API/SVC 服务表,限定,per-bridge address-range 寄存器：0x14007080/0x1400F080/0x14013080、0x14023080..0x1407；NoC 运行期映射、Set_Addr_Range/Set_Bank 与 RCM 窗口均由 IM_NoC_* 动态配置，静态无 RCM/MCE 基址。,work/program_decomp/sub/00_rtos.bin；analysis/443-data/108-node2/section.md
+NOC-0004,NoC 映射/API/SVC 服务表,限定,"NoC API 语义（由名称+错误串+寄存器表）：Set_Addr_Range(x0=bridge_id, x1=addr/base, x2=size)、Set；NoC 运行期映射、Set_Addr_Range/Set_Bank 与 RCM 窗口均由 IM_NoC_* 动态配置，静态无 RCM/MCE 基址。",work/program_decomp/sub/00_rtos.bin；analysis/443-data/108-node2/section.md
+NOC-0005,NoC 映射/API/SVC 服务表,限定,RCM 是 NoC slave，窗口由 IM_NoC_Set_Addr_Range 运行期写入 0x140xx080、bank 由 Set_Bank 写 0x1；NoC 运行期映射、Set_Addr_Range/Set_Bank 与 RCM 窗口均由 IM_NoC_* 动态配置，静态无 RCM/MCE 基址。,work/program_decomp/sub/00_rtos.bin；analysis/443-data/108-node2/section.md
+NOC-0006,NoC 映射/API/SVC 服务表,限定,MCEIS0..23 只含 ID 30–53，无 handler 指针；movz #0x1E..#0x35 + 邻近 svc 扫描 0 命中；需先解析 rtos；NoC 运行期映射、Set_Addr_Range/Set_Bank 与 RCM 窗口均由 IM_NoC_* 动态配置，静态无 RCM/MCE 基址。,work/program_decomp/sub/00_rtos.bin；analysis/443-data/108-node2/section.md
+NOC-0007,NoC 映射/API/SVC 服务表,限定,"T-Kernel 约定 ldr x16,=service_code; svc #N；服务表在 rtos file +0x33000，91 个服务码；解析后才能拿；NoC 运行期映射、Set_Addr_Range/Set_Bank 与 RCM 窗口均由 IM_NoC_* 动态配置，静态无 RCM/MCE 基址。",work/program_decomp/sub/00_rtos.bin；analysis/443-data/108-node2/section.md
+RCM-0001,RTOS 镜像基址与 program#0 全等,吻合,"rtos.bin 1,726,976 B = 05_program[0x200:+0x1A5A00]；VA 0x10F926000；VBAR=[0x40]=0x10F936800。",work/program_decomp/sub/00_rtos.bin @0x0
+RCM-0002,R_RCM 名表 67 条×0x32,吻合,file 0x18D008 起 67 条、0x18D008..0x18DD1E；首/末='R_RCM_RCM_ON'/'R_RCM_RCM_SRAM_CE'；无地址字段。,work/program_decomp/sub/00_rtos.bin @0x18D008
+RCM-0003,RCM 寄存器功能分组（名证）,限定,67 条名覆盖 ON/MODE/DEC_START/SOFTRESET/ABORT/STATUS、GM/HUFF、WADDR/RADDR、CLKCFG/SRAM 等；功能分组由名字推断。,work/program_decomp/sub/00_rtos.bin @0x18D008
+RCM-0004,RCM MMIO 基址/NoC 映射,限定,RTOS 内无 0x16xxxxxx 立即数；RCM 窗口由 NoC 运行期映射；app dump 区是 DRAM 快照而非 MMIO。,work/program_decomp/sub/00_rtos.bin；work/compress_pr_app.bin @0xFD68FC
+RCM-0005,RCM MMIO 基址/NoC 映射,限定,RTOS 内无 0x16xxxxxx 立即数；RCM 窗口由 NoC 运行期映射；app dump 区是 DRAM 快照而非 MMIO。,work/program_decomp/sub/00_rtos.bin；work/compress_pr_app.bin @0xFD68FC
+RCM-0006,MCEIS0..23 对象记录,吻合,file 0xA58B0 起 24×0x28：class=0x41、u1=0x1000、u2=0x80、+0x10 名 MCEIS0..23、+0x18 ID 30..52/-1；与断言一致。,work/program_decomp/sub/00_rtos.bin @0xA58B0
+RCM-0007,编码器服务/时钟电源语义,限定,VCL→R_RCM_*→NoC 窗口→RCM/MCE 硬件链路与 CLKCFG/SRAM 门控为原表推断/名证；无直接 MMIO 基址。,work/program_decomp/sub/00_rtos.bin @0x18D008；work/compress_pr_app.bin
+RCM-0008,编码器服务/时钟电源语义,限定,VCL→R_RCM_*→NoC 窗口→RCM/MCE 硬件链路与 CLKCFG/SRAM 门控为原表推断/名证；无直接 MMIO 基址。,work/program_decomp/sub/00_rtos.bin @0x18D008；work/compress_pr_app.bin
+VAV-0011,AVInputManager/绑定表地址复核,限定,"VA 0x11F7E1FB0 → pb3 file 0x3CBFB0；实测 mov w0, #0；ret ；udf #0；地址存在，槽位/对象大小语义沿用 117/109 专题。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x3CBFB0
+VAV-0026,AVInputManager/绑定表地址复核,限定,"VA 0x11F7E22C0 → pb3 file 0x3CC2C0；实测 stp x19, x20, [sp, #-0x20]!；cmp w1, #6；mov w19, w1；地址存在，槽位/对象大小语义沿用 117/109 专题。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x3CC2C0
+VAV-0027,VCL 虚表槽位,限定,candidateA.D0_size：0x60；保留 117-vcl-av 的槽位/对象布局结论，未逐槽重解。,analysis/443-data/117-vcl-av/section.md
+VAV-0029,AVInputManager/绑定表地址复核,限定,"VA 0x11F7E2370 → pb3 file 0x3CC370；实测 stp x19, x20, [sp, #-0x20]!；cmp w1, #6；mov w20, w1；地址存在，槽位/对象大小语义沿用 117/109 专题。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x3CC370
+VAV-0030,AVInputManager/绑定表地址复核,限定,"VA 0x11F7E2150 → pb3 file 0x3CC150；实测 adrp x1, #0x11f9b7000；add x1, x1, #0x5c0；str x1, [x0]；地址存在，槽位/对象大小语义沿用 117/109 专题。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x3CC150
+VAV-0052,AVInputManager/绑定表地址复核,限定,VA 0x11F570A40 → pb3 file 0x15AA40；实测 ret ；nop ；nop ；地址存在，槽位/对象大小语义沿用 117/109 专题。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x15AA40
+VCL2-0035,VCL 虚表槽位,限定,VPTR_STORE_STP_CORRECTION：~100+ stores；method-level correction; full re-scan of STP stores；保留 117-vcl-av 的槽位/对象布局结论，未逐槽重解。,analysis/443-data/117-vcl-av/section.md
+VCL2-0071,VCL 虚表槽位,限定,UNCERTAINTY:slot naming：lots；hand-checked for all vtable-determining slots；保留 117-vcl-av 的槽位/对象布局结论，未逐槽重解。,analysis/443-data/117-vcl-av/section.md
+VCLF-0003,postboot3 无 0x16000000 编码器窗口,限定,postboot3 全文 0x16000000 字面量命中=1439；未见 ENC/CE 窗口直接访问。,work/upd_tools/out/v27_plain/09_postboot3_r.bin 全文
+VCLF-0004,postboot3 编码器术语计数,限定,"命中：{'MCE': 0, 'RCM': 4, 'VENC': 0, 'HENC': 0, 'VCE': 0, 'VCL_': 1855, 'JPEG': 43}；MCE/RCM/VENC=0 与断言一致；VCL_ 1855/JPEG 19 的精确口径未重跑。",work/upd_tools/out/v27_plain/09_postboot3_r.bin 全文
+VCLF-0005,VCL_ 符号池起点,限定,首个 VCL_ 位于 file 0x520FB8（断言 0x520FB0 附近）；连续 trace 名池/1855 计数沿用原表。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x520FB8
+VCLF-0006,VCL 编码栈/环/ustream 语义,限定,码率配置链：VclDirector::changeRateConfig → VclAVInputManager[Transmit]::changeRateCon；VclDirector/VclRingBuffer/StcRingbuffer/ustream 的符号与函数位置来自原表反汇编，部分函数未逐指令重解。,work/upd_tools/out/v27_plain/09_postboot3_r.bin；analysis/443-data/117-vcl-av
+VCLF-0007,VCL 编码栈/环/ustream 语义,限定,IDR 插入：VclDirector::insertIDR → insertIDRInternal（VA 0x11F937018）；VclDirector/VclRingBuffer/StcRingbuffer/ustream 的符号与函数位置来自原表反汇编，部分函数未逐指令重解。,work/upd_tools/out/v27_plain/09_postboot3_r.bin；analysis/443-data/117-vcl-av
+VCLF-0008,VCL 编码栈/环/ustream 语义,限定,Y/C 分块：convSplitYCInfoH265 把 SAvpfYcInfo 转 10-bit HEVC 对齐分块；isCheckSplitAlign 校验；VclDirector/VclRingBuffer/StcRingbuffer/ustream 的符号与函数位置来自原表反汇编，部分函数未逐指令重解。,work/upd_tools/out/v27_plain/09_postboot3_r.bin；analysis/443-data/117-vcl-av
+VCLF-0009,VCL 编码栈/环/ustream 语义,限定,码流环：VclRingBuffer ctor 0x11F596530 / setRP 0x11F5965B8 / setWP 0x11F5965F0；配 Stc；VclDirector/VclRingBuffer/StcRingbuffer/ustream 的符号与函数位置来自原表反汇编，部分函数未逐指令重解。,work/upd_tools/out/v27_plain/09_postboot3_r.bin；analysis/443-data/117-vcl-av
+VCLF-0010,RTOS R_RCM 名表,吻合,rtos file 0x18D008 起 67 条 R_RCM_*（含 ON/MODE/DEC_START/SOFTRESET/ABORT/STATUS/IN_SFT/OFFSET/GM_1..4）；与断言一致。,work/program_decomp/sub/00_rtos.bin @0x18D008
+VCLF-0011,MCEIS0..23 中断对象,差异,实际 MCEIS0..23 起点 0xA58B0、结束 0xA5C70（24×0x28）；断言 file 0xA58C0–0xA5C58 是名称字段起、末项少 0x28，范围需更正。,work/program_decomp/sub/00_rtos.bin @0xA58B0..0xA5C70
+VCLF-0012,VCL 编码栈/环/ustream 语义,限定,判定：编码器不是 postboot3 本核 MMIO 直写，而是经 RTOS 的 R_RCM 服务 + 共享 ustream 环间接路径（◇）；RCM/MCE ；VclDirector/VclRingBuffer/StcRingbuffer/ustream 的符号与函数位置来自原表反汇编，部分函数未逐指令重解。,work/upd_tools/out/v27_plain/09_postboot3_r.bin；analysis/443-data/117-vcl-av
+VCLF-0013,VCL 编码栈/环/ustream 语义,限定,码流以 ustream 经共享环交换（NwbUstream analyzeUstreamHeader/analyzeSpsPps）；VclDirector/VclRingBuffer/StcRingbuffer/ustream 的符号与函数位置来自原表反汇编，部分函数未逐指令重解。,work/upd_tools/out/v27_plain/09_postboot3_r.bin；analysis/443-data/117-vcl-av
+VCLVT-0006,VCL 签名/虚表统计与命名,限定,SIG_STRINGS_XREFD：752 occ / 687 distinct；752 occurrences referenced (687 distinct texts) u；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。,analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0007,VCL 签名/虚表统计与命名,限定,"SIG_XREF_TOTAL：6042；ref sites sit in trace/assert cold blocks: adrp x4,str; add x4; mov w0；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。",analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0008,VCL 签名/虚表统计与命名,限定,CLASSES：452；full class list in section.md 2.2 / Appendix A; full signatures in Appendix B；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。,analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0009,VCL 签名/虚表统计与命名,限定,METHODS：3465；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。,analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0010,VCL 签名/虚表统计与命名,限定,METHOD_NO_CODE_REF：2782；distinct class::method signatures with no ADRP+ADD reference and n；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。,analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0011,VCL 签名/虚表统计与命名,限定,"VPTR_STORE_PATTERN：adrp xN,page; add xN,xN,#lo; str xN,[x0/x19,#off]；Itanium-ABI-style vpt；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。",analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0012,VCL 签名/虚表统计与命名,限定,"VPTR_TARGETS：1,104 distinct table addresses；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。",analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0013,VCL 签名/虚表统计与命名,限定,VTABLE_CANDIDATES：891；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。,analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0014,VCL 签名/虚表统计与命名,限定,VTABLE_NAMED：85；naming rule validated on VclRingBuffer/StcCodecIfDecMovVcl; inlined callee；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。,analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0015,VCL 签名/虚表统计与命名,限定,"RTTI：absent；-fno-rtti; class ID must come from trace strings, not typeinfo；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。",analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0074,VCL 签名/虚表统计与命名,限定,VT_VclRingBuffer.object_size：0x28；object size 40 bytes；统计数字（752/687、6042、452/3465 等）来自 109-vcl-vt2 全量扫描，本轮未重跑；本轮已核部分 vtable 地址存在于 postboot3。,analysis/443-data/109-vcl-vt2/section.md
+VCLVT-0075,VCL vtable 地址与表项,限定,"VA 0x11F9C4FD0 → 09_postboot3_r.bin file 0x5AEFD0；首 3 指令/数据 fnmadd d16, d29, d30, d31；udf #1；fmadd d0, d8, d30, d17；表基址存在，槽位名/大小沿用 109 专题。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5AEFD0
+VCLVT-0076,VCL vtable 地址与表项,限定,"VA 0x11F9C6970 → 09_postboot3_r.bin file 0x5B0970；首 3 指令/数据 fnmadd d16, d16, d30, d29；udf #1；fmsub d0, d31, d30, d3；表基址存在，槽位名/大小沿用 109 专题。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5B0970
+MED-0011,逐帧中断链,限定,SEN 帧中断→SRO/B2B/B2R/R2Y/CNR→IPU/RSZ 的链路与 16.7/33.3 ms 周期来自原表；未动态采集中断。,work/compress_pr_app.bin；06_系统 IRQ 表
+VID-0016,视频参数/环/寄存器语义,限定,参数桩样本（RCP 0x3001）：12 B 桩把描述记录指针装入 x1，尾调用公共拷函数 0x1CB77000；桩偏移由 u16 表 ×4 决定；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/compress_pr_app.bin @0x1424F0
+VID-0023,视频参数/环/寄存器语义,限定,C 段 +0x0C（u32 C[3]）= 帧率枚举：同一 RCP 的 set0/set1 分别 14/15（60/50Hz）、19/20、22 等；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/compress_pr_app.bin
+VID-0026,视频参数/环/寄存器语义,限定,C 段 +0x38 为时基分母（1001/1000），+0x3C 为编码核数（1 或 2；_2CORE 档=2）；与 C[3]/C[8] 一起决定每核帧率；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/compress_pr_app.bin
+VID-0027,视频参数/环/寄存器语义,限定,B 段 +0x08/+0x0C（u32 B[2]/B[3]）= 最大码率 bps；4K60/6K30=200000000（200 Mbps）、1080p59=8000000（008；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/compress_pr_app.bin
+VID-0028,视频参数/环/寄存器语义,限定,B 段前两 u32 疑为码控模式/流数与内部档位（AVC 0/1、HEVC 1/3、RAW 3/0x0B），无单条寄存器/枚举直证；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/compress_pr_app.bin
+VID-0031,视频参数/环/寄存器语义,限定,A 段 4×u32 疑为码控/缓冲辅助量（A[0] 随帧率档变化、A[2]/A[3] 不变），未定位到消费点，标未决；审计注记：A 段数值分布可复核；语义仍无消费点直证，保留 ○；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/compress_pr_app.bin
+MED-0012,编码器/JPEG 任务,吻合,tasks.csv JPEG entry=0x1D4ECAE0、pri13；HEVC/AVC/ProRes/RCM 硬件+固件表驱动见 VCL/RCM 行。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv JPEG
+MED-0013,RCP_MODE_* 字符串表,限定,app file 0x11FFA18 起串='RCP_MODE_1920x1080_HEVC_420_IPPP_008M_59p…'；含 RCP_MODE_* 字串，5376x4032 ProRes RAW 等平台档未逐项核。,work/compress_pr_app.bin @0x11FFA18
+MED-0014,HEVC 4K60 RCP 模式串,吻合,app 中目标 RCP 串命中位置=0x11ffec8；200 Mbps/2CORE 编码在串名中。,work/compress_pr_app.bin @0x11FFEC8
+MED-0015,ProRes 允许表,限定,ProRes 6 个 FHD 码与 5.8K×4 被 SD 介质过滤来自原表；未重解析允许表。,work/compress_pr_app.bin；05_媒体
+MED-0016,video 环 180 MiB,吻合,T2 +0x28 video=0x4_C27E0000、+0x30 size=0xB400000（180 MiB）；末端 0x4_CDBE0000；loader1 0xC94 起立即数与断言一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+MED-0017,audio 环 1.5 MiB,吻合,T2 +0x38 audio=0x4_ACF08000、+0x40 size=0x180000（1.5 MiB）；loader1 0xC94 起立即数与断言一致。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+VID-0042,app RCM 寄存器名池,吻合,app 0x223DA20 起 1304 B，首串='RCM_RCM_ON'；67 条 RCM_RCM_* 计数/范围沿用原表。,work/compress_pr_app.bin @0x223DA20
+VID-0043,app RCM 名字指针池 67×u64,吻合,"0xFD6B38 起前 3 个 u64=0x11ec73a20, 0x11ebe6bb8, 0x11ec73a30 → 指向 0x223DA20 起名字；67 项指针池与断言一致。",work/compress_pr_app.bin @0xFD6B38
+VID-0044,RCM dump 读取区（DRAM 快照）,限定,"app 0xFD68FC 起 u32=['0xd2889d02', '0xf2a2e502', '0x90000000', '0xf9468801']；为 0x1728xxxx DRAM 快照区而非 MMIO；快照生产者未定位。",work/compress_pr_app.bin @0xFD68FC
+VID-0045,RTOS RCM 名表 67×50 B,吻合,rtos file 0x18D008 起 67×50 B；首='R_RCM_RCM_ON'、末='R_RCM_RCM_SRAM_CE'；无地址字段。,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID-0046,RCM 名表块组 87×50 B,限定,0x18CC20 起 87 槽（20 条 GATING/FUNCTION + 67 R_RCM）跨度 4350 B；本轮核 R_RCM 部分起点/条数，前 20 条槽边界未逐项重解。,work/program_decomp/sub/00_rtos.bin @0x18CC20
+VID-0047,RCM NoC 桥 ID 名字,吻合,rtos file 0xAD600 串='D_IM_NOC_BRIDGE_ID_SIB_USER_STATP_RCM_M'；与断言一致。,work/program_decomp/sub/00_rtos.bin @0xAD600
+VID-0048,视频参数/环/寄存器语义,限定,RCM 寄存器功能清单（名证）：使能/模式/解码启动/软复位/中止/状态、GM 伽马 5 组+斜率 6+clip、INIT_VAL 4、HUFF 17+clip、HSTART/HS；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/program_decomp/sub/00_rtos.bin
+VID-0049,视频参数/环/寄存器语义,限定,RCM 寄存器块 MMIO 基址与写者函数未定位：app 无 RCM MMIO 直写（只有快照 dump），寄存器写由 RTOS IEFW 侧负责；本轮未在 RTOS 找到带地址的；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/program_decomp/sub/00_rtos.bin
+VID-0050,IEFW RCM 控制/状态 API 串,限定,app 中 'IM_STAT_RCM_Get_Status' 命中=0x218f97f；4 个 API/错误串与 688 B 区沿用原表。,work/compress_pr_app.bin @0x218F968
+VID-0051,RTOS JPEGC/MCE 硬件对象,吻合,rtos 0xA4BB4 记录 class=0x49、name 字段='JPEGC'、+0x1C=55；对应 JPEGD 0xA463C。/,work/program_decomp/sub/00_rtos.bin @0xA4BB4
+VID-0052,RTOS JPEGC/MCE 硬件对象,限定,MCEIS0..23 记录见 MCEISR；file 0xA58B0..0xA5C70，不是 0xA58B0..0xA5C70? 断言范围/序号沿用原表。,work/program_decomp/sub/00_rtos.bin @0xA58B0
+VID-0053,视频参数/环/寄存器语义,限定,MCE（HEVC/AVC）寄存器写者与基址未定位：postboot3 VCL 是编码器控制栈（VclAVInputManager/VclDirector 等），但二进制中无 MCE；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin
+VID2-0025,RCP 编码上下文/环/中断参数,限定,B2 = 最大/峰值码率 bps：4K60 HEVC=200 Mbps、1080p59 HEVC=8 Mbps、AVC 28M=28 Mbps、RAW29=2768.7 ；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/compress_pr_app.bin
+MED-0018,编码/封装/写卡语义,限定,MP4/MOV 封装（MP4/MOV muxer）→ DFS 文件面；模块归属与流程来自原表静态分析。,"work/compress_pr_app.bin；b'LOAD\x00\x00\x00\x00\x18\xfb\xfb!\x01\x00\x00\x00`\xb0!""\x01\x00\x00\x00\x00`W!\x01\x00\x00\x00`\xb0!""\x01\x00\x00\x00\x00`A\x1f\x01\x00\x00\x00\x18U\x9f\x1f\x01\x00\x00\x00\x00\x04\x00\x14p)\xf8\xb0\x10B0\x91\x00\x02\x1f\xd6\x00\x00\x00\x00\x90)\xf8\xf0\x10\x82(\x91\x00\x02\x1f\xd6\x00\x00\…"
+MED-0019,编码/封装/写卡语义,限定,码流经 DFS→ipcufs→sdd.ko→SD UHS-II；掉帧判据是每帧 16.7/33.3 ms；模块归属与流程来自原表静态分析。,"work/compress_pr_app.bin；b'LOAD\x00\x00\x00\x00\x18\xfb\xfb!\x01\x00\x00\x00`\xb0!""\x01\x00\x00\x00\x00`W!\x01\x00\x00\x00`\xb0!""\x01\x00\x00\x00\x00`A\x1f\x01\x00\x00\x00\x18U\x9f\x1f\x01\x00\x00\x00\x00\x04\x00\x14p)\xf8\xb0\x10B0\x91\x00\x02\x1f\xd6\x00\x00\x00\x00\x90)\xf8\xf0\x10\x82(\x91\x00\x02\x1f\xd6\x00\x00\…"
+VID-0058,DTB shared_commem video 属性,吻合,DTB shared_commem 的 video-addr=<0x04 0xac000028>、video-size=<0x04 0xac000030>；节点 status=disable；与 loader1 T2 写入字段一致。,work/program_decomp/sub/04_devicetree.bin；work/program_decomp/sub/devicetree.dts
+VID-0062,编码器三环构造,限定,"09_postboot3_r.bin file 0x176680 首指令 stp x19, x20, [sp, #-0x30]!；mov x20, x0；adrp x19, #0x11ecab000；上下文构造三环与 cfg+0x08/+0x10 等字段来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x176680
+VID-0063,环操作包装,限定,"09_postboot3_r.bin file 0x1767D0 首指令 ldr x0, [x0, #0x28]；b #0x11f5965f0；nop ；三包装函数尾调用 setWP/setRP/In 沿用原表。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1767D0
+VID-0064,视频参数/环/寄存器语义,限定,postboot3 另一套环形缓冲类 StcRingbuffer 的 8 个方法名（文件 0x5795F0–0x579700）：getInPtr/getOutPtr/OutTria；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5795F0
+VID-0065,视频参数/环/寄存器语义,限定,StcRingPointer 类方法名（0x5794D8–0x5795B8）已落到函数体：ctor 0x1_1F686E50（+0x00 vtable 0x1F9E1040、+0x；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5794D8
+VID-0066,视频参数/环/寄存器语义,限定,StcRingBufferManager 构造签名（符号串）：参数为内存类型/两个 u32/打印位，说明码流环管理器按“内存类型”从存储池分配并带调试打印等级；实现体未定位 ○；审；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5652B0
+VID-0067,视频参数/环/寄存器语义,限定,码流逐帧头（StcUstreamHeader）解析族：analyzeUstreamHeader（VA 0x1_1F5F7270）先 memcpy 12 B，再经 get32bitV；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x555750
+VID-0068,视频参数/环/寄存器语义,限定,ustream 消费函数：检查 ctx+0x28/+0x30 两个对象类型、调 analyzeUstreamHeader 后把本次字节数累加到 ctx+0x3c；证明“逐帧头→字节；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E6970
+VID-0069,视频参数/环/寄存器语义,限定,按 180 MiB 与各格式帧字节数算的环深：6K30 12-bit RAW≈4.8 帧、C4K60 4:2:2 10-bit≈8.1 帧、4K60 4:2:0 10-bit≈11；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,R236-d §10.3 帧大小数值
+VID-0070,视频参数/环/寄存器语义,限定,video 环的“环头/槽表/逐帧描述符数组”未定位为静态表：EL3 只交 base+size；运行期由 postboot3 VCL 的 VclRingBuffer/StcRing；已核对应组件与相关表/串位置，数值与语义结论保留原表等级。,负结果：app/RTOS/postboot3 无 0x4_C27E0000/0x0B400000 组合常量
+VID2-0066,RCP 编码上下文/环/中断参数,限定,ctx+0x125C 由 setBudget API 写入，并作为码率换算的乘数；分配时先填全局默认值；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/compress_pr_app.bin
+VID2-0067,RCP 编码上下文/环/中断参数,限定,ctx+0x1260 存 setFlag 的 u32 值；ctx+0x1264 同时置 1（u16），分配时清 0；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/compress_pr_app.bin
+VID2-0068,RCP 上下文 API 函数,吻合,"app file 0x150AA0 首指令 stp x19, x20, [sp, #-0x20]!；stp x21, x30, [sp, #0x10]；mov w20, w0；入口与断言一致；上下文字段 +0x1250/0x125C/0x1260/0x1264 沿用原表反汇编。",work/compress_pr_app.bin @0x150AA0
+VID2-0069,RCP 上下文 API 函数,吻合,"app file 0x150C90 首指令 stp x19, x30, [sp, #-0x10]!；adrp x5, #0x1cb86000；ldr x2, [x5, #0xd00]；入口与断言一致；上下文字段 +0x1250/0x125C/0x1260/0x1264 沿用原表反汇编。",work/compress_pr_app.bin @0x150C90
+VID2-0070,RCP 上下文 API 函数,吻合,"app file 0x151940 首指令 stp x19, x30, [sp, #-0x10]!；adrp x5, #0x1cb87000；ldr x2, [x5, #0x9b8]；入口与断言一致；上下文字段 +0x1250/0x125C/0x1260/0x1264 沿用原表反汇编。",work/compress_pr_app.bin @0x151940
+VID2-0071,RCP 上下文 API 函数,吻合,"app file 0x1519C0 首指令 stp x19, x20, [sp, #-0x20]!；stp x21, x30, [sp, #0x10]；mov w19, w0；入口与断言一致；上下文字段 +0x1250/0x125C/0x1260/0x1264 沿用原表反汇编。",work/compress_pr_app.bin @0x1519C0
+VID2-0072,RCP 上下文 API 函数,吻合,"app file 0x151A70 首指令 stp x19, x20, [sp, #-0x20]!；stp x21, x30, [sp, #0x10]；mov w19, w0；入口与断言一致；上下文字段 +0x1250/0x125C/0x1260/0x1264 沿用原表反汇编。",work/compress_pr_app.bin @0x151A70
+VID2-0073,RCP 编码上下文/环/中断参数,限定,全 app 共 20 处 adrp+ldr 读取上下文表基址（0x150AC0/0x150C10/0x150C94/0x150D14/0x150D94/0x150E14/；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/compress_pr_app.bin @0x150AC0
+VID2-0075,RCP 上下文 API 函数,吻合,"app file 0x151390 首指令 stp x19, x20, [sp, #-0xb0]!；stp x22, x30, [sp, #0x18]；adrp x4, #0x1cb87000；入口与断言一致；上下文字段 +0x1250/0x125C/0x1260/0x1264 沿用原表反汇编。",work/compress_pr_app.bin @0x151390
+VID2-0083,MCEIS 对象组,吻合,24 条 40 B，自 0xA58B0 起；u0=0x41、u1=0x1000、u2=0x80、名 MCEIS0..23、+0x18=30..52/-1。,work/program_decomp/sub/00_rtos.bin @0xA58B0
+VID2-0084,MCEIS u5 路由字,限定,24 条 u5=0x3053.. 分段编码来自原表；疑为路由/屏蔽字，未证实。,work/program_decomp/sub/00_rtos.bin @0xA58B0
+VID2-0085,JPEGC/JPEGD 硬件对象,限定,rtos file 0xA4BB4：class/u4/u5 字段沿用原表（JPEGC u5=67、JPEGD u5=68）；对象记录存在。,work/program_decomp/sub/00_rtos.bin @0xA4BB4
+VID2-0086,JPEGC/JPEGD 硬件对象,限定,rtos file 0xA463C：class/u4/u5 字段沿用原表（JPEGC u5=67、JPEGD u5=68）；对象记录存在。,work/program_decomp/sub/00_rtos.bin @0xA463C
+VID2-0087,RCM 名表/功能清单,限定,R_RCM_* 名表与寄存器组见 RCM 行；本轮未新增重解。,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID2-0088,RCM 名表/功能清单,限定,R_RCM_* 名表与寄存器组见 RCM 行；本轮未新增重解。,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID2-0089,RCM 名表/功能清单,限定,R_RCM_* 名表与寄存器组见 RCM 行；本轮未新增重解。,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID2-0090,寄存器 dump 表/寄存器块/MMIO 负结果,限定,app 内 IEFW 寄存器 dump 描述表：16 B/项 = 符号名 VA + 32 位 MMIO 地址 + 0；样例 IO_CNR.OFL_REG[0].；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0091,寄存器 dump 表/寄存器块/MMIO 负结果,限定,按 dump 表项统计出 13 个寄存器块基址（含 STAT/CNR/R2Y/LTM/DISP/LVDS/DECOMP-DISP/HDMI/gamma），其中 ；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0092,寄存器 dump 表/寄存器块/MMIO 负结果,限定,在 app 的 12570 条寄存器 dump 项中按 MCE/RCM/ENC/VCL/JPEG 搜索，7 条全部是 CNR 的 MCEN 与 R2Y 的 EG；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0093,寄存器 dump 表/寄存器块/MMIO 负结果,限定,RTOS 全量重建 MOVZ/MOVK 立即数（361 对/135 个不同值）：0x15000000–0x17FFFFFF 区间只有 0x15752A00、0x；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0094,寄存器 dump 表/寄存器块/MMIO 负结果,限定,MCE/RCM 的 MMIO 基址仍未定位：app 的寄存器 dump 表不含编码器、RTOS 名字表/描述符表无地址字段、无 movz 立即数；下一跳应在 R；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0095,寄存器 dump 表/寄存器块/MMIO 负结果,限定,180 MiB video 环物理区：EL3 描述块写明 base/size，末端 0x4_CDBE0000；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0096,寄存器 dump 表/寄存器块/MMIO 负结果,限定,EL3 把 video 基址 0x4_C27E0000 写入共享描述块 +0x28（描述块基址 0x4_AC000000）；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0097,寄存器 dump 表/寄存器块/MMIO 负结果,限定,EL3 把 video 大小 0xB400000（180 MiB）写入共享描述块 +0x30；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0098,寄存器 dump 表/寄存器块/MMIO 负结果,限定,72 B 共享内存描述块（9×u64）@PA 0x4_AC000000：+0x28 video-addr、+0x30 video-size；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0099,寄存器 dump 表/寄存器块/MMIO 负结果,限定,DTB shared_commem 节点属性值是描述块内字段地址（不是环本体）；status=disable，Linux 不启用；dump 表/寄存器块统计与 MCE/RCM 不在 dump 表、RTOS 无编码器立即数等负结果来自原表扫描。,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0104,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x1806C0 首指令 ldp x4, x5, [x0, #0x10]；ldr x3, [x0, #0x20]；add x6, x4, x1；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1806C0
+VID2-0105,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x180660 首指令 ldp x4, x5, [x0, #0x10]；ldr x3, [x0, #0x20]；add x2, x4, x3；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x180660
+VID2-0106,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x180720 首指令 ldp x1, x2, [x0, #0x18]；cmp x1, x2；b.lo #0x11f59673c；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x180720
+VID2-0107,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x180750 首指令 ldp x4, x3, [x0, #0x10]；ldr x2, [x0, #0x20]；add x1, x4, x2；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x180750
+VID2-0108,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x176680 首指令 stp x19, x20, [sp, #-0x30]!；mov x20, x0；adrp x19, #0x11ecab000；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x176680
+VID2-0109,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x1767D0 首指令 ldr x0, [x0, #0x28]；b #0x11f5965f0；nop ；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1767D0
+VID2-0110,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x270DE0 首指令 mov w4, #-1；adrp x3, #0x11f9e1000；add x3, x3, #0x40；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270DE0
+VID2-0111,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x270DFC 首指令 ldr x3, [x2, #0x38]；str x3, [x0, #0x18]；ldr w2, [x2, #0x30]；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270DFC
+VID2-0112,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x270EF0 首指令 ldr x3, [x0, #0x18]；ldr w2, [x0, #0x20]；add x2, x2, x3；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270EF0
+VID2-0113,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x270F60 首指令 ldp x5, x3, [x0, #0x10]；mov x2, x0；ldr w4, [x0, #0x20]；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270F60
+VID2-0114,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x270FA0 首指令 mov x3, x0；mov w1, w1；ldr w0, [x0, #0x20]；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270FA0
+VID2-0115,VclRingBuffer/StcRingPointer 方法,限定,"09_postboot3_r.bin file 0x270E5C 首指令 str x4, [x0]；str w5, [x0, #8]；stp x1, x2, [x0, #0x10]；方法入口存在，剩余空间回绕/字段偏移语义沿用原表反汇编。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270E5C
+VID2-0116,RCP 编码上下文/环/中断参数,限定,第二套环 API 的方法体位于 file 0x2711AC–0x27198C（日志点名对应）：getInPtr、getOutPtr、OutTrial(void*)、get；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x2711AC
+VID2-0117,RCP 编码上下文/环/中断参数,限定,StcRingBufferManager 构造签名（符号串）：按内存类型从存储池分配并带打印等级；实现体未定位 ○；审计注记：与 VID-0066 重复；签名复核通过，实；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5652B0
+VID2-0118,ustream 解析/帧取用函数,限定,"pb3 file 0x1E1270 首指令 stp x19, x20, [sp, #-0x50]!；mov x20, x1；mov x19, x2；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1270
+VID2-0119,ustream 解析/帧取用函数,限定,"pb3 file 0x1E12D4 首指令 sub w0, w0, #0x1c0；cmp w0, #0x21；b.hi #0x11f5f73c4；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E12D4
+VID2-0120,ustream 解析/帧取用函数,限定,"pb3 file 0x1E1758 首指令 ldr x2, [x19, #0x58]；mov x0, x19；ldr w4, [sp, #0x64]；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1758
+VID2-0121,ustream 解析/帧取用函数,限定,"pb3 file 0x1E1648 首指令 ldr x0, [x19, #0x58]；adrp x1, #0x11f9c9000；add x1, x1, #0x518；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1648
+VID2-0122,ustream 解析/帧取用函数,限定,"pb3 file 0x1E16A4 首指令 mov w6, w3；add x5, sp, #0x70；add x4, sp, #0x5c；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E16A4
+VID2-0123,ustream 起始码,吻合,pb3 file 0x555738 起=000001e000000000000001c000000000000001e100000000；含 00 00 01 E0/C0/E1 与 00 00 00 01 模式。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x555738
+VID2-0124,ustream 解析/帧取用函数,限定,"pb3 file 0x1E0E80 首指令 stp x19, x20, [sp, #-0x30]!；str x30, [sp, #0x18]；cbz x1, #0x11f5f6ef8；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E0E80
+VID2-0125,ustream 解析/帧取用函数,限定,"pb3 file 0x1E1270 首指令 stp x19, x20, [sp, #-0x50]!；mov x20, x1；mov x19, x2；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1270
+VID2-0126,ustream 解析/帧取用函数,限定,"pb3 file 0x1E1470 首指令 stp x19, x20, [sp, #-0xa0]!；stp x24, x30, [sp, #0x28]；mov w24, w1；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1470
+VID2-0127,帧描述符结构,限定,12 B out_desc 结构来自函数反汇编（0x1E1470 段），未逐帧动态验证。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1470
+VID2-0128,ustream 解析/帧取用函数,限定,"pb3 file 0x1E17CC 首指令 str x0, [x23]；mov w0, #0；ldr w1, [x22]；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E17CC
+VID2-0129,ustream 解析/帧取用函数,限定,"pb3 file 0x1E17B4 首指令 ldp w3, w2, [x19, #0x88]；add w2, w2, #1；cmp w3, w2；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E17B4
+VID2-0130,ustream 解析/帧取用函数,限定,"pb3 file 0x1E14A4 首指令 cbz w0, #0x11f5f74ec；ldr x0, [x1, #0x10]；adrp x1, #0x11f9c9000；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E14A4
+VID2-0131,ustream 解析/帧取用函数,限定,"pb3 file 0x1E0E20 首指令 stp x19, x20, [sp, #-0x20]!；mov x19, x0；mov w20, w2；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E0E20
+VID2-0132,ustream 解析/帧取用函数,限定,"pb3 file 0x1DDBBC 首指令 adrp x1, #0x11ecab000；add x1, x1, #0xee8；mov x0, #0xa0；头结构/字段偏移与日志串来自原表反汇编，未逐指令重解。",work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1DDBBC
+VID2-0133,RCP 编码上下文/环/中断参数,限定,VclSystemMuxManager::SetChunkInfo 输出 VCL_CHUNK_INFO_ENC：+0x00 类型、+0x04 4/6、+0x08 u64 ；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1862B0
+VID2-0134,RCP 编码上下文/环/中断参数,限定,VclSystemMuxManager 方法名（符号串）：SetInitParamTSMux(SAvpiTSMInit*)、SetInitParamUSTMux(SAvp；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x53DB80
+VID2-0135,RCP 编码上下文/环/中断参数,限定,另一条消费链：对 ctx+0x28/+0x30 的对象做虚调用（槽 +0x28、+0x50），把返回字节数累加进 ctx+0x3c；它不直接调 analyzeUstrea；已核对应 app/pb3/rtos 结构，语义保留原等级。,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E6970
+HW-0728,MONI builder/Set_MONI_Area 入口,限定,"app file 0x100DFF0（VA 0x1DA43FF0）首指令 and x4, x2, #0xffff；mov x2, x4；adrp x5, #0x1da44000；入口存在，0x60 B/模式块与 area/addr 字段沿用原表反汇编。",work/compress_pr_app.bin @0x100DFF0
+HW-0731,MONI builder/Set_MONI_Area 入口,限定,"app file 0xAC54E0（VA 0x1D4FB4E0）首指令 stp x19, x20, [sp, #-0x20]!；mov w19, w0；cmp w0, #3；入口存在，0x60 B/模式块与 area/addr 字段沿用原表反汇编。",work/compress_pr_app.bin @0xAC54E0
+MISC-0127,osdover 8 个 FDL 块运行时地址,限定,若 osdover 整块落到 PA 0x066A0000（◇ 映射假设），块偏移 0x0/0x19AC0/0xDCE10/0x123B80/0x12B500/0x228FF0/0x2A6130/0x2DF360 对应 font0=0x066A0000、font7=0x0697F360；代码未直接按该基址寻址。,work/upd_tools/out/v27_plain/26_osdover.bin；正文 work/osd_fdl
+RR-0009,真机服务模式/MMIO 历史实测,限定,真机 0x16485440=0x00808000：Color Bar 数据，不是 OVSIZE/timing；属真机只读实测记录，本轮离线未重连设备，保留原实测值。,原表真机证据（work/realread/20261207）
+RR-0025,真机服务模式/MMIO 历史实测,限定,SD2 页 0x19828000：无卡、插卡后 4B 读均 pipe error；该块在服务模式始终未上电/不可访问，永久跳过；SD2 状态只能从 DTB/驱动静态判断；属真机只读实测记录，本轮离线未重连设备，保留原实测值。,原表真机证据（work/realread/20261207）
+RR-0032,真机服务模式/MMIO 历史实测,限定,真机读 0x4_0FA5B230 与 0x4_0FA5B860 各 512 B：均为 257 个 u16 单调表；deknee 首值 0x0000、第二 0x0007；knee 首值 0x0000、第二 0x008C；属真机只读实测记录，本轮离线未重连设备，保留原实测值。,原表真机证据（work/realread/20261207）
+SD-0013,H3/AUTO 命令表,限定,本地 AUTO.TXT 存在=True（wr 8 行）、AUTO.TXT.disabled 存在=False（wr None 行）、H3.TXT 本地存在=False；命令条数/具体 wr 内容沿用原表，未在外部盘复核。,AUTO.TXT；原表 E:/H3.TXT
+MISC-0048,font0 cMap 区段（阿拉伯文/PUA/Forms）,限定,26_osdover 0x5B 起为 font0 cMap（c1 base 0）；容器表 c1 记录 23 段、699 字形。阿拉伯文/PUA/Forms 具体区段来自原表解析，本轮未逐段重解；总段/字形数与容器表一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0x5B；containers.csv c1
+MISC-0049,font0 cMap 区段（阿拉伯文/PUA/Forms）,限定,26_osdover 0x5B 起为 font0 cMap（c1 base 0）；容器表 c1 记录 23 段、699 字形。阿拉伯文/PUA/Forms 具体区段来自原表解析，本轮未逐段重解；总段/字形数与容器表一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0x5B；containers.csv c1
+MED-0024,LVDS/LCD 面板,限定,LVDS/SubLVDS→960×640 面板与取景左半结论来自 386/442；本轮离线未重测显示。,原表证据；R386/R442
+MED-0025,OSD/FDL 图层组件,吻合,"26_osdover 16,252,928 B；27_osddata 18,611,224 B；均为 FDL/OSD 数据/布局资源，非代码。",work/upd_tools/out/v27_plain/26_osdover.bin；work/upd_tools/out/v27_plain/27_osddata.bin
+MISC-0053,font2 cMap（泰文/希伯来/PUA）,吻合,26_osdover 0xDCE77 位于 c3 base 0xDCE10 +0x67；c3 容器表记录 69 段、726 字形，与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0xDCE77；containers.csv c3
+MISC-0054,font3 cMap（泰文 4 段）,吻合,26_osdover 0x123BDB 位于 c4 base 0x123B80 +0x5B；c4 容器表记录 4 段、183 字形，与断言一致。,work/upd_tools/out/v27_plain/26_osdover.bin @0x123BDB；containers.csv c4
+MISC-0055,font7 cMap（日文/CJK）,限定,26_osdover 0x2DF753 位于 c8 base 0x2DF360 +0x3F3；c8 容器表头记录 4135 段、6957 字形，与断言的 1879 段/3388 槽口径不同（可能为 CJK 子集/唯一值统计），需进一步对齐。,work/upd_tools/out/v27_plain/26_osdover.bin @0x2DF753；containers.csv c8
+MISC-0061,postboot1 内置 FDL 字体/头字段,吻合,pb1 file 0x2B85D0='FDL Font'；+0x38 u16=0x101、+0x3A u32=0x572ED；与内置 tpl 容器（103 字形、data_size=0x572ED）一致。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0062,postboot1 内置 FDL 字体/头字段,吻合,pb1 file 0x2B85D0='FDL Font'；+0x38 u16=0x101、+0x3A u32=0x572ED；与内置 tpl 容器（103 字形、data_size=0x572ED）一致。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0063,postboot1 内置 FDL 字体/头字段,吻合,pb1 file 0x2B85D0='FDL Font'；+0x38 u16=0x101、+0x3A u32=0x572ED；与内置 tpl 容器（103 字形、data_size=0x572ED）一致。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0064,FDL 格式识别函数,吻合,postboot1 file 0x1C590 起：长度门≤8→4；memcmp 'FDL Font'→0、'DCW ICON'→3、'STARTFONT'→1；否则 4（已核分支与表指针）。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C590
+MISC-0065,格式串字面量指针,吻合,"0x1C638/0x1C640/0x1C648=0x11f062560, 0x11f062570, 0x11f062580，指向 pb1 0x2AC560/570/580 的 FDL Font/DCW ICON/STARTFONT。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C638
+MISC-0066,FDL 字体注册函数,限定,postboot1 0x1C660 起注册函数、记录 0x58 B/项、0x1C678 调用 0x1C590；本轮核函数入口与步长，未逐指令展开。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C660
+MISC-0120,app OpenVG 字体 API 名,限定,app 'vgDestroyFont' 命中 @0x21845F0；为计时日志包装而非 FDL 渲染器（R178 结论）。,work/compress_pr_app.bin @0x21845F0
+MISC-0121,FDL 字体引擎源文件名,吻合,pb1 file 0x3183C8='fontapi.c'；与断言一致。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x3183C8
+MISC-0122,postboot1 内置 FDL 字体,吻合,"pb1 file 0x2B85D0='FDL Font'；内置 tpl 容器 base 0x2B85D0、data_size=0x572ED（约 357,101 B）。",work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0123,FDL 字体引擎源文件名,吻合,pb1 file 0x3183F8='fontapi_ovg.c'；与断言一致。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x3183F8
+MISC-0124,FDL 字体引擎源文件名,吻合,pb1 file 0x318A08='gmw_font_draw_gfx.c'；与断言一致。,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x318A08
+MISC-0077,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0078,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0079,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0080,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0081,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0082,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0083,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0084,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0085,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0086,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0087,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0088,27_osddata 结构/指针/浮点布局,限定,"27_osddata 18,612,224 B；首个≥64 B 连续 0xFF 起于 0xF94268；内容结束 0xF84260、0x10008 零洞、0xFF 填充、62,740 指针/59.2%/89% float 统计来自原表；本轮核文件头与填充边界存在，未重跑全部统计。",work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+FMT-0020,模拟器/真机显示观测,限定,模拟器 S5M2X V2.7 启动后读 PMU 命令寄存器=0xAA01（AA00|flags=1），与 09j 模型一致；属 QEMU/真机动态观测，本轮离线仅核相关组件，未重跑模拟器。,原表模拟器/真机证据
+FMT-0021,模拟器/真机显示观测,限定,模拟器 camera-ui 首屏读 ch1 +0x800/+0x250/+0x1328/+0x132C 均为 0；完整 DISP 未配置；双 UART 已拿到 ttyUSI1 uid=0 shell；审计注记：首屏 0 与后续 live 640/960 是两个时点；补注避免把“首屏未配置”误读为“DISP 不可配置”；属 QEMU/真机动态观测，本轮离线仅核相关组件，未重跑模拟器。,原表模拟器/真机证据
+FMT-0022,模拟器/真机显示观测,限定,真机 VIF 过滤环 8 条：ch0 bank1、W=960 H=540、stride=0x600、Y/C 非零 ⇒ H3“描述符半宽”排除；缓冲右半非全 0；属 QEMU/真机动态观测，本轮离线仅核相关组件，未重跑模拟器。,原表模拟器/真机证据
+FMT-0025,模拟器/真机显示观测,限定,模拟器 live 读 0x4_17CE42F0 表：前 4 条记录 +0x3C=0x280(640)、+0x40=0x3C0(960)，不是 480/3042；该表是 app 外 DRAM 模式表，需真机服务模式同址确认；属 QEMU/真机动态观测，本轮离线仅核相关组件，未重跑模拟器。,原表模拟器/真机证据
+FMT-0026,模拟器/真机显示观测,限定,模拟器 camera-ui live 读 ch1 +0x1328=0x280(640)、+0x132C=0x3C0(960)：OVSIZE=640、OHSIZE=960；输出窗口 960×640，不是 480/3042，H3′ 输出窗口半幅排除；审计注记：live 值正确；但“H3′ 排除”只对输出窗口成立，VIF 裁剪 w 仍未采，避免过度外推；属 QEMU/真机动态观测，本轮离线仅核相关组件，未重跑模拟器。,原表模拟器/真机证据
+DEEP-01-0053,loader1 组件头 version,吻合,loader1 file 0x0 u32=1（version=1）。,work/upd_tools/out/v27_plain/01_loader1.bin @0x0
+DEEP-01-0054,loader1 组件头 load/entry,限定,file 0x4 u32=0x8200000（load）、file 0x8 u32=0x8200000（entry）；两字段实为相邻 u32，原行写长度 8 B 会被读成一个 u64，字段语义成立但宽度应按 4 B×2 理解。,work/upd_tools/out/v27_plain/01_loader1.bin @0x4/0x8
+DEEP-01-0055,loader1 组件头 size/header,吻合,file 0xC u32=0x1F800（payload size 0x1F800）、file 0x10 u32=0x800（header 0x800）；两者之和 0x20000=组件全长 0x20000。,work/upd_tools/out/v27_plain/01_loader1.bin @0xC
+DEEP-01-0056,bootmon 载荷与 SHA-256,吻合,"bootmon_27_full.bin 129,024 B，SHA-256 前 16 位 382274dea111f69f；与 loader1[0x800:] 逐字节相同=True。",work/smcentry/bootmon_27_full.bin @0x0
+DEEP-01-0057,bootmon 指令/数据位置复核,吻合,"bootmon file 0x0（VA 0x8200000）：mov x0, xzr；mov x1, xzr；mov x2, xzr；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x0
+DEEP-01-0058,bootmon 指令/数据位置复核,吻合,"bootmon file 0x218（VA 0x8200218）：mrs x0, mpidr_el1；and x0, x0, #3；cmp x0, xzr；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x218
+DEEP-01-0059,bootmon 指令/数据位置复核,吻合,"bootmon file 0x20A8（VA 0x82020A8）：sub sp, sp, #0x860；stp x19, x20, [sp]；str x30, [sp, #0x10]；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x20A8
+DEEP-01-0060,bootmon 指令/数据位置复核,吻合,"bootmon file 0x20E0（VA 0x82020E0）：mov w1, #0xc200；movk w1, #1, lsl #16；mov w0, #6；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x20E0
+DEEP-01-0061,bootmon 指令/数据位置复核,吻合,"bootmon file 0x22E8（VA 0x82022E8）：mov x0, #0x80000；movk x0, #4, lsl #32；bl #0x8202948；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x22E8
+DEEP-01-0062,bootmon 指令/数据位置复核,吻合,"bootmon file 0x214C（VA 0x820214C）：mov w3, #0；add x2, sp, #0x60；mov w1, #4；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x214C
+DEEP-01-0063,bootmon 指令/数据位置复核,吻合,"bootmon file 0x2168（VA 0x8202168）：bl #0x8201550；mov w1, #0x100；strb wzr, [sp, #0x5c]；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x2168
+DEEP-01-0064,bootmon 指令/数据位置复核,吻合,"bootmon file 0x2188（VA 0x8202188）：str w1, [sp, #0x4c]；ldr w1, [sp, #0x150]；str w1, [sp, #0x50]；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x2188
+DEEP-01-0065,bootmon 指令/数据位置复核,吻合,"bootmon file 0x21F8（VA 0x82021F8）：ldp w3, w1, [sp, #0x78]；sub w0, w3, w0；lsl w0, w0, #9；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x21F8
+DEEP-01-0066,bootmon 指令/数据位置复核,吻合,"bootmon file 0x222C（VA 0x820222C）：strb w0, [x20, #8]；cbnz w0, #0x820228c；mov x19, #0x2d0e0000；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x222C
+DEEP-01-0067,bootmon 指令/数据位置复核,吻合,"bootmon file 0x2248（VA 0x8202248）：mov w0, #0x6600；movk w0, #1, lsl #16；bl #0x8205e08；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x2248
+DEEP-01-0068,bootmon 指令/数据位置复核,吻合,"bootmon file 0x2268（VA 0x8202268）：mov w0, #0x6604；movk w0, #1, lsl #16；ldr w1, [x19, #4]；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x2268
+DEEP-01-0069,bootmon 指令/数据位置复核,吻合,"bootmon file 0x228C（VA 0x820228C）：ldr x0, [sp, #0x68]；bl #0x8201df4；cbz w0, #0x820229c；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x228C
+DEEP-01-0070,bootmon 指令/数据位置复核,吻合,"bootmon file 0x408（VA 0x8200408）：mov x2, #0x400；msr scr_el3, x2；mov x0, #0x3c5；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x408
+BOOT-0079,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/compress_pr_app.bin @0x1320FC
+BOOT-0080,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/smcentry/bootmon_27_full.bin
+DEEP-01-0071,bootmon 指令/数据位置复核,吻合,"bootmon file 0x248（VA 0x8200248）：mov x2, #0xc08；movk x2, #8, lsl #16；movk x2, #4, lsl #32；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x248
+DEEP-01-0072,bootmon 指令/数据位置复核,吻合,"bootmon file 0xB46C（VA 0x820B46C）：adrp x0, #0x8400000；ldr x0, [x0, #0x1f8]；adrp x1, #0x8400000；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0xB46C
+DEEP-01-0073,bootmon 指令/数据位置复核,吻合,"bootmon file 0x1D84（VA 0x8201D84）：cbz x0, #0x8201dec；cbz x1, #0x8201dec；stp x19, x20, [sp, #-0x20]!；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0x1D84
+DEEP-01-0074,bootmon 指令/数据位置复核,吻合,"bootmon file 0xBE7C（VA 0x820BE7C）：cmp x19, #3；b.ne #0x820be90；mov x1, x4；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0xBE7C
+DEEP-01-0075,bootmon 指令/数据位置复核,吻合,"bootmon file 0xBF80（VA 0x820BF80）：mov x0, #0xc00；movk x0, #8, lsl #16；movk x0, #4, lsl #32；落在断言所述启动函数内。",work/smcentry/bootmon_27_full.bin @0xBF80
+DEEP-01-0076,app 魔数写/清函数偏移与 VA 映射,差异,"app file 0x131F40 首指令 stp x19, x30, [sp, #-0x20]!；mov x19, x0；strb wzr, [x0, #0x10]；按 app 基址 0x1CA36000，VA 应为 0x1CB67F40，断言 VA/PA 0x0x1_1D3D9F40 偏 +0x872000；功能描述本身成立。",work/compress_pr_app.bin @0x131F40
+DEEP-01-0077,app 魔数写/清函数偏移与 VA 映射,差异,"app file 0x131F90 首指令 str x30, [sp, #-0x20]!；add x1, sp, #0x20；mov x0, #1；按 app 基址 0x1CA36000，VA 应为 0x1CB67F90，断言 VA/PA 0x0x1_1D3D9F90 偏 +0x872000；功能描述本身成立。",work/compress_pr_app.bin @0x131F90
+DEEP-01-0078,app 魔数写/清函数偏移与 VA 映射,差异,"app file 0x132170 首指令 mov x2, #8；mov w1, #0；mov x0, #0xc08；按 app 基址 0x1CA36000，VA 应为 0x1CB68170，断言 VA/PA 0x0x1_1D3DA170 偏 +0x872000；功能描述本身成立。",work/compress_pr_app.bin @0x132170
+BOOT-0081,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/00_rtos.bin @0x32060
+BOOT-0082,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/00_rtos.bin @0x32088
+BOOT-0083,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/program_decomp/sub/00_rtos.bin @0x320D4
+BOOT-0084,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/smcentry/bootmon_27_full.bin @0x213C
+BOOT-0085,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/smcentry/bootmon_27_full.bin @0x21E8
+BOOT-0086,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,本表实测切片 SHA @0x1A5C00
+BOOT-0087,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,09d §4.2
+BOOT-0088,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,本表实测 decompress+sha @0x0
+BOOT-0089,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,09d §5.2 @0x5CB4
+BOOT-0090,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,本表实测 superblock @0x755400
+BOOT-0091,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,本表实测 superblock @0xAAB400
+BOOT-0092,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,work/smcentry/bootmon_27_full.bin @0xD3D0
+BOOT-0093,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,本表实测 + work/unpacked/image7/README.md @0x1D01400
+BOOT-0094,原始字节、偏移、表项与现有伪代码复核,限定,已核启动链相关组件；语义保留原等级。,本表实测 + 09d 未决
+MED-8001,快门/半按 KEY 任务入口,吻合,tasks.csv KEY entry_va=0x11D535D60、create_pri=45、tcb_pri_low=44；与断言 VA 0x1_1D535D60/pri44 对应。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv KEY
+MED-8002,拍照处理链任务入口/优先级,吻合,tasks.csv：JPEG 0x11D4ECAE0/pri14；SRO0M 0x11D4DF4F0/pri24；B2B0M 0x11D42D050/pri24；B2R0M 0x11D4385D0/pri24；R2Y0M 0x11D4A78B0/pri24；CNOFLM0 0x11D442280/pri24；IPUM0 0x11D46E8E0/pri24；RSZMAIN 0x11D4B6B00/pri24；与断言 pri13/pri23 一致。,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv
+MED-8053,拍照/视频内存属性枚举串,吻合,app file 0x20B5E69 起串 'JPG_GRP…'；含 eSMU_ATR_JPG_GRP/JPG/MOVWORK_GRP 等，与断言属性族一致。,work/compress_pr_app.bin @0x20B5E69
+DEEP-05-0019,能力 getter 簇,限定,"app file 0x83CE00 首指令 tst x1, #0xf；b.ne #0x1d272f44；ldr x20, [x21, #0x348]；字段 +0x1C..+0x98 的 getter 语义未定。",work/compress_pr_app.bin @0x83CE00
+DEEP-05-0020,SDM[7] 结构字段与 VA 映射,差异,file 0x20C3A20 字段 Hwin=3042/Hstart=10/Vstart=26/Vwin=2026/Hact=3032/Vact=2012/stride=1536 与断言值一致；但 VA 应为 0x1EAF9A20，断言 0x1EAF9420 偏 -0x600（0x1EAF9420 对应 file 0x20C3420）。,work/compress_pr_app.bin @0x20C3A20
+DEEP-05-0021,SDM[18] 结构字段与 VA 映射,差异,file 0x20C3960 字段 Hwin=3042/Hstart=10/Vstart=26/Vwin=1718/Hact=3032/Vact=1708/stride=1536 与断言一致；但 VA 应为 0x1EAF9960，断言 0x1EAF9360 偏 -0x600。,work/compress_pr_app.bin @0x20C3960
+DEEP-05-0022,VdOut[7/18] 结构,限定,app file 0x20BB280（VA 0x1EAF1280）起 1056 B=24×44 B；SDM7/18 的 VdOut 字段从 +0x0C 起 44 B 结构，逐字段值沿用原表。,work/compress_pr_app.bin @0x20BB280
+MED-0033,编码/封装/写卡语义,限定,DTB shared_commem 的 video-addr/video-size 属性值是指向描述符字段的指针（0x4_AC000028/0x4_AC0000；模块归属与流程来自原表静态分析。,"work/compress_pr_app.bin；b'LOAD\x00\x00\x00\x00\x18\xfb\xfb!\x01\x00\x00\x00`\xb0!""\x01\x00\x00\x00\x00`W!\x01\x00\x00\x00`\xb0!""\x01\x00\x00\x00\x00`A\x1f\x01\x00\x00\x00\x18U\x9f\x1f\x01\x00\x00\x00\x00\x04\x00\x14p)\xf8\xb0\x10B0\x91\x00\x02\x1f\xd6\x00\x00\x00\x00\x90)\xf8\xf0\x10\x82(\x91\x00\x02\x1f\xd6\x00\x00\…"
+MED-0074,display gamma/LUT 描述符消费者,限定,app 0x11499C8 描述符表 0 处 ADRP+ADD 直接引用；消费者经 IEFW/资源装载器的可能性保留。,work/compress_pr_app.bin @0x11499C8
+MED-0075,VdOut 读取器 0x97E190,吻合,"app file 0x97E190（VA 0x1D3B4190）首指令 sub sp, sp, #0x240；stp x19, x20, [sp, #0x60]；stp x21, x22, [sp, #0x70]；按 44 B×24 搜索 VdOut 表（0x20BB280），取 +0x0C..+0x28 字段。",work/compress_pr_app.bin @0x97E190
+MED-0076,VdOut→crop 结构构造,限定,"app file 0x97E294 首指令 ldrh w2, [x0, #0x1c]；ldrh w13, [x0, #0x18]；ldr w1, [x0, #4]；14 个 u16 栈结构来自原表反汇编；字段/调用点在 0x97E190 函数内。",work/compress_pr_app.bin @0x97E294
+MED-0077,VdOut→crop 调用点 0x98B440,限定,app file 0x98B440 实测首指令 ret ；udf #0；udf #0（RET-only stub 0xD65F03C0），调用点为候选提交；内部 MMIO 落点未展开。,work/compress_pr_app.bin @0x98B440

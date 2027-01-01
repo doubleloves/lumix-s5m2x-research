@@ -1,0 +1,25 @@
+candidate,layer,result,offset_in_candidate,recomputed_va,coordinate,detail,source
+PS-0040,原厂模板,差异,0xC5C80,0x10F9EBC80,一致,初值29条全部flag4，附终止项。偏移0xC5C80相对rtos.bin，完整program须加512 B。原厂可见数量须区分运行时刷新。,work/unpacked/rtos/rtos.bin
+PS-0041,原厂模板,差异,0xC5E60,0x10F9EBE60,一致,初值18条全部flag4，0x130含终止项。entry16 code12。完整program中为0xC6060。,work/unpacked/rtos/rtos.bin
+PS-0042,原厂模板,差异,0xC60E0,0x10F9EC0E0,一致,29/29条初值4，完整program中为0xC62E0。静态未核所有刷新分支。,work/unpacked/rtos/rtos.bin
+PS-0043,原厂字面量,限定,0x10F400,0x11CB45400,一致,两枚原始谓词指针相符。与菜单刷新策略及试验替代值分离。,work/compress_pr_app.bin
+PS-0044,刷新与轮播,限定,0x10F000,0x11CB45000,一致,0x10F3F0/3F8分别指表1/2。16是演示索引，不能把初始flag计数当成运行时顺序。,work/compress_pr_app.bin + arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §14–16
+PS-0045,原厂模板,差异,0xC5DB0,0x10F9EBDB0,一致,entry19..22确为36..39，0xC5DB0是RTOS偏移，完整program为0xC5FB0。,work/unpacked/rtos/rtos.bin
+PS-0046,试验布局,差异,0xC5DF0,0x10F9EBDF0,一致,0xC5DF0指向entry23，非17。entry17在RTOS 0xC5D90，另15、16、18、23..28初值也为4。20项为演示排序。,work/unpacked/rtos/rtos.bin + arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §21–22
+PS-0047,原厂标题表,吻合,0x550E48,0x11F306E48,一致,38项×4 B并附终止项共156 B。零基22对应12→3221，标题指针槽0x268F68。,analysis/comps/07_postboot1_r.bin
+PS-0048,原厂标题读取,限定,0x268098,0x11F01E098,一致,8 B原值相符。首4 B加载表指针，+4才取标题索引。演示状态另列。,analysis/comps/07_postboot1_r.bin
+PS-0049,语言查询,限定,0x1796B0,0x11EF2F6B0,一致,0x179760/768/770均为64位指针槽。语言编号6是会话值，不能当静态索引字节。,analysis/comps/07_postboot1_r.bin + arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §36
+PS-0050,历史相机会话,限定,,,,历史西语标题读回曾成立。664记录已恢复Like2100(HLG)，不外推其他语言或当前状态。,arrilogc3/664-S5M2X内建ARRI-LogC3栏目-真机RAM注入与选择修复方案-20261215.md §0
+PS-0051,历史试验高亮,限定,,,,按归一化、raw、轮播顺序为0/12/16。661记录0/16/12采用不同顺序。高亮与提交区分。,arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §32 + arrilogc3/664-S5M2X内建ARRI-LogC3栏目-真机RAM注入与选择修复方案-20261215.md §1
+PS-0052,历史选择试验,限定,,,,t127按SET后截图仍为STD。t139报告为实验下HLG图标，未推出机身提交。664记录辅助已停止。,arrilogc3/664-S5M2X内建ARRI-LogC3栏目-真机RAM注入与选择修复方案-20261215.md §0–1 + work/emus5m2x/shots/s5m2x_t127-after-set_20261215.png
+PS-0053,历史试验输入,限定,,,,0x9929B0→0x9929B4为32位来源与8位目标。t132日志未直接打印源地址，三个上下文值按661转述。,work/compress_pr_app.bin + arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §32
+PS-0054,历史缓存,限定,,,,记录净长208 B，四对源地址相邻差交替为0xF0与0x1C8，非连续8×208 B。另有独立工作上下文。,arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §25 + work/emufirst/arri_logc3_data
+PS-0055,原厂gamma,差异,0x1D0B618,0x11E741618,偏差,声明VA/PA均高0x5000。表VA 0x11E741618，set45在0x1D0C2C0，p0/p1=1/0，原厂Y末1302。782是试验。,work/compress_pr_app.bin
+PS-0056,原厂LUT选择,吻合,0x827CA8,0x11D25DCA8,一致,compact10命中0x8279AC，取三指针。id9偏移0x1ECB8F0/0x1ED05B4/0x1ED5278，原厂内容独立于试验。,work/compress_pr_app.bin
+PS-0057,历史试验指针,限定,,,,t134日志6行GET21共4个上下文，未直接打印三平面地址。+0x68/70/78内容来自661转述。,arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §34 + work/emufirst/arri_logc3_data/t134_lut_id9_pointers_loaded.log
+PS-0058,试验镜像,限定,0x1D0D1A0,0x11E7431A0,一致,存量镜像解压比对仅4个记录XY共624个差异字节、id9共35196个差异字节。XY=跨机rec89。名称slot7的文件实际用于本试验id9。,work/emufirst/arri_logc3_data/06_compress_pr_arri_logc3.v27x.bin + work/s1m2e_base/decrypted/S1M2/_views/app.bin
+PS-0059,历史试验日志,差异,,,,t122和t127目标上下文各有1轮Y等于rec89。t127同一上下文第2轮与原厂rec27..31的Y相同。32/64/96是原厂X前段，不能作为Y判据。,work/emufirst/arri_logc3_data/t122* + t127*
+PS-0060,图标负对照,差异,,,,file 0x1D33938在app，非osdover。t127与t129截图逐字节相同，右上仍HLG 2100，仅排除该次改名有效，未证明sprite来源。,work/compress_pr_app.bin + work/emus5m2x/shots
+PS-0061,矩阵与黑位边界,未决,0x1D13800,0x11E749800,一致,20×0x424矩阵库跨试验完全未变。无成品基线支持将推测加性黑位95/128写成硬件实参。,work/compress_pr_app.bin + work/emufirst/arri_logc3_data/06_compress_pr_arri_logc3.v27x.bin + arrilogc3/591、597
+PS-0062,历史相机会话,限定,,,,前期仅UI读回。664记录已回滚，未写成像数据层，未验证成品。,arrilogc3/664-S5M2X内建ARRI-LogC3栏目-真机RAM注入与选择修复方案-20261215.md §0
+PS-0063,界面截图,限定,,,,t127标题成立，图标仍HLG，SET后菜单为STD。单张截图不能证20项完整覆盖。,work/emus5m2x/shots + arrilogc3/661-S5M2X内建ARRI-LogC3栏目-RAM注入里程碑-20261215.md §22、30

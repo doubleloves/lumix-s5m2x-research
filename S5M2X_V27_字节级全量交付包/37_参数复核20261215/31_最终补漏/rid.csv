@@ -1,0 +1,3 @@
+﻿rid,test,result,detail,source
+RR-0031,真机 AWB 曲线读数与 EEP 对照,限定,512 B 真机读数中前 27×4 B 与 eep_fix+0x300 的 108 B 逐字节一致；0x6C 后为其他数据，0x80–0xE3 仍有非零增益/限幅样式数据，不能把 512 B 全当色温曲线，后续区字段语义未定,work/realread/20261207/awb_curve.txt | work/upd_tools/out/v27_plain/18_eep_fix.bin@0x300 | analysis/443-data/08e-awb/section_r3.md
+SEN-0014,曝光/增益流程边界核对,未决,该行为流程性说明而非单一寄存器：SHR/SVR 与 TG 行时间、增益/HCG 的 I2C 写序列分属不同层；TG/ims 静态表已在02/03专题核对，但“具体寄存器表见 ims/DD_I2C”的完整对应及运行期 HCG 切换未闭环,"analysis/443-data/03-sensor-isp/section.md:72,171 | analysis/443-S5M2X_V27_交付包/37_参数复核20261215/02_传感器/README.md | analysis/443-S5M2X_V27_交付包/37_参数复核20261215/03_ISP/README.md"

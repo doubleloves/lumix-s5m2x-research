@@ -1,0 +1,38 @@
+﻿priority,class,rid,field,current,suggested,basis,verification
+P1,file_offset,CLK-0136,file_offset,0xB1F4,0xB9F4,CANON §3 loader1 VA=file+0x081FF800；08b-clock/evidence/loader1_clock_excerpts.txt: nf_clk_enable real VA/PA 0x0820B1F4 file 0xB9F4,"01_loader1.bin[0xB9F4]=20 7A 02 B0 (adrp x0,#0xd150000)；现值[0xB1F4]=06 02 00 94 (BL)"
+P1,file_offset,CLK-0137,file_offset,0xB20C,0xBA0C,同上；loader1_clock_excerpts.txt: nf_clk_disable real VA/PA 0x0820B20C file 0xBA0C,"01_loader1.bin[0xBA0C]=20 7A 02 B0 (adrp x0,#0xd150000)；现值[0xB20C]=FB FF FF 17 (b)"
+P1,file_offset,BOOT3-0161,file_offset,0x408,0xC08,evidence 自述逐 word 解码 @0x08200408（d2808002…）；VA=file+0x081FF800,"01_loader1.bin[0xC08]=02 80 80 D2 (mov x2,#0x400=d2808002)；现值[0x408] 全 0"
+P1,file_offset,BOOT3-0163,file_offset,0xC480,0xCC80,行义：0x0820C480–0x0820C800 为未占用 EL3 stub 槽（零区）；VA=file+0x081FF800,01_loader1.bin[0xCC80] 起为 0 区；现值[0xC480]=C0 03 5F D6 (ret)
+P1,va_pa,PMU2-0109,va/pa,0x08206FB8 / 0x08206FB8,0x082067B8 / 0x082067B8,"file_offset 0x6FB8 正确（bytes=20 B4 0F B9 = str w0,[x1,#0xFB4]，与行义 #0xFB4 一致）；evidence 引用的 loader1_a64_full.dis 地址比真实地址大 0x800（08b evidence 头已注明）",真实 VA = 0x6FB8+0x081FF800 = 0x082067B8
+P2,pa,IO7-0042,pa,0x4_0AC000008,0x4_AC000008,work/unpacked/dtb/devicetree.dts:1088 reg=<0x4 0xac000008 0x0 0x1000> → PA 0x4_ac000008,现值 0x4_0AC000008 为 38-bit（尾段 9 位），不合 36-bit 口径
+P2,pa,LIN-0222,pa,0x4_0AC000008,0x4_AC000008,同上 DTB 节点 snipcufs_rtos@0（devicetree.dts:1084-1089）,现值 0x4_0AC000008 为 38-bit
+P2,va_pa,STOR-0022,va/pa,va=0x1_2E2D0C8 / pa 空,va=0x1_1E8630C8 / pa=0x4_1E8630C8,app 公式 VA=0x11CA36000+file；file_offset=0x1E2D0C8,0x11CA36000+0x1E2D0C8=0x11E8630C8；现 va 尾段仅 7 位，数值不符
+P3,口径,EXIF2-0164,va/pa,fo=0x8A670 va=0x1_1EE40670,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,EXIF2-0165,va/pa,fo=0x8A690 va=0x1_1EE40690,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,EXIF2-0166,va/pa,fo=0x94410 va=0x1_1EE4A410,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,EXIF2-0167,va/pa,fo=0x8B804 va=0x1_1EE4178C,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,EXIF2-0168,va/pa,fo=0x8B78C va=0x1_1EE4178C,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,MED-0842,va/pa,fo=0x8A670 va=0x1_1EE40670,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,MED-0843,va/pa,fo=0x8A690 va=0x1_1EE40690,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,MED-0844,va/pa,fo=0x94410 va=0x1_1EE4A410,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,MISC-0064,va/pa,fo=0x1C590 va=0x1_1EDD2590,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,MISC-0065,va/pa,fo=0x1C638 va=0x1_1EDD2638,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,口径,MISC-0066,va/pa,fo=0x1C660 va=0x1_1EDD2660,确认基址：09k 口径为 fo<0x26EAB0 用 0x1_20F96000+fo（映像区）；若确为资源区视角请在 meaning 注明,09k-awb/section_r3.md:7（映像区 0x1_20F96000 / 资源区 0x1_1EDB6000）；postboot1 LOAD 头 p2=0x120F96000、p4=0x11EDB6000（07_postboot1_r.bin[0:0x38] 直读）,05-media/section.md:3087 与 09m/09n 均按 0x1_1EDB6000+file 记，存在跨域口径分歧
+P3,字段置位,HW-2022,va,0x20001,清空,value=0x00020001 为错误码；va 列不应承载错误码,该行 meaning：pd 入参>0x1F 统一返回 0x00020001
+P3,列语义,SW4-0181,va/pa,va=0x08405000 / pa=0x08405400,移入 value/meaning，或加注“NEW/EXPECT 两缓冲”,行内 register 已注明 NEW=0x08405000 / EXPECT=0x08405400，非 VA→PA 对,R409 §A.1；work/sdsafe/stub_v4_0820c300.dis:54–68
+P3,evidence,SW4-0002,evidence,…（file 0x36A00）,…（file 0x10A00）,file_offset 已修为 0x10A00，evidence 文字未同步,rtos.bin[0x10A00]=F1 7F BF A9；va=0x1_0F936A00
+P3,口径,STOR-0007,file_offset/length,fo=0x800 len=131072,确认 NAND 偏移 vs 组件内偏移；若组件内则 len≤129024,loader1 文件 131072 B，0x800+131072 越尾 2048 B,行义：loader1 位于 NAND flash 0x0、128 KiB
+P3,生成器,AWB2-0071,va/pa,va=0x1_1CA36000 / pa=0x4_1CA36000,清空（语义/方法行，file_offset=0 不构成地址）,build_atlas.py 对 va 空+file_offset=0 的行按公式回填，误伤方法行,源 rows.csv 该行 va/pa 为空；meaning 为“方法：capstone…”
+P3,生成器,AUD2-0024,va/pa,va=0x1_1CA36000 / pa=0x4_1CA36000,清空（结论行）,同上自动回填；行义为“0x1_17CDF148 不在任何组件文件中”的结论,源 rows.csv 该行 va/pa 为空
+P3,必填,PMU2-0150,component,（空）,补 component（如“PMIC token scan”/“证据集”）,schema §2 component 必填；该行为 PMIC 关键词负结果,09j-pmic/rows.csv 现况
+P3,必填,PMU2-0155,component,（空）,补 component（如“电源架构”）,schema §2 component 必填,09j-pmic/rows.csv 现况
+P3,必填,PMU2-0156,component,（空）,补 component（如“外置 PMIC 负结果”）,schema §2 component 必填,09j-pmic/rows.csv 现况
+P3,批量,(29 行),length,非整数（257×u16、24×0xC0、18×u64、0x0C…）,改为整数或两列（条目数/条目字节）,schema §2 length 为 int,本轮扫描 length_nonint=29
+P3,批量,(120 行),layer,user(100)/fs(5)/hw(15),扩 schema 枚举或映射到既有 10 类,schema §2 layer 枚举仅 10 类,全部为 00-base 旧行
+P3,批量,(46 行),file_offset/pa,算术式：+0x00、program+0x200、0x4_AC000000+0x08,解析成数值再入表,生成器 parse_num 不识别 + 表达式,BASE-0024..0030、BOOT3-0019..0025、BOOT3-0168..0176、BASE-0085
+P3,批量,(169 行),evidence,evidence/ 相对路径或缺失工件,统一相对域目录；缺失工件补落盘或改引报告号,本轮严格口径不可解析 169/7834（2.8%）,09a 61、09j 38、08d 22、08f 7、09f 5、08c 4
+P3,产物,(9 域),graph_r3.json,缺失,补图：08f/09b/09d/09e/09i/09k/09m/09n/09o,schema §1 每域 graph.json 必填,目录级检查
+P3,产物,(3 域),evidence/,缺失：09d-boot、09e-af、09f-io,补 evidence 目录（反汇编/脚本/摘录）,schema §1 evidence 可选但地址类行需可复核,目录级检查
+P3,产物,(2 目录),09j2-pmic / 09n2-exif,仅 evidence，无 rows/section/graph,确认是否为中间目录；否则清理或补交付,schema §1 四产物约定,目录级检查
+P3,产物,09p-patch,rows.csv,无（仅 patch_index.csv 55 PAT 行 + section）,转成 schema rows.csv 或单独说明为非 schema 产物,schema §1,目录级检查
+P3,schema,(40 前缀),rid 白名单,schema §2 仅列 10 个前缀,扩到实际 40 个（BASE/BOOT/HW/SEN/ISP/AF/MED/IO/SW/QA + 09 新增 STOR/LIN/UPD/AWB2/MISC/SEN4/PMU2/EXIF2…）,本轮统计 rid 前缀 40 个,scan.json structure.rid_prefixes

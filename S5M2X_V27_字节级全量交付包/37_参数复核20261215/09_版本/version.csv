@@ -1,0 +1,250 @@
+﻿rid,test,result,detail,source
+VDB-0004,按当版容器分离应用,吻合,V21 长 62202700 B，摘要 20610753fe6e586b,v21_plain/05_program.bin
+VDB-0005,按当版容器分离应用,吻合,V21 长 62202700 B，摘要 20610753fe6e586b,v21_plain/05_program.bin
+VDB-0006,按当版容器分离应用,限定,V21 长 62202700 B，摘要 20610753fe6e586b，T1[0] 描述符在 +0，数据起点在 +0x200，来源是子镜像+0x170B4,v21_plain/05_program.bin
+VDA-0001,头字段/文件长度/摘要,吻合,核得 0x0215,S5m2XV21.bin
+VDA-0002,头字段/文件长度/摘要,吻合,核得 0x09241740,S5m2XV21.bin
+VDA-0003,头字段/文件长度/摘要,吻合,核得 205683712,S5m2XV21.bin
+VDA-0004,头字段/文件长度/摘要,吻合,核得 1939a418616e0975,S5m2XV21.bin
+VDA-0005,头字段/文件长度/摘要,吻合,核得 0x36,S5m2XV21.bin
+VDF-0001,样本版本与整包摘要,吻合,0x215，1939a418616e0975,S5m2XV21.bin
+VDB-0007,按当版容器分离应用,吻合,V22 长 62399820 B，摘要 124789ecdfb4fd08,v22_plain/05_program.bin
+VDB-0008,按当版容器分离应用,吻合,V22 长 62399820 B，摘要 124789ecdfb4fd08,v22_plain/05_program.bin
+VDB-0009,按当版容器分离应用,限定,V22 长 62399820 B，摘要 124789ecdfb4fd08，T1[0] 描述符在 +0，数据起点在 +0x200，来源是子镜像+0x170B4,v22_plain/05_program.bin
+VDA-0006,头字段/文件长度/摘要,吻合,核得 0x0225,S5m2XV22.bin
+VDA-0007,头字段/文件长度/摘要,吻合,核得 0x01171857,S5m2XV22.bin
+VDA-0008,头字段/文件长度/摘要,吻合,核得 208567296,S5m2XV22.bin
+VDA-0009,头字段/文件长度/摘要,吻合,核得 d5d5e639ce29acf2,S5m2XV22.bin
+VDA-0010,头字段/文件长度/摘要,吻合,核得 0x38,S5m2XV22.bin
+VDF-0002,样本版本与整包摘要,吻合,0x225，d5d5e639ce29acf2,S5m2XV22.bin
+VDB-0010,按当版容器分离应用,吻合,V23 长 62313804 B，摘要 51313f5ed0da900a,v23_plain/05_program.bin
+VDB-0011,按当版容器分离应用,吻合,V23 长 62313804 B，摘要 51313f5ed0da900a,v23_plain/05_program.bin
+VDB-0012,按当版容器分离应用,限定,V23 长 62313804 B，摘要 51313f5ed0da900a，T1[0] 描述符在 +0，数据起点在 +0x200，来源是子镜像+0x170B4,v23_plain/05_program.bin
+VDA-0011,头字段/文件长度/摘要,吻合,核得 0x0234,S5m2XV23.bin
+VDA-0012,头字段/文件长度/摘要,吻合,核得 0x06240438,S5m2XV23.bin
+VDA-0013,头字段/文件长度/摘要,吻合,核得 208567296,S5m2XV23.bin
+VDA-0014,头字段/文件长度/摘要,吻合,核得 f3e1e8b3f074d84a,S5m2XV23.bin
+VDA-0015,头字段/文件长度/摘要,吻合,核得 0x38,S5m2XV23.bin
+VDF-0003,样本版本与整包摘要,吻合,0x234，f3e1e8b3f074d84a,S5m2XV23.bin
+VDB-0013,按当版容器分离应用,吻合,V24 长 36097920 B，摘要 746f65298f638e6a,v24_plain/06_compress_pr.bin
+VDB-0014,按当版容器分离应用,吻合,V24 长 36097920 B，摘要 746f65298f638e6a,v24_plain/06_compress_pr.bin
+VDB-0015,按当版容器分离应用,吻合,V24 长 36097920 B，摘要 746f65298f638e6a，压缩流 14761717 B,v24_plain/06_compress_pr.bin
+VDA-0016,头字段/文件长度/摘要,吻合,核得 0x0246,S5m2XV24.bin
+VDA-0017,头字段/文件长度/摘要,吻合,核得 0x10080928,S5m2XV24.bin
+VDA-0018,头字段/文件长度/摘要,吻合,核得 179207168,S5m2XV24.bin
+VDA-0019,头字段/文件长度/摘要,吻合,核得 f98af181743dbd97,S5m2XV24.bin
+VDA-0020,头字段/文件长度/摘要,吻合,核得 0x3a,S5m2XV24.bin
+VDF-0004,样本版本与整包摘要,吻合,0x246，f98af181743dbd97,S5m2XV24.bin
+VDB-0016,按当版容器分离应用,吻合,V25 长 36114560 B，摘要 a5b3bb4dc45d4d3a,v25_plain/06_compress_pr.bin
+VDB-0017,按当版容器分离应用,吻合,V25 长 36114560 B，摘要 a5b3bb4dc45d4d3a,v25_plain/06_compress_pr.bin
+VDB-0018,按当版容器分离应用,吻合,V25 长 36114560 B，摘要 a5b3bb4dc45d4d3a，压缩流 14761045 B,v25_plain/06_compress_pr.bin
+VDA-0021,头字段/文件长度/摘要,吻合,核得 0x0252,S5m2XV25.bin
+VDA-0022,头字段/文件长度/摘要,吻合,核得 0x11121848,S5m2XV25.bin
+VDA-0023,头字段/文件长度/摘要,吻合,核得 179207168,S5m2XV25.bin
+VDA-0024,头字段/文件长度/摘要,吻合,核得 e81f233c8ea6041b,S5m2XV25.bin
+VDA-0025,头字段/文件长度/摘要,吻合,核得 0x3a,S5m2XV25.bin
+VDF-0005,样本版本与整包摘要,吻合,0x252，e81f233c8ea6041b,S5m2XV25.bin
+VDB-0019,按当版容器分离应用,吻合,V26 长 36053504 B，摘要 20d137b8a3176228,v26_plain/06_compress_pr.bin
+VDB-0020,按当版容器分离应用,吻合,V26 长 36053504 B，摘要 20d137b8a3176228,v26_plain/06_compress_pr.bin
+VDB-0021,按当版容器分离应用,吻合,V26 长 36053504 B，摘要 20d137b8a3176228，压缩流 14758890 B,v26_plain/06_compress_pr.bin
+VDA-0026,头字段/文件长度/摘要,吻合,核得 0x0261,S5m2XV26.bin
+VDA-0027,头字段/文件长度/摘要,吻合,核得 0x12101704,S5m2XV26.bin
+VDA-0028,头字段/文件长度/摘要,吻合,核得 179207168,S5m2XV26.bin
+VDA-0029,头字段/文件长度/摘要,吻合,核得 644f55f8541ca362,S5m2XV26.bin
+VDA-0030,头字段/文件长度/摘要,吻合,核得 0x3a,S5m2XV26.bin
+VDF-0006,样本版本与整包摘要,吻合,0x261，644f55f8541ca362,S5m2XV26.bin
+VDB-0022,按当版容器分离应用,吻合,V27 长 36160000 B，摘要 75a4946f2b762f0b,v27_plain/06_compress_pr.bin
+VDB-0023,按当版容器分离应用,吻合,V27 长 36160000 B，摘要 75a4946f2b762f0b,v27_plain/06_compress_pr.bin
+VDB-0024,按当版容器分离应用,吻合,V27 长 36160000 B，摘要 75a4946f2b762f0b，压缩流 14783531 B,v27_plain/06_compress_pr.bin
+VDA-0031,头字段/文件长度/摘要,吻合,核得 0x0274,S5m2XV27.bin
+VDA-0032,头字段/文件长度/摘要,吻合,核得 0x02102019,S5m2XV27.bin
+VDA-0033,头字段/文件长度/摘要,吻合,核得 179207168,S5m2XV27.bin
+VDA-0034,头字段/文件长度/摘要,吻合,核得 58603257c06c35da,S5m2XV27.bin
+VDA-0035,头字段/文件长度/摘要,吻合,核得 0x3a,S5m2XV27.bin
+VDF-0007,样本版本与整包摘要,吻合,0x274，58603257c06c35da,S5m2XV27.bin
+VDA-0036,V27 基线组件,吻合,#0 boot 相对 0x1600，绝对 0x1800，0 B，logical=0x0，标记 2,fw/S5m2XV27.bin@0x2EC
+VDA-0037,V27 基线组件,吻合,#1 loader1 相对 0x1600，绝对 0x1800，131072 B，logical=0x0，标记 3。结构字段可对回，但原文所标 ARM32 与 AArch64 入口证据冲突,fw/S5m2XV27.bin@0x348
+VDA-0038,V27 基线组件,吻合,#2 loader2 相对 0x21600，绝对 0x21800，0 B，logical=0x20000，标记 2,fw/S5m2XV27.bin@0x3A4
+VDA-0039,V27 基线组件,吻合,#3 loader3 相对 0x21600，绝对 0x21800，0 B，logical=0x20000，标记 2,fw/S5m2XV27.bin@0x400
+VDA-0040,V27 基线组件,吻合,#4 storage 相对 0x21600，绝对 0x21800，0 B，logical=0x80000，标记 2,fw/S5m2XV27.bin@0x45C
+VDA-0041,V27 基线组件,吻合,#5 program 相对 0x21600，绝对 0x21800，46923776 B，logical=0x80000，标记 3,fw/S5m2XV27.bin@0x4B8
+VDA-0042,V27 基线组件,吻合,#6 compress_pr 相对 0x2CE1600，绝对 0x2CE1800，16777216 B，logical=0x2D40000，标记 3,fw/S5m2XV27.bin@0x514
+VDA-0043,V27 基线组件,吻合,#7 postboot1_r 相对 0x3CE1600，绝对 0x3CE1800，6553600 B，logical=0x3D40000，标记 3,fw/S5m2XV27.bin@0x570
+VDA-0044,V27 基线组件,吻合,#8 postboot2_r 相对 0x4321600，绝对 0x4321800，131072 B，logical=0x4380000，标记 3,fw/S5m2XV27.bin@0x5CC
+VDA-0045,V27 基线组件,吻合,#9 postboot3_r 相对 0x4341600，绝对 0x4341800，8257536 B，logical=0x43A0000，标记 3,fw/S5m2XV27.bin@0x628
+VDA-0046,V27 基线组件,吻合,#10 postboot4_r 相对 0x4B21600，绝对 0x4B21800，131072 B，logical=0x4B80000，标记 3,fw/S5m2XV27.bin@0x684
+VDA-0047,V27 基线组件,吻合,#11 postboot5_r 相对 0x4B41600，绝对 0x4B41800，1835008 B，logical=0x4BA0000，标记 3,fw/S5m2XV27.bin@0x6E0
+VDA-0048,V27 基线组件,吻合,#12 postboot1_r#2 相对 0x4D01600，绝对 0x4D01800，6160384 B，logical=0x4D60000，标记 3,fw/S5m2XV27.bin@0x73C
+VDA-0049,V27 基线组件,吻合,#13 postboot3_r#2 相对 0x52E1600，绝对 0x52E1800，13893632 B，logical=0x5340000，标记 3,fw/S5m2XV27.bin@0x798
+VDA-0050,V27 基线组件,吻合,#14 postboot5_r#2 相对 0x6021600，绝对 0x6021800，1703936 B，logical=0x6080000，标记 3,fw/S5m2XV27.bin@0x7F4
+VDA-0051,V27 基线组件,吻合,#15 eep_ow_a 相对 0x61C1600，绝对 0x61C1800，131072 B，logical=0x6220000，标记 3,fw/S5m2XV27.bin@0x850
+VDA-0052,V27 基线组件,吻合,#16 eep_ow_b 相对 0x61E1600，绝对 0x61E1800，131072 B，logical=0x6240000，标记 3,fw/S5m2XV27.bin@0x8AC
+VDA-0053,V27 基线组件,吻合,#17 eep_adj 相对 0x6201600，绝对 0x6201800，131072 B，logical=0x6260000，标记 3,fw/S5m2XV27.bin@0x908
+VDA-0054,V27 基线组件,吻合,#18 eep_fix 相对 0x6221600，绝对 0x6221800，131072 B，logical=0x6280000，标记 3,fw/S5m2XV27.bin@0x964
+VDA-0055,V27 基线组件,吻合,#19 eep_act_a 相对 0x6241600，绝对 0x6241800，512 B，logical=0x62A0000，标记 3,fw/S5m2XV27.bin@0x9C0
+VDA-0056,V27 基线组件,吻合,#20 eep_act_b 相对 0x6241800，绝对 0x6241A00，512 B，logical=0x62C0000，标记 3,fw/S5m2XV27.bin@0xA1C
+VDA-0057,V27 基线组件,吻合,#21 eep_exp_a 相对 0x6241A00，绝对 0x6241C00，12288 B，logical=0x62E0000，标记 3,fw/S5m2XV27.bin@0xA78
+VDA-0058,V27 基线组件,吻合,#22 eep_exp_b 相对 0x6244A00，绝对 0x6244C00，12288 B，logical=0x6300000，标记 3,fw/S5m2XV27.bin@0xAD4
+VDA-0059,V27 基线组件,吻合,#23 history 相对 0x6247A00，绝对 0x6247C00，262144 B，logical=0x6320000，标记 3,fw/S5m2XV27.bin@0xB30
+VDA-0060,V27 基线组件,吻合,#24 lens_hist 相对 0x6287A00，绝对 0x6287C00，393216 B，logical=0x6360000，标记 2,fw/S5m2XV27.bin@0xB8C
+VDA-0061,V27 基线组件,吻合,#25 music 相对 0x62E7A00，绝对 0x62E7C00，3538944 B，logical=0x63C0000，标记 3,fw/S5m2XV27.bin@0xBE8
+VDA-0062,V27 基线组件,吻合,#26 osdover 相对 0x6647A00，绝对 0x6647C00，16252928 B，logical=0x6720000，标记 3,fw/S5m2XV27.bin@0xC44
+VDA-0063,V27 基线组件,吻合,#27 osddata 相对 0x75C7A00，绝对 0x75C7C00，18612224 B，logical=0x76A0000，标记 3,fw/S5m2XV27.bin@0xCA0
+VDA-0064,V27 基线组件,吻合,#28 wifi_info 相对 0x8787A00，绝对 0x8787C00，131072 B，logical=0x8860000，标记 2,fw/S5m2XV27.bin@0xCFC
+VDA-0065,V27 基线组件,吻合,#29 wifi2_info 相对 0x87A7A00，绝对 0x87A7C00，262144 B，logical=0x8880000，标记 2,fw/S5m2XV27.bin@0xD58
+VDA-0066,V27 基线组件,吻合,#30 menu_save 相对 0x87E7A00，绝对 0x87E7C00，262144 B，logical=0x88C0000，标记 2,fw/S5m2XV27.bin@0xDB4
+VDA-0067,V27 基线组件,吻合,#31 kizu_data 相对 0x8827A00，绝对 0x8827C00，524288 B，logical=0x8900000，标记 2,fw/S5m2XV27.bin@0xE10
+VDA-0068,V27 基线组件,吻合,#32 vkizu_data 相对 0x88A7A00，绝对 0x88A7C00，6291456 B，logical=0x8980000，标记 2,fw/S5m2XV27.bin@0xE6C
+VDA-0069,V27 基线组件,吻合,#33 usbcharge 相对 0x8EA7A00，绝对 0x8EA7C00，131072 B，logical=0x8F80000，标记 3,fw/S5m2XV27.bin@0xEC8
+VDA-0070,V27 基线组件,吻合,#34 hm_c_ddr 相对 0x8EC7A00，绝对 0x8EC7C00，3145728 B，logical=0x8FA0000，标记 3,fw/S5m2XV27.bin@0xF24
+VDA-0071,V27 基线组件,吻合,#35 hm_d_ddr 相对 0x91C7A00，绝对 0x91C7C00，1048576 B，logical=0x92A0000，标记 3,fw/S5m2XV27.bin@0xF80
+VDA-0072,V27 基线组件,吻合,#36 hr_c_prog 相对 0x92C7A00，绝对 0x92C7C00，65536 B，logical=0x93A0000，标记 3,fw/S5m2XV27.bin@0xFDC
+VDA-0073,V27 基线组件,吻合,#37 hr_d_prog 相对 0x92D7A00，绝对 0x92D7C00，524288 B，logical=0x93C0000，标记 3,fw/S5m2XV27.bin@0x1038
+VDA-0074,V27 基线组件,吻合,#38 hr_c_ddr 相对 0x9357A00，绝对 0x9357C00，524288 B，logical=0x9440000，标记 3,fw/S5m2XV27.bin@0x1094
+VDA-0075,V27 基线组件,吻合,#39 pzm_data 相对 0x93D7A00，绝对 0x93D7C00，65536 B，logical=0x94C0000，标记 3,fw/S5m2XV27.bin@0x10F0
+VDA-0076,V27 基线组件,吻合,#40 xtk 相对 0x93E7A00，绝对 0x93E7C00，131072 B，logical=0x94E0000，标记 2,fw/S5m2XV27.bin@0x114C
+VDA-0077,V27 基线组件,吻合,#41 lut_data 相对 0x9407A00，绝对 0x9407C00，2228224 B，logical=0x9500000，标记 2,fw/S5m2XV27.bin@0x11A8
+VDA-0078,V27 基线组件,吻合,#42 lut2_data 相对 0x9627A00，绝对 0x9627C00，8781824 B，logical=0x9720000，标记 2,fw/S5m2XV27.bin@0x1204
+VDA-0079,V27 基线组件,吻合,#43 dsp_kizu_c 相对 0x9E87A00，绝对 0x9E87C00，65536 B，logical=0x9F80000，标记 3,fw/S5m2XV27.bin@0x1260
+VDA-0080,V27 基线组件,吻合,#44 dsp_kizu_d 相对 0x9E97A00，绝对 0x9E97C00，65536 B，logical=0x9F90000，标记 3,fw/S5m2XV27.bin@0x12BC
+VDA-0081,V27 基线组件,吻合,#45 dsp_eisldc_ 相对 0x9EA7A00，绝对 0x9EA7C00，65536 B，logical=0x9FA0000，标记 3,fw/S5m2XV27.bin@0x1318
+VDA-0082,V27 基线组件,吻合,#46 dsp_eisldc_#2 相对 0x9EB7A00，绝对 0x9EB7C00，65536 B，logical=0x9FB0000，标记 3,fw/S5m2XV27.bin@0x1374
+VDA-0083,V27 基线组件,吻合,#47 raw_kizu_c 相对 0x9EC7A00，绝对 0x9EC7C00，65536 B，logical=0x9FC0000，标记 3,fw/S5m2XV27.bin@0x13D0
+VDA-0084,V27 基线组件,吻合,#48 raw_kizu_d 相对 0x9ED7A00，绝对 0x9ED7C00，65536 B，logical=0x9FD0000，标记 3,fw/S5m2XV27.bin@0x142C
+VDA-0085,V27 基线组件,吻合,#49 grid_data 相对 0x9EE7A00，绝对 0x9EE7C00，2359296 B，logical=0x9FE0000，标记 2,fw/S5m2XV27.bin@0x1488
+VDA-0086,V27 基线组件,吻合,#50 hm_d_nw_1st 相对 0xA127A00，绝对 0xA127C00，1441792 B，logical=0xA220000，标记 3,fw/S5m2XV27.bin@0x14E4
+VDA-0087,V27 基线组件,吻合,#51 hm_d_nw_2nd 相对 0xA287A00，绝对 0xA287C00，1441792 B，logical=0xA380000，标记 3,fw/S5m2XV27.bin@0x1540
+VDA-0088,V27 基线组件,吻合,#52 hm_d_nw_3rd 相对 0xA3E7A00，绝对 0xA3E7C00，1441792 B，logical=0xA4E0000，标记 3,fw/S5m2XV27.bin@0x159C
+VDA-0089,V27 基线组件,吻合,#53 hm_d_nw_4th 相对 0xA547A00，绝对 0xA547C00，1441792 B，logical=0xA640000，标记 3,fw/S5m2XV27.bin@0x15F8
+VDA-0090,V27 基线组件,吻合,#54 hm_d_nw_5th 相对 0xA6A7A00，绝对 0xA6A7C00，1441792 B，logical=0xA7A0000，标记 3,fw/S5m2XV27.bin@0x1654
+VDA-0091,V27 基线组件,吻合,#55 hm_d_nw_6th 相对 0xA807A00，绝对 0xA807C00，1441792 B，logical=0xA900000，标记 3,fw/S5m2XV27.bin@0x16B0
+VDA-0092,V27 基线组件,吻合,#56 hm_d_nw_7th 相对 0xA967A00，绝对 0xA967C00，1441792 B，logical=0xAA60000，标记 3,fw/S5m2XV27.bin@0x170C
+VDA-0093,V27 基线组件,吻合,#57 mbr_dummy_d 相对 0xAAC7A00，绝对 0xAAC7C00，131072 B，logical=0xABC0000，标记 2,fw/S5m2XV27.bin@0x1768
+VDA-0094,载荷起点、长度与摘要,吻合,描述符+0x0，start=0x1，count=0xD2D，数据起点 0x200，长度 1726976 B，SHA 前16 d5560d157761dd32,v27_plain/05_program.bin@0x0
+VDA-0095,载荷起点、长度与摘要,吻合,描述符+0x20，start=0xD2E，count=0x0，数据起点 0x1A5C00，长度 0 B，SHA 前16 e3b0c44298fc1c14,v27_plain/05_program.bin@0x20
+VDA-0096,载荷起点、长度与摘要,吻合,描述符+0x40，start=0xD2E，count=0x25C，数据起点 0x1A5C00，长度 309248 B，SHA 前16 db60b0cc65e40d79,v27_plain/05_program.bin@0x40
+VDA-0097,载荷起点、长度与摘要,吻合,描述符+0x60，start=0xF8A，count=0x2AEC，数据起点 0x1F1400，长度 5625856 B，SHA 前16 d3bba1ce60b6fed1,v27_plain/05_program.bin@0x60
+VDA-0098,载荷起点、长度与摘要,吻合,描述符+0x80，start=0x3A76，count=0x34，数据起点 0x74EC00，长度 26624 B，SHA 前16 d7d5db723a62833f,v27_plain/05_program.bin@0x80
+VDA-0099,载荷起点、长度与摘要,吻合,描述符+0xA0，start=0x3AAA，count=0x1AB0，数据起点 0x755400，长度 3497984 B，SHA 前16 e4823a3eabd08623,v27_plain/05_program.bin@0xA0
+VDA-0100,载荷起点、长度与摘要,吻合,描述符+0xC0，start=0x555A，count=0x92B0，数据起点 0xAAB400，长度 19226624 B，SHA 前16 9ef31ad1b3b27b0b,v27_plain/05_program.bin@0xC0
+VDA-0101,载荷起点、长度与摘要,吻合,描述符+0xE0，start=0xE80A，count=0x250，数据起点 0x1D01400，长度 303104 B，SHA 前16 3a589041a7fab384,v27_plain/05_program.bin@0xE0
+VDA-0102,逐版本目录和内容摘要,吻合,same=42；changed=12；added=2；removed=0,v21_plain → v22_plain
+VDA-0108,公共长度内逐字节差异,吻合,eep_fix，长度 131072→131072 B，共同范围内 20378 B 不同，首0x3F10 末0x18BFC,v21_plain → v22_plain
+VDA-0109,公共长度内逐字节差异,吻合,hm_d_nw_4th，长度 1441792→1441792 B，共同范围内 1053230 B 不同，首0x13 末0x144B3F,v21_plain → v22_plain
+VDA-0110,公共长度内逐字节差异,吻合,hm_d_nw_5th，长度 1441792→1441792 B，共同范围内 1134074 B 不同，首0x13 末0x145F3F,v21_plain → v22_plain
+VDA-0111,目录新增,吻合,新增 hm_d_nw_6th，1441792 B,v21_plain → v22_plain
+VDA-0112,目录新增,吻合,新增 hm_d_nw_7th，1441792 B,v21_plain → v22_plain
+VDA-0113,公共长度内逐字节差异,吻合,osddata，长度 18612224→18612224 B，共同范围内 14596887 B 不同，首0x8551 末0xF2CF17,v21_plain → v22_plain
+VDA-0114,公共长度内逐字节差异,吻合,osdover，长度 16252928→16252928 B，共同范围内 7077741 B 不同，首0x36F3C0 末0xF32ED0,v21_plain → v22_plain
+VDA-0115,公共长度内逐字节差异,吻合,postboot1_r，长度 6553600→6553600 B，共同范围内 4726893 B 不同，首0x8 末0x602F2F,v21_plain → v22_plain
+VDA-0116,公共长度内逐字节差异,吻合,postboot3_r，长度 8257536→8257536 B，共同范围内 3358209 B 不同，首0x10 末0x5E2F97,v21_plain → v22_plain
+VDA-0117,公共长度内逐字节差异,吻合,postboot5_r，长度 1835008→1835008 B，共同范围内 1185941 B 不同，首0x8 末0x151DDF,v21_plain → v22_plain
+VDA-0118,公共长度内逐字节差异,吻合,program，长度 97517568→97517568 B，共同范围内 59045098 B 不同，首0x14 末0x573BFFF,v21_plain → v22_plain
+VDA-0119,公共长度内逐字节差异,吻合,postboot1_r#2，长度 3801088→3801088 B，共同范围内 73117 B 不同，首0x1D1E80 末0x38B94F,v21_plain → v22_plain
+VDA-0120,公共长度内逐字节差异,吻合,postboot3_r#2，长度 14024704→14024704 B，共同范围内 3455 B 不同，首0x893980 末0xCA3CEF,v21_plain → v22_plain
+VDA-0121,公共长度内逐字节差异,吻合,postboot5_r#2，长度 1835008→1835008 B，共同范围内 77164 B 不同，首0xA9100 末0x15F71F,v21_plain → v22_plain
+VDA-0174,公共长度内逐字节差异,吻合,program#0 rtos+app，长度 62297088→62494208 B，共同范围内 30144715 B 不同，首0x1CA 末0x23D3EBC,v21_plain → v22_plain
+VDA-0175,公共长度内逐字节差异,吻合,program#1 linux_entry，长度 0→0 B，共同范围内 0 B 不同,v21_plain → v22_plain
+VDA-0176,公共长度内逐字节差异,吻合,program#2 uboot，长度 309248→309248 B，共同范围内 12 B 不同，首0x3ED38 末0x3ED4D,v21_plain → v22_plain
+VDA-0177,公共长度内逐字节差异,吻合,program#3 kernel，长度 5625856→5625856 B，共同范围内 1840359 B 不同，首0x4 末0x55D7A9,v21_plain → v22_plain
+VDA-0178,公共长度内逐字节差异,吻合,program#4 devicetree，长度 26624→26624 B，共同范围内 0 B 不同,v21_plain → v22_plain
+VDA-0179,公共长度内逐字节差异,吻合,program#5 rootfs_slram0，长度 3481600→3485696 B，共同范围内 3060074 B 不同，首0x4 末0x351FFF,v21_plain → v22_plain
+VDA-0180,公共长度内逐字节差异,吻合,program#6 rootfs_slram1，长度 19193856→19226624 B，共同范围内 18502811 B 不同，首0x8 末0x124DFFE,v21_plain → v22_plain
+VDA-0181,公共长度内逐字节差异,吻合,program#7 image7，长度 303104→303104 B，共同范围内 0 B 不同,v21_plain → v22_plain
+VDA-0103,逐版本目录和内容摘要,吻合,same=47；changed=9；added=0；removed=0,v22_plain → v23_plain
+VDA-0122,公共长度内逐字节差异,吻合,eep_fix，长度 131072→131072 B，共同范围内 9 B 不同，首0x181E2 末0x181F4,v22_plain → v23_plain
+VDA-0123,公共长度内逐字节差异,吻合,osdover，长度 16252928→16252928 B，共同范围内 5736580 B 不同，首0x36F3C0 末0xF35240,v22_plain → v23_plain
+VDA-0124,公共长度内逐字节差异,吻合,postboot1_r，长度 6553600→6553600 B，共同范围内 4317577 B 不同，首0x30 末0x602FEF,v22_plain → v23_plain
+VDA-0125,公共长度内逐字节差异,吻合,postboot3_r，长度 8257536→8257536 B，共同范围内 3612753 B 不同，首0x30 末0x5E4F17,v22_plain → v23_plain
+VDA-0126,公共长度内逐字节差异,吻合,postboot5_r，长度 1835008→1835008 B，共同范围内 1087835 B 不同，首0x11 末0x151DDF,v22_plain → v23_plain
+VDA-0127,公共长度内逐字节差异,吻合,program，长度 97517568→97517568 B，共同范围内 58138353 B 不同，首0x14 末0x573BFFF,v22_plain → v23_plain
+VDA-0128,公共长度内逐字节差异,吻合,postboot1_r#2，长度 3801088→3801088 B，共同范围内 16500 B 不同，首0x1D1E80 末0x25C8A1,v22_plain → v23_plain
+VDA-0129,公共长度内逐字节差异,吻合,postboot3_r#2，长度 14024704→14024704 B，共同范围内 2557 B 不同，首0x893980 末0x8A1139,v22_plain → v23_plain
+VDA-0130,公共长度内逐字节差异,吻合,postboot5_r#2，长度 1835008→1835008 B，共同范围内 4214 B 不同，首0xA9140 末0x16071F,v22_plain → v23_plain
+VDA-0182,公共长度内逐字节差异,吻合,program#0 rtos+app，长度 62494208→62408192 B，共同范围内 29419098 B 不同，首0x1CA 末0x23D3EBC,v22_plain → v23_plain
+VDA-0183,公共长度内逐字节差异,吻合,program#1 linux_entry，长度 0→0 B，共同范围内 0 B 不同,v22_plain → v23_plain
+VDA-0184,公共长度内逐字节差异,吻合,program#2 uboot，长度 309248→309248 B，共同范围内 7 B 不同，首0x3ED39 末0x3ED4D,v22_plain → v23_plain
+VDA-0185,公共长度内逐字节差异,吻合,program#3 kernel，长度 5625856→5625856 B，共同范围内 5593649 B 不同，首0x4 末0x55D7A9,v22_plain → v23_plain
+VDA-0186,公共长度内逐字节差异,吻合,program#4 devicetree，长度 26624→26624 B，共同范围内 0 B 不同,v22_plain → v23_plain
+VDA-0187,公共长度内逐字节差异,吻合,program#5 rootfs_slram0，长度 3485696→3497984 B，共同范围内 2180845 B 不同，首0x8 末0x352FFE,v22_plain → v23_plain
+VDA-0188,公共长度内逐字节差异,吻合,program#6 rootfs_slram1，长度 19226624→19218432 B，共同范围内 18696198 B 不同，首0x8 末0x1253FFF,v22_plain → v23_plain
+VDA-0189,公共长度内逐字节差异,吻合,program#7 image7，长度 303104→303104 B，共同范围内 0 B 不同,v22_plain → v23_plain
+VDA-0104,逐版本目录和内容摘要,吻合,same=41；changed=15；added=2；removed=0,v23_plain → v24_plain
+VDA-0131,目录新增,吻合,新增 compress_pr，16777216 B,v23_plain → v24_plain
+VDA-0132,公共长度内逐字节差异,吻合,eep_adj，长度 131072→131072 B，共同范围内 1 B 不同，首0x18843 末0x18843,v23_plain → v24_plain
+VDA-0133,公共长度内逐字节差异,吻合,eep_fix，长度 131072→131072 B，共同范围内 264 B 不同，首0x3DC 末0x1D048,v23_plain → v24_plain
+VDA-0134,目录新增,吻合,新增 grid_data，2359296 B,v23_plain → v24_plain
+VDA-0135,公共长度内逐字节差异,吻合,loader1，长度 131072→131072 B，共同范围内 60974 B 不同，首0x8F5 末0x158A8,v23_plain → v24_plain
+VDA-0136,公共长度内逐字节差异,吻合,osddata，长度 18612224→18612224 B，共同范围内 13867067 B 不同，首0x1A 末0xF7800F,v23_plain → v24_plain
+VDA-0137,公共长度内逐字节差异,吻合,osdover，长度 16252928→16252928 B，共同范围内 7422363 B 不同，首0x36F3C0 末0xF61C60,v23_plain → v24_plain
+VDA-0138,公共长度内逐字节差异,吻合,postboot1_r，长度 6553600→6553600 B，共同范围内 4917869 B 不同，首0x8 末0x60759F,v23_plain → v24_plain
+VDA-0139,公共长度内逐字节差异,吻合,postboot2_r，长度 131072→131072 B，共同范围内 12 B 不同，首0xA 末0x33,v23_plain → v24_plain
+VDA-0140,公共长度内逐字节差异,吻合,postboot3_r，长度 8257536→8257536 B，共同范围内 5554753 B 不同，首0x8 末0x5E4F17,v23_plain → v24_plain
+VDA-0141,公共长度内逐字节差异,吻合,postboot4_r，长度 131072→131072 B，共同范围内 12 B 不同，首0xA 末0x33,v23_plain → v24_plain
+VDA-0142,公共长度内逐字节差异,吻合,postboot5_r，长度 1835008→1835008 B，共同范围内 1277058 B 不同，首0x9 末0x15843F,v23_plain → v24_plain
+VDA-0143,公共长度内逐字节差异,吻合,program，长度 97517568→46923776 B，共同范围内 45972880 B 不同，首0x14 末0x2CBFFFF,v23_plain → v24_plain
+VDA-0144,公共长度内逐字节差异,吻合,usbcharge，长度 131072→131072 B，共同范围内 38760 B 不同，首0xA 末0x11DEB,v23_plain → v24_plain
+VDA-0145,公共长度内逐字节差异,吻合,postboot1_r#2，长度 3801088→6160384 B，共同范围内 434344 B 不同，首0x1D1E80 末0x398A0F,v23_plain → v24_plain
+VDA-0146,公共长度内逐字节差异,吻合,postboot3_r#2，长度 14024704→13893632 B，共同范围内 19349 B 不同，首0x891EB2 末0xCA4D2F,v23_plain → v24_plain
+VDA-0147,公共长度内逐字节差异,吻合,postboot5_r#2，长度 1835008→1703936 B，共同范围内 74852 B 不同，首0xA9140 末0x16BF6F,v23_plain → v24_plain
+VDA-0190,公共长度内逐字节差异,吻合,program#0 rtos，长度 62408192→1737728 B，共同范围内 1509597 B 不同，首0x1CA 末0x1A83FF,v23_plain → v24_plain
+VDA-0191,公共长度内逐字节差异,吻合,program#1 linux_entry，长度 0→0 B，共同范围内 0 B 不同,v23_plain → v24_plain
+VDA-0192,公共长度内逐字节差异,吻合,program#2 uboot，长度 309248→309248 B，共同范围内 9 B 不同，首0x3ED38 末0x3ED4D,v23_plain → v24_plain
+VDA-0193,公共长度内逐字节差异,吻合,program#3 kernel，长度 5625856→5625856 B，共同范围内 5593487 B 不同，首0x4 末0x55D7B1,v23_plain → v24_plain
+VDA-0194,公共长度内逐字节差异,吻合,program#4 devicetree，长度 26624→26624 B，共同范围内 0 B 不同,v23_plain → v24_plain
+VDA-0195,公共长度内逐字节差异,吻合,program#5 rootfs_slram0，长度 3497984→3485696 B，共同范围内 2856711 B 不同，首0x4 末0x352FFE,v23_plain → v24_plain
+VDA-0196,公共长度内逐字节差异,吻合,program#6 rootfs_slram1，长度 19218432→19226624 B，共同范围内 18456760 B 不同，首0x4 末0x1253FFF,v23_plain → v24_plain
+VDA-0197,公共长度内逐字节差异,吻合,program#7 image7，长度 303104→303104 B，共同范围内 0 B 不同,v23_plain → v24_plain
+VDA-0105,逐版本目录和内容摘要,吻合,same=51；changed=7；added=0；removed=0,v24_plain → v25_plain
+VDA-0148,公共长度内逐字节差异,吻合,compress_pr，长度 16777216→16777216 B，共同范围内 14302800 B 不同，首0x1 末0xE146F4,v24_plain → v25_plain
+VDA-0149,公共长度内逐字节差异,吻合,eep_fix，长度 131072→131072 B，共同范围内 8 B 不同，首0x181E2 末0x181F3,v24_plain → v25_plain
+VDA-0150,公共长度内逐字节差异,吻合,postboot1_r，长度 6553600→6553600 B，共同范围内 9967 B 不同，首0x3C 末0x3D0AA1,v24_plain → v25_plain
+VDA-0151,公共长度内逐字节差异,吻合,postboot3_r，长度 8257536→8257536 B，共同范围内 28447 B 不同，首0x3F 末0x5DB709,v24_plain → v25_plain
+VDA-0152,公共长度内逐字节差异,吻合,postboot5_r，长度 1835008→1835008 B，共同范围内 11777 B 不同，首0x3C 末0x104409,v24_plain → v25_plain
+VDA-0153,公共长度内逐字节差异,吻合,program，长度 46923776→46923776 B，共同范围内 36666 B 不同，首0x10200 末0x1A84C1,v24_plain → v25_plain
+VDA-0154,公共长度内逐字节差异,吻合,postboot3_r#2，长度 13893632→13893632 B，共同范围内 36 B 不同，首0x899729 末0x899B71,v24_plain → v25_plain
+VDA-0198,公共长度内逐字节差异,吻合,program#0 rtos，长度 1737728→1737728 B，共同范围内 36666 B 不同，首0x10000 末0x1A82C1,v24_plain → v25_plain
+VDA-0199,公共长度内逐字节差异,吻合,program#1 linux_entry，长度 0→0 B，共同范围内 0 B 不同,v24_plain → v25_plain
+VDA-0200,公共长度内逐字节差异,吻合,program#2 uboot，长度 309248→309248 B，共同范围内 0 B 不同,v24_plain → v25_plain
+VDA-0201,公共长度内逐字节差异,吻合,program#3 kernel，长度 5625856→5625856 B，共同范围内 0 B 不同,v24_plain → v25_plain
+VDA-0202,公共长度内逐字节差异,吻合,program#4 devicetree，长度 26624→26624 B，共同范围内 0 B 不同,v24_plain → v25_plain
+VDA-0203,公共长度内逐字节差异,吻合,program#5 rootfs_slram0，长度 3485696→3485696 B，共同范围内 0 B 不同,v24_plain → v25_plain
+VDA-0204,公共长度内逐字节差异,吻合,program#6 rootfs_slram1，长度 19226624→19226624 B，共同范围内 0 B 不同,v24_plain → v25_plain
+VDA-0205,公共长度内逐字节差异,吻合,program#7 image7，长度 303104→303104 B，共同范围内 0 B 不同,v24_plain → v25_plain
+VDA-0106,逐版本目录和内容摘要,吻合,same=51；changed=7；added=0；removed=0,v25_plain → v26_plain
+VDA-0155,公共长度内逐字节差异,吻合,compress_pr，长度 16777216→16777216 B，共同范围内 14299301 B 不同，首0x0 末0xE14454,v25_plain → v26_plain
+VDA-0156,公共长度内逐字节差异,吻合,eep_fix，长度 131072→131072 B，共同范围内 8 B 不同，首0x181E2 末0x181F3,v25_plain → v26_plain
+VDA-0157,公共长度内逐字节差异,吻合,postboot1_r，长度 6553600→6553600 B，共同范围内 5077 B 不同，首0x170E0 末0x3D0AA2,v25_plain → v26_plain
+VDA-0158,公共长度内逐字节差异,吻合,postboot3_r，长度 8257536→8257536 B，共同范围内 11852 B 不同，首0x1074 末0x5DB70A,v25_plain → v26_plain
+VDA-0159,公共长度内逐字节差异,吻合,postboot5_r，长度 1835008→1835008 B，共同范围内 4534 B 不同，首0xB1D8 末0x104409,v25_plain → v26_plain
+VDA-0160,公共长度内逐字节差异,吻合,program，长度 46923776→46923776 B，共同范围内 49146 B 不同，首0x10200 末0x1A84C2,v25_plain → v26_plain
+VDA-0161,公共长度内逐字节差异,吻合,postboot3_r#2，长度 13893632→13893632 B，共同范围内 108 B 不同，首0x899728 末0x899B72,v25_plain → v26_plain
+VDA-0206,公共长度内逐字节差异,吻合,program#0 rtos，长度 1737728→1737728 B，共同范围内 49146 B 不同，首0x10000 末0x1A82C2,v25_plain → v26_plain
+VDA-0207,公共长度内逐字节差异,吻合,program#1 linux_entry，长度 0→0 B，共同范围内 0 B 不同,v25_plain → v26_plain
+VDA-0208,公共长度内逐字节差异,吻合,program#2 uboot，长度 309248→309248 B，共同范围内 0 B 不同,v25_plain → v26_plain
+VDA-0209,公共长度内逐字节差异,吻合,program#3 kernel，长度 5625856→5625856 B，共同范围内 0 B 不同,v25_plain → v26_plain
+VDA-0210,公共长度内逐字节差异,吻合,program#4 devicetree，长度 26624→26624 B，共同范围内 0 B 不同,v25_plain → v26_plain
+VDA-0211,公共长度内逐字节差异,吻合,program#5 rootfs_slram0，长度 3485696→3485696 B，共同范围内 0 B 不同,v25_plain → v26_plain
+VDA-0212,公共长度内逐字节差异,吻合,program#6 rootfs_slram1，长度 19226624→19226624 B，共同范围内 0 B 不同,v25_plain → v26_plain
+VDA-0213,公共长度内逐字节差异,吻合,program#7 image7，长度 303104→303104 B，共同范围内 0 B 不同,v25_plain → v26_plain
+VDA-0107,逐版本目录和内容摘要,吻合,same=46；changed=12；added=0；removed=0,v26_plain → v27_plain
+VDA-0162,公共长度内逐字节差异,吻合,compress_pr，长度 16777216→16777216 B，共同范围内 14426014 B 不同，首0x1 末0xE19C2A,v26_plain → v27_plain
+VDA-0163,公共长度内逐字节差异,吻合,eep_fix，长度 131072→131072 B，共同范围内 15 B 不同，首0x619C 末0x1AF79,v26_plain → v27_plain
+VDA-0164,公共长度内逐字节差异,吻合,loader1，长度 131072→131072 B，共同范围内 644 B 不同，首0xAA1 末0xC8EA,v26_plain → v27_plain
+VDA-0165,公共长度内逐字节差异,吻合,osddata，长度 18612224→18612224 B，共同范围内 13971396 B 不同，首0x12E552 末0xF94267,v26_plain → v27_plain
+VDA-0166,公共长度内逐字节差异,吻合,osdover，长度 16252928→16252928 B，共同范围内 6492615 B 不同，首0x36F3C0 末0xF77740,v26_plain → v27_plain
+VDA-0167,公共长度内逐字节差异,吻合,postboot1_r，长度 6553600→6553600 B，共同范围内 4546381 B 不同，首0x8 末0x6080BF,v26_plain → v27_plain
+VDA-0168,公共长度内逐字节差异,吻合,postboot3_r，长度 8257536→8257536 B，共同范围内 2207430 B 不同，首0x8 末0x5DF517,v26_plain → v27_plain
+VDA-0169,公共长度内逐字节差异,吻合,postboot5_r，长度 1835008→1835008 B，共同范围内 1251112 B 不同，首0x8 末0x1657EF,v26_plain → v27_plain
+VDA-0170,公共长度内逐字节差异,吻合,program，长度 46923776→46923776 B，共同范围内 29619824 B 不同，首0x14 末0x1D4B3FF,v26_plain → v27_plain
+VDA-0171,公共长度内逐字节差异,吻合,postboot1_r#2，长度 6160384→6160384 B，共同范围内 57424 B 不同，首0x1DDDC0 末0x39964F,v26_plain → v27_plain
+VDA-0172,公共长度内逐字节差异,吻合,postboot3_r#2，长度 13893632→13893632 B，共同范围内 11946 B 不同，首0x893980 末0xCA505F,v26_plain → v27_plain
+VDA-0173,公共长度内逐字节差异,吻合,postboot5_r#2，长度 1703936→1703936 B，共同范围内 42830 B 不同，首0xA9140 末0x170BAF,v26_plain → v27_plain
+VDA-0214,公共长度内逐字节差异,吻合,program#0 rtos，长度 1737728→1726976 B，共同范围内 1085360 B 不同，首0x1E0 末0x1A59F9,v26_plain → v27_plain
+VDA-0215,公共长度内逐字节差异,吻合,program#1 linux_entry，长度 0→0 B，共同范围内 0 B 不同,v26_plain → v27_plain
+VDA-0216,公共长度内逐字节差异,吻合,program#2 uboot，长度 309248→309248 B，共同范围内 12 B 不同，首0x3ED38 末0x3ED4D,v26_plain → v27_plain
+VDA-0217,公共长度内逐字节差异,吻合,program#3 kernel，长度 5625856→5625856 B，共同范围内 1838824 B 不同，首0x4 末0x55D7B1,v26_plain → v27_plain
+VDA-0218,公共长度内逐字节差异,吻合,program#4 devicetree，长度 26624→26624 B，共同范围内 0 B 不同,v26_plain → v27_plain
+VDA-0219,公共长度内逐字节差异,吻合,program#5 rootfs_slram0，长度 3485696→3497984 B，共同范围内 3072435 B 不同，首0x8 末0x352FFF,v26_plain → v27_plain
+VDA-0220,公共长度内逐字节差异,吻合,program#6 rootfs_slram1，长度 19226624→19226624 B，共同范围内 19005183 B 不同，首0x8 末0x1255FC5,v26_plain → v27_plain
+VDA-0221,公共长度内逐字节差异,吻合,program#7 image7，长度 303104→303104 B，共同范围内 0 B 不同,v26_plain → v27_plain

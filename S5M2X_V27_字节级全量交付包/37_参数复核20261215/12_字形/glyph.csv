@@ -1,0 +1,10 @@
+rid,test,result,detail,source
+GLYPH60-0001,逐字节搜索并检验前缀,吻合,"全文 8 个 FDL Font 标记，偏移 0x0, 0x19AC0, 0xDCE10, 0x123B80, 0x12B500, 0x228FF0, 0x2A6130, 0x2DF360，均 16 B 对齐。",work/sdlogic/upd_v27_plain/26_osdover.bin
+GLYPH60-0002,按头偏移核对实际表界,限定,c2 起点 0x19AC0，表偏移 0x40。原证据将 +0x1C 拼作字号，须拆字段。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+GLYPH60-0003,按头偏移核对实际表界,差异,0x19AD8 的 LE16=432 是笔画模板数。cmap 实际 3711 段覆盖 13170 个字形索引。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288230.c L63–433
+GLYPH60-0004,对照相邻指令和所有目录上限,差异,0x19ADC 跨字段 LE32=0x0040FA0E，机械除 65536 得 64.976776。旧补项证据 0x0040FC67 则得 64.985947。实际 +0x1C 为 u16 码位上界 0xFA0E，+0x1E 为 u32 表偏移 0x40，无字号依据。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+GLYPH60-0005,按头偏移核对实际表界,限定,0x19B00 起 433 项 LE16，首项 0、末项 0x7BD3。索引 432 个模板，字形偏移另在相对 0xA3DB。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+GLYPH60-0006,按头偏移核对实际表界,差异,0x19B00+433×2=0x19E62 对应 FC 宏块偏移表起点。模板正文位于 0x2D8F4。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+GLYPH60-0007,按头偏移核对实际表界,差异,0x7BD3 为模板数据总长 31699 B。终点应为 0x2D8F4+0x7BD3=0x354C7。0x21A35 落在 cmap 内。,work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+GLYPH60-0008,按头偏移核对实际表界,差异,"0x21A35 在 cmap [0x1E7A1,0x23E9B) 内。距下一容器 766939 B 是算术差，不能解释为尾区大小。字形区止于 0xDCE0F。",work/sdlogic/upd_v27_plain/26_osdover.bin + work/check443_1215/native/pb1/0x288A70.c L16–70
+GLYPH60-0009,按头偏移核对实际表界,吻合,c8 头在 0x2DF360，+0x40 读到 info，接两项 LE32 为 0x8FFFB 与 0x58。,work/sdlogic/upd_v27_plain/26_osdover.bin

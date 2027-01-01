@@ -1,0 +1,241 @@
+rid,workflow,component,file_offset,va,register,result,source
+BOOT3-0100,WF01,01_loader1.bin,0x295C,0x0820215C,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x295C
+BOOT3-0101,WF01,01_loader1.bin,0x6608,0x08205E08,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x6608
+BOOT3-0102,WF01,01_loader1.bin,0x298C,0x0820218C,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x298C
+BOOT-2001,WF02,01_loader1.bin,0x26ac,0x8201eac,PMU_INIT_ROUTINE,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1EAC
+BOOT-2002,WF02,01_loader1.bin,0x26bc,0x8201ebc,PD_BOOT_LIST,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1EBC
+BOOT-2003,WF02,01_loader1.bin,0x2754,0x8201f54,0x0DFFF018,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1F54
+BOOT-2004,WF02,01_loader1.bin,0x2774,0x8201f74,PD_MASK_BUILD,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1F74
+BOOT-2005,WF02,01_loader1.bin,0x278c,0x8201f8c,0x0DFFF080,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1F8C
+BOOT-2006,WF02,01_loader1.bin,0x27f4,0x8201ff4,0x0DFFF020,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1FF4
+BOOT-2007,WF02,01_loader1.bin,0x2804,0x8202004,0x0DFFF040,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x2004
+BOOT-2008,WF02,01_loader1.bin,0x2830,0x8202030,0x0DFFF010,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x2030
+BOOT-2009,WF02,01_loader1.bin,0x283c,0x820203c,0x0DFFF000,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x203C
+BOOT-2010,WF02,01_loader1.bin,0x2858,0x8202058,0x0DFFF00C,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x2058
+BOOT-2011,WF02,01_loader1.bin,0x1470,0x8200c70,0x0DFF4004,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0xC70
+BOOT-2012,WF02,01_loader1.bin,0x779c,0x8206f9c,0x0DFF4000,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x6F9C
+BOOT-2013,WF02,01_loader1.bin,0x26ac,0x8201eac,PMU_INIT_ROUTINE,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0x1EAC
+BOOT3-0142,WF02,01_loader1.bin,0x000,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x0
+BOOT3-0143,WF02,01_loader1.bin,0x00000000,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x0
+BOOT3-0144,WF02,01_loader1.bin,0x00000004,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x4
+BOOT3-0145,WF02,01_loader1.bin,0x00000008,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x8
+BOOT3-0146,WF02,01_loader1.bin,0x0000000C,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xC
+BOOT3-0147,WF02,01_loader1.bin,0x00000010,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x10
+BOOT3-0148,WF02,01_loader1.bin,0x014,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x14..0x7FF
+BOOT3-0149,WF02,01_loader1.bin,0x800,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x800
+BOOT3-0150,WF02,01_loader1.bin,0x800,0x08200000,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x800
+BOOT3-0151,WF02,01_loader1.bin,0x8D8,0x082000D8,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x8D8
+BOOT3-0152,WF02,01_loader1.bin,0x8F4,0x082000F4,VBAR_EL3,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x8F4
+BOOT3-0153,WF02,01_loader1.bin,0x918,0x08200118,SCR_EL3,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x918
+BOOT3-0154,WF02,01_loader1.bin,0x924,0x08200124,MPIDR_EL1,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x924
+BOOT3-0155,WF02,01_loader1.bin,0xA3C,0x0820023C,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xA3C
+BOOT3-0156,WF02,01_loader1.bin,0xAA0,0x082002A0,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xAA0
+BOOT3-0157,WF02,01_loader1.bin,0xA48,0x08200248,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xA48
+BOOT3-0158,WF02,01_loader1.bin,0x10E30,0x08210630,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x10E30
+BOOT3-0159,WF02,01_loader1.bin,0xBA0,0x082003A0,CNTFRQ_EL0,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xBA0
+BOOT3-0160,WF02,01_loader1.bin,0xBB0,0x082003B0,,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0xBB0
+BOOT3-0161,WF02,01_loader1.bin,0xC08,0x08200408,,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0xC08
+BOOT3-0162,WF02,01_loader1.bin,0xBBD0,0x0820B3D0,,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0xBBD0
+BOOT3-0163,WF02,01_loader1.bin,0xCC80,0x0820C480,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xCC80
+BOOT3-0165,WF02,01_loader1.bin,0x10E48,0x08210648,,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0x10E48
+BOOT3-0166,WF02,01_loader1.bin,0x10E63,0x08210663,,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0x10E63
+MISC-0030,WF02,compress_pr_app.bin,0x1D2D410,0x1_1E763410,,吻合,work/compress_pr_app.bin @0x1D2D410
+MISC-0031,WF02,compress_pr_app.bin,0x1D2D428,0x1_1E763428,,吻合,work/compress_pr_app.bin @0x1D2D428
+MISC-0032,WF02,compress_pr_app.bin,0x217A63B,0x1_1EBB063B,,吻合,work/compress_pr_app.bin @0x217A63B
+MISC-0033,WF02,00_rtos.bin,0xA83B8,0x1_0F9CE3B8,,吻合,work/program_decomp/sub/00_rtos.bin @0xA83B8
+MISC-0034,WF02,00_rtos.bin,0xA83E0,0x1_0F9CE3E0,,吻合,work/program_decomp/sub/00_rtos.bin @0xA83E0
+PMU2-0090,WF02,01_loader1.bin,0x1EAC,0x082016AC,PMU_INIT_ROUTINE,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x1EAC
+PMU2-0091,WF02,01_loader1.bin,0x26C0,0x8201EC0,PD_BOOT_LIST,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1EBC
+PMU2-0092,WF02,01_loader1.bin,0x2770,0x8201F70,PMU_PD_STATUS_READ,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1F70
+PMU2-0093,WF02,01_loader1.bin,0x2774,0x8201F74,PD_MASK_BUILD,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1F74
+PMU2-0094,WF02,01_loader1.bin,0x1F8C,0x0820178C,0x0DFFF080,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x1F8C
+PMU2-0095,WF02,01_loader1.bin,0x27F4,0x8201FF4,0x0DFFF020,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x1FF4
+PMU2-0096,WF02,01_loader1.bin,0x2804,0x8202004,0x0DFFF040,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x2004
+PMU2-0097,WF02,01_loader1.bin,0x2830,0x8202030,PATH_EN+CMD,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x2030
+PMU2-0098,WF02,01_loader1.bin,0x285C,0x820205C,ACK_POLL,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x205C
+PMU2-0099,WF02,01_loader1.bin,0x0,,POWER_ORDER_MODEL,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0x16AC..0x1870
+BOOT3-0177,WF02,01_loader1.bin,0xC64,0x08200464,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+PMU2-0105,WF02,01_loader1.bin,0x1470,0x8200C70,0x0DFF4004,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0xC70
+PMU2-0106,WF02,01_loader1.bin,0x1484,0x8200C84,0x0DFF4004_SRC,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0xC84
+PMU2-0107,WF02,01_loader1.bin,0x77A8,0x8206FA8,0x0DFF4000,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x6FA8
+PMU2-0108,WF02,01_loader1.bin,0x77B0,0x8206FB0,STRAP_NORMALIZE,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x6FB0
+PMU2-0109,WF02,01_loader1.bin,0x6FB8,0x082067B8,0x08403FB4,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x6FB8
+PMU2-0110,WF02,01_loader1.bin,0x77BC,0x8206FBC,STRAP_VALID_MASK,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x6FBC
+PMU2-0111,WF02,01_loader1.bin,0x77D8,0x8206FD8,BOOTMODE_BLOCK_INIT,差异,work/upd_tools/out/v27_plain/01_loader1.bin @0x6FD8
+PMU2-0112,WF02,01_loader1.bin,0x0,,STRAP_READERS,限定,work/upd_tools/out/v27_plain/01_loader1.bin
+PMU2-0113,WF02,MMIO,0x0,0x0DFF4000,STRAP_ACCESS_SCOPE,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0xC70/0x6F9C
+BOOT3-0190,WF02,uboot.bin,0x00000000,0x4_00180000,,吻合,work/program_decomp/sub/02_uboot.bin @0x0
+BOOT3-0191,WF02,uboot.bin,0x00000004,0x4_00180004,,吻合,work/program_decomp/sub/02_uboot.bin @0x4
+BOOT3-0192,WF02,uboot.bin,0x00000008,0x4_00180008,,吻合,work/program_decomp/sub/02_uboot.bin @0x8
+BOOT3-0193,WF02,uboot.bin,0x00000010,0x4_00180010,,吻合,work/program_decomp/sub/02_uboot.bin @0x10
+BOOT3-0194,WF02,uboot.bin,0x00000018,0x4_00180018,,吻合,work/program_decomp/sub/02_uboot.bin @0x18
+BOOT3-0195,WF02,uboot.bin,0x00000020,0x4_00180020,,吻合,work/program_decomp/sub/02_uboot.bin @0x20
+BOOT3-0196,WF02,uboot.bin,0x00000028,0x4_00180028,,吻合,work/program_decomp/sub/02_uboot.bin @0x28
+BOOT3-0197,WF02,uboot.bin,0x4AC00,0x4_001E6C00,,差异,work/program_decomp/sub/02_uboot.bin @0x4AC00
+BOOT3-0198,WF02,uboot.bin,0x3ED1E,0x4_001BED1E,,吻合,work/program_decomp/sub/02_uboot.bin @0x3ED1E
+BOOT3-0199,WF02,uboot.bin,0x00035058,0x4_001B5058,,吻合,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0200,WF02,uboot.bin,0x000350A0,0x4_001B50A0,,吻合,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0201,WF02,uboot.bin,0x000350AD,0x4_001B50AD,,吻合,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0202,WF02,uboot.bin,0x000350F4,0x4_001B50F4,,吻合,work/program_decomp/sub/02_uboot.bin env 区
+BOOT3-0203,WF02,uboot.bin,0x00035308,0x4_001B5308,,限定,work/program_decomp/sub/02_uboot.bin env/FDT
+BOOT3-0204,WF02,uboot.bin,0x000357ED,0x4_001B57ED,,限定,work/program_decomp/sub/02_uboot.bin env/FDT
+MED-0001,WF08,compress_pr_app.bin,,0x1_1D535D60,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv KEY
+MED3-0001,WF08,compress_pr_app.bin,,0x1_1D535D60,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 KEY
+MED-0003,WF08,compress_pr_app.bin,,0x1_1D4DF4F0,,限定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED-0004,WF08,compress_pr_app.bin,,0x1_1D46E8E0,,限定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+EXIF2-0169,WF08,07_postboot1_r.bin（RTOS）,0x32BEC8,0x1_1F0E1EC8,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32BEC8
+EXIF2-0170,WF08,07_postboot1_r.bin（RTOS）,0x32BF10,0x1_1F0E1F10,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32BF10
+EXIF2-0171,WF08,07_postboot1_r.bin（RTOS）,0x32BF70,0x1_1F0E1F70,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x32BF70
+EXIF2-0188,WF08,13_postboot3_r_2.bin（RTOS data）,0x89B4A0,0x1_21E114A0,,吻合,work/upd_tools/out/v27_plain/13_postboot3_r_2.bin @0x89B4A0
+EXIF2-0189,WF08,13_postboot3_r_2.bin（RTOS data）,0x89B6F0,0x1_21E116F0,,吻合,work/upd_tools/out/v27_plain/13_postboot3_r_2.bin @0x89B6F0
+MED-0005,WF08,compress_pr_app.bin,,0x1_1D4ECAE0,,限定,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv；work/compress_pr_app.bin
+MED3-0006,WF08,compress_pr_app.bin,,0x1_1D4C9C20,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 SEN_M
+MED3-0007,WF08,compress_pr_app.bin,,0x1_1D4DF4F0,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 SRO0M
+EXIF2-0197,WF08,09_postboot3_r.bin（RTOS）,0x4C1360,0x1_1F8D7360,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x4C1360
+EXIF2-0199,WF08,compress_pr_app.bin（RTOS app）,0x6E50E0,0x1_1D11B0E0,,吻合,work/compress_pr_app.bin @0x6E50E0
+EXIF2-0200,WF08,compress_pr_app.bin（RTOS app）,0x1D5A830,0x1_1E790830,,吻合,work/compress_pr_app.bin @0x1D5A830
+MED3-0008,WF08,compress_pr_app.bin,,0x1_1D42D050,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 B2B0M
+MED3-0009,WF08,compress_pr_app.bin,,0x1_1D4385D0,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 B2R0M
+MED3-0010,WF08,compress_pr_app.bin,,0x1_1D4A78B0,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 R2Y0M
+MED3-0011,WF08,compress_pr_app.bin,,0x1_1D442280,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 CNOFLM0
+MED-0845,WF08,compress_pr_app.bin（RTOS app）,0x758220,0x1_1D18E220,,吻合,work/compress_pr_app.bin @0x758220
+MED-0850,WF08,compress_pr_app.bin（RTOS app）,0x7587E0,0x1_1D18E7E0,,吻合,work/compress_pr_app.bin @0x7587E0
+MED3-0012,WF08,compress_pr_app.bin,,0x1_1D46E8E0,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 IPUM0
+MED3-0013,WF08,compress_pr_app.bin,,0x1_1D4B6B00,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 RSZMAIN
+MED3-0014,WF08,compress_pr_app.bin,,0x1_1D4ECAE0,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv 行 JPEG
+MED-0890,WF08,compress_pr_app.bin（RTOS app）,0x1D2A512,0x1_1E760512,,差异,work/compress_pr_app.bin @0x1D2A511、0x1D29761
+MED-0010,WF09,compress_pr_app.bin,0x20C4320,0x1_1EAFA320,,限定,work/compress_pr_app.bin @0x20C4320
+VID-0016,WF09,compress_pr_app.bin,0x1424F0,0x1_1CB784F0,,限定,work/compress_pr_app.bin @0x1424F0
+MED-0012,WF09,compress_pr_app.bin,,0x1_1D4ECAE0,,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv JPEG
+MED-0013,WF09,compress_pr_app.bin,0x11FFA18,0x1_1DC35A18,,限定,work/compress_pr_app.bin @0x11FFA18
+MED-0016,WF09,DRAM,,0x1_C27E0000,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+MED-0017,WF09,DRAM,,0x1_ACF08000,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xC94
+VID-0042,WF09,compress_pr_app.bin,0x223DA20,0x1_1EC73A20,,吻合,work/compress_pr_app.bin @0x223DA20
+VID-0043,WF09,compress_pr_app.bin,0xFD6B38,0x1_1DA0CB38,,吻合,work/compress_pr_app.bin @0xFD6B38
+VID-0044,WF09,compress_pr_app.bin,0xFD68FC,0x1_1DA0C8FC,32 位地址（低 4 GiB 视角）,限定,work/compress_pr_app.bin @0xFD68FC
+VID-0045,WF09,rtos.bin,0x18D008,0x1_0FAB3008,,吻合,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID-0046,WF09,rtos.bin,0x18CC20,0x1_0FAB2C20,,限定,work/program_decomp/sub/00_rtos.bin @0x18CC20
+VID-0047,WF09,rtos.bin,0xAD600,0x1_0F9D3600,,吻合,work/program_decomp/sub/00_rtos.bin @0xAD600
+VID-0050,WF09,compress_pr_app.bin,0x218F968,0x1_1EBC5968,,限定,work/compress_pr_app.bin @0x218F968
+VID-0051,WF09,rtos.bin,0xA4BB4,0x1_0F9CABB4,,吻合,work/program_decomp/sub/00_rtos.bin @0xA4BB4
+VID-0052,WF09,rtos.bin,0xA58B0,0x1_0F9CB8B0,,限定,work/program_decomp/sub/00_rtos.bin @0xA58B0
+VID-0062,WF09,postboot3_r,0x176680,0x1_1F58C680,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x176680
+VID-0063,WF09,postboot3_r,0x1767D0,0x1_1F58C7D0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1767D0
+VID-0064,WF09,postboot3_r,0x5795F0,0x1_1F98F5F0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5795F0
+VID-0065,WF09,postboot3_r,0x5794D8,0x1_1F98F4D8,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5794D8
+VID-0066,WF09,postboot3_r,0x5652B0,0x1_1F97B2B0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5652B0
+VID-0067,WF09,postboot3_r,0x555750,0x1_1F96B750,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x555750
+VID-0068,WF09,postboot3_r,0x1E6970,0x1_1F5FC970,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E6970
+VID2-0068,WF09,compress_pr_app.bin,0x150AA0,0x1_1CB86AA0,,吻合,work/compress_pr_app.bin @0x150AA0
+VID2-0069,WF09,compress_pr_app.bin,0x150C90,0x1_1CB86C90,,吻合,work/compress_pr_app.bin @0x150C90
+VID2-0070,WF09,compress_pr_app.bin,0x151940,0x1_1CB87940,,吻合,work/compress_pr_app.bin @0x151940
+VID2-0071,WF09,compress_pr_app.bin,0x1519C0,0x1_1CB879C0,,吻合,work/compress_pr_app.bin @0x1519C0
+VID2-0072,WF09,compress_pr_app.bin,0x151A70,0x1_1CB87A70,,吻合,work/compress_pr_app.bin @0x151A70
+VID2-0073,WF09,compress_pr_app.bin,0x150AC0,0x1_1CB86AC0,,限定,work/compress_pr_app.bin @0x150AC0
+VID2-0075,WF09,compress_pr_app.bin,0x151390,0x1_1CB87390,,吻合,work/compress_pr_app.bin @0x151390
+VID2-0083,WF09,rtos.bin,0xA58B0,0x1_0F9CB8B0,,吻合,work/program_decomp/sub/00_rtos.bin @0xA58B0
+VID2-0084,WF09,rtos.bin,0xA58B0,0x1_0F9CB8B0,,限定,work/program_decomp/sub/00_rtos.bin @0xA58B0
+VID2-0085,WF09,rtos.bin,0xA4BB4,0x1_0F9CABB4,,限定,work/program_decomp/sub/00_rtos.bin @0xA4BB4
+VID2-0086,WF09,rtos.bin,0xA463C,0x1_0F9CA63C,,限定,work/program_decomp/sub/00_rtos.bin @0xA463C
+VID2-0087,WF09,rtos.bin,0x18D008,0x1_0FAB3008,,限定,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID2-0088,WF09,rtos.bin,0x18D008,0x1_0FAB3008,,限定,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID2-0089,WF09,rtos.bin,0xAD600,0x1_0F9D3600,,限定,work/program_decomp/sub/00_rtos.bin @0x18D008
+VID2-0090,WF09,compress_pr_app.bin,0xE3C788,0x1_1D872788,,限定,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0091,WF09,compress_pr_app.bin,0xE3C788,0x1_1D872788,,限定,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0095,WF09,DRAM,,0x1_C27E0000,,限定,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0096,WF09,01_loader1.bin,0xCCC,0x08200CCC pa=0x08200CCC,,限定,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0097,WF09,01_loader1.bin,0xCD8,0x08200CD8 pa=0x08200CD8,,限定,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0098,WF09,DRAM,,0x1_AC000000,,限定,work/compress_pr_app.bin @0xE3C788；work/program_decomp/sub/00_rtos.bin 全文
+VID2-0104,WF09,09_postboot3_r.bin,0x1806C0,0x1_1F5966C0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1806C0
+VID2-0105,WF09,09_postboot3_r.bin,0x180660,0x1_1F596660,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x180660
+VID2-0106,WF09,09_postboot3_r.bin,0x180720,0x1_1F596720,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x180720
+VID2-0107,WF09,09_postboot3_r.bin,0x180750,0x1_1F596750,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x180750
+VID2-0108,WF09,09_postboot3_r.bin,0x176680,0x1_1F58C680,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x176680
+VID2-0109,WF09,09_postboot3_r.bin,0x1767D0,0x1_1F58C7D0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1767D0
+VID2-0110,WF09,09_postboot3_r.bin,0x270DE0,0x1_1F686DE0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270DE0
+VID2-0111,WF09,09_postboot3_r.bin,0x270DFC,0x1_1F686DFC,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270DFC
+VID2-0112,WF09,09_postboot3_r.bin,0x270EF0,0x1_1F686EF0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270EF0
+VID2-0113,WF09,09_postboot3_r.bin,0x270F60,0x1_1F686F60,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270F60
+VID2-0114,WF09,09_postboot3_r.bin,0x270FA0,0x1_1F686FA0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270FA0
+VID2-0115,WF09,09_postboot3_r.bin,0x270E5C,0x1_1F686E5C,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x270E5C
+VID2-0116,WF09,09_postboot3_r.bin,0x2711AC,0x1_1F6871AC,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x2711AC
+VID2-0117,WF09,09_postboot3_r.bin,0x5652B0,0x1_1F97B2B0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x5652B0
+VID2-0118,WF09,09_postboot3_r.bin,0x1E1270,0x1_1F5F7270,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1270
+VID2-0119,WF09,09_postboot3_r.bin,0x1E12D4,0x1_1F5F72D4,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E12D4
+VID2-0120,WF09,09_postboot3_r.bin,0x1E1758,0x1_1F5F7758,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1758
+VID2-0121,WF09,09_postboot3_r.bin,0x1E1648,0x1_1F5F7648,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1648
+VID2-0122,WF09,09_postboot3_r.bin,0x1E16A4,0x1_1F5F76A4,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E16A4
+VID2-0123,WF09,09_postboot3_r.bin,0x555738,0x1_1F96B738,,吻合,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x555738
+VID2-0124,WF09,09_postboot3_r.bin,0x1E0E80,0x1_1F5F6E80,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E0E80
+VID2-0125,WF09,09_postboot3_r.bin,0x1E1270,0x1_1F5F7270,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1270
+VID2-0126,WF09,09_postboot3_r.bin,0x1E1470,0x1_1F5F7470,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E1470
+VID2-0128,WF09,09_postboot3_r.bin,0x1E17CC,0x1_1F5F77CC,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E17CC
+VID2-0129,WF09,09_postboot3_r.bin,0x1E17B4,0x1_1F5F77B4,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E17B4
+VID2-0130,WF09,09_postboot3_r.bin,0x1E14A4,0x1_1F5F74A4,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E14A4
+VID2-0131,WF09,09_postboot3_r.bin,0x1E0E20,0x1_1F5F6E20,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E0E20
+VID2-0132,WF09,09_postboot3_r.bin,0x1DDBBC,0x1_1F5F3BBC,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1DDBBC
+VID2-0133,WF09,09_postboot3_r.bin,0x1862B0,0x1_1F59C2B0,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1862B0
+VID2-0134,WF09,09_postboot3_r.bin,0x53DB80,0x1_1F953B80,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x53DB80
+VID2-0135,WF09,09_postboot3_r.bin,0x1E6970,0x1_1F5FC970,,限定,work/upd_tools/out/v27_plain/09_postboot3_r.bin @0x1E6970
+HW-0728,WF10,compress_pr_app.bin,0x100DFF0,0x1_1DA43FF0,,限定,work/compress_pr_app.bin @0x100DFF0
+HW-0731,WF10,compress_pr_app.bin,0xAC54E0,0x1_1D4FB4E0,,限定,work/compress_pr_app.bin @0xAC54E0
+MISC-0061,WF10,07_postboot1_r.bin,0x2B85D0,0x1_1F06E5D0,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0062,WF10,07_postboot1_r.bin,0x2B8608,,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0063,WF10,07_postboot1_r.bin,0x2B861C,,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0064,WF10,07_postboot1_r.bin,0x1C590,0x1_1EDD2590,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C590
+MISC-0065,WF10,07_postboot1_r.bin,0x1C638,0x1_1EDD2638,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C638
+MISC-0066,WF10,07_postboot1_r.bin,0x1C660,0x1_1EDD2660,,限定,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x1C660
+MISC-0120,WF10,compress_pr_app.bin,0x21845F0,0x1_1EBBA5F0,,限定,work/compress_pr_app.bin @0x21845F0
+MISC-0121,WF10,07_postboot1_r.bin,0x3183C8,,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x3183C8
+MISC-0122,WF10,07_postboot1_r.bin,0x2B85D0,0x1_1F06E5D0,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x2B85D0
+MISC-0123,WF10,07_postboot1_r.bin,0x3183F8,,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x3183F8
+MISC-0124,WF10,07_postboot1_r.bin,0x318A08,,,吻合,work/upd_tools/out/v27_plain/07_postboot1_r.bin @0x318A08
+MISC-0080,WF10,27_osddata.bin,0xF84258,0x1_1FDD6000,,限定,work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0081,WF10,27_osddata.bin,,0x1_1FDD6000,,限定,work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+MISC-0088,WF10,compress_pr_app.bin,0x1E2D128,0x1_1E863128,,限定,work/upd_tools/out/v27_plain/27_osddata.bin @0x0..0x11C0000
+FMT-0025,WF10,emulator,,0x1_17CE42F0,table+0x3C/+0x40,限定,原表模拟器/真机证据
+DEEP-01-0053,WF02,01_loader1.bin,0x0,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0x0
+DEEP-01-0054,WF02,01_loader1.bin,0x4,,,限定,work/upd_tools/out/v27_plain/01_loader1.bin @0x4/0x8
+DEEP-01-0055,WF02,01_loader1.bin,0xC,,,吻合,work/upd_tools/out/v27_plain/01_loader1.bin @0xC
+DEEP-01-0056,WF02,bootmon_27_full.bin,0x0,0x08200000,,吻合,work/smcentry/bootmon_27_full.bin @0x0
+DEEP-01-0057,WF02,bootmon_27_full.bin,0x0,0x08200000,,吻合,work/smcentry/bootmon_27_full.bin @0x0
+DEEP-01-0058,WF02,bootmon_27_full.bin,0x218,0x08200218,MPIDR_EL1,吻合,work/smcentry/bootmon_27_full.bin @0x218
+DEEP-01-0059,WF02,bootmon_27_full.bin,0x20A8,0x082020A8,,吻合,work/smcentry/bootmon_27_full.bin @0x20A8
+DEEP-01-0060,WF02,bootmon_27_full.bin,0x20E0,0x082020E0,,吻合,work/smcentry/bootmon_27_full.bin @0x20E0
+DEEP-01-0061,WF02,bootmon_27_full.bin,0x22E8,0x082022E8,,吻合,work/smcentry/bootmon_27_full.bin @0x22E8
+DEEP-01-0062,WF02,bootmon_27_full.bin,0x214C,0x0820214C,,吻合,work/smcentry/bootmon_27_full.bin @0x214C
+DEEP-01-0063,WF02,bootmon_27_full.bin,0x2168,0x08202168,,吻合,work/smcentry/bootmon_27_full.bin @0x2168
+DEEP-01-0064,WF02,bootmon_27_full.bin,0x2188,0x08202188,,吻合,work/smcentry/bootmon_27_full.bin @0x2188
+DEEP-01-0065,WF02,bootmon_27_full.bin,0x21F8,0x082021F8,,吻合,work/smcentry/bootmon_27_full.bin @0x21F8
+DEEP-01-0066,WF02,bootmon_27_full.bin,0x222C,0x0820222C,,吻合,work/smcentry/bootmon_27_full.bin @0x222C
+DEEP-01-0067,WF02,bootmon_27_full.bin,0x2248,0x08202248,,吻合,work/smcentry/bootmon_27_full.bin @0x2248
+DEEP-01-0068,WF02,bootmon_27_full.bin,0x2268,0x08202268,,吻合,work/smcentry/bootmon_27_full.bin @0x2268
+DEEP-01-0069,WF02,bootmon_27_full.bin,0x228C,0x0820228C,,吻合,work/smcentry/bootmon_27_full.bin @0x228C
+DEEP-01-0070,WF02,bootmon_27_full.bin,0x408,0x08200408,SCR_EL3/SPSR_EL3/ELR_EL3,吻合,work/smcentry/bootmon_27_full.bin @0x408
+BOOT-0079,WF02,compress_pr_app.bin,0x1320FC,0x1_1D3DA0FC,,限定,work/compress_pr_app.bin @0x1320FC
+BOOT-0080,WF02,bootmon_27_full.bin,,0x08201E38,0xD154244,限定,work/smcentry/bootmon_27_full.bin
+DEEP-01-0071,WF02,bootmon_27_full.bin,0x248,0x08200248,,吻合,work/smcentry/bootmon_27_full.bin @0x248
+DEEP-01-0072,WF02,bootmon_27_full.bin,0xB46C,0x0820B46C,,吻合,work/smcentry/bootmon_27_full.bin @0xB46C
+DEEP-01-0073,WF02,bootmon_27_full.bin,0x1D84,0x08201D84,,吻合,work/smcentry/bootmon_27_full.bin @0x1D84
+DEEP-01-0074,WF02,bootmon_27_full.bin,0xBE7C,0x0820BE7C,,吻合,work/smcentry/bootmon_27_full.bin @0xBE7C
+DEEP-01-0075,WF02,bootmon_27_full.bin,0xBF80,0x0820BF80,,吻合,work/smcentry/bootmon_27_full.bin @0xBF80
+DEEP-01-0076,WF02,compress_pr_app.bin,0x131F40,0x1_1D3D9F40,,差异,work/compress_pr_app.bin @0x131F40
+DEEP-01-0077,WF02,compress_pr_app.bin,0x131F90,0x1_1D3D9F90,,差异,work/compress_pr_app.bin @0x131F90
+DEEP-01-0078,WF02,compress_pr_app.bin,0x132170,0x1_1D3DA170,,差异,work/compress_pr_app.bin @0x132170
+BOOT-0081,WF02,rtos.bin,0x32060,0x1_0F958060,,限定,work/program_decomp/sub/00_rtos.bin @0x32060
+BOOT-0082,WF02,rtos.bin,0x32088,0x1_0F958088,,限定,work/program_decomp/sub/00_rtos.bin @0x32088
+BOOT-0083,WF02,rtos.bin,0x320D4,0x1_0F9580D4,,限定,work/program_decomp/sub/00_rtos.bin @0x320D4
+BOOT-0084,WF02,bootmon_27_full.bin,0x213C,0x0820213C,,限定,work/smcentry/bootmon_27_full.bin @0x213C
+BOOT-0085,WF02,bootmon_27_full.bin,0x21E8,0x082021E8,,限定,work/smcentry/bootmon_27_full.bin @0x21E8
+BOOT-0088,WF02,work/unpacked/kernel/Image,0x0,0xffffff8008080000,,限定,本表实测 decompress+sha @0x0
+BOOT-0092,WF02,bootmon_27_full.bin,0xD3D0,0x0820D3D0,,限定,work/smcentry/bootmon_27_full.bin @0xD3D0
+MED-8001,WF08,compress_pr_app.bin,,0x1_1D535D60,KEY 任务,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv KEY
+MED-8002,WF08,compress_pr_app.bin,,0x1_1D4ECAE0,JPEG 任务,吻合,analysis/443-S5M2X_V27_交付包/37_参数复核20261215/06_系统/tasks.csv
+MED-8053,WF08,compress_pr_app.bin,0x20B5E69,0x1_1EAEBE69,eSMU_ATR_*,吻合,work/compress_pr_app.bin @0x20B5E69
+DEEP-05-0019,WF09,work/compress_pr_app.bin,0x83CE00,0x1_1D272E00,T1b 字段,限定,work/compress_pr_app.bin @0x83CE00
+DEEP-05-0020,WF09,work/compress_pr_app.bin,0x20C3A20,0x1_1EAF9420,SDM[7],差异,work/compress_pr_app.bin @0x20C3A20
+DEEP-05-0021,WF09,work/compress_pr_app.bin,0x20C3960,0x1_1EAF9360,SDM[18],差异,work/compress_pr_app.bin @0x20C3960
+DEEP-05-0022,WF09,work/compress_pr_app.bin,0x20BB280,0x1_1EAF1280,VdOut[7/18],限定,work/compress_pr_app.bin @0x20BB280
+MED-0075,WF10,work/compress_pr_app.bin,0x97E190,0x1_1D3B4190,VdOut reader,吻合,work/compress_pr_app.bin @0x97E190
+MED-0076,WF10,work/compress_pr_app.bin,0x97E294,0x1_1D3B4294,crop struct build,限定,work/compress_pr_app.bin @0x97E294
+MED-0077,WF10,work/compress_pr_app.bin,0x98B440,0x1_1D3C1440,crop/VIF setter（候选）,限定,work/compress_pr_app.bin @0x98B440

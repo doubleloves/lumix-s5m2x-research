@@ -1,0 +1,42 @@
+rid,subject,writer,reader,condition,evidence,confidence
+HW-9001,T2 IPC 描述块 72 B @PA 0x4_AC000000,loader1 0x08200464（file 0xC64，9 次 str + dsb）,Linux ipcufs（/snipcufs_rtos reg=0x4_AC000008）；RTOS/IPC 使用者（字段地址经 DTB 属性暴露）,每次冷启动/热启动 loader1 写一次；运行期只读,evidence/loader1_ipc_t2_disasm.txt；evidence/dtb_shared_commem.csv,◆
+HW-9003,IPC buf 字段 T2[+0x08],loader1 0x082004A4,ipcufs / 跨核消息搬运（◇）,boot 写一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9007,video 帧环 T2[+0x28],loader1 0x082004CC,video 帧环消费者（VCL/显示，◇）,boot 写一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9009,audio PCM 环 T2[+0x38],loader1 0x082004E0,音频环消费者（AUD_IN/OUT，◇）,boot 写一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9025,RTOS BSS 边界,RTOS 镜像头 file 0x1E0/0x1E8（link-time 常量）,RTOS 启动 BSS 清零代码（◇ 无直接引用，仅头字段）,boot 一次,evidence/rtos_bss_literals.txt,◆
+HW-9012,SRAM 0x0840FFF0 交接块,"loader1 0x08200504 memset(0x0840FFF0,0,16)",RTOS 镜像 file 0x1F0 存同址字面量（◇ 交接参数）,boot 一次,evidence/loader1_ipc_t2_disasm.txt；evidence/rtos_bss_literals.txt,◇
+HW-9020,program 子镜像 PA 映射表 T1,T1[0] loader1 0x082020A8；T1[1..7] 写入者 ○（C24）,T1[1..7] 的消费者/执行核（○；不是已证的 loader1 直接 DMA）,每次 boot,R443 §2.5/§3.3；evidence/loader1_t1_summary.txt,◇
+HW-9102,CCU 初始化表 T1（122 项）,loader1 main 0x082020A8 → 应用器 0x082016A8,CCU 寄存器 0xD152000 窗口；RTOS 时钟读取函数 0x1D100/130/160/190 读 0xDFFE1xx 监视值,boot 一次（loader1 交付态）,evidence/loader1_t1_table.csv；evidence/rtos_clock_reads.csv,◆
+HW-9103,misc_top 初始化表 T2（207 项）,loader1 main → 表应用器 0x08201604,misc_top 0xD150000 窗口 / PMU 0xDFFxxxx,boot 一次,evidence/loader1_t2_table.csv,◆
+HW-9105,PD 19 项名单 + ON/OFF 掩码,loader1 0x082016A8,PMU 状态位图 0x0DFFF018 / 掩码 0x0DFFF020/040,boot 一次；掩码由 status 决定,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9110,PMU 命令字 0xAA00|flags,loader1 0x08201848（boot）；DD_PMU_PD_On/Off（运行期）,PMU ACK 0x0DFFF00C[5:4]（轮询）,每命令一次，超时 1 s,evidence/loader1_pd_init_t1_applier_disasm.txt；R443 §4.3,◆
+HW-9113,PLLCNT1..15 影子区,T1 应用器（PLLCNT 分支）写 SRAM 0x08400238+,同一应用器在 PLLCNT15 后统一回填 CCU PLLCNT 寄存器,仅在 T1 含 PLLCNT 项时,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9116,PD_Off 调用点（13 处）,app 各电源管理调用者（PD=3/5/8/10/12/14/15/16/20/25/26/27）,DD_PMU_PD_Off → 0x0DFFF040/0x0DFFF000/0x0DFFF010,运行期按模式/子系统关闭,evidence/app_pmu_callers.csv + 反汇编复核,◆
+HW-9117,PD_On 调用点（12 处）,app 各电源管理调用者（PD=3/4/5/8/10/12/14/15/16/20/25/27）,DD_PMU_PD_On → 0x0DFFF020/0x0DFFF000/0x0DFFF010,运行期按需上电,evidence/app_pmu_callers.csv + 反汇编复核,◆
+HW-9175,CCU 活时钟树,SoC 固定时钟 uclk48xi=48 MHz + bootloader PLL 设定,Linux clk 驱动（fixed-factor）/RTOS 时钟监视读取,运行期只读,evidence/dtb_key_props.csv；GPL clk-milbeaut.c,◆
+HW-9195,INTID 默认描述符表（448×0x38 @RTOS file 0x1866F0）,静态镜像（链接期常量）,app 安装器 0xBB5D80（descriptor_lookup i=0..447 → irq_attach）,每次 boot 安装 330 项（118 项跳过）,evidence/rtos_intid_table.csv；evidence/app_irq_installer_disasm.txt,◆
+HW-9202,irq_attach 调用,app 安装器 0xBB5D80 → SVC trampoline app 0x8FC → RTOS SVC 0x80430200 → 0x10F97FFD0,RTOS 一级表 0x117D2CA98[INTID] 与二级表 0x117D2A850[INTID],boot 安装；运行期被 IRQ 入口读,evidence/app_irq_installer_disasm.txt；34-irq-installer §1,◆
+HW-9206,IRQ 安装后的 GIC 路由,app 0xBB5E80（GICD_IGROUPR + GICD_IROUTER）,GIC distributor 0xD000000,安装/使能时,evidence/app_gic_program_disasm.txt,◆
+HW-9204,每 INTID 句柄 stub,静态 stub 数组 app 0xBB5F80+i*0xF0（0x30 尾部+0xC0 上下文）,硬件 IRQ → RTOS 二级表 → app handler stub → callback(+0x30),运行期每次中断,evidence/app_intid_stub_samples.txt,◆
+HW-9212,NoC 初始化记录,RTOS init（6×12 B @file 0x130C58）,NoC range/bank 寄存器（运行期映射，地址 ○）,boot 一次,evidence/rtos_noc_init.csv；453 E33,◇
+SW-9001,B 表 127×0x68 任务派发表,静态镜像（链接期常量）,RTOS 任务创建/启动（T-Kernel init，◇）,boot 创建任务时,evidence/rtos_b_tasks.csv,◆
+SW-9011,SVC 服务入口桩（RTOS +0x33000 一带）,app 任务代码（经 RTOS API 桩/函数指针，◇）,SVC 总派发器 0x10F95AE80 → #6 入口 0x10F95A6E8,每次 T-Kernel API 调用,evidence/rtos_svc_sites.csv,◆
+SW-9016,SVC 功能分派表 127×8 B,静态镜像 file 0x342F0,SVC#6 入口按功能号索引后 blr,每次 service call,evidence/rtos_svc_table.csv,◆
+SW-9021,IPCUS→IPCU 发送,IPCUS0..23（app 0xAB6900）→ DD_IPCU_Ctrl/Start,IPCU 窗口 0xC851000+0x100+unit*0x1000+mb*0x80（+0x00/+0x04/+0x10/+0x20/+0x40）,每个 IPCUS 死循环组一条消息,evidence/app_ipcu_disasm.txt,◆
+SW-9032,IPCU 发送触发,DD_IPCU_Start（app 0xAF2EE0+）写 win+0x08=1,IPCU 硬件发送引擎（◇）,每消息一次,evidence/app_ipcu_disasm.txt,◆
+SW-9038,IPCUR 接收,IPCU win+0x30/0x38（ACK/已收位图）→ RTOS 事件,IPCUR0..23（app 0xAB67D0）→ 回调数组 → DD_IPCU_Recv/Ack,每收到一条消息,R443 61-ipcu §3；evidence/app_ipcu_disasm.txt,◆
+SW-9040,ipcufs 共享内存,loader1 T2（PA 0x4_AC000000）,Linux ipcufs 内核驱动（sn_ipcufs_probe 等）,ipcufs mount/enable 时,evidence/dtb_key_props.csv；kernel kallsyms,◆
+SW-9042,RTOS 资源表 A4（330×0x28）,静态镜像 file 0xA6728,资源管理器/驱动按 ID 取记录（运行期，◇）,boot/驱动 probe,evidence/rtos_resources.csv,◆
+HW-9120,DD_PMU_PD_On 调用点①,app site 0x525E1C（w0=25）,DD_PMU_PD_On → PMU,运行期,evidence/app_pmu_callers.csv,◆
+HW-9124,DD_PMU_PD_On 调用点②（ISP 前端）,app 0xE111XX..（PD=15/8/12/3/14/5/16/10）,DD_PMU_PD_On → PMU,运行期按模式,evidence/app_pmu_callers.csv,◆
+HW-9107,PMU 状态位图 0x0DFFF018,PMU 硬件,loader1 PD 初始化（决定 ON/OFF 掩码）,boot 一次,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9109,PMU 通路使能 0x0DFFF010,loader1 0x0820182C（0x30）,PMU ON/OFF 通路,每轮命令一次,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9112,CCU 握手门,loader1 T1 应用器,0xD153080 / 0xD154030 / 0xDFFE030（bit 清零等待）,应用对应表项时,evidence/loader1_pd_init_t1_applier_disasm.txt,◆
+HW-9114,boot-mode latch 0x0DFF4004,loader1 0x08200C70（读 0xD151014 bits12:10）,boot 后续阶段/RTOS（◇ 读者未定位）,boot 一次,evidence/loader1_ipc_t2_disasm.txt,◆
+HW-9195,INTID 描述符表 handler 列,静态镜像,RTOS 二级表 0x117D2A850[INTID]（irq_attach 写入后由分发器读）,install 后每次中断,evidence/rtos_intid_table.csv；34-irq-installer §2,◆
+HW-9205,INTID wrapper→callback,"static wrapper tail（mov w0,#INTID+1 → descriptor_lookup）",app callback thunk 16 B 数组 0x10CC800+n*0x10,每次中断,evidence/app_intid_stub_samples.txt,◆
+SW-9005,任务栈大小（B 表 +0x10）,静态镜像 B 表,T-Kernel 任务创建（TCB +0x38=+0x2000，◇ 由 236-b 真机 dump 反推）,boot 创建任务,evidence/rtos_b_tasks_summary.txt；R236-b,◇
+SW-9014,SVC 立即数→派发分支,app/RTOS 服务桩（svc #6/#7/#8/#9/#4）,RTOS SVC 总派发器 0x10F95AE80（读 ESR[24:0]）,每次 SVC 异常,evidence/rtos_svc_sites.csv,◆
+SW-9027,IPCU 36 B 载荷,DD_IPCU_Ctrl 从 ipcu_mng+0x10 拷贝,IPCU 窗口 +0x40..0x63（硬件）,每次发送,evidence/app_ipcu_disasm.txt,◆
+SW-9036,IPCU 每邮箱状态 0x24 B,"DD_IPCU_Ctrl memset(0x11EBAFF48+unit*0x120+mb*0x24,0,0x24)",DD_IPCU_Start/Recv（同一状态区，◇ 具体字段未拆）,每消息前清/后读,evidence/app_ipcu_disasm.txt,◆
+HW-9189,CHIPTOP 复位信号,SoC/loader1（0xD150000 页写者）,eMMC 控制器（EMMEINTS），◇,复位时机,R443 §6.2（引 reset-milbeaut）,◇

@@ -1,0 +1,341 @@
+rid,module,offset,topic
+CIFT-0001,app,0x99AD90,CameraIFD 0x1000 记录来源与物理含义
+CIFT-0002,app,0x99AD90,CameraIFD 0x1002 记录来源与物理含义
+CIFT-0003,app,0x99AD90,CameraIFD 0x1104 记录来源与物理含义
+CIFT-0004,app,0x99AD90,CameraIFD 0x1106 记录来源与物理含义
+CIFT-0005,app,0x99AD90,CameraIFD 0x1204 记录来源与物理含义
+CIFT-0006,app,0x99AD90,CameraIFD 0x1205 记录来源与物理含义
+CIFT-0007,app,0x99AD90,CameraIFD 0x1300 记录来源与物理含义
+CIFT-0008,app,0x99AD90,CameraIFD 0x1304 记录来源与物理含义
+CIFT-0009,app,0x99AD90,CameraIFD 0x1306 记录来源与物理含义
+CIFT-0010,app,0x99AD90,CameraIFD 0x1307 记录来源与物理含义
+CIFT-0011,app,0x99AD90,CameraIFD 0x1308 记录来源与物理含义
+CIFT-0012,app,0x99AD90,CameraIFD 0x1400 记录来源与物理含义
+CIFT-0013,app,0x99AD90,CameraIFD 0x1401 记录来源与物理含义
+CIFT-0014,app,0x99AD90,CameraIFD 0x140B 记录来源与物理含义
+CIFT-0015,app,0x99AD90,CameraIFD 0x1410 记录来源与物理含义
+CIFT-0016,app,0x99AD90,CameraIFD 0x1411 记录来源与物理含义
+CIFT-0017,app,0x99AD90,CameraIFD 0x1413 记录来源与物理含义
+CIFT-0018,app,0x99AD90,CameraIFD 0x1500 记录来源与物理含义
+CIFT-0019,app,0x99AD90,CameraIFD 0x150D 记录来源与物理含义
+CIFT-0020,app,0x99AD90,CameraIFD 0x1512 记录来源与物理含义
+CIFT-0021,app,0x99AD90,CameraIFD 0x1513 记录来源与物理含义
+CIFT-0022,app,0x99AD90,CameraIFD 0x1514 记录来源与物理含义
+CIFT-0023,app,0x99AD90,CameraIFD 0x1515 记录来源与物理含义
+CIFT-0024,app,0x99AD90,CameraIFD 0x1516 记录来源与物理含义
+CIFT-0025,app,0x99AD90,CameraIFD 0x2009 记录来源与物理含义
+CIFT-0026,app,0x99AD90,CameraIFD 0x3000 记录来源与物理含义
+CIFT-0027,app,0x99AD90,CameraIFD 0x3001 记录来源与物理含义
+CIFT-0028,app,0x99AD90,CameraIFD 0x3002 记录来源与物理含义
+CIFT-0029,app,0x99AD90,CameraIFD 0x3003 记录来源与物理含义
+CIFT-0030,app,0x99AD90,CameraIFD 0x3004 记录来源与物理含义
+CIFT-0031,app,0x99AD90,CameraIFD 0x3005 记录来源与物理含义
+CIFT-0032,app,0x99AD90,CameraIFD 0x3006 记录来源与物理含义
+CIFT-0033,app,0x99AD90,CameraIFD 0x3007 记录来源与物理含义
+CIFT-0034,app,0x99AD90,CameraIFD 0x3100 记录来源与物理含义
+CIFT-0035,app,0x99AD90,CameraIFD 0x3101 记录来源与物理含义
+CIFT-0036,app,0x99AD90,CameraIFD 0x3102 记录来源与物理含义
+CIFT-0037,app,0x99AD90,CameraIFD 0x3103 记录来源与物理含义
+CIFT-0038,app,0x99AD90,CameraIFD 0x3104 记录来源与物理含义
+CIFT-0039,app,0x99AD90,CameraIFD 0x3105 记录来源与物理含义
+CIFT-0040,app,0x99AD90,CameraIFD 0x3106 记录来源与物理含义
+CIFT-0041,app,0x99AD90,CameraIFD 0x3107 记录来源与物理含义
+CIFT-0042,app,0x99AD90,CameraIFD 0x3108 记录来源与物理含义
+CIFT-0043,app,0x99AD90,CameraIFD 0x3109 记录来源与物理含义
+CIFT-0044,app,0x99AD90,CameraIFD 0x310A 记录来源与物理含义
+CIFT-0045,app,0x99AD90,CameraIFD 0x310B 记录来源与物理含义
+CIFT-0046,app,0x99AD90,CameraIFD 0x3400 记录来源与物理含义
+CIFT-0047,app,0x99AD90,CameraIFD 0x3401 记录来源与物理含义
+CIFT-0048,app,0x99AD90,CameraIFD 0x3410 记录来源与物理含义
+CIFT-0049,app,0x99AD90,CameraIFD 0x3411 记录来源与物理含义
+CIFT-0050,app,0x99AD90,CameraIFD 0x3500 记录来源与物理含义
+CIFT-0051,app,0x99AD90,CameraIFD 0x3502 记录来源与物理含义
+CIFT-0052,app,0x99AD90,CameraIFD 0x3503 记录来源与物理含义
+CIFT-0053,app,0x99AD90,CameraIFD 0x3504 记录来源与物理含义
+CIFT-0054,app,0x99AD90,CameraIFD 0x3505 记录来源与物理含义
+CIFT-0055,app,0x99AD90,CameraIFD 0x3506 记录来源与物理含义
+CIFT-0056,app,0x99AD90,CameraIFD 0x3601 记录来源与物理含义
+CIFT-0057,app,0x99AD90,CameraIFD 0x3700 记录来源与物理含义
+CIFT-0058,app,0x99AD90,CameraIFD 0x3701 记录来源与物理含义
+CIFT-0059,app,0x99AD90,CameraIFD 0x3702 记录来源与物理含义
+CIFT-0060,app,0x99AD90,CameraIFD 0x3703 记录来源与物理含义
+CIFT-0061,app,0x99AD90,CameraIFD 0x3704 记录来源与物理含义
+CIFT-0062,app,0x99AD90,CameraIFD 0x3705 记录来源与物理含义
+CIFT-0063,app,0x99AD90,CameraIFD 0x3706 记录来源与物理含义
+CIFT-0064,app,0x99AD90,CameraIFD 0x3707 记录来源与物理含义
+CIFT-0065,app,0x99AD90,CameraIFD 0x3708 记录来源与物理含义
+CIFT-0066,app,0x99AD90,CameraIFD 0x3709 记录来源与物理含义
+CIFT-0067,app,0x99AD90,CameraIFD 0x4000 记录来源与物理含义
+CIFT-0068,app,0x99AD90,CameraIFD 0x4001 记录来源与物理含义
+CIFT-0069,app,0x99AD90,CameraIFD 0x4002 记录来源与物理含义
+CIFT-0070,app,0x99AD90,CameraIFD 0x4003 记录来源与物理含义
+DNGCIF-0001,app,0x99AD90,89 项结构与语义分界及计数回填
+DNGCIF-0002,app,0x4AA2C0,格式码分支与 RAW 参数缩放
+DNGCIF-0003,app,0x4AA2C0,格式码分支与 RAW 参数缩放
+DNGCIF-0004,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0005,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0006,app,0x3C9460,RAW 分派与操作号 1
+DNGCIF-0007,app,0x3C9460,RAW 分派与操作号 1
+DNGCIF-0008,app,0x3C9610,RAW 文件任务队列入口
+DNGCIF-0009,app,0x3C9610,RAW 文件任务队列入口
+DNGCIF-0010,app,0x3C9610,RAW 文件任务队列入口
+DNGCIF-0011,app,0x4ABD40,mode 索引和记录步长
+DNGCIF-0011,app,0x4ABDA0,mode 索引和记录步长
+DNGCIF-0011,app,0x4ABE00,mode 索引和记录步长
+DNGCIF-0011,app,0x4AC2F0,mode 索引和记录步长
+DNGCIF-0012,app,0x4AC040,CameraIFD 目的缓冲描述符
+DNGCIF-0013,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0014,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0015,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0016,app,0x2F8CF0,缩放码查询函数
+DNGCIF-0016,app,0x4AA2C0,格式码分支与 RAW 参数缩放
+DNGCIF-0017,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0032,app,0x29D9D0,类型设置与描述符步长
+DNGCIF-0033,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+DNGCIF-0033,app,0x29D9D0,类型设置与描述符步长
+DNGCIF-0043,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0044,app,0x3C6B00,操作号 1 分支及元数据输出条件
+DNGCIF-0045,app,0x3C6B00,操作号 1 分支及元数据输出条件
+EXIF2-0001,app,0x99AD90,89 项结构与语义分界及计数回填
+EXIF2-0002,app,0x99AD90,89 项结构与语义分界及计数回填
+EXIF2-0003,app,0x999610,四字节内联门限和外置数据偏移
+EXIF2-0004,app,0x999520,count 实际仅低字节有效
+EXIF2-0005,app,0x999580,私有类型宽度判别
+EXIF2-0006,app,0x4AA2C0,格式码分支与 RAW 参数缩放
+EXIF2-0007,app,0x99AD90,CameraIFD tag=0x1000 取值与参数宽度
+EXIF2-0008,app,0x99AD90,CameraIFD tag=0x1001 取值与参数宽度
+EXIF2-0009,app,0x99AD90,CameraIFD tag=0x1002 取值与参数宽度
+EXIF2-0010,app,0x99AD90,CameraIFD tag=0x1100 取值与参数宽度
+EXIF2-0011,app,0x99AD90,CameraIFD tag=0x1101 取值与参数宽度
+EXIF2-0012,app,0x99AD90,CameraIFD tag=0x1102 取值与参数宽度
+EXIF2-0013,app,0x99AD90,CameraIFD tag=0x1104 取值与参数宽度
+EXIF2-0014,app,0x99AD90,CameraIFD tag=0x1105 取值与参数宽度
+EXIF2-0015,app,0x99AD90,CameraIFD tag=0x1106 取值与参数宽度
+EXIF2-0016,app,0x99AD90,CameraIFD tag=0x1200 取值与参数宽度
+EXIF2-0017,app,0x99AD90,CameraIFD tag=0x1201 取值与参数宽度
+EXIF2-0018,app,0x99AD90,CameraIFD tag=0x1202 取值与参数宽度
+EXIF2-0019,app,0x99AD90,CameraIFD tag=0x1203 取值与参数宽度
+EXIF2-0020,app,0x99AD90,CameraIFD tag=0x1204 取值与参数宽度
+EXIF2-0021,app,0x99AD90,CameraIFD tag=0x1205 取值与参数宽度
+EXIF2-0022,app,0x99AD90,CameraIFD tag=0x1300 取值与参数宽度
+EXIF2-0023,app,0x99AD90,CameraIFD tag=0x1301 取值与参数宽度
+EXIF2-0024,app,0x99AD90,CameraIFD tag=0x1302 取值与参数宽度
+EXIF2-0025,app,0x99AD90,CameraIFD tag=0x1303 取值与参数宽度
+EXIF2-0026,app,0x99AD90,CameraIFD tag=0x1304 取值与参数宽度
+EXIF2-0027,app,0x99AD90,CameraIFD tag=0x1305 取值与参数宽度
+EXIF2-0028,app,0x99AD90,CameraIFD tag=0x1306 取值与参数宽度
+EXIF2-0029,app,0x99AD90,CameraIFD tag=0x1307 取值与参数宽度
+EXIF2-0030,app,0x99AD90,CameraIFD tag=0x1308 取值与参数宽度
+EXIF2-0031,app,0x99AD90,CameraIFD tag=0x1400 取值与参数宽度
+EXIF2-0032,app,0x99AD90,CameraIFD tag=0x1401 取值与参数宽度
+EXIF2-0033,app,0x99AD90,CameraIFD tag=0x140B 取值与参数宽度
+EXIF2-0034,app,0x99AD90,CameraIFD tag=0x1410 取值与参数宽度
+EXIF2-0035,app,0x99AD90,CameraIFD tag=0x1411 取值与参数宽度
+EXIF2-0036,app,0x99AD90,CameraIFD tag=0x1412 取值与参数宽度
+EXIF2-0037,app,0x99AD90,CameraIFD tag=0x1413 取值与参数宽度
+EXIF2-0038,app,0x99AD90,CameraIFD tag=0x1500 取值与参数宽度
+EXIF2-0039,app,0x99AD90,CameraIFD tag=0x150D 取值与参数宽度
+EXIF2-0040,app,0x99AD90,CameraIFD tag=0x1512 取值与参数宽度
+EXIF2-0041,app,0x99AD90,CameraIFD tag=0x1513 取值与参数宽度
+EXIF2-0042,app,0x99AD90,CameraIFD tag=0x1514 取值与参数宽度
+EXIF2-0043,app,0x99AD90,CameraIFD tag=0x1515 取值与参数宽度
+EXIF2-0044,app,0x99AD90,CameraIFD tag=0x1516 取值与参数宽度
+EXIF2-0045,app,0x99AD90,CameraIFD tag=0x2009 取值与参数宽度
+EXIF2-0046,app,0x99AD90,CameraIFD tag=0x3000 取值与参数宽度
+EXIF2-0047,app,0x99AD90,CameraIFD tag=0x3001 取值与参数宽度
+EXIF2-0048,app,0x99AD90,CameraIFD tag=0x3002 取值与参数宽度
+EXIF2-0049,app,0x99AD90,CameraIFD tag=0x3003 取值与参数宽度
+EXIF2-0050,app,0x99AD90,CameraIFD tag=0x3004 取值与参数宽度
+EXIF2-0051,app,0x99AD90,CameraIFD tag=0x3005 取值与参数宽度
+EXIF2-0052,app,0x99AD90,CameraIFD tag=0x3006 取值与参数宽度
+EXIF2-0053,app,0x99AD90,CameraIFD tag=0x3007 取值与参数宽度
+EXIF2-0054,app,0x99AD90,CameraIFD tag=0x3100 取值与参数宽度
+EXIF2-0055,app,0x99AD90,CameraIFD tag=0x3101 取值与参数宽度
+EXIF2-0056,app,0x99AD90,CameraIFD tag=0x3102 取值与参数宽度
+EXIF2-0057,app,0x99AD90,CameraIFD tag=0x3103 取值与参数宽度
+EXIF2-0058,app,0x99AD90,CameraIFD tag=0x3104 取值与参数宽度
+EXIF2-0059,app,0x99AD90,CameraIFD tag=0x3105 取值与参数宽度
+EXIF2-0060,app,0x99AD90,CameraIFD tag=0x3106 取值与参数宽度
+EXIF2-0061,app,0x99AD90,CameraIFD tag=0x3107 取值与参数宽度
+EXIF2-0062,app,0x99AD90,CameraIFD tag=0x3108 取值与参数宽度
+EXIF2-0063,app,0x99AD90,CameraIFD tag=0x3109 取值与参数宽度
+EXIF2-0064,app,0x99AD90,CameraIFD tag=0x310A 取值与参数宽度
+EXIF2-0065,app,0x99AD90,CameraIFD tag=0x310B 取值与参数宽度
+EXIF2-0066,app,0x99AD90,CameraIFD tag=0x3300 取值与参数宽度
+EXIF2-0067,app,0x99AD90,CameraIFD tag=0x3400 取值与参数宽度
+EXIF2-0068,app,0x99AD90,CameraIFD tag=0x3401 取值与参数宽度
+EXIF2-0069,app,0x99AD90,CameraIFD tag=0x3410 取值与参数宽度
+EXIF2-0070,app,0x99AD90,CameraIFD tag=0x3411 取值与参数宽度
+EXIF2-0071,app,0x99AD90,CameraIFD tag=0x3420 取值与参数宽度
+EXIF2-0072,app,0x99AD90,CameraIFD tag=0x3421 取值与参数宽度
+EXIF2-0073,app,0x99AD90,CameraIFD tag=0x3500 取值与参数宽度
+EXIF2-0074,app,0x99AD90,CameraIFD tag=0x3501 取值与参数宽度
+EXIF2-0075,app,0x99AD90,CameraIFD tag=0x3502 取值与参数宽度
+EXIF2-0076,app,0x99AD90,CameraIFD tag=0x3503 取值与参数宽度
+EXIF2-0077,app,0x99AD90,CameraIFD tag=0x3504 取值与参数宽度
+EXIF2-0078,app,0x99AD90,CameraIFD tag=0x3505 取值与参数宽度
+EXIF2-0079,app,0x99AD90,CameraIFD tag=0x3506 取值与参数宽度
+EXIF2-0080,app,0x99AD90,CameraIFD tag=0x3600 取值与参数宽度
+EXIF2-0081,app,0x99AD90,CameraIFD tag=0x3601 取值与参数宽度
+EXIF2-0082,app,0x99AD90,CameraIFD tag=0x3700 取值与参数宽度
+EXIF2-0083,app,0x99AD90,CameraIFD tag=0x3701 取值与参数宽度
+EXIF2-0084,app,0x99AD90,CameraIFD tag=0x3702 取值与参数宽度
+EXIF2-0085,app,0x99AD90,CameraIFD tag=0x3703 取值与参数宽度
+EXIF2-0086,app,0x99AD90,CameraIFD tag=0x3704 取值与参数宽度
+EXIF2-0087,app,0x99AD90,CameraIFD tag=0x3705 取值与参数宽度
+EXIF2-0088,app,0x99AD90,CameraIFD tag=0x3706 取值与参数宽度
+EXIF2-0089,app,0x99AD90,CameraIFD tag=0x3707 取值与参数宽度
+EXIF2-0090,app,0x99AD90,CameraIFD tag=0x3708 取值与参数宽度
+EXIF2-0091,app,0x99AD90,CameraIFD tag=0x3709 取值与参数宽度
+EXIF2-0092,app,0x99AD90,CameraIFD tag=0x4000 取值与参数宽度
+EXIF2-0093,app,0x99AD90,CameraIFD tag=0x4001 取值与参数宽度
+EXIF2-0094,app,0x99AD90,CameraIFD tag=0x4002 取值与参数宽度
+EXIF2-0095,app,0x99AD90,CameraIFD tag=0x4003 取值与参数宽度
+EXIF2-0096,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0097,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0098,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0099,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0100,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0101,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0102,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0103,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0104,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0105,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0106,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0107,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0108,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0109,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0110,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0111,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0112,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0113,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0114,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0115,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0116,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0117,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0118,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0119,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0120,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0121,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0122,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0123,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0124,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0125,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0126,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0127,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0128,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0129,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0130,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0131,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0132,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0133,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0134,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0135,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0136,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0137,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0138,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0139,app,0x833900,内部 RAW 头参数来源与预置分支
+EXIF2-0140,app,0x73B220,内部 RAW 头调用者及输出游标
+EXIF2-0148,app,0xD80380,RAW 压缩编号及行宽约束
+EXIF2-0149,app,0xD80380,RAW 压缩编号及行宽约束
+EXIF2-0164,pb1,0x8A670,模板首地址
+EXIF2-0165,pb1,0x8A690,模板长度
+EXIF2-0166,pb1,0x94410,模板复制与 SOF 读取
+EXIF2-0167,pb1,0x8B660,模板使用者实际函数入口
+EXIF2-0168,pb1,0x8B660,模板使用者实际函数入口
+EXIF2-0172,app,0x758570,Exif 缩略图读取及目录偏移基址
+EXIF2-0173,app,0x7582E0,JPEG 标记扫描
+EXIF2-0173,app,0x758570,Exif 缩略图读取及目录偏移基址
+EXIF2-0174,app,0x758570,Exif 缩略图读取及目录偏移基址
+EXIF2-0175,app,0x758570,Exif 缩略图读取及目录偏移基址
+EXIF2-0176,app,0x758570,Exif 缩略图读取及目录偏移基址
+EXIF2-0177,app,0x758390,JPEG 采样与宽高
+EXIF2-0178,pb3,0x4B9BE0,SOI 常量获取与长度
+EXIF2-0179,pb3,0x4B9C00,APP1 常量获取与长度
+EXIF2-0180,pb3,0x4B9C20,APP2 常量获取与长度
+EXIF2-0181,pb3,0x4B9C40,Exif 常量获取与长度
+EXIF2-0182,pb3,0x4B9C60,MPF 常量获取与长度
+EXIF2-0183,pb3,0x4C3B30,SOI 片段装配与调用方
+EXIF2-0184,pb3,0x4C3BA0,APP1 片段装配与调用方
+EXIF2-0185,pb3,0x4C3C10,APP2 片段装配与调用方
+EXIF2-0186,pb3,0x4C3C80,Exif 片段装配与调用方
+EXIF2-0187,pb3,0x4C3CF0,MPF 片段装配与调用方
+EXIF2-0194,app,0x758570,Exif 缩略图读取及目录偏移基址
+EXIF2-0197,pb3,0x4C1360,目录类型检查与写出职责划分
+EXIF2-0198,pb3,0x4C3D60,APP 段长计算
+EXIF2-0201,pb1,0x94410,模板复制与 SOF 读取
+EXIF2-0202,pb3,0x4C3B30,SOI 片段装配与调用方
+EXIF2-0202,pb3,0x4C3BA0,APP1 片段装配与调用方
+EXIF2-0202,pb3,0x4C3C10,APP2 片段装配与调用方
+EXIF2-0202,pb3,0x4C3C80,Exif 片段装配与调用方
+EXIF2-0202,pb3,0x4C3CF0,MPF 片段装配与调用方
+EXIF2-0202,pb3,0x4C3D60,APP 段长计算
+EXIF2-0203,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+EXIF2-0204,app,0x29D9D0,类型设置与描述符步长
+EXIF2-0205,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+EXIF2-0206,app,0x99AD90,89 项结构与语义分界及计数回填
+EXIF2-0207,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+EXIF2-0208,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+EXIF2-0209,app,0x73B220,内部 RAW 头调用者及输出游标
+EXIF2-0209,app,0x833900,内部 RAW 头参数来源与预置分支
+MED-0842,pb1,0x8A670,模板首地址
+MED-0843,pb1,0x8A690,模板长度
+MED-0844,pb1,0x94410,模板复制与 SOF 读取
+MED-0845,app,0x758220,JPEG 目录字段字节序
+MED-0846,app,0x7582E0,JPEG 标记扫描
+MED-0847,app,0x758390,JPEG 采样与宽高
+MED-0848,app,0x758390,JPEG 采样与宽高
+MED-0849,app,0x758390,JPEG 采样与宽高
+MED-0850,app,0x7587E0,JPEG 字节序转换
+MED-0852,app,0x99AD90,89 项结构与语义分界及计数回填
+MED-0853,app,0x99AD90,89 项结构与语义分界及计数回填
+MED-0854,app,0x999610,四字节内联门限和外置数据偏移
+MED-0855,app,0x999520,count 实际仅低字节有效
+MED-0856,app,0x999580,私有类型宽度判别
+MED-0857,app,0x99AD90,89 项结构与语义分界及计数回填
+MED-0858,app,0x99AD90,89 项结构与语义分界及计数回填
+MED-0859,app,0x2F8CF0,缩放码查询函数
+MED-0859,app,0x4AA2C0,格式码分支与 RAW 参数缩放
+MED-0860,app,0x4AA2C0,格式码分支与 RAW 参数缩放
+MED-0861,app,0x99AD90,89 项结构与语义分界及计数回填
+MED-0862,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0863,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0864,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0865,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0866,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0867,app,0x29D9D0,类型设置与描述符步长
+MED-0868,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0869,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0870,app,0x833900,内部 RAW 头参数来源与预置分支
+MED-0871,app,0x833900,内部 RAW 头参数来源与预置分支
+MED-0872,app,0x833900,内部 RAW 头参数来源与预置分支
+MED-0873,app,0x833900,内部 RAW 头参数来源与预置分支
+MED-0874,app,0x833900,内部 RAW 头参数来源与预置分支
+MED-0875,app,0x833900,内部 RAW 头参数来源与预置分支
+MED-0877,app,0xD80380,RAW 压缩编号及行宽约束
+MED-0878,app,0xD80380,RAW 压缩编号及行宽约束
+MED-0893,pb3,0x4B9BE0,SOI 常量获取与长度
+MED-0893,pb3,0x4B9C00,APP1 常量获取与长度
+MED-0893,pb3,0x4B9C20,APP2 常量获取与长度
+MED-0893,pb3,0x4B9C40,Exif 常量获取与长度
+MED-0893,pb3,0x4B9C60,MPF 常量获取与长度
+MED-0894,app,0x758570,Exif 缩略图读取及目录偏移基址
+MED-0894,pb1,0x8B660,模板使用者实际函数入口
+MED-0894,pb3,0x4C1360,目录类型检查与写出职责划分
+MED-0894,pb3,0x4C3B30,SOI 片段装配与调用方
+MED-0894,pb3,0x4C3BA0,APP1 片段装配与调用方
+MED-0894,pb3,0x4C3C10,APP2 片段装配与调用方
+MED-0894,pb3,0x4C3C80,Exif 片段装配与调用方
+MED-0894,pb3,0x4C3CF0,MPF 片段装配与调用方
+MED-0895,app,0x99AD90,89 项结构与语义分界及计数回填
+MED-0896,app,0x119150,RAW 标签状态及标签号跨目录重名辨析
+MED-0897,app,0xD80380,RAW 压缩编号及行宽约束
+MED-8001,app,0xAFFD60,拍照按键任务入口
+MED-8002,app,0xAB6AE0,JPEG 处理任务入口
+MED-8031,app,0x99AD90,89 项结构与语义分界及计数回填
+MED-8032,app,0x999580,私有类型宽度判别
+MED-8043,pb1,0x8A670,模板首地址
+MED-8044,app,0x758570,Exif 缩略图读取及目录偏移基址
+MED-8044,pb1,0x8B660,模板使用者实际函数入口
+MED-8044,pb3,0x4C3D60,APP 段长计算
+MED-8051,app,0xD80380,RAW 压缩编号及行宽约束

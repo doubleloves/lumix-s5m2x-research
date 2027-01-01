@@ -1,0 +1,9 @@
+base_file=0xA9B00 entries=127 stride=0x68 (126 tasks + KEY sentinel)
+entry_in_app=126/126
+stack_sum_tasks=1046528 stack_sum_with_KEY=1047552
+attr_dist={"0x1041": 124, "0x21041": 2, "0x0": 1}
+tid_range=3..135 KEY_tid=-1
+first=(0, '0xa9b00', '0x10f9cfb00', 'AUD_IN', 3, 27, 12288, '0x11d3e1dd0', '0x9abdd0', '0x10f9d2f00', '0x1041')
+second=(1, '0xa9b68', '0x10f9cfb68', 'AUD_OUT', 4, 27, 12288, '0x11d3e58a0', '0x9af8a0', '0x10f9d2f08', '0x1041')
+ipcus0=[(76, '0xab9e0', '0x10f9d19e0', 'IPCUS0', 79, 60, 8192, '0x11d4ec900', '0xab6900', '0x10f9d3160', '0x1041')]
+ipcur0=[(100, '0xac3a0', '0x10f9d23a0', 'IPCUR0', 103, 60, 8192, '0x11d4ec7d0', '0xab67d0', '0x10f9d3220', '0x1041')]

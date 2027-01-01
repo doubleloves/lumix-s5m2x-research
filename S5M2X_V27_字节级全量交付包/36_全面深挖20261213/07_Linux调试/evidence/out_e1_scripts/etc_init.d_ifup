@@ -1,0 +1,18 @@
+#!/bin/sh
+
+echo "init.d ifup running..."
+
+echo "cd /usr/pvc/bin"
+cd /usr/pvc/bin
+echo "insmod dhd.ko firmware_path=sdio-p2p-idsup-idauth-pno.bin nvram_path=bcm943362sdgn6l.txt"
+insmod dhd.ko firmware_path=sdio-p2p-idsup-idauth-pno.bin nvram_path=bcm943362sdgn6l.txt
+echo "insmod /lib/modules/2.6.32-ts-armv5l/kernel/drivers/char/ppcdev/ppcdev.ko"
+insmod /lib/modules/2.6.32-ts-armv5l/kernel/drivers/char/ppcdev/ppcdev.ko
+echo "ifconfig eth0 up"
+ifconfig eth0 up
+echo "./net&"
+./net&
+
+#ifconfig eth0 192.168.0.55 up
+#./wl -i eth0 join logitec imode bss amode open
+

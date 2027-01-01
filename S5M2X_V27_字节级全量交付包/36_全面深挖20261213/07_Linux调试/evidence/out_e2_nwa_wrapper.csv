@@ -1,0 +1,21 @@
+call_va,executor,arg_va,arg_string
+0x402014,nwa_execute_shell,,
+0x402040,nwa_execute_shell,0x4035f8,/etc/init.d/netstart
+0x402050,nwa_execute_shell,0x403610,/etc/init.d/usbdevstart
+0x40206c,nwa_execute_shell,0x403640,/etc/init.d/usbhostinit
+0x402114,nwa_execute_dev_stop,0x403770,bt
+0x40212c,nwa_execute_dev_stop,0x403778,btproperty
+0x402180,nwa_execute_shell,0x4037b8,/usr/pvc/bin/bt &
+0x4022d0,nwa_execute_shell,0x403818,pkill -e ipeasyc
+0x4022f8,nwa_execute_dev_stop,0x403750,uha
+0x402304,nwa_execute_shell,0x403758,/etc/init.d/usbhostterm
+0x402318,nwa_execute_dev_stop,0x403748,usbd
+0x402334,nwa_execute_shell,0x403640,/etc/init.d/usbhostinit
+0x402350,nwa_execute_shell,0x403610,/etc/init.d/usbdevstart
+0x40247c,nwa_execute_shell,,
+0x4024a4,nwa_execute_shell,,
+0x402a8c,nwa_execute_dev_stop,0x403770,bt
+0x402aa0,nwa_execute_dev_stop,0x403778,btproperty
+0x402aac,nwa_execute_shell,0x4037b8,/usr/pvc/bin/bt &
+0x402b5c,nwa_execute_shell,,
+0x402b6c,nwa_execute_shell,0x403850,/etc/init.d/mfgdevstop

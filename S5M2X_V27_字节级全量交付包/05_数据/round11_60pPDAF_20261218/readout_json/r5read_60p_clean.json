@@ -1,0 +1,488 @@
+{
+ "version": "v9.4a-r5",
+ "mode": "60p",
+ "probe_hash": "a9e2ed5580f74c0b0d37eb2f2ce63dfbd23b77e4b7eec8f4f8243b408746c97f",
+ "timestamp": "2026-12-15T15:33:41",
+ "cave": {
+  "installed": true
+ },
+ "raw_hex": "68140000000000002a0000000000000000000000000000000000000000000000000000000000000005000000000000000100000000000000000000000004040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000bf010000000000009112000051140000040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000bf0100000100000012000000e0c1c01502000000bf01000094afa30f000000000000000000000000000000000000000000000000000000000000000000000000c8010000c8010000c8010000000000000000000000000000bf010000b80100000000000000000000000000000000000000000000000000000000000000000000000000000000000000f0db1c000000000200000000000000000000000000000005000000011200000006000105003c0000000000000000000000000000000000000000000000000000f0db1c000000000200000000000000000000000000000005000000011300000006000105003c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+ "fields": {
+  "a33ac_w0_h0": 5224,
+  "a33ac_w0_h1": 0,
+  "a33ac_w0_h2": 42,
+  "a33ac_w0_h3": 0,
+  "a33ac_w0_ho": 0,
+  "a33ac_ent_derived": 0,
+  "a33ac_last_w0": 0,
+  "a33ac_last_cmd": 0,
+  "a33ac_last_camD38": 0,
+  "a33ac_last_camD9C": 0,
+  "a33ac_last_camAA0": 5,
+  "a33ac_last_cam9EC": 0,
+  "a33ac_last_ctx6F0": 1,
+  "a33ac_last_ctx700": 0,
+  "a33ac_last_ctx706": 0,
+  "a33ac_last_pack": 263168,
+  "b150_n": 0,
+  "b150_byp_state_n": 0,
+  "b150_nobyp_n": 0,
+  "b150_last_pack": 0,
+  "b150_last_ctx6f0": 0,
+  "b150_spare0": 0,
+  "b150_spare1": 0,
+  "b150_spare2": 0,
+  "b150_spare3": 0,
+  "b150_spare4": 0,
+  "b150_spare5": 0,
+  "b150_spare6": 0,
+  "b150_spare7": 0,
+  "b150_spare8": 0,
+  "b150_spare9": 0,
+  "b150_spare10": 0,
+  "disp_h18_n": 447,
+  "disp_h5_n": 0,
+  "disp_ho_n": 4753,
+  "disp_n": 5201,
+  "disp_last_state": 4,
+  "disp_last_w24": 0,
+  "d408_n": 0,
+  "d408_last_camAA0": 0,
+  "d408_last_mode": 0,
+  "d408_last_cam9EC": 0,
+  "d408_last_ctx6F0": 0,
+  "d408_last_w24": 0,
+  "d408_last_state": 0,
+  "row2_spare0": 0,
+  "row2_spare1": 0,
+  "row2_spare2": 0,
+  "c440_n": 447,
+  "c440_w0": 1,
+  "c440_state": 18,
+  "c440_w24": 364954080,
+  "c440_ctx6f0": 2,
+  "c440_state18_n": 447,
+  "c440_cdptr_lo": 262385556,
+  "c440_pack_unused": 0,
+  "c440_spare0": 0,
+  "c440_spare1": 0,
+  "c440_spare2": 0,
+  "c440_spare3": 0,
+  "c440_spare4": 0,
+  "c440_spare5": 0,
+  "c440_spare6": 0,
+  "c440_spare7": 0,
+  "gate_ent_n": 456,
+  "gate_ext_n": 456,
+  "gate_ext_ret0_n": 456,
+  "gate_ext_ret1_derived": 0,
+  "gate_ext_spare0": 0,
+  "gate_ext_spare1": 0,
+  "w20a_total": 447,
+  "w20a_nz_n": 440,
+  "row4_spare0": 0,
+  "row4_spare1": 0,
+  "row4_spare2": 0,
+  "row4_spare3": 0,
+  "row4_spare4": 0,
+  "row4_spare5": 0,
+  "row4_spare6": 0,
+  "row4_spare7": 0,
+  "row7_spare_mode": 0,
+  "row7_spare_state": 0,
+  "row7_spare_cmd3": 0,
+  "row7_spare_state18": 0,
+  "row7_spare0": 0,
+  "row7_spare1": 0,
+  "row7_spare2": 0,
+  "row7_spare3": 0,
+  "row7_spare4": 0,
+  "row7_spare5": 0,
+  "row7_spare6": 0,
+  "row7_spare7": 0,
+  "row7_spare8": 0,
+  "row7_spare9": 0,
+  "row7_spare10": 0,
+  "row7_spare11": 0
+ },
+ "records": {
+  "w20a": {
+   "total": 447,
+   "first": [
+    {
+     "base": 320,
+     "w20": 0,
+     "w21": 0,
+     "w27": 484175872,
+     "ctx6fb": 0,
+     "S98": 2,
+     "camD38": 0,
+     "camD9C": 0,
+     "cam9EC": 0,
+     "camAA0": 5,
+     "pack_b": 4609,
+     "pack_e": 16778752,
+     "pack_f": 3932165,
+     "rec_spare0": 0,
+     "rec_spare1": 0,
+     "rec_spare2": 0,
+     "rec_spare3": 0,
+     "B4": 1,
+     "BF": 18,
+     "A4": 0,
+     "A0": 0,
+     "S10": 0,
+     "S78": 6,
+     "S4C": 0,
+     "S89": 1,
+     "S8C": 5,
+     "SBE": 0,
+     "rate": 60,
+     "S98_in_345": false,
+     "g_6fb_bit1": false,
+     "g_half_speed": false
+    }
+   ],
+   "last": {
+    "base": 384,
+    "w20": 0,
+    "w21": 0,
+    "w27": 484175872,
+    "ctx6fb": 0,
+    "S98": 2,
+    "camD38": 0,
+    "camD9C": 0,
+    "cam9EC": 0,
+    "camAA0": 5,
+    "pack_b": 4865,
+    "pack_e": 16778752,
+    "pack_f": 3932165,
+    "rec_spare0": 0,
+    "rec_spare1": 0,
+    "rec_spare2": 0,
+    "rec_spare3": 0,
+    "B4": 1,
+    "BF": 19,
+    "A4": 0,
+    "A0": 0,
+    "S10": 0,
+    "S78": 6,
+    "S4C": 0,
+    "S89": 1,
+    "S8C": 5,
+    "SBE": 0,
+    "rate": 60,
+    "S98_in_345": false,
+    "g_6fb_bit1": false,
+    "g_half_speed": false
+   },
+   "records": [
+    {
+     "base": 320,
+     "w20": 0,
+     "w21": 0,
+     "w27": 484175872,
+     "ctx6fb": 0,
+     "S98": 2,
+     "camD38": 0,
+     "camD9C": 0,
+     "cam9EC": 0,
+     "camAA0": 5,
+     "pack_b": 4609,
+     "pack_e": 16778752,
+     "pack_f": 3932165,
+     "rec_spare0": 0,
+     "rec_spare1": 0,
+     "rec_spare2": 0,
+     "rec_spare3": 0,
+     "B4": 1,
+     "BF": 18,
+     "A4": 0,
+     "A0": 0,
+     "S10": 0,
+     "S78": 6,
+     "S4C": 0,
+     "S89": 1,
+     "S8C": 5,
+     "SBE": 0,
+     "rate": 60,
+     "S98_in_345": false,
+     "g_6fb_bit1": false,
+     "g_half_speed": false
+    },
+    {
+     "base": 384,
+     "w20": 0,
+     "w21": 0,
+     "w27": 484175872,
+     "ctx6fb": 0,
+     "S98": 2,
+     "camD38": 0,
+     "camD9C": 0,
+     "cam9EC": 0,
+     "camAA0": 5,
+     "pack_b": 4865,
+     "pack_e": 16778752,
+     "pack_f": 3932165,
+     "rec_spare0": 0,
+     "rec_spare1": 0,
+     "rec_spare2": 0,
+     "rec_spare3": 0,
+     "B4": 1,
+     "BF": 19,
+     "A4": 0,
+     "A0": 0,
+     "S10": 0,
+     "S78": 6,
+     "S4C": 0,
+     "S89": 1,
+     "S8C": 5,
+     "SBE": 0,
+     "rate": 60,
+     "S98_in_345": false,
+     "g_6fb_bit1": false,
+     "g_half_speed": false
+    }
+   ]
+  }
+ },
+ "analysis": {
+  "a33ac": {
+   "total": 5266,
+   "w0_hist": [
+    5224,
+    0,
+    42,
+    0,
+    0
+   ],
+   "h0": 5224,
+   "h1": 0,
+   "h2": 42,
+   "h3": 0,
+   "ho": 0,
+   "h3_frac": 0.0,
+   "last_w0": 0,
+   "last_cmd": 0,
+   "last_camD38": 0,
+   "last_camD9C": 0,
+   "last_camAA0": 5,
+   "last_cam9EC": 0,
+   "last_ctx6f0": 1,
+   "last_ctx700": 0,
+   "last_ctx706": 0,
+   "last_ctxAA0": 0,
+   "last_mode": 4,
+   "last_state": 4,
+   "mode_ok": false,
+   "d408_cond": {
+    "camAA0_8": false,
+    "mode_ok": false,
+    "ctx6f0_2": false
+   },
+   "d408_cond_all": false,
+   "d38_eq_cmd": true,
+   "cmd3_seen": false
+  },
+  "b150": {
+   "n": 0,
+   "byp_state_n": 0,
+   "nobyp_n": 0,
+   "byp_700_n": 0,
+   "last_state": 0,
+   "last_ctx700": 0,
+   "last_ctx706": 0,
+   "last_w24": 0,
+   "last_ctx6f0": 0,
+   "byp_total_n": 0,
+   "sum_ok": true,
+   "class_ok": null
+  },
+  "disp": {
+   "n": 5201,
+   "h18": 447,
+   "h5": 0,
+   "ho": 4753,
+   "last_state": 4,
+   "last_w24": 0,
+   "h18_frac": 0.08594501057488944,
+   "sum_ok": false
+  },
+  "d408": {
+   "n": 0,
+   "last_camAA0": 0,
+   "last_mode": 0,
+   "last_cam9EC": 0,
+   "last_ctx6f0": 0,
+   "cond": {
+    "camAA0_8": false,
+    "mode_ok": false,
+    "ctx6f0_2": false
+   },
+   "cond_all": false
+  },
+  "c440": {
+   "n": 447,
+   "w0": 1,
+   "state": 18,
+   "w24": 364954080,
+   "ctx6f0": 2,
+   "cdptr": 4557352852,
+   "cdptr_lo": 262385556,
+   "state18_n": 447,
+   "cdptr_ok": true,
+   "all_state18": true
+  },
+  "gate": {
+   "ent_n": 456,
+   "ext_n": 456,
+   "ret0_n": 456,
+   "ret1_n": 0,
+   "alt_exit_n": 0,
+   "ret_sum_ok": true,
+   "pass_seen": true,
+   "fail_seen": false
+  },
+  "w20": {
+   "total": 447,
+   "nz_n": 440,
+   "zero_n": 7
+  }
+ },
+ "warnings": [
+  "disp hist 和 != n"
+ ],
+ "verdict": {
+  "codes": [
+   "D38_NOT_3",
+   "D38_3_ABSENT",
+   "STATE18_DISPATCHED",
+   "C440_STATE18",
+   "W20A_SEEN",
+   "W20A_NZ_SEEN",
+   "GATE_PASS",
+   "ANOMALY"
+  ],
+  "notes": {
+   "D38_NOT_3": "0x33AC40 入口 5266 次 w0 直方图 [5224, 0, 42, 0, 0]：w0==3 仅 0 次 (0.0%)；last_w0=0 camD38=0 cmd=0",
+   "D38_3_ABSENT": "入口 w0==3 为 0 次 ⇒ D38 未保持 3",
+   "STATE18_DISPATCHED": "0x33B6B0 state18=447/5201",
+   "C440_STATE18": "0x33C440 state18=447/447",
+   "D408_NOT_SEEN": "0x33D414 未命中，但 state18 分发/调用已出现：state18 来自初始值/其它路径或 0x33D408 bl 非 0",
+   "W20A_SEEN": "W20A total=447 nz=440 zero=7",
+   "W20A_NZ_SEEN": "W20A nz=440/447",
+   "GATE_PASS": "0x388124 ret0=456/456（PD 门过）",
+   "ANOMALY": "disp hist 和 != n"
+  },
+  "hypotheses": {
+   "A33AC_SEEN": {
+    "hit": true,
+    "evidence": "0x33AC40 ent=5266 hist(0/1/2/3/o)=[5224, 0, 42, 0, 0] last_w0=0 camD38=0 cmd=0"
+   },
+   "D38_3_DOMINANT": {
+    "hit": false,
+    "evidence": "h3=0/5266 (0.0%)"
+   },
+   "D38_3_ABSENT": {
+    "hit": true,
+    "evidence": "h3=0/5266；hist=[5224, 0, 42, 0, 0]；last camD38=0 cmd=0"
+   },
+   "D38_3_MINORITY": {
+    "hit": false,
+    "evidence": "h3=0/5266 (0.0%)"
+   },
+   "D38_EQ_CMD_LAST": {
+    "hit": true,
+    "evidence": "last camD38=0 cmd=0"
+   },
+   "D38_NE_CMD_LAST": {
+    "hit": false,
+    "evidence": "last camD38=0 != cmd=0（0x9371CC/0x937288 覆盖或命令未生效）"
+   },
+   "D38_CMD3_SEEN": {
+    "hit": false,
+    "evidence": "last cmd=0 last w0=0 h3=0"
+   },
+   "B150_REACHED": {
+    "hit": false,
+    "evidence": "0x33B150 n=0 byp_state=0 byp_700=0 nobyp=0 last(state=0,700=0x0,706=0x0,w24=0,6F0=0)"
+   },
+   "B150_SHORTFALL_VS_H3": {
+    "hit": false,
+    "evidence": "h3=0 > 33B150=0（差 0：w0==3 调用未到 w24 分支/早退或调用者差异）"
+   },
+   "B150_BYPASS": {
+    "hit": false,
+    "evidence": "0x33B150 旁路 total=0（state∈{5,18} 0 + 700.bit4 0）"
+   },
+   "DISP_SEEN": {
+    "hit": true,
+    "evidence": "0x33B6B0 n=5201 hist(18/5/o)=447/0/4753 last(state=4,w24=0)"
+   },
+   "DISP_STATE18": {
+    "hit": true,
+    "evidence": "state18=447/5201 (8.6%) last_w24=0"
+   },
+   "DISP_STATE18_W3": {
+    "hit": false,
+    "evidence": "last state=4 w24=0（末次 state18 分发时 w24=3）"
+   },
+   "C440_SEEN": {
+    "hit": true,
+    "evidence": "0x33C440 n=447 w0=1 state=18 w24=364954080 state18=447 ctx6F0=2 ptr=0x10fa3af94"
+   },
+   "C440_ALL_STATE18": {
+    "hit": true,
+    "evidence": "state18_n=447/447"
+   },
+   "C440_W24_3": {
+    "hit": false,
+    "evidence": "last w24=364954080；last w0=1 state=18"
+   },
+   "D408_PATH_ACTIVE": {
+    "hit": false,
+    "evidence": "0x33D414 n=0 last(camAA0=0 mode=0 cam9EC=0 ctx6F0=0) cond={'camAA0_8': False, 'mode_ok': False, 'ctx6f0_2': False}"
+   },
+   "D408_COND_FAIL_LAST": {
+    "hit": false,
+    "evidence": "last cond={'camAA0_8': False, 'mode_ok': False, 'ctx6f0_2': False}"
+   },
+   "A33AC_D408_COND": {
+    "hit": false,
+    "evidence": "last cond={'camAA0_8': False, 'mode_ok': False, 'ctx6f0_2': False}"
+   },
+   "W20A_SEEN": {
+    "hit": true,
+    "evidence": "W20A total=447 nz=440 zero=7"
+   },
+   "W20A_NZ_SEEN": {
+    "hit": true,
+    "evidence": "W20A nz=440/447"
+   },
+   "W20A_LAST_S98_IN_345": {
+    "hit": false,
+    "evidence": "last S98=2"
+   },
+   "W20A_LAST_6FB_KILL": {
+    "hit": false,
+    "evidence": "last ctx6FB=0x0"
+   },
+   "W20A_LAST_HALF_SPEED": {
+    "hit": false,
+    "evidence": "last camAA0=5 camD9C=0 rate=60"
+   },
+   "GATE_CALLED": {
+    "hit": true,
+    "evidence": "0x388100 ent=456 ext=456 ret0=456 ret1=0 alt_exit=0"
+   },
+   "GATE_PASS": {
+    "hit": true,
+    "evidence": "0x388124 ret0=456/456"
+   }
+  },
+  "conclusion": "D38_NOT_3",
+  "a_vs_b": "UNKNOWN",
+  "consumed": true,
+  "first_unreached": "D38_AT_33AC40"
+ }
+}

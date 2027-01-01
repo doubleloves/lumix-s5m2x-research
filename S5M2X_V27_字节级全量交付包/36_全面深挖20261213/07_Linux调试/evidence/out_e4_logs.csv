@@ -1,0 +1,11 @@
+source,line,text
+work/alldiff/rootfs/v27_r0_x/etc/init.d/S02-mount,43,dmesg 2>/dev/null > /var/log/dmesg
+work/alldiff/rootfs/v27_r0_x/etc/init.d/S02-mount,44,touch /var/log/wtmp 2>/dev/null
+kernel.strings.txt,0,6f7f53 printk.ignore_loglevel
+kernel.strings.txt,0,94ff7b 6debug: ignoring loglevel setting.
+kernel.strings.txt,0,"950102 6printk: continuation disabled due to ext consoles, expect more fragments in /dev/kmsg"
+kernel.strings.txt,0,9a1413 loglevel(0-9)
+kernel.strings.txt,0,ad706d loglevel
+kernel.strings.txt,0,ad71fe console=
+kernel.strings.txt,0,ad721b ignore_loglevel
+kernel.strings.txt,0,ad73e7 mminit_loglevel

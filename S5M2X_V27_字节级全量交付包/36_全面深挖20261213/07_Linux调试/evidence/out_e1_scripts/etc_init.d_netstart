@@ -1,0 +1,31 @@
+#!/bin/sh
+# network init script (for V8FHD Wi-Fi model)
+
+mkdir /mnt/CamShare
+mkdir /mnt/rfs2
+mount -t squashfs -n -r /dev/mtdblock1 /mnt/rfs2
+
+# wlan files setting & wakeup for cfg802, mac80211 module
+/etc/init.d/wlan_setting
+
+# bluetooth files setting
+/etc/init.d/bt_setting
+
+# added for debug 20150423
+export LD_LIBRARY_PATH=/usr/pvc/lib
+
+cd /usr/pvc/bin
+
+# include /etc/sysctl.conf
+sysctl -p
+
+# activate "net" process
+./net&
+
+if [ "${UA_USE_OLD_P2_VERSION}" = "1" ]; then
+	modprobe scullp
+fi
+
+mkdir -m 777 /dev/bus/usb
+mkdir -m 777 /dev/bus/usb/001
+mkdir -m 777 /dev/bus/usb/002

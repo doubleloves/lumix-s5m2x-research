@@ -1,0 +1,7 @@
+
+xunknown8 F_14B0D0(void)
+
+{
+  func_0x00011f570380(4,0x11f9c1808,0x11f9bcd40,0x11f9f25f0,0x11f93b320,0x1c1);
+  return 0x1800;
+}

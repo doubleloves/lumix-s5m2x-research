@@ -1,0 +1,53 @@
+rid,module,offset,topic
+AUDMAP-0070,app,0x3da030,"AVIO 寄存器读值分发函数（cmp x0,#0x90 + 16-bit 跳表）"
+AUDMAP-0070,app,0x153740c,分发跳表（s16 偏移相对 0x3da07c，共 0x91 项，32 个有效 case）
+AUDMAP-0070,app,0x3dabc8,GOT 槽：指向 AVIO 影子对象 0x115CB7AA8
+AUDMAP-0070,app,0x3dbe20,AVIO 通道寄存器采集/配置写者（8 通道×0x1000，影子布局 stride 0x84）
+AUDMAP-0070,app,0x3d56c0,AUCC 打印函数（AudioClockControl/AUCKOE/DIVE/DIVMCK/DIVMCKO/DIVCK/DIVLR）
+AUDMAP-0070,app,0x3d5cb0,AudioDataProcess/AUIDS/AUODS 打印函数（case 0x18→R 0x18）
+AUDMAP-0070,app,0x3d4870,AudioControl/AUCR/格式/使能打印函数（case 0x08→R 0x08）
+AUDMAP-0070,app,0x3d8bf0,DMATransInSampleCount（AUDMISAMPLE）打印函数（case 0x44→R 0x44）
+AUDMAP-0070,app,0x3d8c80,DMATransOutSampleCount（AUDMOSAMPLE）打印函数（case 0x48→R 0x48）
+AUDMAP-0070,app,0x3d8fa0,AudioOutputDelayControl（AUODCTL）打印函数（case 0x90→R 0x90）
+AUDMAP-0070,app,0x3d7840,AVIO 主控窗 0x0E200100–0x0E200250 + 数据窗 0x0E200400–0x0E2007FF 批量读
+AUDMAP-0070,app,0x99d7a0,AVIO 主控窗配置写者（结构体字段→+0x108/+0x110/...）
+AUDMAP-0070,host,0x0e200000,page_0E200000.bin（1024 B，仅覆盖 0x0E200000–0x0E2003FF；+0x14=0）
+AUDMAP-0072,app,0x153d748,audio_slideshow/aud_MusicStop/PlaySound 串族起点
+AUDMAP-0072,app,0x153d960,audio_soundplay.c 串族
+AUDMAP-0072,app,0x153d9a0,avio_audio_get_pagesize / audio_soundplay_get_data 串
+AUDMAP-0072,app,0x153db08,audio_soundplay_data.c 串族（\\sound.raw / mount / open / read）
+AUDMAP-0072,app,0x153db68,\sound.raw 字符串
+AUDMAP-0072,app,0x3ec028,"字面量池槽：指向 ""\sound.raw""（file 0x153db68，VA 0x11df73b68）"
+AUDMAP-0072,app,0x3ec030,"字面量池槽：指向 ""mount error 1""（file 0x153db78）"
+AUDMAP-0072,app,0x3ec028,\sound.raw 指针槽（邻近 audio_soundplay 串族；直接代码 xref 未定位）
+AUDMAP-0072,app,0x3ec030,mount error 1 指针槽（同页；直接代码 xref 未定位）
+AUDMAP-0072,pkg,0x25_music.bin,"music 组件 3,538,944 B；SHA-256 前 16 位 5dcc34ae10f9d7be；无标准音频容器头，0x80 头+8-bit 样点型"
+MISC-0103,app,0x153d748,audio_slideshow/audio_soundplay 串族（music 侧候选）
+MISC-0103,app,0x3ec028,"字面量池槽：指向 ""\sound.raw""（file 0x153db68，VA 0x11df73b68）"
+MISC-0103,rtos,0xa9d40,AUD_IN 任务记录（id=3，pri=27，stack=0x3000，ctx 0x1_1D3E58A0）
+MISC-0103,rtos,0xa9da8,AUD_OUT 任务记录（id=4，pri=56，stack=0x8000，ctx 0x1_1D4F30E0）
+AAC-0048,app,0x3dff00,Codec AIF1/AIF2 初始化写序（0x500/0x540=0xD/0xF）
+AAC-0048,app,0x3e1c80,AIF 初始化调用者
+AAC-0048,app,0x3d56c0,AUCC 字段打印：AUCKOE=bit31、DIVE=bit30（每通道 0x84 步进）
+AAC-0048,host,0x0e200000,page_0E200000.bin；+0x14=0（未启动态）
+AAC-0056,rtos,0xa9d40,AUD_IN 任务记录（pri=27，+0x10 名称指针 0x1_0F9D2F00）
+AAC-0056,rtos,0xa9da8,AUD_OUT 任务记录（pri=56，+0x10 名称指针 0x1_0F9D2F08）
+AAC-0056,rtos,0xad0e0,RTOS 名称串表（130 条：INTR/TKerPrNum/AUD_IN/AUD_OUT/UART_RX/SEN_M…）
+AAC-0056,rtos,0xab6e8,任务记录 +0x10 指向 AUD_IN 名称（LTM 任务族）
+AAC-0056,rtos,0xab750,任务记录 +0x10 指向 AUD_OUT 名称
+AAC-0056,pb3,0x5b79d0,AVD_getAudioBufferInfo 串
+AAC-0056,app,0x9abdd0,AUD_IN 相关 app 路径候选
+CODEC-0216,app,0x3dff00,Codec 初始化写 0x100=0x42（ENA=1、SRC=2）
+CODEC-0216,linux,0x100,madera/registers.h:1339-1345 仅定义 CLK_32K_ENA/SRC 位域，无枚举
+CODEC-0216,linux,-,madera-core.c:37/545 写 MADERA_32KZ_MCLK2=1；arizona dt-bindings MCLK1=1/MCLK2=2/NONE=3；arizona-core 写 val-1
+CPLL-0025,app,0x3dff00,FLL1/AIF 初始化写序（0x172..0x176、0x101）
+CPLL-0025,app,0x3d56c0,AUCC（R=0x14）含 AUCKOE/DIVE/DIV 字段
+CPLL-0025,host,0x0e200000,page_0E200000.bin：未启动态；+0x14=AUCC=0
+CPLL-0027,linux,-,clk-milbeaut*.c 无 audio/AVIO 时钟项
+CPLL-0027,rtos,-,05_program.bin 未定位 PLL_AUDIO 频率常量/初始化表
+CPLL-0030,app,0x3dbe20,AVIO 通道寄存器→影子布局映射（AUCC R=0x14）
+CPLL-0030,app,0x3d56c0,AUCC 字段打印（AUCKOE bit31、DIVE bit30、DIV* 位域）
+CPLL-0030,app,0x99d7a0,AVIO 主控窗配置写者（+0x110/+0x114 等）
+CPLL-0030,host,0x0e200000,page_0E200000.bin +0x14/+0x100/+0x110/+0x114（未启动态）
+MED4-0002,app,0x3dff00,采样率相关 Codec/AIF 初始化
+MED4-0002,app,0x3e1c80,采样率/位深设置调用者

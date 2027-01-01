@@ -1,0 +1,115 @@
+﻿领域,RID或位置,原说法,复核结论,依据
+容器与启动,DEEP-01-0035..0042,8条program T1记录的start与count相同,实际start=1/3374/3374/3978/14966/15018/21850/59402；count=3373/0/604/10988/52/6832/37552/592；原值把start写成了count,v27_plain/05_program.bin 8×32B；12_字形/README.md
+容器与启动,BOOT3-0004,版本字段@0x1C长度6且0x0274×4,0x1C/0x1E为连续的两个u16，四点实际在0x1C/0x1E/0x2BC/0x2BE；6B跨越了0x20格式字,v27_plain 头区原始字节
+容器与启动,BASE-0031,loader1为ARM32 loader,"入口0x800首指令为AArch64 `mov x0, xzr` 系列；ARM32假设与原始指令不符",v27_plain/01_loader1.bin@0x800
+容器与启动,DEEP-01-0025,空记录偏移示例,同一句混用了相对0x1600/0x21600与绝对0x1800/0x21800；4条空记录本身不占数据空间,v27_plain/05_program.bin TOC
+签名口径,BASE-0017 / DEEP-01-0016,签名指纹前缀有两种写法,6601f80a9b158e0d是签名原字节前8B；c30f5afbfca41fff是签名区SHA-256前8B，二者不冲突但不可混用,v27_plain 头0x220–0x260
+数据完整性,FDLG-0001..0009,源数据重复编号,两份分表的同号记录含义不同（字形容器/运行时缩放），旧合并删去9条；本报告补为GLYPH60-0001..0009,00_证据/同号遗漏.csv；12_字形
+字形数据,GLYPH60-0004,0x19ADC是Q16.16字号64.976776,该32位读跨越两个字段：u16@+0x1C=0xFA0E是排他码位上界，u32@+0x1E=0x40是模板表偏移；九套容器均同构,12_字形/README.md；F_288A70
+字形数据,GLYPH60-0001 FDLG-0001,FDL运行时缩放槽仅在运行期写,postboot1文件偏移0x28BF88静态已是0x121176888；原表VA多写一位，目标结构在pb1映射外,12_字形/README.md
+字形数据,FDLG-0010..0014,432为字形总数,c2的432是笔画模板数；实际字形索引13170个，cmap 3711段；旧payload 0x19E62实际落入宏块偏移表,12_字形/derived; F_287CB0
+照片,PH-0014/0015、MED-8023/8024,JPEG MakerNote外置值从MakerNote自身计偏移,47个外置值应以Exif TIFF起点+0xC计；旧脚本多加0x5BE，导致0x0021应为6664/12292却复现6815,07_照片/README.md；07_照片/明细/maker.csv
+照片,CIFT-0060..0066,7项CameraIFD来源偏移,89项实物值全部吻合，但7项候选来源偏移引用错位；应按实际写出器调用实参纠正,07_照片/README.md
+照片,CIFV/MN白平衡,WB只能由RAW顶层推断,同帧CameraIFD 0x3420/3421=2564/1560，精确等于内嵌JPEG MakerNote 0x8004/8006，且为RAW顶层0x24/26=641/390的4倍,07_照片/明细/raw_header.csv；CameraIFD
+色彩,CCT-0002 / GM-0042,gamma描述符非空指针237,95个描述符中27单指针+29双指针+39四指针=241个非空指针；覆盖全部126条记录,04_色彩/gamma_sets.csv；04_色彩/README.md
+色彩,PS-0040..0063,ARRI LogC3候选可直接视为原厂参数,24个候选不在主表；试验镜像有S1M2曲线，但同一上下文下一轮又与原厂rec27..31匹配，持续生效和成品色彩未证实,04_色彩/candidates.csv；04_色彩/README.md
+色彩,CNR V-Log缩放,普通模式也执行V-Log的CNR强缩放,"仅模式非0/8且ctx[9]非零时读0xE71E=128并计算min(1023,(V×128+512)>>10)；普通路径不执行该式",04_色彩/README.md；17_画质/README.md
+色彩,DNRT-0003,第二降噪构造器0x7F7BA0,实际BL目标为0x7FABA0；0x7F76A0为第一构造器,04_色彩/README.md；F_7FABA0
+ISP字典,"旧通用字典13,318条","13,318条全部可核对","13,318条对过V27打印实参：13,233有支持、82对地址错配、3条只是组名前缀；原有真机页只直接覆盖2,281对",03_ISP/README.md；03_ISP/dictionary.csv
+ISP字典,STAT.AF / AFTRG,AF[0/1]各513、AFTRG漏记,每路STAT.AF为514名；两路AFTRG分别在0x16022000/0x16024000，主表把公共基址当组头删除,03_ISP/README.md
+ISP字典,B2B/B2R/TDNR名数,559/176/154,B2B 966、B2R 247、TDNR 217；B2R 在旧日志中被误记入B2B，固定名字前缀不计独立寄存器,03_ISP/README.md；03_ISP/unit0.csv
+ISP字典,LDIV +0x0C/+0x10/+0x64/+0x80/+0xA0,旧名表整体后移4B,17页原始解码两批为3050/3042/3004/2052与2032/2028/2008/1376；+0x0C为IV低10位、+0x10为IHW低14位等,03_ISP/ldiv.csv；F_1089280
+ISP位域,WGT-0007/WGT-0011,WGT-0007高段位宽/低段位宽,"WGT-0007高段为bit8–14（原始页0x202解为2,2）；WGT-0011低段为14位；14个旧setter中9个VA换算不符",03_ISP/README.md；03_ISP/wgt.csv
+传感器,eSM46→SDM映射,原厂eSM46→SDM10且8E=1,原厂eSM46→SDM7、eSM42→SDM18；两者8C=1、8E=0。SDM10原厂8C/8E均为0；历史361样本另当别论,02_传感器/README.md；02_传感器/复算明细/esm.csv
+传感器,SEN5-0003,SDM slot↔id置换方向,"原值沿用了反方向数组；以id→slot为准：0,1,2,3,5,9,10,12,17,18,19,20,21,22,23,6,7,8,11,13,14,15,16,4",02_传感器/README.md；02_传感器/复算明细/sdm.csv
+传感器,VdOut[23] / VdOut[10],VdOut地址取0x20BB45C等,VdOut[23]正址0x20BB674；VdOut[10]+0x24为H_start2、+0x28为几何族标记；+0x24=232并非V_start,02_传感器/README.md；15_对焦显示/显示读取.csv
+传感器,TG/ims时序,主池最小值与ims峰值未定,TG主池HD最低448、linebase最低58；ims 14张主表有效9932B、峰值240,02_传感器/README.md；02_传感器/复算明细/tg_pool.csv
+AF/光圈,AF4-0068,3745EC旁路方向,3745E0..5EC先取指针再读字节，(*ptr818 & 0x10)!=0时最终清返回值0；旧表写反,02_传感器/README.md；F_374450
+AF/帧环,AF5-0012 / AF5-0013,帧号&15定位16槽,37DE40从当前游标向前最多查16槽，比对输入+0x6C与槽+0x4；首次同名若无效即返回空；快照0x30D8=779×16+40,02_传感器/README.md；F_37DE40
+PD/第119章,§119.37.2 6FB.bit1,bit1=1是pathA必要门,反编译与§119.39确认：bit1=1会清w20，bit1=0才保留；后续模式5且706.bit2=1可再次置位；不能把任一标志当全路径充分条件,01_PD/README.md；F_389390；§119.39
+PD/第119章,§119.38 D4,0x15C893D4是app无写者且首调触发,0x389908在唯一返回前会写回D4；D4门仅在w27!=0时生效，不能预设D4注入,01_PD/README.md；§119.39
+PD/第119章,§119.19–119.37 计数与几何,47帧与846可简单相加为成功,旧计数器差分为1031−185=846；旧PATH差138，1031−138=893、185−138=47；并存窗口无逐帧对齐，47不能全部判作成功,01_PD/README.md；01_PD/05_计数原始块.csv
+媒体,主表355条“60p”,标签即实际fps=60,355条中仅90条fps=60；516行实际fps分布24/25/30/48/50/60为65/43/70/54/33/90；cnt全部取自行外24B,05_媒体/README.md；05_媒体/复算明细/模式516.csv
+媒体,DEEP-05-0024..0026,RCP名称索引349/829/3077,正确索引61/152/572，与MF4-0029..31吻合；末条原索引越界,05_媒体/README.md；05_媒体/复算明细/编码1358.csv
+媒体,码率预算,定点乘法净除400,0x151270的常数是ceil(4×2^64/25)，前后各右移2位，净除100；B1=1时跳过计算；预算50→96/100Mbps，100→192/200Mbps,05_媒体/README.md；F_151300/F_151270
+媒体,媒体行与样本,录制行109/66可由参数地址唯一绑定,CT1[66/67]与CT1[109/110]共享参数块但fps不同；屏幕/文件归属不能由静态参数地址单独决定,05_媒体/README.md
+系统,SW-9001..SW-9005,127任务表以0xA9B00为首条入口,名字指针取模板−8，下一条索引取模板+0x58；KEY是第127个任务（TID129）；127任务入口/优先级/亲和/TCB与栈均对上,06_系统/README.md；06_系统/tasks.csv；F_121A0
+系统,旧SW2 998个40B资源窗,998窗可作对象表,实际资源表为106/53/67/330条；旧窗以类字段起算，556窗晚12B、4窗跨终止、330窗与任务区相交，余108窗未定,06_系统/README.md；06_系统/objects.csv
+系统,CLK-0141/0142/0145,入口0x31EF0/0x31F50/0x10F88,CLK-0141/0142应为0x30EF0/0x30F50；0x10F88是数据字面量，CLK-0145处理函数为0x16870；56有效门中13个历史快照位与启动末值不同,06_系统/README.md
+系统,IRQ两层表,槽号可直接认定设备归属,静态表448项，118跳过、330安装候选、313非零回调；槽号不能单独代表设备,06_系统/README.md；06_系统/irq.csv
+设备,USB普通PTP,固定一个配置、bcdUSB高版本,普通PTP有两配置，均单接口、bulk OUT/IN 01/81各512B、事件IN 82/64B；实录bcdUSB 0x0210，SS为0x0320；脚本缺省值不作最终描述符,08_设备/README.md
+设备,USB2-0142 / IO6-0090..94,AF静态表源组件为postboot5#11,实际在14_postboot5_r，偏移+0xB4228；13×24+24=336B；13份TLV同序,08_设备/README.md
+设备,STOR-0102 / IO7-0131,exFAT挂载有第二份空档,exfat_mount 56条指令证实单FAT两个内部起点相同；exfat_get_entry_type 66条；两卷inode 985/548、712归档文件摘要全通过,08_设备/README.md
+设备,PTP DeviceInfo,事件表为C101..C10A连续,PTP DeviceInfo 235B，五组计数19/20/1/0/5；事件集合缺C105、含C108/C109；操作数组38B、事件数组40B,08_设备/README.md
+版本,VDB-0102.. / 19_应用版本,V23→V24仅共享0.66%,"0.66%可由旧镜像相位解释；仅将旧镜像取样起点移4B后同算法为62.54%（22,576,652B）；不可据0.66%断言不可重建",19_应用版本/README.md
+版本,VDB-0238,V2.1–V2.7 gamma各125条,"7版gamma各126条，完整记录26,208B相同；旧摘要漏rec26且取样起点提前12B",19_应用版本/README.md；19_应用版本/gamma.csv
+版本,VDB-0241,RCP旧版无完整指针表,7版RCP共9356项全解引用：V21–23各1308项，V24–27各1358项；旧版同样存在连续指针表,19_应用版本/README.md；19_应用版本/rcp.csv
+版本,VDB-0240,LUT定位器按旧首址判定排列,7版36个LUT平面全量重定位；历史定位器对V24+首址提前0x90造成的排列差异系误判,19_应用版本/README.md
+版本,VDF-0091,47个模型输出元素乘维数3,"七版47份模型输出形状均为[N,1680,1]；旧表多乘了维数3",13_资产版本/README.md
+版本,VDE-0056,"2,048B窗口摘要",七版整窗内容恒同，实际SHA-256前16为2cf78a5f8a2464f3,13_资产版本/README.md
+管线22,CEC-0073,七段长度合计,"七段原始长度相加49,072B（0xBFB0）；旧合计有误",22_管线/README.md
+管线22,CERG-0004,iefw_零命中,app内实际有81处iefw_字符串命中；原负结果不成立,22_管线/README.md
+管线22,MPROD-0015..0018,窗口高度即有效高度,SDM20/21/22/8的有效高度分别为1152/1112/1176/2012；旧表混用窗口与有效高度,22_管线/README.md
+管线22,XCOL-0036..0038,完整gamma记录摘要,原摘要按前126条记录计算，原文却分别标注129/129/139条；完整长度摘要已重算,22_管线/README.md
+文件24,MISC-0115/0116/0118,grid_data从V2.6才出现,"实际V2.4–V2.7已含同一份2,359,296B全零区域；用途未决",24_文件/README.md
+文件24,SD窗口/RTOS描述,10组SD窗口与第三条记录字段,10组SD窗口基址与大小核实；9组旧首偏移需解释，RTOS第三条存储描述记录字段为−1而旧表写107,24_文件/README.md
+固件依赖,BOOT2-0008,UPD写后有回读比较,现有静态扫描与主表均未定位写后读回比较；只能证明写前/记录级SHA-256与整包CRC32，不能称“回读校验”,26_固件依赖/rid.csv
+固件依赖,EEPR-0023,User1..User4起点0x12E0A起,实际起址为0x12E00/0x12E0A/0x12E14/0x12E1E；步长0x0A，主表0x12E0A实为User2,26_固件依赖/rid.csv
+系统余项,VIP-0002,CNNCLLK mux字段[18:4],GPL为CLKSEL4=0xD15200C、shift=4、mask=15即bits[7:4]；旧表[18:4]与GPL掩码宽度不符;门控gate位本身吻合,28_系统余项/README.md
+系统余项,IO2-0014,postboot1–5组logical偏移,实读postboot1_r=0x4D60000、postboot2_r=0x4380000、postboot3_r=0x5340000、postboot4_r=0x4B80000、postboot5_r=0x6080000，旧表存在错位,28_系统余项/README.md
+系统余项,HW-2217 / LD-0028,file offset可定位到组件,0x3605E8超出原件0x72192、0x466A00超出0xA9068；不能用越界地址当已核命中,28_系统余项/README.md
+系统余项,SW-0374 / SW3-0007,旧UART控制台地址记录0xE700010已更正,当前串口确为0xE700010(ttyUSI0)；历史旧记录是0xE700070，两者分属serial0/serial1；旧勘误自指需改写,28_系统余项/README.md
+音频余项,AUD2-0005/0008 / AUDMAP-0027,0x3DBE20为8通道×27字配置写,实为读取：9个全局字+7通道×33字=240字=0x3C0 B；单通道+0x000..+0x094含空洞；0x1000→0x8000仅7组(n=1..7),29_音频余项/README.md
+音频余项,AUD2-0238/0239,0x3E76E0/0x3E795C为4参Rec_Init/Play_Init,二者是辅助函数/调用点；真正4参入口分别为0x3E77A0、0x3E7980；0x3E76E0仅用w0/w1&0xff并尾调0x3CFFE0,29_音频余项/README.md
+音频余项,AUDMAP-0013,主控窗口到0xE200260,逐条读到0xE200250，共85字；区间写0x100–0x260才得89字，端点应按0x250,29_音频余项/README.md
+音频余项,AUDMAP-0065/0066,AUD_OUT模板栈0x3000、TCB栈0x5000,两任务模板栈均0x3000；TCB实采栈0x5000；0x38/0x8000属于下一任务UART_RX；RTOS记录步长0x28，AUDIN/AUDOUT id 0xBA/0xBB,29_音频余项/README.md；06_系统/tasks.csv
+PD/第119章,§119.41 u105,case-1只能经0x896330且u95计划kind列表完整,`0xd75734`存在kind-1候选分支（需bit1、record+0xBD0指向0x896330）；`0x8A5B80`唯一caller仍是0x896810；u95的plan kind列表漏1/3/4/6/7/8等路径,§119.41；01_PD/README.md
+PD/第119章,§119.42 W20探针,/0x389AC8的W20 total=0可作为w20=0证据,0x389AC8只落哨兵岔路；主路径是0x389864 cbnz w20；E4中c310/gate_ent均为0，需移到0x389860/64重采；0x389390仅2次调用而product 611帧,§119.42
+PD/第119章,§119.42/43 A0与L3,A0容量门开启即可证明AF消费成功,A0使PAS fail 1004→0、fentry 110→611，StatPas/CE写7680与环命中已发生；但L3 gate_ent=0，AF最终消费仍未过；0x389390入口要求6F0==2且706.bit2==0且w24==3,§119.42–43
+PD/第119章,§119.43 0x389010/0x388100,w20=1即AF已消费,"w20=1⇔status+0x98∈{3,4,5}（再受6FB.bit1/半速/P/重复帧/B8&706门控）；0x388100先调0x374450，status+0x9C非0即return1，经网格覆盖后写status+0x6D和+78=5；A0路径仍未完成闭环",§119.43
+ISP余项,GM-0057,0x20000为字节步长,0x20000是ubfiz得到的word索引，store用lsl#2；有效步长0x80000，与R2Y[1]和GMYBX[0]@0x16382C00一致,25_ISP余项/README.md
+ISP余项,NC2-0019 / NC2-0025,LTM 7节点起点0x17D40及模式分支,"0x17D3E起7×u16=[0,113,129,145,48,16,2]；0x804C80的mode1/2/3分别取0x17D78=102、0x17D76=162、255；旧表起点与mode2/3对调",25_ISP余项/README.md
+ISP余项,NCONV-0031,0x17D22/0x17D30零xref,0x804C80/0x804CD0用movz/movk绝对地址读取；0x804B90读0x17D3E/0x17D4C；0x805650有7值拷贝；旧“负结论”作废,25_ISP余项/README.md
+ISP余项,WGT-0018,0x163000D8为CC0/CC0K影子,25-isp-registers名为CCYC；0x10A060C写0x30D8和24-bit打包可核，但YC语义仅限定,25_ISP余项/README.md
+启动媒体,BOOT-2001..2012 / PMU2-0091..0111,loader1相对/绝对地址可直接用主表,loader1文件/VA的+0x800关系逐项重算，原主表偏移错；修正值见27_启动媒体余项/rid.csv,27_启动媒体余项/README.md
+启动媒体,FDLF-0013..0035,FDLF函数在26_osdover.bin,FDLF函数/表实际在07_postboot1_r.bin；同偏移在osdover为数据；组件归属错误,27_启动媒体余项/README.md
+启动媒体,BOOT3-0197,U-Boot内嵌FDT PA/VA 0x4_001E6C00,内嵌FDT在file 0x4AC00，正确PA/VA=0x4_001CAC00；旧值多0x1C000,27_启动媒体余项/README.md
+启动媒体,DEEP-05-0020/0021,SDM7/18 VA 0x1EAF9A20附近,字段值吻合但VA应分别为0x1EAF9A20/0x1EAF9960；旧表各偏-0x600,27_启动媒体余项/README.md
+版本缺口,VDG-0001/0038/0062/0093,gamma 125条/56种Y,V20为118条/53种Y，V21为126条/57种Y；旧筛选漏rec26，完整SHA与125/56旧口径需分开,30_版本缺口/README.md
+版本缺口,VDG-0070,V2.6为HTTPS/远程控制变更时点,HTTPS/SSL配置在V2.2加入，libparson在V2.4；V2.5→V2.6两卷逐字节相同，0文件变化,30_版本缺口/README.md
+版本缺口,VDG-0034/0052/0059/0082/0087,rootfs1路径数464/465/415,大小写碰撞漏计9个xtables文件：V21–23为473、V24起474；V26→27 rootfs1实际变化424项（非415）,30_版本缺口/README.md
+版本缺口,VDC-0175/0288,24B记录表仅658条切片,"实际连续0xAE9D98–0xC1DEE0共52,579条；变化在V22→23（p1/p3各−8，共702条变）并于V24回退；字段语义仍未决",30_版本缺口/README.md
+系统深挖,SW2-0891..0998,108个SW2描述符对象仍为未决,已证负结果：旧40B窗 idx890..997/file 0xACE7C..0xADF5C 全部落在任务名串表/构建串/NoC字符串区；真实四表止于0xA9AB8、任务模板止于0xACE78，无对象字段/索引链,33_未决系统/README.md
+系统深挖,HW-9031,页表在BSS或MEM_MAP范围,stub从file 0x448加载0x4_0FBD0000并msr ttbr0_el1；页表实际0x40FBD0000..0x40FBF0000，T0SZ=25/TG0=64KiB；旧MEM_MAP只到常量中途0x40FBE7E00,33_未决系统/README.md
+AF/显示,AF Info 13 TLV,13个TLV构建器/长度未稳定,postboot5 PTP 0x9401 handler 0x102010→0xB62F0→13个构建器；段长合计4936B，146份样本逐字节闭合,34_未决AF显示/README.md
+AF/显示,AFFace 350B,AFFace按350B或24B记录理解,实际20B头+15×22B记录；源ctx+0x520按24B步长，+0x10=u32 15；AFFace构建器与TLV并存,34_未决AF显示/README.md
+AF/显示,MONI 24,0x1089280写MONI，+0x58属MONI,0x1089280实为SEN.LDIV 0x16003000+ch*0x200，不是MONI；4条+0x58行改差异、4条+0x00吻合，余16条限定；基线页覆盖4通道24槽,34_未决AF显示/README.md
+媒体/固件,AWB2-0054,pb1导入跳板使用p2=0x120F96000,pb1应按LOAD p4=0x11EDB6000；43条跳板与R178一致，p2为旧/别视图基址,35_未决媒体固件/README.md
+版本/固件,SD-0001,本地没有相机导出版MC8223X.upd,"work/sd_backup/ROMBKUP_MC8223X.upd 179,207,168B 与 fw/S5m2XV27.bin 长度和SHA-256相同 ⇒ 改判吻合",36_版本固件未决/README.md
+版本/固件,EEB-0007,0x14C62–0x14D9E是14×22值块,"实际为3份9×u16键数组+202B混合块+3份键数组+[200,300,400]；0x14D96是末键值4480，不是8B尾起点 ⇒ 差异",36_版本固件未决/README.md
+版本/固件,VDG-0018,V2.2的30B表消失或并入记录,"V13–V21在0x135C8为30B表=5×(键,32,16)；V22–V27在0x13490为50B表=5×(键,32,32,16,16)；并非消失；0x20只匹配键768的V2 ⇒ 差异",36_版本固件未决/README.md
+显式跳过,117条WF16跳过,全部都是必须跳过的安全项,93条确实属于安全/操作敏感；24条只是普通目录/元数据可核：1吻合/15限定/8时间差差异；当前可解总数39→41、真无钥匙8→6是时间差，不是新破解,38_显式跳过复核/README.md
+代码定位,582条未覆盖定位,582条都需补代码反编译,分类：417数据表+10常量+2跨组件+106代码入口+47内部点；4个把VA当文件偏移（纠偏后已有伪代码）；真正未覆盖独立入口只有4个；250待复核函数已排序并抽核69个,37_代码未定位/README.md
+PD/第119章,§119.44.2,录制时0x389390(5)≈2828/10s,2828是v3.5在60p下0x33AC40主调用点0x377B68的入口计数（529 §20），不是0x389390/0x33C444；v90 60p为af_main=12/af_gate=0；r5读数ANOMALY不可用，需r6A或干净洞重录,§119.44.2
+PD/第119章,§119.44.1,AF入口/D38链旧推导已足够,新增22-state跳转表映射与state18旁路；D38 TBL[3]=1唯一来源0x936A80返回3；生产者0x7DD3B0→0x7DD618；H1 byte[0x172BC264]锁陷阱；旧入口链/D38部分为重复推导，新增这些才是本轮新证据,§119.44.1
+VCL深挖,VCL2-0066 / VCLVT-0037,VclAudioEncodeManager非多态、无vtable,有虚析构与2槽vtable 0x11F9B8228（D1 0x11F55D880/file 0x147880、D0 0x11F55D8C0/file 0x1478C0，对象0x48B）；表后紧邻TU串VclAudioEncodeManager.cpp；ctor 0x1478E0在0x1478FC写vptr，旧扫描只查引用5签名的函数漏掉ctor ⇒ 差异,40_VCL未决/README.md
+VCL深挖,VCLVT-0067..0072,六方法为name-only/无真实代码,六法均有真实代码，不在VclAVInputManager 27槽或Rec/Transcode/Transmit表中，属非虚/static回调；Callback1st/2ndVSync、onAsyncCallback、GetManageInfo、setInstanceList、setVSyncCallback均已定位→差异,40_VCL未决/README.md
+版本/内核,VDC-0288,kernel 24B记录用途未定、0x403是普通常量,"24B记录即arm64 .rela.dyn的Elf64_Rela{u64 r_offset;u64 r_info;u64 r_addend}；r_info=0x403=R_AARCH64_RELATIVE；表起0xAE9D98（__per_cpu_end），有效52,579条至0xC1DEE0，后8,024零槽；__relocate_kernel@0x6EA2B4启动期将r_addend写到r_offset；首条kimage_vaddr；原0xAE9E10/约658条/首次指针落表内均误 ⇒ 差异",43_版本校准未决/README.md
+GPU深挖,GPUDE-0036..0046 / 0xB2D8B0,固件不用0x500/0x504，只用0x654/0x658,0xB2D8B0 VG提交有双分支：[obj+0x38]!=0写0x500←addr、0x504←count；==0回退0x654/0x658。旧“仅在模拟器”口径不成立；但具体VG命令流/0x500路径选择仍缺，11条未决+1限定,39_GPU未决/README.md
+VLOG/WNR,VLOG-0139,V-Log分支写+0x13E0=1023/+0x14CC=2/+0x14DC=1024,逐指令为+0x13E0=2、+0x14CC=0、+0x14DC=1023（strh），且0x400在分支外+0x1660/+0x1662；这些偏移对应R2Y MCK寄存器，不是NR/EG/CLPF/TC ⇒ 差异,41_VLOG_WNR未决/README.md
+VLOG/WNR,WNRC-0032,消费端不在app，无B2B直写,app经0x16000000+unit<<15+0x200000有28个真B2B直写点（如0x1080170→ELF.RBKSEL）；B2B任务入口也在app；“无0x768读者/无跨镜像指针”仍成立但不足以判不在app，落点未定 ⇒ 差异,41_VLOG_WNR未决/README.md
+管线深挖,GMYB-0056,旧版GMYB setter未比、V2.7独有,V1.1.2/V1.2.3旧app均找到GMYBX/Y/R三写循环(+0xB00/+0xB20/+0xB40)，与V2.7 0x10A7888..0x10A78AC逐指令同构且邻0x16300000基址 ⇒ 吻合,45_管线其余未决/README.md
+管线深挖,MCS-0028,MCK为600×u16、200非零、默认槽冲突不可解,复算MCK实为1080×u16，两槽均360×0x400+720×0；旧600×u16/200非零是只读600项取样伪影；活动槽MCB与PhotoStyle+0x44一致，默认槽#0x108全0，仍需运行期确认,45_管线其余未决/README.md
+管线深挖,MODE-0017 / PIPE-0011,bigcfg 24×0x530静态无内容,静态模板实际在rtos.bin file 0x1420B0..0x149D30（VA 0x1_0FA680B0..），24×0x530与app 24描述符+0x10逐一相等；仅36B变化；SLVS-EC读取字段24槽一致，lane不是逐模式变量；显式pipe字段仍未找到 ⇒ 限定/未决,45_管线其余未决/README.md
+AF/显示,FMT-0023/0024,OHSIZE/OVSIZE无法由服务页确认,page_16485000.bin +0x328=640(OVSIZE)、+0x32C=960(OHSIZE)；LIDT/LISIZE/L0YHGA/FHSIZE0与报告一致；VIF crop/H1右半仍缺；同页+0x13A8/13AC=480/640不能当OHSIZE ⇒ 限定,44_媒体前端未决/README.md
+任务通知边,ORDER-0036,127任务表无等待/通知边则无法静态判定,127条任务表确无目标字段，但127→78唯一入口全部反汇编；等待侧可静态建立：29入口/53任务RCV_MBX(fn0x3A)、43入口/67任务WAI_FLG(fn0x30)；通知侧入口内仅SEN_VD SET_FLG与IPCUR SIG等，边仍非完整→限定,47_任务通知边/README.md
+AVIO音频,AUDMAP-0070,47个AVIO名无法映射到MMIO偏移,0x3DA030跳表32有效case + GOT影子对象0x115CB7AA8 + 7通道步进0x84，锁定32组通道寄存器：AudioControl R0x08、AudioMode R0x0C、AudioStatus R0x10、AUCC R0x14、DMA2ch R0x40、DMATransIn/Out R0x44/48、AUODCTL R0x90等；10个全局名仍未绑定→限定,50_AVIO音频未决/README.md
+AF/AE,AF2-0017,50/60Hz闪烁检测本体未定位,rtos_from_program 0x18CC20起50B名表246项，含FLCM_FLCM_DET50/DET60、FDETTH50、HFLCM_HFLC_PARAMSET_50HZ/60HZ、COSTBL/SINTBL_50HZ/60HZ_0..5；检测在CE硬件FLCM/HFLCM；驱动/消费者/启用仍缺→限定,49_AF_AE未决/README.md
+照片/EXIF,EXIF2-0194 / MED-0894 / MED-8044,app无TIFF头，still IFD0写者缺失,app唯一动态TIFF头构造在0x99ADE4/E8（II*\0）但属0x99AD90 CameraIFD私有目录，不是标准still IFD0；jpeg_header.c@0x1DBAA68是读取器；pb1/pb5模板与pb3片段仍无动态写者→未决,51_IFD0未决/README.md
+R2Y/WGT,WGT-0001,CNTL无写者,"旧结论不成立：①0x109D2A0 str wzr,[x2,x1]清0x16300000+pipe*0x80000，调用0xA66964；②0x10B1300置CNTL bits[9:8]=01（调用0xA688BC）；③0x10B13E0清bits[9:8]（调用0xA67430）；名称来自dump描述符0xE89270/68→IO_R2Y[0].F_R2Y.CNTL；bits[9:8]物理语义仍缺→限定",52_消费链xref/README.md
+R2Y/WGT,R2YTAB-0067,w3=0→A槽、B槽无调用者,"B槽调用者已定位：0x81EE80 ldr [x0,#0x658]（w3=0,w1=7）；C槽0x81EA6C（w3≠0）；A槽0x81EEC0（w1=5特殊ctx）；调用者0x820068/80、0x8210C8/E0以w3=0/1成对调用，B→out+0x00、C→out+0x80各128B；旧结论作废→限定",52_消费链xref/README.md
+LUT消费者,MISC-0114,LUT槽到硬件/解析器无函数级xref,种子0x1E8F978仅经名称表0x807538被解析器0x806BD0读取；.cube解析链0x41B900→0x804900→0x808170（内调0x806BD0），3D LUT硬件基址0x16B00000有14指针槽；lut_data/lut2_data槽到硬件运行期绑定仍未证→限定,52_消费链xref/README.md
+管线xref,NC2-0047 / LTC-0091 / MCS-0027,NC2可补/LTC bank可判/MCS默认槽可判,NC2：0x17D22→0x805650→slot+0x6438，CG setter 0x107A8D0读slot+0x65F6来自builder 0x995580；两者相邻不同子块，无4→7/8映射。LTC：6个w1调用点仅常量0/2与动态w22/w26，无1/3常量。MCS：#0x108走0x803E80后汇入同一builder；bit1在0x824288判，备用路径eep+0xC174全0；MCB冲突仍在→均未决,52_消费链xref/README.md
+AF/镜头,AF4-0287,MICON ADC[1]三值0x2E2/0x800/0x96A是AF-S/AF-C/MF三档开关,"R227 §7.1/#5直接反证：ADC[1]依次0x800→0x2e2→0x96a→0x800，四张取景页逐字节相同、AF断点全0；模型s5m2.c:597将其列为dpad ADC值{0,0x610,0x2e2,0x96a}，:715注0x800为Neutral three-position；R226的MF显示更可能时序巧合→差异",54_AE_AF表/README.md
+GPU深挖,GPUDE-0036..0046,把0xB166A0分派表当VG opcode表/存在VG命令流,0xB2D8B0的7个调用点均到提交层，命令描述符+0x10=地址、+0x20=计数；0xB2D4xx按MMIO 0x1C bit28初始化[obj+0x38]，故0x500/0x504与0x654/0x658双分支均直证；0x217FB30(10项)是资源/队列命令表、0x217FA60(13项)是VG上下文初始化表，均非opcode表；全app/OpenVG区无LOAD_STATE式命令流；11条仍缺GC355命令流/手册,53_GPU命令流/README.md
+AE/AF,AF-0013 / AF2-0014 / AF2-0015,0xACDFB0是AE主评估或可追到曝光组合表,全app仅2个调用点0xcda010/cda654（同在0xCD9BD0，唯一调用者0xCDF030）；返回值仅0/2作成功/失败；0xACE680字符串表证其为CE_STAT_AEAWB_Ctrl配置写者（4×0x38B，写0x1178B01C0并调0x11DAD2100/2460/2700、0x11DAC6B30/2820）；测光模式→权重表→曝光组合仍缺→未决,54_AE_AF表/README.md

@@ -1,0 +1,45 @@
+rid,subject,writer,reader,condition,evidence,confidence
+SEN5-0001,SDM 数组(24×0xC0),静态 app 文件（0x20C3120，V2.7 镜像）,0x8AE420 几何核心 / 0x108BA90 CE packer / TG 0x9829A0 / VdOut 0x97E190,任何模式切换/几何查询,app@0x20C3120；09o §3/§4,◆
+SEN5-0002,id→slot 指针表,镜像内静态表（0x20C4320）,SDM 解析器（id 索引）/ 本表复算,按 id 取结构体,app@0x20C4320,◆
+SEN5-0005,SDM+0x24 h,SDM 表（静态）,"0x8AE420（W=Hact×h）/ CE packer 0x108BA90（+0x50={h,v}）/ 本表 PD 请求对象 +0x24 回退",模式装载/几何构造,app+0x24；09o §3.4,◆
+SEN5-0007,SDM+0x8E PD enable,SDM 表（静态）,（无直接读者定位）PD 链按 +0x8A/+0x8C 装配；+0x8E 的实际读者 ○,仅作静态判据,app+0x8E；638/579,◇
+SEN5-0010,SDM tail[14],SDM 表（静态）,读者未定位（○）,PD 三标记之一（与 +0x8E 同集）,app+0xA0；09o §11#1,◆
+SEN5-0021,TG 索引 79,镜像静态表 0x20C4870,"0x9823D0（查 (mode,fps)→记录）",模式/fps 查时序,app@0x20C4870；09o §4.3,◆
+SEN5-0022,TG 记录 78,镜像静态表 0x20BD1B0,0x9829A0（合成 40B 时序块）/ CE 时序,查表命中后,app@0x20BD1B0,◆
+SEN5-0023,TGi78 哨兵,TG 索引 idx78（mode24/fps0）,与 TGi18 共用 rec23 ⇒ 新注 mode24 会拿 mode4 时序,只有在新增 mode24 注册/查表时暴露,app@0x20C4D50→0x20BD548,◆
+SEN5-0033,VdOut 24×44,镜像静态表 0x20BB280,0x97E190（唯一读者，key→输出描述符）,每个 plan/显示更新,app@0x20BB280；09o §8,◆
+SEN5-0034,VdOut[7],静态（stock record 家族）,0x97E190；361/D1 运行期补丁写,FULL60/D1 录制,598 §一；本表直读,◆
+SEN5-0040,map 24B,镜像静态表 0x20BADC8,0x97A470 GetPreset(id) → 0x97A49C handler,模式装载取 preset,app@0x20BADC8,◆
+SEN5-0041,map 消费者 0x97A470,map 表,ims 装表选择（preset）/本表,id≤23,app@0x97A470,◆
+SEN5-0042,preset 值,0x97A49C handler 表（每 preset 一条 mov/str/ret）,ims 装表器 0x73CBD0/0x73CA20,SDM 号变化时（0x97B118）,app@0x97A49C,◆
+SEN5-0043,ims 描述符 26×16B,镜像静态表 0x1DB9CB0,0x73CB00/0x73CB50（经 GOT 0x73CBA8）→ 0x73CA20 装表,ims 下发命令,app@0x1DB9CB0,◆
+SEN5-0047,ims 装表器 0x73CA20,"desc{count,body} + 运行期写索引",逐条写 u16 对到寄存器缓冲（SENTOP 组帧 0x73DB60）,SDM 变化/命令触发,09o §5.4,◆
+SEN5-0048,T0 eSM→SDM,镜像静态表 0x209E810,0x83CCF0（ldr [ctx+0x1C]）/0x83B280 行解析,每个模式行解析,app@0x209E810,◆
+SEN5-0049,T1 eSM 第二维,镜像静态表 0x209E990,本表/609/612 已读；线路判别未用（○）,模式族判别,app@0x209E990,◆
+SEN5-0055,CE packer 0x108BA90,SDM 现场字段（+0x14..+0x8A）,CE 参数字块 → 0x1013950/0xAC1570/0x10931A0/0x1087970（面积/窗口）,模式 apply 一次,09o §7.2,◆
+SEN5-0057,SEN.LDIV 页,0x1089280/0x1089350/0x1089240（ce_imgpipe_sen 调用者循环 0xA8E778 等）,真机只读（P:17 / P:11 两页）,SEN 前端配置/启停,P:17/writer_module_map.csv；本表 A/B,◆
+SEN5-0059,SENTOP.PDW=1,SEN 帧控制（静态复位/启动路径；写者 ○）,硬件（PD 通道使能）,两次真机会话均 1,P:17/page_16000000.bin@0x224,◆
+SEN5-0060,AFPB[ch] 窗/LPD,StatPas 0xCEEE80→0xCED240→0x1096170→0x1089BB0（窗）/0xCEC860（LPD=8-Δ）,SEN 前端硬件（PD 像素块抽取）；回读 0x1096200,每帧 StatPas（strip 几何）,729a §三；本表引用,◆
+SEN5-0061,STAT.AF 513 regs,未找到 app 写者（RTOS/postboot 或硬件默认 ○）,对比度 AF 统计（硬件/其它模块）,未知,729a §九,○
+SEN5-0062,PD 区请求 0x8A5B80,帧任务（调用点 0x896810，args x20+4/x20+8/x20+0xE8、x3=x21+0xC4）,0xA1DE20（tail）,AF 区/条带变化,app@0x8A5B80/0x896810,◆
+SEN5-0063,PD 区校验 0xA1DE20,0x8A5B80（memcpy 后）,0xA13770（bl/tail 两路）,request+0xC bit0=1、IntervalH≤0x40,app@0xA1DE20,◆
+SEN5-0064,PD 区参数 0xA13770,0xA1DE20/0x8A5D50 链,DRAM 参数块 + PLT 0x8DC 外部模块,每帧 PD 区重配,app@0xA13770,◆
+SEN5-0065,tPdafPixel.IntervalH/V,PD 区请求 44B 结构 +0x18/+0x1C/+0x20（由帧任务填）,0xA13770 对齐/范围校验 + PAS 错误串（0x20E6388 等）,PD 区构建,本表 0xA1379C/0xA13E4C/0xA13C4C；0x20E6388,◇
+SEN5-0066,h/v 类值,模式对象数组（0xAB67A0：base 0x117875938+idx*0x2D0，+0x30/+0x34）,0xA13770（+0x24/+0x28 为回退）,w5==0 时回退到请求结构,app@0xA13900/0xA13C94；0xAB67A0,◆
+SEN5-0069,lrsb/ldivhmix 门,LDIV/SDC 配置（begin_in 家族；开=1）,PAS 参数校验（报 tPdafPixel.IntervalH 错）,lrsb||ldivhmix 开,app@0x20E8760/0x21A0F88,◆
+SEN5-0070,PD pattern 0xA9FD50,调用点 0xAA1654/0xAA1FC4,写 [x4] 的 64-bit pattern（PLT 0x8DC 外部模块消费）,period=w1≤0x40,app@0xA9FD50,◆
+SEN5-0071,DSP PD 区记录 0xA23B40,调用点 0x8A6A8C/0x8CA5D4,arg2+0x20..0x38（7×u32）与 arg2+0x38 清 0,PD 区参数生成,app@0xA23B40/0xA24248,◆
+SEN5-0074,begin_in+0xB64 sdc_pdaf_enable,0x5CC650（strb，arg&0xFF）,PAS/PD 使能消费（begin_in 交由 CE/StatPas）,事件 0x5E 或其它 3 个调用点（0x2564A4/0x5ABA24/0x5ACEB8）,app@0x5CC650/0x5CC67C,◆
+SEN5-0075,shadow +0x998,0x5CC650 同步写,0x203D60 的日志路径（ldrb [x19+0x6000+0x998]）,事件 0x5E 记录,app@0x5CC688/0x203DB8,◆
+SEN5-0076,事件 0x5E→PD enable,事件分发 0x204xxx（cmp #0x5E）,case 0x205808,事件码==0x5E,app@0x204DF4,◆
+SEN5-0077,事件码,DRAM 对象 0x10FA3A1AA（写者 ○）,0x1589B0 getter → 0x204xxx 分发,每事件循环,app@0x1589B0,◆
+AF5-0003,光圈门 0x374450,镜头位置（lens+0x28/+0x2A/+0x2C）、eep 0x5C26/0x5C40/0x5C7E/0x5C42/0x5C46、cam+0x14F8/+0xBA4、ctx+0x818 bit4,0x388100（status+0x9C）、0x3746A0/0x374A98（3 个调用点）,每帧 AF,app@0x374450；09e §5,◆
+AF5-0009,PD 区资格 0x388100,0x374450 返回值、status+0x56/+0x58/+0xB8、cam+0xAA0,status+0x9C 区码 / 0x38A020 wrapper,每帧/每次 AF 区变化,app@0x388100,◆
+AF5-0010,41×19 网格,写死常量 0x29/0x13/0x14/9（app 代码）,779 B 覆盖图（status+0x3188）,每次建区,app@0x388180,◆
+AF5-0012,PD 快照 0x37DC50,PAS 完成回调 0x379738/0x3796E4,status+0xB0（0x30D8）/status+0x3188（0x30B）→ 0x38A620 入环,每帧 PAS 完成,app@0x37DC50；09e §7.1,◆
+AF5-0013,16 槽帧环,0x38A620,0x37DE40 查找（帧号&0xF）→ 0x388100,PD 消费,app@0x38A620/0x37DE40,◆
+AF5-0019,AE ISO 表,镜像静态表 0x14F3E30,AE 曝光计算（消费者未静态钉死 ○）,AE 决策,app@0x14F3E30；09e §10,◆
+AF5-0020,AWB 描述符,镜像静态表 0x1CB8398,0x434F20 二分/0x434FE0 插值,AWB 决策,app@0x1CB8398,◆
+AF5-0022,镜头命令帧,"0x1D229D50（w0=12,x1=tx,x2=rx,w3=len）",CSIO8 0x1D51E490/0x1D51EB20 → 镜头 CPU,每次镜头读/写,app@0x1D229D50；09e §12,◆
+AF5-0025,AF Info 4936B,postboot5 schema 0xB4228 + 运行期 tag 缓存,PTP 0x9401 GetAll（HOST）,主机请求,D:93-af-tlv；本表 dump 复核,◆
+AF5-0027,PTP PD 面,PD 硬件/软件链（不刷新该 tag）,HOST PTP,固定为 0 ⇒ PTP 不可判,本表 123 dump 重算,◆

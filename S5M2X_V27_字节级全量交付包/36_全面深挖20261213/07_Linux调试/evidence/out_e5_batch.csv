@@ -1,0 +1,31 @@
+file,addr,size,nonzero_words
+batch_log.txt,0x16480000,1024,6
+batch_log.txt,0x16484000,1024,16
+batch_log.txt,0x16488000,1024,6
+batch_log.txt,0x1648F000,1024,2
+batch_log.txt,0x16496000,1024,74
+batch_log.txt,0x16497000,1024,150
+batch_log.txt,0x0DFF0000,1024,0
+batch_log.txt,0x0DFFF000,1024,128
+batch_log.txt,0x0DFF4000,1024,10
+batch_log.txt,0x0D150000,1024,25
+batch_log.txt,0x0D151000,1024,47
+batch_log.txt,0x0D152000,1024,50
+batch_log.txt,0x0E200000,1024,40
+batch_log.txt,ERR,,0x5C page address must be 1 KiB aligned
+batch_log.txt,ERR,,"0x5C page address must be 1 KiB aligned:String) [], RemoteException"
+batch_log2.txt,0x16480000,1024,6
+batch_log2.txt,0x16484000,1024,16
+batch_log2.txt,0x16488000,1024,6
+batch_log2.txt,0x1648F000,1024,2
+batch_log2.txt,0x16496000,1024,74
+batch_log2.txt,0x16497000,1024,150
+batch_log2.txt,0x0DFF0000,1024,0
+batch_log2.txt,0x0DFFF000,1024,128
+batch_log2.txt,0x0DFF4000,1024,10
+batch_log2.txt,0x0D150000,1024,25
+batch_log2.txt,0x0D151000,1024,47
+batch_log2.txt,0x0D152000,1024,50
+batch_log2.txt,0x0E200000,1024,40
+batch_log2.txt,0x19820000,1024,26
+batch_log2.txt,0x19824000,1024,0

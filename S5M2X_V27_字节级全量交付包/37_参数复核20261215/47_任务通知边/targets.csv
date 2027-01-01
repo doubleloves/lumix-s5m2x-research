@@ -1,0 +1,96 @@
+rid,module,offset,topic
+ORDER-0036,rtos,0xA9B00,127 条任务表（0x68×127；name/entry/pri/stack/TID；无等待/通知目标字段）
+ORDER-0036,rtos,0xACEF8,任务名池（127×8 B）
+ORDER-0036,app,0x9abdd0,"任务入口 AUD_IN（TID=3, entry VA 0x11D3E1DD0）"
+ORDER-0036,app,0xabd0e0,"任务入口 UART_RX（TID=5, entry VA 0x11D4F30E0）"
+ORDER-0036,app,0xa93c20,"任务入口 SEN_M（TID=6, entry VA 0x11D4C9C20）"
+ORDER-0036,app,0xa94090,"任务入口 SEN_VD（TID=8, entry VA 0x11D4CA090）"
+ORDER-0036,app,0x9f7050,"任务入口 B2B0M（TID=18, entry VA 0x11D42D050）"
+ORDER-0036,app,0x9f74f0,"任务入口 B2B0I（TID=20, entry VA 0x11D42D4F0）"
+ORDER-0036,app,0xab6900,"任务入口 IPCUS0（TID=79, entry VA 0x11D4EC900）"
+ORDER-0036,app,0xab67d0,"任务入口 IPCUR0（TID=103, entry VA 0x11D4EC7D0）"
+ORDER-0036,app,0xbadb90,"任务入口 IDLE0（TID=134, entry VA 0x11D5E3B90）"
+ORDER-0036,app,0xaffd60,"任务入口 KEY（TID=-1, entry VA 0x11D535D60）"
+ORDER-0036,rtos,0x10f93cda0,EXT_TSK 包装器 / SVC 0x80040000
+ORDER-0036,rtos,0x10f93cdf0,RAS_TEX 包装器 / SVC 0x801B0100
+ORDER-0036,rtos,0x10f93ce10,GET_MPF 包装器 / SVC 0x80520100
+ORDER-0036,rtos,0x10f93ce60,SIG_SEM 包装器 / SVC 0x80240200
+ORDER-0036,rtos,0x10f93ce90,WAI_SEM 包装器 / SVC 0x80250300
+ORDER-0036,rtos,0x10f93cf60,SET_FLG 包装器 / SVC 0x802E0200
+ORDER-0036,rtos,0x10f93cf80,CLR_FLG 包装器 / SVC 0x802F0200
+ORDER-0036,rtos,0x10f93cfa0,WAI_FLG 包装器 / SVC 0x80300500
+ORDER-0036,rtos,0x10f93cfd0,WAI_FLG_TO 包装器 / SVC 0x80300500
+ORDER-0036,rtos,0x10f93d0a0,RCV_MBX 包装器 / SVC 0x803A0300
+ORDER-0036,rtos,0x10f93d1a0,GET_TID 包装器 / SVC 0x800D0000
+ORDER-0036,rtos,0x10f94ca18,irq_disable 包装器
+ORDER-0036,rtos,0x10f94caa0,irq_restore 包装器
+ORDER-0036,rtos,0x10f94cab0,wfe_spin 包装器
+ORDER-0036,rtos,0x10f94cb00,sev 包装器
+ORDER-0036,rtos,0x10f94ed80,log_emit 包装器
+ORDER-0036,app,0x9d4820,任务入口 IMTOPM：直接调用 RCV_MBX
+ORDER-0036,app,0x9f7050,任务入口 B2B0M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d42d248,入口 B2B0M 的 mailbox id 指针全局（值 0x1178B1130，指向 app 外运行期对象）
+ORDER-0036,app,0x9f72a0,任务入口 B2B1M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d42d4a0,入口 B2B1M 的 mailbox id 指针全局（值 0x1178B1130，指向 app 外运行期对象）
+ORDER-0036,app,0xa025d0,任务入口 B2R0M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4387c8,入口 B2R0M 的 mailbox id 指针全局（值 0x1178B1138，指向 app 外运行期对象）
+ORDER-0036,app,0xa02820,任务入口 B2R1M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d438a20,入口 B2R1M 的 mailbox id 指针全局（值 0x1178B1138，指向 app 外运行期对象）
+ORDER-0036,app,0xa0c280,任务入口 CNOFLM0：直接调用 RCV_MBX
+ORDER-0036,app,0x11d442478,入口 CNOFLM0 的 mailbox id 指针全局（值 0x1178B1140，指向 app 外运行期对象）
+ORDER-0036,app,0xa0c4d0,任务入口 CNOFLM1：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4426d0,入口 CNOFLM1 的 mailbox id 指针全局（值 0x1178B1140，指向 app 外运行期对象）
+ORDER-0036,app,0xa0c720,任务入口 CNOFLM2：直接调用 RCV_MBX
+ORDER-0036,app,0x11d442920,入口 CNOFLM2 的 mailbox id 指针全局（值 0x1178B1140，指向 app 外运行期对象）
+ORDER-0036,app,0xa0c970,任务入口 CNOFLM3：直接调用 RCV_MBX
+ORDER-0036,app,0x11d442b70,入口 CNOFLM3 的 mailbox id 指针全局（值 0x1178B1140，指向 app 外运行期对象）
+ORDER-0036,app,0xa13160,任务入口 CNOTFM：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4492c8,入口 CNOTFM 的 mailbox id 指针全局（值 0x1178B1150，指向 app 外运行期对象）
+ORDER-0036,app,0xa2c350,任务入口 HDRM：直接调用 RCV_MBX
+ORDER-0036,app,0x11d462548,入口 HDRM 的 mailbox id 指针全局（值 0x1178B1158，指向 app 外运行期对象）
+ORDER-0036,app,0xa388e0,任务入口 IPUM0：直接调用 RCV_MBX
+ORDER-0036,app,0x11d46eaf0,入口 IPUM0 的 mailbox id 指针全局（值 0x1178B1160，指向 app 外运行期对象）
+ORDER-0036,app,0xa38b40,任务入口 IPUM1：直接调用 RCV_MBX
+ORDER-0036,app,0x11d46ed58,入口 IPUM1 的 mailbox id 指针全局（值 0x1178B1160，指向 app 外运行期对象）
+ORDER-0036,app,0xa38db0,任务入口 IPUM2：直接调用 RCV_MBX
+ORDER-0036,app,0x11d46efc8,入口 IPUM2 的 mailbox id 指针全局（值 0x1178B1160，指向 app 外运行期对象）
+ORDER-0036,app,0xa39020,任务入口 IPUM3：直接调用 RCV_MBX
+ORDER-0036,app,0x11d46f238,入口 IPUM3 的 mailbox id 指针全局（值 0x1178B1160，指向 app 外运行期对象）
+ORDER-0036,app,0xa42790,任务入口 LTM0M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d478988,入口 LTM0M 的 mailbox id 指针全局（值 0x1178B1170，指向 app 外运行期对象）
+ORDER-0036,app,0xa429e0,任务入口 LTM1M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d478be0,入口 LTM1M 的 mailbox id 指针全局（值 0x1178B1170，指向 app 外运行期对象）
+ORDER-0036,app,0xa4a090,任务入口 LTMMA0M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d480288,入口 LTMMA0M 的 mailbox id 指针全局（值 0x1178B1178，指向 app 外运行期对象）
+ORDER-0036,app,0xa4a2e0,任务入口 LTMMA1M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4804e0,入口 LTMMA1M 的 mailbox id 指针全局（值 0x1178B1178，指向 app 外运行期对象）
+ORDER-0036,app,0xa54140,任务入口 LTMRB0M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d48a338,入口 LTMRB0M 的 mailbox id 指针全局（值 0x1178B1180，指向 app 外运行期对象）
+ORDER-0036,app,0xa54390,任务入口 LTMRB1M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d48a590,入口 LTMRB1M 的 mailbox id 指针全局（值 0x1178B1180，指向 app 外运行期对象）
+ORDER-0036,app,0xa718b0,任务入口 R2Y0M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4a7aa8,入口 R2Y0M 的 mailbox id 指针全局（值 0x1178B1188，指向 app 外运行期对象）
+ORDER-0036,app,0xa71b00,任务入口 R2Y1M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4a7d00,入口 R2Y1M 的 mailbox id 指针全局（值 0x1178B1188，指向 app 外运行期对象）
+ORDER-0036,app,0xa80b00,任务入口 RSZMAIN：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4b6c60,入口 RSZMAIN 的 mailbox id 指针全局（值 0x1178B1190，指向 app 外运行期对象）
+ORDER-0036,app,0xa93c20,任务入口 SEN_M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4c9e18,入口 SEN_M 的 mailbox id 指针全局（值 0x1178B1194，指向 app 外运行期对象）
+ORDER-0036,app,0xaa94f0,任务入口 SRO0M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4df6e8,入口 SRO0M 的 mailbox id 指针全局（值 0x1178B1198，指向 app 外运行期对象）
+ORDER-0036,app,0xaa9740,任务入口 SRO1M：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4df940,入口 SRO1M 的 mailbox id 指针全局（值 0x1178B1198，指向 app 外运行期对象）
+ORDER-0036,app,0xab5190,任务入口 TDNRM0/TDNRM1：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4eb540,入口 TDNRM0/TDNRM1 的 mailbox id 指针全局（值 0x1178B11A0，指向 app 外运行期对象）
+ORDER-0036,app,0xab6900,任务入口 IPCUS0/IPCUS1/IPCUS2/IPCUS3/IPCUS4/IPCUS5/IPCUS6/IPCUS7/IPCUS8/IPCUS9/IPCUS10/IPCUS11/IPCUS12/IPCUS13/IPCUS14/IPCUS15/IPCUS16/IPCUS17/IPCUS18/IPCUS19/IPCUS20/IPCUS21/IPCUS22/IPCUS23：直接调用 RCV_MBX
+ORDER-0036,app,0x11d4ec9e8,入口 IPCUS0/IPCUS1/IPCUS2/IPCUS3/IPCUS4/IPCUS5/IPCUS6/IPCUS7/IPCUS8/IPCUS9/IPCUS10/IPCUS11/IPCUS12/IPCUS13/IPCUS14/IPCUS15/IPCUS16/IPCUS17/IPCUS18/IPCUS19/IPCUS20/IPCUS21/IPCUS22/IPCUS23 的 mailbox id 指针全局（值 0x1178B1718，指向 app 外运行期对象）
+ORDER-0036,rtos,0x10F959AA0,RCV_MBX SVC thunk（literal 0x803A0300；fn 0x3A=RCV_MBX，3 参数）
+ORDER-0036,rtos,0x10F959B40,SND_MBX SVC thunk（literal 0x803B0200；fn 0x3B=SND_MBX，2 参数）
+ORDER-0036,rtos,0x10F9887A0,RCV_MBX 调用者（内部循环/消费）
+ORDER-0036,rtos,0x10F988990,SND_MBX 调用者（读 [x20+0x9d8] mailbox id）
+ORDER-0036,rtos,0x10F965FD0,SVC fn 0x24 handler：对象表步长 0x38，确认 SIG_SEM 语义
+ORDER-0036,rtos,0x10F9698E0,SVC fn 0x2A handler（2.0 名称不可直接沿用）
+ORDER-0036,app,0x9ABDD0,AUD_IN 入口：WAI_FLG(timeout=-1) + CLR_FLG + 日志
+ORDER-0036,app,0xA94090,SEN_VD 入口：WAI_FLG + CLR_FLG + SET_FLG + RAS_TEX
+ORDER-0036,app,0xAB67D0,IPCUR 入口：GET_TID + WAI_FLG + WAI_SEM + CLR_FLG + SIG_SEM
+ORDER-0036,app,0xAB6900,IPCUS 入口：GET_TID + RCV_MBX + SIG_SEM + GET_TID

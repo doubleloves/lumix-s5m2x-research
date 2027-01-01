@@ -1,0 +1,4 @@
+rid,test,result,detail,source
+B2-0102,DISP 三路 LUT 分步寻址和分组上限,未决,"0x1064F00 按 ch=0/1/2 组合出 LUTT/LUTL/LUTE 全部地址。+A80 检 bit16，+A94 读写 bit0 与组号 bits1–3。8 组各按 min(输入长度,上限) 写低30位，上限合计 729/4913/729。未见直接读取描述符，不能由两控制地址间距认定连续五字段。",work/compress_pr_app.bin@0x102641C/0x1064F00/0x1064FEC/0x1065058/0x1065154/0x10651AC/0x22543E8
+NC2-0047,LTM bit19 路径的 BLD 与 CG 实际写者,未决,0x805650 在 ctx+0xAB4 的 bit19 路径再加 0x88，确实覆盖 apply 块。slot+0x65F6 的 CG 用三个常量块 16/16/14 B，并以 eep+0x17D7A 覆盖 OF[7]。0x17D22 这支落到 BLD OF 起点 +0x656C。未证 4→7/8 转换或不同写者的帧内先后。,work/compress_pr_app.bin@0x8058C4/0x805AEC/0x805B24/0x805BDC/0x805CB4/0x107A304/0x107A8EC
+PIPE-0029,CMN_RSZ 两条选择条件及 setContainer 命名分支,未决,0xBFEAD0 对 read/write_data_path 均为3的配置统计四个 outputYc 标志，非零数 1/2 写对象+8 为 72/73（CMN_RSZ_1CORE/2CORE）。日志 ID0=NON、1=STL_SEN、73 在 UNKNOWN 后。+C 另经 16 项表译为容器号。此局部选择未连到拍摄模式或其余 prefab。,work/compress_pr_app.bin@0xBFFB10/0xBFEAE4/0xBFEB30/0xBFEBD0/0xBFED48/0xBFC1B8/0xC01C48/0xAB6784

@@ -1,0 +1,7 @@
+i,pair_file,source,source_file,awb_index,reference_K,input,output
+0,0x1CFFF10,eep,0x306,1,2000,987,107
+1,0x1CFFF20,app,0x1CFFF98,,,1712,256
+2,0x1CFFF30,eep,0x32E,11,5000,2054,512
+3,0x1CFFF40,eep,0x33E,15,6500,2149,714
+4,0x1CFFF50,eep,0x34A,18,7500,2183,848
+5,0x1CFFF60,eep,0x36A,26,11500,2294,1387

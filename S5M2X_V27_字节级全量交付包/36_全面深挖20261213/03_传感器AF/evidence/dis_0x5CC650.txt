@@ -1,0 +1,24 @@
+===== sdc_pdaf file 0x5CC650 VA 0x11D002650
+005CC650  02000090 adrp     x2, #0x11d002000
+005CC654  415843f9 ldr      x1, [x2, #0x6b0]
+005CC658  21184091 add      x1, x1, #6, lsl #12
+005CC65C  23606639 ldrb     w3, [x1, #0x998]
+005CC660  7f040071 cmp      w3, #1
+005CC664  03000090 adrp     x3, #0x11d002000
+005CC668  0018417a ccmp     w0, #1, #0, ne
+005CC66C  60010054 b.eq     #0x11d002698
+005CC670  001c0012 and      w0, w0, #0xff
+005CC674  615c43f9 ldr      x1, [x3, #0x6b8]
+005CC678  21404091 add      x1, x1, #0x10, lsl #12
+005CC67C  20902d39 strb     w0, [x1, #0xb64]
+005CC680  415843f9 ldr      x1, [x2, #0x6b0]
+005CC684  21184091 add      x1, x1, #6, lsl #12
+005CC688  20602639 strb     w0, [x1, #0x998]
+005CC68C  40000034 cbz      w0, #0x11d002694
+005CC690  c0035fd6 ret      
+005CC694  6362fe17 b        #0x11cf9b020
+005CC698  645c43f9 ldr      x4, [x3, #0x6b8]
+005CC69C  84404091 add      x4, x4, #0x10, lsl #12
+005CC6A0  9f942d39 strb     wzr, [x4, #0xb65]
+005CC6A4  3f642639 strb     wzr, [x1, #0x999]
+005CC6A8  f2ffff17 b        #0x11d002670

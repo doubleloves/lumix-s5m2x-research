@@ -1,0 +1,9 @@
+#!/bin/sh
+
+export LD_LIBRARY_PATH=/usr/pvc/lib
+
+modprobe pvc_dfs_lock
+
+cd /usr/pvc/bin
+./dfs&
+

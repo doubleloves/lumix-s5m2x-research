@@ -1,0 +1,59 @@
+﻿rid,module,offset,topic
+EXIF2-0194,app,0x99AD90,CameraIFD/独立小端 TIFF 块写者（0x4AA2C0 调用；非 still IFD0）
+EXIF2-0194,app,0x99ADE4,"mov w0,#0x4949：动态 TIFF 头字节 ""II""（非字面量，原 II*\0=0 扫描漏检点）"
+EXIF2-0194,app,0x99ADE8,"movk w0,#0x2a,lsl#16：与 0x4949 拼成 II*\0"
+EXIF2-0194,app,0x99AE00,"stp w0,w22,[x19]：写 TIFF 头+下一字"
+EXIF2-0194,app,0x999948,cmp TIFF 字节序 #0x4949（CameraIFD 块读取/校验侧）
+EXIF2-0194,app,0x7581B8,JPEG 头读取器：TIFF 字节序 #0x4d4d 分支（SOF/EXIF 解析族）
+EXIF2-0194,app,0x758278,JPEG 头读取器：TIFF 字节序 #0x4d4d 分支
+EXIF2-0194,app,0x1DBAA60,"""Exif"" 串（jpeg_header.c 读取器/模块锚点）"
+EXIF2-0194,app,0x1DBAA68,"""jpeg_header.c"" 模块名串"
+EXIF2-0194,pb1,0x315DA0,T1 模板：23 份含 Exif JPEG 模板之一（160×120，非 6000×4000 still）
+EXIF2-0194,pb1,0x567940,T2 模板（240×240 缩略图模板）
+EXIF2-0194,pb3,0x57FF7E,"""makeJpegHeader"" 仅 RTTI 文本（StcWrapperStandard::makeJpegHeader）"
+EXIF2-0194,pb3,0x4C3B30,SOI/APP1/APP2/Exif/MPF 片段访问器族（0x4C3B30/BA0/C10/C80/CF0）
+EXIF2-0194,pb3,0x4C3D60,间隙比较与 0xFF 填充（非 IFD0 写出）
+EXIF2-0194,pb3_2,0x89B4C8,"单处 ""Exif\0\0"" 片段（非完整标准 IFD0）"
+MED-0894,app,0x99AD90,CameraIFD 89 项独立小端 TIFF 块写者（非 still EXIF IFD0）
+MED-0894,app,0x99ADE4,动态构造 II*\0（movz #0x4949）
+MED-0894,app,0x99ADE8,"movk #0x2a,lsl#16；0x99AE00 stp 落盘"
+MED-0894,app,0x4AA2C0,0x99AD90 调用者（89 项 CameraIFD 组装循环）
+MED-0894,app,0x1DBAA60,"""Exif"" 串：jpeg_header.c 读取器侧锚点"
+MED-0894,app,0x1DBAA68,"""jpeg_header.c"" 模块名"
+MED-0894,pb3,0x4C3B30,5 个片段访问器只拷贝并返回 SOI/APP1/APP2/Exif/MPF 长度
+MED-0894,pb3,0x4C3D60,仅间隙比较与 0xFF 填充，不写 APP 长度/IFD0
+MED-0894,pb3,0x57FF7E,仅 RTTI 名，无实现体证据
+MED-8044,app,0x99ADE4,app 唯一动态 II*\0 构造，归属 CameraIFD 私有块
+MED-8044,app,0x99AE00,TIFF 头写点（非 still IFD0 15 项）
+MED-8044,app,0x1DBAA68,jpeg_header.c 模块串（读取器锚点）
+MED-8044,pb1,0x315DA0,T1 模板；32 份模板中 30 份 IFD0 计数 0
+MED-8044,pb1,0x567940,T2 模板；仅 29 项缩略图模板
+MED-8044,pb3_2,0x89B4C8,仅 Exif 片段，不含标准 15 项 IFD0
+MED-8044,pb5,0x11C728,pb5 9 份含 Exif 模板首处（与 pb1 合计 32 份）
+MED-0897,app,0x21A4EA7,"raw_compress = %d (0:uncomp, 4:dng)"
+MED-0897,app,0xD81174,"mov w1,#0x19（非 DNG prefab）"
+MED-0897,app,0xD81180,"cmp w0,#4（raw_compress==4）"
+MED-0897,app,0xD81184,"mov w0,#0x18（DNG prefab）"
+MED-0897,app,0xD81188,"csel w0,w0,w1,eq 选 prefab 0x18/0x19"
+MED-0897,app,0x2187888,STL_DNG_RAW_ENCODE（still 管线 DNG 编码 usecase 名）
+MED-0897,app,0x21878A0,STL_DNG_RAW_DECODE
+MED-0897,app,0x2187870,STL_RCM_RAW_DECODE（RCM 与 DNG 相邻 usecase 名）
+MED-0897,app,0x1D19C48,COMPRESSED_DNG 压缩格式枚举
+MED-0897,app,0x21A4B81,output:raw.dng 编码输出缓冲日志
+MED-0897,app,0x21A4C71,input:raw.dng 解码输入缓冲日志
+MED-0897,app,0x20B3630,DNG_%u 图像缓冲名（sfw_imgfilter_V11.c 邻域）
+MED-0897,app,0x20B6318,RAW_DNG SMU 池名（运行态 0 次分配）
+MED-0897,app,0x20B62F8,RAW_RCM SMU 池名（运行态 2×100MiB）
+MED-0897,app,0x20B68C8,eSMU_ATR_RAW_DNG 属性名
+MED-0897,app,0x218FC18,Isp_common_RcmEncEnd（RCM 编码结束回调）
+MED-0897,app,0x218FC30,Isp_common_RcmDecEnd（RCM 解码结束回调）
+MED-0897,app,0x218FAAF,IM_STAT_RCM_Control_RcmMode
+MED-0897,app,0x218FA36,iefw_isp_common_rcm.c（RCM 驱动源码名）
+MED-0897,rtos,0x18D008,R_RCM_* 67 条寄存器名表（含 HUFF/GM/ENC/DEC/CLKCFG）
+MED-0897,rtos,0x18DA68,RCM_ENC_TOTAL_SIZE（RCM 编码总长寄存器名）
+MISC-0119,app,0x1E2D080,"""grid_data"" 唯一静态命中：更新器名表（与 LUT 槽相邻）"
+MISC-0119,app,0x1E2D060,"""lut_data"" 更新器名表项"
+MISC-0119,app,0x1E2D070,"""lut2_data"" 更新器名表项"
+MISC-0119,app,0x1CA79B0,avio_get_lut MONW 9Grid -> 17Grid interpolation Set（LUT grid 线索，网格 9/17≠64³）
+MISC-0119,comp49,0x0,"49_grid_data.bin：2,359,296 B 全 0（SHA-256 96a12dee…）"
+MISC-0119,v27_plain,-,UPD#49：file_offset 0x9EE7A00 / logical 0x9FE0000 / size 0x240000 / flags 2

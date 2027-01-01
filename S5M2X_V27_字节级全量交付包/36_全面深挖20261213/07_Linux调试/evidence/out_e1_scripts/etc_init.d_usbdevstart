@@ -1,0 +1,9 @@
+#!/bin/sh
+# init script
+
+export LD_LIBRARY_PATH=/usr/pvc/lib
+
+cd /usr/pvc/bin
+
+# activate "usbd" process
+./usbd&

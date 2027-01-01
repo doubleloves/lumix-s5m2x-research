@@ -1,0 +1,57 @@
+rid,module,offset,topic
+VCL2-0066,pb3,0x1478e0,"VclAudioEncodeManager ctor：stp x0,x20,[x19] 在 0x1478fc 写 vptr 0x11F9B8228"
+VCL2-0066,pb3,0x147880,VclAudioEncodeManager D1（写 vptr 0x11F9B8228，调用 [this+0x20] 虚槽后基类析构）
+VCL2-0066,pb3,0x1478c0,VclAudioEncodeManager D0（operator delete size=0x48）
+VCL2-0066,pb3,0x5a2228,"VclAudioEncodeManager vtable 地址点 0x11F9B8228（2 槽 D1/D0，头 0x5a2218/0x5a2220=0,0）"
+VCL2-0066,pb3,0x5a2238,"TU 串 ""VclAudioEncodeManager.cpp""（紧邻 vtable）"
+VCL2-0066,pb3,0x147a20,VclAudioEncodeManager::SetEndPts 入口（断言行 0x94/0x99）
+VCL2-0066,pb3,0x147b40,VclAudioEncodeManager::SetAudioMemoryInfo 入口（断言行 166/182）
+VCL2-0066,pb3,0x147d20,VclAudioEncodeManager::CreateComponent 入口（断言行 257/260）
+VCL2-0066,pb3,0x147e80,VclAudioEncodeManager::SetInitParamSource 入口（断言行 343..380）
+VCL2-0066,pb3,0x148180,VclAudioEncodeManager::SetInitParamEncode 入口（断言行 407..435）
+VCL2-0066,pb3,0x17a8d0,VclPathManagerEnc::createAudioEncodeManager 工厂（签名串 0x11F951790）
+VCL2-0066,pb3,0x17a8d8,工厂 new(0x48) 后 0x17a908 调 ctor、0x17a914 调 CreateComponent、0x17a940 调 0x148460
+VCL2-0066,pb3,0x16541c,VclDirectorEncBgm::open(0x1652e0) 内调用 createAudioEncodeManager，存 [this+0x170]
+VCL2-0066,pb3,0x16a960,VclDirectorEncMov::open(0x16a4f0) 内调用 createAudioEncodeManager，存 [this+0x1b8]
+VCL2-0066,pb3,0x16a4f0,VclDirectorEncMov::open 入口（族表 0x11F9BC208 slot2；含 GetManageInfo/工厂调用）
+VCLVT-0037,pb3,0x5a2218,"vtable Itanium 头 [0,0]"
+VCLVT-0037,pb3,0x5a2228,vtable 地址点 0x11F9B8228（slot0=0x147880 D1，slot1=0x1478c0 D0）
+VCLVT-0037,pb3,0x1478fc,"ctor 写 vptr 的 stp x0,x20,[x19] 指令"
+VCLVT-0067,pb3,0x12ee70,Callback1stVSync 入口 0x11F544E70
+VCLVT-0067,pb3,0x12eec4,签名串 0x11F937190 断言引用（line 1934），旧扫描漏掉两步 add
+VCLVT-0067,pb3,-,全局 14 项实例表 VA 0x121FD7F70（BSS，不在文件内；setInstanceList 登记/回调查找）
+VCLVT-0067,pb3,0x12f8f8,setVSyncCallback 内装入 Callback1stVSync 函数指针
+VCLVT-0067,pb3,0x134ee0,Rec vtable slot23(+0xB8) = notifyFirstVsync
+VCLVT-0067,pb3,0x1389f0,Transmit vtable slot23(+0xB8) = notifyFirstVsync
+VCLVT-0068,pb3,0x12ef00,Callback2ndVSync 入口 0x11F544F00
+VCLVT-0068,pb3,0x12ef54,签名串 0x11F9371C8 断言引用（line 1954）
+VCLVT-0068,pb3,0x12f908,setVSyncCallback 内装入 Callback2ndVSync 函数指针
+VCLVT-0068,pb3,0x134480,Rec vtable slot24(+0xC0) = notifySecondVsync
+VCLVT-0068,pb3,0x137cd0,Transmit vtable slot24(+0xC0) = notifySecondVsync
+VCLVT-0069,pb3,0x12ef90,onAsyncCallback 入口 0x11F544F90
+VCLVT-0069,pb3,0x12efe4,签名串 0x11F937200 断言引用（line 1989）
+VCLVT-0069,pb3,0x12ee50,thunk：0x12ee54 装入 0x11F544F90，并尾调 0x11F561B10
+VCLVT-0069,pb3,0x131d30,setASyncCallback 入口（断言 line 834 @0x131dcc）
+VCLVT-0069,pb3,0x131e10,clearASyncCallback 入口
+VCLVT-0069,pb3,0x134650,Rec vtable slot25(+0xC8) 异步回调处理
+VCLVT-0069,pb3,0x137490,Transmit vtable slot25(+0xC8) 异步回调处理
+VCLVT-0070,pb3,0x12f2c0,GetManageInfo 入口 0x11F5452C0
+VCLVT-0070,pb3,0x12f3a0,断言 line 362（GetManageInfo）
+VCLVT-0070,pb3,0x12f550,断言 line 357（GetManageInfo）
+VCLVT-0070,pb3,0x16537c,调用点：VclDirectorEncBgm::open(0x1652e0) 内
+VCLVT-0070,pb3,0x16a4f0,VclDirectorEncMov::open 入口（族表 0x11F9BC208 slot2）
+VCLVT-0070,pb3,0x16a5e8,调用点：VclDirectorEncMov::open(0x16a4f0) 内
+VCLVT-0070,pb3,0x3cc8a0,GetManageInfo 输出的回调 thunk 集首项（0x3cc8a0..0x3ccd60）
+VCLVT-0070,pb3,0x1321a0,thunk 公共目标 0x11F5481A0（0x3cc8a0 等尾跳）
+VCLVT-0071,pb3,0x12f750,setInstanceList 入口 0x11F545750
+VCLVT-0071,pb3,0x12f7a8,断言 line 728（已登记/表满，返回 3）
+VCLVT-0071,pb3,0x130cf4,Open(0x130c40) 内 BL setInstanceList
+VCLVT-0071,pb3,0x130d98,Open 另一模式分支 BL setInstanceList
+VCLVT-0071,pb3,0x12f810,独立移除 helper（从 0x121fd7f70 清槽）
+VCLVT-0072,pb3,0x12f850,setVSyncCallback 入口 0x11F545850
+VCLVT-0072,pb3,0x12f864,断言 line 766（[this+0x718] 已存在，返回 1）
+VCLVT-0072,pb3,0x12f91c,调 0x11F5AAA9A0 注册 VSync 回调并取句柄
+VCLVT-0072,pb3,0x12f960,注销 helper：调 0x11F5AAA30，清 [this+0x718]
+VCLVT-0072,pb3,0x1331c0,Rec 槽4 入口，0x1331f0 调 setVSyncCallback
+VCLVT-0072,pb3,0x137060,Transmit 槽4 入口，0x137090 调 setVSyncCallback
+VCLVT-0072,pb3,0x5a1650,VclAVInputManager vtable 0x11F9B7650（27 槽，六法均不在表内）

@@ -1,0 +1,13 @@
+id,topic,location,raw_or_fact,why_it_matters,confidence,disposition
+U01,PD 生产者链,D:09e-af AF4-0013..0033,app 侧参数构建：SRO/SDC PD 区 0xA13774、DSP PD 区 0xA23B40、pattern 0xA9FD50、sdc_pdaf_enable 0x5CC650、per-mode 0x205808；四个函数体内 0 MMIO，均经 PLT 0x8DC 调外部模块,把 443 从“消费者”推进到“PD 参数构建层”；但硬件写仍在 app 外，651 的 P 层缺口因此有源,◆,已纳入 03-sensor-af 深挖
+U02,SEN.LDIV 真机 A/B,P:17_ISP页/page_16003000.bin + P:11/page_16003000.bin,+0x64=3042 (h=2) vs 2028 (h=3)，+0x10=3050 vs 2032,h-mix 硬件块的实测两档，可做切档只读判据,◆,已纳入 03-sensor-af/05-media
+U03,SEN.SENTOP.PDW,P:23 registers_clean、P:17/page_16000000.bin,0x16000224=1；SENTOP 108 regs，两会话 +0x60/0x80/0xC0/0x130 不同,PD 的第二个 SEN 硬件候选，不只是 AFPB,◆名/◇义,已纳入 03-sensor-af
+U04,AFPB/STAT.AF 字典,P:23 registers_clean/blocks.csv,AFPB[0..3] 6 regs @0x1600E800+ch*0x100（含 LPD）；STAT.AF[0/1] 513 regs @0x16022004/0x16024004,PD 行号/间隔/窗口的硬件读点清单；旧包 0 实测,◆名/○值,已纳入 03-sensor-af 与只读清单
+U05,强制建 PD 区,P:06_修改索引 PAT-0009,0x38811C cbz→b，4B；光圈门 F8→F18 PAT-0001,可证伪“PD=0 是门没过还是数据面没通”,◆原值/◇效果,列入判决实验，不执行
+U06,tPdafPixel 契约,app 0x20E8760/0x20E87B0/0x20E6E90；D:47-strings,IntervalH/V/tStartPoint + lrsb/ldivhmix(on) 错误串；ldivhmix 开 + lrsb 开 ⇒ PD 参数错,改 h=1 后必须确认 LDIV hmix 关，否则 PD=0；旧包未写,◆,已纳入 03-sensor-af
+U07,eep_fix 原始二进制,P:35_V-Log_CNR回退/S5M2X_V2.7_18_eep_fix_P2V11.bin,0x5C20=48、0x5C26=800、0x5C40=1800、0x5C42=1835、0x5C46=0、0x5C7E=1800,AF 光圈门/PAS 阈值的原始源，旧包只引报告值,◆,已核对
+U08,SDM tail 双标记,D:09o raw192 +0xA0..+0xBF,"tail 非 0 集 {1,12,13,23} 与 +0x8E=1 完全重合",PD 的第二个独立字节标记；585/728a 的“只有 23”错误,◆,已纳入 03-sensor-af
+U09,V2.7 表区偏移,P:07_版本差分,SDM 数组 V2.1.5@0x20E190C→V2.7.4@0x20C3120；表区不跨版冻结,任何跨版补丁/重打包必须先对版本,◆,已写入 corrections C16
+U10,AF Info 13 TLV,D:93-af-tlv；P:10_实机只读 146 dumps,13 TLV 填满 4936B；PDAF 0x1A/0xFF；PDAFFrame 0x1B=779×4；三种模式全 0 同哈希,PTP 不可判 PD；必须走硬件统计/CE 面,◆,已纳入 03-sensor-af/06-io
+U11,bigcfg 运行时块,P:19_主ISP/22 + 585/588/598,24×0x530 运行时构建；改 SDM 不自动更新；slot 按物理地址序；H_total 失配会导致花屏,旧包没有把 bigcfg 作为独立层；已由 585/588/598 追加,◆/◇,跨域（视频/显示）
+U12,WNR/ELF 双块,P:30-31；D:72/77/85,WNR 与 ELF 相邻非同物；ELF 参数镜像 dest+0x900；ELFRWNR 恒 0,旧包字段归属错，影响 raw NR 解释,◆,已纳入 04-isp

@@ -28,8 +28,8 @@ Each summary states applicability, support and counterexamples, withdrawn explan
 ## Projects and history
 
 - [Project index](docs/PROJECTS.md): eight top-level implementations remain in place (Google Camera, stabilisation, OpenHarmony, native AF, AI recognition, ARRI LogC3, Lumix-Core and CamTop). A standalone PDAF tool remains available. The entries identify local code and documented limits, not a blanket release guarantee for every build.
-- [Archive policy](docs/ARCHIVE.md): old event-by-event reports and repeated expanded data bundles were backed up privately before removal from this working tree. Git history is retained. No private archives, firmware, keys, per-camera dumps or credentials are published here. Historical files are restorable only by an authorised local maintainer following the inventory.
-- This repository is a public reading derivative; it is not the place to store raw research evidence or a second editable source of the themes.
+- **[Historical research files restored](docs/ARCHIVE.md):** the former public reports, full delivery bundle and FULL1080p experiment data/logs have been restored and sanitised for public browsing. Eighteen topics remain the maintained interpretation of current findings and caveats. Private archives, raw firmware, keys/credentials, per-camera EEPROM dumps and third-party material without confirmed public permission are not included.
+- This repository is a public archive and reading derivative; historical reports, logs and samples remain research snapshots rather than a second source of current conclusions. Access and execution limits remain in force.
 
 ## Safety and maintenance
 

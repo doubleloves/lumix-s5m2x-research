@@ -1,0 +1,51 @@
+registers_clean rows=13318 blocks=162
+subblocks: R2Y=2878 CNR=2124 RSZ=2035
+R2Y regs=1439 groups=27 MC=626 GM=381
+bits REG rows=966
+103 STORE=23 FIELD=234
+119 COVER rows=38 (sum n=966)
+124 dynamic bitfield offsets=281
+119 APP explicit offsets=40
+B2B ledger n=966 writer_static=269(27.8%) writer_live=209(21.6%) bitfield_static=234 bitfield_live=209
+write offsets not in 966 named list: 75 ['0x60', '0x64', '0xa8', '0xb4', '0x400', '0x40c', '0x924', '0x92c', '0x958', '0x95c', '0x974', '0x978', '0x97c', '0x98c', '0xaa8', '0xce0', '0xe00', '0xe20', '0xe24', '0xe28']
+subblocks without 119 COVER: []
+
+--- per-subblock ---
+ELF      n=227 ws=190 wl= 34 fs=190 fl= 34 | 119 n=227 w=190 f=114 Y
+LGM      n=105 ws=  0 wl=  1 fs=  0 fl=  1 | 119 n=105 w=0 f=0 Y
+AKICK    n= 84 ws=  1 wl= 10 fs=  0 fl= 10 | 119 n=84 w=1 f=0 Y
+PGAINP   n= 47 ws= 33 wl=  1 fs= 33 fl=  1 | 119 n=47 w=33 f=21 Y
+FSHD     n= 43 ws=  2 wl= 22 fs=  2 fl= 22 | 119 n=43 w=2 f=2 Y
+PWCH[0]  n= 21 ws=  3 wl=  8 fs=  0 fl=  8 | 119 n=21 w=2 f=0 Y
+PWCH[1]  n= 21 ws=  2 wl=  8 fs=  0 fl=  8 | 119 n=21 w=2 f=0 Y
+PWCH[2]  n= 21 ws=  2 wl=  8 fs=  0 fl=  8 | 119 n=21 w=2 f=0 Y
+PWCH[3]  n= 21 ws=  2 wl=  8 fs=  0 fl=  8 | 119 n=21 w=2 f=0 Y
+PRCH[0]  n= 21 ws=  2 wl=  2 fs=  0 fl=  2 | 119 n=21 w=2 f=0 Y
+PRCH[1]  n= 21 ws=  1 wl=  2 fs=  0 fl=  2 | 119 n=21 w=2 f=0 Y
+PRCH[2]  n= 21 ws=  2 wl=  6 fs=  0 fl=  6 | 119 n=21 w=2 f=0 Y
+PRCH[3]  n= 21 ws=  1 wl=  6 fs=  0 fl=  6 | 119 n=21 w=2 f=0 Y
+PRCH[4]  n= 21 ws=  1 wl=  0 fs=  0 fl=  0 | 119 n=21 w=2 f=0 Y
+PRCH[5]  n= 21 ws=  1 wl=  1 fs=  0 fl=  1 | 119 n=21 w=2 f=0 Y
+PRCH[6]  n= 21 ws=  2 wl=  1 fs=  0 fl=  1 | 119 n=21 w=2 f=0 Y
+B2BTOP   n= 18 ws= 15 wl=  5 fs=  0 fl=  5 | 119 n=18 w=13 f=0 Y
+MTX      n= 18 ws=  0 wl=  1 fs=  0 fl=  1 | 119 n=18 w=0 f=0 Y
+FF[0]    n= 17 ws=  0 wl=  0 fs=  0 fl=  0 | 119 n=17 w=0 f=0 Y
+FF[1]    n= 17 ws=  0 wl=  0 fs=  0 fl=  0 | 119 n=17 w=0 f=0 Y
+P2M[0]   n= 16 ws=  0 wl= 14 fs=  0 fl= 14 | 119 n=16 w=0 f=0 Y
+P2M[1]   n= 16 ws=  0 wl= 14 fs=  0 fl= 14 | 119 n=16 w=0 f=0 Y
+P2M[2]   n= 16 ws=  0 wl= 14 fs=  0 fl= 14 | 119 n=16 w=0 f=0 Y
+P2M[3]   n= 16 ws=  0 wl= 14 fs=  0 fl= 14 | 119 n=16 w=0 f=0 Y
+PGAIN2   n= 15 ws=  0 wl=  1 fs=  0 fl=  1 | 119 n=15 w=0 f=0 Y
+PGAIN2R  n= 15 ws=  0 wl=  1 fs=  0 fl=  1 | 119 n=15 w=0 f=0 Y
+M2P[0]   n=  8 ws=  0 wl=  0 fs=  0 fl=  0 | 119 n=8 w=0 f=0 Y
+M2P[1]   n=  8 ws=  0 wl=  0 fs=  0 fl=  0 | 119 n=8 w=0 f=0 Y
+M2P2L    n=  8 ws=  0 wl=  8 fs=  0 fl=  8 | 119 n=8 w=0 f=0 Y
+M2P3L    n=  8 ws=  0 wl=  8 fs=  0 fl=  8 | 119 n=8 w=0 f=0 Y
+M2P5     n=  8 ws=  0 wl=  1 fs=  0 fl=  1 | 119 n=8 w=0 f=0 Y
+M2P6     n=  8 ws=  0 wl=  1 fs=  0 fl=  1 | 119 n=8 w=0 f=0 Y
+PG       n=  7 ws=  7 wl=  0 fs=  7 fl=  0 | 119 n=7 w=7 f=6 Y
+PZSFTA1  n=  2 ws=  1 wl=  2 fs=  1 fl=  2 | 119 n=2 w=1 f=1 Y
+PZSFTA2  n=  2 ws=  0 wl=  2 fs=  0 fl=  2 | 119 n=2 w=0 f=0 Y
+PZSFTA2L n=  2 ws=  0 wl=  1 fs=  0 fl=  1 | 119 n=2 w=0 f=0 Y
+PZSFTA2R n=  2 ws=  0 wl=  2 fs=  0 fl=  2 | 119 n=2 w=0 f=0 Y
+PZSFTD   n=  2 ws=  1 wl=  2 fs=  1 fl=  2 | 119 n=2 w=1 f=1 Y

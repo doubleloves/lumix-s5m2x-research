@@ -1,0 +1,51 @@
+﻿09m WF10 50
+MISC-0036|osdover 容器||osdover 文件头 8 B = "FDL Font"（46 44 4c 20 46 6f 6e 74），组件内共 8 个 FDL 字体块|◆
+MISC-0037|FDL 字体块||font0：阿拉伯文主体，699 字形，含 23 段 cMap；块大小=下一块偏移−本块偏移|◆
+MISC-0038|FDL 字体块||font1：u16 累积偏移表 433 项（0,28,56,160…），cMap 未定位；块大小=下一块偏移−本块偏移|◆
+MISC-0039|FDL 字体块||font2：69 段 cMap/726 字形，含希伯来文与 PUA；块大小=下一块偏移−本块偏移|◆
+MISC-0040|FDL 字体块||font3：4 段 cMap/183 字形（0xE01-0xE5B、0xE420-0xE47E）；块大小=下一块偏移−本块偏移|◆
+MISC-0041|FDL 字体块||font4：u16 累积偏移表 445 项；块大小=下一块偏移−本块偏移|◆
+MISC-0042|FDL 字体块||font5：u16 累积偏移表 417 项；块大小=下一块偏移−本块偏移|◆
+MISC-0043|FDL 字体块||font6：u16 累积偏移表 26 项后单调性中断；块大小=下一块偏移−本块偏移|◆
+MISC-0044|FDL 字体块||font7：1879 段 cMap/3,388 字形槽，占 12.6 MiB；块大小=下一块偏移−本块偏移|◆
+MISC-0045|FDL font0 头||font0 版本号 u16 LE = 0x0101（与内置 FDL、其余 6 块版本一致）|◆
+MISC-0046|FDL font0 头||font0 字形数据区大小 u32 LE = 0x18A54（100,948 B）；表尾 0x919 + 最大字形偏移 0x1813B 恰等于 0x18A54|◆
+MISC-0047|FDL font0 cMap||font0 cMap 项数 u16 = 23；cMap 表紧随其后 @+0x5B，每项 6 B (start,end,first_glyph)|◆
+MISC-0048|FDL font0 cMap||font0 cMap 覆盖阿拉伯文：0x060C、0x0621–0x063A（26 字母）、0x0640–0x0655、0x0660–0x066D、0x0670–0x06ED、0x06F0–|◆
+MISC-0049|FDL font0 cMap||font0 cMap 其余区段：PUA 0xE000–0xE08C、Arabic Presentation Forms-A 0xFB50–0xFBB1、Forms-B 0xFE70–0xFE|◆
+MISC-0050|FDL font0 偏移表||font0 字形偏移表 @+0xE8：699 个 u24 LE，严格单调，首值 50、末值 0x1813B；表尾 0x919|◆
+MISC-0051|FDL font0 数据区||font0 字形数据区：0x919–0x1936D，共 0x18A54 B；数据区起点前 50 B 可视为 notdef/前缀记录|◆
+MISC-0052|FDL font0 尾部||字形数据区之后 0x1936D–0x19AC0 的 0x753 B 是逐字形 6 B 元数据/属性区；其中至少 23 条可稳定匹配 2D/2F ?? E4 00 ?? F3 模板，后续模板变|◇
+MISC-0053|FDL 其它块 cMap||font2 cMap @+0x67：69 段、726 字形；覆盖 0x0900–0x0939、希伯来文 0x0950–0x097F 与 PUA 0xEF00–0xEFFA|◆
+MISC-0054|FDL 其它块 cMap||font3 cMap：4 段、183 字形（0x0E01–0x0E3A、0x0E3F–0x0E5B、0x3000、0xE420–0xE47E），泰文 + PUA|◆
+MISC-0055|FDL 其它块 cMap||font7 cMap @+0x3F3：1,879 段、3,388 字形槽，覆盖 0x3041–0x7104（日文假名 + CJK）|◆
+MISC-0056|FDL 其它块偏移表||font1 的 u16 累积偏移表 @+0x40：可读出 433 项，首值 0,28,56,160,200,296…|◇
+MISC-0057|FDL 其它块偏移表||font4 的 u16 累积偏移表 @+0x40：445 项，首值 0,28,56,160,256,296…|◇
+MISC-0058|FDL 其它块偏移表||font5 的 u16 累积偏移表 @+0x40：417 项，首值 0,28,56,160,256,296…|◇
+MISC-0059|FDL 其它块偏移表||font6 的 u16 表 @+0x40：0,30,58,90,236,266,424,480… 只连续 26 项后单调性中断，说明该块不是单一偏移表或存在空字形重复值|○
+MISC-0060|FDL 其它块偏移表||font7 的 u16 累积偏移表 @+0x4C：455 项，首值 0,28,56,160,198,236,274,314…|◇
+MISC-0061|内置 FDL 字体||postboot1 内置 FDL 字体：文件 0x2B85D0 以 "FDL Font" 开头；按 p4 暂存基址 0x1_1EDB6000 换算 PA=0x1_1F06E5D0|◆
+MISC-0062|内置 FDL 字体||内置 FDL 头：+0x38 u16 版本 0x0101，+0x3A u32 数据区 0x572ED；字体范围 0x2B85D0–0x30D8BD|◆
+MISC-0063|内置 FDL 字体||内置 FDL 的 u16 偏移表 @+0x4C（"info" 子头之后）：首值 0,34,64,92,218,366…；与 osdover font1/4/5 同类模板|◇
+MISC-0064|FDL 格式识别||FDL 格式识别函数 @0x1C590：size<=8→4；memcmp("FDL Font")→0；"DCW ICON"→3；"STARTFONT"→1；否则 4|◆
+MISC-0065|FDL 格式识别||0x1C638/0x1C640/0x1C648 三个字面量指向 p4+0x2AC560 的字符串表："FDL Font"/"DCW ICON"/"STARTFONT"|◆
+MISC-0066|FDL 字体表||FDL 字体注册函数 @0x1C660：按类型查 0x58 B/项字体表并调用 font_create；0x1C678 是 0x1C590 的唯一调用点|◇
+MISC-0076|osddata 结构||osddata 总大小 18,612,224 B = 16,269,920 B 有效内容 + 65,544 B 零洞 + 2,276,760 B 0xFF 填充|◆
+MISC-0077|osddata 结构||osddata 有效内容 0x0–0xF8425F（16,269,920 B）；最后一个指针 0xF84258 正好指向 0xF84260|◆
+MISC-0078|osddata 结构||内容结束后 0xF84260–0xF94267 是 0x10008 B 全 0 空洞|◆
+MISC-0079|osddata 结构||0xF94268–0x11C0000 是 2,276,760 B 全 0xFF 填充（NAND 擦除态风格），不是数据|◆
+MISC-0080|osddata 指针||最后一个 8 B 指针 @0xF84258 = 0x1_20D5A260，即基址 0x1_1FDD6000 + 0xF84260，指向全 0 空洞起点|◆
+MISC-0081|osddata 指针||osddata 是预链接数据：62,740 个 8 B 指针对齐落在 [0x1_1FDD6000, +0xF84260]；最小 0x1_1FDD6020 即基址+0x20|◇
+MISC-0082|osddata 记录||osddata 顶层有 8 个记录头，以 u16 0x000B/0x000E/0x0013 开头：偏移 0x8、0xB8、0x1F8、0x3D0、0x4C0、0x648、0x7F0、0x17|◆
+MISC-0083|osddata 记录||最后一个顶层记录 @0x17E68：+0x20 起 10 个 float32 = 13,7,7,1,1,7,1,18,13,18，形如 2 组 (x,y,w,h/scale) 布局参数|◇
+MISC-0084|osddata 布局||osddata 第 1 MiB：12,464 个 osddata 内指针 + 59.2% 的 u32 可解释为 float32（-1e6..1e6），是布局/动画的主索引区|◆
+MISC-0085|osddata 布局||1–2 MiB、6–12 MiB 多个 1 MiB 区的 u32 有约 89% 可解释为 float32；说明 osddata 主体是浮点坐标/透明度/动画曲线数组|◆
+MISC-0086|osddata 文本||osddata 内没有 "INFO" 魔数，也没有有意义的 ASCII/UTF-16 文本串（43,418 个可打印 run 全是浮点字节巧合）→ 它不是字符串/菜单文本资源|◆
+MISC-0087|osddata 消费者||app 内搜不到基址 0x1_1FDD6000 的 4/8 B 立即数或字面量 → osddata 的加载/重定位器未定位（候选：RTOS 专有加载路径或按偏移重定位）|○
+MISC-0088|osddata 消费者||更新器确实把 osddata 搬到 PA 0x07620000（描述表），但该地址与预链接基址 0x1_1FDD6000 不同 → 暂存校验与最终运行地址分离|◇
+MISC-0120|FDL 消费者||app 内 OpenVG 字体 API 名 "vgDestroyFont" @0x21845F0（R178 已证它是计时日志包装，不是 FDL 渲染器）|◆
+MISC-0121|FDL 消费者||postboot1 内字符串 "fontapi.c" @0x3183C8：FDL 字体 API 层的源文件名（字体引擎的真实宿主）|◆
+MISC-0122|FDL 消费者||postboot1 自带一份 FDL 字体（0x2B85D0，0x572ED B），与 osdover 的 8 块同源；OSD 即使不加载 osdover 也能渲染内置字体|◇
+MISC-0123|FDL 消费者||postboot1 内 "fontapi_ovg.c" @0x3183F8：FDL 字体走 OpenVG 硬件描绘路径（与 R178 的 gmw_openvg_util.c 配套）|◆
+MISC-0124|FDL 消费者||postboot1 内 "gmw_font_draw_gfx.c" @0x318A08：字形描绘/绘制实现文件，FDL 解码后的最终消费者|◆
+MISC-0127|FDL 运行时地址||若 osdover 按更新器暂存表整块落到 PA 0x066A0000，则 8 个 FDL 块的运行时地址 = 0x066A0000 + 块偏移（font0=0x066A0000，font7|◇

@@ -1,0 +1,50 @@
+root,path,size,mode,sha256,first_comment
+rootfs0,/etc/init.d/S02-mount,1262,0755,2f102b72dbae66b54c5cba7087ff4b0aa5ba9ddf5c481115dbe4beb21d0743e6,#!/bin/sh
+rootfs0,/etc/init.d/S03-modules,1107,0755,ebc8d44f70ba81cfc0c557791be104aaf381bcb5bfa10d49fcff2a76c18ed4a4,#!/bin/sh
+rootfs0,/etc/init.d/S10-ifup,135,0755,6023cc2a95999b7336c8ef2678ad7c6dbd096a69c6331341bc211b8735acdcbd,#!/bin/sh
+rootfs0,/etc/init.d/arp_to_default_gateway,375,0755,36460159056e500d7fd9a2674f38d8c8156b9757e00015e72a5324c572c100b6,#!/bin/sh
+rootfs0,/etc/init.d/bt_setting,106,0755,a691a62174fb172859ddfb93f6267b974528971b014ab456222fc48527558539,#!/bin/sh
+rootfs0,/etc/init.d/btdevstart,186,0755,3325c62b778243fd784c02fe2f3e187bcf5f9fd74db1d5f4385ecc48aaef65c9,#!/bin/sh
+rootfs0,/etc/init.d/btdevstop,644,0755,b597434c2cae6299b07742b5e71caeb192989656e0f6760a91983502298cebbe,#!/bin/sh
+rootfs0,/etc/init.d/btteststart,841,0755,eeac5ca09568f501c0d32306ff1f8ed7743645df75131ffa1df9e43e49fe5715,#!/bin/sh
+rootfs0,/etc/init.d/btteststop,456,0755,c1cc96cf17c67a666ac7e5b6407c817e40fc3df974419b17fcfb82cc03e1773e,#!/bin/sh
+rootfs0,/etc/init.d/dhcp-server,1009,0755,d898a35aeca3dd0258410d227ee6785b889d0aa412f38d3be43fe87368771494,#!/bin/sh
+rootfs0,/etc/init.d/fuse,1893,0755,4618aa04150af56d58e00daad11ac3622d226751b713720bcbc45ac823c91c08,#! /bin/sh
+rootfs0,/etc/init.d/get_default_gateway,370,0755,9e93c6ad0cd621fa62163e4f4b2bd74a94be1b918a4125eb91c3dbb77bbca8c0,#!/bin/sh
+rootfs0,/etc/init.d/iccdrvstart,267,0755,682289558f857481abdcf0a2adff3382a7b2bfab7f1d29da8efc995210c3ab12,#!/bin/sh
+rootfs0,/etc/init.d/ifup,564,0755,fed794608f45c7256453b65836e8d0100668c418e02e89a150f9fb8cd78c7ecd,#!/bin/sh
+rootfs0,/etc/init.d/lighttpd,2541,0755,3643c21766293173027144b8c0416832b54ff6322ac6534a42d95881c9a143b4,#!/bin/sh
+rootfs0,/etc/init.d/make_cert_root,1722,0755,8b6e862fc586b89bdd09a82999f8157dfd5098a4e10fc5a4ce5e1af362a07d84,#!/bin/bash
+rootfs0,/etc/init.d/make_cert_server,2541,0755,8f9bf962c32f8c20d783e8bcbc62fed19887b6e7ae0eb7f00c87aeb75856b7af,#!/bin/bash
+rootfs0,/etc/init.d/mediastart,95,0755,a09c714188f8abdd4786d705c6cac2b71ddce66471cdeaf1e244ab2f9b17c48e,#!/bin/sh
+rootfs0,/etc/init.d/mount,1186,0755,3a8af9cc52c36559c9daec86c1c6e0ab5d7cbfc4f1eabd1b6791947f8b9dfe43,#!/bin/sh
+rootfs0,/etc/init.d/netdevstart,3850,0755,c1650ea04bc8049f67e0c4a7c4eb8e9a2385b3fb0a7ce9a30b8df7af34f596a2,#!/bin/sh
+rootfs0,/etc/init.d/netdevstop,1740,0755,a2b523e6e44133b3c8f81a2bc88ac8a4c6325f47fadef82da652d874735a76f5,#!/bin/sh
+rootfs0,/etc/init.d/netstart,582,0755,5c2f527114f034561ad1557e4c7a9efd0d739ebcd76419e73335d1531cecef34,#!/bin/sh
+rootfs0,/etc/init.d/network,759,0755,2422f05bb099d25e57b287e9d7c55cc260868a8e52e658a8c184114f46599632,#! /bin/bash
+rootfs0,/etc/init.d/rc.local,407,0755,eebaf184f519af2b9b0541ab314b1b9ccfe7849c1cd1aa78ac942c3ffe6e1e7f,#!/bin/sh
+rootfs0,/etc/init.d/rcS,525,0755,19ce896144ff4c85b826fe3cd5f940ff5d41ec19b6bb56f2966215da7888c7be,#!/bin/sh
+rootfs0,/etc/init.d/rng-tools,1098,0755,f8bb017d1a41864ab79b92c22a6255cac5d651025e547dbb8e8205b52e3dede7,#! /bin/sh
+rootfs0,/etc/init.d/usbdevicestart,1598,0755,89ce800f90d8cb65ee8450a9e0ccae4e49663bc7a8e1d25760487b5d97968ff9,#!/bin/sh
+rootfs0,/etc/init.d/usbdevicestop,1372,0755,0d66ddbf243bf7e0eb099c8bdc5d3eb4153dbb592ea9c58952e5405ae08d9af1,#!/bin/sh
+rootfs0,/etc/init.d/usbdevstart,113,0755,ba25c5508b6b4b72a4ecfa89cd8dc3687e360308a918d0d157111825d52e9ad3,#!/bin/sh
+rootfs0,/etc/init.d/usbgadget,6312,0755,994c4dfb90f15ef17900babbae08005782e9b08c74844f5b7782ceed37c4a65b,#! /bin/sh
+rootfs0,/etc/init.d/usbhostinit,180,0755,e09719c5d9d3719a95b6c20534e0c2a5792850d65800e898809ec13fb14867c5,#!/bin/sh
+rootfs0,/etc/init.d/usbhoststart,458,0755,6ca297ed49ad6ac9e5f77742ffa8d4c6545104e3f14bd0bf20c77ac3258f8609,#!/bin/sh
+rootfs0,/etc/init.d/usbhoststop,292,0755,ecf55ec1859d6be2bea3bd6f9284053f4c4d3d9804500223d0b4164a51fca2ae,#!/bin/sh
+rootfs0,/etc/init.d/usbhostterm,135,0755,64c0055b5653b477514110655b138c95eb8db50256201e402fbf0d1b4cfd3b46,#!/bin/sh
+rootfs0,/etc/init.d/usbtethering_iphone,3434,0755,2955d9a03c9a75567b402471495f03fc94c918419ca664a64a8d69d40f0536e8,#!/bin/sh
+rootfs0,/etc/init.d/usbtethering_standard,2795,0755,1538a8532486189f185cc1bae04886fc9187b383c57ba6b1505e8e6f068d3649,#!/bin/sh
+rootfs0,/etc/init.d/usbvbus_off,94,0755,fa17dc97136f63ef7164e1e3dae60813526f065890ddcb73a6880a643dfc074b,# VBUS off
+rootfs0,/etc/init.d/usbvbus_on,367,0755,7bc59bf911ea334edb932994df569cb9694a8961bb3c7db49a846adff6cf571b,# GPIO89
+rootfs0,/etc/init.d/wait_if_down,372,0755,956c72794b52b46c13f456ec982d3f132b0dd2e25d90ecb024a12a5456bdce8d,#!/bin/sh
+rootfs0,/etc/init.d/wait_if_up,366,0755,9119b4fdc9608c1925ee12b2b5054b84fe76e705e4e448953f3a37ca22890dcb,#!/bin/sh
+rootfs0,/etc/init.d/wait_supp_start,798,0755,e2c0988bdf27fe63819a3eacd621c6347ba0a1b2dfd05c84280b6ac6c642b07a,#!/bin/sh
+rootfs0,/etc/init.d/wait_supp_stop,323,0755,0be3597f5822e5721cd25d5c6486e8c00be14f8e6842f64dcfd68f4413bd01c5,#!/bin/sh
+rootfs0,/etc/init.d/wifidevrestart,1373,0755,39a334f6f2591c9499a3af8e253fca78dadb112b30ec4977a4e21161abe395a8,#!/bin/sh
+rootfs0,/etc/init.d/wifidevstart,390,0755,df05bc1e5518d5ddfa5996830226fcb52175fbb8429373a35b0ff2571bb0f8f5,#!/bin/sh
+rootfs0,/etc/init.d/wifidevstop,503,0755,504eb6b51b80a0f4d8a267e44cfe8203b77550a13d687151f61ff0456b6a588d,#!/bin/sh
+rootfs0,/etc/init.d/wifidonglestart,2586,0755,636942680554551f917eea696e3edd153d27e3bd5e0519e5602339c2a3e9465a,#!/bin/sh
+rootfs0,/etc/init.d/wifidonglestop,2191,0755,ce469aca6731eff784bd2ea8fe42db35dec1601212c944d9c6e57cdf784670b8,#!/bin/sh
+rootfs0,/etc/init.d/wlan_mod_restart,1799,0755,b0b3a2d4a242567464b5b10ee81b661ab596c9603b1b5bfc8ca7caeb84cc313f,#!/bin/sh
+rootfs0,/etc/init.d/wlan_setting,188,0755,e6b370abe835b969c62c4fe29b76df307e2cdfec077cf8adeaaa325e27d09c25,#!/bin/sh

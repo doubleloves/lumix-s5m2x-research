@@ -1,0 +1,15 @@
+subject,writer_file,writer_va,block_base,stride,target_regs,evidence,confidence
+B2B,0x107EF60,0x1_1DAA7F60,0x16200000,unit<<15,B2BTOP.SR,addr_formula.txt §B2B 直接写点,◆
+B2B,0x107F004,0x1_1DAA8004,0x16200000,unit<<15,PWCH[0..3]+0x10,addr_formula.txt §PWCH,◆
+B2B,0xE14B18,0x1_1D7DFB18,0x16200000,unit<<15,B2B 966 名表 dump,addr_formula.txt §B2B unit,◆
+B2R,0xE352B4,0x1_1D7D02B4,0x16220000,pipe<<12,B2R 176 名表/子块访问,addr_formula.txt §B2R,◆
+LTM,0xE764E0,0x1_1D7A14E0,0x16240000,pipe<<13,LTM 217 名表/YSBPOF 等,addr_formula.txt §LTM,◆
+LTM,0x107AF00,0x1_1DAB0F00,0x16A40000,pipe<<16,表 RAM de-knee 257xu16,addr_formula.txt §de-knee,◆
+LTM,0x107B170,0x1_1DAB1170,0x16A40000,pipe<<16,表 RAM knee 257xu16,addr_formula.txt §knee,◆
+R2Y,0x109CB3C,0x1_1DAD2B3C,0x16300000,pipe<<19,RAMAEN,addr_formula.txt §R2Y,◆
+R2Y,0x10AD550,0x1_1DAAC550,0x16B00000,pipe<<19,TDL RAM +0x6A000,addr_formula.txt §3D LUT,◆
+R2Y,0x823DF0,0x1_1D259DF0,0x16301080,idx*0x600,MC 24 bank MCK,addr_formula.txt §MCK,◆
+R2Y,0x10A6F90,0x1_1DADCF90,0x16302400,pipe<<19,GMALX[0..24],addr_formula.txt §GMALX,◆
+RSZ,0x10B3F98,0x1_1DAB7F98,0x16420000,子块步长表,RSZ 2035 名表,addr_formula.txt §RSZ,◆
+CNR,0x1052640,0x1_1DAE6640,0x16400000,ch 由函数参数,OTF_CSPR 0x16405000..1D4,addr_formula.txt §CNR OTF,◆
+CNR,0x1051940,0x1_1DAE5940,0x16400000,ch 由函数参数,OFL_REG[ch]+0x80..F0,addr_formula.txt §CNR OFL,◆

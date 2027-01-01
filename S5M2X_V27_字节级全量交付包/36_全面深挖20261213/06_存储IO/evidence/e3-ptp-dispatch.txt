@@ -1,0 +1,170 @@
+# e3: postboot5_r PTP dispatcher (file offsets; container-relative, no VA mapping)
+# artifact: analysis/comps/11_postboot5_r.bin size=1835008 sha256=63d61254aad4daea487998c71ace2b03fc4d915ec30cda7176bae7d8ffd8ddb4
+
+## dispatcher entry file 0x105520..0x1055a0
+105520: stp      x19, x20, [sp, #-0x30]!
+105524: stp      x21, x30, [sp, #0x10]
+105528: mov      x19, x0
+10552c: mov      w21, w1
+105530: bl       #0xd0290
+105534: mov      x1, #0x7f800
+105538: add      x0, x0, x1
+10553c: bl       #0xd02b0
+105540: mov      x20, x0
+105544: adrp     x3, #0x105000
+105548: ldr      x2, [x3, #0xfe8]
+10554c: ldrh     w1, [x2, #6]
+105550: mov      w4, #0x940b
+105554: cmp      w1, w4
+105558: b.eq     #0x105cdc
+10555c: b.ls     #0x105674
+105560: mov      w4, #0x9606
+105564: cmp      w1, w4
+105568: b.eq     #0x105cc0
+10556c: b.hi     #0x1055d0
+105570: mov      w2, #0x9416
+105574: cmp      w1, w2
+105578: b.eq     #0x105cf8
+10557c: b.ls     #0x10577c
+105580: mov      w2, #0x9421
+105584: cmp      w1, w2
+105588: b.eq     #0x105bd0
+10558c: b.ls     #0x105b64
+105590: mov      w0, #0x9422
+105594: cmp      w1, w0
+105598: b.eq     #0x105930
+10559c: mov      w0, #0x9423
+
+## property dispatcher (file 0x100800) compares 0x500x
+100820: ldr      x19, [x21, #0xdc0]
+100824: ldrh     w0, [x19, #0xc]
+100828: bl       #0x100700
+10082c: and      w0, w0, #0xffff
+100830: mov      w1, #0x500f
+100834: str      w0, [sp, #0x6c]
+100838: ldrh     w0, [x19, #0xc]
+10083c: cmp      w0, w1
+100840: b.hi     #0x100938
+100844: mov      w1, #0x500d
+100848: cmp      w0, w1
+10084c: b.hs     #0x100a18
+100850: mov      w1, #0x5007
+100854: cmp      w0, w1
+100858: b.eq     #0x100a18
+10085c: mov      w1, #0x500a
+100860: cmp      w0, w1
+100864: b.eq     #0x100a18
+100868: mov      w22, #1
+10086c: mov      w1, #0x5001
+100870: cmp      w0, w1
+100874: b.ne     #0x100958
+100878: bl       #0x1000e0
+10087c: and      w28, w0, #0xffff
+
+## extracted compare/b.eq pairs (opcode, compare file off, handler file off)
+opcode 0x1007 compare@105890 handler@1059dc
+opcode 0x1009 compare@10568c handler@105a40
+opcode 0x100c compare@10569c handler@105b98
+opcode 0x100d compare@1056a8 handler@105ac4
+opcode 0x1014 compare@10567c handler@105870
+opcode 0x1016 compare@1058ac handler@105920
+opcode 0x2001 compare@105af0 handler@105d74
+opcode 0x5678 compare@1056e8 handler@105f58
+opcode 0x9110 compare@105730 handler@105894
+opcode 0x9112 compare@105d6c handler@1058c0
+opcode 0x9116 compare@105740 handler@105c78
+opcode 0x9403 compare@105750 handler@1059ec
+opcode 0x940b compare@105558 handler@105cdc
+opcode 0x9411 compare@105784 handler@105c98
+opcode 0x9415 compare@105790 handler@105a9c
+opcode 0x9416 compare@105578 handler@105cf8
+opcode 0x9421 compare@105588 handler@105bd0
+opcode 0x9422 compare@105598 handler@105930
+opcode 0x9606 compare@105568 handler@105cc0
+opcode 0x9704 compare@1057fc handler@105bb4
+opcode 0x9801 compare@105808 handler@105870
+opcode 0x9803 compare@1055d8 handler@105870
+opcode 0x9902 compare@1055e8 handler@105be8
+opcode 0x9904 compare@1055f8 handler@105988
+
+## manually verified additional compares in tree
+1055d0: mov      w4, #0x9803
+1055d4: cmp      w1, w4
+1055d8: b.eq     #0x105870
+1055dc: b.ls     #0x1057f4
+1055e0: mov      w4, #0x9902
+1055e4: cmp      w1, w4
+1055e8: b.eq     #0x105be8
+1055ec: b.ls     #0x105b18
+1055ec: b.ls     #0x105b18
+1055f0: mov      w0, #0x9904
+1055f4: cmp      w1, w0
+1055f8: b.eq     #0x105988
+1055fc: mov      w0, #0x9905
+105600: cmp      w1, w0
+105604: b.ne     #0x105894
+105608: ldrb     w0, [x19]
+105630: bl       #0xc2600
+105634: tst      w0, #0xff
+105638: b.ne     #0x105e28
+10563c: ldrb     w0, [sp, #0x2f]
+105754: mov      w0, #0x9409
+105758: cmp      w1, w0
+10575c: b.ne     #0x105894
+105760: ldrb     w0, [x19]
+105788: mov      w0, #0x9415
+10578c: cmp      w1, w0
+105790: b.eq     #0x105a9c
+105794: mov      w0, #0x940f
+105794: mov      w0, #0x940f
+105798: cmp      w1, w0
+10579c: b.ne     #0x105894
+1057a0: ldrb     w0, [x19]
+1055b8: cmp      w0, #0xb
+1055bc: b.ls     #0x105710
+1055c0: ldr      x0, [x19, #8]
+1055c4: add      x0, x0, #0xc
+1056d4: ldr      x0, [x3, #0xfe8]
+1056d8: ldr      w1, [x0, #0xc]
+1056dc: mov      w0, #0x5678
+1056e0: movk     w0, #0x1234, lsl #16
+
+## 0x9416 handler body file 0x105cf8..0x105d60
+105cf8: ldrb     w1, [x19]
+105cfc: cmp      w1, #1
+105d00: b.ne     #0x1057b0
+105d04: strb     wzr, [sp, #0x2f]
+105d08: ldr      w1, [x19, #0x10]
+105d0c: cmp      w1, #0xb
+105d10: b.ls     #0x105d4c
+105d14: add      x1, sp, #0x2f
+105d18: ldr      x0, [x19, #8]
+105d1c: add      x0, x0, #0xc
+105d20: bl       #0xc0460
+105d24: tst      w0, #0xff
+105d28: mov      w0, #0x201d
+105d2c: mov      w1, #0x2001
+105d30: csel     w0, w0, w1, eq
+105d34: adrp     x1, #0x105000
+105d38: ldr      x1, [x1, #0xff8]
+105d3c: strh     w0, [x1, #6]
+105d40: ldrb     w0, [sp, #0x2f]
+105d44: cbnz     w0, #0x10587c
+105d48: b        #0x105660
+105d4c: adrp     x1, #0x105000
+105d50: ldr      x1, [x1, #0xff8]
+105d54: mov      w2, #0x201d
+105d58: strh     w2, [x1, #6]
+105d5c: bl       #0xf23b0
+
+## 0x9423 handler body file 0x1055a8..0x1055d0
+1055a8: ldrb     w0, [x19]
+1055ac: cmp      w0, #1
+1055b0: b.ne     #0x10587c
+1055b4: ldr      w0, [x19, #0x10]
+1055b8: cmp      w0, #0xb
+1055bc: b.ls     #0x105710
+1055c0: ldr      x0, [x19, #8]
+1055c4: add      x0, x0, #0xc
+1055c8: bl       #0xc29a0
+1055cc: b        #0x105840

@@ -1,0 +1,16 @@
+table_base_file=0x1866F0 va=0x10FAAC6F0 entries=448 stride=0x38
+flags_all_0x20001=True
+handlers_all_in_app=True
+q0_hi=1_skip_entries=118
+install_entries=330
+callbacks_nonzero=313
+cpu_mask_dist={"0": 295, "3": 45, "2": 37, "1": 71}
+extra_dist={"0": 41, "4": 82, "3": 185, "2": 119, "1": 21}
+q20_dist={"0x200000001": 24, "0x1": 185, "0x0": 238, "0x200000000": 1}
+entry151=(151, '0x1887f8', '0x10faae7f8', '0x97', 0, '0x20001', '0x11d5f4d40', 0, '0x0', 3, '0x11db02e90')
+first=(0, '0x1866f0', '0x10faac6f0', '0x0', 1, '0x20001', '0x11d5ebfb0', 0, '0x200000001', 0, '0x11db02800')
+last=(447, '0x18c8b8', '0x10fab28b8', '0x1bf', 1, '0x20001', '0x11d6062c0', 0, '0x1', 2, '0x0')
+stub_array_base_file=0xBB5F80 (app) 448x0xF0 end_file=0xBD0380
+stub_handler_file(INTID i)=0xBB5FB0+i*0xF0; descriptor_lookup=app file 0xBD0380
+table_end_file=0x18C8F0
+app_descriptor_lookup_literal=app[0xBD03D0]=0x10FAAC6F0 (该表 VA)

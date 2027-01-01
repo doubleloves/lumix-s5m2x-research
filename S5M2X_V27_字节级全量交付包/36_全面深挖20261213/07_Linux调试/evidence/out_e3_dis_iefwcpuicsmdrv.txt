@@ -1,0 +1,294 @@
+
+<workspace>/work/alldiff/rootfs/v27_r0_x/lib/modules/4.19.124/extra/iefwcpuicsmdrv.ko:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+     4bc: a9ba7bfd     	stp	x29, x30, [sp, #-0x60]!
+     4c0: 910003fd     	mov	x29, sp
+     4c4: a90153f3     	stp	x19, x20, [sp, #0x10]
+     4c8: 90000014     	adrp	x20, 0x0 <.text>
+     4cc: f90013f5     	str	x21, [sp, #0x20]
+     4d0: 91000280     	add	x0, x20, #0x0
+     4d4: aa0203f3     	mov	x19, x2
+     4d8: f9400002     	ldr	x2, [x0]
+     4dc: f9002fa2     	str	x2, [x29, #0x58]
+     4e0: d2800002     	mov	x2, #0x0                // =0
+     4e4: 528ba040     	mov	w0, #0x5d02             // =23810
+     4e8: 72a80400     	movk	w0, #0x4020, lsl #16
+     4ec: 6b00003f     	cmp	w1, w0
+     4f0: 54000980     	b.eq	0x620 <Cpu_Icsm_core_Free_Block+0x2c8>
+     4f4: 528ba020     	mov	w0, #0x5d01             // =23809
+     4f8: 72b80400     	movk	w0, #0xc020, lsl #16
+     4fc: 6b00003f     	cmp	w1, w0
+     500: 540003c0     	b.eq	0x578 <Cpu_Icsm_core_Free_Block+0x220>
+     504: 528ba060     	mov	w0, #0x5d03             // =23811
+     508: 72a80100     	movk	w0, #0x4008, lsl #16
+     50c: 6b00003f     	cmp	w1, w0
+     510: 54000bc1     	b.ne	0x688 <Cpu_Icsm_core_Free_Block+0x330>
+     514: d5384100     	mrs	x0, SP_EL0
+     518: f9400402     	ldr	x2, [x0, #0x8]
+     51c: aa1303e0     	mov	x0, x19
+     520: aa0203e1     	mov	x1, x2
+     524: b1002000     	adds	x0, x0, #0x8
+     528: 9a8183e1     	csel	x1, xzr, x1, hi
+     52c: da9f3000     	csinv	x0, x0, xzr, lo
+     530: fa01001f     	sbcs	xzr, x0, x1
+     534: 9a9f87e0     	cset	x0, ls
+     538: b4000420     	cbz	x0, 0x5bc <Cpu_Icsm_core_Free_Block+0x264>
+     53c: ea22027f     	bics	xzr, x19, x2
+     540: 9a9f0261     	csel	x1, x19, xzr, eq
+     544: d503229f     	csdb
+     548: d2800102     	mov	x2, #0x8                // =8
+     54c: 9100e3a0     	add	x0, x29, #0x38
+     550: 94000000     	bl	0x550 <Cpu_Icsm_core_Free_Block+0x1f8>
+     554: b5000340     	cbnz	x0, 0x5bc <Cpu_Icsm_core_Free_Block+0x264>
+     558: 794073a1     	ldrh	w1, [x29, #0x38]
+     55c: 7100043f     	cmp	w1, #0x1
+     560: 54000b88     	b.hi	0x6d0 <Cpu_Icsm_core_Free_Block+0x378>
+     564: 90000000     	adrp	x0, 0x0 <.text>
+     568: 91000000     	add	x0, x0, #0x0
+     56c: b9403fa2     	ldr	w2, [x29, #0x3c]
+     570: b821d802     	str	w2, [x0, w1, sxtw #2]
+     574: 14000029     	b	0x618 <Cpu_Icsm_core_Free_Block+0x2c0>
+     578: d5384115     	mrs	x21, SP_EL0
+     57c: f94006a2     	ldr	x2, [x21, #0x8]
+     580: aa1303e0     	mov	x0, x19
+     584: aa0203e1     	mov	x1, x2
+     588: b1008000     	adds	x0, x0, #0x20
+     58c: 9a8183e1     	csel	x1, xzr, x1, hi
+     590: da9f3000     	csinv	x0, x0, xzr, lo
+     594: fa01001f     	sbcs	xzr, x0, x1
+     598: 9a9f87e0     	cset	x0, ls
+     59c: b4000100     	cbz	x0, 0x5bc <Cpu_Icsm_core_Free_Block+0x264>
+     5a0: ea22027f     	bics	xzr, x19, x2
+     5a4: 9a9f0261     	csel	x1, x19, xzr, eq
+     5a8: d503229f     	csdb
+     5ac: d2800402     	mov	x2, #0x20               // =32
+     5b0: 9100e3a0     	add	x0, x29, #0x38
+     5b4: 94000000     	bl	0x5b4 <Cpu_Icsm_core_Free_Block+0x25c>
+     5b8: b4000740     	cbz	x0, 0x6a0 <Cpu_Icsm_core_Free_Block+0x348>
+     5bc: 928001a0     	mov	x0, #-0xe               // =-14
+     5c0: 91000294     	add	x20, x20, #0x0
+     5c4: f9402fa2     	ldr	x2, [x29, #0x58]
+     5c8: f9400281     	ldr	x1, [x20]
+     5cc: ca010041     	eor	x1, x2, x1
+     5d0: b4000841     	cbz	x1, 0x6d8 <Cpu_Icsm_core_Free_Block+0x380>
+     5d4: 94000000     	bl	0x5d4 <Cpu_Icsm_core_Free_Block+0x27c>
+     5d8: f94006a2     	ldr	x2, [x21, #0x8]
+     5dc: aa1303e0     	mov	x0, x19
+     5e0: aa0203e1     	mov	x1, x2
+     5e4: b1008000     	adds	x0, x0, #0x20
+     5e8: 9a8183e1     	csel	x1, xzr, x1, hi
+     5ec: da9f3000     	csinv	x0, x0, xzr, lo
+     5f0: fa01001f     	sbcs	xzr, x0, x1
+     5f4: 9a9f87e0     	cset	x0, ls
+     5f8: b4fffe20     	cbz	x0, 0x5bc <Cpu_Icsm_core_Free_Block+0x264>
+     5fc: ea22027f     	bics	xzr, x19, x2
+     600: 9a9f0260     	csel	x0, x19, xzr, eq
+     604: d503229f     	csdb
+     608: d2800402     	mov	x2, #0x20               // =32
+     60c: 9100e3a1     	add	x1, x29, #0x38
+     610: 94000000     	bl	0x610 <Cpu_Icsm_core_Free_Block+0x2b8>
+     614: b5fffd40     	cbnz	x0, 0x5bc <Cpu_Icsm_core_Free_Block+0x264>
+     618: d2800000     	mov	x0, #0x0                // =0
+     61c: 17ffffe9     	b	0x5c0 <Cpu_Icsm_core_Free_Block+0x268>
+     620: d5384100     	mrs	x0, SP_EL0
+     624: f9400402     	ldr	x2, [x0, #0x8]
+     628: aa1303e0     	mov	x0, x19
+     62c: aa0203e1     	mov	x1, x2
+     630: b1008000     	adds	x0, x0, #0x20
+     634: 9a8183e1     	csel	x1, xzr, x1, hi
+     638: da9f3000     	csinv	x0, x0, xzr, lo
+     63c: fa01001f     	sbcs	xzr, x0, x1
+     640: 9a9f87e0     	cset	x0, ls
+     644: b4fffbc0     	cbz	x0, 0x5bc <Cpu_Icsm_core_Free_Block+0x264>
+     648: ea22027f     	bics	xzr, x19, x2
+     64c: 9a9f0261     	csel	x1, x19, xzr, eq
+     650: d503229f     	csdb
+     654: d2800402     	mov	x2, #0x20               // =32
+     658: 9100e3a0     	add	x0, x29, #0x38
+     65c: 94000000     	bl	0x65c <Cpu_Icsm_core_Free_Block+0x304>
+     660: b5fffae0     	cbnz	x0, 0x5bc <Cpu_Icsm_core_Free_Block+0x264>
+     664: 9100e3a0     	add	x0, x29, #0x38
+     668: 94000000     	bl	0x668 <Cpu_Icsm_core_Free_Block+0x310>
+     66c: 93407c00     	sxtw	x0, w0
+     670: b100041f     	cmn	x0, #0x1
+     674: 540002e0     	b.eq	0x6d0 <Cpu_Icsm_core_Free_Block+0x378>
+     678: b1000c1f     	cmn	x0, #0x3
+     67c: 540000e0     	b.eq	0x698 <Cpu_Icsm_core_Free_Block+0x340>
+     680: b4fffcc0     	cbz	x0, 0x618 <Cpu_Icsm_core_Free_Block+0x2c0>
+     684: 14000013     	b	0x6d0 <Cpu_Icsm_core_Free_Block+0x378>
+     688: 92800300     	mov	x0, #-0x19              // =-25
+     68c: 17ffffcd     	b	0x5c0 <Cpu_Icsm_core_Free_Block+0x268>
+     690: 92800160     	mov	x0, #-0xc               // =-12
+     694: 17ffffcb     	b	0x5c0 <Cpu_Icsm_core_Free_Block+0x268>
+     698: 928001e0     	mov	x0, #-0x10              // =-16
+     69c: 17ffffc9     	b	0x5c0 <Cpu_Icsm_core_Free_Block+0x268>
+     6a0: 794073a0     	ldrh	w0, [x29, #0x38]
+     6a4: 7100041f     	cmp	w0, #0x1
+     6a8: 54000148     	b.hi	0x6d0 <Cpu_Icsm_core_Free_Block+0x378>
+     6ac: 90000001     	adrp	x1, 0x0 <.text>
+     6b0: 91000021     	add	x1, x1, #0x0
+     6b4: 9100e3a2     	add	x2, x29, #0x38
+     6b8: b860d821     	ldr	w1, [x1, w0, sxtw #2]
+     6bc: 94000000     	bl	0x6bc <Cpu_Icsm_core_Free_Block+0x364>
+     6c0: 93407c00     	sxtw	x0, w0
+     6c4: b100101f     	cmn	x0, #0x4
+     6c8: 54fffe40     	b.eq	0x690 <Cpu_Icsm_core_Free_Block+0x338>
+     6cc: b4fff860     	cbz	x0, 0x5d8 <Cpu_Icsm_core_Free_Block+0x280>
+     6d0: 928002a0     	mov	x0, #-0x16              // =-22
+     6d4: 17ffffbb     	b	0x5c0 <Cpu_Icsm_core_Free_Block+0x268>
+     6d8: a94153f3     	ldp	x19, x20, [sp, #0x10]
+     6dc: f94013f5     	ldr	x21, [sp, #0x20]
+     6e0: a8c67bfd     	ldp	x29, x30, [sp], #0x60
+     6e4: d65f03c0     	ret
+     6e8: 52800000     	mov	w0, #0x0                // =0
+     6ec: d65f03c0     	ret
+
+00000000000006f0 <Cpu_Icsmdrv_init>:
+     6f0: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+     6f4: 910003fd     	mov	x29, sp
+     6f8: a90153f3     	stp	x19, x20, [sp, #0x10]
+     6fc: 90000013     	adrp	x19, 0x0 <.text>
+     700: f9400260     	ldr	x0, [x19]
+     704: b50000c0     	cbnz	x0, 0x71c <Cpu_Icsmdrv_init+0x2c>
+     708: d2a00080     	mov	x0, #0x40000            // =262144
+     70c: d2815801     	mov	x1, #0xac0              // =2752
+     710: f2c00080     	movk	x0, #0x4, lsl #32
+     714: 94000000     	bl	0x714 <Cpu_Icsmdrv_init+0x24>
+     718: f9000260     	str	x0, [x19]
+     71c: f9400260     	ldr	x0, [x19]
+     720: 910a0000     	add	x0, x0, #0x280
+     724: d53b4234     	mrs	x20, DAIF
+     728: d50342df     	msr	DAIFSet, #0x2
+     72c: 885f7c03     	ldxr	w3, [x0]
+     730: 52800021     	mov	w1, #0x1                // =1
+     734: d50341df     	msr	DAIFSet, #0x1
+     738: d5033fdf     	isb
+     73c: d5087620     	dc	ivac, x0
+     740: 885f7c02     	ldxr	w2, [x0]
+     744: 350000c2     	cbnz	w2, 0x75c <Cpu_Icsmdrv_init+0x6c>
+     748: 88027c01     	stxr	w2, w1, [x0]
+     74c: d50b7e20     	dc	civac, x0
+     750: d50341ff     	msr	DAIFClr, #0x1
+     754: 35ffff02     	cbnz	w2, 0x734 <Cpu_Icsmdrv_init+0x44>
+     758: 14000004     	b	0x768 <Cpu_Icsmdrv_init+0x78>
+     75c: d50341ff     	msr	DAIFClr, #0x1
+     760: d503205f     	wfe
+     764: 17fffff4     	b	0x734 <Cpu_Icsmdrv_init+0x44>
+     768: d2840007     	mov	x7, #0x2000             // =8192
+     76c: 90000002     	adrp	x2, 0x0 <.text>
+     770: f2a00207     	movk	x7, #0x10, lsl #16
+     774: 91000042     	add	x2, x2, #0x0
+     778: 52800003     	mov	w3, #0x0                // =0
+     77c: d2800305     	mov	x5, #0x18               // =24
+     780: f2c00087     	movk	x7, #0x4, lsl #32
+     784: 93407c60     	sxtw	x0, w3
+     788: 9b050800     	madd	x0, x0, x5, x2
+     78c: b9401001     	ldr	w1, [x0, #0x10]
+     790: 7100003f     	cmp	w1, #0x0
+     794: 5400010c     	b.gt	0x7b4 <Cpu_Icsmdrv_init+0xc4>
+     798: d2840001     	mov	x1, #0x2000             // =8192
+     79c: 90000000     	adrp	x0, 0x0 <.text>
+     7a0: f2a00201     	movk	x1, #0x10, lsl #16
+     7a4: 91000000     	add	x0, x0, #0x0
+     7a8: f2c00081     	movk	x1, #0x4, lsl #32
+     7ac: 94000000     	bl	0x7ac <Cpu_Icsmdrv_init+0xbc>
+     7b0: d4210000     	brk	#0x800
+     7b4: f9400404     	ldr	x4, [x0, #0x8]
+     7b8: eb07009f     	cmp	x4, x7
+     7bc: 54000a28     	b.hi	0x900 <Cpu_Icsmdrv_init+0x210>
+     7c0: 8b21c081     	add	x1, x4, w1, sxtw
+     7c4: eb07003f     	cmp	x1, x7
+     7c8: 540009c9     	b.ls	0x900 <Cpu_Icsmdrv_init+0x210>
+     7cc: f9400005     	ldr	x5, [x0]
+     7d0: 121a0e94     	and	w20, w20, #0x3c0
+     7d4: 91000262     	add	x2, x19, #0x0
+     7d8: f940026a     	ldr	x10, [x19]
+     7dc: cb0400a5     	sub	x5, x5, x4
+     7e0: 8b0700a4     	add	x4, x5, x7
+     7e4: 39400c80     	ldrb	w0, [x4, #0x3]
+     7e8: 51000400     	sub	w0, w0, #0x1
+     7ec: 12001c00     	and	w0, w0, #0xff
+     7f0: 7100081f     	cmp	w0, #0x2
+     7f4: 54000629     	b.ls	0x8b8 <Cpu_Icsmdrv_init+0x1c8>
+     7f8: 52800020     	mov	w0, #0x1                // =1
+     7fc: 39000c80     	strb	w0, [x4, #0x3]
+     800: d2860000     	mov	x0, #0x3000             // =12288
+     804: 91002041     	add	x1, x2, #0x8
+     808: f2a00200     	movk	x0, #0x10, lsl #16
+     80c: d2880003     	mov	x3, #0x4000             // =16384
+     810: f2c00080     	movk	x0, #0x4, lsl #32
+     814: f9000440     	str	x0, [x2, #0x8]
+     818: d2804000     	mov	x0, #0x200              // =512
+     81c: f2a00203     	movk	x3, #0x10, lsl #16
+     820: f2c00100     	movk	x0, #0x8, lsl #32
+     824: f9000420     	str	x0, [x1, #0x8]
+     828: f9000c20     	str	x0, [x1, #0x18]
+     82c: d2840100     	mov	x0, #0x2008             // =8200
+     830: f2a00200     	movk	x0, #0x10, lsl #16
+     834: 9100a046     	add	x6, x2, #0x28
+     838: f2c00080     	movk	x0, #0x4, lsl #32
+     83c: 8b0000a0     	add	x0, x5, x0
+     840: f2c00083     	movk	x3, #0x4, lsl #32
+     844: 5280040c     	mov	w12, #0x20              // =32
+     848: 5280002d     	mov	w13, #0x1               // =1
+     84c: f9000823     	str	x3, [x1, #0x10]
+     850: f9400022     	ldr	x2, [x1]
+     854: 9100400e     	add	x14, x0, #0x10
+     858: f9000002     	str	x2, [x0]
+     85c: 12800009     	mov	w9, #-0x1               // =-1
+     860: b9400c22     	ldr	w2, [x1, #0xc]
+     864: b9000c02     	str	w2, [x0, #0xc]
+     868: 51000442     	sub	w2, w2, #0x1
+     86c: b9400823     	ldr	w3, [x1, #0x8]
+     870: b9000803     	str	w3, [x0, #0x8]
+     874: 1acc0c42     	sdiv	w2, w2, w12
+     878: 52800003     	mov	w3, #0x0                // =0
+     87c: b9400c08     	ldr	w8, [x0, #0xc]
+     880: 6b08007f     	cmp	w3, w8
+     884: 54000423     	b.lo	0x908 <Cpu_Icsmdrv_init+0x218>
+     888: 11000842     	add	w2, w2, #0x2
+     88c: 91004000     	add	x0, x0, #0x10
+     890: 121f7842     	and	w2, w2, #0xfffffffe
+     894: 91004021     	add	x1, x1, #0x10
+     898: 8b22c800     	add	x0, x0, w2, sxtw #2
+     89c: eb06003f     	cmp	x1, x6
+     8a0: 54fffd81     	b.ne	0x850 <Cpu_Icsmdrv_init+0x160>
+     8a4: cb040000     	sub	x0, x0, x4
+     8a8: b9000480     	str	w0, [x4, #0x4]
+     8ac: 52821800     	mov	w0, #0x10c0             // =4288
+     8b0: 782768a0     	strh	w0, [x5, x7]
+     8b4: 3900089f     	strb	wzr, [x4, #0x2]
+     8b8: b50000ca     	cbnz	x10, 0x8d0 <Cpu_Icsmdrv_init+0x1e0>
+     8bc: d2a00080     	mov	x0, #0x40000            // =262144
+     8c0: d2815801     	mov	x1, #0xac0              // =2752
+     8c4: f2c00080     	movk	x0, #0x4, lsl #32
+     8c8: 94000000     	bl	0x8c8 <Cpu_Icsmdrv_init+0x1d8>
+     8cc: f9000260     	str	x0, [x19]
+     8d0: f9400260     	ldr	x0, [x19]
+     8d4: 910a0000     	add	x0, x0, #0x280
+     8d8: 52800001     	mov	w1, #0x0                // =0
+     8dc: d5033fbf     	dmb	sy
+     8e0: b9000001     	str	w1, [x0]
+     8e4: d50b7e20     	dc	civac, x0
+     8e8: d5033f9f     	dsb	sy
+     8ec: d503209f     	sev
+     8f0: d51b4234     	msr	DAIF, x20
+     8f4: a94153f3     	ldp	x19, x20, [sp, #0x10]
+     8f8: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+     8fc: d65f03c0     	ret
+     900: 11000463     	add	w3, w3, #0x1
+     904: 17ffffa0     	b	0x784 <Cpu_Icsmdrv_init+0x94>
+     908: 1200106b     	and	w11, w3, #0x1f
+     90c: 71007d7f     	cmp	w11, #0x1f
+     910: 1acb21af     	lsl	w15, w13, w11
+     914: 0a2f0129     	bic	w9, w9, w15
+     918: 54000080     	b.eq	0x928 <Cpu_Icsmdrv_init+0x238>
+     91c: 51000508     	sub	w8, w8, #0x1
+     920: 6b08007f     	cmp	w3, w8
+     924: 54000081     	b.ne	0x934 <Cpu_Icsmdrv_init+0x244>
+     928: 53057c68     	lsr	w8, w3, #5
+     92c: b82859c9     	str	w9, [x14, w8, uxtw #2]
+     930: 12800009     	mov	w9, #-0x1               // =-1
+     934: 11000463     	add	w3, w3, #0x1
+     938: 17ffffd1     	b	0x87c <Cpu_Icsmdrv_init+0x18c>
