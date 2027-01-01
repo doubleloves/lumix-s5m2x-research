@@ -1,0 +1,72 @@
+{
+  "name": "NAND_RAW_READER_V6",
+  "owner_uuid": "a3adfbbc950d7b898ff4cf00f63f9cfb",
+  "creator_uuid": "a3adfbbc950d7b898ff4cf00f63f9cfb",
+  "created_at": "2026-12-26 10:21:22",
+  "updated_at": "2026-12-26 10:21:22",
+  "modifier_uuid": "a3adfbbc950d7b898ff4cf00f63f9cfb",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "17c47735e483cc2e": {
+        "uuid": "17c47735e483cc2e",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "0d5fa0dcbad9e617": {
+        "uuid": "0d5fa0dcbad9e617",
+        "name": "Schematic1",
+        "board": "17c47735e483cc2e",
+        "source": "",
+        "version": "1798251712487",
+        "updateTime": 1798251712487
+      }
+    },
+    "sheets": {
+      "773d8f17b46bb43c": {
+        "uuid": "773d8f17b46bb43c",
+        "title": "P1",
+        "schematic_uuid": "0d5fa0dcbad9e617",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798251712487",
+        "updateTime": 1798251712487
+      }
+    },
+    "pcbs": {
+      "4ef55acb4367e008": {
+        "uuid": "4ef55acb4367e008",
+        "title": "PCB1",
+        "board": "17c47735e483cc2e",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798271098169",
+        "updateTime": 1798271098169
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "a3adfbbc950d7b898ff4cf00f63f9cfb"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

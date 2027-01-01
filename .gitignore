@@ -88,3 +88,7 @@ credentials*
 !OpenHarmony/drivers-and-kernel/phase2-prebuilt-k66-arm64/*.ko
 !谷歌相机算法/results/isp_tables_v2/*.bin
 !谷歌相机算法/hdrplus_full/s5m2x_hw_hdr_rtos.bin
+
+# 自研 NAND 原始读板的 RP2040 固件产物（不是原厂固件）
+!救砖系列/NAND_RAW_READER_v6/05_固件_firmware/nand_reader_v6_pico.uf2
+!救砖系列/NAND_RAW_READER_v6/05_固件_firmware/nand_reader_v6_zero.uf2

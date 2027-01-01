@@ -1,0 +1,669 @@
+{
+  "version": "2.0.0",
+  "projectId": "19ee7e3a022332bac25f4a9b7fd3013e30316c290f08fce21c25217095fcf558",
+  "parts": [
+    {
+      "ref": "C1",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C2",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C3",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C4",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C5",
+      "name": "CAP",
+      "device": "CAP",
+      "footprint": "C0603",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "D1",
+      "name": "LED",
+      "device": "LED",
+      "footprint": "LED0603",
+      "pins": {
+        "1": "LED_G_A",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "D2",
+      "name": "LED",
+      "device": "LED",
+      "footprint": "LED0603",
+      "pins": {
+        "1": "LED_Y_A",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "D3",
+      "name": "LED",
+      "device": "LED",
+      "footprint": "LED0603",
+      "pins": {
+        "1": "LED_R_A",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "JP1",
+      "name": "WP_EN jumper",
+      "device": "WP_EN jumper",
+      "footprint": "HDR_1x2_2.54",
+      "pins": {
+        "1": "WP_SW",
+        "2": "NAND_WP_N"
+      }
+    },
+    {
+      "ref": "R1",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D0",
+        "2": "NAND_D0"
+      }
+    },
+    {
+      "ref": "R2",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D1",
+        "2": "NAND_D1"
+      }
+    },
+    {
+      "ref": "R3",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D2",
+        "2": "NAND_D2"
+      }
+    },
+    {
+      "ref": "R4",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D3",
+        "2": "NAND_D3"
+      }
+    },
+    {
+      "ref": "R5",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D4",
+        "2": "NAND_D4"
+      }
+    },
+    {
+      "ref": "R6",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D5",
+        "2": "NAND_D5"
+      }
+    },
+    {
+      "ref": "R7",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D6",
+        "2": "NAND_D6"
+      }
+    },
+    {
+      "ref": "R8",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_D7",
+        "2": "NAND_D7"
+      }
+    },
+    {
+      "ref": "R9",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_CLE",
+        "2": "NAND_CLE"
+      }
+    },
+    {
+      "ref": "R10",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_ALE",
+        "2": "NAND_ALE"
+      }
+    },
+    {
+      "ref": "R11",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_CE_N",
+        "2": "NAND_CE_N"
+      }
+    },
+    {
+      "ref": "R12",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_WE_N",
+        "2": "NAND_WE_N"
+      }
+    },
+    {
+      "ref": "R13",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_RE_N",
+        "2": "NAND_RE_N"
+      }
+    },
+    {
+      "ref": "R14",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_RYBY_N",
+        "2": "NAND_RYBY_N"
+      }
+    },
+    {
+      "ref": "R15",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "MCU_WP_CTL",
+        "2": "WP_SW"
+      }
+    },
+    {
+      "ref": "R16",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NAND_RYBY_N",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "R17",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NAND_CE_N",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "R18",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NAND_WE_N",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "R19",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NAND_RE_N",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "R20",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NAND_CLE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R21",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NAND_ALE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R22",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "NAND_WP_N",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R23",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "LED_G_CTL",
+        "2": "LED_G_A"
+      }
+    },
+    {
+      "ref": "R24",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "LED_Y_CTL",
+        "2": "LED_Y_A"
+      }
+    },
+    {
+      "ref": "R25",
+      "name": "RES",
+      "device": "RES",
+      "footprint": "R0603",
+      "pins": {
+        "1": "LED_R_CTL",
+        "2": "LED_R_A"
+      }
+    },
+    {
+      "ref": "U1",
+      "name": "LuatOS RP2040 (Pico pinout)",
+      "device": "LuatOS RP2040 (Pico pinout)",
+      "footprint": "RP2040-LuatOS_SMD",
+      "pins": {
+        "1": "MCU_WP_CTL",
+        "2": "MCU_ALE",
+        "3": "GND",
+        "4": "MCU_RE_N",
+        "5": "MCU_D0",
+        "6": "MCU_D1",
+        "7": "MCU_D2",
+        "8": "GND",
+        "9": "MCU_CLE",
+        "10": "MCU_D3",
+        "11": "MCU_CE_N",
+        "12": "MCU_D4",
+        "13": "GND",
+        "14": "MCU_WE_N",
+        "15": "MCU_D5",
+        "16": "MCU_D6",
+        "17": "MCU_RYBY_N",
+        "18": "GND",
+        "19": "MCU_D7",
+        "20": "",
+        "21": "LED_G_CTL",
+        "22": "LED_Y_CTL",
+        "23": "GND",
+        "24": "LED_R_CTL",
+        "25": "",
+        "26": "",
+        "27": "",
+        "28": "GND",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "GND",
+        "34": "",
+        "35": "",
+        "36": "3V3",
+        "37": "",
+        "38": "GND",
+        "39": "",
+        "40": ""
+      }
+    },
+    {
+      "ref": "U2",
+      "name": "={Manufacturer Part}",
+      "device": "TC58NVG1S3HBAI6",
+      "footprint": "VFBGA-67_L8.0-W6.5-P0.80-BL_TC58NYG0S3HBAI6",
+      "pins": {
+        "B3": "NAND_ALE",
+        "B5": "NAND_CE_N",
+        "C4": "NAND_CLE",
+        "G3": "NAND_D0",
+        "H3": "NAND_D1",
+        "J3": "NAND_D2",
+        "J4": "NAND_D3",
+        "J5": "NAND_D4",
+        "H6": "NAND_D5",
+        "J6": "NAND_D6",
+        "H7": "NAND_D7",
+        "C3": "NAND_RE_N",
+        "B7": "NAND_RYBY_N",
+        "B6": "NAND_WE_N",
+        "B2": "NAND_WP_N",
+        "G7": "3V3",
+        "H5": "3V3",
+        "B4": "GND",
+        "J2": "GND",
+        "J7": "GND",
+        "A2": "",
+        "A3": "",
+        "A6": "",
+        "A7": "",
+        "A8": "",
+        "B1": "",
+        "B8": "",
+        "C1": "",
+        "C2": "",
+        "C5": "",
+        "C6": "",
+        "C7": "",
+        "C8": "",
+        "D2": "",
+        "D3": "",
+        "D4": "",
+        "D5": "",
+        "D6": "",
+        "D7": "",
+        "E2": "",
+        "E3": "",
+        "E4": "",
+        "E5": "",
+        "E6": "",
+        "E7": "",
+        "F2": "",
+        "F3": "",
+        "F4": "",
+        "F5": "",
+        "F6": "",
+        "F7": "",
+        "G2": "",
+        "G4": "",
+        "G5": "",
+        "G6": "",
+        "H1": "",
+        "H2": "",
+        "H4": "",
+        "H8": "",
+        "J1": "",
+        "J8": "",
+        "K1": "",
+        "K2": "",
+        "K3": "",
+        "K6": "",
+        "K7": "",
+        "K8": ""
+      }
+    }
+  ],
+  "nets": {
+    "3V3": [
+      "C1.1",
+      "C2.1",
+      "C3.1",
+      "C4.1",
+      "C5.1",
+      "R16.2",
+      "R17.2",
+      "R18.2",
+      "R19.2",
+      "U1.36",
+      "U2.G7",
+      "U2.H5"
+    ],
+    "GND": [
+      "C1.2",
+      "C2.2",
+      "C3.2",
+      "C4.2",
+      "C5.2",
+      "D1.2",
+      "D2.2",
+      "D3.2",
+      "R20.2",
+      "R21.2",
+      "R22.2",
+      "U1.13",
+      "U1.18",
+      "U1.23",
+      "U1.28",
+      "U1.3",
+      "U1.33",
+      "U1.38",
+      "U1.8",
+      "U2.B4",
+      "U2.J2",
+      "U2.J7"
+    ],
+    "LED_G_A": [
+      "D1.1",
+      "R23.2"
+    ],
+    "LED_G_CTL": [
+      "R23.1",
+      "U1.21"
+    ],
+    "LED_R_A": [
+      "D3.1",
+      "R25.2"
+    ],
+    "LED_R_CTL": [
+      "R25.1",
+      "U1.24"
+    ],
+    "LED_Y_A": [
+      "D2.1",
+      "R24.2"
+    ],
+    "LED_Y_CTL": [
+      "R24.1",
+      "U1.22"
+    ],
+    "MCU_ALE": [
+      "R10.1",
+      "U1.2"
+    ],
+    "MCU_CE_N": [
+      "R11.1",
+      "U1.11"
+    ],
+    "MCU_CLE": [
+      "R9.1",
+      "U1.9"
+    ],
+    "MCU_D0": [
+      "R1.1",
+      "U1.5"
+    ],
+    "MCU_D1": [
+      "R2.1",
+      "U1.6"
+    ],
+    "MCU_D2": [
+      "R3.1",
+      "U1.7"
+    ],
+    "MCU_D3": [
+      "R4.1",
+      "U1.10"
+    ],
+    "MCU_D4": [
+      "R5.1",
+      "U1.12"
+    ],
+    "MCU_D5": [
+      "R6.1",
+      "U1.15"
+    ],
+    "MCU_D6": [
+      "R7.1",
+      "U1.16"
+    ],
+    "MCU_D7": [
+      "R8.1",
+      "U1.19"
+    ],
+    "MCU_RE_N": [
+      "R13.1",
+      "U1.4"
+    ],
+    "MCU_RYBY_N": [
+      "R14.1",
+      "U1.17"
+    ],
+    "MCU_WE_N": [
+      "R12.1",
+      "U1.14"
+    ],
+    "MCU_WP_CTL": [
+      "R15.1",
+      "U1.1"
+    ],
+    "NAND_ALE": [
+      "R10.2",
+      "R21.1",
+      "U2.B3"
+    ],
+    "NAND_CE_N": [
+      "R11.2",
+      "R17.1",
+      "U2.B5"
+    ],
+    "NAND_CLE": [
+      "R20.1",
+      "R9.2",
+      "U2.C4"
+    ],
+    "NAND_D0": [
+      "R1.2",
+      "U2.G3"
+    ],
+    "NAND_D1": [
+      "R2.2",
+      "U2.H3"
+    ],
+    "NAND_D2": [
+      "R3.2",
+      "U2.J3"
+    ],
+    "NAND_D3": [
+      "R4.2",
+      "U2.J4"
+    ],
+    "NAND_D4": [
+      "R5.2",
+      "U2.J5"
+    ],
+    "NAND_D5": [
+      "R6.2",
+      "U2.H6"
+    ],
+    "NAND_D6": [
+      "R7.2",
+      "U2.J6"
+    ],
+    "NAND_D7": [
+      "R8.2",
+      "U2.H7"
+    ],
+    "NAND_RE_N": [
+      "R13.2",
+      "R19.1",
+      "U2.C3"
+    ],
+    "NAND_RYBY_N": [
+      "R14.2",
+      "R16.1",
+      "U2.B7"
+    ],
+    "NAND_WE_N": [
+      "R12.2",
+      "R18.1",
+      "U2.B6"
+    ],
+    "NAND_WP_N": [
+      "JP1.2",
+      "R22.1",
+      "U2.B2"
+    ],
+    "WP_SW": [
+      "JP1.1",
+      "R15.2"
+    ]
+  },
+  "stats": {
+    "parts": 36,
+    "pins": 175,
+    "nets": 39
+  }
+}

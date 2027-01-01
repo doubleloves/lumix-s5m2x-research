@@ -1,0 +1,125 @@
+{
+  "pours": [
+    {
+      "net": "GND",
+      "layer": 15,
+      "name": "GND_L15",
+      "keepIsland": false,
+      "pourType": {
+        "pourType": "SOLID",
+        "fineness": 8
+      }
+    },
+    {
+      "net": "3V3",
+      "layer": 16,
+      "name": "3V3_L16",
+      "keepIsland": false,
+      "pourType": {
+        "pourType": "SOLID",
+        "fineness": 8
+      }
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "name": "GND_L2",
+      "keepIsland": false,
+      "pourType": {
+        "pourType": "SOLID",
+        "fineness": 8
+      }
+    }
+  ],
+  "fills": [
+    {
+      "net": "GND",
+      "layer": 15,
+      "name": "GND_L15",
+      "islands": 1,
+      "rings_each": [
+        58
+      ],
+      "areas_mm2_each": [
+        2733.96
+      ],
+      "area_mm2": 2733.96,
+      "coverage_pct": 93.42
+    },
+    {
+      "net": "3V3",
+      "layer": 16,
+      "name": "3V3_L16",
+      "islands": 1,
+      "rings_each": [
+        51
+      ],
+      "areas_mm2_each": [
+        2653.06
+      ],
+      "area_mm2": 2653.06,
+      "coverage_pct": 90.66
+    },
+    {
+      "net": "GND",
+      "layer": 2,
+      "name": "GND_L2",
+      "islands": 4,
+      "rings_each": [
+        12,
+        1,
+        1,
+        5
+      ],
+      "areas_mm2_each": [
+        2162.74,
+        137.79,
+        1.06,
+        8.25
+      ],
+      "area_mm2": 2309.84,
+      "coverage_pct": 78.93
+    }
+  ],
+  "board_area_mm2": 2926.4,
+  "gnd_l15_fills": 1,
+  "gnd_l15_area_mm2": 2733.96,
+  "gnd_l15_coverage_pct": 93.42,
+  "v33_fills": 1,
+  "v33_area_mm2": 2653.06,
+  "v33_coverage_pct": 90.66,
+  "gnd_l2_fills": 4,
+  "gnd_l2_area_mm2": 2309.84,
+  "gnd_l2_coverage_pct": 78.93,
+  "gnd_fills_total": 5,
+  "gnd_area_mm2_total": 5043.8,
+  "eda_lines": 2148,
+  "eda_vias": 77,
+  "eda_polylines": 121,
+  "power": {
+    "3V3": "single L16 pour; 4 NAND data tracks (D3/D5/D6/D7) on L16; no 3V3 trace tree",
+    "GND": "single L15 pour (0 signal tracks); plus L2 GND return pour (4 islands, each connected to >=1 GND via) added in review fix"
+  },
+  "pour_rect": "inset 20 mil: x 20..2140, y 20..2080",
+  "drill_pth_through": {
+    "0.2032": 77,
+    "1.016": 2
+  },
+  "drill_via": {},
+  "gerber_entries": [
+    "Gerber_TopLayer.GTL",
+    "Gerber_BottomLayer.GBL",
+    "Gerber_TopSilkscreenLayer.GTO",
+    "Gerber_BottomSilkscreenLayer.GBO",
+    "Gerber_TopSolderMaskLayer.GTS",
+    "Gerber_BottomSolderMaskLayer.GBS",
+    "Gerber_TopPasteMaskLayer.GTP",
+    "Gerber_BoardOutlineLayer.GKO",
+    "Gerber_InnerLayer1.G1",
+    "Gerber_InnerLayer2.G2",
+    "Gerber_DrillDrawingLayer.GDD",
+    "Drill_PTH_Through.DRL",
+    "FlyingProbeTesting.json",
+    "PCB下单必读.txt"
+  ]
+}

@@ -1,0 +1,2436 @@
+{
+  "dir": "02_EDA工程_project/nand_reader_v6",
+  "design": "04_设计源文件与审计_design_audit/v6_routed.json",
+  "name": "NAND_RAW_READER_V6",
+  "schematic": {
+    "parts": 36,
+    "blocks": [],
+    "wiring": "ai-authored",
+    "segments": 115,
+    "flags": 2,
+    "ports": 0,
+    "layout": {
+      "strategy": "ai-authored"
+    }
+  },
+  "pcb": {
+    "parts": 36,
+    "mode": "routed",
+    "source": "client-update",
+    "layout": "ai-authored",
+    "tracks": 2148,
+    "vias": 77,
+    "board": {
+      "width": 2160,
+      "height": 2100
+    },
+    "rats": 2
+  },
+  "bom": [
+    {
+      "ref": "U1",
+      "device": "LuatOS RP2040 (Pico pinout)",
+      "value": "LuatOS RP2040 core board (21.1x51.1mm)",
+      "footprint": "FP_RP2040-LuatOS_SMD",
+      "lcsc": null
+    },
+    {
+      "ref": "U2",
+      "device": "TC58NVG1S3HBAI6",
+      "value": "2Gb SLC NAND, BGA67",
+      "footprint": "VFBGA-67_L8.0-W6.5-P0.80-BL_TC58NYG0S3HBAI6",
+      "lcsc": "C17472246"
+    },
+    {
+      "ref": "R1",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R2",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R3",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R4",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R5",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R6",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R7",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R8",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R9",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R10",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R11",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R12",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R13",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R14",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R15",
+      "device": null,
+      "value": "33R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R16",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R17",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R18",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R19",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R20",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R21",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R22",
+      "device": null,
+      "value": "10k",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C1",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C2",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C3",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C4",
+      "device": null,
+      "value": "100nF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "C5",
+      "device": null,
+      "value": "10uF",
+      "footprint": "C0603",
+      "lcsc": null
+    },
+    {
+      "ref": "JP1",
+      "device": "WP_EN jumper",
+      "value": "2.54mm 2P + shunt",
+      "footprint": "FP_HDR_1x2_2.54",
+      "lcsc": null
+    },
+    {
+      "ref": "D1",
+      "device": null,
+      "value": "GREEN",
+      "footprint": "LED0603",
+      "lcsc": null
+    },
+    {
+      "ref": "D2",
+      "device": null,
+      "value": "YELLOW",
+      "footprint": "LED0603",
+      "lcsc": null
+    },
+    {
+      "ref": "D3",
+      "device": null,
+      "value": "RED",
+      "footprint": "LED0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R23",
+      "device": null,
+      "value": "470R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R24",
+      "device": null,
+      "value": "470R",
+      "footprint": "R0603",
+      "lcsc": null
+    },
+    {
+      "ref": "R25",
+      "device": null,
+      "value": "470R",
+      "footprint": "R0603",
+      "lcsc": null
+    }
+  ],
+  "elapsed_ms": 49435,
+  "generatedAt": "2026-12-26T04:28:58.474Z",
+  "issues": [],
+  "schDrc": {
+    "passed": true,
+    "counts": {
+      "fatalError": 0,
+      "error": 0,
+      "warn": 0
+    },
+    "total": 0,
+    "violations": []
+  },
+  "validate": {
+    "errors": [],
+    "warnings": []
+  },
+  "erc": {
+    "errors": [],
+    "warnings": [],
+    "stats": {
+      "sheets": [
+        {
+          "sheet": "Schematic1/P1",
+          "components": 39,
+          "pins": 177,
+          "nets": 39,
+          "unconnected": 60
+        }
+      ],
+      "pcbs": [
+        {
+          "pcb": "PCB1",
+          "pads": 175,
+          "nets": 39
+        }
+      ]
+    }
+  },
+  "netcheck": {
+    "match": true,
+    "summary": {
+      "schematic": {
+        "pins": 115,
+        "nets": 39,
+        "parts": 36
+      },
+      "pcb": [
+        {
+          "pcb": "PCB1",
+          "pads": 175
+        }
+      ],
+      "unconnected": 0
+    },
+    "issues": []
+  },
+  "audit": {
+    "ok": true,
+    "specAvailable": true,
+    "netcheck": {
+      "match": true,
+      "summary": {
+        "schematic": {
+          "pins": 115,
+          "nets": 39,
+          "parts": 36
+        },
+        "pcb": [
+          {
+            "pcb": "PCB1",
+            "pads": 175
+          }
+        ],
+        "unconnected": 0
+      },
+      "issues": []
+    },
+    "diff": {
+      "ok": true,
+      "nets": []
+    },
+    "missingPins": [],
+    "pinTwice": {
+      "spec": [],
+      "built": []
+    },
+    "ncViolations": [],
+    "suspicions": []
+  },
+  "intent": {
+    "errors": [],
+    "warnings": [],
+    "checks": [
+      {
+        "id": "polarity",
+        "parts": 3
+      }
+    ],
+    "stats": {
+      "rules": 8,
+      "ran": 1
+    }
+  },
+  "lint": {
+    "sheets": [
+      {
+        "sheet": "Schematic1/P1",
+        "file": "/tmp/v6_rebuild_test/sch/Schematic1/P1.esch2",
+        "findings": [
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,865 touches nothing",
+            "at": "200,865"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,895 touches nothing",
+            "at": "200,895"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,925 touches nothing",
+            "at": "200,925"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,955 touches nothing",
+            "at": "200,955"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,985 touches nothing",
+            "at": "200,985"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1015 touches nothing",
+            "at": "200,1015"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1045 touches nothing",
+            "at": "200,1045"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1075 touches nothing",
+            "at": "200,1075"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1105 touches nothing",
+            "at": "200,1105"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1135 touches nothing",
+            "at": "200,1135"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1165 touches nothing",
+            "at": "200,1165"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1195 touches nothing",
+            "at": "200,1195"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 200,1345 touches nothing",
+            "at": "200,1345"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,865 touches nothing",
+            "at": "400,865"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,895 touches nothing",
+            "at": "400,895"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,925 touches nothing",
+            "at": "400,925"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,955 touches nothing",
+            "at": "400,955"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,985 touches nothing",
+            "at": "400,985"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1015 touches nothing",
+            "at": "400,1015"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1045 touches nothing",
+            "at": "400,1045"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1075 touches nothing",
+            "at": "400,1075"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1105 touches nothing",
+            "at": "400,1105"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1165 touches nothing",
+            "at": "400,1165"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1195 touches nothing",
+            "at": "400,1195"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1255 touches nothing",
+            "at": "400,1255"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1375 touches nothing",
+            "at": "400,1375"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 400,1405 touches nothing",
+            "at": "400,1405"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1315 touches nothing",
+            "at": "975,1315"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1305 touches nothing",
+            "at": "975,1305"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1295 touches nothing",
+            "at": "975,1295"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1285 touches nothing",
+            "at": "975,1285"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1275 touches nothing",
+            "at": "975,1275"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1265 touches nothing",
+            "at": "975,1265"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1255 touches nothing",
+            "at": "975,1255"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1245 touches nothing",
+            "at": "975,1245"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1235 touches nothing",
+            "at": "975,1235"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1225 touches nothing",
+            "at": "975,1225"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1215 touches nothing",
+            "at": "975,1215"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1205 touches nothing",
+            "at": "975,1205"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1195 touches nothing",
+            "at": "975,1195"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1185 touches nothing",
+            "at": "975,1185"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1175 touches nothing",
+            "at": "975,1175"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1165 touches nothing",
+            "at": "975,1165"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1155 touches nothing",
+            "at": "975,1155"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1145 touches nothing",
+            "at": "975,1145"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1135 touches nothing",
+            "at": "975,1135"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 975,1125 touches nothing",
+            "at": "975,1125"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 250,610 touches nothing",
+            "at": "250,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 150,610 touches nothing",
+            "at": "150,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 450,610 touches nothing",
+            "at": "450,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 350,610 touches nothing",
+            "at": "350,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 650,610 touches nothing",
+            "at": "650,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 550,610 touches nothing",
+            "at": "550,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,610 touches nothing",
+            "at": "850,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 750,610 touches nothing",
+            "at": "750,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1050,610 touches nothing",
+            "at": "1050,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 950,610 touches nothing",
+            "at": "950,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 250,480 touches nothing",
+            "at": "250,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 150,480 touches nothing",
+            "at": "150,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 450,480 touches nothing",
+            "at": "450,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 350,480 touches nothing",
+            "at": "350,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 650,480 touches nothing",
+            "at": "650,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 550,480 touches nothing",
+            "at": "550,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,480 touches nothing",
+            "at": "850,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 750,480 touches nothing",
+            "at": "750,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1050,480 touches nothing",
+            "at": "1050,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 950,480 touches nothing",
+            "at": "950,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 250,350 touches nothing",
+            "at": "250,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 150,350 touches nothing",
+            "at": "150,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 450,350 touches nothing",
+            "at": "450,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 350,350 touches nothing",
+            "at": "350,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 650,350 touches nothing",
+            "at": "650,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 550,350 touches nothing",
+            "at": "550,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,350 touches nothing",
+            "at": "850,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 750,350 touches nothing",
+            "at": "750,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1050,350 touches nothing",
+            "at": "1050,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 950,350 touches nothing",
+            "at": "950,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 250,200 touches nothing",
+            "at": "250,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 150,200 touches nothing",
+            "at": "150,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 450,200 touches nothing",
+            "at": "450,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 350,200 touches nothing",
+            "at": "350,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 650,200 touches nothing",
+            "at": "650,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 550,200 touches nothing",
+            "at": "550,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 850,200 touches nothing",
+            "at": "850,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 750,200 touches nothing",
+            "at": "750,200"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 250,80 touches nothing",
+            "at": "250,80"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 150,80 touches nothing",
+            "at": "150,80"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 450,80 touches nothing",
+            "at": "450,80"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 350,80 touches nothing",
+            "at": "350,80"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 650,80 touches nothing",
+            "at": "650,80"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 550,80 touches nothing",
+            "at": "550,80"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1250,610 touches nothing",
+            "at": "1250,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1350,610 touches nothing",
+            "at": "1350,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1250,480 touches nothing",
+            "at": "1250,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1350,480 touches nothing",
+            "at": "1350,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1450,480 touches nothing",
+            "at": "1450,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1550,480 touches nothing",
+            "at": "1550,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1250,350 touches nothing",
+            "at": "1250,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1350,350 touches nothing",
+            "at": "1350,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1450,250 touches nothing",
+            "at": "1450,250"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1550,250 touches nothing",
+            "at": "1550,250"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1900,610 touches nothing",
+            "at": "1900,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2000,610 touches nothing",
+            "at": "2000,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1900,480 touches nothing",
+            "at": "1900,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2000,480 touches nothing",
+            "at": "2000,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1900,350 touches nothing",
+            "at": "1900,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 2000,350 touches nothing",
+            "at": "2000,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1800,610 touches nothing",
+            "at": "1800,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1700,610 touches nothing",
+            "at": "1700,610"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1800,480 touches nothing",
+            "at": "1800,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1700,480 touches nothing",
+            "at": "1700,480"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1800,350 touches nothing",
+            "at": "1800,350"
+          },
+          {
+            "code": "L010",
+            "level": "warn",
+            "msg": "wire endpoint 1700,350 touches nothing",
+            "at": "1700,350"
+          }
+        ],
+        "score": 0,
+        "counts": {
+          "parts": 36,
+          "wires": 115
+        }
+      }
+    ],
+    "findings": [
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,865 touches nothing",
+        "at": "200,865"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,895 touches nothing",
+        "at": "200,895"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,925 touches nothing",
+        "at": "200,925"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,955 touches nothing",
+        "at": "200,955"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,985 touches nothing",
+        "at": "200,985"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1015 touches nothing",
+        "at": "200,1015"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1045 touches nothing",
+        "at": "200,1045"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1075 touches nothing",
+        "at": "200,1075"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1105 touches nothing",
+        "at": "200,1105"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1135 touches nothing",
+        "at": "200,1135"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1165 touches nothing",
+        "at": "200,1165"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1195 touches nothing",
+        "at": "200,1195"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 200,1345 touches nothing",
+        "at": "200,1345"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,865 touches nothing",
+        "at": "400,865"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,895 touches nothing",
+        "at": "400,895"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,925 touches nothing",
+        "at": "400,925"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,955 touches nothing",
+        "at": "400,955"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,985 touches nothing",
+        "at": "400,985"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1015 touches nothing",
+        "at": "400,1015"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1045 touches nothing",
+        "at": "400,1045"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1075 touches nothing",
+        "at": "400,1075"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1105 touches nothing",
+        "at": "400,1105"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1165 touches nothing",
+        "at": "400,1165"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1195 touches nothing",
+        "at": "400,1195"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1255 touches nothing",
+        "at": "400,1255"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1375 touches nothing",
+        "at": "400,1375"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 400,1405 touches nothing",
+        "at": "400,1405"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1315 touches nothing",
+        "at": "975,1315"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1305 touches nothing",
+        "at": "975,1305"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1295 touches nothing",
+        "at": "975,1295"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1285 touches nothing",
+        "at": "975,1285"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1275 touches nothing",
+        "at": "975,1275"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1265 touches nothing",
+        "at": "975,1265"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1255 touches nothing",
+        "at": "975,1255"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1245 touches nothing",
+        "at": "975,1245"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1235 touches nothing",
+        "at": "975,1235"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1225 touches nothing",
+        "at": "975,1225"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1215 touches nothing",
+        "at": "975,1215"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1205 touches nothing",
+        "at": "975,1205"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1195 touches nothing",
+        "at": "975,1195"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1185 touches nothing",
+        "at": "975,1185"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1175 touches nothing",
+        "at": "975,1175"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1165 touches nothing",
+        "at": "975,1165"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1155 touches nothing",
+        "at": "975,1155"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1145 touches nothing",
+        "at": "975,1145"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1135 touches nothing",
+        "at": "975,1135"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 975,1125 touches nothing",
+        "at": "975,1125"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 250,610 touches nothing",
+        "at": "250,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 150,610 touches nothing",
+        "at": "150,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 450,610 touches nothing",
+        "at": "450,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 350,610 touches nothing",
+        "at": "350,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 650,610 touches nothing",
+        "at": "650,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 550,610 touches nothing",
+        "at": "550,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,610 touches nothing",
+        "at": "850,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 750,610 touches nothing",
+        "at": "750,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1050,610 touches nothing",
+        "at": "1050,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 950,610 touches nothing",
+        "at": "950,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 250,480 touches nothing",
+        "at": "250,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 150,480 touches nothing",
+        "at": "150,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 450,480 touches nothing",
+        "at": "450,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 350,480 touches nothing",
+        "at": "350,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 650,480 touches nothing",
+        "at": "650,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 550,480 touches nothing",
+        "at": "550,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,480 touches nothing",
+        "at": "850,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 750,480 touches nothing",
+        "at": "750,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1050,480 touches nothing",
+        "at": "1050,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 950,480 touches nothing",
+        "at": "950,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 250,350 touches nothing",
+        "at": "250,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 150,350 touches nothing",
+        "at": "150,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 450,350 touches nothing",
+        "at": "450,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 350,350 touches nothing",
+        "at": "350,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 650,350 touches nothing",
+        "at": "650,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 550,350 touches nothing",
+        "at": "550,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,350 touches nothing",
+        "at": "850,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 750,350 touches nothing",
+        "at": "750,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1050,350 touches nothing",
+        "at": "1050,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 950,350 touches nothing",
+        "at": "950,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 250,200 touches nothing",
+        "at": "250,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 150,200 touches nothing",
+        "at": "150,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 450,200 touches nothing",
+        "at": "450,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 350,200 touches nothing",
+        "at": "350,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 650,200 touches nothing",
+        "at": "650,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 550,200 touches nothing",
+        "at": "550,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 850,200 touches nothing",
+        "at": "850,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 750,200 touches nothing",
+        "at": "750,200"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 250,80 touches nothing",
+        "at": "250,80"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 150,80 touches nothing",
+        "at": "150,80"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 450,80 touches nothing",
+        "at": "450,80"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 350,80 touches nothing",
+        "at": "350,80"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 650,80 touches nothing",
+        "at": "650,80"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 550,80 touches nothing",
+        "at": "550,80"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1250,610 touches nothing",
+        "at": "1250,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1350,610 touches nothing",
+        "at": "1350,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1250,480 touches nothing",
+        "at": "1250,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1350,480 touches nothing",
+        "at": "1350,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1450,480 touches nothing",
+        "at": "1450,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1550,480 touches nothing",
+        "at": "1550,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1250,350 touches nothing",
+        "at": "1250,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1350,350 touches nothing",
+        "at": "1350,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1450,250 touches nothing",
+        "at": "1450,250"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1550,250 touches nothing",
+        "at": "1550,250"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1900,610 touches nothing",
+        "at": "1900,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2000,610 touches nothing",
+        "at": "2000,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1900,480 touches nothing",
+        "at": "1900,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2000,480 touches nothing",
+        "at": "2000,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1900,350 touches nothing",
+        "at": "1900,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 2000,350 touches nothing",
+        "at": "2000,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1800,610 touches nothing",
+        "at": "1800,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1700,610 touches nothing",
+        "at": "1700,610"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1800,480 touches nothing",
+        "at": "1800,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1700,480 touches nothing",
+        "at": "1700,480"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1800,350 touches nothing",
+        "at": "1800,350"
+      },
+      {
+        "code": "L010",
+        "level": "warn",
+        "msg": "wire endpoint 1700,350 touches nothing",
+        "at": "1700,350"
+      }
+    ],
+    "errors": 0,
+    "warnings": 113,
+    "score": 0
+  },
+  "drc": {
+    "mode": "routed",
+    "skipped": [],
+    "findings": [
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.A2 () is 3.1 mil from via (NAND_WP_N) at [1508,971] — min 5",
+        "a": "",
+        "b": "NAND_WP_N",
+        "at": [
+          1508,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.A3 () is 3.1 mil from via (GND) at [1508,1003] — min 5",
+        "a": "",
+        "b": "GND",
+        "at": [
+          1508,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.A6 () is 3.1 mil from via (NAND_CE_N) at [1508,1097] — min 5",
+        "a": "",
+        "b": "NAND_CE_N",
+        "at": [
+          1508,
+          1097
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.A7 () is 3.1 mil from via (NAND_RYBY_N) at [1508,1129] — min 5",
+        "a": "",
+        "b": "NAND_RYBY_N",
+        "at": [
+          1508,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.A8 () is 3.1 mil from via (NAND_RYBY_N) at [1508,1160] — min 5",
+        "a": "",
+        "b": "NAND_RYBY_N",
+        "at": [
+          1508,
+          1160
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B1 () is 3.1 mil from via (NAND_WP_N) at [1540,940] — min 5",
+        "a": "",
+        "b": "NAND_WP_N",
+        "at": [
+          1540,
+          940
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B2 (NAND_WP_N) is 3.1 mil from via (NAND_ALE) at [1540,971] — min 5",
+        "a": "NAND_WP_N",
+        "b": "NAND_ALE",
+        "at": [
+          1540,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B3 (NAND_ALE) is 3.1 mil from via (GND) at [1540,1003] — min 5",
+        "a": "NAND_ALE",
+        "b": "GND",
+        "at": [
+          1540,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B4 (GND) is 3.1 mil from via (NAND_CLE) at [1540,1034] — min 5",
+        "a": "GND",
+        "b": "NAND_CLE",
+        "at": [
+          1540,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B5 (NAND_CE_N) is 3.1 mil from via (NAND_CLE) at [1540,1066] — min 5",
+        "a": "NAND_CE_N",
+        "b": "NAND_CLE",
+        "at": [
+          1540,
+          1066
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B6 (NAND_WE_N) is 3.1 mil from via (NAND_CE_N) at [1540,1097] — min 5",
+        "a": "NAND_WE_N",
+        "b": "NAND_CE_N",
+        "at": [
+          1540,
+          1097
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B7 (NAND_RYBY_N) is 3.1 mil from via (NAND_WE_N) at [1540,1129] — min 5",
+        "a": "NAND_RYBY_N",
+        "b": "NAND_WE_N",
+        "at": [
+          1540,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.B8 () is 3.1 mil from via (NAND_RYBY_N) at [1540,1160] — min 5",
+        "a": "",
+        "b": "NAND_RYBY_N",
+        "at": [
+          1540,
+          1160
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.C2 () is 3.1 mil from via (NAND_ALE) at [1571,971] — min 5",
+        "a": "",
+        "b": "NAND_ALE",
+        "at": [
+          1571,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.C3 (NAND_RE_N) is 3.1 mil from via (NAND_ALE) at [1571,1003] — min 5",
+        "a": "NAND_RE_N",
+        "b": "NAND_ALE",
+        "at": [
+          1571,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.C4 (NAND_CLE) is 3.1 mil from via (NAND_RE_N) at [1571,1034] — min 5",
+        "a": "NAND_CLE",
+        "b": "NAND_RE_N",
+        "at": [
+          1571,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.C5 () is 3.1 mil from via (NAND_CLE) at [1571,1066] — min 5",
+        "a": "",
+        "b": "NAND_CLE",
+        "at": [
+          1571,
+          1066
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.C6 () is 3.1 mil from via (NAND_WE_N) at [1571,1097] — min 5",
+        "a": "",
+        "b": "NAND_WE_N",
+        "at": [
+          1571,
+          1097
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.C7 () is 3.1 mil from via (NAND_WE_N) at [1571,1129] — min 5",
+        "a": "",
+        "b": "NAND_WE_N",
+        "at": [
+          1571,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.D3 () is 3.1 mil from via (NAND_RE_N) at [1603,1003] — min 5",
+        "a": "",
+        "b": "NAND_RE_N",
+        "at": [
+          1603,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.D4 () is 3.1 mil from via (NAND_RE_N) at [1603,1034] — min 5",
+        "a": "",
+        "b": "NAND_RE_N",
+        "at": [
+          1603,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.F3 () is 3.1 mil from via (NAND_D0) at [1666,1003] — min 5",
+        "a": "",
+        "b": "NAND_D0",
+        "at": [
+          1666,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.F4 () is 3.1 mil from via (NAND_D0) at [1666,1034] — min 5",
+        "a": "",
+        "b": "NAND_D0",
+        "at": [
+          1666,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.F7 () is 3.1 mil from via (3V3) at [1666,1129] — min 5",
+        "a": "",
+        "b": "3V3",
+        "at": [
+          1666,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.G2 () is 3.1 mil from via (NAND_D1) at [1697,971] — min 5",
+        "a": "",
+        "b": "NAND_D1",
+        "at": [
+          1697,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.G3 (NAND_D0) is 3.1 mil from via (NAND_D1) at [1697,1003] — min 5",
+        "a": "NAND_D0",
+        "b": "NAND_D1",
+        "at": [
+          1697,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.G4 () is 3.1 mil from via (NAND_D0) at [1697,1034] — min 5",
+        "a": "",
+        "b": "NAND_D0",
+        "at": [
+          1697,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.G4 () is 3.1 mil from via (3V3) at [1697,1034] — min 5",
+        "a": "",
+        "b": "3V3",
+        "at": [
+          1697,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.G5 () is 3.1 mil from via (3V3) at [1697,1066] — min 5",
+        "a": "",
+        "b": "3V3",
+        "at": [
+          1697,
+          1066
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.G6 () is 3.1 mil from via (NAND_D5) at [1697,1097] — min 5",
+        "a": "",
+        "b": "NAND_D5",
+        "at": [
+          1697,
+          1097
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.G7 (3V3) is 3.1 mil from via (NAND_D5) at [1697,1129] — min 5",
+        "a": "3V3",
+        "b": "NAND_D5",
+        "at": [
+          1697,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H1 () is 3.1 mil from via (GND) at [1729,940] — min 5",
+        "a": "",
+        "b": "GND",
+        "at": [
+          1729,
+          940
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H2 () is 3.1 mil from via (NAND_D1) at [1729,971] — min 5",
+        "a": "",
+        "b": "NAND_D1",
+        "at": [
+          1729,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H2 () is 3.1 mil from via (GND) at [1729,971] — min 5",
+        "a": "",
+        "b": "GND",
+        "at": [
+          1729,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H3 (NAND_D1) is 3.1 mil from via (NAND_D3) at [1729,1003] — min 5",
+        "a": "NAND_D1",
+        "b": "NAND_D3",
+        "at": [
+          1729,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H4 () is 3.1 mil from via (NAND_D3) at [1729,1034] — min 5",
+        "a": "",
+        "b": "NAND_D3",
+        "at": [
+          1729,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H4 () is 3.1 mil from via (3V3) at [1729,1034] — min 5",
+        "a": "",
+        "b": "3V3",
+        "at": [
+          1729,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H5 (3V3) is 3.1 mil from via (NAND_D6) at [1729,1066] — min 5",
+        "a": "3V3",
+        "b": "NAND_D6",
+        "at": [
+          1729,
+          1066
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H6 (NAND_D5) is 3.1 mil from via (NAND_D6) at [1729,1097] — min 5",
+        "a": "NAND_D5",
+        "b": "NAND_D6",
+        "at": [
+          1729,
+          1097
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H7 (NAND_D7) is 3.1 mil from via (NAND_D5) at [1729,1129] — min 5",
+        "a": "NAND_D7",
+        "b": "NAND_D5",
+        "at": [
+          1729,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.H8 () is 3.1 mil from via (NAND_D7) at [1729,1160] — min 5",
+        "a": "",
+        "b": "NAND_D7",
+        "at": [
+          1729,
+          1160
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J1 () is 3.1 mil from via (GND) at [1760,940] — min 5",
+        "a": "",
+        "b": "GND",
+        "at": [
+          1760,
+          940
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J2 (GND) is 3.1 mil from via (NAND_D2) at [1760,971] — min 5",
+        "a": "GND",
+        "b": "NAND_D2",
+        "at": [
+          1760,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J3 (NAND_D2) is 3.1 mil from via (NAND_D3) at [1760,1003] — min 5",
+        "a": "NAND_D2",
+        "b": "NAND_D3",
+        "at": [
+          1760,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J4 (NAND_D3) is 3.1 mil from via (NAND_D4) at [1760,1034] — min 5",
+        "a": "NAND_D3",
+        "b": "NAND_D4",
+        "at": [
+          1760,
+          1034
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J5 (NAND_D4) is 3.1 mil from via (NAND_D6) at [1760,1066] — min 5",
+        "a": "NAND_D4",
+        "b": "NAND_D6",
+        "at": [
+          1760,
+          1066
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J6 (NAND_D6) is 3.1 mil from via (GND) at [1760,1097] — min 5",
+        "a": "NAND_D6",
+        "b": "GND",
+        "at": [
+          1760,
+          1097
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J7 (GND) is 3.1 mil from via (NAND_D7) at [1760,1129] — min 5",
+        "a": "GND",
+        "b": "NAND_D7",
+        "at": [
+          1760,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.J8 () is 3.1 mil from via (NAND_D7) at [1760,1160] — min 5",
+        "a": "",
+        "b": "NAND_D7",
+        "at": [
+          1760,
+          1160
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.K2 () is 3.1 mil from via (NAND_D2) at [1792,971] — min 5",
+        "a": "",
+        "b": "NAND_D2",
+        "at": [
+          1792,
+          971
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.K3 () is 3.1 mil from via (NAND_D2) at [1792,1003] — min 5",
+        "a": "",
+        "b": "NAND_D2",
+        "at": [
+          1792,
+          1003
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.K6 () is 3.1 mil from via (GND) at [1792,1097] — min 5",
+        "a": "",
+        "b": "GND",
+        "at": [
+          1792,
+          1097
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D001",
+        "level": "error",
+        "msg": "pad U2.K7 () is 3.1 mil from via (GND) at [1792,1129] — min 5",
+        "a": "",
+        "b": "GND",
+        "at": [
+          1792,
+          1129
+        ],
+        "fix": "space is tight: move the parts with pcb.place, reroute the segment in pcb.tracks, enlarge board.width/height in design.json, or lower pcb.rules.clearance for fine-pitch parts"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"GND\" is not fully routed (22 pads in 22 disconnected groups)",
+        "net": "GND",
+        "pads": 22,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D004",
+        "level": "error",
+        "msg": "net \"3V3\" is not fully routed (12 pads in 12 disconnected groups)",
+        "net": "3V3",
+        "pads": 12,
+        "fix": "connect the isolated pad groups with explicit pcb.tracks and use pcb.vias where the layer changes"
+      },
+      {
+        "code": "D006",
+        "level": "warn",
+        "msg": "no copper pour on the board (expected a ground plane)",
+        "fix": "add the ground pour in the EasyEDA client (this skill never pours); or record why a plane is not required"
+      }
+    ],
+    "errors": 55,
+    "warnings": 1,
+    "score": 0,
+    "counts": {
+      "pads": 175,
+      "tracks": 2148,
+      "vias": 77,
+      "pours": 0
+    }
+  }
+}

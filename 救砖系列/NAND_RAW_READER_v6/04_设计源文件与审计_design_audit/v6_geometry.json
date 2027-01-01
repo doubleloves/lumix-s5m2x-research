@@ -1,0 +1,6734 @@
+{
+  "units": {
+    "pcb": "mil",
+    "schematic": "sheet units"
+  },
+  "parts": [
+    {
+      "ref": "U1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -50,
+        "y1": -300,
+        "x2": 50,
+        "y2": 300
+      },
+      "place": [
+        300,
+        1150,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "GP0",
+          "net": "MCU_WP_CTL",
+          "at": [
+            -70,
+            -285
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            865
+          ]
+        },
+        {
+          "num": "3",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -70,
+            -255
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            895
+          ]
+        },
+        {
+          "num": "5",
+          "name": "GP3",
+          "net": "MCU_D0",
+          "at": [
+            -70,
+            -225
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            925
+          ]
+        },
+        {
+          "num": "7",
+          "name": "GP5",
+          "net": "MCU_D2",
+          "at": [
+            -70,
+            -195
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            955
+          ]
+        },
+        {
+          "num": "9",
+          "name": "GP6",
+          "net": "MCU_CLE",
+          "at": [
+            -70,
+            -165
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            985
+          ]
+        },
+        {
+          "num": "11",
+          "name": "GP8",
+          "net": "MCU_CE_N",
+          "at": [
+            -70,
+            -135
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1015
+          ]
+        },
+        {
+          "num": "13",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -70,
+            -105
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1045
+          ]
+        },
+        {
+          "num": "15",
+          "name": "GP11",
+          "net": "MCU_D5",
+          "at": [
+            -70,
+            -75
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1075
+          ]
+        },
+        {
+          "num": "17",
+          "name": "GP13",
+          "net": "MCU_RYBY_N",
+          "at": [
+            -70,
+            -45
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1105
+          ]
+        },
+        {
+          "num": "19",
+          "name": "GP14",
+          "net": "MCU_D7",
+          "at": [
+            -70,
+            -15
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1135
+          ]
+        },
+        {
+          "num": "21",
+          "name": "GP16",
+          "net": "LED_G_CTL",
+          "at": [
+            -70,
+            15
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1165
+          ]
+        },
+        {
+          "num": "23",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -70,
+            45
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1195
+          ]
+        },
+        {
+          "num": "25",
+          "name": "GP19",
+          "net": "NC",
+          "at": [
+            -70,
+            75
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1225
+          ]
+        },
+        {
+          "num": "27",
+          "name": "GP21",
+          "net": "NC",
+          "at": [
+            -70,
+            105
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1255
+          ]
+        },
+        {
+          "num": "29",
+          "name": "GP22",
+          "net": "NC",
+          "at": [
+            -70,
+            135
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1285
+          ]
+        },
+        {
+          "num": "31",
+          "name": "GP26",
+          "net": "NC",
+          "at": [
+            -70,
+            165
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1315
+          ]
+        },
+        {
+          "num": "33",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            -70,
+            195
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1345
+          ]
+        },
+        {
+          "num": "35",
+          "name": "ADC_VREF",
+          "net": "NC",
+          "at": [
+            -70,
+            225
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1375
+          ]
+        },
+        {
+          "num": "37",
+          "name": "3V3_EN",
+          "net": "NC",
+          "at": [
+            -70,
+            255
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1405
+          ]
+        },
+        {
+          "num": "39",
+          "name": "VSYS",
+          "net": "NC",
+          "at": [
+            -70,
+            285
+          ],
+          "rotation": 0,
+          "length": 20,
+          "sheetAt": [
+            230,
+            1435
+          ]
+        },
+        {
+          "num": "2",
+          "name": "GP1",
+          "net": "MCU_ALE",
+          "at": [
+            70,
+            -285
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            865
+          ]
+        },
+        {
+          "num": "4",
+          "name": "GP2",
+          "net": "MCU_RE_N",
+          "at": [
+            70,
+            -255
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            895
+          ]
+        },
+        {
+          "num": "6",
+          "name": "GP4",
+          "net": "MCU_D1",
+          "at": [
+            70,
+            -225
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            925
+          ]
+        },
+        {
+          "num": "8",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            70,
+            -195
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            955
+          ]
+        },
+        {
+          "num": "10",
+          "name": "GP7",
+          "net": "MCU_D3",
+          "at": [
+            70,
+            -165
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            985
+          ]
+        },
+        {
+          "num": "12",
+          "name": "GP9",
+          "net": "MCU_D4",
+          "at": [
+            70,
+            -135
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1015
+          ]
+        },
+        {
+          "num": "14",
+          "name": "GP10",
+          "net": "MCU_WE_N",
+          "at": [
+            70,
+            -105
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1045
+          ]
+        },
+        {
+          "num": "16",
+          "name": "GP12",
+          "net": "MCU_D6",
+          "at": [
+            70,
+            -75
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1075
+          ]
+        },
+        {
+          "num": "18",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            70,
+            -45
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1105
+          ]
+        },
+        {
+          "num": "20",
+          "name": "GP15",
+          "net": "NC",
+          "at": [
+            70,
+            -15
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1135
+          ]
+        },
+        {
+          "num": "22",
+          "name": "GP17",
+          "net": "LED_Y_CTL",
+          "at": [
+            70,
+            15
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1165
+          ]
+        },
+        {
+          "num": "24",
+          "name": "GP18",
+          "net": "LED_R_CTL",
+          "at": [
+            70,
+            45
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1195
+          ]
+        },
+        {
+          "num": "26",
+          "name": "GP20",
+          "net": "NC",
+          "at": [
+            70,
+            75
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1225
+          ]
+        },
+        {
+          "num": "28",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            70,
+            105
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1255
+          ]
+        },
+        {
+          "num": "30",
+          "name": "RUN",
+          "net": "NC",
+          "at": [
+            70,
+            135
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1285
+          ]
+        },
+        {
+          "num": "32",
+          "name": "GP27",
+          "net": "NC",
+          "at": [
+            70,
+            165
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1315
+          ]
+        },
+        {
+          "num": "34",
+          "name": "GP28",
+          "net": "NC",
+          "at": [
+            70,
+            195
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1345
+          ]
+        },
+        {
+          "num": "36",
+          "name": "3V3",
+          "net": "3V3",
+          "at": [
+            70,
+            225
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1375
+          ]
+        },
+        {
+          "num": "38",
+          "name": "GND",
+          "net": "GND",
+          "at": [
+            70,
+            255
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1405
+          ]
+        },
+        {
+          "num": "40",
+          "name": "VBUS",
+          "net": "NC",
+          "at": [
+            70,
+            285
+          ],
+          "rotation": 180,
+          "length": 20,
+          "sheetAt": [
+            370,
+            1435
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -35,
+        "y1": -175,
+        "x2": 35,
+        "y2": 175
+      },
+      "place": [
+        1050,
+        1150,
+        0
+      ],
+      "pins": [
+        {
+          "num": "B3",
+          "name": "ALE",
+          "net": "NAND_ALE",
+          "at": [
+            -45,
+            165
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1315
+          ]
+        },
+        {
+          "num": "B5",
+          "name": "CE#",
+          "net": "NAND_CE_N",
+          "at": [
+            -45,
+            155
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1305
+          ]
+        },
+        {
+          "num": "C4",
+          "name": "CLE",
+          "net": "NAND_CLE",
+          "at": [
+            -45,
+            145
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1295
+          ]
+        },
+        {
+          "num": "G3",
+          "name": "I/O1",
+          "net": "NAND_D0",
+          "at": [
+            -45,
+            135
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1285
+          ]
+        },
+        {
+          "num": "H3",
+          "name": "I/O2",
+          "net": "NAND_D1",
+          "at": [
+            -45,
+            125
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1275
+          ]
+        },
+        {
+          "num": "J3",
+          "name": "I/O3",
+          "net": "NAND_D2",
+          "at": [
+            -45,
+            115
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1265
+          ]
+        },
+        {
+          "num": "J4",
+          "name": "I/O4",
+          "net": "NAND_D3",
+          "at": [
+            -45,
+            105
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1255
+          ]
+        },
+        {
+          "num": "J5",
+          "name": "I/O5",
+          "net": "NAND_D4",
+          "at": [
+            -45,
+            95
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1245
+          ]
+        },
+        {
+          "num": "H6",
+          "name": "I/O6",
+          "net": "NAND_D5",
+          "at": [
+            -45,
+            85
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1235
+          ]
+        },
+        {
+          "num": "J6",
+          "name": "I/O7",
+          "net": "NAND_D6",
+          "at": [
+            -45,
+            75
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1225
+          ]
+        },
+        {
+          "num": "H7",
+          "name": "I/O8",
+          "net": "NAND_D7",
+          "at": [
+            -45,
+            65
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1215
+          ]
+        },
+        {
+          "num": "C3",
+          "name": "RE#",
+          "net": "NAND_RE_N",
+          "at": [
+            -45,
+            55
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1205
+          ]
+        },
+        {
+          "num": "B7",
+          "name": "RY/BY#",
+          "net": "NAND_RYBY_N",
+          "at": [
+            -45,
+            45
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1195
+          ]
+        },
+        {
+          "num": "B6",
+          "name": "WE#",
+          "net": "NAND_WE_N",
+          "at": [
+            -45,
+            35
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1185
+          ]
+        },
+        {
+          "num": "B2",
+          "name": "WP#",
+          "net": "NAND_WP_N",
+          "at": [
+            -45,
+            25
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1175
+          ]
+        },
+        {
+          "num": "G7",
+          "name": "VCC",
+          "net": "3V3",
+          "at": [
+            -45,
+            15
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1165
+          ]
+        },
+        {
+          "num": "H5",
+          "name": "VCC",
+          "net": "3V3",
+          "at": [
+            -45,
+            5
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1155
+          ]
+        },
+        {
+          "num": "B4",
+          "name": "VSS",
+          "net": "GND",
+          "at": [
+            -45,
+            -5
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1145
+          ]
+        },
+        {
+          "num": "J2",
+          "name": "VSS",
+          "net": "GND",
+          "at": [
+            -45,
+            -15
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1135
+          ]
+        },
+        {
+          "num": "J7",
+          "name": "VSS",
+          "net": "GND",
+          "at": [
+            -45,
+            -25
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1125
+          ]
+        },
+        {
+          "num": "A2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -35
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1115
+          ]
+        },
+        {
+          "num": "A3",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -45
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1105
+          ]
+        },
+        {
+          "num": "A6",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -55
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1095
+          ]
+        },
+        {
+          "num": "A7",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -65
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1085
+          ]
+        },
+        {
+          "num": "A8",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -75
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1075
+          ]
+        },
+        {
+          "num": "B1",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -85
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1065
+          ]
+        },
+        {
+          "num": "B8",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -95
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1055
+          ]
+        },
+        {
+          "num": "C1",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -105
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1045
+          ]
+        },
+        {
+          "num": "C2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -115
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1035
+          ]
+        },
+        {
+          "num": "C5",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -125
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1025
+          ]
+        },
+        {
+          "num": "C6",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -135
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1015
+          ]
+        },
+        {
+          "num": "C7",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -145
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            1005
+          ]
+        },
+        {
+          "num": "C8",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -155
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            995
+          ]
+        },
+        {
+          "num": "D2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            -45,
+            -165
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1005,
+            985
+          ]
+        },
+        {
+          "num": "D3",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -160
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            990
+          ]
+        },
+        {
+          "num": "D4",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -150
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1000
+          ]
+        },
+        {
+          "num": "D5",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -140
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1010
+          ]
+        },
+        {
+          "num": "D6",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -130
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1020
+          ]
+        },
+        {
+          "num": "D7",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -120
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1030
+          ]
+        },
+        {
+          "num": "E2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -110
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1040
+          ]
+        },
+        {
+          "num": "E3",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -100
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1050
+          ]
+        },
+        {
+          "num": "E4",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -90
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1060
+          ]
+        },
+        {
+          "num": "E5",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -80
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1070
+          ]
+        },
+        {
+          "num": "E6",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -70
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1080
+          ]
+        },
+        {
+          "num": "E7",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -60
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1090
+          ]
+        },
+        {
+          "num": "F2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -50
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1100
+          ]
+        },
+        {
+          "num": "F3",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -40
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1110
+          ]
+        },
+        {
+          "num": "F4",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -30
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1120
+          ]
+        },
+        {
+          "num": "F5",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -20
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1130
+          ]
+        },
+        {
+          "num": "F6",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            -10
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1140
+          ]
+        },
+        {
+          "num": "F7",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1150
+          ]
+        },
+        {
+          "num": "G2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            10
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1160
+          ]
+        },
+        {
+          "num": "G4",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            20
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1170
+          ]
+        },
+        {
+          "num": "G5",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            30
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1180
+          ]
+        },
+        {
+          "num": "G6",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            40
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1190
+          ]
+        },
+        {
+          "num": "H1",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            50
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1200
+          ]
+        },
+        {
+          "num": "H2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            60
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1210
+          ]
+        },
+        {
+          "num": "H4",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            70
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1220
+          ]
+        },
+        {
+          "num": "H8",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            80
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1230
+          ]
+        },
+        {
+          "num": "J1",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            90
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1240
+          ]
+        },
+        {
+          "num": "J8",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            100
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1250
+          ]
+        },
+        {
+          "num": "K1",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            110
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1260
+          ]
+        },
+        {
+          "num": "K2",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            120
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1270
+          ]
+        },
+        {
+          "num": "K3",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            130
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1280
+          ]
+        },
+        {
+          "num": "K6",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            140
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1290
+          ]
+        },
+        {
+          "num": "K7",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            150
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1300
+          ]
+        },
+        {
+          "num": "K8",
+          "name": "NC",
+          "net": "NC",
+          "at": [
+            45,
+            160
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1095,
+            1310
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        200,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D0",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            220,
+            610
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D0",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            180,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        400,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D1",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            420,
+            610
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D1",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            380,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        600,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D2",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            620,
+            610
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D2",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            580,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R4",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        800,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D3",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            820,
+            610
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            780,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R5",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        1000,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D4",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1020,
+            610
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D4",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            980,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R6",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        200,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D5",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            220,
+            480
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D5",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            180,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R7",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        400,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D6",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            420,
+            480
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D6",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            380,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R8",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        600,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_D7",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            620,
+            480
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_D7",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            580,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R9",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        800,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_CLE",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            820,
+            480
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_CLE",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            780,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R10",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        1000,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_ALE",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1020,
+            480
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_ALE",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            980,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R11",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        200,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_CE_N",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            220,
+            350
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_CE_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            180,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R12",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        400,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_WE_N",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            420,
+            350
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_WE_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            380,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R13",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        600,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_RE_N",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            620,
+            350
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_RE_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            580,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R14",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        800,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "NAND_RYBY_N",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            820,
+            350
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_RYBY_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            780,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R15",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        1000,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "WP_SW",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1020,
+            350
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "MCU_WP_CTL",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            980,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R16",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        200,
+        200,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "3V3",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            220,
+            200
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "NAND_RYBY_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            180,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R17",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        400,
+        200,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "3V3",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            420,
+            200
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "NAND_CE_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            380,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R18",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        600,
+        200,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "3V3",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            620,
+            200
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "NAND_WE_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            580,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R19",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        800,
+        200,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "3V3",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            820,
+            200
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "NAND_RE_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            780,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R20",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        200,
+        80,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            220,
+            80
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "NAND_CLE",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            180,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R21",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        400,
+        80,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            420,
+            80
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "NAND_ALE",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            380,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R22",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        600,
+        80,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            620,
+            80
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "NAND_WP_N",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            580,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        1300,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1280,
+            610
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1320,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        1500,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1480,
+            610
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1520,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        1300,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1280,
+            480
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1320,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        1500,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1480,
+            480
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1520,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C5",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -8,
+        "x2": 10,
+        "y2": 8
+      },
+      "place": [
+        1300,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "1",
+          "net": "3V3",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1280,
+            350
+          ]
+        },
+        {
+          "num": "2",
+          "name": "2",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1320,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "JP1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -5,
+        "x2": 10,
+        "y2": 5
+      },
+      "place": [
+        1500,
+        250,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "WP_SW",
+          "net": "WP_SW",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1480,
+            250
+          ]
+        },
+        {
+          "num": "2",
+          "name": "NAND_WP_N",
+          "net": "NAND_WP_N",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1520,
+            250
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10.5,
+        "y1": -7.5,
+        "x2": 10.5,
+        "y2": 7.5
+      },
+      "place": [
+        1950,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "A",
+          "net": "LED_G_A",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1930,
+            610
+          ]
+        },
+        {
+          "num": "2",
+          "name": "K",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1970,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "D2",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10.5,
+        "y1": -7.5,
+        "x2": 10.5,
+        "y2": 7.5
+      },
+      "place": [
+        1950,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "A",
+          "net": "LED_Y_A",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1930,
+            480
+          ]
+        },
+        {
+          "num": "2",
+          "name": "K",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1970,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "D3",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10.5,
+        "y1": -7.5,
+        "x2": 10.5,
+        "y2": 7.5
+      },
+      "place": [
+        1950,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "1",
+          "name": "A",
+          "net": "LED_R_A",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1930,
+            350
+          ]
+        },
+        {
+          "num": "2",
+          "name": "K",
+          "net": "GND",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1970,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R23",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        1750,
+        610,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "LED_G_A",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1770,
+            610
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "LED_G_CTL",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1730,
+            610
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R24",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        1750,
+        480,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "LED_Y_A",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1770,
+            480
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "LED_Y_CTL",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1730,
+            480
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R25",
+      "sheet": 1,
+      "bbox": {
+        "x1": -10,
+        "y1": -4,
+        "x2": 10,
+        "y2": 4
+      },
+      "place": [
+        1750,
+        350,
+        0
+      ],
+      "pins": [
+        {
+          "num": "2",
+          "name": "2",
+          "net": "LED_R_A",
+          "at": [
+            20,
+            0
+          ],
+          "rotation": 180,
+          "length": 10,
+          "sheetAt": [
+            1770,
+            350
+          ]
+        },
+        {
+          "num": "1",
+          "name": "1",
+          "net": "LED_R_CTL",
+          "at": [
+            -20,
+            0
+          ],
+          "rotation": 0,
+          "length": 10,
+          "sheetAt": [
+            1730,
+            350
+          ]
+        }
+      ]
+    }
+  ],
+  "footprints": [
+    {
+      "ref": "U1",
+      "bbox": {
+        "x1": -415.35,
+        "y1": -1005.9,
+        "x2": 415.35,
+        "y2": 1005.9
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "MCU_WP_CTL",
+          "at": [
+            -381.5,
+            950
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            100
+          ]
+        },
+        {
+          "num": "2",
+          "net": "MCU_ALE",
+          "at": [
+            -381.5,
+            850
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            200
+          ]
+        },
+        {
+          "num": "3",
+          "net": "GND",
+          "at": [
+            -381.5,
+            750
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            300
+          ]
+        },
+        {
+          "num": "4",
+          "net": "MCU_RE_N",
+          "at": [
+            -381.5,
+            650
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            400
+          ]
+        },
+        {
+          "num": "5",
+          "net": "MCU_D0",
+          "at": [
+            -381.5,
+            550
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            500
+          ]
+        },
+        {
+          "num": "6",
+          "net": "MCU_D1",
+          "at": [
+            -381.5,
+            450
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            600
+          ]
+        },
+        {
+          "num": "7",
+          "net": "MCU_D2",
+          "at": [
+            -381.5,
+            350
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            700
+          ]
+        },
+        {
+          "num": "8",
+          "net": "GND",
+          "at": [
+            -381.5,
+            250
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            800
+          ]
+        },
+        {
+          "num": "9",
+          "net": "MCU_CLE",
+          "at": [
+            -381.5,
+            150
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            900
+          ]
+        },
+        {
+          "num": "10",
+          "net": "MCU_D3",
+          "at": [
+            -381.5,
+            50
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1000
+          ]
+        },
+        {
+          "num": "11",
+          "net": "MCU_CE_N",
+          "at": [
+            -381.5,
+            -50
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1100
+          ]
+        },
+        {
+          "num": "12",
+          "net": "MCU_D4",
+          "at": [
+            -381.5,
+            -150
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1200
+          ]
+        },
+        {
+          "num": "13",
+          "net": "GND",
+          "at": [
+            -381.5,
+            -250
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1300
+          ]
+        },
+        {
+          "num": "14",
+          "net": "MCU_WE_N",
+          "at": [
+            -381.5,
+            -350
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1400
+          ]
+        },
+        {
+          "num": "15",
+          "net": "MCU_D5",
+          "at": [
+            -381.5,
+            -450
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1500
+          ]
+        },
+        {
+          "num": "16",
+          "net": "MCU_D6",
+          "at": [
+            -381.5,
+            -550
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1600
+          ]
+        },
+        {
+          "num": "17",
+          "net": "MCU_RYBY_N",
+          "at": [
+            -381.5,
+            -650
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1700
+          ]
+        },
+        {
+          "num": "18",
+          "net": "GND",
+          "at": [
+            -381.5,
+            -750
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1800
+          ]
+        },
+        {
+          "num": "19",
+          "net": "MCU_D7",
+          "at": [
+            -381.5,
+            -850
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            1900
+          ]
+        },
+        {
+          "num": "20",
+          "net": "NC",
+          "at": [
+            -381.5,
+            -950
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            861.5,
+            2000
+          ]
+        },
+        {
+          "num": "21",
+          "net": "LED_G_CTL",
+          "at": [
+            381.5,
+            -950
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            2000
+          ]
+        },
+        {
+          "num": "22",
+          "net": "LED_Y_CTL",
+          "at": [
+            381.5,
+            -850
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1900
+          ]
+        },
+        {
+          "num": "23",
+          "net": "GND",
+          "at": [
+            381.5,
+            -750
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1800
+          ]
+        },
+        {
+          "num": "24",
+          "net": "LED_R_CTL",
+          "at": [
+            381.5,
+            -650
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1700
+          ]
+        },
+        {
+          "num": "25",
+          "net": "NC",
+          "at": [
+            381.5,
+            -550
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1600
+          ]
+        },
+        {
+          "num": "26",
+          "net": "NC",
+          "at": [
+            381.5,
+            -450
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1500
+          ]
+        },
+        {
+          "num": "27",
+          "net": "NC",
+          "at": [
+            381.5,
+            -350
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1400
+          ]
+        },
+        {
+          "num": "28",
+          "net": "GND",
+          "at": [
+            381.5,
+            -250
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1300
+          ]
+        },
+        {
+          "num": "29",
+          "net": "NC",
+          "at": [
+            381.5,
+            -150
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1200
+          ]
+        },
+        {
+          "num": "30",
+          "net": "NC",
+          "at": [
+            381.5,
+            -50
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1100
+          ]
+        },
+        {
+          "num": "31",
+          "net": "NC",
+          "at": [
+            381.5,
+            50
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            1000
+          ]
+        },
+        {
+          "num": "32",
+          "net": "NC",
+          "at": [
+            381.5,
+            150
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            900
+          ]
+        },
+        {
+          "num": "33",
+          "net": "GND",
+          "at": [
+            381.5,
+            250
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            800
+          ]
+        },
+        {
+          "num": "34",
+          "net": "NC",
+          "at": [
+            381.5,
+            350
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            700
+          ]
+        },
+        {
+          "num": "35",
+          "net": "NC",
+          "at": [
+            381.5,
+            450
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            600
+          ]
+        },
+        {
+          "num": "36",
+          "net": "3V3",
+          "at": [
+            381.5,
+            550
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            500
+          ]
+        },
+        {
+          "num": "37",
+          "net": "NC",
+          "at": [
+            381.5,
+            650
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            400
+          ]
+        },
+        {
+          "num": "38",
+          "net": "GND",
+          "at": [
+            381.5,
+            750
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            300
+          ]
+        },
+        {
+          "num": "39",
+          "net": "NC",
+          "at": [
+            381.5,
+            850
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            200
+          ]
+        },
+        {
+          "num": "40",
+          "net": "NC",
+          "at": [
+            381.5,
+            950
+          ],
+          "width": 126,
+          "height": 63,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            98.5,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "U2",
+      "bbox": {
+        "x1": -164.94199999999998,
+        "y1": -153.13199999999998,
+        "x2": 163.48,
+        "y2": 133.954
+      },
+      "pads": [
+        {
+          "num": "A2",
+          "net": "NC",
+          "at": [
+            -141.73,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1508.27,
+            971.26
+          ]
+        },
+        {
+          "num": "A3",
+          "net": "NC",
+          "at": [
+            -141.73,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1508.27,
+            1002.76
+          ]
+        },
+        {
+          "num": "A6",
+          "net": "NC",
+          "at": [
+            -141.73,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1508.27,
+            1097.24
+          ]
+        },
+        {
+          "num": "A7",
+          "net": "NC",
+          "at": [
+            -141.73,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1508.27,
+            1128.74
+          ]
+        },
+        {
+          "num": "A8",
+          "net": "NC",
+          "at": [
+            -141.73,
+            110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1508.27,
+            1160.24
+          ]
+        },
+        {
+          "num": "B1",
+          "net": "NC",
+          "at": [
+            -110.24,
+            -110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            939.76
+          ]
+        },
+        {
+          "num": "B2",
+          "net": "NAND_WP_N",
+          "at": [
+            -110.24,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            971.26
+          ]
+        },
+        {
+          "num": "B3",
+          "net": "NAND_ALE",
+          "at": [
+            -110.24,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            1002.76
+          ]
+        },
+        {
+          "num": "B4",
+          "net": "GND",
+          "at": [
+            -110.24,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            1034.25
+          ]
+        },
+        {
+          "num": "B5",
+          "net": "NAND_CE_N",
+          "at": [
+            -110.24,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            1065.75
+          ]
+        },
+        {
+          "num": "B6",
+          "net": "NAND_WE_N",
+          "at": [
+            -110.24,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            1097.24
+          ]
+        },
+        {
+          "num": "B7",
+          "net": "NAND_RYBY_N",
+          "at": [
+            -110.24,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            1128.74
+          ]
+        },
+        {
+          "num": "B8",
+          "net": "NC",
+          "at": [
+            -110.24,
+            110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1539.76,
+            1160.24
+          ]
+        },
+        {
+          "num": "C1",
+          "net": "NC",
+          "at": [
+            -78.74,
+            -110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            939.76
+          ]
+        },
+        {
+          "num": "C2",
+          "net": "NC",
+          "at": [
+            -78.74,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            971.26
+          ]
+        },
+        {
+          "num": "C3",
+          "net": "NAND_RE_N",
+          "at": [
+            -78.74,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            1002.76
+          ]
+        },
+        {
+          "num": "C4",
+          "net": "NAND_CLE",
+          "at": [
+            -78.74,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            1034.25
+          ]
+        },
+        {
+          "num": "C5",
+          "net": "NC",
+          "at": [
+            -78.74,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            1065.75
+          ]
+        },
+        {
+          "num": "C6",
+          "net": "NC",
+          "at": [
+            -78.74,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            1097.24
+          ]
+        },
+        {
+          "num": "C7",
+          "net": "NC",
+          "at": [
+            -78.74,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            1128.74
+          ]
+        },
+        {
+          "num": "C8",
+          "net": "NC",
+          "at": [
+            -78.74,
+            110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1571.26,
+            1160.24
+          ]
+        },
+        {
+          "num": "D2",
+          "net": "NC",
+          "at": [
+            -47.24,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1602.76,
+            971.26
+          ]
+        },
+        {
+          "num": "D3",
+          "net": "NC",
+          "at": [
+            -47.24,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1602.76,
+            1002.76
+          ]
+        },
+        {
+          "num": "D4",
+          "net": "NC",
+          "at": [
+            -47.24,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1602.76,
+            1034.25
+          ]
+        },
+        {
+          "num": "D5",
+          "net": "NC",
+          "at": [
+            -47.24,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1602.76,
+            1065.75
+          ]
+        },
+        {
+          "num": "D6",
+          "net": "NC",
+          "at": [
+            -47.24,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1602.76,
+            1097.24
+          ]
+        },
+        {
+          "num": "D7",
+          "net": "NC",
+          "at": [
+            -47.24,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1602.76,
+            1128.74
+          ]
+        },
+        {
+          "num": "E2",
+          "net": "NC",
+          "at": [
+            -15.75,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1634.25,
+            971.26
+          ]
+        },
+        {
+          "num": "E3",
+          "net": "NC",
+          "at": [
+            -15.75,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1634.25,
+            1002.76
+          ]
+        },
+        {
+          "num": "E4",
+          "net": "NC",
+          "at": [
+            -15.75,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1634.25,
+            1034.25
+          ]
+        },
+        {
+          "num": "E5",
+          "net": "NC",
+          "at": [
+            -15.75,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1634.25,
+            1065.75
+          ]
+        },
+        {
+          "num": "E6",
+          "net": "NC",
+          "at": [
+            -15.75,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1634.25,
+            1097.24
+          ]
+        },
+        {
+          "num": "E7",
+          "net": "NC",
+          "at": [
+            -15.75,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1634.25,
+            1128.74
+          ]
+        },
+        {
+          "num": "F2",
+          "net": "NC",
+          "at": [
+            15.75,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1665.75,
+            971.26
+          ]
+        },
+        {
+          "num": "F3",
+          "net": "NC",
+          "at": [
+            15.75,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1665.75,
+            1002.76
+          ]
+        },
+        {
+          "num": "F4",
+          "net": "NC",
+          "at": [
+            15.75,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1665.75,
+            1034.25
+          ]
+        },
+        {
+          "num": "F5",
+          "net": "NC",
+          "at": [
+            15.75,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1665.75,
+            1065.75
+          ]
+        },
+        {
+          "num": "F6",
+          "net": "NC",
+          "at": [
+            15.75,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1665.75,
+            1097.24
+          ]
+        },
+        {
+          "num": "F7",
+          "net": "NC",
+          "at": [
+            15.75,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1665.75,
+            1128.74
+          ]
+        },
+        {
+          "num": "G2",
+          "net": "NC",
+          "at": [
+            47.24,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1697.24,
+            971.26
+          ]
+        },
+        {
+          "num": "G3",
+          "net": "NAND_D0",
+          "at": [
+            47.24,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1697.24,
+            1002.76
+          ]
+        },
+        {
+          "num": "G4",
+          "net": "NC",
+          "at": [
+            47.24,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1697.24,
+            1034.25
+          ]
+        },
+        {
+          "num": "G5",
+          "net": "NC",
+          "at": [
+            47.24,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1697.24,
+            1065.75
+          ]
+        },
+        {
+          "num": "G6",
+          "net": "NC",
+          "at": [
+            47.24,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1697.24,
+            1097.24
+          ]
+        },
+        {
+          "num": "G7",
+          "net": "3V3",
+          "at": [
+            47.24,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1697.24,
+            1128.74
+          ]
+        },
+        {
+          "num": "H1",
+          "net": "NC",
+          "at": [
+            78.74,
+            -110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            939.76
+          ]
+        },
+        {
+          "num": "H2",
+          "net": "NC",
+          "at": [
+            78.74,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            971.26
+          ]
+        },
+        {
+          "num": "H3",
+          "net": "NAND_D1",
+          "at": [
+            78.74,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            1002.76
+          ]
+        },
+        {
+          "num": "H4",
+          "net": "NC",
+          "at": [
+            78.74,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            1034.25
+          ]
+        },
+        {
+          "num": "H5",
+          "net": "3V3",
+          "at": [
+            78.74,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            1065.75
+          ]
+        },
+        {
+          "num": "H6",
+          "net": "NAND_D5",
+          "at": [
+            78.74,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            1097.24
+          ]
+        },
+        {
+          "num": "H7",
+          "net": "NAND_D7",
+          "at": [
+            78.74,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            1128.74
+          ]
+        },
+        {
+          "num": "H8",
+          "net": "NC",
+          "at": [
+            78.74,
+            110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1728.74,
+            1160.24
+          ]
+        },
+        {
+          "num": "J1",
+          "net": "NC",
+          "at": [
+            110.24,
+            -110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            939.76
+          ]
+        },
+        {
+          "num": "J2",
+          "net": "GND",
+          "at": [
+            110.24,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            971.26
+          ]
+        },
+        {
+          "num": "J3",
+          "net": "NAND_D2",
+          "at": [
+            110.24,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            1002.76
+          ]
+        },
+        {
+          "num": "J4",
+          "net": "NAND_D3",
+          "at": [
+            110.24,
+            -15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            1034.25
+          ]
+        },
+        {
+          "num": "J5",
+          "net": "NAND_D4",
+          "at": [
+            110.24,
+            15.75
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            1065.75
+          ]
+        },
+        {
+          "num": "J6",
+          "net": "NAND_D6",
+          "at": [
+            110.24,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            1097.24
+          ]
+        },
+        {
+          "num": "J7",
+          "net": "GND",
+          "at": [
+            110.24,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            1128.74
+          ]
+        },
+        {
+          "num": "J8",
+          "net": "NC",
+          "at": [
+            110.24,
+            110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1760.24,
+            1160.24
+          ]
+        },
+        {
+          "num": "K1",
+          "net": "NC",
+          "at": [
+            141.73,
+            -110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1791.73,
+            939.76
+          ]
+        },
+        {
+          "num": "K2",
+          "net": "NC",
+          "at": [
+            141.73,
+            -78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1791.73,
+            971.26
+          ]
+        },
+        {
+          "num": "K3",
+          "net": "NC",
+          "at": [
+            141.73,
+            -47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1791.73,
+            1002.76
+          ]
+        },
+        {
+          "num": "K6",
+          "net": "NC",
+          "at": [
+            141.73,
+            47.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1791.73,
+            1097.24
+          ]
+        },
+        {
+          "num": "K7",
+          "net": "NC",
+          "at": [
+            141.73,
+            78.74
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1791.73,
+            1128.74
+          ]
+        },
+        {
+          "num": "K8",
+          "net": "NC",
+          "at": [
+            141.73,
+            110.24
+          ],
+          "width": 15.748,
+          "height": 15.748,
+          "layer": 1,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1791.73,
+            1160.24
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R1",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D0",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            500
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D0",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            500
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R2",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D1",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            600
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D1",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R3",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D2",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            700
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D2",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            700
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R4",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D3",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1000
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D3",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1000
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R5",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D4",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1200
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D4",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1200
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R6",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D5",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1500
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D5",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1500
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R7",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D6",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1600
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D6",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1600
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R8",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_D7",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1900
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_D7",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1900
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R9",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_CLE",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            900
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_CLE",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            900
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R10",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_ALE",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            200
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_ALE",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R11",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_CE_N",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1100
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_CE_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1100
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R12",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_WE_N",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1400
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_WE_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1400
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R13",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_RE_N",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            400
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_RE_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            400
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R14",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "NAND_RYBY_N",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            1700
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_RYBY_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            1700
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R15",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "WP_SW",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1229.66,
+            100
+          ]
+        },
+        {
+          "num": "1",
+          "net": "MCU_WP_CTL",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1170.34,
+            100
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R16",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "3V3",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1379.66,
+            2040
+          ]
+        },
+        {
+          "num": "1",
+          "net": "NAND_RYBY_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1320.34,
+            2040
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R17",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "3V3",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1539.66,
+            2040
+          ]
+        },
+        {
+          "num": "1",
+          "net": "NAND_CE_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1480.34,
+            2040
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R18",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "3V3",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1699.66,
+            2040
+          ]
+        },
+        {
+          "num": "1",
+          "net": "NAND_WE_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1640.34,
+            2040
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R19",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "3V3",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1859.66,
+            2040
+          ]
+        },
+        {
+          "num": "1",
+          "net": "NAND_RE_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1800.34,
+            2040
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R20",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1379.66,
+            80
+          ]
+        },
+        {
+          "num": "1",
+          "net": "NAND_CLE",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1320.34,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R21",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1539.66,
+            80
+          ]
+        },
+        {
+          "num": "1",
+          "net": "NAND_ALE",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1480.34,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R22",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1699.66,
+            80
+          ]
+        },
+        {
+          "num": "1",
+          "net": "NAND_WP_N",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1640.34,
+            80
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C1",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2077.56,
+            600
+          ]
+        },
+        {
+          "num": "1",
+          "net": "3V3",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2022.44,
+            600
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C2",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2077.56,
+            830
+          ]
+        },
+        {
+          "num": "1",
+          "net": "3V3",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2022.44,
+            830
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C3",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2077.56,
+            1060
+          ]
+        },
+        {
+          "num": "1",
+          "net": "3V3",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2022.44,
+            1060
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C4",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2077.56,
+            1290
+          ]
+        },
+        {
+          "num": "1",
+          "net": "3V3",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2022.44,
+            1290
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "C5",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2077.56,
+            1520
+          ]
+        },
+        {
+          "num": "1",
+          "net": "3V3",
+          "at": [
+            -27.56,
+            0
+          ],
+          "width": 31.496,
+          "height": 35.433,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2022.44,
+            1520
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "JP1",
+      "bbox": {
+        "x1": -90,
+        "y1": -40,
+        "x2": 90,
+        "y2": 40
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "WP_SW",
+          "at": [
+            -50,
+            0
+          ],
+          "width": 60,
+          "height": 60,
+          "hole": {
+            "holeType": "ROUND",
+            "width": 40,
+            "height": 40
+          },
+          "layer": 12,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            1950.0,
+            350
+          ]
+        },
+        {
+          "num": "2",
+          "net": "NAND_WP_N",
+          "at": [
+            50,
+            0
+          ],
+          "width": 60,
+          "height": 60,
+          "hole": {
+            "holeType": "ROUND",
+            "width": 40,
+            "height": 40
+          },
+          "layer": 12,
+          "angle": 0,
+          "shape": "ELLIPSE",
+          "boardAt": [
+            2050.0,
+            350
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "D1",
+      "bbox": {
+        "x1": -34.65,
+        "y1": -19.69,
+        "x2": 34.64000000000001,
+        "y2": 19.679999999999996
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "LED_G_A",
+          "at": [
+            31.1,
+            0
+          ],
+          "width": 33.46,
+          "height": 37.4,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1998.9,
+            1920
+          ]
+        },
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            -31.1,
+            0
+          ],
+          "width": 33.46,
+          "height": 37.4,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2061.1,
+            1920
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "D2",
+      "bbox": {
+        "x1": -34.65,
+        "y1": -19.69,
+        "x2": 34.64000000000001,
+        "y2": 19.679999999999996
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "LED_Y_A",
+          "at": [
+            31.1,
+            0
+          ],
+          "width": 33.46,
+          "height": 37.4,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1998.9,
+            1810
+          ]
+        },
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            -31.1,
+            0
+          ],
+          "width": 33.46,
+          "height": 37.4,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2061.1,
+            1810
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "D3",
+      "bbox": {
+        "x1": -34.65,
+        "y1": -19.69,
+        "x2": 34.64000000000001,
+        "y2": 19.679999999999996
+      },
+      "pads": [
+        {
+          "num": "1",
+          "net": "LED_R_A",
+          "at": [
+            31.1,
+            0
+          ],
+          "width": 33.46,
+          "height": 37.4,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1998.9,
+            1700
+          ]
+        },
+        {
+          "num": "2",
+          "net": "GND",
+          "at": [
+            -31.1,
+            0
+          ],
+          "width": 33.46,
+          "height": 37.4,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            2061.1,
+            1700
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R23",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "LED_G_A",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1909.66,
+            1920
+          ]
+        },
+        {
+          "num": "1",
+          "net": "LED_G_CTL",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1850.34,
+            1920
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R24",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "LED_Y_A",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1909.66,
+            1810
+          ]
+        },
+        {
+          "num": "1",
+          "net": "LED_Y_CTL",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1850.34,
+            1810
+          ]
+        }
+      ]
+    },
+    {
+      "ref": "R25",
+      "bbox": {
+        "x1": -31.496,
+        "y1": -15.748,
+        "x2": 31.496,
+        "y2": 15.748
+      },
+      "pads": [
+        {
+          "num": "2",
+          "net": "LED_R_A",
+          "at": [
+            29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1909.66,
+            1700
+          ]
+        },
+        {
+          "num": "1",
+          "net": "LED_R_CTL",
+          "at": [
+            -29.66,
+            0
+          ],
+          "width": 31.751,
+          "height": 34.016,
+          "hole": null,
+          "layer": 1,
+          "angle": 0,
+          "shape": "RECT",
+          "boardAt": [
+            1850.34,
+            1700
+          ]
+        }
+      ]
+    }
+  ]
+}

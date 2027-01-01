@@ -4,7 +4,7 @@
 
 Reverse engineering notes for the Panasonic LUMIX DC-S5M2X (MC8223X), primarily firmware V2.7: imaging, autofocus, simulation and read-only tooling. **Reorganised 2027-01-01: 18 maintained research topics replaced the sprawling active report tree. This is a public, sanitised derivative.**
 
-[中文 README](README.md) · **[Topic index](docs/topics/INDEX.md)** · [Project implementations](docs/PROJECTS.md) · [Archive policy](docs/ARCHIVE.md)
+[中文 README](README.md) · **[Topic index](docs/topics/INDEX.md)** · [Project implementations](docs/PROJECTS.md) · **[Brick-recovery series (Chinese)](救砖系列/README.md)** · [Historical research](docs/ARCHIVE.md)
 
 ## Key findings and scope
 

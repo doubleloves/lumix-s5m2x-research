@@ -4,7 +4,7 @@
 
 面向 Panasonic LUMIX DC-S5M2X（MC8223X，主要固件基线 V2.7）的固件、对焦、计算摄影、模拟器与只读工具研究。**2027-01-01 重组：从大量历史报告改为 18 个可维护主题；公开树只保留脱敏结论与核心工程。**
 
-[English README](README.EN.md) · **[主题索引](docs/topics/INDEX.md)** · [项目实现](docs/PROJECTS.md) · [历史资料归档说明](docs/ARCHIVE.md) · [中文兼容入口](README.zh-CN.md)
+[English README](README.EN.md) · **[主题索引](docs/topics/INDEX.md)** · [项目实现](docs/PROJECTS.md) · **[救砖系列](救砖系列/README.md)** · [历史资料](docs/ARCHIVE.md) · [中文兼容入口](README.zh-CN.md)
 
 ## 先看结论
 
@@ -23,6 +23,8 @@
 | 对焦和AI | [原生AF](docs/topics/07-native-af.md) · [AI识别](docs/topics/08-ai-recognition.md) · [外置AI](docs/topics/09-external-ai.md) |
 | 画质和算法 | [CNR/白平衡/PQ](docs/topics/10-image-quality.md) · [ARRI LogC3](docs/topics/11-arrilogc3.md) · [HDR](docs/topics/12-hdr-compute.md) |
 | 系统/工程/发布 | [Linux与OH](docs/topics/13-linux-oh.md) · [Lumix-Core](docs/topics/14-lumix-core.md) · [无线与NAS](docs/topics/15-wireless-nas.md) · [硬件](docs/topics/16-hardware-evidence.md) · [工具与发布](docs/topics/17-tools-publishing.md) |
+
+**自研硬件：** [救砖系列](救砖系列/README.md)收录 NAND RAW READER v6 的 EasyEDA 工程、原理图、PCB、BOM/CPL、Gerber、装配测点、审计与配套软件。它们不是可直接刷回故障机的恢复装置：需按已知限制检查版本、由 EDA 重新审阅导出并独立验证。
 
 每篇都包含当前结论、适用条件、证据与反证、撤回解释和开放边界。正文给的是适用范围与技术判断；历史失败与实验记录不继续冒充活动待办。
 
@@ -45,5 +47,6 @@
 | 2026-12-29 | 旧首页状态更新至12-29、443增补记录；历史链接与数据见原Git历史 | `853d3fb` |
 | 2027-01-01 | 公开区域收敛为18主题、唯一索引与项目入口；完整备份后撤下8629个旧展开文件，保留独立PDAF脚本；旧正文不作现行答案 | `0488f79` |
 | 2027-01-01 | 按需补回公开：经核验与脱敏后恢复8629个旧报告、全量交付快照、PDAF数据/日志和工具；18主题继续主导结论，合规CLEAN、路径型断链0 | `e0c6fe3` |
+| 2027-01-01 | 新增根目录 **救砖系列**：整理公开 v6 NAND 读板工程、原理图/PCB/BOM/Gerber、焊接与测点、硬件审计、固件和上位机；记录 BOM/哈希与固件验证边界 | `PENDING` |
 
 [返回仓库根](#lumix-dc-s5m2x-研究知识库)
