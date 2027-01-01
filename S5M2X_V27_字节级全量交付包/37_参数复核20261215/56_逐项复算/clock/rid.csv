@@ -1,5 +1,0 @@
-rid,test,result,detail,source
-CODEC-0216,32k 读值能否独立识别物理源,未决,CS47L90 的 16 位映射将 0x100 列为可读且非 volatile，两套映射均带默认表和 RBTREE 缓存。常规 regmap 读取命中缓存会在总线读取前返回，不能据此为源码 2 命名。,"work/oss/panasonic/linux-4.19.124/drivers/mfd/cs47l90-tables.c:1507,2521–2568,2617–2639 + drivers/base/regmap/regmap.c:2441–2453"
-CPLL-0025,模型读回是否能识别 MCLK1 的来源,未决,两份归档的读写、复位及摘要代码 3310 字节一致。七路 AUCC 均在 FIFO 窗外，复位值为零，读回来自模型保存的写请求，无引脚来源观测。,work/emu-unified/inventory-src.tgz!inventory/src-tree/audio-s5m2.c:3192–3295 + unified-src.tgz!./hw/arm/s5m2.c:3676–3780
-CPLL-0027,PLL7 直供与四分频两种假设的码对,未决,假定目标 9.216 MHz，PLL7 四档仅 147.456 MHz 同时容许两种路径。直供时 DIVMCK/DIVMCKO 原码为 15/0 或 7/1，经 PLL7÷4 时为 3/0 或 1/1。未证 netauclk 接入 AVIO 或活动档。,"work/oss/panasonic/linux-4.19.124/drivers/clk/clk-milbeaut.c:544–546,587,777–778 + work/close443_1216/audio/README.md §专题 50 更正"
-CPLL-0030,启动与录制摘要是否包含可归属的 AUCC 值,未决,启动汇总列通道 +0x014 写，未逐地址配值。录制摘要无七路 AUCC 行，所列写次数上限 138/180，至少 42 次未列明。16 条完整自测记录均未覆盖 AUCC，不能判零或排除重写。,"analysis/524-模拟器音频与麦克风-20261209.md:219–241,418,679,684–700 + work/emu-unified/inventory.tgz"

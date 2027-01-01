@@ -1,8 +1,5 @@
-> **欢迎交流学习！B站：醒目不醒目**
-
 # LUMIX DC-S5M2X 逆向研究（中文）
 
-> 中文主文档已移至 [README.md](README.md)，GitHub 仓库首页默认显示该文件。
-> 本文件仅作为旧链接兼容保留，内容不再维护。
+> 旧中文链接兼容保留；正文已移至 [README.md](README.md)，仅维护该版本。
 
-[English README](README.EN.md)
+[主题索引](docs/topics/INDEX.md) · [English README](README.EN.md) · [归档说明](docs/ARCHIVE.md)

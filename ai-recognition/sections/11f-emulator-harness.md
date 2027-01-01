@@ -154,7 +154,7 @@ python3 ~/emus5m2x/x27_baseline.py embase1 --settle 3
 | 首屏 | 960×640，26 色，PPM 1,843,215 B；与 172 的 `x6.ppm` **SHA-256 完全相同**（`4e4fef11…`） |
 | 耗时 | 39.44 s 到 bootup；`run-x27.sh` 默认再等 100 s 才截图（总墙钟 ≈ 110 s）；`x27_baseline.py` 在 bootup 后 3 s 截屏（总墙钟 ≈ 42 s）。最终脚本自检 `emfinal2`：PASS，38.94 s，26 色，OSD 回读 (572,4097) |
 
-![x27 首屏（960×640，26 色）](<analysis/AI识别全景/drafts/11f/embase1.png>)
+[x27 首屏（960×640，26 色）：本地草稿配图未随公开树展开]
 
 ### ③.4 QMP 状态（+3 s 采样，◆）
 
@@ -325,7 +325,7 @@ RTOS 系统内存    → PA 0x4_1464EE20 – 0x4_17D3A5F0（54.92 MiB，TCB/队�
 
 **怎么到待机取景页（本轮实测的键序）**：首屏 “Please set the time zone” → `spc`（半按，弹出 “Below lens information is set. Change setting? 24.0mm”）→ `f`（全按，确认 No/关闭）→ 待机 P 模式、右上角 `BODY`。`ret` 在这两个对话框上不生效（◆ 8 张连续截图逐字节相同），不要用 camera-ui 的 V3.7 键序硬套 x27。
 
-![x27 待机取景页（P / BODY）](<analysis/AI识别全景/drafts/11f/viewfinder-standby.png>)
+[x27 待机取景页（P / BODY）：本地草稿配图未随公开树展开]
 
 **为什么 AF 不跑**（与 227/283 一致，◆/◇）：
 ```

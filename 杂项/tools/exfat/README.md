@@ -1,7 +1,7 @@
 # `exfat` — malicious-exFAT generator and offline verifier
 
 Tools for the staging exFAT 1.3.0 overflow documented in
-[137](../../docs/137-内核与模块深度分析.md).
+137（旧引用的原文/文件未随公开树展开）).
 
 > **Scope.** These scripts build a **denial-of-service probe** for a camera you own, and reproduce the
 > bug in QEMU. The image contains no payload and no code. Do not write it to a card that will be used in
@@ -10,7 +10,7 @@ Tools for the staging exFAT 1.3.0 overflow documented in
 > **Reachability note (2026-11-30).** On the retail S5M2X the SD card is parsed in ThreadX, not by this
 > driver, and the USB path rejects pre-authored filesystems. The generator and verifier remain valid for
 > QEMU and for any configuration where Linux mounts the volume, but they are **not** a working camera DoS
-> on the retail body. See [453](../../docs/453-全库勘误与未闭环总表.md).
+> on the retail body. See 453（旧引用的原文/文件未随公开树展开）).
 
 ## Build an image
 

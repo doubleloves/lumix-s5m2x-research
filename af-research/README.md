@@ -1,7 +1,7 @@
 # af-research 子系列：S5M2X 对焦系统独立研究
 
 > **2026-12-18：** 本专题已从 `af-research/` 提升为仓库根目录一级目录 `af-research/`；主系列编号报告仍在 `docs/`。目录内相对链接保持有效；跨目录引用请用 `../docs/`、`../projects/`。
-> **2026-12-21：** FULL 1080p 60p 真 PDAF（传感器 `h=2 → h1v3` 硬件读出专题）已独立归档于 [`../1080p-full-60p-pdaf/`](../1080p-full-60p-pdaf/README.md) 并并入 443 交付包 [`03_报告` §121](../S5M2X_V27_字节级全量交付包/03_报告/S5M2X_V27_字节级寄存器级全拆解.md)。
+> **2026-12-21：** FULL 1080p 60p 真 PDAF（传感器 `h=2 → h1v3` 硬件读出专题）已独立归档于 [`../1080p-full-60p-pdaf/`](../1080p-full-60p-pdaf/README.md) 并并入 443 交付包 `03_报告` §121（原资料已归档）。
 > **2026-12-22：** **机内原生精准追焦优化专题**（软件/算法侧，与 `../1080p-full-60p-pdaf/` 硬件读出专题明确区分，可无冲突叠加）已合并至本目录 [`机内原生精准追焦优化/`](机内原生精准追焦优化/README.md) —— 含 4 模块 660 B 真机 DRAM 实证（`PDAF-F18` / `CellHyst` / `MovLock` / `SlotHyst`）、P0（60p 全速 60Hz PDAF + S1R2 AF-C）、`TailZero`、`B3v2`、`ROI2x` 及 S1R2 `ReID` 调研总报告 [853](机内原生精准追焦优化/853-机内原生精准追焦全栈优化与真机验证总报告-20261222.md)。
 
 > 对象：Panasonic LUMIX DC-S5M2X（MC8223X，Socionext SC2006B / Milbeaut M20V）
@@ -98,4 +98,4 @@ QEMU/gdb 物理内存读写链路（eep 参数块未在运行时定位），L3 �
 - 想复现 003 的结论：`work/why4/README.md` → `evidence.csv` → `repro.ps1`（需要本地解包固件）。
 - 想核对尼康任务清单：`work/nikondeep/task_table.csv` + `EVIDENCE.md`。
 
-> 维护约定：本子系列与主系列共用 [../UPDATE-CHECKLIST.md](../杂项/docs/UPDATE-CHECKLIST.md) 的五步流程。
+> 维护约定：本子系列与主系列共用 ../UPDATE-CHECKLIST.md（原资料已归档） 的五步流程。

@@ -1,2 +1,0 @@
-rid,test,result,detail,source
-B2-0102,DISP 原厂 LUT 打印器跨页引用及控制位,未决,0x3FFC90 从 file 0x1148E60 加 0xB68 定位 0x11499C8 并复制 3×40 B。记录+8 取 u8 选八组长度，LCD/EVF/TV 各 4913/729/729 字，与装载上限逐组一致。打印器检 +A80 低字节等于 0x10，借 +A94 选组读取 SRAM。0x1064DC0 联动 +A80.bit4 与 +A90[28:24]。通用打印器覆盖五字，+A84/88/8C 无字段名，原始三页仅到 +3FF，不能认定连续五参数或实际值。,"work/compress_pr_app.bin@0x3FFC90/0x3FFE58/0x3FFD44/0x400450/0x409868/0x409B98/0x409EC8/0x1064DC0/0x11499C8/0x22543E8 | work/realread/20261207/page_1648{0,4,8}000.bin"

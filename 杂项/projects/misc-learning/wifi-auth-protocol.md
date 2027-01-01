@@ -1473,7 +1473,7 @@ R13.21 把原因归结为「REST 面存在但未激活」，R13.24 定位了 `st
 
 | 路径 | 性质 |
 |---|---|
-| `/root/` | 静态目录 |
+| `/<root>/` | 静态目录 |
 | `/server-status` | lighttpd mod_status |
 | `/server-config` | lighttpd mod_status |
 | `/buggy/` | 静态（调试残留） |

@@ -305,7 +305,7 @@ IMX410 → ISP(CE) → 主图/取景图 (YUV422/NV12, 全画幅)
 | PFID 是否调用 VIP Lite API（`0xBA8A50/0xBAA820` NBG 装载、`0xBD29C0` DetectObjects） | **没有**。PFID 代码区 `0x703600–0x703C00` 内 0 处 `bl 0xBD…`、0 处 VPMN 引用 | **不是 VIP** |
 | 是否有独立的"PFID 管理器服务器" | **有**：`pfid_mgr_server.c` 在 `0x7F5B70/0x7F6018/0x7F6290` 三处被引用 ⇒ 服务端任务在 `0x7F5000–0x7F6300` | 独立任务/独立栈 |
 | 是否有"不支持"门 | **有**：`0x1DBAA98 "pfid not supported"`，xreff 到 `0x75D220`；判据 `0x75D1D0 ldrb w0,[x0,#0x333]; cbz → 返回 -3` | 机型/配置可选能力 |
-| 第二套 NN 运行时的归属 | `hm_d_ddr`（1 MB, comps#35）内含 `CDNNManager/CDNNNetwork/DetectionOutputLayer` + 源路径 `C:/Users/4034139/Desktop/MC891_100/trunk/hudet/src/detect.c`（既有报告 167 §2.10 + 本次复核） | **CEVA CDNN（XM6）**，源自 S1R(MC891) 的 hudet |
+| 第二套 NN 运行时的归属 | `hm_d_ddr`（1 MB, comps#35）内含 `CDNNManager/CDNNNetwork/DetectionOutputLayer` + 源路径 `C:/<user>/Desktop/MC891_100/trunk/hudet/src/detect.c`（既有报告 167 §2.10 + 本次复核） | **CEVA CDNN（XM6）**，源自 S1R(MC891) 的 hudet |
 
 **判定（◇，证据强但非直证）**：**PFID 走 CEVA-XM6 + CDNN 这一栈**，与 VIP Lite/VPMN 是两条独立的 AI 通道。直证缺口：我没有 `hm_d_ddr` 的符号/调用图（它是 CEVA 的 DSP 程序镜像，不是 AArch64 代码）。
 

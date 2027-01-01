@@ -195,7 +195,7 @@ S5M2X 可能类似。
 
 新增：
 
-- [service_mode_probe.py](<analysis/service_mode_probe.py>)
+- service_mode_probe.py（旧引用的原文/文件未随公开树展开）)
 
 作用：
 

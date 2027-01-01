@@ -2,7 +2,7 @@
 
 Parse, verify, unpack and repack a LUMIX firmware package. Pure Python 3, no dependencies.
 
-The container format is documented in [132](../../docs/132-全固件解包索引.md).
+The container format is documented in 132（旧引用的原文/文件未随公开树展开）).
 
 ## Usage
 
@@ -48,7 +48,7 @@ truncated or the file is not a complete package.
   test.
 * **The ECDSA signature is not recreated** (we have no private key). Any modified package is only accepted
   when the camera's `eep_fix` policy word is `1`; see
-  [183](../../docs/183-我们的跳过验签方法.md).
+  183（旧引用的原文/文件未随公开树展开）).
 
 ## What it cannot do
 
@@ -61,4 +61,4 @@ truncated or the file is not a complete package.
 ## Safety
 
 The tool only reads and writes files. It never opens a USB device. Flashing a modified package can brick
-the camera; there is no recovery mode (see [128](../../docs/128-program结构与rootfs分析.md)).
+the camera; there is no recovery mode (see 128（旧引用的原文/文件未随公开树展开）)).

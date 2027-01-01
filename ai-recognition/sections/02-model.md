@@ -462,7 +462,7 @@ N=9 = **1 + 4 + C**。按 GH7_AI.NB（与 2nd 输出契约逐字段相同）的�
 
 `35_hm_d_ddr.bin` 里能直接读到：
 
-- `C:/Users/4034139/Desktop/MC891_100/trunk/hudet/src/detect.c` —— **工程名 MC891_100**（S1R 的工程代号）+ **hudet**（human detection 的缩写）；
+- `C:/<user>/Desktop/MC891_100/trunk/hudet/src/detect.c` —— **工程名 MC891_100**（S1R 的工程代号）+ **hudet**（human detection 的缩写）；
 - `CDNNManager / CDNNNetwork / CDNNSubNetwork / CDNNLayer / CDNNTarget / CDNNDevice / CDNNXM4Device`；
 - 层类型：`CNNHAConvLayer / NormLayer / FullyConnectedLayer / ConcatLayer / EltwiseLayer / **ProposalLayer** / **PriorBoxLayer** / **DetectionOutputLayer** / **ROIPoolingLayer** / PoolLayer / ConvLayer / UpsampleLayer / SliceLayer`；
 - kernel 类：`XM4InputKernel / XM4ConvKernel / XM4DetectionOutputKernel / XM4ProposalKernel / XM4ROIPoolingKernel / XM4PriorBoxKernel`；

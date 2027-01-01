@@ -563,7 +563,7 @@ AF 区高 ≈ cell_h+1 ≈ 200 AF 单位 → 200/52.63 ≈ 3.80 个 PD 行
 
 ### 6.2 结果
 
-![NanoDet-Plus 代理尺寸曲线](../data/proxy_size_curve.png)
+NanoDet-Plus 代理尺寸曲线（历史图未随公开数据展开）
 
 原始数据：`data/proxy_experiment.csv`（28 行）。
 
