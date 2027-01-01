@@ -111,7 +111,7 @@ work/ctl/lumixctl.py     ★ 相机统一入口
     snap (带地址安全门) / page / canary --write|--check
 work/ctl/README.md       用法 + 8 条铁律
 服务器访问（H1 用）：
-    ssh -i C:\Users\yp\.ssh\j716f_alt -p 1022 yp@<server>
+    ssh -i <workdir> -p 1022 yp@<server>
 ```
 
 ### 3. 合规红线（三条线都必须遵守）

@@ -106,7 +106,7 @@ bank = 0
 ### 5. 运行环境（`408`，服务器上现成）
 
 ```powershell
-ssh -i C:\Users\yp\.ssh\j716f_alt -p 1022 yp@<server> "<cmd>"
+ssh -i <workdir> -p 1022 yp@<server> "<cmd>"
 ```
 
 - OH：`~/oh-emu/run-oh.sh`，`-M virt,gic-version=3,highmem=on -accel tcg,thread=multi -cpu max -smp 4 -m 4096M`，
